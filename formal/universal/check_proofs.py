@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 MODULES = ["ExactObservation", "UniversalLift", "RingReadout",
            "IntegerSpecialization", "CostedReadout", "ReferenceChange",
            "CoupledAnchors", "ResidueAlgorithms", "ResiduePrimitives", "StarLift",
-           "ResidueSeries", "ProfiniteObservations", "CoefficientObservations", "MockTheta", "MockThetaPhi",
+           "ResidueSeries", "ProfiniteObservations", "WindingEngine", "CoefficientObservations", "MockTheta", "MockThetaPhi",
            "MockThetaPsi", "MockThetaChi", "FifthOrderSeries", "MockThetaFifthZero", "MockThetaFifthOne", "MockThetaSeventh",
            "PartitionCrank11", "CrankShadow11", "CrankCharacter11", "MockThetaShadow", "QuantumRadial", "UniversalKElimination"]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}

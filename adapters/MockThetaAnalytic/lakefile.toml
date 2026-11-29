@@ -1,6 +1,6 @@
 name = "MockThetaAnalytic"
 version = "0.1.0"
-defaultTargets = ["MockThetaAnalytic"]
+defaultTargets = ["MockThetaAnalytic", "PrimaryResidueTower"]
 
 [[require]]
 name = "k_elimination_universal"
@@ -32,3 +32,7 @@ roots = [
   "FORFiniteTransform", "FORWatsonBoundary", "FORWatsonQuotient", "FORWatsonCongruence",
   "FORWatsonMultiplicity",
 ]
+
+[[lean_lib]]
+name = "PrimaryResidueTower"
+roots = ["SafeBasisCRT", "ResidueTopology", "ResidueCharacters", "ResidueParameters", "ResidueReadout"]

@@ -10,6 +10,7 @@ import ResiduePrimitives
 import StarLift
 import ResidueSeries
 import ProfiniteObservations
+import WindingEngine
 import MockTheta
 import MockThetaPhi
 import MockThetaPsi
