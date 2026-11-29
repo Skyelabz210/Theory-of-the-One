@@ -28,6 +28,8 @@ These congruences apply to arbitrary signed integers. An admitted quotient windo
 
 The broader organizing criterion is exact observability: a requested result is recoverable from an observation precisely when it is constant on that observation's fibers. The supplied formal package develops constructive instances, coupled anchors, target transport, bounded divmod/GCD, and operation counts.
 
+For the fixed six-lane configuration, start with the [Safe Basis, phase locking, sister trays and fifth-operator proof guide](docs/WINDING_ENGINE.md). It links the proofs here to the matching CRAM geometry and Rust transduction in NINE65.
+
 ## Mock theta functions in the residue construction
 
 Lean constructs the coefficients of all four functions in Ramanujan's original third-order group. Each summand has numerator $q^{n^2}$.
@@ -87,7 +89,7 @@ The unreduced Watson polynomial difference is divisible by $X^k+1$ in $\mathbb Z
 
 The original fifth-order $\chi_0$ and seventh-order $\mathcal F_0$ have verified holomorphic defining series throughout $|q|<1$. Lean proves that their existing integer coefficients sum to those functions. They share the reciprocal product over $j=n+1,\ldots,2n$ and have different numerator powers, $q^n$ and $q^{n^2}$. [Fifth- and seventh-order source](adapters/MockThetaAnalytic/FifthSeventhHolomorphic.lean)
 
-The standard-library audit compiled **367 theorem declarations**. The six mock theta and radial suites plus the crank suite passed **44,196 exact assertions**, including 1,579 finite checks for the radial formulas. [Proof audit and execution](evidence/current/profinite-mock-theta/README.md)
+The earlier profinite/mock-theta standard-library audit compiled **367 theorem declarations**. The six mock theta and radial suites plus the crank suite passed **44,196 exact assertions**, including 1,579 finite checks for the radial formulas. [Proof audit and execution](evidence/current/profinite-mock-theta/README.md)
 
 The research handoff starts with certified numerical evaluation of the order-34 endpoint. It includes the Lean counterexample to classifying all seventeen functions by a shared target resolution, the fluid comparison controls, and completion tests for the remaining work. [Research handoff](docs/reviews/2026-11-24-cram-research-handoff.md)
 

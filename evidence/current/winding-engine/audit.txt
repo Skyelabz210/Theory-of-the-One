@@ -1,0 +1,313 @@
+$ lean -o WindingEngine.olean WindingEngine.lean
+'KElimination.WindingEngine.star_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.star_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_lane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_signature_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_from_sister' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.scaled_sister_resolution' depends on axioms: [propext, Quot.sound]
+'KElimination.WindingEngine.selected_target_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.phase_lock_updates_iff' depends on axioms: [propext]
+
+KElimination.ProfiniteObservations.SafeBasisCRT.coordinates :
+  ZMod KElimination.ProfiniteObservations.selectedPrimary ≃+* Lanes
+'KElimination.ProfiniteObservations.SafeBasisCRT.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.SafeBasisCRT.reads_signed (x : ℤ) : coordinates ↑x = (↑x, ↑x, ↑x, ↑x, ↑x, ↑x)
+'KElimination.ProfiniteObservations.SafeBasisCRT.reads_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.SafeBasisCRT.unique_address (v : Lanes) : ∃! r, coordinates r = v
+'KElimination.ProfiniteObservations.SafeBasisCRT.unique_address' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.SafeBasisCRT.omitted_lane_collision (p : ℕ) (hp : p ∈ [2, 3, 5, 7, 11, 13]) :
+  have others := [2, 3, 5, 7, 11, 13].erase p;
+  List.map (fun q => KElimination.ProfiniteObservations.selectedPrimary / p % q) others = List.map (fun x => 0) others ∧
+    KElimination.ProfiniteObservations.selectedPrimary / p % p ≠ 0
+'KElimination.ProfiniteObservations.SafeBasisCRT.omitted_lane_collision' depends on axioms: [propext]
+KElimination.ProfiniteObservations.ResidueTopology.embedding {F : KElimination.ProfiniteObservations.PeriodFamily} :
+  Topology.IsEmbedding coords
+'KElimination.ProfiniteObservations.ResidueTopology.embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.continuous_coord
+  {F : KElimination.ProfiniteObservations.PeriodFamily} (m : F.Period) : Continuous fun x => coords x m
+'KElimination.ProfiniteObservations.ResidueTopology.continuous_coord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.cylinder.{u_1} {F : KElimination.ProfiniteObservations.PeriodFamily}
+  {Y : Type u_1} [TopologicalSpace Y] (m : F.Period) (f : ℕ → Y) :
+  Continuous (KElimination.ProfiniteObservations.ofResidueFunction m f)
+'KElimination.ProfiniteObservations.ResidueTopology.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.clopen {F : KElimination.ProfiniteObservations.PeriodFamily}
+  (m : F.Period) (s : Set (Fin ↑m)) : IsClopen {x | coords x m ∈ s}
+'KElimination.ProfiniteObservations.ResidueTopology.clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.closed_coords {F : KElimination.ProfiniteObservations.PeriodFamily} :
+  IsClosed (Set.range coords)
+'KElimination.ProfiniteObservations.ResidueTopology.closed_coords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.selected_compact :
+  CompactSpace
+    (KElimination.ProfiniteObservations.ResiduePoint KElimination.ProfiniteObservations.selectedPrimaryPowers)
+'KElimination.ProfiniteObservations.ResidueTopology.selected_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.selected_hausdorff :
+  T2Space (KElimination.ProfiniteObservations.ResiduePoint KElimination.ProfiniteObservations.selectedPrimaryPowers)
+'KElimination.ProfiniteObservations.ResidueTopology.selected_hausdorff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.cofinal
+  (m : KElimination.ProfiniteObservations.selectedPrimaryPowers.Period) : ∃ n, ∀ j ≥ n, ↑m ∣ ↑(stage j)
+'KElimination.ProfiniteObservations.ResidueTopology.cofinal' depends on axioms: [propext]
+KElimination.ProfiniteObservations.ResidueTopology.approx
+  (x : KElimination.ProfiniteObservations.ResiduePoint KElimination.ProfiniteObservations.selectedPrimaryPowers) :
+  Filter.Tendsto
+    (fun j =>
+      KElimination.ProfiniteObservations.intPoint KElimination.ProfiniteObservations.selectedPrimaryPowers
+        ↑(x.residue (stage j)))
+    Filter.atTop (nhds x)
+'KElimination.ProfiniteObservations.ResidueTopology.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.dense_int :
+  DenseRange (KElimination.ProfiniteObservations.intPoint KElimination.ProfiniteObservations.selectedPrimaryPowers)
+'KElimination.ProfiniteObservations.ResidueTopology.dense_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.misses_seventeen (n : ℕ) : ¬17 ∣ ↑(stage n)
+'KElimination.ProfiniteObservations.ResidueTopology.misses_seventeen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueTopology.incomparable_not_dense :
+  ¬DenseRange (KElimination.ProfiniteObservations.intPoint incomparable)
+'KElimination.ProfiniteObservations.ResidueTopology.incomparable_not_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.model :
+  KElimination.ProfiniteObservations.ResiduePoint KElimination.ProfiniteObservations.selectedPrimaryPowers ≃ₜ G
+'KElimination.ProfiniteObservations.ResidueCharacters.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.topological_group : IsTopologicalAddGroup G
+'KElimination.ProfiniteObservations.ResidueCharacters.topological_group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.proj (m : I) : G →+ Q m
+'KElimination.ProfiniteObservations.ResidueCharacters.proj' depends on axioms: [propext, Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.onto (m : I) : Function.Surjective ⇑(proj m)
+'KElimination.ProfiniteObservations.ResidueCharacters.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.continuous_proj (m : I) : Continuous ⇑(proj m)
+'KElimination.ProfiniteObservations.ResidueCharacters.continuous_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.kernel_basis (U : Set G) (hU : U ∈ nhds 0) :
+  ∃ n, (proj (KElimination.ProfiniteObservations.ResidueTopology.stage n)).ker.carrier ⊆ U
+'KElimination.ProfiniteObservations.ResidueCharacters.kernel_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.small (v : T) (h : ∀ (n : ℕ), ‖n • v‖ < 1 / 4) : v = 0
+'KElimination.ProfiniteObservations.ResidueCharacters.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.factor (χ : G →+ T) (hc : Continuous ⇑χ) :
+  ∃ n ψ, χ = ψ.comp (proj (KElimination.ProfiniteObservations.ResidueTopology.stage n))
+'KElimination.ProfiniteObservations.ResidueCharacters.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.common {i j : ℕ}
+  (f : Q (KElimination.ProfiniteObservations.ResidueTopology.stage i) →+ T)
+  (g : Q (KElimination.ProfiniteObservations.ResidueTopology.stage j) →+ T) :
+  f.comp (proj (KElimination.ProfiniteObservations.ResidueTopology.stage i)) =
+      g.comp (proj (KElimination.ProfiniteObservations.ResidueTopology.stage j)) ↔
+    ∃ k, ∃ (hi : i ≤ k) (hj : j ≤ k), f.comp (red ⋯) = g.comp (red ⋯)
+'KElimination.ProfiniteObservations.ResidueCharacters.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.pull (n : ℕ) :
+  (Q (KElimination.ProfiniteObservations.ResidueTopology.stage n) →+ T) →+ ↥dual
+'KElimination.ProfiniteObservations.ResidueCharacters.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.exhaustive : Function.Surjective realize
+'KElimination.ProfiniteObservations.ResidueCharacters.exhaustive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.pull_eq {i j : ℕ}
+  (f : Q (KElimination.ProfiniteObservations.ResidueTopology.stage i) →+ T)
+  (g : Q (KElimination.ProfiniteObservations.ResidueTopology.stage j) →+ T) :
+  (pull i) f = (pull j) g ↔ ∃ k, ∃ (hi : i ≤ k) (hj : j ≤ k), f.comp (red ⋯) = g.comp (red ⋯)
+'KElimination.ProfiniteObservations.ResidueCharacters.pull_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.presentation : Quotient (Setoid.ker realize) ≃ ↥dual
+'KElimination.ProfiniteObservations.ResidueCharacters.presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueCharacters.discrete_dual : DiscreteTopology ↥dual
+'KElimination.ProfiniteObservations.ResidueCharacters.discrete_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.determined (d : ℕ)
+  (f g : ZMod d →+ KElimination.ProfiniteObservations.ResidueCharacters.T) (h : f 1 = g 1) : f = g
+'KElimination.ProfiniteObservations.ResidueParameters.determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.killed (d : ℕ)
+  (f : ZMod d →+ KElimination.ProfiniteObservations.ResidueCharacters.T) : d • f 1 = 0
+'KElimination.ProfiniteObservations.ResidueParameters.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.fromValue (d : ℕ)
+  (t : KElimination.ProfiniteObservations.ResidueCharacters.T) (h : d • t = 0) :
+  ZMod d →+ KElimination.ProfiniteObservations.ResidueCharacters.T
+'KElimination.ProfiniteObservations.ResidueParameters.fromValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.fromValue_one (d : ℕ)
+  (t : KElimination.ProfiniteObservations.ResidueCharacters.T) (h : d • t = 0) :
+  (KElimination.ProfiniteObservations.ResidueParameters.fromValue d t h) 1 = t
+'KElimination.ProfiniteObservations.ResidueParameters.fromValue_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.stage_zero
+  (f :
+    KElimination.ProfiniteObservations.ResidueCharacters.Q
+        (KElimination.ProfiniteObservations.ResidueTopology.stage 0) →+
+      KElimination.ProfiniteObservations.ResidueCharacters.T) :
+  f = 0
+'KElimination.ProfiniteObservations.ResidueParameters.stage_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.transition {i j : ℕ} (h : i ≤ j)
+  (f :
+    KElimination.ProfiniteObservations.ResidueCharacters.Q
+        (KElimination.ProfiniteObservations.ResidueTopology.stage i) →+
+      KElimination.ProfiniteObservations.ResidueCharacters.T) :
+  (f.comp (KElimination.ProfiniteObservations.ResidueCharacters.red ⋯)) 1 = f 1
+'KElimination.ProfiniteObservations.ResidueParameters.transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.generator_proj (n : ℕ) :
+  (KElimination.ProfiniteObservations.ResidueCharacters.proj
+        (KElimination.ProfiniteObservations.ResidueTopology.stage n))
+      KElimination.ProfiniteObservations.ResidueParameters.generator =
+    1
+'KElimination.ProfiniteObservations.ResidueParameters.generator_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.label (n : ℕ)
+  (f :
+    KElimination.ProfiniteObservations.ResidueCharacters.Q
+        (KElimination.ProfiniteObservations.ResidueTopology.stage n) →+
+      KElimination.ProfiniteObservations.ResidueCharacters.T) :
+  KElimination.ProfiniteObservations.ResidueParameters.evaluate
+      ((KElimination.ProfiniteObservations.ResidueCharacters.pull n) f) =
+    f 1
+'KElimination.ProfiniteObservations.ResidueParameters.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.injective :
+  Function.Injective ⇑KElimination.ProfiniteObservations.ResidueParameters.evaluate
+'KElimination.ProfiniteObservations.ResidueParameters.injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.image
+  (t : KElimination.ProfiniteObservations.ResidueCharacters.T) :
+  t ∈ KElimination.ProfiniteObservations.ResidueParameters.evaluate.range ↔
+    ∃ n, KElimination.ProfiniteObservations.selectedPrimary ^ n • t = 0
+'KElimination.ProfiniteObservations.ResidueParameters.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.parameter :
+  ↥KElimination.ProfiniteObservations.ResidueCharacters.dual ≃+
+    ↥KElimination.ProfiniteObservations.ResidueParameters.torsion
+'KElimination.ProfiniteObservations.ResidueParameters.parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueParameters.parameter_apply
+  (x : ↥KElimination.ProfiniteObservations.ResidueCharacters.dual) :
+  ↑(KElimination.ProfiniteObservations.ResidueParameters.parameter x) =
+    (KElimination.ProfiniteObservations.ResidueCharacters.hom x)
+      KElimination.ProfiniteObservations.ResidueParameters.generator
+'KElimination.ProfiniteObservations.ResidueParameters.parameter_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueReadout.window_clopen (x : X) (n : ℕ) : IsClopen (window x n)
+'KElimination.ProfiniteObservations.ResidueReadout.window_clopen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueReadout.window_basis (x : X) (U : Set X) : U ∈ nhds x ↔ ∃ n, window x n ⊆ U
+'KElimination.ProfiniteObservations.ResidueReadout.window_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueReadout.finite_readout.{u_1} {Y : Type u_1} [TopologicalSpace Y]
+  [DiscreteTopology Y] (f : X → Y) :
+  Continuous f ↔
+    ∃ n,
+      ∀ (x : X),
+        f x =
+          f
+            (KElimination.ProfiniteObservations.natPoint KElimination.ProfiniteObservations.selectedPrimaryPowers
+              ↑(KElimination.ProfiniteObservations.ResidueTopology.coords x
+                  (KElimination.ProfiniteObservations.ResidueTopology.stage n)))
+'KElimination.ProfiniteObservations.ResidueReadout.finite_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.ProfiniteObservations.ResidueReadout.repeated_fixed_fails (k : ℕ) :
+  ¬∃ f,
+      ∀ (z : ℤ),
+        (f fun x =>
+            (KElimination.ProfiniteObservations.intPoint KElimination.ProfiniteObservations.selectedPrimaryPowers
+                  z).residue
+              (KElimination.ProfiniteObservations.ResidueTopology.stage 1)) =
+          (KElimination.ProfiniteObservations.intPoint KElimination.ProfiniteObservations.selectedPrimaryPowers
+                z).residue
+            (KElimination.ProfiniteObservations.ResidueTopology.stage 2)
+'KElimination.ProfiniteObservations.ResidueReadout.repeated_fixed_fails' depends on axioms: [propext, Quot.sound]
+KElimination.ProfiniteObservations.ResidueReadout.signed_stage_control :
+  (KElimination.ProfiniteObservations.intPoint KElimination.ProfiniteObservations.selectedPrimaryPowers (-1)).residue
+        (KElimination.ProfiniteObservations.ResidueTopology.stage 2) =
+      901800899 ∧
+    (KElimination.ProfiniteObservations.intPoint KElimination.ProfiniteObservations.selectedPrimaryPowers (-1)).residue
+          (KElimination.ProfiniteObservations.ResidueTopology.stage 1) =
+        30029 ∧
+      901800899 % 30030 = 30029
+'KElimination.ProfiniteObservations.ResidueReadout.signed_stage_control' depends on axioms: [propext, Quot.sound]
+KElimination.WindingEngine.star_inverse (M c sign : ℤ) (hs : sign = 1 ∨ sign = -1) :
+  -sign * c * M % (c * M + sign) = 1 % (c * M + sign)
+KElimination.WindingEngine.star_winding (M c sign X : ℤ) (hs : sign = 1 ∨ sign = -1) :
+  KElimination.IntegerSpecialization.query (X % M) (X % (c * M + sign)) (c * M + sign) (-sign * c) =
+    X / M % (c * M + sign)
+KElimination.WindingEngine.transduction_lane_iff (M b : ℕ) (hb : 0 < b) (r k q : ℤ) :
+  KElimination.IntegerSpecialization.targetLaneProjection (r % ↑b) q (↑M % ↑b) ↑b = (r + ↑M * k) % ↑b ↔
+    KElimination.ProfiniteObservations.quotientObservation (KElimination.ProfiniteObservations.reducedTargetPeriod M b)
+        q =
+      KElimination.ProfiniteObservations.quotientObservation
+        (KElimination.ProfiniteObservations.reducedTargetPeriod M b) k
+KElimination.WindingEngine.transduction_signature_iff (M : ℕ) (targets : List ℕ) (X : ℤ) (baseView liftView : ℕ → ℤ)
+  (hpos : ∀ b ∈ targets, 0 < b) (hbase : ∀ b ∈ targets, baseView b = X % ↑M % ↑b) :
+  transduceTray M targets baseView liftView = List.map (fun b => X % ↑b) targets ↔
+    ∀ b ∈ targets,
+      KElimination.ProfiniteObservations.quotientObservation
+          (KElimination.ProfiniteObservations.reducedTargetPeriod M b) (liftView b) =
+        KElimination.ProfiniteObservations.quotientObservation
+          (KElimination.ProfiniteObservations.reducedTargetPeriod M b) (X / ↑M)
+KElimination.WindingEngine.transduction_from_sister (M A b : ℕ) (hA : 0 < A) (hb : 0 < b) (X u : ℤ)
+  (hinv : u * ↑(M / M.gcd A) % ↑(A / M.gcd A) = 1 % ↑(A / M.gcd A))
+  (hcover : KElimination.ProfiniteObservations.reducedTargetPeriod M b ∣ A / M.gcd A) :
+  KElimination.IntegerSpecialization.targetLaneProjection (X % ↑M % ↑b)
+      (KElimination.IntegerSpecialization.nonunitQuery (X % ↑M % ↑A) (X % ↑A) (↑A) (↑(M.gcd A)) u) (↑M % ↑b) ↑b =
+    X % ↑b
+KElimination.WindingEngine.scaled_sister_resolution (M h : ℕ) (hM : 0 < M) :
+  KElimination.CoupledAnchors.resolution M [M * h] = h
+KElimination.WindingEngine.selected_target_accessible (b : ℕ) (hb : 0 < b) (r : ℤ) :
+  have h := KElimination.ProfiniteObservations.reducedTargetPeriod KElimination.ProfiniteObservations.selectedPrimary b;
+  ∃ answer,
+    ∀ (k : ℤ),
+      answer
+          (KElimination.ExactObservation.reading
+            (KElimination.ProfiniteObservations.anchorObservation KElimination.ProfiniteObservations.selectedPrimary
+              [KElimination.ProfiniteObservations.selectedPrimary * h] r)
+            k) =
+        KElimination.ProfiniteObservations.affineTarget KElimination.ProfiniteObservations.selectedPrimary b r k
+KElimination.WindingEngine.phase_lock_updates_iff (A B : ℕ) (left right : ℤ → ℤ) :
+  have d := ↑(A.gcd B);
+  (∀ (x y : ℤ), x % d = y % d → left (x % ↑A) % d = right (y % ↑B) % d) ↔
+    ∃ shared, (∀ (x : ℤ), left (x % ↑A) % d = shared (x % d)) ∧ ∀ (y : ℤ), right (y % ↑B) % d = shared (y % d)
+PASS WindingEngine: 14 theorems, 15 kernel declarations
+PASS SafeBasisCRT: 10 theorems, 12 kernel declarations
+PASS ResidueTopology: 21 theorems, 28 kernel declarations
+PASS ResidueCharacters: 45 theorems, 59 kernel declarations
+PASS ResidueParameters: 21 theorems, 26 kernel declarations
+PASS ResidueReadout: 7 theorems, 9 kernel declarations
+30030 distinct primary tuples; all 6 single-lane omissions have a collision.
+140 signed source/target cases, with equivalent and perturbed lift evidence.
+60 signed star cases across both orientations and three public multipliers.
+Repeated 11, genuine 121, omitted 17 and both missing-anchor controls passed.
+256 six-lane updates; 512 on-demand target readings agree with a separate integer oracle.
+A coprime sister for the wrong source can survive the gcd check and change the output.
+77/143 pullback: 1001 compatible pairs; shared increment preserves every pair.
+One-lane increment and incompatible 6/10 assignments rejected.

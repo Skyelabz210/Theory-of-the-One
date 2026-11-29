@@ -22,6 +22,8 @@ A machine configuration declares:
 
 S6 is a profile with period 30030, not automatically a ciphertext modulus or a security parameter. The historical S8 extension is a separately named profile. Logical lane roles survive composite packing.
 
+For the fixed S6 configuration, the [winding engine proof guide](WINDING_ENGINE.md) gives the primary CRT equivalence, admission rule for arbitrary positive sister moduli, exact fifth-operator signature theorem and implementation links.
+
 ## Query and operation boundaries
 
 For general coprime `M,A`, the positive quotient residue is `((s-r) * inverse(M,A)) mod A`. At adjacency it is `(r-s) mod (M+1)`. Nonunit anchors require their own reduced-resolution contract. The paired-reading query does not take scalar X or K as an input.

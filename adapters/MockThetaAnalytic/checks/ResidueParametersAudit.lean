@@ -1,0 +1,25 @@
+import ResidueParameters
+#check KElimination.ProfiniteObservations.ResidueParameters.determined
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.determined
+#check KElimination.ProfiniteObservations.ResidueParameters.killed
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.killed
+#check KElimination.ProfiniteObservations.ResidueParameters.fromValue
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.fromValue
+#check KElimination.ProfiniteObservations.ResidueParameters.fromValue_one
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.fromValue_one
+#check KElimination.ProfiniteObservations.ResidueParameters.stage_zero
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.stage_zero
+#check KElimination.ProfiniteObservations.ResidueParameters.transition
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.transition
+#check KElimination.ProfiniteObservations.ResidueParameters.generator_proj
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.generator_proj
+#check KElimination.ProfiniteObservations.ResidueParameters.label
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.label
+#check KElimination.ProfiniteObservations.ResidueParameters.injective
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.injective
+#check KElimination.ProfiniteObservations.ResidueParameters.image
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.image
+#check KElimination.ProfiniteObservations.ResidueParameters.parameter
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.parameter
+#check KElimination.ProfiniteObservations.ResidueParameters.parameter_apply
+#print axioms KElimination.ProfiniteObservations.ResidueParameters.parameter_apply
