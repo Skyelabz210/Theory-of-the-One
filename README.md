@@ -91,7 +91,7 @@ The original fifth-order $\chi_0$ and seventh-order $\mathcal F_0$ have verified
 
 The earlier profinite/mock-theta standard-library audit compiled **367 theorem declarations**. The six mock theta and radial suites plus the crank suite passed **44,196 exact assertions**, including 1,579 finite checks for the radial formulas. [Proof audit and execution](evidence/current/profinite-mock-theta/README.md)
 
-The research handoff starts with certified numerical evaluation of the order-34 endpoint. It includes the Lean counterexample to classifying all seventeen functions by a shared target resolution, the fluid comparison controls, and completion tests for the remaining work. [Research handoff](docs/reviews/2026-11-24-cram-research-handoff.md)
+The finite order-34 enclosure and tolerance-1 replay have been verified locally against the merged Winding Engine revision, but the analytic patch is not merged. The StarLift/fifth-operator endpoint also replayed with a single-process reference producer; a live NINE65 source/epoch producer is still separate. See [current evidence status](evidence/STATUS.md#30-november-2026--current-cram-evidence-reconciliation) and the [research handoff](docs/reviews/2026-11-24-cram-research-handoff.md) for proved scope, independent checks and remaining work.
 
 ## Read the project in four layers
 
