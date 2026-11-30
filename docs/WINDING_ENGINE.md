@@ -61,6 +61,10 @@ The selected tower in this repository admits $M^n$ for $n\geq0$. It refines prec
 
 The selected compatible tuples form a compact Hausdorff space with clopen finite-coordinate neighborhoods and a dense integer image. Every continuous readout from it to a discrete space factors through a single finite stage. Continuous additive circle characters likewise factor through finite stages and are labeled by values at the integer source 1 killed by some $M^n$. A general limit point need not be an ordinary integer. An infinite Fourier transform or an identification with a mock theta function requires separate analytic hypotheses. [Topology](../adapters/MockThetaAnalytic/ResidueTopology.lean) · [Finite readouts](../adapters/MockThetaAnalytic/ResidueReadout.lean) · [Characters](../adapters/MockThetaAnalytic/ResidueCharacters.lean) · [Character parameters](../adapters/MockThetaAnalytic/ResidueParameters.lean) · [Revised profinite manuscript](../foundations/profinite_bridge/2026-11-20/profinite_bridge/The_Profinite_Bridge_Revised.md)
 
+## Signed order-34 endpoint
+
+The [order-34 integration](reviews/order34-native-transduction.md) feeds a same-source reading at 60061 through signed StarLift and the fifth operator into the translated endpoint. It includes the analytic error budget, the producer boundary and an independent parity/mod-17 oracle.
+
 ## Proof locations and replay
 
 | Question | Source of record |

@@ -1,3 +1,7 @@
+# Order-34 integrated checkpoint
+
+The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes the local-only status for these specific proof and evaluation modules. The companion NINE65 producer is [PR #210](https://github.com/Skyelabz210/NINE65_v7/pull/210). The producer-to-consumer checkpoint is trusted local plaintext; wire and encrypted provenance remain separate. The exact native fixture [receipt](current/order34/producer-to-consumer.json) records the three reconstructed centers.
+
 # Evidence status — research draft
 
 ## 30 November 2026 — current CRAM evidence reconciliation
