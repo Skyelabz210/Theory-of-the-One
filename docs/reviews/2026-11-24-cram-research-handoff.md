@@ -1,6 +1,6 @@
 # CRAM mock theta research handoff
 
-The program asks when degree-labeled Safe Basis readings determine a continuous observable to a requested precision, and which properties of that observable distinguish the mock-theta or crank construction. **Start with the finite integral at order 34.** Lean already bounds the missing shadow tail. The next deliverable is a numerical enclosure with its own proved error, which can then be combined with the tail bound.
+The program asks when degree-labeled Safe Basis readings determine a continuous observable to a requested precision, and which properties of that observable distinguish the mock-theta or crank construction. **Status update, 30 November 2026.** The finite order-34 enclosure and tolerance-1 checkpoint replayed locally against the merged Winding Engine revision. Do not rerun those as missing work. A separate native StarLift/fifth-operator phase replay is also verified locally with single-process reference ingress. A live NINE65 producer is not part of that result. The original scope and replay instructions are kept below; consult the [current evidence index](../../evidence/STATUS.md#30-november-2026--current-cram-evidence-reconciliation) for the distinction between merged, local, and open work.
 
 ## What is ready to use
 
@@ -47,9 +47,13 @@ For the full clean analytic rebuild, run `(cd adapters/MockThetaAnalytic && pyth
 
 ### Enclose the finite order-34 integral
 
+**Verified locally.** The 107-mode Arb enclosure bounds finite evaluation error by less than 10⁻¹⁴. The separate rigorous tail applies at degree 4,267. The commands and original task scope below remain useful for replay.
+
 Use directed rounding or rational intervals for the finite Gaussian-mode integrals, including the square-root branch on the cusp ray. At degree 4267 produce a complex enclosure and a proved absolute error for the numerical evaluation. Check it against an independently enclosed terminating sum after allowing for the separate truncation error. [Period derivation and numerical replay](2026-11-22-cram-shadow-period.md)
 
 ### Certify the total error for a requested tolerance
+
+**Verified locally for the requested tolerance-1 checkpoint.** The combined radius 0.800000000006 replayed for −1, 0 and 30,030 and the omitted-sister control. Do not infer a completed native producer or a result for other numerical tolerances without a matching receipt.
 
 After the finite integral has an enclosure, budget truncation, arithmetic, order-10 evaluation and phase errors against one positive rational tolerance. Return a center and certified radius. Exercise signed sources −1, 0 and 30030, with a control that omits the mod-17 reading and exposes the phase ambiguity. [Cutoff theorem](../../adapters/MockThetaAnalytic/ShadowPeriod.lean)
 
@@ -60,6 +64,8 @@ Keep the published cutoff as a baseline. Use the exact cusp separation and norma
 ## Proof extensions
 
 ### Transport the joint Hecke action to a cusp period
+
+**Scoped local result.** The actual infinite-sector finite-branch affine period identity was checked at the stated cusp pair. The candidate shortcut for the holomorphic middle term fails at degree 167 (+7 versus −7). This is not a general metaplectic identification.
 
 Start at T(25) using the six transported crank coordinates. Specify the geometric operator, cusp action, weights and multiplier. Prove one commuting identity with the period correction or give a coefficient or cusp witness where it fails. Keep the size-three fixed-mask calculation as a regression. [Hecke square and conventions](2026-11-21-cram-shadow-reconstruction.md#the-hecke-square-at-five)
 
@@ -81,9 +87,13 @@ Start from the verified disk series for seventh-order ℱ₀. Identify the publi
 
 ### Classify the exceptional Watson characteristics
 
+**Scoped local result.** Lean covers the exact characteristics-2-and-3 classification for half-orders 1 through 5; independent executable checks extend through 15. Any all-half-order extension remains separate.
+
 Compute Taylor coefficients at −1 in characteristics 2 and 3 for the cleared Watson polynomial. Retain the k=5 characteristic-3 witness and handle identically zero reductions explicitly. Deliver a proved classification on a stated range or an exact counterexample to a proposed formula. [Current multiplicity theorem and controls](2026-11-22-cram-even-roots.md)
 
 ### Characterize Watson lifts modulo powers of eleven
+
+**Verified locally.** The archived Lean `WatsonDepth.classification` gives the exact multiplicity for all positive depths and half-orders. The specified 11, 21 and 241 controls replayed. See the [evidence index](../../evidence/STATUS.md#30-november-2026--current-cram-evidence-reconciliation).
 
 Test divisibility by powers of X+1 over ℤ/11ᵃℤ using exact monic division. Retain k=11, 21 and 241 as controls and distinguish a zero value from higher divisibility. Prove a criterion with explicit ranges in a and k, or record its first obstruction. [Prime-power examples](2026-11-22-cram-even-roots.md)
 
@@ -120,6 +130,8 @@ Use the fixed-target counterexample as a rejection test. Derive an invariant fro
 Griffin, Ono and Rolen proved that Ramanujan’s examples satisfy his original definition. Trace their hypotheses to the 17 normalized coefficient series and the available cusp results. Deliver a per-function coverage table and one formal implication with the required root-of-unity quantifiers. [Griffin–Ono–Rolen](https://doi.org/10.1073/pnas.1300345110)
 
 ### Build the topological completion of the admitted residue system
+
+**Merged for the selected primary-power tower.** The topology, finite-stage discrete readout factorization and continuous character parameterization are complete for that family. Remaining: declare a directed sister-tray schedule, prove its exact finite-stage coverage and cofinality or characterize its obstruction. An infinite transform remains a distinct analytic obligation.
 
 Define the inverse-limit topology and prove continuity of the cylinders. For a specified cofinal family, identify the Pontryagin dual with the direct limit of its finite character groups, or exhibit an admission obstruction. List the additional summability or measure hypotheses for an infinite transform. [Profinite construction and open obligations](2026-11-20-profinite-mock-theta-formalization.md)
 
