@@ -4,24 +4,131 @@ Run from the repository root with python3 -I tools/check_winding_engine.py.
 All sources used as ground truth are separate from the two-reading decoder.
 """
 
+import csv
 from itertools import product
 from math import gcd, lcm, prod
+from pathlib import Path
 
 LANES = (2, 3, 5, 7, 11, 13)
 M = prod(LANES)
 
 
-def winding_view(shell, reading, anchor):
-    shared = gcd(M, anchor)
+def winding_view(shell, reading, anchor, *, period=M):
+    shared = gcd(period, anchor)
     if (reading - shell) % shared:
         raise ValueError("sister reading disagrees on shared factors")
     resolution = anchor // shared
-    inverse = pow(M // shared, -1, resolution)
+    inverse = pow(period // shared, -1, resolution)
     return ((reading - shell) // shared * inverse) % resolution
 
 
-def project(base, lift, target):
-    return (base % target + (M % target) * (lift % target)) % target
+def project(base, lift, target, *, period=M):
+    return (base % target + (period % target) * (lift % target)) % target
+
+
+def combine_coprime(readings):
+    """Project pairwise coprime component readings to their declared product."""
+    modulus = prod(mod for mod, _ in readings)
+    total = 0
+    for mod, value in readings:
+        other = modulus // mod
+        total += value * other * pow(other, -1, mod)
+    return total % modulus
+
+
+def read_winding(period, shell, sisters, factors):
+    """Read K modulo the product of the requested prime powers, for same-source inputs."""
+    components = {}
+    for anchor, reading in sisters:
+        resolution = anchor // gcd(period, anchor)
+        if abs(anchor - period) == 1:
+            orientation = anchor - period
+            winding = (-orientation * (reading - shell)) % anchor
+        else:
+            winding = winding_view(shell, reading, anchor, period=period)
+        for factor in factors:
+            if resolution % factor == 0:
+                value = winding % factor
+                if components.setdefault(factor, value) != value:
+                    raise ValueError("sisters disagree on a requested winding component")
+    if len(components) != len(factors):
+        return None
+    return combine_coprime(components.items())
+
+
+def check_star_frames():
+    # Each target declares the prime powers of its reduced winding requirement.
+    frames = ((36, 74, (37,)), (72, 584, (73,)), (144, 1001, (7, 11, 13)))
+    sources = (-10**80, -30031, -1001, -1, 0, 1, 236, 326,
+               576, 584, 1001, 1332, 2920, 30030, 10**80)
+    admitted = {route: set() for route in ("local", "pooled", "primary")}
+    cases = 0
+    for signs in product((1, -1), repeat=3):
+        local = [(36, 36 + signs[0]), (72, 72 + signs[1]), (144, 144 + signs[2], 77)]
+        pool = tuple(dict.fromkeys(mod for frame in local for mod in frame))
+        for route, schedules in (("local", local), ("pooled", [pool] * 3),
+                                 ("primary", [(*pool, *LANES)] * 3)):
+            can_read_all = True
+            for (period, target, factors), moduli in zip(frames, schedules):
+                assert prod(factors) == target // gcd(period, target)
+                joint = lcm(*moduli)
+                sufficient = joint % target == 0
+                if not sufficient:
+                    # 0 and joint form a signed-domain collision for this route.
+                    assert all(joint % mod == 0 for mod in moduli)
+                    assert joint % target != 0 % target
+                    can_read_all = False
+                for x in sources:
+                    shell = x % period
+                    sisters = [(mod, x % mod) for mod in moduli if mod != period]
+                    winding = read_winding(period, shell, sisters, factors)
+                    assert (winding is not None) == sufficient
+                    if sufficient:
+                        assert project(shell, winding, target, period=period) == x % target
+                    cases += 1
+            if can_read_all:
+                admitted[route].add(signs)
+    assert admitted["local"] == admitted["pooled"] == {(1, 1, -1)}
+    assert admitted["primary"] == {(1, 1, -1), (1, 1, 1)}
+    phases = (0, 236, 326, 576, 584)
+    assert [(x % 11, x % 13) for x in phases] == [(0, 0), (5, 2), (7, 1), (4, 4), (1, 12)]
+    roots = tuple(x for x in range(143) if x*x % 143 == 1)
+    assert roots == (1, 12, 131, 142)
+    assert min((x - 576) % 143 for x in roots) == 8
+    print(f"{cases} signed star-frame queries: local and pooled admit (++-); primary also admits (+++).")
+
+
+def check_flow_readout():
+    """Replay consecutive observations of wx[4][4][4] within each N=32 fixture."""
+    fixture = Path(__file__).with_name("fixtures") / "n32_x_vorticity.csv"
+    flows = {"Taylor-Green": [], "ABC": []}
+    with fixture.open(newline="", encoding="ascii") as stream:
+        for row in csv.DictReader(stream):
+            samples = flows[row["flow"]]
+            assert int(row["step"]) == len(samples)
+            lanes = tuple(int(row[f"r{p}"]) for p in LANES)
+            oracle = int(row["wx_int"])
+            assert all(residue == oracle % p for p, residue in zip(LANES, lanes))
+            samples.append((lanes, oracle))
+
+    matches = []
+    transitions = 0
+    for flow, samples in flows.items():
+        assert len(samples) == 10
+        for step, ((prev, x), (curr, y)) in enumerate(zip(samples, samples[1:])):
+            delta = [(p, (b*b - a*a) % p) for p, a, b in zip(LANES, prev, curr)]
+            shell = combine_coprime(delta[-2:])  # squared change modulo 11 * 13
+            winding = read_winding(143, shell, delta[:4], LANES[:4])
+            assert winding == ((y*y - x*x) // 143) % 210
+            assert project(shell, winding, M, period=143) == (y*y - x*x) % M
+            for root in (1, 12, 131, 142):
+                shared_lanes = zip(LANES[-2:], prev[-2:], curr[-2:])
+                if all((root * a - b) % p == 0 for p, a, b in shared_lanes):
+                    assert shell == 0
+                    matches.append((flow, step, root, winding))
+            transitions += 1
+    assert matches == [("ABC", 4, 12, 165), ("ABC", 8, 131, 87)]
+    print(f"{transitions} N=32 pointwise transitions: ABC 4->5 and 8->9 match roots 12 and 131 mod 143.")
 
 
 def main():
@@ -107,6 +214,8 @@ def main():
     assert all((x % 6, x % 10) != (0, 1) for x in range(30))
     print("77/143 pullback: 1001 compatible pairs; shared increment preserves every pair.")
     print("One-lane increment and incompatible 6/10 assignments rejected.")
+    check_star_frames()
+    check_flow_readout()
 
 
 if __name__ == "__main__":
