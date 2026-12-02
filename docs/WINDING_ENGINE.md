@@ -65,6 +65,26 @@ The selected compatible tuples form a compact Hausdorff space with clopen finite
 
 The [order-34 integration](reviews/order34-native-transduction.md) feeds a same-source reading at 60061 through signed StarLift and the fifth operator into the translated endpoint. It includes the analytic error budget, the producer boundary and an independent parity/mod-17 oracle.
 
+## Which star orientations do the targets require?
+
+Take local shell readings modulo 36, 72 and 144 from one signed integer. Give each shell one adjacent sister, either its successor (+) or its predecessor (−). Give the last frame an additional reading modulo 77. The destinations and the observations available to each destination determine the signs. The six-prime primary stays configured throughout.
+
+| Shell | Target | Required winding period | Local observations that suffice | Collision if the sign flips |
+|---|---|---|---|---|
+| 36 | 74 | 37 | 36, 37 | 0 and 1,260 agree modulo 36 and 35, but differ by 2 modulo 74. |
+| 72 | 584 | 73 | 72, 73 | 0 and 5,112 agree modulo 72 and 71, but differ by 440 modulo 584. |
+| 144 | 1,001 | 1,001 | 144, 143, 77 | 0 and 1,607,760 agree modulo 144, 145 and 77, but differ by 154 modulo 1,001. |
+
+For a given route let $P$ be the LCM of its observation moduli. Sources with the same observations differ by multiples of $P$. An all-signed target $b$ is readable exactly when $b$ divides $P$. Otherwise 0 and $P$ witness the failure. With local observations, or with all three frames pooled, **(+, +, −)** is the only choice that supplies all three targets. The first two targets require 37 and 73. Without the primary, only 143 supplies the factor 13 for the last target. If the pooled reader can also query the primary, **(+, +, +)** works too, since the primary already supplies 7, 11 and 13. [Coupled-anchor proof](../formal/universal/CoupledAnchors.lean) · [Signed fifth-operator proof](../formal/universal/WindingEngine.lean)
+
+Run `python3 -I tools/check_winding_engine.py` from the repository root. The replay exercises all eight sign choices, three routing rules and three targets on 15 signed sources (1,080 cases). It derives the needed components of the winding from sister readings. The source integer supplies the independent expected result. The Venus phase boundaries 0, 236, 326, 576 and 584 give the (11, 13) readings (0, 0), (5, 2), (7, 1), (4, 4) and (1, 12). The closing addition of 8 takes residue 4 to 12 modulo 143, where $12^2=1\pmod{143}$. [Executable controls](../tools/check_winding_engine.py)
+
+### A pointwise flow readout
+
+The same command reads 20 samples of the integer $x$-vorticity component at grid point (4, 4, 4), ten each from the N=32 Taylor–Green and ABC runs. The fixture retains the reported six lanes, signed oracle and step from each run's Test 5 table. For consecutive samples $x,y$ of the same flow, the decoder forms $y^2-x^2$ lane by lane. The 11 and 13 lanes give its shell modulo 143. The remaining four give its winding modulo 210. The signed columns independently check both that winding class and the result modulo 30,030. [Fixture](../tools/fixtures/n32_x_vorticity.csv) · [Pinned solver log](https://github.com/Skyelabz210/NS-Regularity/blob/5662881315eb72adc4595ae34015a14acac94181/fp2_nttns/NS_FULL_TEST_OUTPUT.txt#L458-L482)
+
+Across 18 transitions, exactly two satisfy $y=ux\pmod{143}$ for some $u$ with $u^2=1\pmod{143}$. Both occur in the ABC trace. At steps 4→5 the multiplier is 12 and the squared-change winding is 165 modulo 210. At steps 8→9 they are 131 and 87. A zero squared change modulo 143 therefore coexists with a nonzero squared change in each recorded example. This readout measures one component at one grid point. Controlling continuum vortex stretching would require an estimate over space and scales. [ABC source rows](https://github.com/Skyelabz210/NS-Regularity/blob/5662881315eb72adc4595ae34015a14acac94181/fp2_nttns/NS_FULL_TEST_OUTPUT.txt#L625-L647)
+
 ## Proof locations and replay
 
 | Question | Source of record |
