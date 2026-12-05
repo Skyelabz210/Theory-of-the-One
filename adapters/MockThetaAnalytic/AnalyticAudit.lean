@@ -39,6 +39,7 @@ import FOROrder34
 import FOROrder24
 import FOREvenRoot
 import FORWatsonMultiplicity
+import FORWatsonCharTwo
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -429,6 +430,14 @@ example : (watsonCongruenceDifference 21 (X : (ZMod 121)[X])).rootMultiplicity (
   ⟨watson_rootMultiplicity_one_of_nonzero_slope (by decide : Odd 21) (by decide),
     watson_rootMultiplicity_two_of_cast_eq_neg_one (by decide : Odd 241) (by decide) (by decide) (by decide)⟩
 
+-- Characteristic two at odd half-periods: (X^k+1)² divides and the root −1 is exactly double.
+-- The formula for p > 3 is not asserted here; k = 1 and k = 21 are odd controls.
+example : (watsonCongruenceDifference 1 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 2 ∧
+    (watsonCongruenceDifference 21 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 2 ∧
+    (X^21+1 : (ZMod 2)[X])^2 ∣ watsonCongruenceDifference 21 (X : (ZMod 2)[X]) :=
+  ⟨watson_rootMultiplicity_char_two_of_odd (by decide), watson_rootMultiplicity_char_two_of_odd (by decide),
+    watson_char_two_sq_dvd (by decide)⟩
+
 end
 
 -- In the X^12+1 quotient an eighth root gives three denominator blocks.
@@ -470,7 +479,7 @@ run_cmd do
       `ShadowReconstruction, `ShadowPeriod, `GaussianEndpoint, `ShadowEndpoint,
       `ShadowEndpointValue24, `FORPsiRadial, `FOROrder24, `FORWatsonTerms, `FKTYReflection,
       `FORFiniteTransform, `FORWatsonBoundary, `FORWatsonQuotient, `FOREvenRoot, `FORWatsonCongruence,
-      `FORWatsonMultiplicity]
+      `FORWatsonMultiplicity, `FORWatsonCharTwo]
   let mut audited := #[]
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
@@ -747,6 +756,9 @@ run_cmd do
       ``MockThetaAnalytic.watson_rootMultiplicity_at_neg_one_of_odd,
       ``MockThetaAnalytic.watson_rootMultiplicity_at_neg_one_of_even,
       ``MockThetaAnalytic.watson_rootMultiplicity_at_neg_one,
+      ``MockThetaAnalytic.watson_char_two_factor, ``MockThetaAnalytic.watson_char_two_sq_dvd,
+      ``MockThetaAnalytic.watsonCharTwoCofactor_eval,
+      ``MockThetaAnalytic.watson_rootMultiplicity_char_two_of_odd,
       ``MockThetaAnalytic.radialF_compensated_tendsto_boundary_of_half_power,
       ``MockThetaAnalytic.radialF_compensated_tendsto_watson,
       ``MockThetaAnalytic.coupled_phase_fiber_constant_iff, ``MockThetaAnalytic.order22_shadow_anchor,

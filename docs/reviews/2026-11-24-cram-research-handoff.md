@@ -89,6 +89,8 @@ Start from the verified disk series for seventh-order ℱ₀. Identify the publi
 
 **Scoped local result.** Lean covers the exact characteristics-2-and-3 classification for half-orders 1 through 5; independent executable checks extend through 15. Any all-half-order extension remains separate.
 
+**Update, 5 December 2026.** Lean now proves multiplicity exactly 2 in characteristic 2 for every odd half-order, with \((X^k+1)^2\mid\Delta_k\). The existing odd-prime theorems already cover every characteristic-3 case except odd \(k\equiv2\pmod3\). Exact replay through \(k=600\) supports \(2^{v_2(k)+1}\) for even \(k\) in characteristic 2. For the remaining characteristic-3 class it supports 4 when \(k\equiv17\pmod{18}\) and 3 otherwise. That class reduces to two closed Taylor-coefficient identities. [Results, reduction and next proofs](2026-12-05-watson-exceptional-characteristics.md)
+
 Compute Taylor coefficients at −1 in characteristics 2 and 3 for the cleared Watson polynomial. Retain the k=5 characteristic-3 witness and handle identically zero reductions explicitly. Deliver a proved classification on a stated range or an exact counterexample to a proposed formula. [Current multiplicity theorem and controls](2026-11-22-cram-even-roots.md)
 
 ### Characterize Watson lifts modulo powers of eleven
