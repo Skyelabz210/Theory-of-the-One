@@ -165,7 +165,7 @@
     },
     {
       "id": "FL-THETA-TRANSFER",
-      "priority": 9,
+      "priority": 10,
       "state": "ready",
       "depends_on": [
         "FL-THETA-LIFT"
@@ -175,8 +175,20 @@
         "No rounding, no auxiliary floating arithmetic, no hidden scalar winding or Garner",
         "Keep authentic producer-linked numerator and denominator data; on nonunit reject or move to a proved nonunit-safe readout",
         "Test path against independent exact rational early states and certified interval checks later; use interval bounds only for verification, not as rounded state",
-        "Report loss of capacity, denominator growth, packet cost and source-tag removal control separately; no Navier–Stokes generalization"
+        "Report loss of capacity, denominator growth, packet cost and source-tag removal control separately; no Navier–Stokes generalization",
+        "Use FL-DRESDEN-CARRIER as a no-reconstruction baseline for local denominator cancellation: independently generate authentic p-power source readings and preserve the remaining denominator factors; compare with direct prime-power projections and measure the cost."
       ]
+    },
+    {
+      "id": "FL-DRESDEN-CARRIER",
+      "priority": 9,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-LIFT"
+      ],
+      "outcome": "Transferred the Dresden quotient-of-gap readout to the joint mod-2/mod-3 pressure channel and checked exact fractional denominator deficits without boundary numerator reconstruction.",
+      "evidence": "dresden-carrier/README.md",
+      "acceptance_scope": "Original Dresden theorem source inspected; cross-domain specialization classical, exact replay only. No full-trajectory claim."
     }
   ],
   "stopping": [
