@@ -1,0 +1,29 @@
+# CRAM research cycle
+
+Reproducible findings and scoped counterexamples for Theory of the One. This directory is the repository record. The working queue is separate. A hypothesis starts a cycle; observations can change its direction.
+
+| Markers | Status | Evidence or next gate |
+|---|---|---|
+| A01, A02 | Lean verified | [Infinite completion, xi action and projected mod-11 shadow](a01-a02/README.md). The full audit finished and matched the prior declaration and axiom receipt; [final comparison](a03-f01/a01-a02-cache-audit.txt). Modular transformation, harmonicity and all-cusp growth have distinct scopes. |
+| A03, F01 | Lean verified | [Compensated limits at -1 and i; exact fiber criterion and signed mod-4 decoder](a03-f01/README.md). Raw radial divergence is a classical contrast, not the checked endpoint value. |
+| A04 | Lean transport verified; two distinct error receipts | [Reflected order-34 → order-10 audit](a04/README.md). D=4267 has a Lean tail bound plus Arb finite enclosure; D=1617 has a reproduced Arb certificate but no Lean tail proof here. |
+| C01, C02 | Lean verified | [Size-six crank bijection and rank holes 4 and 7](c01-c02-p01/README.md), with a nonflat control and singleton convention. |
+| P01 | Partial Lean; exact replay | [Pentagonal bridge](c01-c02-p01/PROOF.md). Signed offsets, Franklin sign reversal and uniqueness of the recurrence verified under its coefficient identity. Unconditional connection to literal partitions still open; exact control through degree 120. |
+| P02, P03 | Lean verified | [Literal partition counts via division-free lane products and recovery with an LCM window](p02-p03/README.md). First crossings are p(39)=31,185 for L=30,030 and p(58)=715,220 for L=660,660. Euler recurrence replay is finite; all-degree identification remains in P01. |
+| M01, M03 | Lean verified | [All 17 last-letter degree cutoffs and the formal reciprocal of (1+q^j)^2](m01-m03/README.md). 714 coefficients, 187 edges and seven-ring controls. Finite coefficient cutoffs do not certify an analytic tail. |
+| M02, M04 | Lean verified | [Finite weighted root packets and signed reconstruction windows](m02-m04/README.md). 3,400 exact packet values, all 17 APIs, and width-equality alias controls. Independent bounds cover 708/714 sampled coefficients on S6 and all 714 with the two sisters. |
+| A05 | Lean verified | [Exact finite shadow-polynomial reconstruction](a05/README.md). Complete signed packets reproduce the existing finite FKTY consumer input. Exact support, sign and weight controls; not an infinite-tail result. |
+| F05 | Lean detection theorem; classical correction criterion | [Clean-check single-lane detection](f05/README.md). Pinned Lean checks the exact signed window and collision examples; 4,204,200 replacements replayed. Full-window minimum checker 17 for detection; 149 for correction by classical proof and exact replay. |
+| Dirichlet-34 | Lean routing and moments; classical L-values | [Quadratic coefficient fixture](dirichlet-34/README.md). Same order-34 readout, mod-17 primitive vs mod-34 induced character: both L(0)=0, but L(−1)=−4 vs +4. Exact replay across one combined signed period. |
+| Winding Engine | Draft manuscript insertion | [Zeta as a transport test](../../../docs/WINDING_ENGINE.md#zeta-as-a-test-of-exact-residue-transport). Exact order-34 routing is separated from meromorphic continuation and zero claims; links the independent weighted test. |
+| N02 | Bounded checkpoint queued; end-to-end marker open | First match the existing finite enclosure using the same signed observable and missing/misbound-source controls. This is not closure: the full chain must show exact partition/crank readings produce the signed shadow consumed by the named analytic result, via C05 or a verified equivalent. |
+| C03 | Exact obstruction | At size six, nontrivial mod-11 crank characters all vanish; the weighted sums do not determine the seventh-order coefficient there. This does not rule out an additional independent reading. |
+| C05 | Classical identity and bounded replay; Lean bridge open | [Signed crank, Euler-square kernel, degree-one correction and finite Lean controls](a01-a02/C05.md). [Lean differentiation of the bilateral series](a04/CrankDerivative.lean) now checks the derivative step under explicit hypotheses; the quintuple product and all-degree ordinary crank identification still need proofs. |
+| F02, R01 | Exact controls | For compatible base M and anchor A, K is identified modulo A/gcd(M,A). Root evaluations with common exponent L do not distinguish polynomials differing by a multiple of q^L−1. Each claim needs its own observation contract. |
+| F03, F04, F06, P04, C04, R02, N01 | Queued | Windows, provenance, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
+
+## Submission contract
+
+Each checkpoint records a marker, pinned revision, exact statement, signed/source assumptions, proof or counterexample, toolchain and reproducible checks, plus the next unresolved boundary. A passing finite replay is not an analytic limit. A source-bound operation is not authenticated by congruence alone. A classical result and a Lean declaration are identified separately. A focused reviewer should be able to reproduce the claim from a clean checkout. No novelty or priority is inferred merely from an unlocated reference.
+
+Use a review branch and draft pull request for verified material; do not change main or hosted CI as part of this cycle.

@@ -1,0 +1,25 @@
+import MockCompletion
+
+open MockThetaAnalytic
+set_option pp.fullNames true
+
+#print MockThetaAnalytic.mockCompletion
+#print MockThetaAnalytic.normalizedF
+#print MockThetaAnalytic.nonholomorphicPart
+#check MockThetaAnalytic.summable_radialFTerm
+#check MockThetaAnalytic.hasSum_radialF
+#check MockThetaAnalytic.differentiableAt_normalizedF
+#check MockThetaAnalytic.summable_nonholomorphicModes
+#check MockThetaAnalytic.hasFDerivAt_nonholomorphicPart
+#check MockThetaAnalytic.differentiableAt_mockCompletion
+#check MockThetaAnalytic.xiHalf_mockCompletion
+#check MockThetaAnalytic.xiHalf_project11_mockCompletion
+#check MockThetaAnalytic.shadowDegreeBin_identically_zero_iff
+#check MockThetaAnalytic.xiHalf_project11_mockCompletion_eq_zero_iff
+#print axioms MockThetaAnalytic.differentiableAt_normalizedF
+#print axioms MockThetaAnalytic.hasFDerivAt_nonholomorphicPart
+#print axioms MockThetaAnalytic.differentiableAt_mockCompletion
+#print axioms MockThetaAnalytic.xiHalf_mockCompletion
+#print axioms MockThetaAnalytic.xiHalf_project11_mockCompletion
+#print axioms MockThetaAnalytic.shadowDegreeBin_identically_zero_iff
+#print axioms MockThetaAnalytic.xiHalf_project11_mockCompletion_eq_zero_iff
