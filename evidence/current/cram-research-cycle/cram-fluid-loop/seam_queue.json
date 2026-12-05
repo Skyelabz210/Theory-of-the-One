@@ -232,7 +232,7 @@
     {
       "id": "FL-THETA-FLUX",
       "priority": 13,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-THETA-ELEVEN"
       ],
@@ -242,6 +242,24 @@
         "Show how the contrast evolves across the next pole, or construct a same-joint-observation pair that separates on a later step",
         "Any online candidate-prime detector must state its observed composite support and verify actual pressure after momentum cancellation; no inference beyond fixed observations",
         "Do not use rounding, full rational reconstruction during evolution, or extrapolate to other meshes or continuum"
+      ],
+      "outcome": "Two minimal predictive source contrasts cross the named step-7 pole; fresh deeper information is still necessary on the later step-17 crossing for this observation family.",
+      "evidence": "flux-lookahead/README.md",
+      "acceptance_scope": "Classical step-6 producer and independent exact replay, fixed-row later-pole boundary, no recurrent chart or claim for other meshes."
+    },
+    {
+      "id": "FL-THETA-RECURRENT",
+      "priority": 14,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-FLUX"
+      ],
+      "question": "Can a predictive pressure coordinate be advanced across repeated 11-adic poles without wider source reads each time?",
+      "gates": [
+        "Require a source-bound recurrence and test it against the step-6 pair whose full one-extra-digit state agrees but whose step-18 readout differs",
+        "Prove the admitted family and compare the observability rank/precision of the proposed recurrent state with prefetching extra digits; do not call a prefetch its own source",
+        "Preserve no-rounding operation and independent nested-width controls; log further capacity or terminal guards",
+        "No general continuum claims"
       ]
     }
   ],
