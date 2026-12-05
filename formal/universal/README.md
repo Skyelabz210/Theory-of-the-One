@@ -16,6 +16,23 @@ lists the transitive axioms of every theorem.
 · [Execution receipt](../../evidence/current/profinite-mock-theta/execution.json)
 · [Proof audit](../../evidence/current/profinite-mock-theta/verification.json)
 
+### Dresden carrier proofs
+
+For signed days `x = r + 65*k`, subtract the chart's day sign from the
+source's day sign in `Fin 20`, using a common epoch. The four theorems in
+[DresdenLifts.lean](DresdenLifts.lean) specialize
+`UniversalLift.phase_difference`. Their respective gaps 0, 5, 10 and 15
+are equivalent to `k % 4` being 0, 1, 2 and 3. The executable `carrier?`
+accepts only the two signs and returns `none` for incompatible pairs.
+
+The labels F25 (Eb/Ben), F26 (Caban/Etznab), F27 (Ik/Akbal) and F28
+(Manik/Lamat) follow the [published day-sign transcription](https://repository.si.edu/server/api/core/bitstreams/e0d663b1-4b1d-4041-b8e9-f042d86946dc/content#page=45).
+The source relation is a mathematical premise. The named equivalences do
+not establish historical intent or recover a count of complete 260-day turns.
+
+From `formal/universal`, run `lake build DresdenLifts` to compile the four
+proofs and their dependencies. The full package audit also checks their axioms.
+
 From the repository root, run the complete verification:
 
 ```sh
@@ -60,6 +77,7 @@ rank/crank specialization at eleven against cyclotomic calculations.
 |---|---:|
 | ExactObservation | 9 |
 | UniversalLift | 15 |
+| [DresdenLifts](DresdenLifts.lean) | 7 |
 | RingReadout | 16 |
 | IntegerSpecialization | 28 |
 | CostedReadout | 7 |
@@ -70,6 +88,7 @@ rank/crank specialization at eleven against cyclotomic calculations.
 | StarLift | 13 |
 | ResidueSeries | 29 |
 | ProfiniteObservations | 21 |
+| WindingEngine | 8 |
 | CoefficientObservations | 4 |
 | MockTheta | 24 |
 | MockThetaPhi | 11 |
@@ -84,7 +103,7 @@ rank/crank specialization at eleven against cyclotomic calculations.
 | [CrankCharacter11](CrankCharacter11.lean) | 10 |
 | [MockThetaShadow](MockThetaShadow.lean) | 18 |
 | [QuantumRadial](QuantumRadial.lean) | 20 |
-| **Total** | **367** |
+| **Total** | **382** |
 
 The original compiler receipt and log are retained in `../../evidence/historical/formal/`. Read the root architecture contract before interpreting proof variables as runtime state.
 
