@@ -11,7 +11,7 @@ For gᵢ=Jᵢ²/[2(B+dᵢ)], the grouped update becomes
     h' = [h+(I+S⁻¹)J]/2 + (I−S⁻¹)g
     J' = [−J+S²h]/2 + (S−S⁻¹)g.
 
-Indeed Δ=S+S⁻¹−2I acts as −3I on zero-sum vectors. Also (S−S⁻¹)(S−I)=S²−2S+I=3S² there, and (S−I)(I−S⁻¹)=Δ. Substitute in the original streaming recurrence; applying S−I to h' gives exactly d'. Both sums stay zero.
+Indeed Δ=S+S⁻¹−2I acts as −3I on zero-sum vectors. Also (S−S⁻¹)(S−I)=2S²−S−I=3S² there, and (S−I)(I−S⁻¹)=Δ. Substitute in the original streaming recurrence; applying S−I to h' gives exactly d'. Both sums stay zero.
 
 Modulo 3 the pair of triples evolves in the following cycle:
 
