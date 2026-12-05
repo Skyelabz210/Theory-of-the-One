@@ -29,6 +29,8 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 
 | Nonlinear fluid collision | Classical identity and residue-native replay | [Homogeneous and normalized sister collision](cram-fluid-nonlinear/README.md). Exact nonlinear operator, certified readouts, and a fixed-primary collapse control. |
 
+| Fluid reciprocal Option 2 | Classical certificate and exact replay | [Fixed-divisor rounding with bounded parking](cram-fluid-reciprocal/README.md). A held-out check and 256-step conservative D1Q3 control; no claim of D3Q19 transfer. |
+
 ## Submission contract
 
 Each checkpoint records a marker, pinned revision, exact statement, signed/source assumptions, proof or counterexample, toolchain and reproducible checks, plus the next unresolved boundary. A passing finite replay is not an analytic limit. A source-bound operation is not authenticated by congruence alone. A classical result and a Lean declaration are identified separately. A focused reviewer should be able to reproduce the claim from a clean checkout. No novelty or priority is inferred merely from an unlocated reference.
