@@ -7,10 +7,13 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 | A01, A02 | Lean verified | [Infinite completion, xi action and projected mod-11 shadow](a01-a02/README.md). The full audit finished and matched the prior declaration and axiom receipt; [final comparison](a03-f01/a01-a02-cache-audit.txt). Modular transformation, harmonicity and all-cusp growth have distinct scopes. |
 | A03, F01 | Lean verified | [Compensated limits at -1 and i; exact fiber criterion and signed mod-4 decoder](a03-f01/README.md). Raw radial divergence is a classical contrast, not the checked endpoint value. |
 | A04 | Lean transport verified; two distinct error receipts | [Reflected order-34 → order-10 audit](a04/README.md). D=4267 has a Lean tail bound plus Arb finite enclosure; D=1617 has a reproduced Arb certificate but no Lean tail proof here. |
+| C01, C02 | Lean verified | [Size-six crank bijection and rank holes 4 and 7](c01-c02-p01/README.md), with a nonflat control and singleton convention. |
+| P01 | Partial Lean; exact replay | [Pentagonal bridge](c01-c02-p01/PROOF.md). Signed offsets, Franklin sign reversal and uniqueness of the recurrence verified under its coefficient identity. Unconditional connection to literal partitions still open; exact control through degree 120. |
+| P02, P03 | In progress | Lane-native product computation and bounded reconstruction. |
 | C03 | Exact obstruction | At size six, nontrivial mod-11 crank characters all vanish; the weighted sums do not determine the seventh-order coefficient there. This does not rule out an additional independent reading. |
 | C05 | Classical identity and bounded replay; Lean bridge open | [Signed crank, Euler-square kernel, degree-one correction and finite Lean controls](a01-a02/C05.md). [Lean differentiation of the bilateral series](a04/CrankDerivative.lean) now checks the derivative step under explicit hypotheses; the quintuple product and all-degree ordinary crank identification still need proofs. |
 | F02, R01 | Exact controls | For compatible base M and anchor A, K is identified modulo A/gcd(M,A). Root evaluations with common exponent L do not distinguish polynomials differing by a multiple of q^L−1. Each claim needs its own observation contract. |
-| F03–F06, P01–P04, M01–M04, A05, C01–C02, C04, R02, N01–N02 | Queued | Windows, provenance, corruption, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
+| F03–F06, P04, M01–M04, A05, C04, R02, N01–N02 | Queued | Windows, provenance, corruption, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
 
 ## Submission contract
 
