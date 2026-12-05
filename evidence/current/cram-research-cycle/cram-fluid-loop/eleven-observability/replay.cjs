@@ -154,3 +154,15 @@ const yes=ref(two),no=ref(one);
 assert(yes.flat().some(([,d])=>d%5n===0n));assert(no.flat().every(([,d])=>d%5n!==0n));
 assert.deepEqual(yes.reduce((s,c)=>plus(s,c[0]),R(0n)),no.reduce((s,c)=>plus(s,c[0]),R(0n)));
 console.log("same-frame denominator-discovery alias: new prime 5 only in second output");
+
+const grid=oracle.slice();while(grid.length<7)grid.push(ref(grid.at(-1)));
+let gg=0;
+for(const u of grid){
+ const a=u.map(([d])=>plus(R(10000n),d)[0]);
+ for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+  const delta=abs(a[i]-a[j]);assert(delta>0n);
+  // Oracle control for any independently authenticated projection at |delta|.
+  assert.equal(gcd(m(a[i],delta),delta),1n);gg++;
+ }
+}
+console.log("pairwise reduced-density-numerator difference gcd controls through step six:",gg);
