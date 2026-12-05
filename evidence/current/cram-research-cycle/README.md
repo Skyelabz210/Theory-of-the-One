@@ -10,11 +10,12 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 | C01, C02 | Lean verified | [Size-six crank bijection and rank holes 4 and 7](c01-c02-p01/README.md), with a nonflat control and singleton convention. |
 | P01 | Partial Lean; exact replay | [Pentagonal bridge](c01-c02-p01/PROOF.md). Signed offsets, Franklin sign reversal and uniqueness of the recurrence verified under its coefficient identity. Unconditional connection to literal partitions still open; exact control through degree 120. |
 | P02, P03 | Lean verified | [Literal partition counts via division-free lane products and recovery with an LCM window](p02-p03/README.md). First crossings are p(39)=31,185 for L=30,030 and p(58)=715,220 for L=660,660. Euler recurrence replay is finite; all-degree identification remains in P01. |
-| M01, M03 | In progress | Original-series coefficient cutoffs and reciprocal in residue rings. |
+| M01, M03 | Lean verified | [All 17 last-letter degree cutoffs and the formal reciprocal of (1+q^j)^2](m01-m03/README.md). 714 coefficients, 187 edges and seven-ring controls. Finite coefficient cutoffs do not certify an analytic tail. |
+| M02, M04 | In progress | Finite weighted root packets and signed reconstruction windows. |
 | C03 | Exact obstruction | At size six, nontrivial mod-11 crank characters all vanish; the weighted sums do not determine the seventh-order coefficient there. This does not rule out an additional independent reading. |
 | C05 | Classical identity and bounded replay; Lean bridge open | [Signed crank, Euler-square kernel, degree-one correction and finite Lean controls](a01-a02/C05.md). [Lean differentiation of the bilateral series](a04/CrankDerivative.lean) now checks the derivative step under explicit hypotheses; the quintuple product and all-degree ordinary crank identification still need proofs. |
 | F02, R01 | Exact controls | For compatible base M and anchor A, K is identified modulo A/gcd(M,A). Root evaluations with common exponent L do not distinguish polynomials differing by a multiple of q^L−1. Each claim needs its own observation contract. |
-| F03–F06, P04, M02, M04, A05, C04, R02, N01–N02 | Queued | Windows, provenance, corruption, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
+| F03–F06, P04, A05, C04, R02, N01–N02 | Queued | Windows, provenance, corruption, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
 
 ## Submission contract
 
