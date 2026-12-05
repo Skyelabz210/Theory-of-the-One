@@ -28,6 +28,15 @@ $ lean -o UniversalLift.olean UniversalLift.lean
 'KElimination.UniversalLift.target_projection' does not depend on any axioms
 'KElimination.UniversalLift.direct_target_query' does not depend on any axioms
 
+$ lean -o DresdenLifts.olean DresdenLifts.lean
+'KElimination.DresdenLifts.gap_correct' depends on axioms: [propext, Quot.sound]
+'KElimination.DresdenLifts.carrier_correct' depends on axioms: [propext, Quot.sound]
+'KElimination.DresdenLifts.f25_eb_ben' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.DresdenLifts.f26_caban_etznab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.DresdenLifts.f27_ik_akbal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.DresdenLifts.f28_manik_lamat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.DresdenLifts.transcribed_pairs' depends on axioms: [propext, Quot.sound]
+
 $ lean -o RingReadout.olean RingReadout.lean
 'KElimination.RingReadout.Observation.map_zero' depends on axioms: [propext]
 'KElimination.RingReadout.Observation.map_sub' does not depend on any axioms
@@ -241,6 +250,16 @@ $ lean -o ProfiniteObservations.olean ProfiniteObservations.lean
 'KElimination.ProfiniteObservations.combined_target_recoverable_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
+$ lean -o WindingEngine.olean WindingEngine.lean
+'KElimination.WindingEngine.star_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.star_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_lane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_signature_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_from_sister' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.scaled_sister_resolution' depends on axioms: [propext, Quot.sound]
+'KElimination.WindingEngine.selected_target_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.phase_lock_updates_iff' depends on axioms: [propext]
 
 $ lean -o CoefficientObservations.olean CoefficientObservations.lean
 'KElimination.CoefficientObservations.coefficientCylinder_observable' does not depend on any axioms

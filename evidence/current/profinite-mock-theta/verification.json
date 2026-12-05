@@ -5,10 +5,11 @@
   "fresh_temporary_build": true,
   "project_olean_reused": false,
   "imports": "Pinned Lean bundled Std; no Mathlib dependency",
-  "theorem_declarations": 367,
+  "theorem_declarations": 382,
   "module_theorem_counts": {
     "ExactObservation": 9,
     "UniversalLift": 15,
+    "DresdenLifts": 7,
     "RingReadout": 16,
     "IntegerSpecialization": 28,
     "CostedReadout": 7,
@@ -19,6 +20,7 @@
     "StarLift": 13,
     "ResidueSeries": 29,
     "ProfiniteObservations": 21,
+    "WindingEngine": 8,
     "CoefficientObservations": 4,
     "MockTheta": 24,
     "MockThetaPhi": 11,
@@ -174,6 +176,66 @@
         {
           "name": "KElimination.UniversalLift.direct_target_query",
           "axioms": []
+        }
+      ]
+    },
+    {
+      "file": "DresdenLifts.lean",
+      "sha256": "11601809a76d1337480ce6a5bcd4afd28ad44122b8f8b7350800b090c32056ec",
+      "theorem_count": 7,
+      "theorems": [
+        {
+          "name": "KElimination.DresdenLifts.gap_correct",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.carrier_correct",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f25_eb_ben",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f26_caban_etznab",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f27_ik_akbal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f28_manik_lamat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.transcribed_pairs",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
         }
       ]
     },
@@ -1289,6 +1351,74 @@
             "propext",
             "Classical.choice",
             "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "WindingEngine.lean",
+      "sha256": "c61e7092fbed5be8393e8a53f94dc53053435087bc21f49645e38d21d33bccd0",
+      "theorem_count": 8,
+      "theorems": [
+        {
+          "name": "KElimination.WindingEngine.star_inverse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.star_winding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.transduction_lane_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.transduction_signature_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.transduction_from_sister",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.scaled_sister_resolution",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.selected_target_accessible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.phase_lock_updates_iff",
+          "axioms": [
+            "propext"
           ]
         }
       ]
@@ -2776,7 +2906,7 @@
     },
     {
       "file": "UniversalKElimination.lean",
-      "sha256": "76a59fe7603fd21dbe388991c549a603d5aa3ecffb917d66ffd515e54144d5be",
+      "sha256": "868c661b696b9b2bfdbdfa9b57c652068f6d302329bf2b2f7d34a63f312c4aed",
       "theorem_count": 0,
       "theorems": []
     }
