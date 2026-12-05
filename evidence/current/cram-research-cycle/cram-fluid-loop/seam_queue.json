@@ -81,7 +81,7 @@
     {
       "id": "FL-SYMMETRY",
       "priority": 5,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-REFINE",
         "FL-GATES",
@@ -92,6 +92,24 @@
         "Exact group masses and positivity",
         "Matched physical time against exact heat across dual scales",
         "Reject persistent residual or identify precise next obstruction"
+      ],
+      "outcome": "finding",
+      "evidence": "grouped-shear/README.md",
+      "review_scope": "Independent coordinator verified all-time linear shear estimate and a residue-produced parking readout; period-three survivor retained."
+    },
+    {
+      "id": "FL-PRESSURE",
+      "priority": 6,
+      "state": "ready",
+      "depends_on": [
+        "FL-SYMMETRY"
+      ],
+      "question": "Can synchronized conservative packing of the x-moving groups recover pressure response along an evolving pure-pressure trajectory without transverse leakage?",
+      "gates": [
+        "Use exact rational x-group baseline",
+        "Check early response and matched-time curves at two resolutions",
+        "Reject unproved transfer or shared-quantizer oracle",
+        "Independent replay and explicit capacity/positivity guards"
       ]
     }
   ],
