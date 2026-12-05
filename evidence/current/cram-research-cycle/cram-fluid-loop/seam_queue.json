@@ -214,7 +214,7 @@
     {
       "id": "FL-THETA-ELEVEN",
       "priority": 12,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-THETA-ODD"
       ],
@@ -224,6 +224,24 @@
         "Compare canonical and homogeneous controls; certify a recurrent chart or provide a minimal same-observation pair with distinct target readings",
         "Use authentic declared observations and no rounding or full rational reconstruction during evolution; retain prior alias limit",
         "Keep extensions to wider meshes and full Navier–Stokes out of scope"
+      ],
+      "outcome": "Direct prime-11 chart has a sharp missing-digit bound; pressure-contrast counts distinguish the two observed poles.",
+      "evidence": "eleven-observability/README.md",
+      "acceptance_scope": "Proof and exact replays on named pole neighborhoods, no fixed 11-adic chart or claim about all positive three-plane states or long-time full rational recovery."
+    },
+    {
+      "id": "FL-THETA-FLUX",
+      "priority": 13,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-ELEVEN"
+      ],
+      "question": "Can a pressure-contrast state carry the independent missing base-11 digits to the next collision, without reacquiring them from a scalar source?",
+      "gates": [
+        "Require an authentic producer for the one and two pressure contrasts exposed by the observation-kernel proof",
+        "Show how the contrast evolves across the next pole, or construct a same-joint-observation pair that separates on a later step",
+        "Any online candidate-prime detector must state its observed composite support and verify actual pressure after momentum cancellation; no inference beyond fixed observations",
+        "Do not use rounding, full rational reconstruction during evolution, or extrapolate to other meshes or continuum"
       ]
     }
   ],
