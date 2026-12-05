@@ -12,11 +12,12 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 | P02, P03 | Lean verified | [Literal partition counts via division-free lane products and recovery with an LCM window](p02-p03/README.md). First crossings are p(39)=31,185 for L=30,030 and p(58)=715,220 for L=660,660. Euler recurrence replay is finite; all-degree identification remains in P01. |
 | M01, M03 | Lean verified | [All 17 last-letter degree cutoffs and the formal reciprocal of (1+q^j)^2](m01-m03/README.md). 714 coefficients, 187 edges and seven-ring controls. Finite coefficient cutoffs do not certify an analytic tail. |
 | M02, M04 | Lean verified | [Finite weighted root packets and signed reconstruction windows](m02-m04/README.md). 3,400 exact packet values, all 17 APIs, and width-equality alias controls. Independent bounds cover 708/714 sampled coefficients on S6 and all 714 with the two sisters. |
-| A05 | In progress | Exact finite shadow-polynomial reconstruction. |
+| A05 | Lean verified | [Exact finite shadow-polynomial reconstruction](a05/README.md). Complete signed packets reproduce the existing finite FKTY consumer input. Exact support, sign and weight controls; not an infinite-tail result. |
+| N02 | Ready for first integrated replay | Feed authentic packets into the existing finite enclosure; compare the identical signed observable without asserting a live producer or C05 all-degree bridge. |
 | C03 | Exact obstruction | At size six, nontrivial mod-11 crank characters all vanish; the weighted sums do not determine the seventh-order coefficient there. This does not rule out an additional independent reading. |
 | C05 | Classical identity and bounded replay; Lean bridge open | [Signed crank, Euler-square kernel, degree-one correction and finite Lean controls](a01-a02/C05.md). [Lean differentiation of the bilateral series](a04/CrankDerivative.lean) now checks the derivative step under explicit hypotheses; the quintuple product and all-degree ordinary crank identification still need proofs. |
 | F02, R01 | Exact controls | For compatible base M and anchor A, K is identified modulo A/gcd(M,A). Root evaluations with common exponent L do not distinguish polynomials differing by a multiple of q^L−1. Each claim needs its own observation contract. |
-| F03–F06, P04, C04, R02, N01–N02 | Queued | Windows, provenance, corruption, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
+| F03–F06, P04, C04, R02, N01 | Queued | Windows, provenance, corruption, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
 
 ## Submission contract
 
