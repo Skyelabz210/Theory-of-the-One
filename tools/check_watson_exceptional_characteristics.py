@@ -21,6 +21,7 @@ FULL_DEGREE_LAST = 40
 TAYLOR_LAST = 600
 MULTIPLICITY_CAP = 130
 CLOSED_FORM_RANGE = (5, 200)
+BITSET_LAST = 256
 
 
 def full_difference(k):
@@ -186,6 +187,55 @@ def multiplicity_full(coefficients, prime):
         count += 1
 
 
+def f2_mul(a, b):
+    """Multiply F_2 polynomials stored as integer bitsets (bit i is the X^i coefficient)."""
+    if bin(a).count("1") > bin(b).count("1"):
+        a, b = b, a
+    result, shift = 0, 0
+    while a:
+        if a & 1:
+            result ^= b << shift
+        a >>= 1
+        shift += 1
+    return result
+
+
+def f2_divmod(a, b):
+    db = b.bit_length()-1
+    quotient = 0
+    while a and a.bit_length()-1 >= db:
+        s = a.bit_length()-1-db
+        quotient |= 1 << s
+        a ^= b << s
+    return quotient, a
+
+
+def f2_difference(k):
+    """Delta_k reduced modulo 2, as a bitset. Signs vanish and -2U is zero."""
+    first = 1 if k % 2 == 0 else 2
+    numerator, suffix = 0, 1
+    for n in reversed(range(k)):
+        suffix = f2_mul(suffix, 1 | (1 << (2*n+first)))
+        numerator ^= suffix << (n*n)
+    unimodal, product = 0, 1
+    for n in range(k):
+        unimodal ^= product << (n+1)
+        product = f2_mul(product, 1 | (1 << (2*n+2)))
+    boundary = 1 ^ unimodal if k % 2 == 0 else 0
+    return numerator ^ f2_mul(suffix ^ 1, boundary)
+
+
+def check_char_two_square():
+    """(X^k+1)^2 = X^(2k)+1 divides Delta_k over F_2 with cofactor 1 at X = 1, for every k."""
+    for k in range(1, BITSET_LAST+1):
+        cofactor, remainder = f2_divmod(f2_difference(k), 1 | (1 << (2*k)))
+        require(remainder == 0, f"(X^k+1)^2 does not divide Delta_k over F_2 at k={k}")
+        require(bin(cofactor).count("1") % 2 == 1, f"cofactor vanishes at 1 for k={k}")
+    covered = [k for k in range(1, BITSET_LAST+1) if predicted_char_two(k) > MULTIPLICITY_CAP]
+    return {"half_orders": [1, BITSET_LAST], "square_divides_with_unit_cofactor": BITSET_LAST,
+            "implied_multiplicity": "2^(v_2(k)+1)", "covers_taylor_skips": covered}
+
+
 def check_taylor_classification():
     skipped = []
     counts = {2: 0, 3: 0}
@@ -252,7 +302,7 @@ def main():
     parser.add_argument("--receipt", type=Path)
     args = parser.parse_args()
     result = json.dumps({"status": "PASS", "script_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
-                         "full_degree": check_full_degree(), "taylor_classification": check_taylor_classification(),
+                         "full_degree": check_full_degree(), "char2_square_bitset": check_char_two_square(), "taylor_classification": check_taylor_classification(),
                          "closed_taylor_forms": check_closed_forms(), "char3_reduction": char_three_reduction(),
                          "controls": controls()}, indent=2) + "\n"
     if args.receipt:
