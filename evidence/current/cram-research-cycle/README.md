@@ -25,6 +25,8 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 | HM02 | Lean all-degree coefficient theorem; analytic proof classical | [Zero-degree shadow projections](hm02/README.md). Mod 11 and 121 select the same shadow stream but different holomorphic terms; mod 1331 changes the shadow. The analytic Lean adapter is pending. |
 | HM01 radial 13 | Classical one-cusp error estimate and exact replay | [Fifth-order signed swap survives the radial limit](hm01-radial13/README.md). Uniform product cutoffs and an adaptive Fourier cutoff for the compensated series; the CRAM source-decoder and Lean bridges remain open. |
 
+| Fluid shear | Classical convergence proof and residue-native replay | [Compute the endpoint in fixed lanes; lift only the observable](cram-fluid-native/README.md). Fourth-order shear convergence and spectral jumps in compatible sisters. General nonlinear collision remains separate. |
+
 ## Submission contract
 
 Each checkpoint records a marker, pinned revision, exact statement, signed/source assumptions, proof or counterexample, toolchain and reproducible checks, plus the next unresolved boundary. A passing finite replay is not an analytic limit. A source-bound operation is not authenticated by congruence alone. A classical result and a Lean declaration are identified separately. A focused reviewer should be able to reproduce the claim from a clean checkout. No novelty or priority is inferred merely from an unlocated reference.
