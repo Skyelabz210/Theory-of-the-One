@@ -23,6 +23,7 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 | F03, F04, F06, P04, C04, R02, N01 | Queued | Windows, provenance, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
 | HM01 | Classical signed-mask identities and independent exact replay | [Signed prime actions across the 17 originals](hm01/README.md). At 13 the fifth-order pairs swap with signs; at 11 the seventh-order rows cycle. No fresh Lean build or holomorphic-coefficient decoder. |
 | HM02 | Lean all-degree coefficient theorem; analytic proof classical | [Zero-degree shadow projections](hm02/README.md). Mod 11 and 121 select the same shadow stream but different holomorphic terms; mod 1331 changes the shadow. The analytic Lean adapter is pending. |
+| HM01 radial 13 | Classical one-cusp error estimate and exact replay | [Fifth-order signed swap survives the radial limit](hm01-radial13/README.md). Uniform product cutoffs and an adaptive Fourier cutoff for the compensated series; the CRAM source-decoder and Lean bridges remain open. |
 
 ## Submission contract
 
