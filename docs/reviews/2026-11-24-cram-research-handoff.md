@@ -89,6 +89,8 @@ Start from the verified disk series for seventh-order ℱ₀. Identify the publi
 
 **Scoped local result.** Lean covers the exact characteristics-2-and-3 classification for half-orders 1 through 5; independent executable checks extend through 15. Any all-half-order extension remains separate.
 
+**Update, 5 December 2026.** Lean now classifies the characteristic-3 multiplicity for every positive \(k\): \(3^{v_3(k)}\), except for odd \(k\equiv2\pmod3\), where it is 4 when \(k\equiv17\pmod{18}\) and 3 otherwise. The proof uses new closed forms for the cubic and quartic Taylor coefficients at −1. In characteristic 2, Lean proves multiplicity exactly 2 for every odd half-order. The even characteristic-2 case \(2^{v_2(k)+1}\) is executed through \(k=600\) and remains open. [Results and next proofs](2026-12-05-watson-exceptional-characteristics.md)
+
 Compute Taylor coefficients at −1 in characteristics 2 and 3 for the cleared Watson polynomial. Retain the k=5 characteristic-3 witness and handle identically zero reductions explicitly. Deliver a proved classification on a stated range or an exact counterexample to a proposed formula. [Current multiplicity theorem and controls](2026-11-22-cram-even-roots.md)
 
 ### Characterize Watson lifts modulo powers of eleven

@@ -4,7 +4,7 @@
   "lean": "Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)",
   "lake": "Lake version 5.0.0-src+2fcce72 (Lean version 4.27.0-rc1)",
   "source_sha256": {
-    "AnalyticAudit.lean": "0ce515f20a8dd3ed68d91b1feade02b04349e360e1edde2ba9be06b10ba59cd2",
+    "AnalyticAudit.lean": "9f3fef1bb72ef1f2c2dcc9b5e7790b32aea29d5eeb9a1995804fda740ffc7834",
     "BoundaryObservation34.lean": "73318ea3eb934774e0161e6110befe6ab3b8794ca33045eda40291c324d521c6",
     "BoundaryValues34.lean": "c66a4831ac0630cc459a6da9ae50c8583f360c6089e95d7015edb46bac269604",
     "CoefficientEvaluation.lean": "b2c60c60d2341f0477d6433cd1aae12627e5dcdad856d2ad232298f7572b410b",
@@ -37,8 +37,10 @@
     "FORRadialProducts.lean": "e8a1dbf50740c22f7f6dde9bc24cae14ec4eca04ae0676dd065c0b32ef026081",
     "FORRankProduct.lean": "b3212176e4969da5109e0160e3562a10e9367c18e5ebdc92681bf0b79a3086aa",
     "FORWatsonBoundary.lean": "1f43f7b3643574c8faa0d934cd56b87fa31ade492d9ae0870f837e82d7f3a265",
+    "FORWatsonCharThree.lean": "c17876c167f086b82ec5c46ed39df4ef1b21f952721a97f52405092e8ad02de0",
+    "FORWatsonCharTwo.lean": "7e2ea63362e1e2d1228cc2404ca257261c4d350cbfaa7a81a539ad0c7f931985",
     "FORWatsonCongruence.lean": "1902061ebe1b52119623328b8d334e07dd52e62c62c425830ee9b80e74aac548",
-    "FORWatsonMultiplicity.lean": "3b743bbbd2965595e576c900a532744aa85121a1ab2f0523244c4dfa8351ef69",
+    "FORWatsonMultiplicity.lean": "a451beccdab175b87300d25ca56cddb37c5ea8be96e9b699b9efc4cb28988f43",
     "FORWatsonQuotient.lean": "863374c1d44964274e24f3440a79b83469d4f13ce7d4c13a18d24a715184952a",
     "FORWatsonTerms.lean": "384bf346785c409307932063731f9a34c692dc02f7722a5d75a10ae4de847574",
     "FifthSeventhHolomorphic.lean": "b5b5ece3dd30833c6cc0441dccf70954d4105b7a0f4eef6b730bfc3e6d42df45",
@@ -54,6 +56,11 @@
     "QuantumRadialLimit.lean": "671b4257bb4c5e0897a356712a61ca8e99e80d2b4311f732e168a5f97094adda",
     "QuantumStrange.lean": "31f436f1457011667812f602d454116bbb39b46f39be8ba1df103d8c1b912d52",
     "QuantumTransport34.lean": "bb875181cfc16da528551a05ee1eb6b3dae48befc1766686c9f6b001614cec3b",
+    "ResidueCharacters.lean": "c620f5281aa212bad0b83d914b1f6b5cdc11919ff083e965bd4c2730e92ac97e",
+    "ResidueParameters.lean": "73be3efea99c619b3eecce9d2433f5b5532a9743fbf10470f4021d5348e0d853",
+    "ResidueReadout.lean": "bafd7a49b56069c05ad2b309b1cc04f4ff5fbefe98f72af26342ae90b07d38ac",
+    "ResidueTopology.lean": "b6f2212cf2c831b30bc9ce7073b6264d6e8a43662c027c8de7d7a3a06e883be4",
+    "SafeBasisCRT.lean": "4d5b4074e3c6d01797f2b1dc5fa422bdc404029610bb94b5056cc84e53795538",
     "ShadowBounds.lean": "e2063b71dc32ab01aeab3aadcc2fa7b154b34a1cb80ba8c1e757a7ac8fe7ef3c",
     "ShadowConvergence.lean": "500423590e73923b515f81ed5ffd6bcfa239e2808656cdd01d5154993b2441cc",
     "ShadowEndpoint.lean": "bda6fe117e17397a3d2698b1669ba58c69194d3d60809c92c6b428ae9ba38965",
@@ -73,7 +80,7 @@
     "ThirdOrderRows.lean": "e4ab038de9d557b04d214e03034716ca66cb245bf5a5004a9c71f0100a93a339",
     "ThirdOrderTaylor.lean": "5aecf2287b8754df83ec5558f63b9de7b39aaa400affe08ce0ca2d2cc9f32466",
     "lake-manifest.json": "8d378ae8a3b5ddea4958ac94aed50eb575998f8e083c8d04aed4c52b0e5ce765",
-    "lakefile.toml": "ba502b2ddcf013083eb552676f48860ba889e324d7a267f669b9b0feddbca334",
+    "lakefile.toml": "1f87d8704e6837db7db3eae3239f6611f22cba5ce2cb3a06eb6ccb1296e8eafe",
     "lean-toolchain": "194fcae7a59d3268baa175bd3e352dafab6954fe08a5b7caec13bedf36f80315",
     "verify_analytic.py": "bde7abd4e67bc96e97699f70d2df11e2ce6ac2e14fe050db5234896f19e501a3"
   },
@@ -371,8 +378,16 @@
       "declarations": 27
     },
     "FORWatsonMultiplicity": {
-      "theorems": 48,
-      "declarations": 50
+      "theorems": 75,
+      "declarations": 77
+    },
+    "FORWatsonCharTwo": {
+      "theorems": 13,
+      "declarations": 14
+    },
+    "FORWatsonCharThree": {
+      "theorems": 23,
+      "declarations": 24
     }
   },
   "theorem_axioms": {
@@ -8018,6 +8033,15 @@
         "Quot.sound",
         "propext"
       ],
+      "MockThetaAnalytic.watson_fourth_derivative_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_fourth_derivative_at_neg_one._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
       "MockThetaAnalytic.watson_quotient_at_neg_one": [
         "Classical.choice",
         "Quot.sound",
@@ -8108,12 +8132,27 @@
         "Quot.sound",
         "propext"
       ],
+      "MockThetaAnalytic.watson_third_derivative_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.derivative_half_period_at_neg_one": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.derivative_half_period_at_neg_one._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.fourth_derivative_mul_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.fourth_derivative_neg_X_pow_at_neg_one": [
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ],
@@ -8153,8 +8192,34 @@
         "Quot.sound",
         "propext"
       ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.oddLinearDifference_fourth_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.oddLinearDifference_fourth_at_neg_one._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.oddLinearDifference_fourth_at_neg_one._proof_1_3": [
+        "Quot.sound",
+        "propext"
+      ],
       "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.oddLinearDifference_succ": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.oddLinearDifference_third_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.oddLinearDifference_third_at_neg_one._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.oddLinearDifference_third_at_neg_one._proof_1_3": [
         "Quot.sound",
         "propext"
       ],
@@ -8177,12 +8242,39 @@
         "Quot.sound",
         "propext"
       ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.third_derivative_mul_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.third_derivative_neg_X_pow_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_at_neg_one_first_order": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_at_neg_one_first_order._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_fourth_derivative_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_fourth_derivative_at_neg_one._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_fourth_derivative_at_neg_one._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_fourth_derivative_at_neg_one._proof_1_3": [
         "Quot.sound",
         "propext"
       ],
@@ -8203,8 +8295,51 @@
         "Quot.sound",
         "propext"
       ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_third_derivative_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_third_derivative_at_neg_one._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_third_derivative_at_neg_one._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.uPartial_third_derivative_at_neg_one._proof_1_3": [
+        "Quot.sound",
+        "propext"
+      ],
       "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watsonClearedNumerator_succ": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watsonDen_two_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watsonDen_two_at_neg_one._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watsonDen_two_at_neg_one._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watsonDen_two_second_at_neg_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watsonDen_two_second_at_neg_one._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watsonDen_two_second_at_neg_one._proof_1_2": [
         "Quot.sound",
         "propext"
       ],
@@ -8214,6 +8349,181 @@
         "propext"
       ],
       "_private.FORWatsonMultiplicity.0.MockThetaAnalytic.watson_odd_difference_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "FORWatsonCharTwo": {
+      "MockThetaAnalytic.watsonCharTwoCofactor.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonCharTwoCofactor_eval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonCharTwoCofactor_eval._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_char_two_factor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_char_two_sq_dvd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_char_two_sq_dvd._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_two_of_odd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_two_of_odd._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharTwo.0.MockThetaAnalytic.frobenius_one_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharTwo.0.MockThetaAnalytic.odd_cofactor_char_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharTwo.0.MockThetaAnalytic.odd_cofactor_char_two._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharTwo.0.MockThetaAnalytic.odd_cofactor_char_two._simp_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharTwo.0.MockThetaAnalytic.two_eq_zero_poly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "FORWatsonCharThree": {
+      "MockThetaAnalytic.factorial_mul_watsonTaylorCoeff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonTaylorCoeff.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonTaylorCoeff_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonTaylorCoeff_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonTaylorCoeff_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonTaylorCoeff_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonTaylorCoeff_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three._proof_1_3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three_exceptional": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three_exceptional._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three_exceptional._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three_exceptional._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_rootMultiplicity_char_three_exceptional._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watson_taylor_coeff_map": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharThree.0.MockThetaAnalytic.cast_three_eq_zero_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharThree.0.MockThetaAnalytic.iter_derivative_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharThree.0.MockThetaAnalytic.natTrailingDegree_eq_of_coeff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharThree.0.MockThetaAnalytic.rootMultiplicity_watson_of_taylor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharThree.0.MockThetaAnalytic.slope_one_ne_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.FORWatsonCharThree.0.MockThetaAnalytic.three_power_factorization": [
         "Classical.choice",
         "Quot.sound",
         "propext"
