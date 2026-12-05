@@ -138,7 +138,7 @@
     {
       "id": "FL-PRESSURE-TRANSFER",
       "priority": 8,
-      "state": "ready",
+      "state": "superseded",
       "depends_on": [
         "FL-ACOUSTIC"
       ],
@@ -149,6 +149,33 @@
         "Start with the existing independent outward-rounded nonlinear reference; retain the exact rational nonzero two-step control",
         "Measure whole-trajectory density and momentum error on 8/16/32 planes at common acoustic time; refuse aliases and report precision and parking cost",
         "Keep positivity/conservation and detector controls; distinguish finite evidence from a limiting estimate"
+      ],
+      "outcome": "Rounded population refinement retained as a control only; superseded by no-rounding requirement."
+    },
+    {
+      "id": "FL-THETA-LIFT",
+      "priority": 8,
+      "state": "verified",
+      "depends_on": [
+        "FL-ACOUSTIC"
+      ],
+      "outcome": "No-rounding exact linear packet and exact nonlinear two-step readout on original three-plane input",
+      "evidence": "mock-theta-lift/README.md",
+      "acceptance_scope": "Classical proof of the linear subspace jump and unit-series decoding; exact replay of finite lane and nonlinear boundary controls. No long-time closure or efficiency claim."
+    },
+    {
+      "id": "FL-THETA-TRANSFER",
+      "priority": 9,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-LIFT"
+      ],
+      "question": "Can unrounded mock-theta numerator packets and factored denominator tags advance an evolving nonlinear pressure profile without reconstructing a large scalar at each collision?",
+      "gates": [
+        "No rounding, no auxiliary floating arithmetic, no hidden scalar winding or Garner",
+        "Keep authentic producer-linked numerator and denominator data; on nonunit reject or move to a proved nonunit-safe readout",
+        "Test path against independent exact rational early states and certified interval checks later; use interval bounds only for verification, not as rounded state",
+        "Report loss of capacity, denominator growth, packet cost and source-tag removal control separately; no Navier–Stokes generalization"
       ]
     }
   ],
