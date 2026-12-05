@@ -4,6 +4,10 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 # Evidence status — research draft
 
+## 5 December 2026 — Watson root at −1 in characteristics 2 and 3
+
+**Lean, all odd half-orders:** over \(\mathbb F_2\), \((X^k+1)^2\mid\Delta_k\) and the root −1 has multiplicity exactly 2 (`FORWatsonCharTwo.lean`, four audited theorems, axioms `propext`, `Classical.choice`, `Quot.sound`). **Existing Lean at p = 3:** even \(k\), odd \(k\) divisible by 3, and odd \(k\equiv1\pmod3\). **Executed, not proved:** characteristic 2 with even \(k\) gives \(2^{v_2(k)+1}\), and characteristic 3 with odd \(k\equiv2\pmod3\) gives 4 when \(k\equiv17\pmod{18}\) and 3 otherwise. The executed range is every \(k\le600\) with expected multiplicity at most 130, plus full-degree division for \(k\le40\). The characteristic-3 class reduces to closed cubic and quartic Taylor coefficients, which are checked for \(k\in[5,200]\). [Review and dependency graph](../docs/reviews/2026-12-05-watson-exceptional-characteristics.md) · [Receipt](current/quantum-radial/watson-exceptional-characteristics.json)
+
 ## 30 November 2026 — current CRAM evidence reconciliation
 
 [Theory of the One PR #1](https://github.com/Skyelabz210/Theory-of-the-One/pull/1) merged the six-lane CRT equivalence, composite and overlapping sister-tray resolution and the fifth-operator proofs at `e8cddbf9cf3c85867794f32e17ee538eb6921be2`. The fixed primary is `{2,3,5,7,11,13}` with product 30,030. Winding is derived on demand under the observations' same-source premise. This does not prove that an operational producer binds an observation to its source or epoch. The same merge includes the selected primary-power tower, finite continuous readouts and finite-stage character parameterization. It does not make that tower cofinal for arbitrary moduli. [Proof guide](../docs/WINDING_ENGINE.md) · [375 core theorem declarations and 44,196 regression assertions](current/winding-engine/README.md).
