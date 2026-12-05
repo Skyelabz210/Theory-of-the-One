@@ -118,7 +118,7 @@
     {
       "id": "FL-ACOUSTIC",
       "priority": 7,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-PRESSURE"
       ],
@@ -128,6 +128,27 @@
         "Keep even-row Nyquist and zero-amplitude controls distinct",
         "Retest matched-time pressure against the interval-enclosed nonlinear group reference",
         "Independent check; no general continuum claim"
+      ],
+      "attempt": "FL-ACOUSTIC-01",
+      "outcome": "representation_obstruction_and_linear_repair",
+      "evidence": "acoustic-quantum/README.md",
+      "acceptance_scope": "Two carry-independent invariants give the minimal sixfold population refinement for exact linear three-plane extinction. Integer nonlinear moments at step two are zero but the independent unrounded reference is nonzero; sustained nonlinear accuracy is not accepted.",
+      "review_scope": "Independent direct-streaming replay with arbitrary signed q, including nonzero momentum fold controls and exact rational nonlinear step-two readout."
+    },
+    {
+      "id": "FL-PRESSURE-TRANSFER",
+      "priority": 8,
+      "state": "ready",
+      "depends_on": [
+        "FL-ACOUSTIC"
+      ],
+      "question": "Can population precision scale with spatial refinement to reduce whole-trajectory nonlinear pressure error at matched physical times while preserving authentic residue streaming?",
+      "gates": [
+        "Do not use carry schedules on the original quantum to pursue forbidden exact extinction",
+        "Use physically matched population scales divisible by six; keep the original 1/2/3/6 controls and even-row Nyquist",
+        "Start with the existing independent outward-rounded nonlinear reference; retain the exact rational nonzero two-step control",
+        "Measure whole-trajectory density and momentum error on 8/16/32 planes at common acoustic time; refuse aliases and report precision and parking cost",
+        "Keep positivity/conservation and detector controls; distinguish finite evidence from a limiting estimate"
       ]
     }
   ],
