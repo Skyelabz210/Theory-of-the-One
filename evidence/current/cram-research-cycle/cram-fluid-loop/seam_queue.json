@@ -37,29 +37,33 @@
     {
       "id": "FL-REFINE",
       "priority": 2,
-      "state": "active",
+      "state": "verified",
       "attempt": "FL-REFINE-01",
       "question": "Does finer population scale improve matched-time evolution, not merely first response?",
       "gates": [
         "Multiple resolutions, same physical input and time",
         "Independent discrete diffusion or analytic reference; record complete trajectory error"
-      ]
+      ],
+      "outcome": "counterexample",
+      "evidence": "matched-time/README.md"
     },
     {
       "id": "FL-GATES",
       "priority": 3,
-      "state": "active",
+      "state": "verified",
       "attempt": "FL-GATES-01",
       "question": "Which controls detect false passes from shared quantizers, and which capacity assumptions are needed?",
       "gates": [
         "Reproduce a threshold or witness independently",
         "Record measurable gates for candidate review"
-      ]
+      ],
+      "outcome": "counterexample",
+      "evidence": "matched-time/README.md"
     },
     {
       "id": "FL-REVIEW",
       "priority": 4,
-      "state": "ready",
+      "state": "verified",
       "depends_on_any": [
         "FL-REFINE",
         "FL-GATES"
@@ -69,6 +73,25 @@
         "Producer and reviewer differ",
         "Raw receipts and source pin",
         "No promotion of local tests into continuum claims"
+      ],
+      "outcome": "finding",
+      "evidence": "matched-time/README.md",
+      "review_scope": "Independent coordinator executed both pinned replay harnesses; no physical accuracy repair accepted."
+    },
+    {
+      "id": "FL-SYMMETRY",
+      "priority": 5,
+      "state": "ready",
+      "depends_on": [
+        "FL-REFINE",
+        "FL-GATES",
+        "FL-REVIEW"
+      ],
+      "question": "Can paired rounding preserve both x-moving mass groups for pure transverse shear and suppress spurious x momentum without arresting decay?",
+      "gates": [
+        "Exact group masses and positivity",
+        "Matched physical time against exact heat across dual scales",
+        "Reject persistent residual or identify precise next obstruction"
       ]
     }
   ],
