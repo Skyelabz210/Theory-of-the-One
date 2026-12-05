@@ -1,0 +1,19 @@
+# CRAM research cycle
+
+Reproducible findings and scoped counterexamples for Theory of the One. This directory is the repository record. The working queue is separate. A hypothesis starts a cycle; observations can change its direction.
+
+| Markers | Status | Evidence or next gate |
+|---|---|---|
+| A01, A02 | Lean verified | [Infinite completion, xi action and projected mod-11 shadow](a01-a02/README.md). The full audit finished and matched the prior declaration and axiom receipt; [final comparison](a03-f01/a01-a02-cache-audit.txt). Modular transformation, harmonicity and all-cusp growth have distinct scopes. |
+| A03, F01 | Lean verified | [Compensated limits at -1 and i; exact fiber criterion and signed mod-4 decoder](a03-f01/README.md). Raw radial divergence is a classical contrast, not the checked endpoint value. |
+| A04 | In progress | Audit order 34 and 10 endpoints, any transport law, and exact versus enclosure tail budgets. |
+| C03 | Exact obstruction | At size six, nontrivial mod-11 crank characters all vanish; the weighted sums do not determine the seventh-order coefficient there. This does not rule out an additional independent reading. |
+| C05 | Classical identity and bounded replay; Lean bridge open | [Signed crank, Euler-square kernel, degree-one correction and finite Lean controls](a01-a02/C05.md). The all-degree quintuple-product specialization is still open in Lean. |
+| F02, R01 | Exact controls | For compatible base M and anchor A, K is identified modulo A/gcd(M,A). Root evaluations with common exponent L do not distinguish polynomials differing by a multiple of q^L−1. Each claim needs its own observation contract. |
+| F03–F06, P01–P04, M01–M04, A05, C01–C02, C04, R02, N01–N02 | Queued | Windows, provenance, corruption, roots of unity, partition coefficients, 17-series coefficient rules, shadow reconstruction, histograms, paired readings, sister periods, prior art and an end-to-end replay. |
+
+## Submission contract
+
+Each checkpoint records a marker, pinned revision, exact statement, signed/source assumptions, proof or counterexample, toolchain and reproducible checks, plus the next unresolved boundary. A passing finite replay is not an analytic limit. A source-bound operation is not authenticated by congruence alone. A classical result and a Lean declaration are identified separately. A focused reviewer should be able to reproduce the claim from a clean checkout. No novelty or priority is inferred merely from an unlocated reference.
+
+Use a review branch and draft pull request for verified material; do not change main or hosted CI as part of this cycle.
