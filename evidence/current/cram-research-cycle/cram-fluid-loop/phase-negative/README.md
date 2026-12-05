@@ -1,0 +1,16 @@
+# FL-PHASE: error-feedback parking on pinned D3Q19
+Status: exact classical derivation and bounded replay; reject as accuracy repair as-is, retain as negative control and reusable telescoping identity.
+Source: https://github.com/Skyelabz210/Theory-of-the-One/blob/c15649b40ec11a43c33bf3952a1dcc91e6f44683/evidence/current/cram-research-cycle/cram-fluid-d3q19/replay.cjs
+
+Independent root replay matched the worker's results exactly, using the pinned source. Run `node phase-controls.cjs ../../cram-fluid-d3q19/replay.cjs` here.
+
+## Design
+For each stationary cell and each of its six diagonal pairs, let s=c·j and carry a in [0,6). Let B=floor((s+a)/6), and update a'=(s+a) mod 6. Axial differences are the exact remaining momentum. For all nine pairs let U=a_c(2ρ+9c^T T c−3tr T), where T is the existing rounded six-tensor computation. Let S=B+2 floor((U−36B+b)/72), b'=(U−36B+b) mod 72. Rest is rho−sum(S), populations (S±B)/2, original guards retained. Per cell this stores six mod-6 carries and nine mod-72 carries, initialized at 3 and 36 (original first-step half-up rule). All moduli fixed; signed Euclidean remainder; leave the existing six tensor reads unchanged. The low fixes preserve parity, exactly conserve mass and all momentum, and require S≥|B| and a nonnegative rest value (all tested steps passed).
+Exact telescopes at a fixed cell even with evolving inputs: sum_t(6B−s)=a0−aT for diagonals; sum_t(36S−U)=b0−bT for all pairs. Formula proves cumulative local errors at most 3/6 and 36/36 with the initialized carries. The source target is the rounded tensor, not the exact physical nonlinear equilibrium; this estimate is neither a global flow nor stability bound.
+
+## Result and decisive negative controls
+Pinned modular collision patched only at difference and parity quantizers, periodic x-plane reduction: the state is y/z invariant so each of the 8 planes represents 64 cells. 32 steps per profile; each got 43,776 independent population/plane/lane read checks, and all exact bounds/conservation/positivity assertions passed.
+- One-count density bump: no motion over steps 1–5; first neighbor x momentum +1/-1 at step 6. The exact, unrounded D3Q19 flux at the same first step would be +1/6/-1/6 (one axial + four diagonals transporting the delta). The temporal telescope is exact but outputs still miss time-resolved weak-pressure motion; density overshoots to ±10 counts in this finite run.
+- Constant-density weak shear j=[0,1,2,1,0,-1,-2,-1]: no response step 1, then spurious compressive (longitudinal) x momentum [0,1,0,-1,0,1,0,-1] at step 2 despite zero x momentum in a transverse-linear model. Density deviates by up to 11 counts over 32 steps. The exact first-step shear linear-response stencil is (j_-+4j+j_+)/6, which is nontrivial at step 1. This is a direct counterexample to treating bounded local quantization sum / frozen-state phase average as a trajectory accuracy certificate.
+- Combined pressure plus shear also evolves, remains positive, globally conservative, but has density ripple of up to 8 counts.
+- Next gate: require correct matched-amplitude first response and bound spurious longitudinal coupling over a finite same-trajectory window. A coordinated phase, force-specific symmetrization, or 36× finer precision could be separate competitors; this unsynchronized Eulerian carry alone is not an accepted repair.

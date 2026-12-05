@@ -23,13 +23,16 @@
     {
       "id": "FL-PHASE",
       "priority": 1,
-      "state": "active",
+      "state": "verified",
       "attempt": "FL-PHASE-01",
       "question": "Can bounded carry restore weak pressure and shear at original scale without weakening invariants?",
       "gates": [
         "Exact local conservation with explicit positivity/range guards",
         "Independent evolving-profile check; fixed-state phase mean is not acceptance"
-      ]
+      ],
+      "outcome": "counterexample",
+      "evidence": "phase-negative/README.md",
+      "acceptance_scope": "Exact local telescope and a reproducible negative for flow accuracy; not a candidate closure."
     },
     {
       "id": "FL-REFINE",
@@ -56,10 +59,10 @@
     {
       "id": "FL-REVIEW",
       "priority": 4,
-      "state": "waiting",
+      "state": "ready",
       "depends_on_any": [
-        "FL-PHASE",
-        "FL-REFINE"
+        "FL-REFINE",
+        "FL-GATES"
       ],
       "question": "Does the strongest proposed result survive independent replay at its exact revision?",
       "gates": [
