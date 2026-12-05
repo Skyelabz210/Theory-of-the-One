@@ -31,6 +31,8 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 
 | Fluid reciprocal Option 2 | Classical certificate and exact replay | [Fixed-divisor rounding with bounded parking](cram-fluid-reciprocal/README.md). A held-out check and 256-step conservative D1Q3 control; no claim of D3Q19 transfer. |
 
+| Fluid D3Q19 | Standalone Lean arithmetic and exact 3D replay | [Six signed tensor reads and conservative pair rounding](cram-fluid-d3q19/README.md). Sharp checker window and independent one-round versus two-round controls. |
+
 ## Submission contract
 
 Each checkpoint records a marker, pinned revision, exact statement, signed/source assumptions, proof or counterexample, toolchain and reproducible checks, plus the next unresolved boundary. A passing finite replay is not an analytic limit. A source-bound operation is not authenticated by congruence alone. A classical result and a Lean declaration are identified separately. A focused reviewer should be able to reproduce the claim from a clean checkout. No novelty or priority is inferred merely from an unlocated reference.
