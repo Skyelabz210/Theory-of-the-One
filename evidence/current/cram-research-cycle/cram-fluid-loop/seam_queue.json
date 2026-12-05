@@ -100,7 +100,7 @@
     {
       "id": "FL-PRESSURE",
       "priority": 6,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-SYMMETRY"
       ],
@@ -110,6 +110,24 @@
         "Check early response and matched-time curves at two resolutions",
         "Reject unproved transfer or shared-quantizer oracle",
         "Independent replay and explicit capacity/positivity guards"
+      ],
+      "outcome": "counterexample",
+      "evidence": "pressure-carry/README.md",
+      "acceptance_scope": "Conservative/reflection-symmetric planar candidate and exact matched-time envelopes; period-six counterexample defeats universal decay in the simpler no-Nyquist linear control."
+    },
+    {
+      "id": "FL-ACOUSTIC",
+      "priority": 7,
+      "state": "ready",
+      "depends_on": [
+        "FL-PRESSURE"
+      ],
+      "question": "Can a pressure update preserve reflection and parity while excluding the spurious period-six carry orbit, without incorrectly damping the exact alternating momentum mode?",
+      "gates": [
+        "Replay three-plane exact linear extinction contrast",
+        "Keep even-row Nyquist and zero-amplitude controls distinct",
+        "Retest matched-time pressure against the interval-enclosed nonlinear group reference",
+        "Independent check; no general continuum claim"
       ]
     }
   ],
