@@ -66,9 +66,35 @@ theorem half_up_rounding_error (n D : Int) (hD : 0 < D) :
   have ht := Int.emod_lt_of_pos (n + D / 2) hD
   omega
 
+theorem rounded_poly_reciprocal_error (b d a B : Int) (m : Nat)
+    (hR : 0 ≤ b + d) (hD : 0 < b ^ (m + 1))
+    (hbLo : -B ≤ a * (-d) ^ (m + 1)) (hbHi : a * (-d) ^ (m + 1) ≤ B) :
+    let D := b ^ (m + 1);
+    let q := (a * polyRecip b d m + D / 2) / D;
+    -((b + d) * D + 2 * B) ≤ 2 * D * ((b + d) * q - a) ∧
+    2 * D * ((b + d) * q - a) ≤ (b + d) * D + 2 * B := by
+  let D := b ^ (m + 1)
+  let n := a * polyRecip b d m
+  let q := (n + D / 2) / D
+  change -((b + d) * D + 2 * B) ≤ 2 * D * ((b + d) * q - a) ∧
+    2 * D * ((b + d) * q - a) ≤ (b + d) * D + 2 * B
+  have hRound := half_up_rounding_error n D hD
+  have hlow := Int.mul_le_mul_of_nonneg_left hRound.1 hR
+  have hhigh := Int.mul_le_mul_of_nonneg_left hRound.2 hR
+  have hlow' : -((b + d) * D) ≤ (b + d) * (2 * (D * q - n)) := by
+    simpa [Int.mul_neg, q] using hlow
+  have hhigh' : (b + d) * (2 * (D * q - n)) ≤ (b + d) * D := hhigh
+  have hErr : (b + d) * n - a * D = -(a * (-d) ^ (m + 1)) :=
+    reciprocal_error_numerator b d a m
+  have hEq : 2 * D * ((b + d) * q - a) =
+      (b + d) * (2 * (D * q - n)) + 2 * ((b + d) * n - a * D) := by grind
+  rw [hEq, hErr]
+  omega
+
 end CRAM.Fluid.Reciprocal
 #print axioms CRAM.Fluid.Reciprocal.polyRecip_identity
 #print axioms CRAM.Fluid.Reciprocal.kelim_parking_readout
 #print axioms CRAM.Fluid.Reciprocal.kelim_lane_parking_readout
 #print axioms CRAM.Fluid.Reciprocal.reciprocal_error_numerator
 #print axioms CRAM.Fluid.Reciprocal.half_up_rounding_error
+#print axioms CRAM.Fluid.Reciprocal.rounded_poly_reciprocal_error

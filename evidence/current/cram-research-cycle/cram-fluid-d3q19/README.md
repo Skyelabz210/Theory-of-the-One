@@ -22,4 +22,4 @@ Mod 17 is a held-out checker, but its single-lane guarantee depends on the sourc
 
 ## Lean proof core
 
-[CRAMFluidReciprocal.lean](CRAMFluidReciprocal.lean) imports Std only. Run `lean --stdin < CRAMFluidReciprocal.lean` with the sibling `lean-toolchain` pin. The [build receipt](lean-check.txt) records the checked all-degree identity, signed remainder elimination including authentic lane input, the cleared reciprocal error, and the rounding bound. The population-pair construction and F05 specialization above are classical proof and replay, not part of this standalone Lean check.
+[CRAMFluidReciprocal.lean](CRAMFluidReciprocal.lean) imports Std only. Run `lean --stdin < CRAMFluidReciprocal.lean` with the sibling `lean-toolchain` pin. The [build receipt](lean-check.txt) records the checked all-degree identity, signed remainder elimination including authentic lane input, the cleared reciprocal error, the half-up rounding bound, and their combined integer certificate. The population-pair construction and F05 specialization above are classical proof and replay, not part of this standalone Lean check.
