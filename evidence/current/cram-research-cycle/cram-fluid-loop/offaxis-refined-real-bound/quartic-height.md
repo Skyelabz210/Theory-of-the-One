@@ -1,0 +1,21 @@
+# Quartic local LCM and norm-height probe
+
+Target trajectory: 16² off-axis source, ε=1/32; exact unrounded lattice updates, with goal t=1/8 after four collisions. This pass acquires only density norm integers through the *first two* collisions under an unfitted bound. It does not decode the physical density, momentum, or pressure, and does not assert a lower bound on the true reduced denominator.
+
+Let α=2cos(π/8), α⁴−4α²+2=0, and use ℤ[α] in each residue lane. The generator of the four real conjugations sends α to α³−3α. The exact signed sine and cosine tables are twice the physical sines and cosines, with a recurrence for 2cos(kπ/8). The first collision uses J=ρv from the authenticated source, avoiding the six prime-11 launch nonunits. The common output scale is D=16384·128²·72. In every real embedding the initial ρ is bounded by 1+30/8192 and both velocity components by 3/64. Thus all initial population weights are nonnegative and each population is bounded above by twice its stencil fraction w/36: the bracket 2+6e·v+9(e·v)²−3(v·v) has minimum at least 1−3·2·(3/64)²>0 and maximum less than 3. Summing arriving weights gives absolute bound 2D for all three first numerators in each embedding.
+
+At input orbit/site j let R,U,V be the integral numerator state under the rational scale S_j. For q=e_x U+e_y V and E=U²+V² the streamed population is
+    w[2(R+3q)R + 9q²−3E] adj(R)/(72 S_j Norm(R)).
+Let B_j bound each of the three integral field numerators in every real embedding. The bracket is bounded by 896 B_j²: by |q|≤2B_j, the sharper uniform factor is 2(1+6)+9·4+3·2=56; this replay retains the conservative 896. The adjugate comprises the other three conjugates and is bounded by B_j³. A common successor scale is 72 lcm_j(S_j Norm(R_j)) across the donors of that destination. Accumulating the absolute weighted cofactors times 896 B_j^5 bounds every coordinate of the integral numerator in each real embedding; signed momentum weights are ≤1 in magnitude. Thus Norm(R_i) is in [-B_i^4,+B_i^4]. The chosen prime-11 period P>2 max_i B_i⁴ suffices for unique signed norm recovery. Conjugation, collision and streaming are evaluated modulo P. Only the scalar density norms and rational scale/cofactor integers are materialized between stages, not full fractions or signed field coefficients. This proof works without assuming each residue chart density is a unit at the next step; the authenticated reconstructed norm must be positive and nonzero for the chosen scale convention in this fixture.
+
+The replay resolves sites directly, rather than claiming packed runtime gains. The admitted local LCM gauge gives:
+| Collision | p11 probe digits | Probe bits | Max actual norm bits | Max bound bits for integral numerator in each embedding | Max rational scale bits | Distinct norms/scales |
+|--:|--:|--:|--:|--:|--:|--:|
+|1|41|142|137|36|35|73/1|
+|2|1321|4570|4512|1142|1128|73/73|
+
+The independently evaluated full 19-population stencil matches all 256 acquired density norms modulo 193³ at each of the first two steps; adding the primary period to a decoded norm is detected there. At the next collision the recurrence gives a 22,595-bit integral height, maximum scale 22,517 bits and a sufficient 26,125-digit norm window (90,378 bits). This exceeds the declared 10,000-digit ceiling; the producer refuses before any third norm is decoded. This is a bounded prefix and a representation growth warning. It is not an intrinsic alias or lower bound for the endpoint pressure, and progress through the four-step target is open. Algebraic content cancellation, integral-basis/factor reuse or an independent tighter source-conditioned height is still needed before extending the norm acquisition. The signed norm estimates are source-derived and use no external real pressure comparator.
+
+Save and run as `node quartic-norm-prefix.cjs`.
+
+The independently rerun tighter constant uses the displayed bound 56 rather than 896 without changing any acquired norm or cofactor. `CRAM_TIGHT=1 node quartic-norm-prefix.cjs` requires 41 and 1,316 digits and refuses before the third collision at a 26,098-digit sufficient width. The same 512 held-out checks pass. This reduction does not address the controlling growth of the local scale factors.
