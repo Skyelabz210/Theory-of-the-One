@@ -707,7 +707,7 @@
     },
     {
       "id": "FL-THETA-SHEAR-TRIPLE-POLE-CRITERION",
-      "state": "ready",
+      "state": "verified",
       "priority": 28,
       "depends_on": [
         "FL-THETA-SHEAR-WINDOW",
@@ -718,11 +718,14 @@
         "Prove sufficient conditions for all admitted packet representatives, not an observed tangent at one fixture",
         "Compare the 2111 triple-pole witness against a controlled same-precision deformation that fails the density-kernel condition; record exact limiting read",
         "No source widening or arbitrary continuum claim"
-      ]
+      ],
+      "evidence": "step-2112-pressure-criterion/README.md",
+      "outcome": "Full-packet precision theorem via factor removal and whole-image first derivative. New compensated pressure is sharp 6/144 at output 2112. Same-depth deformation loses one more shear digit and two compensated-pressure digits; two pressure-free transport rows retain width.",
+      "acceptance_scope": "Classical local theorem plus exact independent controls on both unchanged nonsymmetric profiles. Deformation is deliberately a different packet; no restored full output, real-scale tolerance guarantee, or continuum claim."
     },
     {
       "id": "FL-THETA-REFLECTED-BLOCK-BOUND",
-      "state": "ready",
+      "state": "verified",
       "priority": 29,
       "depends_on": [
         "FL-THETA-REFLECTED-PREFIX-BLOCKS"
@@ -732,7 +735,10 @@
         "Separate the algebraic factor identity from the source-specific return-map lemma; use the pinned Lean toolchain or record precise formalization limits",
         "Test a different width against exact single-factor controls, accounting for compiler/bootstrap and family assumptions",
         "Avoid pursuing farther reflected indices without a different method or needed control"
-      ]
+      ],
+      "evidence": "reflected-block-bound/README.md",
+      "outcome": "Classical all-width square-zero strand rule and upper bound on factor evaluations independent of index at fixed requested width and covered depths; 84 direct-span controls each at 5 and 6 digits.",
+      "acceptance_scope": "Reflected grouped fixture; width may require larger bootstrap. Classical, not Lean. No farther endpoint or timing claim."
     },
     {
       "id": "FL-THETA-TRIPLE-POLE-FULL-WIDTH-READS",
@@ -749,6 +755,33 @@
       "evidence": "step-2113-full-width-observables/README.md",
       "outcome": "Velocity second difference and d1 at output 2112, plus plane-2 velocity at 2113, are sharp at 6/144 digits using the unchanged packet. All 11 next digits occur.",
       "acceptance_scope": "Named original nonsymmetric grouped fixture; no new source or full-state claim."
+    },
+    {
+      "id": "FL-THETA-REFLECTED-BLOCK-LEAN",
+      "state": "ready",
+      "priority": 32,
+      "depends_on": [
+        "FL-THETA-REFLECTED-BLOCK-BOUND"
+      ],
+      "question": "Can the commutative-ring square-zero prefix product identity be independently formalized without importing the reflected clock?",
+      "gates": [
+        "Read and use the pinned Lean toolchain, no admitted theorem or undocumented axioms.",
+        "Provide a readable induction on the prefix alongside the exact build log; do not claim a formal proof of the source-specific return-map lemma."
+      ]
+    },
+    {
+      "id": "FL-PHYSICAL-REFINEMENT-COMPARATOR",
+      "state": "ready",
+      "priority": 19,
+      "depends_on": [
+        "FL-THETA-SHEAR-TRIPLE-POLE-CRITERION"
+      ],
+      "question": "Can exact lane pressure and shear reads be tied to a useful real tolerance at matched physical times on a genuinely refined D3Q19 trajectory, rather than only late-time decay of the three-plane pulse?",
+      "gates": [
+        "Read the existing physical/pressure and real-decay receipts first; keep exact p-adic recovery and physical error separate.",
+        "Choose one weak-pressure and one signed-shear observable before testing; use an independent rational result or certified analytic enclosure, not a shared quantizer or approximate producer.",
+        "Keep initial physical field and comparison times fixed across at least two genuine mesh refinements; preserve exact state without rounding and exclude wider reference feedback. Report the exact missing acquisition or tolerance bound if the gate fails."
+      ]
     }
   ],
   "stopping": [
