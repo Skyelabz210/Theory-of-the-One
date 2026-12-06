@@ -339,8 +339,21 @@
         "Compare per-field digit demands and operator count with the uniform guarded and 33-extra-digit bounded controls",
         "Keep valuation acquisition source-bound, explicitly guard insufficient digits, and do not claim current observed residues create new information",
         "Check the result against an independent exact bounded reference and the all-time real/nonzero certificate",
-        "Do not auto-expand to new meshes or general Navier–Stokes"
+        "Do not auto-expand to new meshes or general Navier–Stokes",
+        "Use FL-PRESSURE-ROW as an independent physical benchmark on the already-used eight-plane mesh; keep the neutral alternating orbit and zero-alternating control distinct."
       ]
+    },
+    {
+      "id": "FL-PRESSURE-ROW",
+      "priority": 17,
+      "state": "verified",
+      "depends_on": [
+        "FL-PRESSURE-REAL",
+        "FL-THETA-SOURCE"
+      ],
+      "outcome": "All-time fixed-row small-data positivity and relaxation with exact checkerboard preservation, plus source-generated 64-step eight-plane benchmark.",
+      "evidence": "periodic-row/README.md",
+      "acceptance_scope": "Grouped planar model on fixed periodic rows; sufficient radius shrinks as N increases. Exact source replay on the already-used eight-plane mesh. No generic 3D or continuum claim."
     }
   ],
   "stopping": [
