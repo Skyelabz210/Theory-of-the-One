@@ -15,3 +15,7 @@ The [amplitude jump](reflected-amplitude-jump/README.md) groups the exact multip
 The [prefix-free reflected jump](reflected-prefix-free/README.md) removes both prefix tables and the inverse table, and certifies exact indexed pressure at depth twelve. On the original nonsymmetric fixture the [signed adjacent-plane velocity difference](step-2110-shear/README.md) survives the ambiguous intermediate state at its sharp 6/144-digit width; the full state still refuses.
 [Exact block products](reflected-block-products/README.md) combine the pressure factors in 1,078 strands at depth twelve without changing the result. The nonsymmetric [shear window](step-2112-shear-window/README.md) preserves the same adjacent-plane read through the triple pole, with precise sharp widths at 2111 and 2112.
 The [full-width triple-pole readout](step-2113-full-width-observables/README.md) separates the original-width velocity second difference, one density deviation and a later plane velocity from the lower-width adjacent shear.
+
+## Pressure-bearing diffusive benchmark
+
+The [Taylor–Green comparison](diffusive-taylor-green/README.md) tests nonconstant pressure and vorticity on one fixed-viscosity source across four grids. Vorticity error falls at both times; the pressure rebound survives projection onto the main pressure mode. The prime-11 replay crosses the initial nonunits without widening by retaining the source factor before collision.

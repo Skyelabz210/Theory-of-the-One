@@ -889,7 +889,7 @@
     },
     {
       "id": "FL-PHYSICAL-DIFFUSIVE-MIXED-MANUFACTURED",
-      "state": "ready",
+      "state": "verified",
       "priority": 18,
       "depends_on": [
         "FL-PHYSICAL-DIFFUSIVE-MULTIMODE",
@@ -900,6 +900,23 @@
         "Choose a smooth exact continuum benchmark with closed-form pressure and velocity (e.g. planar periodic Taylor–Green), state its viscosity, scaling, and lattice initialization, and use fixed physical observables/times across actual refinement.",
         "Start with a bounded exact residue experiment and an independent reference. Track any scale or nonunit gate separately from real consistency; no rounding or reference feedback in represented state.",
         "Distinguish finite mesh agreement and actual refinement from a PDE theorem. Avoid claiming closure just because constant-pressure pure shear has passed."
+      ],
+      "evidence": "diffusive-taylor-green/README.md",
+      "outcome": "Matched-time Taylor–Green comparator at ν=1/48; certified vorticity error decreases on every doubling, pressure rebounds at two time/grid pairs (also in the dominant Fourier mode). Exact three-digit prime-11 chart crosses 16 initial density poles on 8² via authenticated source factorization, and passes 104,832 full-population comparisons through 32². Prime 17 has later unit-branch refusals on 16² and 32²; 64² is comparator-only.",
+      "acceptance_scope": "Finite comparator delivered, including adverse pressure result. No all-grid pressure rate, cross-prime continuation, real-from-residues recovery, or general NS closure."
+    },
+    {
+      "id": "FL-PHYSICAL-DIFFUSIVE-PRESSURE-PREPARATION",
+      "state": "ready",
+      "priority": 18,
+      "depends_on": [
+        "FL-PHYSICAL-DIFFUSIVE-MIXED-MANUFACTURED"
+      ],
+      "question": "Is the Taylor–Green pressure rebound from start-up acoustic phase, or does the matched-time pressure error persist after source-derived moment preparation?",
+      "gates": [
+        "Keep the exact same Taylor–Green continuum source, ν and fixed-time vorticity control. Before changing the scheme, use the baseline dominant pressure coefficient on a prespecified [1/8,1/4] time window (report max and an integrated squared error, not just a signed average).",
+        "Derive any prepared moments from the source and continuity balance or a stated discrete stream identity, not the measured pressure error. Do not change only nonequilibrium populations at fixed moments: full relaxation erases that before streaming.",
+        "Separate exact prime-lane throughput and refusal from the real comparator. Preserve zero rounding, conservation, positivity, and an independent held-out control. Retain rebound and failed controls regardless of result."
       ]
     }
   ],
