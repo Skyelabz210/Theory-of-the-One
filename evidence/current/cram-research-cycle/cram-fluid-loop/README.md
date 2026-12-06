@@ -12,3 +12,4 @@ On the original nonsymmetric seed, the [step-2110 two-step read](step-2110-targe
 The reflected [depth-eight streaming replay](reflected-depth8/README.md) extends the absolute pressure and outgoing field check through output 9,120,001, without widening the live chart.
 
 The [amplitude jump](reflected-amplitude-jump/README.md) groups the exact multiplicative pressure factors by prime-11 return class. It obtains absolute pressure at the first depth-nine and depth-eleven poles without streaming the intervening steps; the period tables and storage are explicit.
+The [prefix-free reflected jump](reflected-prefix-free/README.md) removes both prefix tables and the inverse table, and certifies exact indexed pressure at depth twelve. On the original nonsymmetric fixture the [signed adjacent-plane velocity difference](step-2110-shear/README.md) survives the ambiguous intermediate state at its sharp 6/144-digit width; the full state still refuses.

@@ -622,7 +622,7 @@
     },
     {
       "id": "FL-THETA-2110-CONSUMER",
-      "state": "ready",
+      "state": "verified",
       "priority": 25,
       "depends_on": [
         "FL-THETA-2110-TARGET"
@@ -632,7 +632,10 @@
         "Name the physical observable and exact matched-time comparator in advance",
         "Require factorization over the complete packet uncertainty or a minimal same-packet counterexample, not algebraic rewrites of the known H",
         "Keep the nonsymmetric full-state refusal explicit; do not route to general Navier–Stokes."
-      ]
+      ],
+      "evidence": "step-2110-shear/README.md",
+      "outcome": "Signed adjacent-plane velocity difference is fixed at 6/144 digits without new source. Exact Taylor cancellation over entire packet, and all next digits witnessed.",
+      "acceptance_scope": "Matched-time discrete velocity difference on original nonsymmetric grouped fixture; no full-state recovery or comparison to physical units/continuum."
     },
     {
       "id": "FL-THETA-REFLECTED-AMPLITUDE-JUMP",
@@ -653,7 +656,7 @@
     },
     {
       "id": "FL-THETA-REFLECTED-PREFIX",
-      "state": "ready",
+      "state": "verified",
       "priority": 25,
       "depends_on": [
         "FL-THETA-REFLECTED-AMPLITUDE-JUMP"
@@ -663,6 +666,37 @@
         "Match all seven known indexed endpoints and multiple streamed controls with exact class counts",
         "Disclose peak construction precision, samples and retained storage; if a deeper case is attempted validate source-bound units independently and charge any enlarged setup",
         "No automatic continuum or nonsymmetric extension"
+      ],
+      "evidence": "reflected-prefix-free/README.md",
+      "outcome": "No retained prefix or inverse tables. Exact pressure 8304 at input 468461217251, the first depth-twelve pole; 34504 sampled positions for that indexed query plus 2662 reusable unit-phase setup samples. Two distinct source precisions agree.",
+      "acceptance_scope": "Reflected seed only; class counts and proof-backed products, bounded controls, no streamed comparison at distant endpoints."
+    },
+    {
+      "id": "FL-THETA-SHEAR-WINDOW",
+      "state": "ready",
+      "priority": 26,
+      "depends_on": [
+        "FL-THETA-2110-CONSUMER"
+      ],
+      "question": "Does the same signed adjacent-plane velocity difference factor through the existing packet at the next matched times 2111 and 2112, or was 2110 a single cancellation?",
+      "gates": [
+        "Preselect the same S=J0/ρ0−J2/ρ2, not a redesigned observable; assess valuation branch across the entire old fiber",
+        "Use exact transport and a reproduced independent reference; if a new pole or ambiguity blocks, isolate the first new digit and smallest pair",
+        "No rounding, added source or continuation of guessed full state"
+      ]
+    },
+    {
+      "id": "FL-THETA-REFLECTED-PREFIX-BLOCKS",
+      "state": "ready",
+      "priority": 27,
+      "depends_on": [
+        "FL-THETA-REFLECTED-PREFIX"
+      ],
+      "question": "Can source-bound p-adic shifts replace sampled partial class products by exact block products without building a new period table?",
+      "gates": [
+        "Compare exact factors on the same unit and positive-depth classes and all nine existing checkpoints",
+        "Account for polynomial degree, algorithmic samples and bootstrap widths; retain an omitted-depth negative control",
+        "Do not seek a more distant index absent a new method or stronger discriminator."
       ]
     }
   ],

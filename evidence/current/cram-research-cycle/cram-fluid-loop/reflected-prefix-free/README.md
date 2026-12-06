@@ -1,0 +1,17 @@
+# Reflected pressure jump without prefix tables
+
+This version reads the same scaled pressure and grouped fields modulo 11⁴ as the [original indexed jump](../reflected-amplitude-jump/README.md), without retaining its 163,726 product prefixes, 163,726 count prefixes, or inverse table. It reaches the first depth-twelve pole at input **468,461,217,251** on the same named reflected seed. The computed incoming momentum is 5,262, density unit 7,379, absolute scaled pressure **8,304**, and outgoing grouped fields `(1967,6337,0,6337)`. All numbers except the input and scale are residues modulo 14,641. No step-by-step trajectory claim is made at this distance.
+
+## Exact counting and short products
+
+Retain the exact source-bound return classes of the [prior proof](../reflected-amplitude-jump/README.md). For a target input T, let N be the number of scheduled positions of a class strictly earlier than T, before filtering. For positive depth, positions omitted from the class are exactly the indices ℓ≡a mod 11, where a is determined by the next source-bound residue class. The omitted count is 0 for N≤a, otherwise 1+⌊(N−1−a)/11⌋. This counts the exact-depth visits without an array of count prefixes. The two unit classes omit none. The sum of admitted counts must equal the elapsed inputs since setup; the replay deliberately omits depth 12 and confirms the guard rejects the read after the depth-12 visit. Weighted counts give the scale.
+
+Let P be the class period, W the product for a full period and N=qP+h. The required class multiplier is W^q times its length-h prefix. For a positive-depth class W=−1 by the unit permutation proof, so no full period needs sampling. If h≤P−h, accumulate just the prefix; otherwise accumulate only the suffix and multiply its inverse by W. Skipped deeper entries act as factors 1. For the two unit phases W is computed once by scanning 1,331 entries per phase. Unit inverses are evaluated on demand. This uses one running product per class calculation, not one slot per phase entry. Prefix length is not bounded independently of read precision.
+
+## Receipts and costs
+
+The 17-digit setup ends at input 50 with scale 17; the distinct 16-digit setup ends at input 47 with scale 16. Both obtain the same output values at all nine target inputs, and the first seven agree with the earlier table-based receipt. The exact independent cap-13 comparator checks nine selected depth, pressure, field and scale reads through input 50,000; it never contributes to the producer. At the depth-12 checkpoint the 17-digit run uses 34,504 sampled positions in addition to the reusable 2,662 unit-phase setup samples; this count includes skipped positions, not tests against 468 billion transitions. Temporary compilation uses a polynomial ladder (952 coefficients stored modulo 11¹⁶ in the 17-digit setup), working residues, a fixed-size per-depth metadata list at this setup, and exact input/scale integers. Receipt serialization is not part of the producer state. This is not a whole-process memory benchmark or a bound independent of depth.
+
+At the depth-12 input the scale rises from 171,769,112,986 to 171,769,112,998. The following input is depth zero with pressure 10,489 modulo 14,641. These are exact indexed computations on the reflected fixture, not a continuum or arbitrary-flow result, nor a Lean proof.
+
+Run `node replay.cjs 17` and `node replay.cjs 16`; compare the receipts and the prior [table jump](../reflected-amplitude-jump/receipt.json).
