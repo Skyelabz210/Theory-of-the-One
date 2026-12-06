@@ -42,3 +42,10 @@ The unresolved product is the exact next candidate support *for presence only*. 
 **Targeted control.** With candidates {5,7,11,13,17,19}, h=4 and N a square, the batched read confirms 7·11 and leaves 13·17 unresolved. An authentic refinement only modulo (13·17)^6 distinguishes the true branch (13 survives; 17 cancels) from a coarse same-residue denominator variant where both cancel. The queried modulus is 47 bits instead of 124 for blanket six-level refinement; those are widths, not total compute or acquisition costs. The optional exact multiplicity query for 11 is separate.
 
 Run `node prime-mining.cjs`. It independently checks 3,799,334 balanced source pairs at widths 1–4 (including backgrounds divisible by the test prime and mixed depth thresholds) and 20,450 batched exponent profiles. No same-orbit probability, asymptotic independence of primes, general fluid claim or new Lean build is inferred.
+
+## Follow-up proofs and observables
+
+- [Exact pole return clocks, unit cycles and prime reachability](prime-orbits/README.md)
+- [Targeted winding read via UniversalLift](overlap-operator/README.md)
+- [Sharp weighted-character widths at 2 and 17](character-width/README.md)
+- [Lean-checked normalized odd and dyadic ties](tie-lemmas/README.md)

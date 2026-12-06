@@ -29,11 +29,13 @@ This is a reusable distinction between the source digits an operation needs, a c
 
 Start with [the prime-number mining results](PRIME_MINING.md): exact single- and paired-pole valuations for the first balanced ensemble, and a batched mask separating present, absent and unreadable denominator primes.
 
+The [exact return-clock proofs](prime-orbits/README.md) distinguish period-3 and period-10 paired pole returns on one matched symmetric trajectory, and prove later poles are excluded for specific prime-13 seeds. The [same-packet proof at 2063](../cram-fluid-loop/step-2063/README.md) identifies exactly one missing source digit in the earlier fixed-capacity chart.
+
 The [multi-prime sweep sources and raw results](sweeps/README.md) include prime and seed controls. Their N-sweeps vary digit capacity, not spatial grid size. A horizon stop and a precision refusal are different results. The current proof scope is the grouped row; the experiments imply neither a universal law across primes nor a continuum result.
 
 ## Checked Lean boundary
 
-Six Lean theorems now prove signed center normalization, source phase to quotient, the exact alias criterion and background invisibility. [Center module](../../../../formal/universal/PrimeObservableCenter.lean) · [Invisibility module](../../../../formal/universal/PrimeObservableInvisibility.lean) · [Pinned build and axiom report](lean-axioms.txt). The local precision theorems in PROOFS.md and the end-to-end chart replay remain distinct from those machine-checked lemmas.
+Six Lean theorems now prove signed center normalization, source phase to quotient, the exact alias criterion and background invisibility. [Center module](../../../../formal/universal/PrimeObservableCenter.lean) · [Invisibility module](../../../../formal/universal/PrimeObservableInvisibility.lean) · [Pinned build and axiom report](lean-axioms.txt). Two more [Lean-checked tie lemmas](tie-lemmas/README.md) prove the normalized dyadic extra bit is sharp and one of two unit increments is sufficient at an odd tie. The full local pressure precision theorem and the end-to-end chart replay remain distinct from those machine-checked lemmas.
 
 ## Reproduce and continue
 
