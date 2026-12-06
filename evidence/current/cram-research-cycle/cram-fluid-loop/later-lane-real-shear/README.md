@@ -1,0 +1,20 @@
+# Exact eight-plane real shear at time 1/2 from 626 residue digits
+
+Same (N=8, ω=1) acoustic four-update sample as [planar physical refinement](../planar-physical-refinement/README.md); no continuum or fixed-viscosity generalization. Same source family as the t=1/4 certificate: longitudinal triangular density and Jx=0 exact, Jy odd with denominator T0=8^5 and |Jy|≤1/2. Reflection gives S=8Jy(+1)/rho(+1); longitudinal trajectory independent of Jy. Longitudinal denominator L0=2 suffices (increments of 1/2); T/L=C=16384 stays fixed.
+
+## Source bound without materializing late trajectory fractions
+
+For a source cell with rho=A/L, Jx=X/L and Jy=Y/T, linear emissions clear by 6L or 6T and quadratic emissions by 2LA or 2TA respectively. For any destination choose next L as 6·lcm(source L_j)·lcm(source A_j) or any positive common multiple of these required factors, and T=CL. All factors below are theoretical integer clearing denominators; not every bound is itself a clearing denominator.
+
+After t1 take L1=12; the five distinct reflected t1 A values computed directly from input are 120010,120006,120000,119994,119990. For each needed t2 plane j=0,1,2,3 compute the exact clearing denominator L2_j=6 L1 lcm(A1 at reflected neighbors). These are the *only* trajectory denominator values evaluated. Let B2_j=R L2_j, R=10020. For t3 sources i=0,1,2 of the t4 score use reflected neighbor sets G0={1,0}, G1={0,1,2}, G2={1,2,3}. Define F_i=6 lcm(L2_j: j∈G_i). A valid L3_i is F_i times product of unknown A2_j over G_i; its upper bound uses B2_j instead. The joint L3 lcm divides lcm(F_i) times the product of A2_j over the union {0,1,2,3}, so the common clearing denominator for t4 plane1 is bounded by 6·lcm(F_i)·product_j B2_j times product_i [R F_i product_(j∈G_i) B2_j]. This is the 1063-bit integer bound L4 in receipt, not a computed physical denominator. No t2, t3 or t4 density numerators are materialized.
+
+Finite physical bound independent of either comparator: write rho=10000+d, |d|≤D, |Jx|≤U. Grouped formulas give D'≤D+U+2U²/rho_min and U'≤D/3+U+U²/rho_min (absolute sum of the pressure weights). The rational inequalities justify successive (D,U)=(1,0),(1,1),(3,3),(7,5),(13,9). Thus 9987≤rho≤10013<R. Transverse grouped linear transport gives |Jy'|≤(1+U/rho_min)max|Jy|, hence all four updates are bounded by (1+9/9987)^4/2<1. Modulo any certified 11-adic lane the t4 output rho at +1 is a unit and the scored lane is scale zero, which the replay tests before reconstruction.
+
+With an actual clearing denominator L≤L4, fields rho=A/L, Jy=Y/(CL) imply S=Y/[(C/8)A], so abs numerator≤Amax=C L4, denominator≤H=(C/8)R L4. 626 is the least w satisfying 11^w>2Amax H; this is sharp only for that sufficient inequality, not a nonobservability claim at width625. Two bounded fractions with equal residue must then agree by their integral cross product. The extended Euclidean stop at remainder≤Amax obtains the unique genuinely reduced fraction; the existence comes from the source bound and unit denominator. Producer read only that scalar and did not reconstruct physical full fractions.
+
+## Exact tests
+
+630 source digits retain 628,627,627,626 across four updates. One-short 629 retains only 625 and the *declared certificate* refuses. A separate full 19-population modular run starts650, ends646 with scale1, and checks all48 grouped coordinates at step4 modulo 11^626 after scale alignment; independent full 192-bit directed real interval contains the scalar after reconstruction. Neither reference supplies the candidate observations. For the earlier transverse alias multiply by (2M+1)/(M+1), M=11^626. It is modularly indistinguishable on the scored lane, but its nonzero source numerator at plane1 is not integral on T0 lattice (M+1 greatly exceeds it and gcd(M+1,2M+1)=1). This is source-family exclusion, not a claim that an arbitrary real state aliases less. Width/storage and EEA divisions are exact counts, no wall-clock advantage asserted. The four-step physical sample is an exact finite grouped shear output, not a general all-time certificate.
+
+
+Run `node replay.cjs` and compare [receipt.json](receipt.json).

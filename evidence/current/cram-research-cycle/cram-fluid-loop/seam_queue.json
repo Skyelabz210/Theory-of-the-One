@@ -822,7 +822,7 @@
     },
     {
       "id": "FL-PHYSICAL-DIFFUSIVE-SHEAR-CONTROL",
-      "state": "ready",
+      "state": "verified",
       "priority": 19,
       "depends_on": [
         "FL-PHYSICAL-FIXED-VISCOSITY"
@@ -832,11 +832,14 @@
         "Use a smooth pure transverse mode with certified analytic comparator, matched viscosity and unchanged physical initial profile across grids.",
         "Separate kinetic initial layer and agreement with finite D3Q19 from a hydrodynamic claim. No rounding or feedback into the lane producer.",
         "Quantify precision and retained non-equilibrium state; test the previously proved acoustic-limit obstruction as a control."
-      ]
+      ],
+      "evidence": "diffusive-shear-control/README.md",
+      "outcome": "Pure transverse cosine at fixed viscosity 1/48 using diffusive time 8/N². Prime-11 representation stays exact at fixed four coefficient digits; prime-17 sister and independent dyadic analytic reference. Proved centered real shear error <5/N² through T≤1/2; observed refinements across N=8,16,32,64. Acoustic first-slope countercontrol separates.",
+      "acceptance_scope": "Smooth one-mode pure-transverse invariant sector, uniform density/constant pressure; proof-backed real O(N^-2) error, not a mixed-mode or full Navier-Stokes result."
     },
     {
       "id": "FL-PHYSICAL-LATER-SHEAR-CERT",
-      "state": "ready",
+      "state": "verified",
       "priority": 21,
       "depends_on": [
         "FL-PHYSICAL-SHEAR-LANE-CERT"
@@ -845,6 +848,37 @@
       "gates": [
         "Declare and price the bound independently of the held-out reference. Record a minimal unresolved alias or certificate-width refusal instead of assuming the early proof carries over.",
         "Prefer linear transverse transport along the common longitudinal trajectory. No rounding, reference feedback, or materializing full late fractions."
+      ],
+      "evidence": "later-lane-real-shear/README.md",
+      "outcome": "Exact original eight-plane scalar at physical t=1/2 from 626 output digits (630 initialized) and factored source height. One-short 625 refuses under this certificate; 48 full-population grouped modular controls at all certified digits; independent real enclosure. Scalar fraction has 593-bit numerator and 607-bit denominator.",
+      "acceptance_scope": "Named four-update full-relaxation source family; reconstructs only the shear, no actual late height evaluated. 626 is sufficient for this proof, not intrinsic or a runtime win."
+    },
+    {
+      "id": "FL-PHYSICAL-DIFFUSIVE-MULTIMODE",
+      "state": "ready",
+      "priority": 21,
+      "depends_on": [
+        "FL-PHYSICAL-DIFFUSIVE-SHEAR-CONTROL"
+      ],
+      "question": "Can the exact phase representation control a mixed-frequency transverse shear at matched physical times when a single read aliases under mesh sampling?",
+      "gates": [
+        "Use a specified smooth source and at least one distinguishable high-mode/control, not a relabelled one-mode test.",
+        "Prove a predeclared error bound that accounts for unresolved spatial frequencies, and check independently with a sister lane and a real reference.",
+        "Do not add nonconstant pressure or nonlinear longitudinal dynamics without a new admissible model."
+      ]
+    },
+    {
+      "id": "FL-PHYSICAL-TARGETED-SHEAR-BUDGET",
+      "state": "ready",
+      "priority": 23,
+      "depends_on": [
+        "FL-PHYSICAL-LATER-SHEAR-CERT"
+      ],
+      "question": "Can pathwise shared factors or a certified transverse transfer functional reduce the 626-digit sufficient budget on the exact same t=1/2 read?",
+      "gates": [
+        "Compare against the declared 625-digit refusal without treating it as information-theoretic—report a true alias if claiming a lower bound.",
+        "Compute the certificate independently of the decoded fraction and don't use the endpoint as a fitted prior.",
+        "Price authentic source acquisition, temporary arithmetic, and exact reference separately. Keep full-state reconstruction out of the producer."
       ]
     }
   ],
