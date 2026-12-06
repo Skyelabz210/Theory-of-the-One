@@ -422,18 +422,34 @@
     },
     {
       "id": "FL-THETA-2063",
-      "state": "ready",
+      "state": "verified",
       "priority": 19,
       "depends_on": [
         "FL-THETA-2050-CERT",
         "FL-THETA-SUPPORT"
       ],
       "question": "In the imported fixed-capacity center/enclosure chart, exactly which uncertainty direction forces output 2063 to depth 5/143 and can a same-capacity producer overcome it?",
-      "evidence": "../prime-observables/README.md",
+      "evidence": "step-2063/README.md",
       "gates": [
         "Use original 252/390 online profiles and independently reproduce the local separating fiber or prove it is only a guard",
         "Wider trace only as referee; no widening, prefix replay, rounding or full-fraction reconstruction in candidate",
         "Check both step-2050 and step-2053 poles and report the next actual refusal, not just a passed checkpoint"
+      ],
+      "outcome": "Reproduced first refusal at 2063 in both chart profiles and proved a rank-one separating fiber for the full carried enclosure. The missing digit is the plane-0 density's next base-11 digit relative to center, and the ambiguity is not a guard artifact.",
+      "acceptance_scope": "Exact modular replay and classical local certificate, original three-plane trajectory. Same-packet recovery is impossible over the admitted coset; no fixed-capacity producer from the exact seed established."
+    },
+    {
+      "id": "FL-THETA-2063-SELECTOR",
+      "state": "ready",
+      "priority": 19,
+      "depends_on": [
+        "FL-THETA-2063"
+      ],
+      "question": "Can the original chart carry the single exact plane-0 density digit before step 2062 by reallocating existing capacity, or can an invariant make that digit observable from the transported state?",
+      "gates": [
+        "Trace the rank-one source digit backward to the last authentic read; distinguish seeded trajectory constraints from the full admitted uncertainty coset",
+        "Price any retained digit against displaced digits at exactly the same total capacity; no prefix replay, widening, rounding, wide-referee feedback or full fractions",
+        "Reproduce both 2050 and 2053, pass 2063 with both profile target widths or prove the appropriate budget obstruction, and report the next actual refusal"
       ]
     }
   ],
