@@ -29,3 +29,5 @@ The [second-collision certificate](offaxis-second-collision/README.md) crosses f
 The [refined pressure read](offaxis-refined-capacity/README.md) carries four N=16 updates at fixed prime‑11 coefficient width in a symmetry-packed state. Both pressure readouts require a quartic real field after launch; the finite coefficient reads are exact, but absolute real certification on this finer grid remains open. Separately, the [pinned Lean square-zero prefix proof](reflected-block-lean/README.md) verifies the abstract block algebra used in the reflected branch.
 
 The [finer real-pressure boundary](offaxis-refined-real-bound/README.md) cross-checks the physical intervals with an independent separable stencil. Its conserved local alias distinguishes narrow real enclosures from an exact lift and gives a strict conditional denominator window for all four embeddings.
+
+A [relative-norm continuation](offaxis-refined-relative-lift/README.md) verifies both exact finer-grid pressure reads through collision two and acquires collision-three relative norms. It gives a strict scope/cap boundary for the remaining fourth-collision read, not a continuation claim.
