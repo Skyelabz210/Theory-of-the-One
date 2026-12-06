@@ -1,4 +1,4 @@
-"""Derive pchart.py from the delivered chart.py by four asserted, mechanical edits.
+"""Derive pchart.py from the delivered chart.py by seven asserted, mechanical edits.
 Everything else in the producer is byte-for-byte the delivered code."""
 import sys, pathlib
 src = pathlib.Path(sys.argv[1]).read_text()
