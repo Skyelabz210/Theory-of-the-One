@@ -555,7 +555,7 @@
     },
     {
       "id": "FL-THETA-REFLECTED-DEPTH6",
-      "state": "ready",
+      "state": "verified",
       "priority": 22,
       "depends_on": [
         "FL-THETA-REFLECTED-COCYCLE"
@@ -565,11 +565,14 @@
         "Derive rather than assume the degree and unit at one more phase digit",
         "Verify absolute pressure at the actual output 416829 against independent unchanged source, report exact next refusal or bounded horizon",
         "Report compiler/bootstrap, static phase packet and live state costs separately."
-      ]
+      ],
+      "evidence": "reflected-depth7/README.md",
+      "outcome": "Exact four-digit absolute pressure crosses depths six and seven without widening the seven-digit live chart. First refusal output 9113583 at exact depth eight. Separate exact phase-only quadratic correction at first depth nine.",
+      "acceptance_scope": "Single reflected seed with more static phase digits and compiler bootstrap. Full streamed pressure only through 9113582; phase-only beyond."
     },
     {
       "id": "FL-THETA-2109-OBSERVABLE",
-      "state": "ready",
+      "state": "verified",
       "priority": 22,
       "depends_on": [
         "FL-THETA-2076-SOURCE"
@@ -579,6 +582,36 @@
         "Do not repeat wider padded shape sweeps without a changed representation",
         "Use local and capped-source alias controls; maintain both contrasts for a full-state claim",
         "Price static source and saved phase alongside live persistent packet."
+      ],
+      "evidence": "step-2109-observable/README.md",
+      "outcome": "At the actual refused step 2109, five compensated reads avoid the pole at 7/145 digits and J1'−23C02 is sharp at 9/147, with no new source. Tested 121 same-packet alternatives per profile and rejected full continuation.",
+      "acceptance_scope": "One exact partial output on both named nonsymmetric profiles, not a full-state repair or continuum result."
+    },
+    {
+      "id": "FL-THETA-REFLECTED-DEPTH8",
+      "state": "ready",
+      "priority": 23,
+      "depends_on": [
+        "FL-THETA-REFLECTED-DEPTH6"
+      ],
+      "question": "Use phase-conditioned affine cancellation to actually cross the first depth-eight pressure collision, and price quadratic correction for future depth-nine reads.",
+      "gates": [
+        "Match the four-digit absolute pressure at output 9113583 against independent unchanged source; distinguish unit-only calculation at 301421147 from transported amplitude",
+        "Price one-time source acquisition, phase record and live chart separately; no rounding, full fractions, rewind or wider referee feedback",
+        "Avoid repeating a very long sweep when the next genuine issue is amplitude transport between authenticated pole reads."
+      ]
+    },
+    {
+      "id": "FL-THETA-2110-TARGET",
+      "state": "ready",
+      "priority": 23,
+      "depends_on": [
+        "FL-THETA-2109-OBSERVABLE"
+      ],
+      "question": "Which exact next-step pressure-safe targets survive the evolved rank-one uncertainty, and can a physically useful quotient be advanced without falsely filling the full state?",
+      "gates": [
+        "Use the same-packet output-2110 counterexample as adverse control, and identify the independent pressure/field quantity before testing",
+        "Separate proved effect of the entire packet from individual finite differences. Price all additional source digit and continuation requirements."
       ]
     }
   ],
