@@ -589,7 +589,7 @@
     },
     {
       "id": "FL-THETA-REFLECTED-DEPTH8",
-      "state": "ready",
+      "state": "verified",
       "priority": 23,
       "depends_on": [
         "FL-THETA-REFLECTED-DEPTH6"
@@ -599,11 +599,14 @@
         "Match the four-digit absolute pressure at output 9113583 against independent unchanged source; distinguish unit-only calculation at 301421147 from transported amplitude",
         "Price one-time source acquisition, phase record and live chart separately; no rounding, full fractions, rewind or wider referee feedback",
         "Avoid repeating a very long sweep when the next genuine issue is amplitude transport between authenticated pole reads."
-      ]
+      ],
+      "evidence": "reflected-depth8/README.md",
+      "outcome": "Crosses first depth-eight pressure pole (g=108 mod11^4) and streams through bounded output 9120001 with unchanged seven-digit projective and four-digit amplitude lanes.",
+      "acceptance_scope": "Named reflected grouped fixture; 9120000 exact modular comparisons, source-bound 12-digit setup and 23-digit static affine packet."
     },
     {
       "id": "FL-THETA-2110-TARGET",
-      "state": "ready",
+      "state": "verified",
       "priority": 23,
       "depends_on": [
         "FL-THETA-2109-OBSERVABLE"
@@ -612,6 +615,54 @@
       "gates": [
         "Use the same-packet output-2110 counterexample as adverse control, and identify the independent pressure/field quantity before testing",
         "Separate proved effect of the entire packet from individual finite differences. Price all additional source digit and continuation requirements."
+      ],
+      "evidence": "step-2110-target/README.md",
+      "outcome": "Unchanged packet synthesizes exact two-step H at w+1 and cross-time 23H+6J1 at w+3; no unavailable collision pressure was used and full state still refuses.",
+      "acceptance_scope": "Nonsymmetric fixture; classical proof and root/worker exact replays over 127 packet representatives for each initialized capacity."
+    },
+    {
+      "id": "FL-THETA-2110-CONSUMER",
+      "state": "ready",
+      "priority": 25,
+      "depends_on": [
+        "FL-THETA-2110-TARGET"
+      ],
+      "question": "Can one physically meaningful weak-pressure or shear observable consume the verified quotient, or provably distinguish its indistinguishable states? Do not seek arbitrary higher-width combinations.",
+      "gates": [
+        "Name the physical observable and exact matched-time comparator in advance",
+        "Require factorization over the complete packet uncertainty or a minimal same-packet counterexample, not algebraic rewrites of the known H",
+        "Keep the nonsymmetric full-state refusal explicit; do not route to general Navier–Stokes."
+      ]
+    },
+    {
+      "id": "FL-THETA-REFLECTED-AMPLITUDE-JUMP",
+      "state": "verified",
+      "priority": 24,
+      "depends_on": [
+        "FL-THETA-REFLECTED-DEPTH8"
+      ],
+      "question": "Can the prime return classes move absolute pressure to distant poles without a full trajectory sweep?",
+      "gates": [
+        "Source-bound disjoint classes and omitted-depth guard",
+        "Exact checkpoints against streamed reference and second precision setup",
+        "Price table storage separately from streamed live widths"
+      ],
+      "evidence": "reflected-amplitude-jump/README.md",
+      "outcome": "Exact indexed absolute pressures 13151 at first depth-nine input 301421147 and 3304 at first depth-eleven input 1587574433, mod11^4. Compiles 163713 periodic entries, no intervening sweep; verifies eleven full-period products equal −1.",
+      "acceptance_scope": "Named reflected fixture; classical proof and exact replay, not full streamed validation or fixed total memory."
+    },
+    {
+      "id": "FL-THETA-REFLECTED-PREFIX",
+      "state": "ready",
+      "priority": 25,
+      "depends_on": [
+        "FL-THETA-REFLECTED-AMPLITUDE-JUMP"
+      ],
+      "question": "Can the −1 complete-period product eliminate permanent prefix tables and support a source-authenticated checkpoint read for deeper poles, with a separate physically useful observable?",
+      "gates": [
+        "Match all seven known indexed endpoints and multiple streamed controls with exact class counts",
+        "Disclose peak construction precision, samples and retained storage; if a deeper case is attempted validate source-bound units independently and charge any enlarged setup",
+        "No automatic continuum or nonsymmetric extension"
       ]
     }
   ],

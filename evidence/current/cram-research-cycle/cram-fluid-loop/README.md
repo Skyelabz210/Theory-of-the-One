@@ -6,3 +6,9 @@ Initial swarm: conservative phase/carry repair, exact matched-time refinement, a
 ## Reflected pressure follow-up
 
 The [fixed normalized reserve](reflected-reserve/README.md) carries the exact prime-11 pressure through step 2400 on both reflected profiles. Its all-level projective clock proves that pole depths grow without bound on this seed, so the reserve extends the chart but does not close the all-time pressure problem.
+
+On the original nonsymmetric seed, the [step-2110 two-step read](step-2110-target/README.md) recovers a momentum–density projection through two collisions without filling the refused intermediate state, dividing at the pole or reading the next pressure. Both sharp widths and the remaining aliases have exact replay controls.
+
+The reflected [depth-eight streaming replay](reflected-depth8/README.md) extends the absolute pressure and outgoing field check through output 9,120,001, without widening the live chart.
+
+The [amplitude jump](reflected-amplitude-jump/README.md) groups the exact multiplicative pressure factors by prime-11 return class. It obtains absolute pressure at the first depth-nine and depth-eleven poles without streaming the intervening steps; the period tables and storage are explicit.
