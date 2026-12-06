@@ -49,3 +49,4 @@ Run `node prime-mining.cjs`. It independently checks 3,799,334 balanced source p
 - [Targeted winding read via UniversalLift](overlap-operator/README.md)
 - [Sharp weighted-character widths at 2 and 17](character-width/README.md)
 - [Lean-checked normalized odd and dyadic ties](tie-lemmas/README.md)
+- [One-digit depth clocks: p11 deep poles every 33, p29 eventual simplicity](depth-clock/README.md)

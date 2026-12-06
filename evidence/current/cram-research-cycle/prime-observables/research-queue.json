@@ -171,7 +171,7 @@
     },
     {
       "id": "PO-MINE-DEPTH",
-      "state": "ready",
+      "state": "verified",
       "priority": 3,
       "depends_on": [
         "PO-MINE-ENTRY"
@@ -182,7 +182,9 @@
         "Explain p11 depth-2 hits at input 5,38,71 without extrapolating from three samples",
         "Test candidate depth and one-short aliases on p11 versus p29 and distinct positive seeds",
         "Resolve phase and deeper-digit dependence without claiming an indefinitely fixed-capacity whole state"
-      ]
+      ],
+      "evidence": "depth-clock/README.md",
+      "outcome": "Exact one-digit normalized depth return on the named symmetric trajectory: H→H+8 mod11 yields deeper poles exactly at 5+33k; H→16 mod29 after the second pole proves all poles simple on the matched seed. Narrow observer only, not a full-state chart."
     },
     {
       "id": "PO-MINE-BERNOULLI",
@@ -197,6 +199,21 @@
         "Name all Bernoulli and normalization denominators before using a modular inverse",
         "Use the same-observable exact rational referee separately and identify any lost digit with a one-short signed witness",
         "No claims about zeros, asymptotic prime distribution or acceleration"
+      ]
+    },
+    {
+      "id": "PO-MINE-DEPTH3",
+      "state": "ready",
+      "priority": 3,
+      "depends_on": [
+        "PO-MINE-DEPTH"
+      ],
+      "role": "Prime return-map lift",
+      "question": "Is there an exact second-lift clock for depth at least 3 at prime 11, and what is the smallest authentic packet that can carry it?",
+      "acceptance": [
+        "Treat observed input 104 and 467 as clues only; include earlier and held-out controls",
+        "Track the first insufficient lower-width observation and retain the public scale correction whenever it survives in the target width",
+        "Prove a return law or exhibit same-packet divergent deeper behavior; no same-capacity full-state claim"
       ]
     }
   ],
