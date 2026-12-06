@@ -907,7 +907,7 @@
     },
     {
       "id": "FL-PHYSICAL-DIFFUSIVE-PRESSURE-PREPARATION",
-      "state": "ready",
+      "state": "verified",
       "priority": 18,
       "depends_on": [
         "FL-PHYSICAL-DIFFUSIVE-MIXED-MANUFACTURED"
@@ -917,6 +917,23 @@
         "Keep the exact same Taylor–Green continuum source, ν and fixed-time vorticity control. Before changing the scheme, use the baseline dominant pressure coefficient on a prespecified [1/8,1/4] time window (report max and an integrated squared error, not just a signed average).",
         "Derive any prepared moments from the source and continuity balance or a stated discrete stream identity, not the measured pressure error. Do not change only nonequilibrium populations at fixed moments: full relaxation erases that before streaming.",
         "Separate exact prime-lane throughput and refusal from the real comparator. Preserve zero rounding, conservation, positivity, and an independent held-out control. Retain rebound and failed controls regardless of result."
+      ],
+      "evidence": "diffusive-pressure-window/README.md",
+      "outcome": "Baseline density-pressure window peak and integrated square both decline through 64² despite endpoint rebounds. Replaying the stated formula with the missing sin θ restored makes both density scores improve over baseline on all four grids; the uncorrected replay worsens the two finer grids. Either correction requires a scaled prime-11 chart at the 16 coarse launch poles, where 11 f_rest ≡ 9 mod 11. Stress-mode pressure on the baseline reaches peak 3.081e−6 at 64²; 144 residue-read cross-checks across all launches and both split rings through 32².",
+      "acceptance_scope": "Finite window and exact localized representation witness; no lane-only real read, general pressure rate, causal diagnosis of endpoint rebound, or NS closure."
+    },
+    {
+      "id": "FL-PHYSICAL-DIFFUSIVE-OFFAXIS-STRESS",
+      "state": "ready",
+      "priority": 18,
+      "depends_on": [
+        "FL-PHYSICAL-DIFFUSIVE-PRESSURE-PREPARATION"
+      ],
+      "question": "Can CRAM carry and certify real pressure from the full stress for a flow whose pressure is invisible to both axial slices?",
+      "gates": [
+        "Use the specified equal-length nonparallel modes a=(1,2), b=(2,1); exact continuum pressure is at a±b. Derive it from the stress contraction q_i q_j/|q|², with the axial-only read as a zero negative control. Check mixed component sign and alias/full-cartesian controls before expensive runs.",
+        "Use fixed ν and matched physical window on at least two resolved meshes, held-out full-population or independent stress calculation, positivity, conservation and no rounding. Keep a narrow original-prime chart refusal distinct from global accuracy.",
+        "Separate real scoring from exact residue matching. Attempt an authentic observable-only lift or signed/rational height bound for one sharp off-axis pressure read; report candidate aliases or insufficient width if it refuses. Do not substitute unconstrained reconstruction or the independent real answer."
       ]
     }
   ],

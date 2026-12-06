@@ -19,3 +19,5 @@ The [full-width triple-pole readout](step-2113-full-width-observables/README.md)
 ## Pressure-bearing diffusive benchmark
 
 The [Taylor–Green comparison](diffusive-taylor-green/README.md) tests nonconstant pressure and vorticity on one fixed-viscosity source across four grids. Vorticity error falls at both times; the pressure rebound survives projection onto the main pressure mode. The prime-11 replay crosses the initial nonunits without widening by retaining the source factor before collision.
+
+The [pressure-window follow-up](diffusive-pressure-window/README.md) keeps the endpoint rebounds and verifies that the stated continuity correction, with the missing sine restored, improves both window scores on every tested mesh. Stress-derived pressure has a separate exact modular read. The next source forces a mixed-axis tensor read.
