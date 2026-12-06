@@ -361,7 +361,7 @@
     {
       "id": "FL-THETA-COMPOSE",
       "priority": 18,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-THETA-TARGETS"
       ],
@@ -370,6 +370,23 @@
         "Do not re-run source-volume experiments without a changed dependency rule or target",
         "Use the one-step pressure-kernel classification as a proof baseline and the step-7 pole fiber as a falsifier",
         "Distinguish an exact target read from a closed state or a faster whole solver; keep no-rounding and general NS pause"
+      ],
+      "outcome": "Two-step pressure-blind kernel classified over Q and all fields of odd characteristic; characteristic-two kernel already stabilizes at one. Verified a local nonlinear failure of one-step closure and an exact pole alias.",
+      "evidence": "compose-targets/README.md",
+      "acceptance_scope": "Grouped periodic row; arbitrary pressure classification and two exact positive three-plane controls. No closed full-state chart, speed benchmark or continuum claim."
+    },
+    {
+      "id": "FL-THETA-SUPPORT",
+      "priority": 19,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-COMPOSE"
+      ],
+      "question": "For a named nonlinear pressure pole, can the exact multi-step source stencil omit the pole after phase cancellation and still deliver an independent local reading at the requested scale?",
+      "gates": [
+        "Derive the temporal stencil for the requested target and identify its coefficient valuations before acquiring any reciprocal",
+        "Use original integer source and match a wider independent residue reference; compare to one-short or omitted-source failure, with the positive pole alias as a negative control",
+        "Charge only changed dependency schedules; no rounding, no general Navier–Stokes restart"
       ]
     }
   ],
