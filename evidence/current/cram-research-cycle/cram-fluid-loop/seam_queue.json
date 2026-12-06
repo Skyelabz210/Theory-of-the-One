@@ -673,7 +673,7 @@
     },
     {
       "id": "FL-THETA-SHEAR-WINDOW",
-      "state": "ready",
+      "state": "verified",
       "priority": 26,
       "depends_on": [
         "FL-THETA-2110-CONSUMER"
@@ -683,11 +683,14 @@
         "Preselect the same S=J0/ρ0−J2/ρ2, not a redesigned observable; assess valuation branch across the entire old fiber",
         "Use exact transport and a reproduced independent reference; if a new pole or ambiguity blocks, isolate the first new digit and smallest pair",
         "No rounding, added source or continuation of guessed full state"
-      ]
+      ],
+      "evidence": "step-2112-shear-window/README.md",
+      "outcome": "Same adjacent-plane S is exact at 2111 as 11S with valuation −1 and at 2112 unscaled, each sharp 5/143 digits. Missing direction becomes pure momentum before triple pole, so the transition adds no more loss.",
+      "acceptance_scope": "Original nonsymmetric fixed packet, two matched discrete times; no general fluid or restored full-state claim."
     },
     {
       "id": "FL-THETA-REFLECTED-PREFIX-BLOCKS",
-      "state": "ready",
+      "state": "verified",
       "priority": 27,
       "depends_on": [
         "FL-THETA-REFLECTED-PREFIX"
@@ -697,6 +700,37 @@
         "Compare exact factors on the same unit and positive-depth classes and all nine existing checkpoints",
         "Account for polynomial degree, algorithmic samples and bootstrap widths; retain an omitted-depth negative control",
         "Do not seek a more distant index absent a new method or stronger discriminator."
+      ],
+      "evidence": "reflected-block-products/README.md",
+      "outcome": "Uses 2090 source factor evaluations instead of 34504 sampled positions at the exact depth-twelve checkpoint; unit-phase setup 44 vs 2662. Same nine indexed receipts, classical strand factorization, 70 direct span comparisons per precision.",
+      "acceptance_scope": "Exact four-degree residue-product arithmetic on named reflected flow; counts factor evaluations, not wall-clock savings."
+    },
+    {
+      "id": "FL-THETA-SHEAR-TRIPLE-POLE-CRITERION",
+      "state": "ready",
+      "priority": 28,
+      "depends_on": [
+        "FL-THETA-SHEAR-WINDOW"
+      ],
+      "question": "Derive a reusable precision rule for a common depth-one pole after the missing-state directions enter the density kernel. Separate shear from momentum-only pressure amplification.",
+      "gates": [
+        "Prove sufficient conditions for all admitted packet representatives, not an observed tangent at one fixture",
+        "Compare the 2111 triple-pole witness against a controlled same-precision deformation that fails the density-kernel condition; record exact limiting read",
+        "No source widening or arbitrary continuum claim"
+      ]
+    },
+    {
+      "id": "FL-THETA-REFLECTED-BLOCK-BOUND",
+      "state": "ready",
+      "priority": 29,
+      "depends_on": [
+        "FL-THETA-REFLECTED-PREFIX-BLOCKS"
+      ],
+      "question": "Formalize the nilpotent exact product identity and the width/operation bound usable beyond four requested residue digits.",
+      "gates": [
+        "Separate the algebraic factor identity from the source-specific return-map lemma; use the pinned Lean toolchain or record precise formalization limits",
+        "Test a different width against exact single-factor controls, accounting for compiler/bootstrap and family assumptions",
+        "Avoid pursuing farther reflected indices without a different method or needed control"
       ]
     }
   ],
