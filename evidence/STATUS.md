@@ -4,6 +4,11 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 # Evidence status — research draft
 
+## 6 December 2026 — fixed-capacity prime-11 checkpoint
+
+[Prime observables](current/cram-research-cycle/prime-observables/README.md): imported fixed-capacity profiles crossed 431 poles, passed through output 2062, and first refused 2063. Supplied hashes and reference replays were checked. General local precision proofs are classical with exact replay; six normalization, invisibility and alias lemmas passed a targeted pinned Lean build. The full local precision formalization and wider-machine transfer remain open.
+
+
 ## 30 November 2026 — current CRAM evidence reconciliation
 
 [Theory of the One PR #1](https://github.com/Skyelabz210/Theory-of-the-One/pull/1) merged the six-lane CRT equivalence, composite and overlapping sister-tray resolution and the fifth-operator proofs at `e8cddbf9cf3c85867794f32e17ee538eb6921be2`. The fixed primary is `{2,3,5,7,11,13}` with product 30,030. Winding is derived on demand under the observations' same-source premise. This does not prove that an operational producer binds an observation to its source or epoch. The same merge includes the selected primary-power tower, finite continuous readouts and finite-stage character parameterization. It does not make that tower cofinal for arbitrary moduli. [Proof guide](../docs/WINDING_ENGINE.md) · [375 core theorem declarations and 44,196 regression assertions](current/winding-engine/README.md).

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "baseline": "5deacc47ac2b0794e86bdaa104b00f25b1201761",
+  "objective": "Determine what prime-dependent exact observables let CRAM preserve and query without widening a carried packet; separate proven local precision, online transport, and wider machine transfer.",
+  "route": {
+    "repository": "Skyelabz210/Theory-of-the-One",
+    "branch": "codex/cram-research-cycle",
+    "review": "https://github.com/Skyelabz210/Theory-of-the-One/pull/5"
+  },
+  "limits": {
+    "max_active": 3,
+    "max_dispatches": 8,
+    "max_attempts_per_ticket": 3,
+    "max_followups_per_finding": 2
+  },
+  "tickets": [
+    {
+      "id": "PO-2050",
+      "state": "verified",
+      "role": "Replay reviewer",
+      "question": "Does the original uploaded online chart cross the third-width boundary without widening?",
+      "outcome": "Both profiles certify through output 2062, first refusal 2063, 431 passed poles. Primary bundle and parameterized prime-11 trace replay match independently.",
+      "evidence": "README.md"
+    },
+    {
+      "id": "PO-LOCAL",
+      "state": "verified",
+      "role": "Algebra and independent replay",
+      "question": "What is the sharp independent-fiber width of an exact prime-power monomial or complete collision?",
+      "outcome": "Classical proofs and exact integer replay; isolated edge cases at 2,3 and p-divisible exponents.",
+      "evidence": "PROOFS.md"
+    },
+    {
+      "id": "PO-FORMAL",
+      "state": "ready",
+      "priority": 1,
+      "depends_on": [
+        "PO-LOCAL"
+      ],
+      "role": "Lean formalizer and axiom reviewer",
+      "question": "Can the center compatible division and sharp local width/minimum lemmas be mechanized without introducing an axiom?",
+      "acceptance": [
+        "Pin current formal/universal toolchain; prove center quotient identity and quotient-period rule before valuation and tie lemmas",
+        "Human-readable proof sits beside Lean source; targeted build and axiom print checked by independent reviewer",
+        "Exact dyadic and odd-prime attainment witnesses; no default-precision or overlap assumptions hidden in statement"
+      ],
+      "progress": "Six center normalization, alias and public-background invisibility lemmas passed pinned targeted Lean build and axiom checks. Remaining: sharp full local valuation/minimum theorem and attaining witnesses.",
+      "evidence": "lean-axioms.txt"
+    },
+    {
+      "id": "PO-PRIME",
+      "state": "ready",
+      "priority": 2,
+      "depends_on": [
+        "PO-2050",
+        "PO-LOCAL"
+      ],
+      "role": "Prime/seed researcher and reproducibility reviewer",
+      "question": "Which loss and recovery mechanisms persist at other primes, and which depend on the seed, ring width, or pressure-pole selection?",
+      "acceptance": [
+        "Use actual p11 and p29 recurring-pole cases, p13 horizon control plus matched positive seeds and one-short data",
+        "Split first-refusal, matched oracle span, scale bumps, and exact alias; independent source must not feed candidate",
+        "Claim only tested primes/seeds and finite horizon unless exact theorem extends scope"
+      ]
+    },
+    {
+      "id": "PO-MACHINE",
+      "state": "ready",
+      "priority": 2,
+      "depends_on": [
+        "PO-LOCAL"
+      ],
+      "role": "CRAM operator and adversarial reviewer",
+      "question": "Can one source-bound query contract pay only necessary prime digits across an overlapping sister read and another existing CRAM operator?",
+      "acceptance": [
+        "Use actual pinned UniversalLift or coefficient readout as same-observable baseline; compare native direct lanes and certified overlap",
+        "Run the p5 X^5/Y fixture and one exact held-out input; check same-source/phase, coupled LCM capacity, wrong-binding, unknown-prime and one-short negatives independently",
+        "No new lanes, no Garner or hidden scalar, no generic scalability claim"
+      ]
+    },
+    {
+      "id": "PO-ONLINE",
+      "state": "routed",
+      "depends_on": [
+        "PO-2050"
+      ],
+      "role": "Current fluid swarm",
+      "question": "Which exact uncertainty generator triggers output 2063 and can the same-capacity chart avoid it?",
+      "evidence": "../cram-fluid-loop/seam_queue.json",
+      "acceptance": [
+        "Run fixed 252/390 profiles and separate wider referee; no widening, prefix replay, rounding, or reconstruction in producer",
+        "Preserve prior chart and explicit bounded counterexample"
+      ]
+    }
+  ],
+  "stopping": [
+    "Stop only when scoped proof and operator gates are verified, no actionable evidence-backed ticket remains, shared blocker exhausts three materially distinct attempts, or Anthony pauses.",
+    "Do not auto-expand to continuum or general NS."
+  ]
+}

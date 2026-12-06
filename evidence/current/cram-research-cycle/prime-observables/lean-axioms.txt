@@ -1,0 +1,22 @@
+Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)
+'CRAM.PrimeObservable.center_background_div' depends on axioms: [propext, Quot.sound]
+'CRAM.PrimeObservable.center_background_reduced' depends on axioms: [propext, Quot.sound]
+'CRAM.PrimeObservable.normalized_chart_from_phase' depends on axioms: [propext]
+'CRAM.PrimeObservable.normalized_chart_alias_iff' depends on axioms: [propext]
+'CRAM.PrimeObservable.centered_background_invisible_iff' depends on axioms: [propext, Quot.sound]
+'CRAM.PrimeObservable.centered_background_invisible_at_depth' depends on axioms: [propext, Quot.sound]
+d44bc480a865592f04847d776024b29807ef25e79b0ffb7f2330d6b948d7573c  PrimeObservableCenter.lean
+1c4b8e8cfe486b48c56811f4bbd69ba147b0ad2484f94b44a195e70db3bf839a  PrimeObservableInvisibility.lean
+
+Targeted command from formal/universal: lake build +PrimeObservableCenter +PrimeObservableInvisibility
+info: k_elimination_universal: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built PrimeObservableCenter (949ms)
+info: PrimeObservableCenter.lean:82:0: 'CRAM.PrimeObservable.center_background_div' depends on axioms: [propext, Quot.sound]
+info: PrimeObservableCenter.lean:83:0: 'CRAM.PrimeObservable.center_background_reduced' depends on axioms: [propext, Quot.sound]
+info: PrimeObservableCenter.lean:84:0: 'CRAM.PrimeObservable.normalized_chart_from_phase' depends on axioms: [propext]
+info: PrimeObservableCenter.lean:85:0: 'CRAM.PrimeObservable.normalized_chart_alias_iff' depends on axioms: [propext]
+ℹ [3/3] Built PrimeObservableInvisibility (642ms)
+info: PrimeObservableInvisibility.lean:29:0: 'CRAM.PrimeObservable.centered_background_invisible_iff' depends on axioms: [propext, Quot.sound]
+info: PrimeObservableInvisibility.lean:30:0: 'CRAM.PrimeObservable.centered_background_invisible_at_depth' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).

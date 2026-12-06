@@ -30,6 +30,12 @@ The broader organizing criterion is exact observability: a requested result is r
 
 For the fixed six-lane configuration, start with the [Safe Basis, phase locking, sister trays and fifth-operator proof guide](docs/WINDING_ENGINE.md). It links the proofs here to the matching CRAM geometry and Rust transduction in NINE65.
 
+## Prime observables: fixed-capacity fluid breakthrough
+
+CRAM can preserve a digit the next nonlinear collision needs without carrying a reconstructed fraction. At the prime-11 pole into step 2050, the chosen center is evaluated at the original ring capacity while the true state's uncertainty is tracked separately. Both fixed-register profiles now certify through **step 2062**, including **431 pressure poles**; both first refuse at **2063**. [Result, limits, uploads, and reproduction](evidence/current/cram-research-cycle/prime-observables/README.md).
+
+The [prime-power observability proofs](evidence/current/cram-research-cycle/prime-observables/PROOFS.md) establish sharp source widths for unit monomials and the complete local pressure read, including cancellation at small primes. They separate a digit proved to exist, a packet that actually carries it, and a prime not covered by the declared frame. Six [Lean-checked normalization and alias lemmas](formal/universal/PrimeObservableCenter.lean) pin down what the phase packet determines. The [research queue](evidence/current/cram-research-cycle/prime-observables/research-queue.json) tracks Lean formalization, multi-prime controls, and transfer to other CRAM operators. No general-fluid, all-time, or continuum conclusion is implied.
+
 ## Mock theta functions in the residue construction
 
 Lean constructs the coefficients of all four functions in Ramanujan's original third-order group. Each summand has numerator $q^{n^2}$.
