@@ -19,6 +19,8 @@ Example: `CRAM_P=29 python3 -I sweep.py nsweep 6 252 300 4 20000 1,-1,0,0`
 
 Seeds are (d0, d1, j0, j1) integers. The third density and momentum are minus the sum of the first two.
 
+Initial total densities must be nonzero. The first-step zero-pressure shortcut uses the supplied integer momenta. A nonzero momentum divisible by the ring modulus still goes through the ordinary valuation checks.
+
 `results/` holds the raw JSON lines behind every number in the write-up.
 
 To regenerate the saved files, run `python3 -B ../replay_sweeps.py --jobs 4`. A smaller invocation such as `python3 -B ../replay_sweeps.py pairs_p11_orig.jsonl` runs one experiment. The complete run compares every JSON field in nineteen JSONL files and four scan summaries. The four scans each evaluate 441 seeds using the chart alone. [Replay inputs](../replay_sweeps.py)

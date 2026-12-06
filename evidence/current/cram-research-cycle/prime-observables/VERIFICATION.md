@@ -24,6 +24,8 @@ The polynomial producer starts independently from the integer pulse with 1,100 b
 
 The field reference uses two integer rings of widths 320 and 336. Their common digits measure numerical agreement. The exact-rational comparison covers states 0 through 8. The capacity series and scans use the chart alone. The nondefault-background regression uses 9,974 and two seeds. The archived driver reported 21 and 22 field mismatches because its references used 10,000. The working driver passes the chart's background to both reference implementations and checks both scale tags. The same control now has zero field, scale and exact-prefix mismatches.
 
+The initial rest shortcut also needs the exact seed momentum. At prime 11, capacity eight, background 11¹⁷ and seed (0, 1, 11⁸, 0), both momentum registers initially read zero. The actual plane-0 pressure is 1/(2·11). The archived parameterized chart emitted a state at scale zero. The corrected chart refuses the unresolved valuation at input zero. The same densities with exactly zero momenta still advance. All archived sweep seeds have momentum magnitudes below their ring modulus and have nonzero initial densities, so the old and corrected seed tests coincide on that corpus.
+
 Run these commands from this directory with Python 3.10 or newer and assertions enabled. The polynomial producer and the skill's earlier replays use the skill's pinned dependency. The fixed-capacity bundle and supplementary sweeps use the Python standard library.
 
 ~~~sh
@@ -33,3 +35,5 @@ python3 -B replay_sweeps.py --jobs 4
 ~~~
 
 The results above used Python 3.12.14 and gmpy2 2.2.2. The original local prime-observable Node replay also passed 161,280 signed-exponent and 2,551,878 full-collision comparisons. The skill's separate checks rerun the three earlier carrier groups, the seven prime-power groups and supplied F–K programs. Its inventory matches all ten session inputs and identifies the repeated census receipt. [Skill and commands](../../../../.agents/skills/cram-fluid-prime-power/SKILL.md)
+
+To rebuild the paper, run `pdflatex -halt-on-error white-paper.tex` twice from the skill's `references` directory.

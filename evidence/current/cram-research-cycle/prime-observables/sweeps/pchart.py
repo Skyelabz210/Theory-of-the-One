@@ -64,6 +64,10 @@ class Chart:
             raise ValueError("capacity must admit the shape guard (maximum 4096)")
         self.cap, self.k, self.mod = cap, shape, P**cap
         self.e, self.t = 0, 0
+        d0, d1, j0, j1 = seed
+        if any(BACK + d == 0 for d in (d0, d1, -d0-d1)):
+            raise ValueError('initial physical density is zero')
+        self.initial_rest = j0 == 0 and j1 == 0
         self.x = [v % self.mod for v in seed]
         self.a, self.basis = cap, AXES
         self.contrast=(0,0)
@@ -74,7 +78,7 @@ class Chart:
         if self.t>=65535:
             raise ArithmeticError("step tag exhausted")
         d,j=full(self.x)
-        if self.t==0 and not any(self.x[2:]):
+        if self.t==0 and self.initial_rest:
             # Exact seed J=0 at all sites. All nonlinear pressures vanish.
             self.x=update(d,j,[0]*3,1,self.mod)
             self.t=1

@@ -53,6 +53,21 @@ def check_background():
     print("PASS both independent references at background 9974", flush=True)
 
 
+def check_initial_momentum():
+    # The first seed has pressure 1/(2*11) on plane 0, although its momentum
+    # vanishes modulo the eight-digit ring. The second seed really is at rest.
+    p, cap = 11, 8
+    seeds = f"0,1,{p**cap},0;0,1,0,0"
+    moving, resting = run_script(p, ["sweep.py", "seeds", cap, 2, 1, 32, 1, seeds],
+                                 background=p**(2*cap+1))
+    if (moving["reason"], moving["refusal"]) != ("raise:valuation unresolved", 0):
+        raise ValueError(f"aliased momentum took the exact-rest shortcut: {moving}")
+    if (resting["reason"], resting["refusal"], resting["e"], resting["exact_mismatch_steps"]) != (
+            "horizon", 1, 0, 0):
+        raise ValueError(f"exact rest control disagrees: {resting}")
+    print("PASS exact rest and unresolved nonzero momentum", flush=True)
+
+
 def replay(case):
     filename, prime, args = case
     actual = run_script(prime, args)
@@ -78,6 +93,7 @@ def main():
         parser.error("provide a positive job count and existing result filenames")
     selected = [case for case in available if not args.files or case[0] in args.files]
     check_background()
+    check_initial_momentum()
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = [pool.submit(replay, case) for case in selected]
         for future in as_completed(futures):
