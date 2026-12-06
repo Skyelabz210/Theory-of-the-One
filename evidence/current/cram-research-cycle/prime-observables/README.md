@@ -31,6 +31,21 @@ Start with [the prime-number mining results](PRIME_MINING.md): exact single- and
 
 The [multi-prime sweep sources and raw results](sweeps/README.md) include prime and seed controls. Their N-sweeps vary digit capacity, not spatial grid size. A horizon stop and a precision refusal are different results. The current proof scope is the grouped row; the experiments imply neither a universal law across primes nor a continuum result.
 
+## Individual pressures at output 2,063
+
+On the carried enclosure at input 2,062, the two pressure contrasts have different sharp precisions. With a six-digit field packet, the plane-0 minus plane-2 contrast has five common digits and the plane-1 minus plane-2 contrast has seven. The corresponding widths are 143 and 145 in the larger profile. The ordinary full-state chart still first refuses output 2,063.
+
+| Requested profile | Guaranteed digits of C₀₂ | Guaranteed digits of C₁₂ | Hidden plane-0 density digit on the trajectory |
+|---|---:|---:|---:|
+| 252 center digits, 6 field digits | 5 | 7 | 1 |
+| 390 center digits, 144 field digits | 143 | 145 | 4 |
+
+The incoming scale exponent is 502 and the density orders are (1, 0, 0). Plane 0 loses a digit when its density is divided by 11. The other two densities are units, and the scale increase multiplies both of their pressures by 11. The six-digit packet reads C₁₂ as 12,816,936 modulo 11⁷, which reduces to 416,009 modulo 11⁶. The independently evolved original seed gives C₀₂ as 717,905 modulo 11⁶.
+
+For sharpness, vary the first stored enclosure column, whose leading entries in balanced coordinates are (1, 0, 7, 0). The eleven alternatives agree on all available fields. Advancing its parameter by one changes C₀₂ by 5 at place 11^(w−1) and changes C₁₂ by 9 at place 11^(w+1), modulo the next power in each case. The proof applies to states admitted by the chart's enclosure. Whether a tighter forward representation can retain enough information for the full state remains open here. [White paper, section “Which pressure survives the first refused output?”](../../../../.agents/skills/cram-fluid-prime-power/references/white-paper.pdf) · [Editable source](../../../../.agents/skills/cram-fluid-prime-power/references/white-paper.tex)
+
+The project skill reads a selected pair from a declared packet. The independent polynomial replay checks the original pulse against both full chart prefixes, then enumerates the local witnesses. [Skill and example](../../../../.agents/skills/cram-fluid-prime-power/SKILL.md) · [Replay](replay_packet.py) · [Recorded results](../../../../.agents/skills/cram-fluid-prime-power/assets/prime11-step2063.json)
+
 ## Checked Lean boundary
 
 Six Lean theorems now prove signed center normalization, source phase to quotient, the exact alias criterion and background invisibility. [Center module](../../../../formal/universal/PrimeObservableCenter.lean) · [Invisibility module](../../../../formal/universal/PrimeObservableInvisibility.lean) · [Pinned build and axiom report](lean-axioms.txt). The local precision theorems in PROOFS.md and the end-to-end chart replay remain distinct from those machine-checked lemmas.
