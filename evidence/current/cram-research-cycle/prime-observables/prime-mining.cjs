@@ -43,3 +43,19 @@ for(let h=1;h<=3;h++){
  }
 }
 console.log(JSON.stringify({batchedPrimeValuationVectors:batchCount}));
+
+const ps=[5n,7n,11n,13n,17n,19n],Pall=ps.reduce((x,y)=>x*y,1n);
+const factor=(e)=>ps.reduce((n,p,i)=>n*p**BigInt(e[i]),1n);
+const J=factor([1,1,1,2,3,0]),D=factor([1,3,5,5,5,0]),N=J*J, L=Pall**4n,alias=D+L*11n**2n*17n**2n;
+function masks(N,D,R,h){
+ const L=R**BigInt(h),n=gcd(N,L),d=gcd(D,L),g=gcd(n,d);
+ return [gcd(d/g,R),g/gcd(g,L/R),d/g];
+}
+assert.equal(D%L,alias%L);
+assert.deepEqual(masks(N%L,D%L,Pall,4),[77n,221n,847n]);
+assert.deepEqual(masks(N%L,alias%L,Pall,4),[77n,221n,847n]);
+const T=221n**6n;
+assert.deepEqual(masks(N%T,D%T,221n,6),[13n,1n,13n]);
+assert.deepEqual(masks(N%T,alias%T,221n,6),[1n,1n,1n]);
+assert.equal(D/gcd(N,D),121121n);
+console.log(JSON.stringify({supportOnlyBits:T.toString(2).length,fullBits:(Pall**6n).toString(2).length}));
