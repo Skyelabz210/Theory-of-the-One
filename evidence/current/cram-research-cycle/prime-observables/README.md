@@ -27,6 +27,8 @@ That change first improves certified depth at step 8. At input 2049 it has prese
 
 This is a reusable distinction between the source digits an operation needs, a chosen representative's evaluable image, and what the packet proves about the true image. See the [classical prime-power and full-pressure proofs](PROOFS.md): sharp source widths for signed unit monomials, the dyadic extra bit, and sharp independent-fiber pressure bounds that detect derivative cancellation rather than charge for every formal denominator. A nonfluid p=5 example shows both the exponent precision gain and precise one-digit failure controls. These statements do not certify arbitrary correlated fibers or find undeclared primes.
 
+Start with [the prime-number mining results](PRIME_MINING.md): exact single- and paired-pole valuations for the first balanced ensemble, and a batched mask separating present, absent and unreadable denominator primes.
+
 The [multi-prime sweep sources and raw results](sweeps/README.md) include prime and seed controls. Their N-sweeps vary digit capacity, not spatial grid size. A horizon stop and a precision refusal are different results. The current proof scope is the grouped row; the experiments imply neither a universal law across primes nor a continuum result.
 
 ## Checked Lean boundary
