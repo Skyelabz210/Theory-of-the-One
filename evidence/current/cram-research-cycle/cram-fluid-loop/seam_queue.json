@@ -298,7 +298,7 @@
     {
       "id": "FL-THETA-SOURCE",
       "priority": 16,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-THETA-PROJECTIVE",
         "FL-THETA-SPARSE"
@@ -310,7 +310,10 @@
         "Benchmark any bounded solution against the minimal 33-extra-digit readout; distinguish state width, export width, and source acquisition",
         "Do not improvise unrelated wider tests or reopen general Navier–Stokes",
         "Use FL-PRESSURE-REAL as the all-time positive reference for the named pulse. Track exact zero separately from a certified tiny real bound; canonical density denominator growth is now a proved cost."
-      ]
+      ],
+      "outcome": "Exact bounded source rooted at the initial integer pulse, independent wider readout comparison, and guarded per-coordinate demand schedule",
+      "evidence": "limb-source/README.md",
+      "acceptance_scope": "Five-digit 11-adic outputs throughout the named 256-step fixture. Internal live width varies and reaches 71 digits; no fixed total width or alternate mesh proof."
     },
     {
       "id": "FL-PRESSURE-REAL",
@@ -322,6 +325,22 @@
       "outcome": "All-time positive grouped dynamics, explicit two-step quadratic decay, exact finite-step nonvanishing, and quantitative canonical denominator lower bounds.",
       "evidence": "real-decay/README.md",
       "acceptance_scope": "All-time for original exact three-plane pulse; wider small-data balanced-triple positivity and decay only. No other meshes, continuum, or recurrent prime-11 result."
+    },
+    {
+      "id": "FL-THETA-TARGETS",
+      "priority": 17,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-SOURCE",
+        "FL-THETA-SPARSE"
+      ],
+      "question": "Can an output-driven source evaluate only the required hydrodynamic contrast on a longer trajectory, charging the source work as well as exported digits?",
+      "gates": [
+        "Compare per-field digit demands and operator count with the uniform guarded and 33-extra-digit bounded controls",
+        "Keep valuation acquisition source-bound, explicitly guard insufficient digits, and do not claim current observed residues create new information",
+        "Check the result against an independent exact bounded reference and the all-time real/nonzero certificate",
+        "Do not auto-expand to new meshes or general Navier–Stokes"
+      ]
     }
   ],
   "stopping": [
