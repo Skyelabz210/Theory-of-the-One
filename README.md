@@ -36,6 +36,8 @@ CRAM can preserve a digit the next nonlinear collision needs without carrying a 
 
 The [prime-power observability proofs](evidence/current/cram-research-cycle/prime-observables/PROOFS.md) establish sharp source widths for unit monomials and the complete local pressure read, including cancellation at small primes. They separate a digit proved to exist, a packet that actually carries it, and a prime not covered by the declared frame. Six [Lean-checked normalization and alias lemmas](formal/universal/PrimeObservableCenter.lean) pin down what the phase packet determines. The [research queue](evidence/current/cram-research-cycle/prime-observables/research-queue.json) tracks Lean formalization, multi-prime controls, and transfer to other CRAM operators. No general-fluid, all-time, or continuum conclusion is implied.
 
+At the first refused output, the six-digit chart still determines seven digits of the plane-1 minus plane-2 pressure. The plane-0 minus plane-2 pressure has five common digits on that enclosure. The project skill computes either read and the paper proves both limits, including the corresponding 143/145-digit result on the wider chart. [Run the skill](.agents/skills/cram-fluid-prime-power/SKILL.md) · [White paper and proofs](.agents/skills/cram-fluid-prime-power/references/white-paper.pdf) · [Replay the evidence](evidence/current/cram-research-cycle/prime-observables/VERIFICATION.md)
+
 ## Mock theta functions in the residue construction
 
 Lean constructs the coefficients of all four functions in Ramanujan's original third-order group. Each summand has numerator $q^{n^2}$.

@@ -52,11 +52,11 @@ def gate():
 
 
 def oracle_cross(seed, rows, w, W1, cap):
-    """Chart fields mod p^w vs oracle ring W1; oracle known digits via ring W2=W1+16.
-    Also per-step true digit consumption (W1-k_t) vs chart consumption (cap-a_t)."""
+    """Compare fields and scales to two finite rings. The last three digit-loss
+    fields retain their archived names and measure observed agreement of the rings."""
     T = len(rows) - 1
-    o1 = O.run(P, seed, W1, T, 10000)
-    o2 = O.run(P, seed, W1 + 16, T, 10000)
+    o1 = O.run(P, seed, W1, T, C.BACK)
+    o2 = O.run(P, seed, W1 + 16, T, C.BACK)
     if len(o1) < T + 1 or o1[-1] is None or o2[-1] is None:
         return dict(status="oracle-unresolved")
     mism, minknown, escale = 0, 10 ** 9, 0
@@ -64,9 +64,9 @@ def oracle_cross(seed, rows, w, W1, cap):
     for (t, e, vals, b, con, a), (e1, s1), (e2, s2) in zip(rows, o1, o2):
         k = O.agree(s1, s2, P, W1)
         minknown = min(minknown, k)
-        if e1 != e:
+        if e1 != e or e2 != e:
             escale += 1
-        diff = (cap - a) - (W1 - k)      # chart consumption minus measured true consumption
+        diff = (cap - a) - (W1 - k)      # chart depth spent minus observed two-ring loss
         dmin, dmax, dlast = min(dmin, diff), max(dmax, diff), diff
         ref = [s1[0] % P ** w, s1[3] % P ** w, s1[1] % P ** w, s1[4] % P ** w,
                s1[2] % P ** w, s1[5] % P ** w]
@@ -78,7 +78,7 @@ def oracle_cross(seed, rows, w, W1, cap):
 
 
 def exact_cross(seed, rows, w, T0):
-    ex = X.run(P, seed, T0)
+    ex = X.run(P, seed, min(T0, len(rows) - 1), C.BACK)
     bad = 0
     for (t, e, vals, b, con, a), (e2, st) in zip(rows[:T0 + 1], ex):
         ref = [X.modp(st[i], P, w) for i in (0, 3, 1, 4, 2, 5)]
