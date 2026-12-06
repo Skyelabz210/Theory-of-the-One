@@ -329,7 +329,7 @@
     {
       "id": "FL-THETA-TARGETS",
       "priority": 17,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-THETA-SOURCE",
         "FL-THETA-SPARSE"
@@ -341,7 +341,10 @@
         "Check the result against an independent exact bounded reference and the all-time real/nonzero certificate",
         "Do not auto-expand to new meshes or general Navier–Stokes",
         "Use FL-PRESSURE-ROW as an independent physical benchmark on the already-used eight-plane mesh; keep the neutral alternating orbit and zero-alternating control distinct."
-      ]
+      ],
+      "outcome": "Target-dependent exact read bypasses pressure entirely for a classified linear family; nonlinear late contrast needs charged source demand.",
+      "evidence": "target-reads/README.md",
+      "acceptance_scope": "Exact one-step identities on periodic rows; bounded nonlinear source experiments for the named three- and eight-plane fixtures. No closed trajectory chart or performance superiority."
     },
     {
       "id": "FL-PRESSURE-ROW",
@@ -354,6 +357,20 @@
       "outcome": "All-time fixed-row small-data positivity and relaxation with exact checkerboard preservation, plus source-generated 64-step eight-plane benchmark.",
       "evidence": "periodic-row/README.md",
       "acceptance_scope": "Grouped planar model on fixed periodic rows; sufficient radius shrinks as N increases. Exact source replay on the already-used eight-plane mesh. No generic 3D or continuum claim."
+    },
+    {
+      "id": "FL-THETA-COMPOSE",
+      "priority": 18,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-TARGETS"
+      ],
+      "question": "Which useful pressure-blind targets stay pressure-blind over more than one step, and can the rest be charged only for their exact non-cancelling source stencils?",
+      "gates": [
+        "Do not re-run source-volume experiments without a changed dependency rule or target",
+        "Use the one-step pressure-kernel classification as a proof baseline and the step-7 pole fiber as a falsifier",
+        "Distinguish an exact target read from a closed state or a faster whole solver; keep no-rounding and general NS pause"
+      ]
     }
   ],
   "stopping": [
