@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "objective": "Establish when CRAM D3Q19 resolves weak pressure and shear throughout a bounded evolving trajectory, not merely at a shared-oracle endpoint.",
+  "completion_gate": [
+    "Retain exact conservation, positivity on the admitted fixtures, authentic lanes, held-out fault controls and signed capacity refusals for any candidate.",
+    "Check sustained pressure response at matched physical times and shear decay against an independent rational or certified analytic reference, with an explicit error envelope and refinement along the same physical input.",
+    "Record a reproducible build or replay and a separate review for each claimed gate; leave general continuum or Navier–Stokes claims out of scope."
+  ],
+  "baseline": "c15649b40ec11a43c33bf3952a1dcc91e6f44683",
+  "route": {
+    "repository": "Skyelabz210/Theory-of-the-One",
+    "branch": "codex/cram-research-cycle",
+    "draft_pr": 5,
+    "sole_writer": "coordinator"
+  },
+  "limits": {
+    "max_active": 3,
+    "max_dispatches": 8,
+    "max_attempts": 3,
+    "max_followups_per_finding": 2
+  },
+  "tickets": [
+    {
+      "id": "FL-PHASE",
+      "priority": 1,
+      "state": "verified",
+      "attempt": "FL-PHASE-01",
+      "question": "Can bounded carry restore weak pressure and shear at original scale without weakening invariants?",
+      "gates": [
+        "Exact local conservation with explicit positivity/range guards",
+        "Independent evolving-profile check; fixed-state phase mean is not acceptance"
+      ],
+      "outcome": "counterexample",
+      "evidence": "phase-negative/README.md",
+      "acceptance_scope": "Exact local telescope and a reproducible negative for flow accuracy; not a candidate closure."
+    },
+    {
+      "id": "FL-REFINE",
+      "priority": 2,
+      "state": "verified",
+      "attempt": "FL-REFINE-01",
+      "question": "Does finer population scale improve matched-time evolution, not merely first response?",
+      "gates": [
+        "Multiple resolutions, same physical input and time",
+        "Independent discrete diffusion or analytic reference; record complete trajectory error"
+      ],
+      "outcome": "counterexample",
+      "evidence": "matched-time/README.md"
+    },
+    {
+      "id": "FL-GATES",
+      "priority": 3,
+      "state": "verified",
+      "attempt": "FL-GATES-01",
+      "question": "Which controls detect false passes from shared quantizers, and which capacity assumptions are needed?",
+      "gates": [
+        "Reproduce a threshold or witness independently",
+        "Record measurable gates for candidate review"
+      ],
+      "outcome": "counterexample",
+      "evidence": "matched-time/README.md"
+    },
+    {
+      "id": "FL-REVIEW",
+      "priority": 4,
+      "state": "verified",
+      "depends_on_any": [
+        "FL-REFINE",
+        "FL-GATES"
+      ],
+      "question": "Does the strongest proposed result survive independent replay at its exact revision?",
+      "gates": [
+        "Producer and reviewer differ",
+        "Raw receipts and source pin",
+        "No promotion of local tests into continuum claims"
+      ],
+      "outcome": "finding",
+      "evidence": "matched-time/README.md",
+      "review_scope": "Independent coordinator executed both pinned replay harnesses; no physical accuracy repair accepted."
+    },
+    {
+      "id": "FL-SYMMETRY",
+      "priority": 5,
+      "state": "verified",
+      "depends_on": [
+        "FL-REFINE",
+        "FL-GATES",
+        "FL-REVIEW"
+      ],
+      "question": "Can paired rounding preserve both x-moving mass groups for pure transverse shear and suppress spurious x momentum without arresting decay?",
+      "gates": [
+        "Exact group masses and positivity",
+        "Matched physical time against exact heat across dual scales",
+        "Reject persistent residual or identify precise next obstruction"
+      ],
+      "outcome": "finding",
+      "evidence": "grouped-shear/README.md",
+      "review_scope": "Independent coordinator verified all-time linear shear estimate and a residue-produced parking readout; period-three survivor retained."
+    },
+    {
+      "id": "FL-PRESSURE",
+      "priority": 6,
+      "state": "verified",
+      "depends_on": [
+        "FL-SYMMETRY"
+      ],
+      "question": "Can synchronized conservative packing of the x-moving groups recover pressure response along an evolving pure-pressure trajectory without transverse leakage?",
+      "gates": [
+        "Use exact rational x-group baseline",
+        "Check early response and matched-time curves at two resolutions",
+        "Reject unproved transfer or shared-quantizer oracle",
+        "Independent replay and explicit capacity/positivity guards"
+      ],
+      "outcome": "counterexample",
+      "evidence": "pressure-carry/README.md",
+      "acceptance_scope": "Conservative/reflection-symmetric planar candidate and exact matched-time envelopes; period-six counterexample defeats universal decay in the simpler no-Nyquist linear control."
+    },
+    {
+      "id": "FL-ACOUSTIC",
+      "priority": 7,
+      "state": "verified",
+      "depends_on": [
+        "FL-PRESSURE"
+      ],
+      "question": "Can a pressure update preserve reflection and parity while excluding the spurious period-six carry orbit, without incorrectly damping the exact alternating momentum mode?",
+      "gates": [
+        "Replay three-plane exact linear extinction contrast",
+        "Keep even-row Nyquist and zero-amplitude controls distinct",
+        "Retest matched-time pressure against the interval-enclosed nonlinear group reference",
+        "Independent check; no general continuum claim"
+      ],
+      "attempt": "FL-ACOUSTIC-01",
+      "outcome": "representation_obstruction_and_linear_repair",
+      "evidence": "acoustic-quantum/README.md",
+      "acceptance_scope": "Two carry-independent invariants give the minimal sixfold population refinement for exact linear three-plane extinction. Integer nonlinear moments at step two are zero but the independent unrounded reference is nonzero; sustained nonlinear accuracy is not accepted.",
+      "review_scope": "Independent direct-streaming replay with arbitrary signed q, including nonzero momentum fold controls and exact rational nonlinear step-two readout."
+    },
+    {
+      "id": "FL-PRESSURE-TRANSFER",
+      "priority": 8,
+      "state": "superseded",
+      "depends_on": [
+        "FL-ACOUSTIC"
+      ],
+      "question": "Can population precision scale with spatial refinement to reduce whole-trajectory nonlinear pressure error at matched physical times while preserving authentic residue streaming?",
+      "gates": [
+        "Do not use carry schedules on the original quantum to pursue forbidden exact extinction",
+        "Use physically matched population scales divisible by six; keep the original 1/2/3/6 controls and even-row Nyquist",
+        "Start with the existing independent outward-rounded nonlinear reference; retain the exact rational nonzero two-step control",
+        "Measure whole-trajectory density and momentum error on 8/16/32 planes at common acoustic time; refuse aliases and report precision and parking cost",
+        "Keep positivity/conservation and detector controls; distinguish finite evidence from a limiting estimate"
+      ],
+      "outcome": "Rounded population refinement retained as a control only; superseded by no-rounding requirement."
+    },
+    {
+      "id": "FL-THETA-LIFT",
+      "priority": 8,
+      "state": "verified",
+      "depends_on": [
+        "FL-ACOUSTIC"
+      ],
+      "outcome": "No-rounding exact linear packet and exact nonlinear two-step readout on original three-plane input",
+      "evidence": "mock-theta-lift/README.md",
+      "acceptance_scope": "Classical proof of the linear subspace jump and unit-series decoding; exact replay of finite lane and nonlinear boundary controls. No long-time closure or efficiency claim."
+    },
+    {
+      "id": "FL-THETA-TRANSFER",
+      "priority": 10,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-LIFT"
+      ],
+      "question": "Can unrounded mock-theta numerator packets and factored denominator tags advance an evolving nonlinear pressure profile without reconstructing a large scalar at each collision?",
+      "gates": [
+        "No rounding, no auxiliary floating arithmetic, no hidden scalar winding or Garner",
+        "Keep authentic producer-linked numerator and denominator data; on nonunit reject or move to a proved nonunit-safe readout",
+        "Test path against independent exact rational early states and certified interval checks later; use interval bounds only for verification, not as rounded state",
+        "Report loss of capacity, denominator growth, packet cost and source-tag removal control separately; no Navier–Stokes generalization",
+        "Use FL-DRESDEN-CARRIER as a no-reconstruction baseline for local denominator cancellation: independently generate authentic p-power source readings and preserve the remaining denominator factors; compare with direct prime-power projections and measure the cost."
+      ],
+      "outcome": "Exact finite nonlinear transport and fixed dyadic normalized projection; fixed full-rational recovery explicitly ambiguous",
+      "evidence": "dyadic-live/README.md",
+      "acceptance_scope": "Exact source-matched modular trajectories at common lattice time, independent rational checks, and classical all-step 2-adic proof for the three-plane fixture. No unbounded rational readout, universal positivity, or general flow claim."
+    },
+    {
+      "id": "FL-DRESDEN-CARRIER",
+      "priority": 9,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-LIFT"
+      ],
+      "outcome": "Transferred the Dresden quotient-of-gap readout to the joint mod-2/mod-3 pressure channel and checked exact fractional denominator deficits without boundary numerator reconstruction.",
+      "evidence": "dresden-carrier/README.md",
+      "acceptance_scope": "Original Dresden theorem source inspected; cross-domain specialization classical, exact replay only. No full-trajectory claim."
+    },
+    {
+      "id": "FL-THETA-ODD",
+      "priority": 11,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-TRANSFER"
+      ],
+      "question": "Can source-bound local charts preserve other requested pressure observables when homogeneous lanes hit nonunits, without escalating to full rational reconstruction?",
+      "gates": [
+        "Keep the already-proved dyadic law; inspect the first mod-13 loss and independent mod-17 discriminator on matched-time grids",
+        "Identify the exact target functional and certify separation on its admitted state space; use the positive same-mass alias as a control",
+        "Use exact arithmetic and fixed source-bound lanes. Compare local cancellation / rebasing against direct unit-lane transport and report costs and required new observations separately",
+        "Do not claim full rational recovery from fixed observers or a continuum claim"
+      ],
+      "outcome": "Fixed ternary potential and unit-cycle projections, isolated odd-prime rebases; prime 11 requires a separate chart",
+      "evidence": "ternary-live/README.md",
+      "acceptance_scope": "Named three-plane pulse, exact local projections and finite controls only; no full rational recovery, general mesh, or fixed 11-adic claim."
+    },
+    {
+      "id": "FL-THETA-ELEVEN",
+      "priority": 12,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-ODD"
+      ],
+      "question": "Can an exact state coordinate at the 11-adic pole preserve a fixed-width projection without repeatedly requesting a fresh source digit?",
+      "gates": [
+        "Reproduce first 11-adic events at t=4 and t=7, separating scale growth from required observation width",
+        "Compare canonical and homogeneous controls; certify a recurrent chart or provide a minimal same-observation pair with distinct target readings",
+        "Use authentic declared observations and no rounding or full rational reconstruction during evolution; retain prior alias limit",
+        "Keep extensions to wider meshes and full Navier–Stokes out of scope"
+      ],
+      "outcome": "Direct prime-11 chart has a sharp missing-digit bound; pressure-contrast counts distinguish the two observed poles.",
+      "evidence": "eleven-observability/README.md",
+      "acceptance_scope": "Proof and exact replays on named pole neighborhoods, no fixed 11-adic chart or claim about all positive three-plane states or long-time full rational recovery."
+    },
+    {
+      "id": "FL-THETA-FLUX",
+      "priority": 13,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-ELEVEN"
+      ],
+      "question": "Can a pressure-contrast state carry the independent missing base-11 digits to the next collision, without reacquiring them from a scalar source?",
+      "gates": [
+        "Require an authentic producer for the one and two pressure contrasts exposed by the observation-kernel proof",
+        "Show how the contrast evolves across the next pole, or construct a same-joint-observation pair that separates on a later step",
+        "Any online candidate-prime detector must state its observed composite support and verify actual pressure after momentum cancellation; no inference beyond fixed observations",
+        "Do not use rounding, full rational reconstruction during evolution, or extrapolate to other meshes or continuum"
+      ],
+      "outcome": "Two minimal predictive source contrasts cross the named step-7 pole; fresh deeper information is still necessary on the later step-17 crossing for this observation family.",
+      "evidence": "flux-lookahead/README.md",
+      "acceptance_scope": "Classical step-6 producer and independent exact replay, fixed-row later-pole boundary, no recurrent chart or claim for other meshes."
+    },
+    {
+      "id": "FL-THETA-RECURRENT",
+      "priority": 14,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-FLUX"
+      ],
+      "question": "Can a predictive pressure coordinate be advanced across repeated 11-adic poles without wider source reads each time?",
+      "gates": [
+        "Require a source-bound recurrence and test it against the step-6 pair whose full one-extra-digit state agrees but whose step-18 readout differs",
+        "Prove the admitted family and compare the observability rank/precision of the proposed recurrent state with prefetching extra digits; do not call a prefetch its own source",
+        "Preserve no-rounding operation and independent nested-width controls; log further capacity or terminal guards",
+        "No general continuum claims"
+      ],
+      "outcome": "Bounded direct-source obstruction and sharp composed deep precision loss; conditional projective recurrence of poles, no recurrent enriched chart yet.",
+      "evidence": "recurrent-precision/README.md",
+      "acceptance_scope": "Original three-plane fixture from step 6 through step 256, sharp high-depth direct-observation loss 32 at final horizon. Does not prove unbounded loss or exclude other charts."
+    },
+    {
+      "id": "FL-THETA-PROJECTIVE",
+      "priority": 15,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-RECURRENT"
+      ],
+      "question": "Can a source-bound chart track the leading projective pressure flux and its next contrast digits through recurring poles, or certify when a constant-flux exit stops the cycle?",
+      "gates": [
+        "Use the 12-class projective table as a conditional return theorem, not a proof of infinitely many poles",
+        "Compare a flux factor chart against the sharp 32-digit direct state alias and the current composed tangent budget",
+        "Any recurrent source must be explicitly generated from authentic state; pressure prefetch is not a recurrence",
+        "Record a positive closed chart or the exact scope of failure; no rounding, no general NS restart",
+        "Use the verified 33-digit two-direction acquisition as the bounded minimal comparator; separately charge the source producer's internal width and any recurrent extensions."
+      ],
+      "outcome": "Projective return-time observer works on the pinned pulse. Exact contrast-before-scale removes spurious common pressure poles on a positive family, but it yields no lower scale on the named pulse and the current-flux chart is not closed.",
+      "evidence": "projective-contrast/README.md",
+      "acceptance_scope": "Classical necessary constant-exit criterion, exact synthetic positive witnesses and bounded original pulse. No universal all-time recurrence or fixed-width prime-11 producer."
+    },
+    {
+      "id": "FL-THETA-SPARSE",
+      "priority": 15,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-RECURRENT"
+      ],
+      "outcome": "Two source forms (32+1 extra digits) determine the entire requested mod-11 trajectory through step 256; minimal on the pinned deep neighborhood.",
+      "evidence": "sparse-horizon/README.md",
+      "acceptance_scope": "Local target width at least 132. Authentic modular producer tested from exact seed through step 6; wider internal limbs and no recurrent guarantee."
+    },
+    {
+      "id": "FL-THETA-SOURCE",
+      "priority": 16,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-PROJECTIVE",
+        "FL-THETA-SPARSE"
+      ],
+      "question": "Can a different authentic source coordinate generate the future 11-adic contrast digit rather than retaining current pressure or requesting a deeper reading at each pole?",
+      "gates": [
+        "Must distinguish the verified direct+current-flux+valuation alias before step 4",
+        "Retain the exact contrast-before-scale rule as a control; close only on a source-bound recurrence or a mathematically scoped information bound",
+        "Benchmark any bounded solution against the minimal 33-extra-digit readout; distinguish state width, export width, and source acquisition",
+        "Do not improvise unrelated wider tests or reopen general Navier–Stokes",
+        "Use FL-PRESSURE-REAL as the all-time positive reference for the named pulse. Track exact zero separately from a certified tiny real bound; canonical density denominator growth is now a proved cost."
+      ],
+      "outcome": "Exact bounded source rooted at the initial integer pulse, independent wider readout comparison, and guarded per-coordinate demand schedule",
+      "evidence": "limb-source/README.md",
+      "acceptance_scope": "Five-digit 11-adic outputs throughout the named 256-step fixture. Internal live width varies and reaches 71 digits; no fixed total width or alternate mesh proof."
+    },
+    {
+      "id": "FL-PRESSURE-REAL",
+      "priority": 16,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-TRANSFER"
+      ],
+      "outcome": "All-time positive grouped dynamics, explicit two-step quadratic decay, exact finite-step nonvanishing, and quantitative canonical denominator lower bounds.",
+      "evidence": "real-decay/README.md",
+      "acceptance_scope": "All-time for original exact three-plane pulse; wider small-data balanced-triple positivity and decay only. No other meshes, continuum, or recurrent prime-11 result."
+    },
+    {
+      "id": "FL-THETA-TARGETS",
+      "priority": 17,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-SOURCE",
+        "FL-THETA-SPARSE"
+      ],
+      "question": "Can an output-driven source evaluate only the required hydrodynamic contrast on a longer trajectory, charging the source work as well as exported digits?",
+      "gates": [
+        "Compare per-field digit demands and operator count with the uniform guarded and 33-extra-digit bounded controls",
+        "Keep valuation acquisition source-bound, explicitly guard insufficient digits, and do not claim current observed residues create new information",
+        "Check the result against an independent exact bounded reference and the all-time real/nonzero certificate",
+        "Do not auto-expand to new meshes or general Navier–Stokes",
+        "Use FL-PRESSURE-ROW as an independent physical benchmark on the already-used eight-plane mesh; keep the neutral alternating orbit and zero-alternating control distinct."
+      ],
+      "outcome": "Target-dependent exact read bypasses pressure entirely for a classified linear family; nonlinear late contrast needs charged source demand.",
+      "evidence": "target-reads/README.md",
+      "acceptance_scope": "Exact one-step identities on periodic rows; bounded nonlinear source experiments for the named three- and eight-plane fixtures. No closed trajectory chart or performance superiority."
+    },
+    {
+      "id": "FL-PRESSURE-ROW",
+      "priority": 17,
+      "state": "verified",
+      "depends_on": [
+        "FL-PRESSURE-REAL",
+        "FL-THETA-SOURCE"
+      ],
+      "outcome": "All-time fixed-row small-data positivity and relaxation with exact checkerboard preservation, plus source-generated 64-step eight-plane benchmark.",
+      "evidence": "periodic-row/README.md",
+      "acceptance_scope": "Grouped planar model on fixed periodic rows; sufficient radius shrinks as N increases. Exact source replay on the already-used eight-plane mesh. No generic 3D or continuum claim."
+    },
+    {
+      "id": "FL-THETA-COMPOSE",
+      "priority": 18,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-TARGETS"
+      ],
+      "question": "Which useful pressure-blind targets stay pressure-blind over more than one step, and can the rest be charged only for their exact non-cancelling source stencils?",
+      "gates": [
+        "Do not re-run source-volume experiments without a changed dependency rule or target",
+        "Use the one-step pressure-kernel classification as a proof baseline and the step-7 pole fiber as a falsifier",
+        "Distinguish an exact target read from a closed state or a faster whole solver; keep no-rounding and general NS pause"
+      ],
+      "outcome": "Two-step pressure-blind kernel classified over Q and all fields of odd characteristic; characteristic-two kernel already stabilizes at one. Verified a local nonlinear failure of one-step closure and an exact pole alias.",
+      "evidence": "compose-targets/README.md",
+      "acceptance_scope": "Grouped periodic row; arbitrary pressure classification and two exact positive three-plane controls. No closed full-state chart, speed benchmark or continuum claim."
+    },
+    {
+      "id": "FL-THETA-SUPPORT",
+      "priority": 19,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-COMPOSE"
+      ],
+      "question": "For a named nonlinear pressure pole, can the exact multi-step source stencil omit the pole after phase cancellation and still deliver an independent local reading at the requested scale?",
+      "gates": [
+        "Derive the temporal stencil for the requested target and identify its coefficient valuations before acquiring any reciprocal",
+        "Use original integer source and match a wider independent residue reference; compare to one-short or omitted-source failure, with the positive pole alias as a negative control",
+        "Charge only changed dependency schedules; no rounding, no general Navier–Stokes restart"
+      ],
+      "evidence": "pole-support/README.md",
+      "outcome": "Original pulse local target skips its same-plane pressure pole; exact two-slice nonlinear pressure-contrast recurrence replays the full balanced three-plane read through step 256.",
+      "acceptance_scope": "Fixed three-plane grouped fluid; one guarded prime-11 chart, 76 initial residue digits yield 10 at step 256 and first refuse at step 295; not an indefinitely fixed-precision or general Navier–Stokes result."
+    },
+    {
+      "id": "FL-THETA-PRESSURE-PAIR",
+      "priority": 20,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-SUPPORT"
+      ],
+      "question": "Does storing two successive pressure-contrast pairs let CRAM generate the contrast digit needed at its first source-width refusal, rather than inherit the full-field guard?",
+      "gates": [
+        "Start from exact local recurrence and distinguish fewer stored channels from fewer acquired digits",
+        "Find the earliest separating same-packet exact fiber or prove that a contrasted numerator has a removable pole and implement the resulting read",
+        "Compare fixed capacities across the original pulse and an independent nested reference; do not widen, round, reconstruct full fractions or replay the prefix in the candidate recovery",
+        "Keep grouped-row and Navier–Stokes claims separate",
+        "Use FL-THETA-2050-CERT to separate finite-horizon source sufficiency (73 digits at step 2050) from online survival; test whether a changed packet carries the necessary digit without relying on the wider referee."
+      ]
+    },
+    {
+      "id": "FL-THETA-2050-CERT",
+      "priority": 20,
+      "state": "verified",
+      "depends_on": [
+        "FL-THETA-RECURRENT",
+        "FL-THETA-SUPPORT"
+      ],
+      "outcome": "Located the exact missing step-2050 density digit and proved that the original 320-digit information determines 73 output digits despite the ordinary guarded chart refusing at step 1356.",
+      "evidence": "step-2050/README.md",
+      "acceptance_scope": "Original three-plane pulse, fixed finite horizon, classical Taylor certificate and wider exact residue referee. No fixed-width online producer or result for any other chart."
+    }
+  ],
+  "stopping": [
+    "All completion gates met",
+    "No evidence-backed, unblocked ticket remains",
+    "Three materially distinct attempts exhaust a blocker affecting every route",
+    "Anthony pauses the work"
+  ]
+}

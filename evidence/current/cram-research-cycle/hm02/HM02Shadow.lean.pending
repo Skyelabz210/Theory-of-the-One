@@ -1,0 +1,62 @@
+import MockCompletion
+import ShadowProjection
+import HM02Coefficients
+import Mathlib.Data.Nat.Factorization.Root
+
+/-! Read the coefficient theorem in the analytic adapter's nome and normalization. -/
+noncomputable section
+namespace MockThetaAnalytic.HM02
+
+open Complex KElimination.MockThetaShadow KElimination.ShadowConvergence
+
+theorem rootStride_eq_ceilRoot (d : ℕ) (hd : 0 < d) : rootStride d = Nat.ceilRoot 2 d := by
+  apply stride_unique _ _ hd
+  intro n
+  simpa only [pow_two] using (Nat.dvd_pow_iff_ceilRoot_dvd (a := d) (b := n) (n := 2) (by decide))
+
+def selectedSeries (d : ℕ) (u : ℂ) : ℂ :=
+  ∑' m : ℕ, if d ∣ m*m then shadowTerm u m else 0
+
+theorem selectedSeries_eq (d : ℕ) (hd : 0 < d) (u : ℂ) :
+    selectedSeries d u = (shadowWeight (rootStride d) : ℂ) * shadowSeries (u^((rootStride d)^2)) := by
+  let t := rootStride d
+  let F (n : ℕ) : ℂ := if d ∣ n*n then shadowTerm u n else 0
+  have ht := rootStride_pos hd
+  have inj : Function.Injective (fun j : ℕ => t*j) := fun _ _ h => Nat.eq_of_mul_eq_mul_left ht h
+  have hs : Function.support F ⊆ Set.range (fun j : ℕ => t*j) := by
+    intro n hn
+    by_cases h : d ∣ n*n
+    · obtain ⟨m, hm⟩ := (square_selection d n hd).mp h
+      exact ⟨m, hm.symm⟩
+    · exact False.elim (hn (if_neg h))
+  change (∑' n, F n) = (shadowWeight t : ℂ) * shadowSeries (u^(t^2))
+  rw [← inj.tsum_eq hs, shadowSeries, ← tsum_mul_left]
+  apply tsum_congr
+  intro m
+  have h := (square_selection d (t*m) hd).mpr (Nat.dvd_mul_right t m)
+  simp only [F, if_pos h, shadowTerm, weight_mul, Int.cast_mul, mul_pow, ← pow_mul, mul_assoc]
+
+theorem bin11_eq (u : ℂ) : shadowDegreeBin 0 u = selectedSeries 11 u := by
+  apply tsum_congr
+  intro n
+  have h : degreeClass n = 0 ↔ 11 ∣ n*n := by
+    rw [Fin.ext_iff, Nat.dvd_iff_mod_eq_zero]
+    simp [degreeClass, pow_two]
+  simp only [h]
+
+theorem projected_xi11 (z : ℂ) (hz : 0 < z.im) :
+    xiHalf (project11 0 mockCompletion) z = 4 * (-11 * shadowSeries ((integerNome z)^121)) := by
+  have ht : rootStride 11 = 11 :=
+    stride_unique 11 11 (by decide) (fun n => (five_selections n).1)
+  have h := xiHalf_project11_mockCompletion 0 z hz
+  change xiHalf (project11 0 mockCompletion) z = 4 * shadowDegreeBin 0 (integerNome z) at h
+  rw [h, bin11_eq, selectedSeries_eq 11 (by decide), ht]
+  norm_num [shadowWeight, shadowSign]
+
+#print axioms xiHalf_mockCompletion
+#print axioms project11_shadowSeries
+#print axioms rootStride_eq_ceilRoot
+#print axioms selectedSeries_eq
+#print axioms projected_xi11
+
+end MockThetaAnalytic.HM02
