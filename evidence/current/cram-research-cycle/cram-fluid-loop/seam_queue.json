@@ -710,7 +710,8 @@
       "state": "ready",
       "priority": 28,
       "depends_on": [
-        "FL-THETA-SHEAR-WINDOW"
+        "FL-THETA-SHEAR-WINDOW",
+        "FL-THETA-TRIPLE-POLE-FULL-WIDTH-READS"
       ],
       "question": "Derive a reusable precision rule for a common depth-one pole after the missing-state directions enter the density kernel. Separate shear from momentum-only pressure amplification.",
       "gates": [
@@ -732,6 +733,22 @@
         "Test a different width against exact single-factor controls, accounting for compiler/bootstrap and family assumptions",
         "Avoid pursuing farther reflected indices without a different method or needed control"
       ]
+    },
+    {
+      "id": "FL-THETA-TRIPLE-POLE-FULL-WIDTH-READS",
+      "state": "verified",
+      "priority": 28,
+      "depends_on": [
+        "FL-THETA-SHEAR-WINDOW"
+      ],
+      "question": "Do fixed discrete observables retain the original precision even when the preselected shear loses a digit?",
+      "gates": [
+        "Keep the named two shear results as controls without re-closing that ticket",
+        "Prove the complete old-packet first-order directions through exact factor removal; independently reproduce witnesses and the true source replay"
+      ],
+      "evidence": "step-2113-full-width-observables/README.md",
+      "outcome": "Velocity second difference and d1 at output 2112, plus plane-2 velocity at 2113, are sharp at 6/144 digits using the unchanged packet. All 11 next digits occur.",
+      "acceptance_scope": "Named original nonsymmetric grouped fixture; no new source or full-state claim."
     }
   ],
   "stopping": [
