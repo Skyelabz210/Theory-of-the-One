@@ -788,7 +788,7 @@
     },
     {
       "id": "FL-PHYSICAL-SHEAR-LANE-CERT",
-      "state": "ready",
+      "state": "verified",
       "priority": 19,
       "depends_on": [
         "FL-PHYSICAL-REFINEMENT-COMPARATOR"
@@ -798,11 +798,14 @@
         "Declare an admissible source family and positive real tolerance first; do not assume envelope reconstruction from residue agreement.",
         "Use exact output scale and independent real comparator; compare against the transverse rescaling alias and report any actual denominator-bound failure.",
         "No full-fraction producer, rounding, or referee feedback."
-      ]
+      ],
+      "evidence": "planar-lane-real-shear/README.md",
+      "outcome": "Source-certified rational reconstruction of original eight-plane shear at t=1/4. Sharpened numerator/denominator bounds certify 51 output digits from 61 at initialization; scalar 627623759619/9216819216640064. Source lattice excludes known alias.",
+      "acceptance_scope": "One early physical observation, exact numerator/denominator for the scalar only; independent directed interval checks after reconstruction. No late-time denominator or real extraction claim."
     },
     {
       "id": "FL-PHYSICAL-FIXED-VISCOSITY",
-      "state": "ready",
+      "state": "verified",
       "priority": 22,
       "depends_on": [
         "FL-PHYSICAL-REFINEMENT-COMPARATOR"
@@ -812,6 +815,36 @@
         "Choose a physical scaling, predeclare observables and times, and verify viscosity mapping across grids.",
         "When changing relaxation, derive the necessary retained non-equilibrium channels or show a counterexample to field-only closure.",
         "Require no producer rounding or reference feedback; benchmark against a separate full-population comparator."
+      ],
+      "evidence": "planar-fixed-viscosity/README.md",
+      "outcome": "Four planar meshes matched in nominal BGK viscosity. 16320 independent modular comparisons and 12 exact population-memory controls. Separately proved smooth pure-shear acoustic transport-relaxation limit (not heat).",
+      "acceptance_scope": "Finite planar comparator at nominal ν=1/48 and restricted pure-shear kinetic limit. No hydrodynamic or general three-dimensional claim."
+    },
+    {
+      "id": "FL-PHYSICAL-DIFFUSIVE-SHEAR-CONTROL",
+      "state": "ready",
+      "priority": 19,
+      "depends_on": [
+        "FL-PHYSICAL-FIXED-VISCOSITY"
+      ],
+      "question": "Can diffusive scaling rather than acoustic scaling produce a certified heat-shear comparison at matched physical times while preserving the exact CRAM producer?",
+      "gates": [
+        "Use a smooth pure transverse mode with certified analytic comparator, matched viscosity and unchanged physical initial profile across grids.",
+        "Separate kinetic initial layer and agreement with finite D3Q19 from a hydrodynamic claim. No rounding or feedback into the lane producer.",
+        "Quantify precision and retained non-equilibrium state; test the previously proved acoustic-limit obstruction as a control."
+      ]
+    },
+    {
+      "id": "FL-PHYSICAL-LATER-SHEAR-CERT",
+      "state": "ready",
+      "priority": 21,
+      "depends_on": [
+        "FL-PHYSICAL-SHEAR-LANE-CERT"
+      ],
+      "question": "At time 1/2 on the same eight-plane family, can a compact source-conditioned denominator or observable-specific certificate determine real shear without full trajectory fraction reconstruction?",
+      "gates": [
+        "Declare and price the bound independently of the held-out reference. Record a minimal unresolved alias or certificate-width refusal instead of assuming the early proof carries over.",
+        "Prefer linear transverse transport along the common longitudinal trajectory. No rounding, reference feedback, or materializing full late fractions."
       ]
     }
   ],
