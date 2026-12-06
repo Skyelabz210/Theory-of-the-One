@@ -761,7 +761,7 @@
     },
     {
       "id": "FL-THETA-REFLECTED-BLOCK-LEAN",
-      "state": "ready",
+      "state": "verified",
       "priority": 32,
       "depends_on": [
         "FL-THETA-REFLECTED-BLOCK-BOUND"
@@ -770,7 +770,10 @@
       "gates": [
         "Read and use the pinned Lean toolchain, no admitted theorem or undocumented axioms.",
         "Provide a readable induction on the prefix alongside the exact build log; do not claim a formal proof of the source-specific return-map lemma."
-      ]
+      ],
+      "evidence": "reflected-block-lean/README.md",
+      "outcome": "Pinned Lean 4.27.0-rc1 standalone Std module verifies normalized and unit-scaled square-zero prefix products and the affine formula with Nat triangular coefficient cast afterward. Four explicit standard-axiom reports, no undocumented axioms.",
+      "acceptance_scope": "Abstract finite commutative-ring proof only; not the source-specific clock, return map, or aggregate build."
     },
     {
       "id": "FL-PHYSICAL-REFINEMENT-COMPARATOR",
@@ -971,7 +974,11 @@
         "Use the same ε=1/32 two-mode source, ν=1/48 and N=16, target t=1/8 (four updates). Start with a named prime and producer for a small checkpoint; record actual side digit/scale/phase cost each update. Do not use the independent real result as a bound or source prior.",
         "At each nonunit require proven local common-scale factors or provably enough signed digits. Keep exact conservation and positivity and retain a held-out lane that sees the selected read. Compare against existing directed benchmark at that same time.",
         "If full lift refuses, give the sharpest supported observable-side result and separate a sufficient-budget refusal from a true alias. Do not push horizon by large width alone without a new reduction mechanism."
-      ]
+      ],
+      "evidence": "offaxis-refined-capacity/README.md",
+      "outcome": "First bounded pass: exact four-step prime-11 chart crosses six launch nonunits by J=ρv, no later bumps or precision loss, and agrees with full 19-population references. Symmetry-packed live state 199 ring words vs 768; 54 guaranteed support representatives per pressure mode. Both final stress scalars have real cyclotomic degree four (two good split prime cubes, four distinct conjugate values), and four split-root readings give exact basis coefficient residues. The absolute real lift remains open.",
+      "acceptance_scope": "N=16 same physical t=1/8 and trajectory. Finite coefficients, field-degree and fault controls only; no real height certification or generic capacity guarantee.",
+      "next": "Attempt a source-derived real range or an observable-only rational/algebraic height for a single degree-four stress coefficient, then a complete target. Use symmetry weighting and factor DAGs, not a merely larger width. If a bound fails, isolate its exact first refusal."
     }
   ],
   "stopping": [
