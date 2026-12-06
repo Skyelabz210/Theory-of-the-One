@@ -1,0 +1,17 @@
+# Three exact transverse frequencies: diffusion and a spatial alias
+
+Use the [pure transverse planar D3Q19 sector](../diffusive-shear-control/README.md), with unit density and constant pressure, full relaxation, viscosity 1/48, and diffusive time step 8/N². Prescribe one fixed source u(x) = cos(2πx)/10 + cos(6πx)/100 + cos(18πx)/1000. Read the negative centered derivative at x=1/4, at physical times 1/4 and 1/2. Positivity follows from the preceding equilibrium bound with |u|≤111/1000 (the convex streaming rule preserves that bound).
+
+## What the lanes observe
+
+For each k in {1,3,9}, the exact phase values come from z^(N/2)=−1 and the exact multiplier (4+z^k+z^(−k))/6. Stream directly in the phase-coefficient representation over prime-power lanes 11⁴ and 17⁴; no real sample is quantized. These four coefficient digits on each lane match 480 full site/lane spectral check vectors across N=8,16,32,64, with exact total transverse conservation. The ring still needs N/2 coefficient slots per site per lane. A specific +11⁴ coefficient fault is detected at all scored times in the held-out 17 lane; no generic correction claim.
+
+At N=8, replacing the k=9 term by an equal amplitude k=1 term leaves every grid value exactly unchanged, as z⁹=z. Both authentic lane packets agree even before arithmetic or truncation. At N=16, k=9 instead folds to −7; at N≥32 it is resolved. The two N=8-indistinguishable sources have different continuum heat shear at the scored times. Since any deterministic grid-only read is the same for both, at least one source must have absolute error greater than **0.00255 at time 1/4** and **0.00208 at time 1/2** (half the independently certified heat-shear separation). This obstruction is sampling, not a shortage of residue digits.
+
+## Exact real budget
+
+For mode k, put θ=2πk/N. In the resolved case, λ=(2+cos θ)/3 and a=exp(−θ²/6) differ by at most θ⁴/72. The bound follows from Taylor inequalities for the resolved angles (θ≤π) and does not require assuming a measured convergence rate. At n matched steps its multiplier error is at most n max(λ,a)^(n−1) θ⁴/72 by telescoping. The centered derivative replaces θ by sin θ, adding at most θ³ λⁿ/6 before multiplying by N and the mode amplitude. Sum the resulting mode bounds. For a folded mode, use the actual folded lattice angle in the discrete contribution and the original frequency in the heat contribution, bounding their difference by the sum of magnitudes; do not treat the folded mode as resolved. The continuum phase factor sin(πk/2) stays attached to the original mode, including when the folded spatial angle is negative.
+
+A second real implementation streams all grid sites with outward dyadic intervals and overlaps the separate spectral formula at every measured mesh-time, each interval width below 10⁻⁴⁰. The independent 160-bit dyadic comparator certifies actual absolute error below **0.000396** and **0.000602** on N=64 at the two times. Each observed doubling improves the error by a factor between 3 and 5. These are not assumed rates: once all three modes resolve, the analytic bound above is O(N⁻²) for the fixed source and matched times. The exponential is evaluated by an alternating series on a scaled argument followed by exact outward powering. No real reference feeds back into the lanes.
+
+Run `node replay.cjs` and compare [receipt.json](receipt.json). No nonconstant pressure, nonlinear mode-coupling, or general Navier–Stokes claim.

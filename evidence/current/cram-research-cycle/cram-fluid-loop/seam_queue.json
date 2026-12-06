@@ -855,7 +855,7 @@
     },
     {
       "id": "FL-PHYSICAL-DIFFUSIVE-MULTIMODE",
-      "state": "ready",
+      "state": "verified",
       "priority": 21,
       "depends_on": [
         "FL-PHYSICAL-DIFFUSIVE-SHEAR-CONTROL"
@@ -865,11 +865,14 @@
         "Use a specified smooth source and at least one distinguishable high-mode/control, not a relabelled one-mode test.",
         "Prove a predeclared error bound that accounts for unresolved spatial frequencies, and check independently with a sister lane and a real reference.",
         "Do not add nonconstant pressure or nonlinear longitudinal dynamics without a new admissible model."
-      ]
+      ],
+      "evidence": "diffusive-multimode/README.md",
+      "outcome": "Exact three-frequency shear keeps p11/p17 coefficient width four, with 480 exact spectral/stream checks on four grids. Certified real error separates resolved modes from folding. Same exact N=8 input from two physical fields implies worst-case shear error floors of 0.00255 and 0.00208 at matched times.",
+      "acceptance_scope": "Linear pure-transverse planar sector, source sum of three cosine modes. Coefficient count grows with N; real interval from independently evaluated mode bounds. No nonlinear pressure or general continuum claim."
     },
     {
       "id": "FL-PHYSICAL-TARGETED-SHEAR-BUDGET",
-      "state": "ready",
+      "state": "verified",
       "priority": 23,
       "depends_on": [
         "FL-PHYSICAL-LATER-SHEAR-CERT"
@@ -879,6 +882,24 @@
         "Compare against the declared 625-digit refusal without treating it as information-theoretic—report a true alias if claiming a lower bound.",
         "Compute the certificate independently of the decoded fraction and don't use the endpoint as a fitted prior.",
         "Price authentic source acquisition, temporary arithmetic, and exact reference separately. Keep full-state reconstruction out of the producer."
+      ],
+      "evidence": "targeted-later-shear-budget/README.md",
+      "outcome": "Carry the exact clearing factor modulo the output period using 25 shadow products. Two target integer lifts recover identical shear with 312 output digits from 316 initialized, not 626/630. Former 625 refusal passes this rule; 311 refuses under current sufficient bound.",
+      "acceptance_scope": "Same original eight-plane source and four updates; two measured target integers only, no physical late trajectory fractions. Explicit four residue side slots plus accumulators; not a minimal width or benchmark."
+    },
+    {
+      "id": "FL-PHYSICAL-DIFFUSIVE-MIXED-MANUFACTURED",
+      "state": "ready",
+      "priority": 18,
+      "depends_on": [
+        "FL-PHYSICAL-DIFFUSIVE-MULTIMODE",
+        "FL-PHYSICAL-TARGETED-SHEAR-BUDGET"
+      ],
+      "question": "Can a two-direction planar-periodic manufactured flow with nonconstant pressure put the exact lane engine and physical refinement under the same test?",
+      "gates": [
+        "Choose a smooth exact continuum benchmark with closed-form pressure and velocity (e.g. planar periodic Taylor–Green), state its viscosity, scaling, and lattice initialization, and use fixed physical observables/times across actual refinement.",
+        "Start with a bounded exact residue experiment and an independent reference. Track any scale or nonunit gate separately from real consistency; no rounding or reference feedback in represented state.",
+        "Distinguish finite mesh agreement and actual refinement from a PDE theorem. Avoid claiming closure just because constant-pressure pure shear has passed."
       ]
     }
   ],
