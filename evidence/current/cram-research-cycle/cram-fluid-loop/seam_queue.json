@@ -378,7 +378,7 @@
     {
       "id": "FL-THETA-SUPPORT",
       "priority": 19,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-THETA-COMPOSE"
       ],
@@ -387,6 +387,24 @@
         "Derive the temporal stencil for the requested target and identify its coefficient valuations before acquiring any reciprocal",
         "Use original integer source and match a wider independent residue reference; compare to one-short or omitted-source failure, with the positive pole alias as a negative control",
         "Charge only changed dependency schedules; no rounding, no general Navier–Stokes restart"
+      ],
+      "evidence": "pole-support/README.md",
+      "outcome": "Original pulse local target skips its same-plane pressure pole; exact two-slice nonlinear pressure-contrast recurrence replays the full balanced three-plane read through step 256.",
+      "acceptance_scope": "Fixed three-plane grouped fluid; one guarded prime-11 chart, 76 initial residue digits yield 10 at step 256 and first refuse at step 295; not an indefinitely fixed-precision or general Navier–Stokes result."
+    },
+    {
+      "id": "FL-THETA-PRESSURE-PAIR",
+      "priority": 20,
+      "state": "ready",
+      "depends_on": [
+        "FL-THETA-SUPPORT"
+      ],
+      "question": "Does storing two successive pressure-contrast pairs let CRAM generate the contrast digit needed at its first source-width refusal, rather than inherit the full-field guard?",
+      "gates": [
+        "Start from exact local recurrence and distinguish fewer stored channels from fewer acquired digits",
+        "Find the earliest separating same-packet exact fiber or prove that a contrasted numerator has a removable pole and implement the resulting read",
+        "Compare fixed capacities across the original pulse and an independent nested reference; do not widen, round, reconstruct full fractions or replay the prefix in the candidate recovery",
+        "Keep grouped-row and Navier–Stokes claims separate"
       ]
     }
   ],
