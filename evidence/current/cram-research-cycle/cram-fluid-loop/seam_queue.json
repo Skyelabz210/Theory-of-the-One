@@ -771,7 +771,7 @@
     },
     {
       "id": "FL-PHYSICAL-REFINEMENT-COMPARATOR",
-      "state": "ready",
+      "state": "verified",
       "priority": 19,
       "depends_on": [
         "FL-THETA-SHEAR-TRIPLE-POLE-CRITERION"
@@ -781,6 +781,37 @@
         "Read the existing physical/pressure and real-decay receipts first; keep exact p-adic recovery and physical error separate.",
         "Choose one weak-pressure and one signed-shear observable before testing; use an independent rational result or certified analytic enclosure, not a shared quantizer or approximate producer.",
         "Keep initial physical field and comparison times fixed across at least two genuine mesh refinements; preserve exact state without rounding and exclude wider reference feedback. Report the exact missing acquisition or tolerance bound if the gate fails."
+      ],
+      "evidence": "planar-physical-refinement/README.md",
+      "outcome": "One fixed rational planar field at 8/16/32/64 planes; independent positive real intervals at matched acoustic times 1/4 and 1/2; 8160 modular cross-checks, no oracle feedback; exact finite-packet transverse alias separates all 8 real shear reads.",
+      "acceptance_scope": "Finite planar D3Q19-BGK, omega=1, acoustic scaling changes effective physical viscosity. Real envelopes come from independent 19-population interval reference, not a lane-only error decoder. No convergence rate, all-grid or continuum closure."
+    },
+    {
+      "id": "FL-PHYSICAL-SHEAR-LANE-CERT",
+      "state": "ready",
+      "priority": 19,
+      "depends_on": [
+        "FL-PHYSICAL-REFINEMENT-COMPARATOR"
+      ],
+      "question": "Can the exact lane packet narrow one real shear observation under an independently justified height/denominator or other source-specific constraint, or does an admissible same-packet alias still survive?",
+      "gates": [
+        "Declare an admissible source family and positive real tolerance first; do not assume envelope reconstruction from residue agreement.",
+        "Use exact output scale and independent real comparator; compare against the transverse rescaling alias and report any actual denominator-bound failure.",
+        "No full-fraction producer, rounding, or referee feedback."
+      ]
+    },
+    {
+      "id": "FL-PHYSICAL-FIXED-VISCOSITY",
+      "state": "ready",
+      "priority": 22,
+      "depends_on": [
+        "FL-PHYSICAL-REFINEMENT-COMPARATOR"
+      ],
+      "question": "Can a CRAM pressure/shear comparator hold the physical viscosity fixed across a genuine refinement without assuming the omega=1 collision cancels non-equilibrium memory?",
+      "gates": [
+        "Choose a physical scaling, predeclare observables and times, and verify viscosity mapping across grids.",
+        "When changing relaxation, derive the necessary retained non-equilibrium channels or show a counterexample to field-only closure.",
+        "Require no producer rounding or reference feedback; benchmark against a separate full-population comparator."
       ]
     }
   ],
