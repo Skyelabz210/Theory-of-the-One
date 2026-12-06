@@ -395,7 +395,7 @@
     {
       "id": "FL-THETA-PRESSURE-PAIR",
       "priority": 20,
-      "state": "ready",
+      "state": "verified",
       "depends_on": [
         "FL-THETA-SUPPORT"
       ],
@@ -406,7 +406,10 @@
         "Compare fixed capacities across the original pulse and an independent nested reference; do not widen, round, reconstruct full fractions or replay the prefix in the candidate recovery",
         "Keep grouped-row and Navier–Stokes claims separate",
         "Use FL-THETA-2050-CERT to separate finite-horizon source sufficiency (73 digits at step 2050) from online survival; test whether a changed packet carries the necessary digit without relying on the wider referee."
-      ]
+      ],
+      "evidence": "pressure-pair-local-alias/README.md",
+      "outcome": "Same-scale pressure pairs are bijective balanced coordinates, not extra information. Independently reconstructed source neighborhoods with two nonlinear modular unit updates give same width-one observation and valuations but 80 distinct next pressure pairs at the first refusal, 10 at 2050. The first local fiber cannot be distinguished by one extra base-11 symbol alone.",
+      "acceptance_scope": "Exact finite locally reachable predecessor fiber; not a fixed-original-seed or full-prefix nonobservability theorem."
     },
     {
       "id": "FL-THETA-2050-CERT",
@@ -924,7 +927,7 @@
     },
     {
       "id": "FL-PHYSICAL-DIFFUSIVE-OFFAXIS-STRESS",
-      "state": "ready",
+      "state": "verified",
       "priority": 18,
       "depends_on": [
         "FL-PHYSICAL-DIFFUSIVE-PRESSURE-PREPARATION"
@@ -934,6 +937,23 @@
         "Use the specified equal-length nonparallel modes a=(1,2), b=(2,1); exact continuum pressure is at a±b. Derive it from the stress contraction q_i q_j/|q|², with the axial-only read as a zero negative control. Check mixed component sign and alias/full-cartesian controls before expensive runs.",
         "Use fixed ν and matched physical window on at least two resolved meshes, held-out full-population or independent stress calculation, positivity, conservation and no rounding. Keep a narrow original-prime chart refusal distinct from global accuracy.",
         "Separate real scoring from exact residue matching. Attempt an authentic observable-only lift or signed/rational height bound for one sharp off-axis pressure read; report candidate aliases or insufficient width if it refuses. Do not substitute unconstrained reconstruction or the independent real answer."
+      ],
+      "evidence": "diffusive-offaxis-stress/README.md",
+      "outcome": "Two independent split-prime full-population checks per fixture: 108,864 state entries and 351 reads per ring, with positive real populations, exact conservation and decreasing full off-axis stress pressure/vorticity window errors at 8²→16²→32². Dropping cross stress reverses one sign at launch and leaves a finite bias. The two physical pressure reads at the first 8² output lift exactly through four p11 nonunits: authentic 19-digit norm classes reduce a sufficient width from 2385 to 785; held-out p17 check and independent real enclosure agree.",
+      "acceptance_scope": "Matched-window comparator on three meshes; lane-to-real certificate is limited to t=1/8 on the coarse mesh. No all-time fixed width, all-grid rate, or general NS result."
+    },
+    {
+      "id": "FL-PHYSICAL-OFFAXIS-LATE-CERT",
+      "state": "ready",
+      "priority": 18,
+      "depends_on": [
+        "FL-PHYSICAL-DIFFUSIVE-OFFAXIS-STRESS"
+      ],
+      "question": "Can CRAM deliver the same exact two physical pressure reads at t=1/4 on the 8² off-axis trajectory, including its four first-output prime-11 nonunits?",
+      "gates": [
+        "Do not run a unit-only update at the four known nonunits. Construct exact denominator/valuation handling using authenticated source factors, lifted norms or the grouped common-scale collision; record sign, intermediate widths and refusal explicitly.",
+        "Bound the two target heights without feeding back from the exact comparator; use a held-out lane and exact same trajectory/time. Price source-side factors and scratch separately and avoid claiming improvement from coefficient width alone.",
+        "If the large product is insufficient, isolate true ambiguity versus sufficient-bound refusal. Independent real enclosures and positivity must not become producer inputs. Scope any success to the named two-step trajectory."
       ]
     }
   ],
