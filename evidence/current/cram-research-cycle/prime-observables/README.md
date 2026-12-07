@@ -46,3 +46,10 @@ From this directory:
 3. `node replay.cjs` for the independent local precision and alias tests.
 
 The [original archives](archives/) preserve the uploads unchanged. Their SHA-256 digests are in [archive manifest](archives/SHA256SUMS); the extracted sweep tree excludes Python caches. Additional exact commands and status are in [the research queue](research-queue.json). No full-project or hosted CI run is claimed.
+## Prime depth and authentic source costs
+
+- The [second](depth-three-clock/README.md) and [third](depth-four-clock/README.md) prime-11 lifts give exact depth thresholds on the named reflected source. Depth at least three occurs at `104+363k`, and depth at least four at `1556+3993k`. One-short controls distinguish the raw density and momentum packets from the small normalized clock.
+- A [nonsymmetric one-survivor reset](single-winner-return/README.md) forces the next pole at 11 or 29 but does not determine which pressure terms survive there. Prime 13 has a pole-free leading component after entry.
+- An [authentic acquisition comparison](source-acquisition/README.md) prices the source reads for the same first-collision observable, including the shared coarse packet. The fixed unequal-width composite beats the adaptive sequence on this fixture. Residue agreement cannot authenticate mislabeled sources or classify primes outside the declared support.
+
+The [18 matched prime panels](matched-prime-panel/README.md) independently compare admitted states and pressure pairs. At the prime-29 refusal, one pressure contrast is sharply readable to 9 digits while the other is sharply readable to 5 on the same cap-252 packet.

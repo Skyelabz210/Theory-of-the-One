@@ -49,7 +49,7 @@
     },
     {
       "id": "PO-PRIME",
-      "state": "ready",
+      "state": "verified",
       "priority": 2,
       "depends_on": [
         "PO-2050",
@@ -62,8 +62,9 @@
         "Split first-refusal, matched oracle span, scale bumps, and exact alias; independent source must not feed candidate",
         "Claim only tested primes/seeds and finite horizon unless exact theorem extends scope"
       ],
-      "evidence": "prime-orbits/README.md",
-      "progress": "Matched reflection seed proves input pole spacing 3 at p11 and 10 at p29; four p13 seeds have certified exact all-time unit cycles. Deeper matched replay and one-short gates remain distinct from recurrence."
+      "evidence": "matched-prime-panel/README.md",
+      "progress": "Matched reflection seed proves input pole spacing 3 at p11 and 10 at p29; four p13 seeds have certified exact all-time unit cycles. Deeper matched replay and one-short gates remain distinct from recurrence.",
+      "outcome": "18 matched positive panels on p11/13/29; 49,160 states, 49,142 transition pairs at each of two guard-free oracle widths, 162 exact early states. At the original p29 input 3275, exact sharp contrast widths are 9/5 at capacity 252 and 8/4 at 251, despite full-pair six-digit refusal at output 3276. All 29 first missing digits individually realized on each local shape fiber; no universal optimality."
     },
     {
       "id": "PO-MACHINE",
@@ -135,11 +136,13 @@
         "Record cycles, reducible classes, denominator-zero ambiguity and any required deeper digit; certify against held-out authentic trajectories and preserve all alternatives"
       ],
       "evidence": "prime-orbits/README.md",
-      "progress": "Complete reflection-component projective graphs at 44 primes. Discriminant 5 gives a prime-class obstruction, while p19 supplies a positive split-prime reset that never returns. Still open: full nonsymmetric leading-state dynamics and deeper/cancelled transitions."
+      "progress": "Added the exact nonsymmetric single-survivor reset theorem: the next pole arrives +3/+10 at 11/29; for 13 no further pole once entered. Different true sources with the same normalized leading phase have 2 or 3 winners at next pole; reflection can be lost. Full four-coordinate classification and carry resolution still open.",
+      "next": "Use the minimum deeper density/momentum observations that distinguish the two- versus three-winner controls before attempting a new full-state map.",
+      "followup_evidence": "single-winner-return/README.md"
     },
     {
       "id": "PO-MINE-SUPPORT",
-      "state": "ready",
+      "state": "verified",
       "priority": 2,
       "depends_on": [
         "PO-MINE-BATCH"
@@ -150,7 +153,9 @@
         "Use batched masks to choose the next support in a predeclared family; charge authentic source acquisition, not just result size",
         "Compare single-lane and composite schedules on the same input and same observable; include saturated aliases, complete cancellation, wrong-source binding, and a prime outside observed support",
         "No factoring claims outside the frame and no whole-numerator/fraction materialization in candidate"
-      ]
+      ],
+      "evidence": "source-acquisition/README.md",
+      "outcome": "Same-observable source-register payload on a positive balanced first-collision pressure fixture: adaptive 168 bits/6 reads, predeclared unequal-width composite 152/4, shared targeted composite 186/4, blanket 358/4. Exact 11/29 decision reversals at same coarse packet, truthful versus forged binding, and outside-support p31 holdout. Payload budget only."
     },
     {
       "id": "PO-MINE-STRUCT",
@@ -203,7 +208,7 @@
     },
     {
       "id": "PO-MINE-DEPTH3",
-      "state": "ready",
+      "state": "verified",
       "priority": 3,
       "depends_on": [
         "PO-MINE-DEPTH"
@@ -214,6 +219,40 @@
         "Treat observed input 104 and 467 as clues only; include earlier and held-out controls",
         "Track the first insufficient lower-width observation and retain the public scale correction whenever it survives in the target width",
         "Prove a return law or exhibit same-packet divergent deeper behavior; no same-capacity full-state claim"
+      ],
+      "evidence": "depth-three-clock/README.md",
+      "outcome": "The reflected prime-11 normalized two-digit clock H→H+52−11H² mod121 is a 121-cycle. Depth at least three occurs exactly at inputs 104+363k. Portable local controls show raw R mod1331 and j mod121 each necessary for this rectangular read contract, with scope distinct from transporting H itself after initialization. All 197 held-out returns through input 600 agree."
+    },
+    {
+      "id": "PO-MINE-DEPTH4",
+      "state": "verified",
+      "priority": 3,
+      "depends_on": [
+        "PO-MINE-DEPTH3"
+      ],
+      "role": "Prime return-map lift",
+      "question": "Does the next authentic normalized prime-11 digit give a full-cycle depth-four clock, and can the advancing phase be proven for a family rather than inferred from finite sightings?",
+      "acceptance": [
+        "Carry exact public scale correction whenever visible at the requested order; isolate exceptional prefix and authenticate entry digits.",
+        "Prove the cycle by exact composition/compatible lifts, test held-out quarter-phase or full-cycle controls, and retain one-short aliases when present.",
+        "Separate depth read from unbounded absolute pressure or full-state capacity; use no rounding or scalar-fraction trajectory."
+      ],
+      "evidence": "depth-four-clock/README.md",
+      "outcome": "At e≥3 the next exact jet advances H in a full 1331-cycle, F^121=H+968 mod1331. First depth-four input 1556, repeats every 3993. Entry t11 H=1072; 529 independent returns through 1600 and separate one-short density/momentum aliases."
+    },
+    {
+      "id": "PO-MINE-DEPTH-TOWER",
+      "state": "ready",
+      "priority": 3,
+      "depends_on": [
+        "PO-MINE-DEPTH4"
+      ],
+      "role": "Prime return-map lift",
+      "question": "Is there a uniform p-adic lift theorem for the reflected prime-11 depth clock, including the source phase as the public background eventually vanishes?",
+      "acceptance": [
+        "Do not extrapolate a general tower from the first three lifts. Derive a compatible return and exact stride valuation inductively or show its first failure.",
+        "Separate the late homogeneous clock from source initialization at each width and exact no-rounding trajectory; record when the public background remains visible.",
+        "Require independent finite-deep control and a classical proof; keep Lean and full-state capacity distinct."
       ]
     }
   ],
