@@ -40,6 +40,7 @@ def source_manifest():
     files = sorted(FORMAL.glob("*.lean")) + [
         FORMAL / "check_proofs.py", FORMAL / "lakefile.toml",
         FORMAL / "lake-manifest.json", FORMAL / "lean-toolchain", Path(__file__),
+        ROOT / "tools" / "check_crank_parity.py",
     ]
     return {str(p.relative_to(ROOT)): digest(p) for p in files}
 
@@ -51,7 +52,7 @@ def main():
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     # A failed attempt must not leave an older success as its current receipt.
     for name in ["execution.json", "verification.json", "verification.log",
-                 "proof-audit.log", "lake-build.log", "closure-smoke.log",
+                 "proof-audit.log", "lake-build.log", "closure-smoke.log", "crank-parity.log",
                  *(log for _, _, log in ALL_SMOKE_SUITES)]:
         (RECEIPTS / name).unlink(missing_ok=True)
 
@@ -85,6 +86,8 @@ def main():
         commands = [
             ([sys.executable, "check_proofs.py", "--lean", str(lean)],
              ["python3", "check_proofs.py", "--lean", "lean"], "proof-audit.log"),
+            ([sys.executable, "-I", "../../tools/check_crank_parity.py"],
+             ["python3", "-I", "../../tools/check_crank_parity.py"], "crank-parity.log"),
             ([str(lake), "build"], ["lake", "build"], "lake-build.log"),
             ([str(lake), "env", "lean", "ClosureSmoke.lean"],
              ["lake", "env", "lean", "ClosureSmoke.lean"], "closure-smoke.log"),
