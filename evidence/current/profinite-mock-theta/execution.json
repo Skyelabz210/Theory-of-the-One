@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "started_at_utc": "2026-12-05T21:59:21.181349+00:00",
-  "source_base_commit": "188aeb79622fe67f977327293eb6d133df54e72c",
+  "started_at_utc": "2026-12-07T10:36:31.868816+00:00",
+  "source_base_commit": "02f0e8a805e0b82e6ed33cf17a3fb11edc7d6317",
   "scope": "Formal coefficients, compatible residue tuples, finite transforms, partition statistics, and authentic shadow-eleven readouts",
   "commands": [
     {
@@ -15,8 +15,21 @@
       "log": "proof-audit.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 30.147,
-      "sha256": "8bb8ee39e886a6896a3c9b460b4586e0f8b1a4fa30825e02ae8cbdbb1c77a756"
+      "seconds": 38.589,
+      "sha256": "65e1d7fda79bf52d2829aaca70a8bb5ff25991100284f5671257bda1d6dae4c4"
+    },
+    {
+      "portable_reproduction_command": [
+        "python3",
+        "-I",
+        "../../tools/check_crank_parity.py"
+      ],
+      "working_directory": "formal/universal",
+      "log": "crank-parity.log",
+      "exit_code": 0,
+      "compiler_warning_or_error": false,
+      "seconds": 0.386,
+      "sha256": "132ce98ee162b101651e28a466630e792e5595485ab3c49c9159a1894ab5106c"
     },
     {
       "portable_reproduction_command": [
@@ -27,8 +40,8 @@
       "log": "lake-build.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 12.19,
-      "sha256": "0db0890a512bf947b2bb40d44513333b5879a9d007bde92405495fe9401fb365"
+      "seconds": 17.808,
+      "sha256": "22f8f42b249700930c0707882f92d5bd8257c2a37098808e3b22806b85a28c04"
     },
     {
       "portable_reproduction_command": [
@@ -41,7 +54,7 @@
       "log": "closure-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 0.656,
+      "seconds": 0.844,
       "sha256": "7c20cf621a8a3b6c6153246ac4a405d49366ddfa165b4b2e5920f71ee8e2473a"
     },
     {
@@ -55,7 +68,7 @@
       "log": "mock-theta-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 7.717,
+      "seconds": 9.781,
       "sha256": "abddfa622d2c19fcd678b7158240ac444274a956564ae179018b57a39df23797"
     },
     {
@@ -69,7 +82,7 @@
       "log": "fifth-zero-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 0.793,
+      "seconds": 0.874,
       "sha256": "0696d10b3ff03fce56b34ac1882d3286772532c195a86abb9a1bc07efc3ee394"
     },
     {
@@ -83,7 +96,7 @@
       "log": "fifth-one-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 0.884,
+      "seconds": 0.823,
       "sha256": "dffd2a35b1ecc28de4a91b80570ad7a72c503ba1a6b42ab4294723817fe7d647"
     },
     {
@@ -97,7 +110,7 @@
       "log": "seventh-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 1.451,
+      "seconds": 1.504,
       "sha256": "8bb05b78d27e79b6554a5b8721344005aef18208615f8e6dde0fd5fb85e335b9"
     },
     {
@@ -111,7 +124,7 @@
       "log": "third-order-shadow-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 9.229,
+      "seconds": 8.528,
       "sha256": "d2bb7f20df60863ec1e608d1f3403cbfffa5f0cd5e6971fd4e82d9f10066f23c"
     },
     {
@@ -125,7 +138,7 @@
       "log": "quantum-radial-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 1.448,
+      "seconds": 1.522,
       "sha256": "43654825f38d43cbb215336d753cbaa5b21171606c841d34bf370c89cb431d28"
     },
     {
@@ -139,7 +152,7 @@
       "log": "crank-shadow-smoke.log",
       "exit_code": 0,
       "compiler_warning_or_error": false,
-      "seconds": 4.589,
+      "seconds": 4.948,
       "sha256": "d31adac0d0f7e56ae784690cb7d0753379a5aeb1d2c72ddd69b6b481cfda9788"
     }
   ],
@@ -154,7 +167,11 @@
     "formal/universal/CostedReadout.lean": "2946863aa7d1252b8687f0feb9073f073b4ba769368567cc9ea9cc3987a534d7",
     "formal/universal/CoupledAnchors.lean": "4357100f2e4b0632d36c1e16cfcaa5da10fe2285a8029773aa1b2112a8b9e95d",
     "formal/universal/CrankCharacter11.lean": "96fe982d0e55fe57a1cd72159a9127601f2baeb6d1b31a64d22f41a3649e5f0d",
+    "formal/universal/CrankParityProduct.lean": "c5d795fd26847be0c6310089f7f110768919d9144f80fd7071c1469d0e96f94e",
+    "formal/universal/CrankParitySectors.lean": "3016b268b36c22734e857be67aa12317af08d4e3cdd34b77f2666e9c0fc4879b",
+    "formal/universal/CrankParitySummation.lean": "cb97061513c85db464f56373f4c912f220fba749f5937a83c38b37c25c8218eb",
     "formal/universal/CrankShadow11.lean": "7ab6c345ee8293b2a380617112a30a4ed475468e796a0815b40dfe5548dd0816",
+    "formal/universal/CrankShadowRecurrence.lean": "7ba4eb27c7c6c99851370bd7bd8d9c2ca033c5aa5e30dac875f0540c2478de8f",
     "formal/universal/CrankShadowSmoke.lean": "e8b1ca9f0a849b2690e29f0cfaaa5cab4d3f6cc8d45b5333c394e17896892d3a",
     "formal/universal/DresdenLifts.lean": "11601809a76d1337480ce6a5bcd4afd28ad44122b8f8b7350800b090c32056ec",
     "formal/universal/ExactObservation.lean": "3e4f0dc07d9ecb189b4b3a7e490d07fad3a0f828e4ad773fa251876263a3f195",
@@ -184,16 +201,17 @@
     "formal/universal/RingReadout.lean": "033dc2f2903b7fcffcb7576fcbdfba70dff2cf247b9a9f0d8ce2dd5495d1e67b",
     "formal/universal/SeventhSmoke.lean": "7793c6e78b5bffbfa69e8fd8d4712ef7320bb5ab7259cb023a73579352539814",
     "formal/universal/StarLift.lean": "90947ad64ef314f2e4f07af16a1586f2685ba9e453e74da097b5ea9b44cdde9c",
-    "formal/universal/UniversalKElimination.lean": "868c661b696b9b2bfdbdfa9b57c652068f6d302329bf2b2f7d34a63f312c4aed",
+    "formal/universal/UniversalKElimination.lean": "4e641e1012171605e3509c8ce82e7c0f6b7ea2cd35a836a8e977ab4aaa203771",
     "formal/universal/UniversalLift.lean": "00da716f76d10806dc86f3d5a4206c380ea8f6b5a99c6d4f788c4053efba2924",
     "formal/universal/WindingEngine.lean": "c61e7092fbed5be8393e8a53f94dc53053435087bc21f49645e38d21d33bccd0",
-    "formal/universal/check_proofs.py": "c69a72e88ebb3fce952af6d5e8333aecf60a55afddde5b506c814dcab0f92f33",
-    "formal/universal/lakefile.toml": "ff848956787abee1fe593ef0fe6784ab7efc6c2c63ef2648fb865ebf37dcb421",
+    "formal/universal/check_proofs.py": "90f48e25e2849c6887c4ab592798926ebc8f40b8c14f4a6886bf0cb80016bd83",
+    "formal/universal/lakefile.toml": "8f64b26411a43264ca373cd11ddb8df72539984e54ab268f745f89f0483dd213",
     "formal/universal/lake-manifest.json": "cd0fa1eeeeab2f4e5fcb97850d37c871a495349737aa5699113f68bfd08f12e0",
     "formal/universal/lean-toolchain": "194fcae7a59d3268baa175bd3e352dafab6954fe08a5b7caec13bedf36f80315",
-    "tools/verify_profinite_mock_theta.py": "37cb405fa3e7e28064a146ddf68603303a8c2c9a40a4c516a8d6719bd4f24648"
+    "tools/verify_profinite_mock_theta.py": "a31a96546a02ce9cf75fdd79642b0a871d8f4b3b6cf5d8a92f83d990bd8087db",
+    "tools/check_crank_parity.py": "398dbcaa2315586778d185eea2fa5bd057f256606c7c3b1cfe71a5938fb8acc5"
   },
-  "theorem_declarations": 382,
+  "theorem_declarations": 406,
   "profinite_mock_theta_declarations": 207,
   "axiom_free_declarations": 46,
   "crank_shadow_declarations": 30,
@@ -209,5 +227,5 @@
   "total_mock_theta_smoke_assertions": 43949,
   "crank_shadow_11_assertions": 247,
   "total_mock_theta_and_crank_assertions": 44196,
-  "finished_at_utc": "2026-12-05T22:00:30.361692+00:00"
+  "finished_at_utc": "2026-12-07T10:37:57.546929+00:00"
 }
