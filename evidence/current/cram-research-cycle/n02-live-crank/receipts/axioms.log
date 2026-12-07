@@ -1,0 +1,87 @@
+CrankCompose.ordinary_crank_signed_square (J n : ℕ) (hn : n ≤ J) :
+  KElimination.CrankShadowRecurrence.eulerSquare J
+      (fun d =>
+        (List.map (fun p => if KElimination.PartitionCrank11.crank p % 2 = 0 then 1 else -1)
+              (KElimination.PartitionCrank11.partitions d)).sum -
+          if d = 1 then 2 else 0)
+      n =
+    KElimination.MockThetaShadow.shadowCoeff (24 * n + 1)
+'CrankCompose.ordinary_crank_signed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_mode_eq_true (D : ℕ) (m : MockThetaAnalytic.ShadowPacketAudit.Modes D) :
+  MockThetaAnalytic.N02CrankLive.crankMode D m = MockThetaAnalytic.ShadowPacketAudit.trueModes D m
+'MockThetaAnalytic.N02CrankLive.crank_mode_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_packet_authentic (D : ℕ) (lanes : List ℕ) :
+  MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes
+    (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode D))
+    (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.ShadowPacketAudit.trueModes D))
+'MockThetaAnalytic.N02CrankLive.crank_packet_authentic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_decoded_theta {D : ℕ} (lanes : List ℕ)
+  (q : MockThetaAnalytic.ShadowPacketAudit.Modes D → ℤ)
+  (hw : 2 * MockThetaAnalytic.ShadowPacketAudit.radius D < ↑(KElimination.CoupledAnchors.anchorLCM lanes))
+  (hr :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes (MockThetaAnalytic.ShadowPacketAudit.observations q)
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode D)))
+  (w : MockThetaAnalytic.ShadowHecke.Phase → ℂ) (N : ℕ) (hN : N ≤ MockThetaAnalytic.ShadowPeriod.modeCount D) (u : ℂ) :
+  MockThetaAnalytic.ShadowPacketAudit.decodedThetaUpTo lanes q w N hN u =
+    MockThetaAnalytic.ShadowPeriod.recoveredThetaUpTo
+      (MockThetaAnalytic.ShadowReadings.observe D KElimination.MockTheta.mockCoeff) w N u
+'MockThetaAnalytic.N02CrankLive.crank_decoded_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_endpoint_eq (q : MockThetaAnalytic.ShadowPacketAudit.Modes 4267 → ℤ)
+  (hr :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets KElimination.SignedCoefficientAudit.safeLanes
+      (MockThetaAnalytic.ShadowPacketAudit.observations q)
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode 4267)))
+  {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes} {s : ℤ}
+  (hx : MockThetaAnalytic.Order34Native.SameSource X v s) (N10 : ℕ) :
+  MockThetaAnalytic.N02Finite.packetEndpoint q v s N10 =
+    MockThetaAnalytic.ShadowPeriod.recoveredTranslatedBoundary34
+      (MockThetaAnalytic.ShadowReadings.observe 4267 KElimination.MockTheta.mockCoeff)
+      (MockThetaAnalytic.Order34Source.observe X) N10
+'MockThetaAnalytic.N02CrankLive.crank_endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_endpoint_tail (q : MockThetaAnalytic.ShadowPacketAudit.Modes 4267 → ℤ)
+  (hr :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets KElimination.SignedCoefficientAudit.safeLanes
+      (MockThetaAnalytic.ShadowPacketAudit.observations q)
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode 4267)))
+  {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes} {s : ℤ}
+  (hx : MockThetaAnalytic.Order34Native.SameSource X v s) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+  ‖MockThetaAnalytic.N02Finite.packetEndpoint q v s N10 -
+        MockThetaAnalytic.Order34Source.translatedPacketValue (MockThetaAnalytic.integerNome (1 / 34)) N34 510510
+          MockThetaAnalytic.Order34Source.exponent34 (MockThetaAnalytic.Order34Source.observe X)‖ <
+    4 / 5
+'MockThetaAnalytic.N02CrankLive.crank_endpoint_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankParityProduct.corrected_eta_quotient {R : Type} [Lean.Grind.CommRing R] (q : R) (N : ℕ)
+  (hn : q ^ (N + 1) = 0) :
+  KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP (q * q)) (N + 1) ^ 2 *
+      KElimination.CrankParityProduct.ev q KElimination.CrankParitySectors.corrected (N + 1) =
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) (N + 1) ^ 3
+'KElimination.CrankParityProduct.corrected_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankWeightedEuler.weighted_eta_quotient {R : Type} [Lean.Grind.CommRing R] (q : R) (D : ℕ)
+  (hn : q ^ (D + 1) = 0) :
+  KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP (q * q)) (D + 1) ^ 2 *
+      KElimination.CrankParityProduct.ev q (KElimination.CrankShadowRecurrence.weighted (D + 1)) (D + 1) =
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) (D + 1) ^ 5
+'KElimination.CrankWeightedEuler.weighted_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer {D : ℕ} (lanes : List ℕ)
+  (packet : MockThetaAnalytic.ShadowPacketAudit.Packet D) (q : MockThetaAnalytic.ShadowPacketAudit.Modes D → ℤ)
+  (hwidth : 2 * MockThetaAnalytic.ShadowPacketAudit.radius D < ↑(KElimination.CoupledAnchors.anchorLCM lanes))
+  (hauth :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes packet
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.ShadowPacketAudit.trueModes D)))
+  (hrep :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes (MockThetaAnalytic.ShadowPacketAudit.observations q) packet)
+  (w : MockThetaAnalytic.ShadowHecke.Phase → ℂ) (N : ℕ) (hN : N ≤ MockThetaAnalytic.ShadowPeriod.modeCount D) (u : ℂ) :
+  MockThetaAnalytic.ShadowPacketAudit.decodedThetaUpTo lanes q w N hN u =
+    MockThetaAnalytic.ShadowPeriod.recoveredThetaUpTo
+      (MockThetaAnalytic.ShadowReadings.observe D KElimination.MockTheta.mockCoeff) w N u
+'MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MockThetaAnalytic.translated_tail_4267 (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+  ‖MockThetaAnalytic.ShadowPeriod.recoveredTranslatedBoundary34
+          (MockThetaAnalytic.ShadowReadings.observe 4267 KElimination.MockTheta.mockCoeff)
+          (MockThetaAnalytic.Order34Source.observe X) N10 -
+        MockThetaAnalytic.Order34Source.translatedPacketValue (MockThetaAnalytic.integerNome (1 / 34)) N34 510510
+          MockThetaAnalytic.Order34Source.exponent34 (MockThetaAnalytic.Order34Source.observe X)‖ <
+    4 / 5
+'MockThetaAnalytic.translated_tail_4267' depends on axioms: [propext, Classical.choice, Quot.sound]

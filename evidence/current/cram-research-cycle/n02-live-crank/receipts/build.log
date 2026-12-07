@@ -1,0 +1,625 @@
+Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release) 17995a3354fd6997ba53be1766095a36af53b360 de2f89a187d98135357261cf3bb07d42aa5656b6
+PR9 source blob CrankParitySectors ab672caac8977ffa96f098c5f9fc811d59731a6b
+PR9 source blob CrankParitySummation ff65c4171f7291bcd4f61f57364f118f40896604
+PR9 source blob CrankParityProduct b9b092214695ed78436ee148de828da5ed1a4bbd
+PR9 source blob CrankShadowRecurrence 098cf1808058186c97949daaea81a4af71b36487
+build Mathlib.Algebra.TrivSqZeroExt e5247fb41dc5bdd8a905cc94245be0bc2c84fac5390200b91124dcbc8d9aa458
+build Mathlib.Algebra.DualNumber c464995fc88accd0c3ac2f6c31f7476d149aa8ac9f57b29d506a553105fe610b
+build PartitionCrank11 7670e2ebb690b6f4eb941448076b3e611ac5eab7221bd2bd6d979ee42cfe1617
+'KElimination.PartitionCrank11.mem_partitionsAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.mem_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.nodup_partitionsAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.partitions_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.empty_statistics' does not depend on any axioms
+'KElimination.PartitionCrank11.singleton_one_statistics' does not depend on any axioms
+'KElimination.PartitionCrank11.partitions_six_count' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.rank_histogram_six' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.crank_histogram_six' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.crank_six_uniform' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.rank_six_not_uniform' depends on axioms: [propext, Quot.sound]
+build ResidueSeries 7e55991d98f94845494a209f66ac05085d9d4f786598fac6e82dbfc7e67e68c4
+'KElimination.ResidueSeries.sumBelow_zero_bound' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_succ' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_congr' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_zero' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_zero_of' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_mul_right' depends on axioms: [propext]
+'KElimination.ResidueSeries.sumBelow_mul_left' depends on axioms: [propext]
+'KElimination.ResidueSeries.sumBelow_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_single' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_extend_one' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_eq_of_tail_zero' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.packet_at_degree' depends on axioms: [propext]
+'KElimination.ResidueSeries.packet_outside' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.packet_reconstruction' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.packet_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.weightedPacket_zero' does not depend on any axioms
+'KElimination.ResidueSeries.weightedPacket_outside' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.weightedPacket_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.weightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.packet_pairing' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.finite_residue_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.finite_periodic_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.root_power_multiple' depends on axioms: [propext]
+'KElimination.ResidueSeries.root_power_mod' depends on axioms: [propext]
+'KElimination.ResidueSeries.root_of_dividing_order' depends on axioms: [propext]
+'KElimination.ResidueSeries.product_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.finite_root_evaluation_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CoupledAnchors 4357100f2e4b0632d36c1e16cfcaa5da10fe2285a8029773aa1b2112a8b9e95d
+'KElimination.CoupledAnchors.anchor_lcm_dvd_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.anchor_lcm_pos' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.nat_reduced_kernel' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.int_reduced_kernel' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.anchor_lcm_int_dvd_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.combined_kernel' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.resolution_pos' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.source_period' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.combined_kernel_two' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.combined_kernel_as_lcm_of_resolutions' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.resolution_eq_lcm_reduced' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.same_affine_readings_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.signed_window_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.target_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.combined_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.resolution_minimal' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.source_readings_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.main_and_anchor_readings_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.dependent_anchor_resolution' depends on axioms: [propext, Quot.sound]
+build ExactObservation 3e4f0dc07d9ecb189b4b3a7e490d07fad3a0f828e4ad773fa251876263a3f195
+'KElimination.ExactObservation.recoverable_iff' depends on axioms: [Classical.choice]
+'KElimination.ExactObservation.refined_observation_suffices' does not depend on any axioms
+'KElimination.ExactObservation.collision_obstructs_query' does not depend on any axioms
+'KElimination.ExactObservation.refines_identity' does not depend on any axioms
+'KElimination.ExactObservation.refines_composition' does not depend on any axioms
+'KElimination.ExactObservation.finite_program_exact' does not depend on any axioms
+'KElimination.ExactObservation.finite_program_identifies_result' does not depend on any axioms
+'KElimination.ExactObservation.transduction_composes' does not depend on any axioms
+'KElimination.ExactObservation.transduction_round_trip' does not depend on any axioms
+build ProfiniteObservations fab92ff0ca0593e80487aef025de007b02a59b8126d392ddc9985777656ad5ac
+'KElimination.ProfiniteObservations.selected_primary_factorization' does not depend on any axioms
+'KElimination.ProfiniteObservations.point_ext' depends on axioms: [Quot.sound]
+'KElimination.ProfiniteObservations.nat_point_projection' depends on axioms: [propext]
+'KElimination.ProfiniteObservations.int_point_projection' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.int_point_of_nat' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.cylinder_evaluation_nat' depends on axioms: [propext]
+'KElimination.ProfiniteObservations.cylinder_evaluation_int' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.cylinder_refinement' does not depend on any axioms
+'KElimination.ProfiniteObservations.cylinder_fiber_constant' does not depend on any axioms
+'KElimination.ProfiniteObservations.refined_cylinder_fiber_constant' does not depend on any axioms
+'KElimination.ProfiniteObservations.restriction_cylinder' does not depend on any axioms
+'KElimination.ProfiniteObservations.restriction_nat_point' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.reduced_target_period_pos' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.reduced_target_dvd_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.target_divides_source_period' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.quotient_observation_eq_iff' depends on axioms: [propext]
+'KElimination.ProfiniteObservations.target_constant_on_quotient_fibers_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.ProfiniteObservations.target_recoverable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ProfiniteObservations.anchor_observation_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.ProfiniteObservations.combined_target_fiber_constant_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.ProfiniteObservations.combined_target_recoverable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build CoefficientObservations 8930853125f308e1a7e0f1c6927bea995a4f1f35d04aa68a6ccd2421c54c42a0
+'KElimination.CoefficientObservations.coefficientCylinder_observable' does not depend on any axioms
+'KElimination.CoefficientObservations.coefficientCylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.CoefficientObservations.finite_root_evaluation_from_reduced_winding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.CoefficientObservations.finite_root_evaluation_from_coupled_anchors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build MockTheta 1eb0029a97dcb10462c885add2fca207cd76113d960f73244cd9f4435e1c0699
+'KElimination.MockTheta.squareSum_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.divideBinomial_at_or_above' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.divideBinomial_below' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mulBinomial_divideBinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mulBinomial_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.divideBinomial_mulBinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.denominatorAction_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.denominatorAction_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.inverseSquaredPochhammer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockSummand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockSummand_zero_of_index_gt' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCoeff_stable_of_lt_square' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCoeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockPacket_reconstruction' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockPacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockWeightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_finite_root_evaluation_of_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.MockTheta.mockCylinder_on_diagonal' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockWeightedCylinder_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_from_reduced_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CrankParitySectors 3016b268b36c22734e857be67aa12317af08d4e3cdd34b77f2666e9c0fc4879b
+'KElimination.CrankParitySectors.sector_base' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.sector_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.sector_divide' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.zero_base' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.clean_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.zero_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.ordinary_eq_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySectors.corrected_one' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.ordinary_at_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySectors.clean_base' depends on axioms: [propext, Quot.sound]
+build CrankParitySummation cb97061513c85db464f56373f4c912f220fba749f5937a83c38b37c25c8218eb
+'KElimination.CrankParitySummation.finite_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySummation.finite_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+build IntegerSpecialization c7788921b59a7244e54d53cf1bda2013e3bacea98b9392b29c67b1fe91a3fa88
+'KElimination.IntegerSpecialization.query_fused' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.query_of_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.query_chart_of_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_quotient_congruence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_exact_of_quotient_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_exact_of_source_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.window_decode_exact' depends on axioms: [propext, Quot.sound]
+'KElimination.IntegerSpecialization.query_exact_signed_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.star_inverse_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.star_query_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.adjacent_query_subtraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.adjacent_readout_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.affine_defect_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_query_of_affine_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_query_of_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_chart_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_chart_query_signed_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.target_projection_of_decomposition' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.target_projection_of_period_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_target_projection_of_period_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.target_lane_projection_eq' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.chart_query_target_lane_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_chart_target_lane_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_target_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.signed_query_target_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.same_views_source_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.paired_views_periodic' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.no_unbounded_pair_quotient_decoder' depends on axioms: [propext]
+build CrankShadow11 7ab6c345ee8293b2a380617112a30a4ed475468e796a0815b40dfe5548dd0816
+'KElimination.CrankShadow11.statClass_lt' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadow11.direct_statistic_coordinate' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadow11.s6_statistic_coordinate' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadow11.splitPayload_factorization' does not depend on any axioms
+'KElimination.CrankShadow11.splitPayload_inverse' does not depend on any axioms
+'KElimination.CrankShadow11.s8_increment_statClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadow11.s8_quotient_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadow11.s8_quotient_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadow11.s8_joint_period' depends on axioms: [propext, Quot.sound]
+build FifthOrderSeries ac57cdbece347b339a16a3c06d305a3ad52401893743b5791374f809d0667df4
+'KElimination.FifthOrderSeries.mulProduct_reciprocalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.FifthOrderSeries.mulProduct_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.FifthOrderSeries.reciprocalProduct_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.FifthOrderSeries.mulProduct_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.FifthOrderSeries.triangular_mono' depends on axioms: [propext]
+'KElimination.FifthOrderSeries.le_triangular' depends on axioms: [propext, Quot.sound]
+'KElimination.FifthOrderSeries.shiftedCoeff_stable' depends on axioms: [propext, Quot.sound]
+build MockThetaSeventh 6ab14991170f18d37f59717dda9873deca444be3b5e4dd66b37720fb8028e17a
+'KElimination.MockThetaSeventh.exponent_mono' does not depend on any axioms
+'KElimination.MockThetaSeventh.le_exponent' depends on axioms: [propext]
+'KElimination.MockThetaSeventh.denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.factors_constant' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.summand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.summand_at_leading_degree' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.f1_summand_eq_f2_shift' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.f0_summand_at_index_zero' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.f2_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.f1_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.coeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.degreePacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.cylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.cylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.weightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CrankCharacter11 96fe982d0e55fe57a1cd72159a9127601f2baeb6d1b31a64d22f41a3649e5f0d
+'KElimination.CrankCharacter11.histPair_eq_samplePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.reduced_zero_iff_uniform' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankCharacter11.histPair_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.weighted_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.seventh_crank_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.statistic_character_add' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankCharacter11.s8_crank_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.crank_six_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.rank_six_reduced_witness' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankCharacter11.seventh_crank_from_s8' depends on axioms: [propext, Classical.choice, Quot.sound]
+build QuantumRadial eb0849b15059c1314213dd0ef06cf215e55cde854a781f3132660d3e5d7d2aaf
+'KElimination.QuantumRadial.uProduct_eq_pochhammer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uProduct_zero_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uPolynomial_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.twice_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uPolynomial_as_degrees' depends on axioms: [propext]
+'KElimination.QuantumRadial.uPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uPacket_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_from_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_from_coupled_anchors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_at_fourth_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uTwoPartial_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.rankCrankRhs_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.pochhammer_one_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uTwoPartial_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.rankCrankRhs_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.rankCrankRhs_eleventh_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.crankEuler_degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.crankEuler_minus_ordinary_degree_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build CrankParityProduct 48b442e3db4270a2ce876444e7c9304c36a9dc7423571ac7cd14481a64f4f034
+'KElimination.CrankParityProduct.ev_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_eq_crankEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.ordinary_parity_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+build MockThetaShadow 7541436d118a3e57a7b5321fb9021a310ad10681319e4b058ae6dcc7ed238fad
+'KElimination.MockThetaShadow.holomorphicCoeff_at_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.exponent_range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.holomorphicCoeff_off_lattice' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.laurentPower_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.normalizedTrunc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowSign_period' depends on axioms: [propext]
+'KElimination.MockThetaShadow.shadowWeight_natAbs_le' depends on axioms: [propext]
+'KElimination.MockThetaShadow.shadowWeight_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowWeight_signed_lattice' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.shadowWeight_lattice_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_square' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_mod_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.eleven_dvd_shadowCoeff_square_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_bin_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_sector_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowTrunc_eq_magnitude_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CrankShadowRecurrence 7ba4eb27c7c6c99851370bd7bd8d9c2ca033c5aa5e30dac875f0540c2478de8f
+'KElimination.CrankShadowRecurrence.kernel_prior' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadowRecurrence.weighted_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.prefix_iff_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.lam_eq_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.kernel_eq_divisorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.unary_prefix_iff_divisor_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.CrankShadowRecurrence.all_shadow_iff_divisor_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build CrankQuintuple 17ad09f08d123c117f02ab529f512bc8188ad9fd5fc84b85f820d7106375badf
+build CrankJacobiRectangle c51aa29f21fb1f49ae76d6afac7194037ed0e81f18ed81778ee9b5050826e5ef
+build CrankWeightedEuler c59a615db36e74f845d2109ae221f0cf9e9d227a1dd6e421f2b04cd92f947be3
+build CrankComposeSeries 0bc39079e41cc1a3eda56531827d7018b7e7012570cc68b7306279bb01f91b4d
+build CrankComposeProducts 8c23cd42d009ee6e6b5a2bccbe0e01c8426cc431e2d84823f874957605a79ddc
+build CrankComposeJet f09a08a0e0f632c4a9518229d850d8480ed0ec5b38465c327fb3ac77a2a4d0ee
+build CrankComposeFinal 50a3ba347d0bdff61077c259c204fa47b85ac87ab2564fb2add84f5561ecac16
+build ShadowReadings c44e42e87dbaec39d6e0538116ed7f0ff6dba5697683ba3d10a68acad202c2be
+cached analytic prerequisite ShadowHecke 4f5c7c7a7685bba549db7252ba6356878dd1a481d9c77fcd97ea9a9f104ffbb5
+cached analytic prerequisite FranklinRows d182ba91a08d0f1d06b0d964b42b7b11cd658c6f3d0e0f92ad53f86fa3a93145
+cached analytic prerequisite ShadowParity 3530a85c7a819cd8609523be4d2c76fd911a2384782133bd98fdda5d21cabb1c
+cached analytic prerequisite ShadowPentagonal 148a2b2c349cddb3d759c2cbdeffb29b2785c1fc68a8ad9aa890b972762c09a0
+cached analytic prerequisite QuantumRadialLimit 671b4257bb4c5e0897a356712a61ca8e99e80d2b4311f732e168a5f97094adda
+cached analytic prerequisite ShadowOperator a8ee50291285dd757fc465b2c5597c5f49ce684c731cca155ec8248996556081
+cached analytic prerequisite ShadowConvergence 500423590e73923b515f81ed5ffd6bcfa239e2808656cdd01d5154993b2441cc
+cached analytic prerequisite ShadowProjection d776b156477165d1f93bc6bbce7256ac5de42eeb6d0faed521d43e9d03dd6b60
+cached analytic prerequisite MockHolomorphic b6f120d3a73965f812d620eda25fa33795d705fd0e60cf1edd3fb6a9df511589
+cached analytic prerequisite ShadowMode c68b98583c3da3c50d58adff4f40576ded271f4ecc925ae98c0a59e527b8fa3d
+cached analytic prerequisite ShadowGaussian 00a4d8bb9ad6366efaa31d669792dc0a10b83e2844da0111f2aa08ab9d7a28f3
+cached analytic prerequisite ShadowBounds e2063b71dc32ab01aeab3aadcc2fa7b154b34a1cb80ba8c1e757a7ac8fe7ef3c
+cached analytic prerequisite ShadowInfinite 98a7f31076c17d60fc21106093d8a68c0e985fbb5aabb21df953fa789e784ee1
+cached analytic prerequisite ShadowSectors 2737494692b2354190b7ff1607bc3210c4a8bf61bc241c6549291ba86404eede
+cached analytic prerequisite MockCompletion 337afd2b887661b0e1f90bcc3b900af9d3413f0106d2468d92e301a26fea4cea
+build ShadowReconstruction 1507fa4d744e60d6d8f12bec8b19af5959ef29164d38f411614014bc313462fb
+cached analytic prerequisite BoundaryObservation34 73318ea3eb934774e0161e6110befe6ab3b8794ca33045eda40291c324d521c6
+cached analytic prerequisite QuantumStrange 31f436f1457011667812f602d454116bbb39b46f39be8ba1df103d8c1b912d52
+cached analytic prerequisite FORCyclotomicBlock d5dc4742185bc4334861a4c391707e716e1fcd468c6cc55e5e89f14adf46d778
+cached analytic prerequisite FORWatsonTerms 384bf346785c409307932063731f9a34c692dc02f7722a5d75a10ae4de847574
+cached analytic prerequisite BoundaryValues34 c66a4831ac0630cc459a6da9ae50c8583f360c6089e95d7015edb46bac269604
+cached analytic prerequisite FKTYTheta e23fd95ab728c9be45d1f3763df810f6e48529f786a05adcd3fb7bd4fb86b912
+cached analytic prerequisite QuantumTransport34 bb875181cfc16da528551a05ee1eb6b3dae48befc1766686c9f6b001614cec3b
+cached analytic prerequisite GaussianPairIntegrable 73959cf672fde111eaa102f1638a1b4b5146df4feb8d6b359a580910a3dd073b
+cached analytic prerequisite FKTYCuspModes a877828f8ab5224a7fbdd49bc1fc7a08d1d83898b8b35c49e348861cb9961729
+cached analytic prerequisite FKTYPeriodRegularity 0cffbd30ddca9e89aa80f22a987231ebc3fa62df24078c9095f033f36e2dcd83
+cached analytic prerequisite EichlerPrimitive 748f2a2b7511996df1055dccf7fb3eec29a1ad536537be82ab106d7bbd8a999c
+cached analytic prerequisite EichlerEndpointFTC e799908dbd589afc5aa54216033a4f8598216fd3ba344dd001a3107dd6c343b0
+cached analytic prerequisite EichlerTransportPath d15cb87318fac091672212cd3051fe5206d84fb313d67ad8bba39b2081af9d65
+cached analytic prerequisite EichlerHorizontal d4d194c1523207da63a2ee00511f0be55a80ddc2e43bf533536058e9236b15ea
+cached analytic prerequisite EichlerPathLimits 25e0b9a2e72d03af895ddb6d139b4bffa6c69e1d1050f77d1a1622293b44a876
+cached analytic prerequisite FKTYCuspMoments 70230b7632f92a8e457a4f2816b9bdc79fa6f4f62187ae4439cefdbf6d5454a6
+cached analytic prerequisite EichlerProfile c93db8bd8083f1041c441373574b8e4fde411ffa115b412b084327e3ca8e626c
+cached analytic prerequisite EichlerCuspLimit 0c1276f4b42e3321a53ea8eedab7b9b8cc29b1c8427820daf42bd76a128d2e72
+cached analytic prerequisite PeriodicSmoothing 10a49713ca2d365807faebda6b4094ac90d3eb7e43f4d75ab10916d841f0e505
+cached analytic prerequisite EichlerBoundaryValues bc4b95ffab3c1134f58183b7412d8b521b03c509b60d04ecf0e24ee594d360fd
+cached analytic prerequisite FKTYThetaTransform fee7d6ec541f9ddd3f1bf999103d9f7af9e6f692b22a19c8bf53b6fada022dd4
+cached analytic prerequisite EichlerBridge 96623d544ffb8318d147170db48e21bf955a071bcc8864ae89163d85b8a87d5e
+cached analytic prerequisite Order34Source 5a7d0deed2114ad06e737749a563db290cd10def5421a74b1bb31de71e316056
+cached analytic prerequisite CoefficientEvaluation b2c60c60d2341f0477d6433cd1aae12627e5dcdad856d2ad232298f7572b410b
+cached analytic prerequisite ThirdOrderRows e4ab038de9d557b04d214e03034716ca66cb245bf5a5004a9c71f0100a93a339
+cached analytic prerequisite ThirdOrderTaylor 5aecf2287b8754df83ec5558f63b9de7b39aaa400affe08ce0ca2d2cc9f32466
+cached analytic prerequisite Order34QuantumPackets 0425b3535e19530fd1d8a65a561d59fc009b33f7b77c703b092fa146eaccd431
+build ShadowPeriod 97b637aa064db5a5702008d9f864cba6f5006ae317b1810c1774b33a76b849e4
+build MockThetaPhi d0739ce6d40504dd5654a134fc69e0e8f10f7520bb9c832b8dafff7cbfbdcddd
+'KElimination.MockThetaPhi.phiDenominatorAction_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPhi.phiDenominatorAction_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPhi.inverseEvenPochhammer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPhi.phiSummand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPhi.phiCoeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPhi.phiPacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPhi.phiCylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPhi.phiCylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPhi.phiWeightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPhi.phi_finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPhi.phi_from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build MockThetaPsi 5261ef6b68b033c9ba93d2d14ec0e05f2369e166e5d6ecef0b390ce55b131e9a
+'KElimination.MockThetaPsi.psiDenominatorAction_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPsi.psiDenominatorAction_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.inverseOddPochhammer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPsi.inverseOddPochhammer_constant' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiSummand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiSummand_at_square' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiCoeff_zero' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiCoeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiPacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiCylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiCylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaPsi.psiWeightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPsi.psi_finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaPsi.psi_from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build MockThetaChi 727beb97f9719b141c4c9793b800bfa4229b5d385620b22eabc319cfd87ba8e9
+'KElimination.MockThetaChi.trinomial_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.mulTrinomial_divideTrinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.mulTrinomial_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.chiDenominatorAction_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.chiDenominatorAction_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.inverseChiDenominator_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.chiSummand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaChi.chiCoeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaChi.chiPacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaChi.chiCylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaChi.chiCylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaChi.chiWeightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.chi_finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaChi.chi_from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build MockThetaFifthZero abc149a565cc35150abc0e78de832effce02893a735c616c4ff98dd05494ef01
+'KElimination.MockThetaFifthZero.exponent_mono' depends on axioms: [propext]
+'KElimination.MockThetaFifthZero.le_exponent' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthZero.f_denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthZero.chi_denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthZero.bigF_denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthZero.summand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthZero.coeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthZero.degreePacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthZero.cylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthZero.cylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthZero.weightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthZero.finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthZero.from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build MockThetaFifthOne b44d0f4e4617fb7180280d7b086787a77256ee773b5aee90bcbc74b563fd9f2c
+'KElimination.MockThetaFifthOne.exponent_mono' depends on axioms: [propext]
+'KElimination.MockThetaFifthOne.le_exponent' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthOne.f_denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.chi_denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.bigF_denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.summand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthOne.chi_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.bigF_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.coeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthOne.degreePacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthOne.cylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthOne.cylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaFifthOne.weightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build OriginalCoefficientAudit 8d9187e31b80173b94c1cdf27b012659212534fafa7f7fb7718a0ce1c320a11d
+'KElimination.OriginalCoefficientAudit.supports' depends on axioms: [propext, Quot.sound]
+'KElimination.OriginalCoefficientAudit.prefix_exact' depends on axioms: [propext, Quot.sound]
+'KElimination.OriginalCoefficientAudit.fifthZero_at_first_degree' depends on axioms: [propext, Quot.sound]
+'KElimination.OriginalCoefficientAudit.fifthOne_at_first_degree' depends on axioms: [propext, Quot.sound]
+'KElimination.OriginalCoefficientAudit.roster_size' depends on axioms: [propext]
+'KElimination.MockThetaPsi.psiSummand_at_square' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaChi.trinomial_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.chi_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaFifthOne.bigF_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.summand_at_leading_degree' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.f1_summand_eq_f2_shift' depends on axioms: [propext, Quot.sound]
+build SignedCoefficientAudit 8fef0fae248ed927e0e84bff07a8109511f63704adfc25cd48447a8bbe80937b
+'KElimination.SignedCoefficientAudit.decode_bound' depends on axioms: [propext, Quot.sound]
+'KElimination.SignedCoefficientAudit.signed_unique' depends on axioms: [propext, Quot.sound]
+'KElimination.SignedCoefficientAudit.alias_at_width' depends on axioms: [propext, Quot.sound]
+'KElimination.SignedCoefficientAudit.closed_window_sharp' depends on axioms: [propext, Quot.sound]
+'KElimination.SignedCoefficientAudit.actual_coefficient_unique' depends on axioms: [propext, Quot.sound]
+'KElimination.SignedCoefficientAudit.small_prefix_certificate' depends on axioms: [propext, Quot.sound]
+'KElimination.SignedCoefficientAudit.certified_prefix_recovery' depends on axioms: [propext, Quot.sound]
+'KElimination.SignedCoefficientAudit.signed_fixture' depends on axioms: [propext, Quot.sound]
+build ShadowPacketAudit d838a1f43e4a68794a99a90a22786bd1543db61afe88a56e3bf3a48a73df33b4
+'MockThetaAnalytic.ShadowPacketAudit.complete_packets_alias_iff' depends on axioms: [propext, Quot.sound]
+'MockThetaAnalytic.ShadowPacketAudit.true_mode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.ShadowPacketAudit.signed_modes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.ShadowPacketAudit.decoded_sector_eq_reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.ShadowPacketAudit.n02_width_and_mode_controls' does not depend on any axioms
+'MockThetaAnalytic.ShadowPacketAudit.first_cutoff_support_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.ShadowPacketAudit.finite_fixture_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.ShadowPacketAudit.missing_signed_weight_control' does not depend on any axioms
+'MockThetaAnalytic.ShadowPacketAudit.equality_width_control' depends on axioms: [propext, Quot.sound]
+'MockThetaAnalytic.ShadowReconstruction.mock_shadowMode_eq_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.ShadowReconstruction.mock_reconstruct_xiHalf_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.xiHalf_mockCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+build checks.Order34PhaseBlockCheck c2a4447c34f73291110f2a5b867b031eb82971343f918d777c9bce4109d6954f
+'MockThetaAnalytic.fktyCuspPhase_add_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.fktyCuspPhase_block288' depends on axioms: [propext, Classical.choice, Quot.sound]
+build checks.Order34Prefix 9288a03636336de323d1a824540c78929993427d91f93f10158e12460d9599b4
+'MockThetaAnalytic.phasePrefix_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.phasePrefix_le48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.finite_abel_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.phase_abel321' depends on axioms: [propext, Classical.choice, Quot.sound]
+build checks.Order34SharpPrefix c017889fc0f5cb65a5e268c7c432569e68cf30a443a97d09911f3019d444a1e8
+'MockThetaAnalytic.phasePrefix_le12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.phase_abel321_le12' depends on axioms: [propext, Classical.choice, Quot.sound]
+build checks.Order34Kernel 840892b66d9395ec1e0e1af1d479a80e81b1f4ce86810adcff1850ea8db73ddc
+'MockThetaAnalytic.kernel_sub_constant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.mode_kernel_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.finite_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.order34_tail_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.translated_tail_4267' depends on axioms: [propext, Classical.choice, Quot.sound]
+build WindingEngine c61e7092fbed5be8393e8a53f94dc53053435087bc21f49645e38d21d33bccd0
+'KElimination.WindingEngine.star_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.star_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_lane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_signature_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.transduction_from_sister' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.scaled_sister_resolution' depends on axioms: [propext, Quot.sound]
+'KElimination.WindingEngine.selected_target_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.WindingEngine.phase_lock_updates_iff' depends on axioms: [propext]
+build checks.Order34Readout 9e9fb6f10de6998c85f0f98bd02e188044d88477e946709e4e97dcdb95a83688
+build SafeBasisCRT 4d5b4074e3c6d01797f2b1dc5fa422bdc404029610bb94b5056cc84e53795538
+build checks.Order34Native 7a353d9adabb5bb68235f4d54687a1938ae722b03b4b34042bac1a582e5589ca
+build N02Finite 660073ab2183aac60d44f315209bce9cdb91a9132af2f60b92f21fb31ad1caf9
+'MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.translated_tail_4267' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.N02Finite.packet_period_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.N02Finite.packet_endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.N02Finite.packet_endpoint_tail_4267' depends on axioms: [propext, Classical.choice, Quot.sound]
+build N02CrankLive 5313eb19e6f0f2053dd13b9e82f2c6a91e5da6e8d113da339441515619ebd842
+CrankCompose.ordinary_crank_signed_square (J n : ℕ) (hn : n ≤ J) :
+  KElimination.CrankShadowRecurrence.eulerSquare J
+      (fun d =>
+        (List.map (fun p => if KElimination.PartitionCrank11.crank p % 2 = 0 then 1 else -1)
+              (KElimination.PartitionCrank11.partitions d)).sum -
+          if d = 1 then 2 else 0)
+      n =
+    KElimination.MockThetaShadow.shadowCoeff (24 * n + 1)
+'CrankCompose.ordinary_crank_signed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_mode_eq_true (D : ℕ) (m : MockThetaAnalytic.ShadowPacketAudit.Modes D) :
+  MockThetaAnalytic.N02CrankLive.crankMode D m = MockThetaAnalytic.ShadowPacketAudit.trueModes D m
+'MockThetaAnalytic.N02CrankLive.crank_mode_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_packet_authentic (D : ℕ) (lanes : List ℕ) :
+  MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes
+    (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode D))
+    (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.ShadowPacketAudit.trueModes D))
+'MockThetaAnalytic.N02CrankLive.crank_packet_authentic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_decoded_theta {D : ℕ} (lanes : List ℕ)
+  (q : MockThetaAnalytic.ShadowPacketAudit.Modes D → ℤ)
+  (hw : 2 * MockThetaAnalytic.ShadowPacketAudit.radius D < ↑(KElimination.CoupledAnchors.anchorLCM lanes))
+  (hr :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes (MockThetaAnalytic.ShadowPacketAudit.observations q)
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode D)))
+  (w : MockThetaAnalytic.ShadowHecke.Phase → ℂ) (N : ℕ) (hN : N ≤ MockThetaAnalytic.ShadowPeriod.modeCount D) (u : ℂ) :
+  MockThetaAnalytic.ShadowPacketAudit.decodedThetaUpTo lanes q w N hN u =
+    MockThetaAnalytic.ShadowPeriod.recoveredThetaUpTo
+      (MockThetaAnalytic.ShadowReadings.observe D KElimination.MockTheta.mockCoeff) w N u
+'MockThetaAnalytic.N02CrankLive.crank_decoded_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_endpoint_eq (q : MockThetaAnalytic.ShadowPacketAudit.Modes 4267 → ℤ)
+  (hr :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets KElimination.SignedCoefficientAudit.safeLanes
+      (MockThetaAnalytic.ShadowPacketAudit.observations q)
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode 4267)))
+  {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes} {s : ℤ}
+  (hx : MockThetaAnalytic.Order34Native.SameSource X v s) (N10 : ℕ) :
+  MockThetaAnalytic.N02Finite.packetEndpoint q v s N10 =
+    MockThetaAnalytic.ShadowPeriod.recoveredTranslatedBoundary34
+      (MockThetaAnalytic.ShadowReadings.observe 4267 KElimination.MockTheta.mockCoeff)
+      (MockThetaAnalytic.Order34Source.observe X) N10
+'MockThetaAnalytic.N02CrankLive.crank_endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.N02CrankLive.crank_endpoint_tail (q : MockThetaAnalytic.ShadowPacketAudit.Modes 4267 → ℤ)
+  (hr :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets KElimination.SignedCoefficientAudit.safeLanes
+      (MockThetaAnalytic.ShadowPacketAudit.observations q)
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.N02CrankLive.crankMode 4267)))
+  {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes} {s : ℤ}
+  (hx : MockThetaAnalytic.Order34Native.SameSource X v s) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+  ‖MockThetaAnalytic.N02Finite.packetEndpoint q v s N10 -
+        MockThetaAnalytic.Order34Source.translatedPacketValue (MockThetaAnalytic.integerNome (1 / 34)) N34 510510
+          MockThetaAnalytic.Order34Source.exponent34 (MockThetaAnalytic.Order34Source.observe X)‖ <
+    4 / 5
+'MockThetaAnalytic.N02CrankLive.crank_endpoint_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankParityProduct.corrected_eta_quotient {R : Type} [Lean.Grind.CommRing R] (q : R) (N : ℕ)
+  (hn : q ^ (N + 1) = 0) :
+  KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP (q * q)) (N + 1) ^ 2 *
+      KElimination.CrankParityProduct.ev q KElimination.CrankParitySectors.corrected (N + 1) =
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) (N + 1) ^ 3
+'KElimination.CrankParityProduct.corrected_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankWeightedEuler.weighted_eta_quotient {R : Type} [Lean.Grind.CommRing R] (q : R) (D : ℕ)
+  (hn : q ^ (D + 1) = 0) :
+  KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP (q * q)) (D + 1) ^ 2 *
+      KElimination.CrankParityProduct.ev q (KElimination.CrankShadowRecurrence.weighted (D + 1)) (D + 1) =
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) (D + 1) ^ 5
+'KElimination.CrankWeightedEuler.weighted_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer {D : ℕ} (lanes : List ℕ)
+  (packet : MockThetaAnalytic.ShadowPacketAudit.Packet D) (q : MockThetaAnalytic.ShadowPacketAudit.Modes D → ℤ)
+  (hwidth : 2 * MockThetaAnalytic.ShadowPacketAudit.radius D < ↑(KElimination.CoupledAnchors.anchorLCM lanes))
+  (hauth :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes packet
+      (MockThetaAnalytic.ShadowPacketAudit.observations (MockThetaAnalytic.ShadowPacketAudit.trueModes D)))
+  (hrep :
+    MockThetaAnalytic.ShadowPacketAudit.SamePackets lanes (MockThetaAnalytic.ShadowPacketAudit.observations q) packet)
+  (w : MockThetaAnalytic.ShadowHecke.Phase → ℂ) (N : ℕ) (hN : N ≤ MockThetaAnalytic.ShadowPeriod.modeCount D) (u : ℂ) :
+  MockThetaAnalytic.ShadowPacketAudit.decodedThetaUpTo lanes q w N hN u =
+    MockThetaAnalytic.ShadowPeriod.recoveredThetaUpTo
+      (MockThetaAnalytic.ShadowReadings.observe D KElimination.MockTheta.mockCoeff) w N u
+'MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MockThetaAnalytic.translated_tail_4267 (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+  ‖MockThetaAnalytic.ShadowPeriod.recoveredTranslatedBoundary34
+          (MockThetaAnalytic.ShadowReadings.observe 4267 KElimination.MockTheta.mockCoeff)
+          (MockThetaAnalytic.Order34Source.observe X) N10 -
+        MockThetaAnalytic.Order34Source.translatedPacketValue (MockThetaAnalytic.integerNome (1 / 34)) N34 510510
+          MockThetaAnalytic.Order34Source.exponent34 (MockThetaAnalytic.Order34Source.observe X)‖ <
+    4 / 5
+'MockThetaAnalytic.translated_tail_4267' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS named source-to-endpoint audit
