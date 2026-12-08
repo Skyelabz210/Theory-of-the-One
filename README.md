@@ -89,6 +89,8 @@ The unreduced Watson polynomial difference is divisible by $X^k+1$ in $\mathbb Z
 
 The original fifth-order $\chi_0$ and seventh-order $\mathcal F_0$ have verified holomorphic defining series throughout $|q|<1$. Lean proves that their existing integer coefficients sum to those functions. They share the reciprocal product over $j=n+1,\ldots,2n$ and have different numerator powers, $q^n$ and $q^{n^2}$. [Fifth- and seventh-order source](adapters/MockThetaAnalytic/FifthSeventhHolomorphic.lean)
 
+The ordinary partition crank, signed by parity and corrected by $-2q$, has Euler quotient $E(q)^3/E(q^2)^2$ in every degree. After Euler-square weighting, equality with the unary shadow is equivalent to a triangular divisor recurrence. The recurrence holds for the weighted product in Lean and has been replayed on the signed shadow through degree 4,096. [Theorem, derivation and replay](docs/reviews/c05/shadow-recurrence.md)
+
 The earlier profinite/mock-theta standard-library audit compiled **367 theorem declarations**. The six mock theta and radial suites plus the crank suite passed **44,196 exact assertions**, including 1,579 finite checks for the radial formulas. [Proof audit and execution](evidence/current/profinite-mock-theta/README.md)
 
 The signed StarLift/fifth-operator endpoint now has a reproducible [local NINE65 producer-to-consumer path](docs/reviews/order34-execution.md), including the exact tolerance-1 certificate and an independent Lean/Arb replay. The producer binds the source event inside trusted plaintext Rust execution. See the [technical white paper](docs/reviews/order34-white-paper.md) for the proof, evidence, and scope; authenticated encrypted ingress is separate.
