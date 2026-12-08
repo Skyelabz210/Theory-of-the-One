@@ -29,16 +29,18 @@ Arb gives upper bounds of 0.724408 and 0.039999, respectively. Their sum fits th
 
 From the Theory repository root, set `producer` to the built `order34_phase` example from the pinned NINE65 revision. Use Python with python-flint 0.8.0 and mpmath 1.3.0. The default producer command still uses degree 4,267. [Build the pinned producer](order34-execution.md)
 
-```sh
+```bash
+set -e
 python adapters/MockThetaAnalytic/check_order34_tail.py --degree 145 > /tmp/order34-transfer.json
 cmp /tmp/order34-transfer.json evidence/current/order34/finite-transfer-145.json
 for d in 145 1617 4267; do
   suffix="-$d"
   if [ "$d" = 4267 ]; then suffix=""; fi
-  /usr/bin/time -p python adapters/MockThetaAnalytic/check_order34_nine65.py "$producer" --degree "$d" > "/tmp/order34-$d.json"
+  time -p python adapters/MockThetaAnalytic/check_order34_nine65.py "$producer" --degree "$d" > "/tmp/order34-$d.json"
   cmp "/tmp/order34-$d.json" "evidence/current/order34/producer-to-consumer$suffix.json" || exit 1
 done
 python adapters/MockThetaAnalytic/check_order34_tail.py --degree 1617
+(cd adapters/MockThetaAnalytic && time -p python -c 'from check_order34_tail import transfer_to_145; transfer_to_145()')
 ```
 
 The table below gives medians of seven executions per case, alternating case order after one warm-up each. Each online run starts Python, generates the requested coefficient fixture, calls the pinned Rust executable for the signed trajectory $-1,0,30030$ and the missing-source control, encloses the three endpoints and checks them against independent terminating sums. The offline transfer timing includes starting Python and evaluating its 87 moments. These timings were taken with CPython 3.12.14 on a shared Intel Xeon Platinum 8573C runner during a separate build.
