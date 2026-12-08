@@ -59,11 +59,12 @@ def check_shifts():
             "mode_one_sectors_under_144": pair}
 
 
-def recovered_modes():
-    residues = mock_coefficients(INPUT_DEGREE, PRIMARY)
-    bits = parity_readings(INPUT_DEGREE, enumerate(residues))
+def recovered_modes(degrees=DEGREES):
+    last = max(degrees)
+    residues = mock_coefficients(last, PRIMARY)
+    bits = parity_readings(last, enumerate(residues))
     observed = {}
-    for cutoff in DEGREES:
+    for cutoff in degrees:
         eta = recover_eta(bits[:cutoff+1])
         end = isqrt(24*cutoff+1)
         weights = {}

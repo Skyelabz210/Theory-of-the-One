@@ -1,4 +1,4 @@
-"""Certify a rational tolerance at the fixed authentic degree-4267 prefix."""
+"""Certify a rational tolerance for the authentic translated endpoint."""
 import argparse
 from fractions import Fraction
 import json
@@ -34,15 +34,14 @@ def ten_packet(parity, mod5):
     return ten_packet_at(lambda n: phase_exponent((parity+n) % 2, (mod5+n) % 5, 5))
 
 
-def run(tol):
-    require(INPUT_DEGREE == 4267, "unexpected prefix degree")
-    period, count = finite_period()
+def evaluate_with_proved_tail(tol, degree, truncation):
+    """Enclose the finite endpoint given an established uniform tail at this degree."""
+    period, count = finite_period(degree)
     scale = (1+i)*arb(6).sqrt()
     c34 = scale*phase(-1, 24*34)
     c10 = scale*phase(-1, 24*10)
     first, _ = rounded_disk(period/c34)
-    trunc = Fraction(7680, isqrt(24*INPUT_DEGREE+1))
-    radius = trunc + 3*STEP
+    radius = truncation + 3*STEP
     rows = []
     for source in (-1, 0, 30030):
         parity, mod5, mod17 = source % 2, source % 5, source % 17
@@ -62,12 +61,17 @@ def run(tol):
     zero, alias = rows[1:]
     require(zero["primary"] == alias["primary"] and zero["exponent10"] == alias["exponent10"]
             and zero["exponent34"] != alias["exponent34"], "missing-anchor control failed")
-    return dict(degree=INPUT_DEGREE, retained_modes=count, tolerance=str(tol),
+    return dict(degree=degree, retained_modes=count, tolerance=str(tol),
                 status="certified" if radius <= tol else "unmet_at_this_degree",
-                budget=dict(truncation=str(trunc), finite_evaluation=str(STEP),
+                budget=dict(truncation=str(truncation), finite_evaluation=str(STEP),
                             order10_contribution=str(STEP), final_phase_and_rounding=str(STEP)),
                 radius=str(radius), center_denominator=GRID, sources=rows,
                 omitted_mod17_control="0 and 30030 share the primary reading and require different order-34 exponents")
+
+
+def run(tol, degree=INPUT_DEGREE):
+    truncation = Fraction(7680, isqrt(24*degree+1))
+    return evaluate_with_proved_tail(tol, degree, truncation)
 
 
 if __name__ == "__main__":

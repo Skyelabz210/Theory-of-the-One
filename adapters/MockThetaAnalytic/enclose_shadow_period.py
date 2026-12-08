@@ -1,4 +1,4 @@
-"""Degree-4267 enclosure. Requires python-flint==0.8.0 and mpmath==1.3.0."""
+"""Finite shadow period enclosure. Requires python-flint==0.8.0 and mpmath==1.3.0."""
 from flint import acb, arb, ctx
 from check_shadow_period import INPUT_DEGREE, recovered_modes, require
 
@@ -11,12 +11,11 @@ def phase(num, den):
     return (2 * i * pi * (num % den) / den).exp()
 
 
-def finite_period():
+def period_from_weights(weights):
     distance = arb(5) / 408
     # c = -distance. Along t > 0 the principal root approaches +i sqrt(distance).
     endpoint_root = i * distance.sqrt()
     total = acb(0)
-    weights = recovered_modes()[INPUT_DEGREE]
     for m, coefficient in weights.items():
         rate = pi * m**2 / 12
         root = (1 - i) * (rate / 2).sqrt()  # principal sqrt(-i rate)
@@ -24,6 +23,11 @@ def finite_period():
                   * (root * endpoint_root).erfc())
         total += coefficient * phase(-m*m, 576) * moment
     return total, len(weights)
+
+
+def finite_period(degree=INPUT_DEGREE):
+    # Generate the authentic fixture only through the requested inclusive degree.
+    return period_from_weights(recovered_modes((degree,))[degree])
 
 
 def terminating(b):

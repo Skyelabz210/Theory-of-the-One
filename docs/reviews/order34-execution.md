@@ -27,4 +27,6 @@ python adapters/MockThetaAnalytic/check_order34_nine65.py /path/to/v7/target/deb
 
 The required stream is one source at -1, followed by increments of 1 and 30,030. Expected phase pairs are (33,9), (0,0), and (8,0). Each certified radius must be 400000000003/500000000000, with center numerators as reported in the [technical white paper](order34-white-paper.md). The independent Lean/Arb checker remains a separate gate, not a substitute producer.
 
+The default replay above uses degree 4,267. Pass `--degree 1617` for the same radius from 1,618 readings, or `--degree 145` for radius 0.981000000006 from 146 readings. The three degrees each have their own center coordinates. [Proof, receipts and timings](order34-reduced-prefix.md)
+
 If the encrypted producer is the next target, locate its exact operation, an independently carried authenticated same-source sister, and the verifier at the actual consumer. Test both an equal-valued replay from an earlier epoch and an equal-valued foreign event. The wire or ciphertext-level gate is not applicable to this local release and is not marked passed.

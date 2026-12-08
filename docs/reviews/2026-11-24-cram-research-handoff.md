@@ -59,6 +59,8 @@ After the finite integral has an enclosure, budget truncation, arithmetic, order
 
 ### Reduce the coefficient cost of the order-34 bound
 
+**8 December 2026.** Degree 145 uses 146 authentic readings and 20 online moments at radius 0.981000000006. An independent 87-mode Arb enclosure transfers the published Lean bound to this prefix. Degree 1,617 uses 1,618 readings and keeps the earlier radius of 0.800000000006. Both cutoffs replay against the pinned Rust producer for −1, 0 and 30,030. The handoff includes the proof, receipts, adjacent-cutoff control and measured execution costs. [Reduced-prefix results](order34-reduced-prefix.md)
+
 Keep the published cutoff as a baseline. Use the exact cusp separation and normalization or a sharper tail estimate. Prove a smaller sufficient degree for a stated tolerance and report the inclusive reading count and the executable cost separately. [Published cutoff and constants](2026-11-22-cram-shadow-period.md#a-certified-cutoff-for-the-translated-endpoint)
 
 ## Proof extensions

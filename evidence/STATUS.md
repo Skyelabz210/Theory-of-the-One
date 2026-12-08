@@ -1,5 +1,7 @@
 # Order-34 integrated checkpoint
 
+**8 December 2026.** The degree-145 replay uses 146 authentic readings and reaches radius 0.981000000006. The degree-1,617 replay preserves the earlier radius of 0.800000000006. Each has a signed Rust producer receipt, a separate Arb check and measured execution costs. [Reduced-prefix handoff](../docs/reviews/order34-reduced-prefix.md)
+
 The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes the local-only status for these specific proof and evaluation modules. The companion NINE65 producer is [PR #210](https://github.com/Skyelabz210/NINE65_v7/pull/210). The producer-to-consumer checkpoint is trusted local plaintext; wire and encrypted provenance remain separate. The exact native fixture [receipt](current/order34/producer-to-consumer.json) records the three reconstructed centers.
 
 # Evidence status — research draft
