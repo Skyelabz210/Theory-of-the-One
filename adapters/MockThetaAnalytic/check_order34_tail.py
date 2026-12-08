@@ -61,6 +61,7 @@ def transfer_to_145():
     difference, count = period_from_weights(weights)
     gap = abs(difference)/arb(12).sqrt()
     require(count == 87 and gap < arb(181)/1000, "finite transfer allowance exceeded")
+    require(gap > arb(180)/1000, "degree-145 lower-bound control failed")
     return dict(baseline_degree=4267, transfer_modes=count, normalized_gap=str(gap),
                 transfer_allowance="181/1000", baseline_allowance="4/5")
 

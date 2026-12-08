@@ -25,6 +25,24 @@ for module in Order34PhaseBlockCheck Order34Prefix Order34SharpPrefix Order34Ker
 done
 lean -DwarningAsError=true checks/Order34Query.lean
 lean -DwarningAsError=true checks/Order34NativeAudit.lean > "$out/audit.txt"
+"$python_bin" - "$out/audit.txt" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+source = Path("checks/Order34NativeAudit.lean").read_text()
+expected = set(re.findall(r"^#print axioms (\S+)$", source, re.MULTILINE))
+text = Path(sys.argv[1]).read_text()
+rows = re.findall(r"(?m)^'([^'\n]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", text)
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+if not expected or {name for name, _ in rows} != expected:
+    raise ValueError("incomplete named axiom audit")
+for theorem, axioms in rows:
+    unexpected = {name.strip() for name in axioms.split(",") if name.strip()} - allowed
+    if unexpected:
+        raise ValueError((theorem, unexpected))
+print(f"Checked axiom dependencies for {len(expected)} named declarations.")
+PY
 "$python_bin" -I "$root/tools/check_winding_engine.py" > "$out/winding.txt"
 "$python_bin" enclose_shadow_period.py > "$out/finite.txt"
 for degree in 4267 1617 145; do
