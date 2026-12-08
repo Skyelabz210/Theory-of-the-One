@@ -53,3 +53,5 @@ The [original archives](archives/) preserve the uploads unchanged. Their SHA-256
 - An [authentic acquisition comparison](source-acquisition/README.md) prices the source reads for the same first-collision observable, including the shared coarse packet. The fixed unequal-width composite beats the adaptive sequence on this fixture. Residue agreement cannot authenticate mislabeled sources or classify primes outside the declared support.
 
 The [18 matched prime panels](matched-prime-panel/README.md) independently compare admitted states and pressure pairs. At the prime-29 refusal, one pressure contrast is sharply readable to 9 digits while the other is sharply readable to 5 on the same cap-252 packet.
+
+The [all-width reflected depth tower](depth-tower/README.md) proves eventual spacing and checks the authenticated entries for depths five and six. The [next-pole support read](return-support/README.md) separates two-side, all-three and center-only pressure support under explicit local tags and proves a same-packet refusal when both central lanes saturate.
