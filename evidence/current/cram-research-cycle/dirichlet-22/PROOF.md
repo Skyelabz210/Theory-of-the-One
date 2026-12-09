@@ -43,6 +43,23 @@ The independent replay derives χ from squares, checks it against Euler's criter
 
 ## The precise shadow comparison and composition
 
-On a positive unary Fourier degree d the repository's actual `shadowCoeff` can be nonzero in exactly the sectors 0,1,3,4,5,9. The five nonzero sectors are the positive values of χ. Sector zero also occurs: m=11 has unary weight −11. The finite support theorem and the eleven-entry table therefore prove `degree_mask`. The differential shadow of the normalized third-order completion q⁻¹f(q²⁴) projected at r selects the unary degree −r. Its identically vanishing projections are exactly χ(r)=+1; this is `completion_mask`, obtained from the existing upper-half-plane iff and the table. It describes vanishing for every point above the real axis. For m=1 and 23, the mod-22 inputs and character values agree but the actual unary weights are +1 and −23. This proves `multiplier_control` and exhibits what information is lost by looking only at the residue mask.
+On a positive unary Fourier degree d the repository's actual `shadowCoeff` can be nonzero in exactly the sectors 0,1,3,4,5,9. The five nonzero sectors are the positive values of χ. Sector zero also occurs: m=11 has unary weight −11. The finite support theorem and the eleven-entry table therefore prove `degree_mask`. The differential shadow of the normalized third-order completion q⁻¹f(q²⁴) projected at r selects the unary degree −r. Specifically, ξ₁⁄₂(Pᵣ f̂) vanishes identically exactly when χ(r)=+1; this is `completion_mask`, obtained from the existing upper-half-plane iff and the table. The statement quantifies over every point above the real axis. The projections Pᵣ f̂ themselves have nonzero holomorphic coefficients in all five sectors. For m=1 and 23, the mod-22 inputs and character values agree but the actual unary weights are +1 and −23. This proves `multiplier_control` and exhibits what information is lost by looking only at the residue mask.
 
 Finally, for each signed n suppose p(n)=n mod 2 and u(n)=n mod 11. By `route`, applying the readout to those observations gives exactly χ and ψ as functions. Substituting these two equalities into the moment and Gauss theorems proves `routed_experiment`. An independent run acquired signed primary events once per packet position, fed the readout to the downstream computations and compared their moments and all 33 additive phases with a direct square-residue implementation.
+
+## Five surviving projected completions
+
+| Sector r | First index n | Fourier exponent 24n−1 | Coefficient |
+|---:|---:|---:|---:|
+| 1 | 1 | 23 | +1 |
+| 3 | 2 | 47 | −2 |
+| 4 | 8 | 191 | −6 |
+| 5 | 3 | 71 | +3 |
+| 9 | 5 | 119 | +3 |
+
+**Classical proof.** Write Q=exp(2πiz). The holomorphic part is Q⁻¹f(Q²⁴). A monomial with exponent k survives Pᵣ precisely when k≡r mod 11, by the finite geometric sum over translations. The repository's convergent nonholomorphic terms have horizontal frequencies −m². Their amplitudes depend only on the height. Horizontal projection commutes with the convergent sum at positive height, and no negative square modulo 11 is in the five listed sectors. Thus the entire projected correction in those five sectors is zero. The first possible n in each remaining holomorphic series is the unique n in [0,10] with 24n−1≡r mod 11. Its coefficient in f follows directly by expanding the defining summands q^(j²)/∏_{h=1}^j(1+q^h)² up to n. The independent replay also enumerates all signed ranks of partitions through n=10.
+
+To verify a value rather than just its leading coefficient, take z=i log(2)/(2π), so Q=1/2. Write aₙ=[qⁿ]f(q). At radius 1/2 the absolute coefficient mass is bounded by ∑ⱼ 2^(−j²)4^j. Each inverse-square factor has absolute coefficient mass (1−2^(−h))⁻²≤4. The first three majorants are 1, 2, 1; the fourth is 1/8, with successive ratios thereafter at most 1/32. Their sum is less than 5. Therefore |aₙ|≤5·2ⁿ. After factoring Q^(24n₀−1), a sector with first index n₀ has residual tail at most 5·2^(n₀)∑_{j≥1}2^(−253j)=5·2^(n₀)/(2^253−1)<1. This proves nonvanishing since each leading magnitude is at least one. This common-point argument is classical. New Lean proofs certify the five coefficients and labels, and the literal positive-frequency projection at exponent 23. The original Lean differential-shadow equivalence is retained.
+
+
+For the impulse supported only at a<q, every term in the finite packet vanishes except its term zᵃ, proving `packet_impulse`.

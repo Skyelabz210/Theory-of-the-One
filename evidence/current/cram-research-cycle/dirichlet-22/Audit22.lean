@@ -1,4 +1,4 @@
-import Compare22
+import RedTeam22
 
 #check KElimination.Dirichlet22.read22_correct
 #print axioms KElimination.Dirichlet22.read22_correct
@@ -46,3 +46,12 @@ import Compare22
 #print axioms KElimination.Dirichlet22.even_frequency
 #check KElimination.Dirichlet22.routed_experiment
 #print axioms KElimination.Dirichlet22.routed_experiment
+
+#check KElimination.Dirichlet22.packet_impulse
+#print axioms KElimination.Dirichlet22.packet_impulse
+
+#check KElimination.Dirichlet22.surviving_coefficients
+#print axioms KElimination.Dirichlet22.surviving_coefficients
+
+#check KElimination.Dirichlet22.sector_one_monomial
+#print axioms KElimination.Dirichlet22.sector_one_monomial

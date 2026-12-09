@@ -42,16 +42,18 @@ class Lane:
 
 
 def acquire(x):
+    if type(x) is not int:
+        raise ValueError('signed source must be an integer')
     event = object()
     return event, tuple(Lane(event,b,x%b) for b in PRIMARY)
 
 
 def primary_read(event, lanes):
-    if len(lanes)!=6 or tuple(r.modulus for r in lanes)!=PRIMARY:
+    if len(lanes)!=6 or any(type(r.modulus) is not int for r in lanes) or tuple(r.modulus for r in lanes)!=PRIMARY:
         raise ValueError('primary layout incomplete')
     if any(r.event is not event for r in lanes):
         raise ValueError('different source event')
-    if any(not 0 <= r.residue < r.modulus for r in lanes):
+    if any(type(r.residue) is not int or not 0 <= r.residue < r.modulus for r in lanes):
         raise ValueError('noncanonical residue')
     p,u=lanes[0].residue,lanes[4].residue
     return (u+11*((p-u)%2))%22
@@ -83,8 +85,13 @@ def route_controls():
     _,same=acquire(M+1)
     require_refusal(lambda: primary_read(ev,lanes[:4]+(same[4],)+lanes[5:]))
     require_refusal(lambda: primary_read(ev,lanes[1:]))
+    for bad in (Fraction(1, 2), Fraction(1), True):
+        require_refusal(lambda: acquire(bad))
+    for bad_lane in (Lane(ev, 2, Fraction(1, 2)), Lane(ev, 2, True), Lane(ev, Fraction(2), 1)):
+        require_refusal(lambda: primary_read(ev, (bad_lane,) + lanes[1:]))
     assert {primary_read(*acquire(x)) for x in signed}==set(range(22))
     print('Fifth operator: 30,030 signed full-primary addresses + four boundary/large controls; all 22 images.')
+    print('Six non-integer source, residue and modulus fixtures refused.')
     print('Restricted collisions: remove parity, 1/15016; remove 11, 5/2735. Foreign equal-value event and missing lane refused.')
 
 
@@ -159,6 +166,24 @@ def gauss_sums():
     print('Imprimitive frequency two survives with psi(2)=0; reversing the root conjugates the sign.')
 
 
+def phase_calibration():
+    # Compute the generator orbit by companion recurrence in the power basis.
+    # This path is independent of the transform's polynomial division.
+    for q, modulus in [(11, PHI11), (22, PHI22)]:
+        one = (1,) + (0,) * (len(modulus) - 2)
+        powers = []
+        value = one
+        for _ in range(q):
+            powers.append(value)
+            shifted = (0,) + value[:-1]
+            value = tuple(c - value[-1] * m for c, m in zip(shifted, modulus[:-1]))
+        assert value == one and len(set(powers)) == q
+        for a in range(q):
+            for k in range(q):
+                assert fourier(lambda n: int(n == a), q, k, modulus) == powers[(a*k) % q]
+    print('Positive generator calibrated on 605 impulse/frequency pairs in the two cyclotomic rings.')
+
+
 def routed_outputs():
     # Acquire signed representatives in a separate event for each position.
     # Consume only the ordered lane data. The independent oracle below uses actual squares.
@@ -189,7 +214,7 @@ def shadow():
     assert degree=={0,1,3,4,5,9} and excluded==SQUARES
     assert chi(1)==chi(23)==induced(1)==induced(23)==1
     assert (weights(1),weights(23),weights(11))==(1,-23,-11) and chi(11)==0
-    print('Positive-degree support 0,1,3,4,5,9. Completion projector vanishes on 1,3,4,5,9.')
+    print('Positive-degree support 0,1,3,4,5,9. The differential shadow of the projected completion vanishes on 1,3,4,5,9.')
     print('Same mod-22 reading and character for roots 1/23; actual unary weights +1/-23.')
 
 
@@ -200,5 +225,6 @@ if __name__=='__main__':
     route_controls()
     values()
     gauss_sums()
+    phase_calibration()
     routed_outputs()
     shadow()
