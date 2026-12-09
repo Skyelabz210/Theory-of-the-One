@@ -55,3 +55,7 @@ The [original archives](archives/) preserve the uploads unchanged. Their SHA-256
 The [18 matched prime panels](matched-prime-panel/README.md) independently compare admitted states and pressure pairs. At the prime-29 refusal, one pressure contrast is sharply readable to 9 digits while the other is sharply readable to 5 on the same cap-252 packet.
 
 The [all-width reflected depth tower](depth-tower/README.md) proves eventual spacing and checks the authenticated entries for depths five and six. The [next-pole support read](return-support/README.md) separates two-side, all-three and center-only pressure support under explicit local tags and proves a same-packet refusal when both central lanes saturate.
+
+## Prime-11 reset reads and local pressure widths
+
+[Four authentic saturated returns](saturated-reset/README.md) separate sides-only, all-three, and center-only using four to six digits already present in their reset packets. [The two-axis pressure bound](pressure-two-axis/README.md) gives a classical simplification of the sharp local width, with six pinned Lean support declarations and an independent exact replay.
