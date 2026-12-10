@@ -1,0 +1,389 @@
+{
+  "runtime": {
+    "python": "3.12.14",
+    "node": "v24.19.0"
+  },
+  "inputs": {
+    "1-Dresden-Rain-Decoder-Replay.zip": "abf97b5eeaa048f09e11aaafa0db33a873be68bb3b28a0ee9a05e04b6ac4569b",
+    "2-Fluid-Census-Scripts.zip": "d410dfebdf9465317d6fba779b9d4dc5378b5aa726ac97a9194c5d8a6851b52b",
+    "3-Theory_Of_The_One_White_Paper.pdf": "09668fe9beff3f446941d0e9ec8523e53c658208fc6f0daafad6b2fcdd8ab00a",
+    "4-Fluid-Census-Receipts.txt": "aa8f59d4f99390a14dc3e8f6e931d6e6d683f27ff38b255b2a2b18ee6c17011e",
+    "5-Fluid-Carrier-Transfer-Receipts-Part2.txt": "c30710345ef94e3e9d3281a17c3f7011bc7256cc555e69623c9b79b025b23ced"
+  },
+  "unchanged_helpers": {
+    "fl.py": "7856c6749f428af93b4fae3b746606b7d6685bd33ebc14a679baa17aab8ceb14",
+    "lane.py": "54520727682c4fbaef76db4f231b5e711c4d9c4d8c6542fd1c70dfcc56b95973"
+  },
+  "upstream": {
+    "terminal_sha_pr5": "9f187f6cf1997ee42efc36923460f53e68a2be49",
+    "earlier_replays_at": "696d3f08456608d405c969ded8b5b6e2ab02eb94",
+    "matches_by_sha256": {
+      "ternary-run.txt": "2cc21dd2efe7f1abefbe4221090b83d74319c03ce3801aca57c5181ce4e5d672",
+      "d3-main-run.json": "ee9255d937b12b9722610f07db67e1b70555613be43ed79fc87779e960f6b3b9",
+      "d3-lane-run.json": "94193f19f80902594cc11cd37c517858deb481d9375d630aedf00048326c3b94",
+      "d3-weak-run.json": "a636343ff4f316de604b2d07adf6cdf120f2c2ce9836bfd8d8d03d1a4e260986"
+    },
+    "dresden_source": "fde33876dc4745feb50ba7da43c93b8765ea84a1",
+    "dresden_csv_sha256": "eb18ffab6bf542c5a8941f574a6b2668893cead43dfe31a368f1544f1659bc16"
+  },
+  "checks": {
+    "prime11": {
+      "modulus": 161051,
+      "neighborhood": {
+        "balanced_source_classes_mod_11^8": 14641,
+        "classes_per_output_digit": {
+          "0": 1331,
+          "1": 1331,
+          "2": 1331,
+          "3": 1331,
+          "4": 1331,
+          "5": 1331,
+          "6": 1331,
+          "7": 1331,
+          "8": 1331,
+          "9": 1331,
+          "10": 1331
+        },
+        "pole_steps_and_widths_in_out": {
+          "4": [
+            8,
+            7
+          ],
+          "7": [
+            7,
+            6
+          ],
+          "17": [
+            6,
+            5
+          ]
+        },
+        "common_normalized_state_at_17": [
+          46563,
+          82546,
+          31942,
+          246,
+          9013,
+          151792
+        ],
+        "reference_contrasts_at_17": [
+          78316,
+          87219
+        ],
+        "reference_state_at_18": [
+          5662,
+          7531,
+          147858,
+          140756,
+          1866,
+          18429
+        ]
+      },
+      "independent_witnesses": [
+        {
+          "source_digit": 7,
+          "first_contrast_split": 17,
+          "reference_contrast": [
+            78316,
+            87219
+          ],
+          "other_contrast": [
+            19752,
+            87219
+          ],
+          "first_state_split": 18,
+          "reference_state": [
+            5662,
+            7531,
+            147858,
+            140756,
+            1866,
+            18429
+          ],
+          "other_state": [
+            122790,
+            110018,
+            89294,
+            140756,
+            104353,
+            76993
+          ]
+        },
+        {
+          "source_digit": 0,
+          "first_contrast_split": 20,
+          "reference_contrast": [
+            159258,
+            59354
+          ],
+          "other_contrast": [
+            159258,
+            132559
+          ],
+          "first_state_split": 21,
+          "reference_state": [
+            75403,
+            112182,
+            134517,
+            49788,
+            30393,
+            80870
+          ],
+          "other_state": [
+            148608,
+            126823,
+            46671,
+            137634,
+            30393,
+            154075
+          ]
+        }
+      ]
+    },
+    "prime3": {
+      "mod_3_graphs_by_scaled_background": {
+        "0": {
+          "all_states": 81,
+          "closed": 54,
+          "cycles": 6,
+          "cycle_lengths": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "states_by_distance_to_cycle": {
+            "0": 18,
+            "1": 12,
+            "2": 12,
+            "3": 12
+          }
+        },
+        "1": {
+          "all_states": 81,
+          "closed": 9,
+          "cycles": 1,
+          "cycle_lengths": [
+            1
+          ],
+          "states_by_distance_to_cycle": {
+            "0": 1,
+            "1": 2,
+            "2": 6
+          }
+        }
+      },
+      "certified_seeds": 300,
+      "first_certificate_by_step": {
+        "0": 16,
+        "1": 161,
+        "2": 89,
+        "3": 18,
+        "4": 11,
+        "5": 2,
+        "6": 1,
+        "8": 2
+      },
+      "counts_by_scale_exponent": {
+        "0": 16,
+        "1": 131,
+        "2": 44,
+        "3": 77,
+        "4": 21,
+        "5": 7,
+        "6": 3,
+        "7": 1
+      },
+      "first_zero_chart_by_step_with_scale_one": {
+        "0": 4,
+        "1": 7,
+        "2": 5
+      },
+      "last_two_entries": [
+        {
+          "index_from_zero": 23,
+          "d": [
+            9,
+            -9,
+            0
+          ],
+          "J": [
+            5,
+            3,
+            -8
+          ],
+          "exponent": 4
+        },
+        {
+          "index_from_zero": 172,
+          "d": [
+            -2,
+            1,
+            1
+          ],
+          "J": [
+            2,
+            2,
+            -4
+          ],
+          "exponent": 1
+        }
+      ]
+    },
+    "census": {
+      "identified_primes_through_9": 44,
+      "large_prime_certificate_nodes": 41,
+      "pool_size": 82025,
+      "fresh_component_predictions_checked": 54,
+      "layers": [
+        {
+          "step": 1,
+          "max_component_denominator_bits": 3,
+          "lcm_bits": 3,
+          "identified_new_primes": [
+            2,
+            3
+          ]
+        },
+        {
+          "step": 2,
+          "max_component_denominator_bits": 47,
+          "lcm_bits": 47,
+          "identified_new_primes": [
+            5,
+            7,
+            59,
+            113,
+            2857
+          ]
+        },
+        {
+          "step": 3,
+          "max_component_denominator_bits": 224,
+          "lcm_bits": 224,
+          "identified_new_primes": [
+            13,
+            23,
+            29,
+            83,
+            97,
+            233,
+            12791,
+            6185567,
+            29486421421,
+            8196627981239
+          ]
+        },
+        {
+          "step": 4,
+          "max_component_denominator_bits": 936,
+          "lcm_bits": 936,
+          "identified_new_primes": [
+            6254537,
+            157827254300659,
+            7449180799406797721531,
+            13587129547021932703825109,
+            20036649358785032471294417,
+            188941950295508087071206818894420141,
+            711166992476669202738111571987215461,
+            36076256525549081180965855559725640694827089202629
+          ]
+        },
+        {
+          "step": 5,
+          "max_component_denominator_bits": 3784,
+          "lcm_bits": 3784,
+          "identified_new_primes": [
+            11,
+            2621,
+            87511
+          ]
+        },
+        {
+          "step": 6,
+          "max_component_denominator_bits": 15173,
+          "lcm_bits": 15173,
+          "identified_new_primes": [
+            257,
+            1447,
+            3571
+          ]
+        },
+        {
+          "step": 7,
+          "max_component_denominator_bits": 60728,
+          "lcm_bits": 60732,
+          "identified_new_primes": [
+            41,
+            79,
+            223,
+            919,
+            5591,
+            25127
+          ]
+        },
+        {
+          "step": 8,
+          "max_component_denominator_bits": 242955,
+          "lcm_bits": 242955,
+          "identified_new_primes": [
+            17,
+            1381
+          ],
+          "safe_divisor_of_largest": 380540160000
+        },
+        {
+          "step": 9,
+          "max_component_denominator_bits": 971857,
+          "lcm_bits": 971857,
+          "identified_new_primes": [
+            37,
+            349,
+            7079,
+            19979,
+            54713
+          ],
+          "safe_divisor_of_largest": 761080320000,
+          "fresh_atom_bits": [
+            242968,
+            242968,
+            242967
+          ],
+          "fresh_product_bits": 728902,
+          "fresh_product_sha256": "61df65c182e6a9db335aa02e0fbfd948ec87ac6f380f6c3539e2e066beeaaad7",
+          "lcm_sha256": "f7241e465f7f1f44ae7096258b13d85d09c157419e342ec6e07844a862f43a94",
+          "small_factors_by_plane": [
+            {
+              "37": 1
+            },
+            {
+              "349": 1,
+              "19979": 1
+            },
+            {
+              "7079": 1,
+              "54713": 1
+            }
+          ],
+          "remaining_bits_by_plane": [
+            242963,
+            242945,
+            242938
+          ],
+          "remaining_sha256_by_plane": [
+            "bcce78e00f314d90e7cd02b7be161bcfbbe70033b34839d0a941866e6b8f7e56",
+            "0cd6cf0448304abc704f99d26114feceae17333683647a15edef869d0f96eddc",
+            "fc0677153cc985aedc672f3a1eac225157bcb266deb0d3fe352d2e4b963ca944"
+          ],
+          "minimum_distinct_new_primes": 8,
+          "lane_cross_checks": {
+            "nonzero_valuation_and_unit_checks": 265,
+            "exact_zero_congruences": 5
+          }
+        }
+      ]
+    }
+  }
+}
