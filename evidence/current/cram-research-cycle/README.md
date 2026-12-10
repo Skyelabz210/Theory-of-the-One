@@ -39,6 +39,7 @@ Reproducible findings and scoped counterexamples for Theory of the One. This dir
 | Fluid D3Q19 | Standalone Lean arithmetic and exact 3D replay | [Six signed tensor reads and conservative pair rounding](cram-fluid-d3q19/README.md). Sharp checker window and independent one-round versus two-round controls. |
 
 | Shadow Dirichlet series | Pinned Lean verified | [Signed unary coefficients, convergent L-series, and the exact mod-11 zero-sector factor](shadow-dirichlet-six/PROOF.md). The 11-lane selects the sector; the signed source supplies the weight. |
+| Shadow Mellin integral | Pinned Lean verified | [Absolute convergence and the three ray integrals of the normalized third-order differential shadow](shadow-mellin/PROOF.md), for Re(s) > 1. |
 
 ## Submission contract
 

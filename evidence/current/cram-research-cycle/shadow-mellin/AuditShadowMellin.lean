@@ -1,0 +1,22 @@
+import ShadowMellin
+
+#check hasSum_mellin
+#print axioms hasSum_mellin
+#check Complex.integral_cpow_mul_exp_neg_mul_Ioi
+#print axioms Complex.integral_cpow_mul_exp_neg_mul_Ioi
+#check MockThetaAnalytic.xiHalf_mockCompletion
+#print axioms MockThetaAnalytic.xiHalf_mockCompletion
+#check MockThetaAnalytic.xiHalf_project11_mockCompletion
+#print axioms MockThetaAnalytic.xiHalf_project11_mockCompletion
+#check MockThetaAnalytic.ShadowDirichlet.three_series
+#print axioms MockThetaAnalytic.ShadowDirichlet.three_series
+#check MockThetaAnalytic.ShadowMellin.ray_expansion
+#print axioms MockThetaAnalytic.ShadowMellin.ray_expansion
+#check MockThetaAnalytic.ShadowMellin.zero_expansion
+#print axioms MockThetaAnalytic.ShadowMellin.zero_expansion
+#check MockThetaAnalytic.ShadowMellin.three_convergent
+#print axioms MockThetaAnalytic.ShadowMellin.three_convergent
+#check MockThetaAnalytic.ShadowMellin.three_mellin
+#print axioms MockThetaAnalytic.ShadowMellin.three_mellin
+#check MockThetaAnalytic.ShadowMellin.three_hasMellin
+#print axioms MockThetaAnalytic.ShadowMellin.three_hasMellin
