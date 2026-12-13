@@ -349,10 +349,10 @@ theorem sumBelow_sub (N : Nat) (f g : Nat → Int) :
   | zero => simp [sumBelow]
   | succ N ih => rw [sumBelow_succ, sumBelow_succ, sumBelow_succ, ih]; grind
 
-theorem sumBelow_congr' (N : Nat) (f g : Nat → Int) (hfg : ∀ i, i < N → f i = g i) :
+theorem sumBelow_congr_int (N : Nat) (f g : Nat → Int) (hfg : ∀ i, i < N → f i = g i) :
     sumBelow N f = sumBelow N g := sumBelow_congr N f g hfg
 
-theorem sumBelow_mul_left' (N : Nat) (f : Nat → Int) (c : Int) :
+theorem sumBelow_mul_left_int (N : Nat) (f : Nat → Int) (c : Int) :
     sumBelow N (fun n => c * f n) = c * sumBelow N f := sumBelow_mul_left N f c
 
 /-- The forward-difference step (Pascal): `Δ^{k+1} f(0) = Δ^k (f ∘ succ)(0) - Δ^k f(0)`. -/
@@ -579,3 +579,34 @@ end KElimination.Stirling
 #print axioms KElimination.Stirling.stirling_star_winding
 #print axioms KElimination.Stirling.stirling_star_winding_exact
 #print axioms KElimination.Stirling.fd_star_anchor
+#print axioms KElimination.Stirling.h_zero_left
+#print axioms KElimination.Stirling.h_succ_zero
+#print axioms KElimination.Stirling.h_succ_succ
+#print axioms KElimination.Stirling.S_above
+#print axioms KElimination.Stirling.S_diag
+#print axioms KElimination.Stirling.natSum_shift
+#print axioms KElimination.Stirling.natSum_mul_left
+#print axioms KElimination.Stirling.natSum_congr
+#print axioms KElimination.Stirling.hp_succ_succ
+#print axioms KElimination.Stirling.hp_zero_left
+#print axioms KElimination.Stirling.hp_succ_zero
+#print axioms KElimination.Stirling.sumL_append
+#print axioms KElimination.Stirling.sel_zero_left
+#print axioms KElimination.Stirling.sel_succ_zero
+#print axioms KElimination.Stirling.prod_cons_sum
+#print axioms KElimination.Stirling.sel_succ_succ
+#print axioms KElimination.Stirling.C_zero_right
+#print axioms KElimination.Stirling.C_succ_succ
+#print axioms KElimination.Stirling.C_above
+#print axioms KElimination.Stirling.C_one
+#print axioms KElimination.Stirling.C_absorb
+#print axioms KElimination.Stirling.sgn_succ
+#print axioms KElimination.Stirling.sumBelow_shift
+#print axioms KElimination.Stirling.sumBelow_sub
+#print axioms KElimination.Stirling.sumBelow_congr_int
+#print axioms KElimination.Stirling.sumBelow_mul_left_int
+#print axioms KElimination.Stirling.D_succ_succ_absorb
+#print axioms KElimination.Stirling.D_zero_zero
+#print axioms KElimination.Stirling.D_zero_succ
+#print axioms KElimination.Stirling.D_succ_zero
+#print axioms KElimination.Stirling.fact_pos
