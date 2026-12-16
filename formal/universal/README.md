@@ -16,6 +16,10 @@ lists the transitive axioms of every theorem.
 · [Execution receipt](../../evidence/current/profinite-mock-theta/execution.json)
 · [Proof audit](../../evidence/current/profinite-mock-theta/verification.json)
 
+### Ordinary crank parity and the unary shadow
+
+The [ordinary coefficient theorem](CrankParityProduct.lean) identifies the signed partition sum minus the degree-one correction with the finite crank Euler product at every sufficient cutoff. [CrankShadowRecurrence.lean](CrankShadowRecurrence.lean) proves that matching its Euler-square weight to the signed unary shadow is equivalent to a triangular integer divisor recurrence. The all-degree verification of that recurrence on the unary input remains open. [Proof and replay](../../docs/reviews/c05/shadow-recurrence.md)
+
 ### Dresden carrier proofs
 
 For signed days `x = r + 65*k`, subtract the chart's day sign from the

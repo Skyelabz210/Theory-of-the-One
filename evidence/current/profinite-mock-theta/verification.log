@@ -490,4 +490,40 @@ $ lean -o QuantumRadial.olean QuantumRadial.lean
  Classical.choice,
  Quot.sound]
 
+$ lean -o CrankParitySectors.olean CrankParitySectors.lean
+'KElimination.CrankParitySectors.sector_base' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.sector_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.sector_divide' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.zero_base' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.clean_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.zero_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.ordinary_eq_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySectors.corrected_one' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.ordinary_at_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySectors.clean_base' depends on axioms: [propext, Quot.sound]
+
+$ lean -o CrankParitySummation.olean CrankParitySummation.lean
+'KElimination.CrankParitySummation.finite_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySummation.finite_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -o CrankParityProduct.olean CrankParityProduct.lean
+'KElimination.CrankParityProduct.ev_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_eq_crankEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.ordinary_parity_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -o CrankShadowRecurrence.olean CrankShadowRecurrence.lean
+'KElimination.CrankShadowRecurrence.kernel_prior' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadowRecurrence.weighted_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.prefix_iff_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.lam_eq_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.kernel_eq_divisorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.unary_prefix_iff_divisor_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.CrankShadowRecurrence.all_shadow_iff_divisor_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
 $ lean -o UniversalKElimination.olean UniversalKElimination.lean
