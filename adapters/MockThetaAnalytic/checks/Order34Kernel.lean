@@ -93,28 +93,33 @@ theorem cube_tail (N n : ℕ) (hN : 0 < N) :
       nlinarith [sq_nonneg ((N:ℝ)+n)]
     rw [← add_assoc]; linarith
 
-theorem finite_residual_bound {s x a : ℝ} (hx : s < x) (ha : 0 < a) (n : ℕ) :
-    ‖∑ j ∈ Finset.range n, residual s x a (321+j)‖ ≤ kernelSlope (x-s)/(a^2*320^2) := by
+private theorem residual_bound_from {s x a : ℝ} (hx : s < x) (ha : 0 < a) (M n : ℕ) (hM : 0 < M) :
+    ‖∑ j ∈ Finset.range n, residual s x a (M+1+j)‖ ≤ kernelSlope (x-s)/(a^2*(M:ℝ)^2) := by
   let C := 2*kernelSlope (x-s)/a^2
   have hC : 0 ≤ C := by dsimp [C,kernelSlope]; positivity [sub_pos.mpr hx]
   calc
-    _ ≤ ∑ j ∈ Finset.range n, ‖residual s x a (321+j)‖ := norm_sum_le _ _
-    _ ≤ ∑ j ∈ Finset.range n, C * (1/((320:ℝ)+j+1)^3) := by
+    _ ≤ ∑ j ∈ Finset.range n, ‖residual s x a (M+1+j)‖ := norm_sum_le _ _
+    _ ≤ ∑ j ∈ Finset.range n, C * (1/((M:ℝ)+j+1)^3) := by
       apply Finset.sum_le_sum
       intro j _
-      convert norm_residual_le hx ha (m := 321+j) (by omega) using 1
+      convert norm_residual_le hx ha (m := M+1+j) (by omega) using 1
       dsimp [C]; push_cast; ring
-    _ = C * ∑ j ∈ Finset.range n, 1/((320:ℝ)+j+1)^3 := (Finset.mul_sum ..).symm
-    _ ≤ C * (1/(2*320^2)) := by
+    _ = C * ∑ j ∈ Finset.range n, 1/((M:ℝ)+j+1)^3 := (Finset.mul_sum ..).symm
+    _ ≤ C * (1/(2*(M:ℝ)^2)) := by
       apply mul_le_mul_of_nonneg_left _ hC
-      have hh := cube_tail 320 n (by decide)
-      norm_num only [Nat.cast_ofNat] at hh
-      linarith [show 0 ≤ 1/(2*((320:ℝ)+n)^2) by positivity]
+      have hh := cube_tail M n hM
+      linarith [show 0 ≤ 1/(2*((M:ℝ)+n)^2) by positivity]
     _ = _ := by dsimp [C]; ring
 
-theorem order34_tail_constants :
-    (2*12/(ShadowPeriod.gaussianRate * Real.sqrt (5/408) * 321) +
-      kernelSlope (5/408)/(ShadowPeriod.gaussianRate^2*320^2)) / Real.sqrt 12 < 4/5 := by
+theorem finite_residual_bound {s x a : ℝ} (hx : s < x) (ha : 0 < a) (n : ℕ) :
+    ‖∑ j ∈ Finset.range n, residual s x a (321+j)‖ ≤ kernelSlope (x-s)/(a^2*320^2) :=
+  residual_bound_from hx ha 320 n (by decide)
+
+private theorem tail_constants_le (M B : ℝ) (hM : 0 < M) (hB : 0 ≤ B) :
+    (2*B/(ShadowPeriod.gaussianRate * Real.sqrt (5/408) * (M+1)) +
+      kernelSlope (5/408)/(ShadowPeriod.gaussianRate^2*M^2)) / Real.sqrt 12 ≤
+    (2*B/((261/1000)*(11/100)*(M+1)) +
+      (1/(2*(5/408)*(11/100)))/((261/1000)^2*M^2)) /(346/100) := by
   let d : ℝ := 5/408
   have hd : 0 < d := by norm_num [d]
   have hr : (261/1000:ℝ) ≤ ShadowPeriod.gaussianRate := by
@@ -126,13 +131,17 @@ theorem order34_tail_constants :
   have slope : kernelSlope d = 1/(2*d*Real.sqrt d) := by
     rw [kernelSlope,Real.rpow_neg hd.le,show (3/2:ℝ) = 1+1/2 by norm_num,
       Real.rpow_add hd, Real.rpow_one, ← Real.sqrt_eq_rpow]; ring
-  change (2*12/(ShadowPeriod.gaussianRate * Real.sqrt d * 321) +
-      kernelSlope d/(ShadowPeriod.gaussianRate^2*320^2)) / Real.sqrt 12 < 4/5
+  change (2*B/(ShadowPeriod.gaussianRate * Real.sqrt d * (M+1)) +
+      kernelSlope d/(ShadowPeriod.gaussianRate^2*M^2)) / Real.sqrt 12 ≤ _
   rw [slope]
-  calc
-    _ ≤ (2*12/((261/1000)*(11/100)*321) +
-        (1/(2*d*(11/100)))/((261/1000)^2*320^2)) /(346/100) := by gcongr
-    _ < _ := by norm_num [d]
+  dsimp only [d] at *
+  gcongr
+
+theorem order34_tail_constants :
+    (2*12/(ShadowPeriod.gaussianRate * Real.sqrt (5/408) * 321) +
+      kernelSlope (5/408)/(ShadowPeriod.gaussianRate^2*320^2)) / Real.sqrt 12 < 4/5 := by
+  rw [← show (320 : ℝ) + 1 = 321 by norm_num]
+  exact (tail_constants_le 320 12 (by norm_num) (by norm_num)).trans_lt (by norm_num)
 
 open ShadowPeriod ShadowReadings KElimination.MockTheta
 
@@ -193,34 +202,35 @@ private theorem kernelMode_split {s x a : ℝ} (hx : s < x) (ha : 0 < a) {m : �
   field_simp [ha.ne',show (m:ℂ) ≠ 0 by exact_mod_cast hm.ne']
   ring
 
-private def periodAllowance : ℝ :=
-  2*12/(gaussianRate * Real.sqrt (5/408) * 321) +
-      kernelSlope (5/408)/(gaussianRate^2*320^2)
+private def periodAllowance (M : ℕ) (B : ℝ) : ℝ :=
+  2*B/(gaussianRate * Real.sqrt (5/408) * ((M:ℝ)+1)) +
+      kernelSlope (5/408)/(gaussianRate^2*(M:ℝ)^2)
 
-private theorem finite_mode_tail (n : ℕ) :
-    ‖∑ j ∈ Finset.range n, kernelMode (-1/24) (-1/34) gaussianRate (321+j)‖ ≤ periodAllowance := by
+private theorem finite_mode_tail (M : ℕ) (hM : 0 < M) (B : ℝ)
+    (hprefix : ∀ n, ‖∑ j ∈ Finset.range n, fktyCuspPhase (M+1+j)‖ ≤ B) (n : ℕ) :
+    ‖∑ j ∈ Finset.range n, kernelMode (-1/24) (-1/34) gaussianRate (M+1+j)‖ ≤ periodAllowance M B := by
   let a := gaussianRate
   let d : ℝ := 5/408
   have hd : 0 < d := by norm_num [d]
   have ha : 0 < a := by dsimp [a,gaussianRate]; positivity
   have sep : (-1/34:ℝ) - (-1/24) = d := by norm_num [d]
-  let f (j : ℕ) : ℝ := 1/(321+(j:ℝ))
+  let f (j : ℕ) : ℝ := 1/((M:ℝ)+1+(j:ℝ))
   have hm : Antitone f := fun i j hij => by
     dsimp [f]; apply one_div_le_one_div_of_le (by positivity)
     have hh : (i:ℝ) ≤ j := by exact_mod_cast hij
     linarith
-  have hab := finite_abel_prefix (z := fun j => fktyCuspPhase (321+j)) phasePrefix_le12 f hm
+  have hab := finite_abel_prefix (z := fun j => fktyCuspPhase (M+1+j)) hprefix f hm
     (fun _ => by dsimp [f]; positivity) n
-  have hs (j : ℕ) : kernelMode (-1/24) (-1/34) a (321+j) =
-      (2*cuspConstant d/(a:ℂ))*(f j • fktyCuspPhase (321+j)) + residual (-1/24) (-1/34) a (321+j) := by
-    rw [kernelMode_split (by norm_num) ha (by omega),sep]; simp [f]
+  have hs (j : ℕ) : kernelMode (-1/24) (-1/34) a (M+1+j) =
+      (2*cuspConstant d/(a:ℂ))*(f j • fktyCuspPhase (M+1+j)) + residual (-1/24) (-1/34) a (M+1+j) := by
+    rw [kernelMode_split (by norm_num) ha (by omega),sep]; simp [f, Nat.cast_add]
   change ‖∑ j ∈ Finset.range n, kernelMode _ _ a _‖ ≤ _
   simp_rw [hs]
   rw [Finset.sum_add_distrib,← Finset.mul_sum]
   have hc : ‖cuspConstant d‖ = 1/Real.sqrt d := by
     rw [cuspConstant,Complex.norm_cpow_real,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hd,
       Real.rpow_neg hd.le, ← Real.sqrt_eq_rpow,one_div]
-  have res := finite_residual_bound (s := -1/24) (x := -1/34) (by norm_num) ha n
+  have res := residual_bound_from (s := -1/24) (x := -1/34) (by norm_num) ha M n hM
   rw [sep] at res
   apply (norm_add_le _ _).trans
   unfold periodAllowance
@@ -228,34 +238,49 @@ private theorem finite_mode_tail (n : ℕ) :
   rw [norm_mul,norm_div,norm_mul,hc,Complex.norm_real,Real.norm_eq_abs,abs_of_pos ha]
   norm_num only [Complex.norm_ofNat]
   calc
-    _ ≤ (2*(1/Real.sqrt d)/a) * (f 0 * 12) := by gcongr
-    _ = _ := by dsimp [f,d,a]; push_cast; ring
+    _ ≤ (2*(1/Real.sqrt d)/a) * (f 0 * B) := by gcongr
+    _ = _ := by
+      dsimp [f,d,a]
+      push_cast
+      simp only [add_zero, div_eq_mul_inv, mul_inv_rev]
+      ring
 
-theorem recovered_period_4267 :
-    ‖recoveredPeriod (observe 4267 mockCoeff) (fun _ => 1) (-1/34) - fktyCuspPeriod (-1/34)‖ ≤
-      periodAllowance := by
+private theorem recovered_period_bound (D₀ M : ℕ) (B : ℝ) (hM : 0 < M)
+    (h0 : modeCount D₀ = M+1)
+    (hprefix : ∀ n, ‖∑ j ∈ Finset.range n, fktyCuspPhase (M+1+j)‖ ≤ B) :
+    ‖recoveredPeriod (observe D₀ mockCoeff) (fun _ => 1) (-1/34) - fktyCuspPeriod (-1/34)‖ ≤
+      periodAllowance M B := by
   have ht := (recoveredPeriod_uniform (fun _ => 1) (fun _ => by simp)
     (δ := 5/408) (by norm_num)).tendsto_at (by norm_num : (-1/34 : ℝ) ∈
       {x : ℝ | (5/408 : ℝ) ≤ |-1/24 - x|})
   rw [weightedCuspPeriod_one] at ht
   apply le_of_tendsto (ht.const_sub _).norm
-  filter_upwards [eventually_ge_atTop 4267] with D hD
+  filter_upwards [eventually_ge_atTop D₀] with D hD
   change ‖recoveredPeriod _ _ _ - recoveredPeriod (observe D mockCoeff) _ _‖ ≤ _
   rw [recovered_eq_modes,recovered_eq_modes]
-  have h0 : modeCount 4267 = 321 := by unfold modeCount; decide +kernel
-  have h1 : 321 ≤ modeCount D := by
+  have h1 : (M+1) ≤ modeCount D := by
     unfold modeCount
     unfold modeCount at h0
-    have := Nat.sqrt_le_sqrt (show 24*4267+1 ≤ 24*D+1 by omega)
+    have := Nat.sqrt_le_sqrt (show 24*D₀+1 ≤ 24*D+1 by omega)
     omega
   rw [h0]
-  conv_lhs => rhs; rw [show modeCount D = 321+(modeCount D-321) by omega, Finset.sum_range_add]
-  simpa only [sub_add_cancel_left, norm_neg] using finite_mode_tail (modeCount D-321)
+  conv_lhs =>
+    rhs
+    rw [show modeCount D = (M+1)+(modeCount D-(M+1)) by omega,
+      Finset.sum_range_add _ (M+1) (modeCount D-(M+1))]
+  simpa only [sub_add_cancel_left, norm_neg] using finite_mode_tail M hM B hprefix (modeCount D-(M+1))
+
+theorem recovered_period_4267 :
+    ‖recoveredPeriod (observe 4267 mockCoeff) (fun _ => 1) (-1/34) - fktyCuspPeriod (-1/34)‖ ≤
+      periodAllowance 320 12 :=
+  recovered_period_bound 4267 320 12 (by decide) (by decide +kernel) phasePrefix_le12
 
 open KElimination.QuantumRadial
 
-private theorem boundary_4267 :
-    ‖recoveredBoundary34 (observe 4267 mockCoeff) - boundaryValue 17 (integerNome (1/34))‖ < 4/5 := by
+private theorem boundary_of_period_bound {D M : ℕ} {B : ℝ}
+    (hpD : ‖recoveredPeriod (observe D mockCoeff) (fun _ => 1) (-1/34) - fktyCuspPeriod (-1/34)‖ ≤
+      periodAllowance M B) (hc : periodAllowance M B / Real.sqrt 12 < 4/5) :
+    ‖recoveredBoundary34 (observe D mockCoeff) - boundaryValue 17 (integerNome (1/34))‖ < 4/5 := by
   have hp : fktyVerticalPeriod fktyTheta (-1/24) (-1/34) = fktyCuspPeriod (-1/34) :=
     by convert (fktyCuspPeriod_rat (-1/34)).symm using 1; norm_num
   have hscale : ‖fktyScale‖ = Real.sqrt 12 := by
@@ -267,11 +292,12 @@ private theorem boundary_4267 :
   rw [boundary34_from_period_and_ten_unconditional,hp]
   change ‖(_+_)/_ - (_+_)/_‖ < _
   rw [← sub_div,add_sub_add_right_eq_sub,norm_div,norm_mul,hroot,mul_one,hscale]
-  exact (div_le_div_of_nonneg_right recovered_period_4267 (Real.sqrt_nonneg _)).trans_lt order34_tail_constants
+  exact (div_le_div_of_nonneg_right hpD (Real.sqrt_nonneg _)).trans_lt hc
 
-/-- Exact translated truncation at the authentic inclusive degree 4267. -/
-theorem translated_tail_4267 (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
-    ‖recoveredTranslatedBoundary34 (observe 4267 mockCoeff) (Order34Source.observe X) N10 -
+private theorem translated_of_boundary {D : ℕ}
+    (hb : ‖recoveredBoundary34 (observe D mockCoeff) - boundaryValue 17 (integerNome (1/34))‖ < 4/5)
+    (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+    ‖recoveredTranslatedBoundary34 (observe D mockCoeff) (Order34Source.observe X) N10 -
       Order34Source.translatedPacketValue (integerNome (1/34)) N34 510510
         Order34Source.exponent34 (Order34Source.observe X)‖ < 4/5 := by
   have hζ : IsPrimitiveRoot (integerNome (1/34)) 34 := by
@@ -284,12 +310,33 @@ theorem translated_tail_4267 (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 :
   rw [recoveredTranslatedBoundary34,p34,p10,e34,e10,
     mul_div_cancel_left₀ _ (zpow_ne_zero X (hη.ne_zero (by decide))),← mul_sub,norm_mul,
     norm_zpow,hζ.norm'_eq_one (by decide),one_zpow,one_mul]
-  exact boundary_4267
+  exact hb
+
+/-- Exact translated truncation at the authentic inclusive degree 4267. -/
+theorem translated_tail_4267 (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+    ‖recoveredTranslatedBoundary34 (observe 4267 mockCoeff) (Order34Source.observe X) N10 -
+      Order34Source.translatedPacketValue (integerNome (1/34)) N34 510510
+        Order34Source.exponent34 (Order34Source.observe X)‖ < 4/5 := by
+  have hc : periodAllowance 320 12 / Real.sqrt 12 < 4/5 := by
+    simpa only [periodAllowance, Nat.cast_ofNat, show (320 : ℝ) + 1 = 321 by norm_num]
+      using order34_tail_constants
+  exact translated_of_boundary (boundary_of_period_bound recovered_period_4267 hc) X N34 N10 h34 h10
+
+/-- Exact translated truncation at the authentic inclusive degree 1617. -/
+theorem translated_tail_1617 (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+    ‖recoveredTranslatedBoundary34 (observe 1617 mockCoeff) (Order34Source.observe X) N10 -
+      Order34Source.translatedPacketValue (integerNome (1/34)) N34 510510
+        Order34Source.exponent34 (Order34Source.observe X)‖ < 4/5 := by
+  have hp := recovered_period_bound 1617 197 (36/5) (by decide) (by decide +kernel) phasePrefix198_le
+  have hc : periodAllowance 197 (36/5) / Real.sqrt 12 < 4/5 :=
+    (tail_constants_le 197 (36/5) (by norm_num) (by norm_num)).trans_lt (by norm_num)
+  exact translated_of_boundary (boundary_of_period_bound hp hc) X N34 N10 h34 h10
 
 #print axioms kernel_sub_constant_le
 #print axioms mode_kernel_remainder
 #print axioms finite_residual_bound
 #print axioms order34_tail_constants
 #print axioms translated_tail_4267
+#print axioms translated_tail_1617
 
 end MockThetaAnalytic

@@ -72,5 +72,14 @@ theorem translated_tail {X : ℤ} {v : Lanes} {s : ℤ} (h : SameSource X v s)
   rw [endpoint_eq _ h]
   exact translated_tail_4267 X N34 N10 h34 h10
 
+/-- The shorter authentic prefix has the same analytic radius for every signed source. -/
+theorem translated_tail_1617 {X : ℤ} {v : Lanes} {s : ℤ} (h : SameSource X v s)
+    (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+    ‖endpoint (observe 1617 mockCoeff) v s N10 -
+      Order34Source.translatedPacketValue (integerNome (1/34)) N34 510510
+        Order34Source.exponent34 (Order34Source.observe X)‖ < 4/5 := by
+  rw [endpoint_eq _ h]
+  exact MockThetaAnalytic.translated_tail_1617 X N34 N10 h34 h10
+
 end
 end MockThetaAnalytic.Order34Native

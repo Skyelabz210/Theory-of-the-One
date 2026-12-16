@@ -92,29 +92,20 @@ private def index24 (m : ℕ) := (m^2 / 24) % 24
 private def cell (m : ℕ) : ℤ × ℤ :=
   let p := grid (index24 m)
   (shadowSign m * p.1, shadowSign m * p.2)
-private def totals : ℕ → ℤ × ℤ
+private def totals (start : ℕ) : ℕ → ℤ × ℤ
   | 0 => (0,0)
-  | n+1 => totals n + cell (321+n)
-
-private theorem grid_disk : ∀ r : Fin 288,
-    (totals r).1^2 + (totals r).2^2 ≤ 11400^2 := by decide
-
-private theorem square_residue : ∀ j : Fin 288,
-    shadowSign (321+j.val) ≠ 0 → (321+j.val)^2 % 24 = 1 := by decide
+  | n+1 => totals start n + cell (start+n)
 
 private noncomputable def twist : ℂ := exp (((-Real.pi/288 : ℝ):ℂ)*I)
 
-private theorem mode_error (j : Fin 288) :
-    ‖fktyCuspPhase (321+j.val) - twist * point (cell (321+j.val))‖ ≤ 2/1000 := by
-  let m := 321+j.val
-  change ‖fktyCuspPhase m - twist * point (cell m)‖ ≤ _
+private theorem mode_error (m : ℕ) (hsquare : shadowSign m ≠ 0 → m^2 % 24 = 1) :
+    ‖fktyCuspPhase m - twist * point (cell m)‖ ≤ 2/1000 := by
   have hp : point (cell m) = (shadowSign m : ℂ) * point (grid (index24 m)) := by
     apply Complex.ext <;> simp [point,cell,Complex.mul_re,Complex.mul_im] <;> ring
   rw [hp]
   by_cases hz : shadowSign m = 0
   · norm_num [fktyCuspPhase,hz]
-  have hs := square_residue j hz
-  change m^2 % 24 = 1 at hs
+  have hs := hsquare hz
   let u := m^2 / 24 / 24
   have decomp : m^2 = 1 + 24*(index24 m) + 576*u := by
     dsimp [index24,u]; omega
@@ -138,41 +129,56 @@ private theorem mode_error (j : Fin 288) :
 private theorem point_add (a b : ℤ × ℤ) : point (a+b) = point a + point b := by
   apply Complex.ext <;> simp [point] <;> ring
 
-private theorem prefix_error (n : ℕ) (hn : n ≤ 288) :
-    ‖phasePrefix n - twist * point (totals n)‖ ≤ (n:ℝ)*(2/1000) := by
+private theorem prefix_error (start : ℕ)
+    (hsquare : ∀ j : Fin 288, shadowSign (start+j.val) ≠ 0 → (start+j.val)^2 % 24 = 1)
+    (n : ℕ) (hn : n ≤ 288) :
+    ‖(∑ j ∈ range n, fktyCuspPhase (start+j)) - twist * point (totals start n)‖ ≤
+      (n:ℝ)*(2/1000) := by
   induction n with
   | zero =>
     have hp0 : point (0,0) = 0 := by apply Complex.ext <;> norm_num [point]
-    simp [phasePrefix,totals,hp0]
+    simp [totals,hp0]
   | succ n ih =>
-    have h := mode_error ⟨n, by omega⟩
-    rw [show phasePrefix (n+1) = phasePrefix n + fktyCuspPhase (321+n) by
-      simp [phasePrefix,Finset.sum_range_succ],totals,point_add,mul_add]
-    rw [show phasePrefix n + fktyCuspPhase (321+n) -
-        (twist * point (totals n) + twist * point (cell (321+n))) =
-        (phasePrefix n - twist * point (totals n)) +
-          (fktyCuspPhase (321+n) - twist * point (cell (321+n))) by ring]
-    apply le_trans (norm_add_le _ _)
-    push_cast
-    linarith [ih (by omega),h]
+    have h := mode_error (start+n) (hsquare ⟨n, by omega⟩)
+    rw [Finset.sum_range_succ,totals,point_add,mul_add,add_sub_add_comm]
+    exact (norm_add_le _ _).trans (by push_cast; linarith [ih (by omega), h])
 
-theorem phasePrefix_le12 (n : ℕ) : ‖phasePrefix n‖ ≤ 12 := by
-  rw [phasePrefix_mod]
-  let r := n % 288
-  have hr : r < 288 := Nat.mod_lt _ (by decide)
-  have hd := grid_disk ⟨r,hr⟩
-  have hd' : ((totals r).1:ℝ)^2 + ((totals r).2:ℝ)^2 ≤ 11400^2 := by exact_mod_cast hd
-  have hc : ‖point (totals r)‖ ≤ 11.4 := by
-    have he := Complex.sq_norm (point (totals r))
-    change ‖point (totals r)‖^2 = ((totals r).1:ℝ)/1000 * (((totals r).1:ℝ)/1000) +
-      ((totals r).2:ℝ)/1000 * (((totals r).2:ℝ)/1000) at he
-    nlinarith only [hd', he, sq_nonneg (‖point (totals r)‖ - 11.4)]
-  have ht : ‖twist‖ = 1 := Complex.norm_exp_ofReal_mul_I _
-  change ‖phasePrefix r‖ ≤ 12
-  have h := norm_add_le (phasePrefix r - twist * point (totals r)) (twist * point (totals r))
-  rw [sub_add_cancel,norm_mul,ht,one_mul] at h
-  have hrr : (r:ℝ) < 288 := by exact_mod_cast hr
-  linarith [prefix_error r (by omega)]
+/-- Every complete block cancels. For a partial block convert the exact integer
+grid disk into a complex norm bound, including its root approximation error. -/
+private theorem phase_block_bound (start : ℕ) (radius : ℤ) (hr : 0 ≤ radius)
+    (hdisk : ∀ r : Fin 288, (totals start r).1^2 + (totals start r).2^2 ≤ radius^2)
+    (hsquare : ∀ j : Fin 288, shadowSign (start+j.val) ≠ 0 → (start+j.val)^2 % 24 = 1)
+    (n : ℕ) :
+    ‖∑ j ∈ range n, fktyCuspPhase (start+j)‖ ≤ (radius:ℝ)/1000 + 288*(2/1000) := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hn : n < 288
+    · have hd : ((totals start n).1:ℝ)^2 + ((totals start n).2:ℝ)^2 ≤ (radius:ℝ)^2 := by
+        exact_mod_cast hdisk ⟨n,hn⟩
+      have hc : ‖point (totals start n)‖ ≤ (radius:ℝ)/1000 := by
+        apply (sq_le_sq₀ (norm_nonneg _) (show 0 ≤ (radius:ℝ)/1000 by positivity)).mp
+        rw [Complex.sq_norm]
+        change ((totals start n).1:ℝ)/1000 * (((totals start n).1:ℝ)/1000) +
+          ((totals start n).2:ℝ)/1000 * (((totals start n).2:ℝ)/1000) ≤ _
+        nlinarith only [hd]
+      have ht : ‖twist‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+      have h := norm_add_le ((∑ j ∈ range n, fktyCuspPhase (start+j)) -
+        twist * point (totals start n)) (twist * point (totals start n))
+      rw [sub_add_cancel,norm_mul,ht,one_mul] at h
+      have hn' : (n:ℝ) ≤ 288 := by exact_mod_cast hn.le
+      linarith [prefix_error start hsquare n hn.le]
+    · have he : n = (n-288) + 288 := by omega
+      conv_lhs => rw [he, Finset.sum_range_add]
+      simp only [← Nat.add_assoc, fktyCuspPhase_block288, add_zero]
+      exact ih (n-288) (by omega)
+
+theorem phasePrefix_le12 (n : ℕ) : ‖phasePrefix n‖ ≤ 12 :=
+  (phase_block_bound 321 11400 (by decide) (by decide) (by decide) n).trans (by norm_num)
+
+/-- The first omitted slot for degree 1617 is 198. -/
+theorem phasePrefix198_le (n : ℕ) :
+    ‖∑ j ∈ range n, fktyCuspPhase (198+j)‖ ≤ 36/5 :=
+  (phase_block_bound 198 6620 (by decide) (by decide) (by decide) n).trans (by norm_num)
 
 theorem phase_abel321_le12 :
     ∃ L : ℂ, Filter.Tendsto (fun n => ∑ j ∈ range n,
@@ -180,5 +186,6 @@ theorem phase_abel321_le12 :
   phase_abel321 (fun r _ => phasePrefix_le12 r)
 
 #print axioms phasePrefix_le12
+#print axioms phasePrefix198_le
 #print axioms phase_abel321_le12
 end MockThetaAnalytic
