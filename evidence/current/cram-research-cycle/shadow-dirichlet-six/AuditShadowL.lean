@@ -1,0 +1,42 @@
+import ShadowDirichlet
+
+#check KElimination.MockThetaShadow.shadowWeight_signed_lattice
+#print axioms KElimination.MockThetaShadow.shadowWeight_signed_lattice
+#check KElimination.MockThetaShadow.shadowCoeff_ne_zero_iff
+#print axioms KElimination.MockThetaShadow.shadowCoeff_ne_zero_iff
+#check MockThetaAnalytic.HM02.sign_mul
+#print axioms MockThetaAnalytic.HM02.sign_mul
+#check MockThetaAnalytic.HM02.five_streams
+#print axioms MockThetaAnalytic.HM02.five_streams
+#check MockThetaAnalytic.xiHalf_mockCompletion
+#print axioms MockThetaAnalytic.xiHalf_mockCompletion
+#check MockThetaAnalytic.xiHalf_project11_mockCompletion
+#print axioms MockThetaAnalytic.xiHalf_project11_mockCompletion
+#check MockThetaAnalytic.ShadowDirichlet.chi_mul
+#print axioms MockThetaAnalytic.ShadowDirichlet.chi_mul
+#check MockThetaAnalytic.ShadowDirichlet.coeff_square
+#print axioms MockThetaAnalytic.ShadowDirichlet.coeff_square
+#check MockThetaAnalytic.ShadowDirichlet.coeff_signed
+#print axioms MockThetaAnalytic.ShadowDirichlet.coeff_signed
+#check MockThetaAnalytic.ShadowDirichlet.xi_from_weights
+#print axioms MockThetaAnalytic.ShadowDirichlet.xi_from_weights
+#check MockThetaAnalytic.ShadowDirichlet.degree_zero
+#print axioms MockThetaAnalytic.ShadowDirichlet.degree_zero
+#check MockThetaAnalytic.ShadowDirichlet.zero_series
+#print axioms MockThetaAnalytic.ShadowDirichlet.zero_series
+#check MockThetaAnalytic.ShadowDirichlet.xi_zero_series
+#print axioms MockThetaAnalytic.ShadowDirichlet.xi_zero_series
+#check MockThetaAnalytic.ShadowDirichlet.full_hasSum
+#print axioms MockThetaAnalytic.ShadowDirichlet.full_hasSum
+#check MockThetaAnalytic.ShadowDirichlet.zero_hasSum
+#print axioms MockThetaAnalytic.ShadowDirichlet.zero_hasSum
+#check MockThetaAnalytic.ShadowDirichlet.complement_hasSum
+#print axioms MockThetaAnalytic.ShadowDirichlet.complement_hasSum
+#check MockThetaAnalytic.ShadowDirichlet.degree_twist
+#print axioms MockThetaAnalytic.ShadowDirichlet.degree_twist
+#check MockThetaAnalytic.ShadowDirichlet.chi_is_levelSix
+#print axioms MockThetaAnalytic.ShadowDirichlet.chi_is_levelSix
+#check MockThetaAnalytic.ShadowDirichlet.signed_lane_zero
+#print axioms MockThetaAnalytic.ShadowDirichlet.signed_lane_zero
+#check MockThetaAnalytic.ShadowDirichlet.three_series
+#print axioms MockThetaAnalytic.ShadowDirichlet.three_series

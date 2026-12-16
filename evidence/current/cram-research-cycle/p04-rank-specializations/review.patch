@@ -1,0 +1,1116 @@
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/Audit.lean b/evidence/current/cram-research-cycle/p04-rank-specializations/Audit.lean
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/Audit.lean
+@@ -0,0 +1,57 @@
++import RankSpecializations
++
++namespace KElimination.RankSeries
++#check rows_area
++#print axioms rows_area
++
++#check rows_rank
++#print axioms rows_rank
++
++#check rows_injective
++#print axioms rows_injective
++
++#check rows_surjective
++#print axioms rows_surjective
++
++#check coins_series
++#print axioms coins_series
++
++#check profiles_series
++#print axioms profiles_series
++
++#check partitions_perm_hooks
++#print axioms partitions_perm_hooks
++
++#check rank_at_one_eq_partition_count
++#print axioms rank_at_one_eq_partition_count
++
++#check partition_count_eq_eulerProduct
++#print axioms partition_count_eq_eulerProduct
++
++#check eulerProduct_stable
++#print axioms eulerProduct_stable
++
++#check rank_at_one_eq_eulerProduct
++#print axioms rank_at_one_eq_eulerProduct
++
++#check rank_at_one_lane
++#print axioms rank_at_one_lane
++
++#check rank_at_neg_one_eq_mockCoeff
++#print axioms rank_at_neg_one_eq_mockCoeff
++
++#check rank_specializations
++#print axioms rank_specializations
++
++#check rank_controls
++#print axioms rank_controls
++#check sign_eq_unit_power
++#print axioms sign_eq_unit_power
++
++#check signed_unit_specializations
++#print axioms signed_unit_specializations
++
++#check same_degree_rank_alias
++#print axioms same_degree_rank_alias
++
++end KElimination.RankSeries
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/PROOF.md b/evidence/current/cram-research-cycle/p04-rank-specializations/PROOF.md
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/PROOF.md
+@@ -0,0 +1,36 @@
++# P04 · The two rank specializations
++
++Let λ run over weakly decreasing lists of positive integers of sum n, including the empty list at n=0. Its Dyson rank is the largest part minus the number of parts, with largest part zero for the empty list. Write R(z;q) for the formal generating series that gives λ the weight z raised to this signed rank. The two integer units z=1 and z=−1 are their own inverses, so the power for a negative rank equals the power for its absolute value.
++
++**Result.** In integer formal power series,
++
++    R(1;q)  = P(q) = ∏_{j≥1} (1−qʲ)⁻¹,
++    R(−1;q) = f(q) = Σ_{d≥0} q^(d²) ∏_{1≤j≤d} (1+qʲ)⁻².
++
++The constant term of each is one. The Lean statements express equality as equality of the complete functions ℕ → ℤ. The right side of the second equality is precisely the repository's existing `KElimination.MockTheta.mockCoeff`. The classical two-variable generating function and its rank convention appear in [Bringmann and Ono, *Dyson’s ranks and Maass forms*](https://annals.math.princeton.edu/2010/171-1/p08/). Their analytic results are unnecessary for this proof.
++
++## Count at +1
++
++At z=1 each partition contributes 1. To identify this count with the Euler product, first restrict the largest part to b. At b=0 only the empty partition occurs. For b>0, partitions of n either omit b, or have at least one copy of b. In the second case removing one copy gives exactly the partitions of n−b with largest part at most b. Therefore the bounded counting series C_b satisfies (1−qᵇ)C_b=C_{b−1}. Its constant-coefficient recurrence has a unique integer solution, giving the product through b. At degree n every factor with index greater than n acts as the identity. This proves the infinite product coefficient by coefficient and explains why the finite cutoff b=n suffices. Reducing the resulting count modulo m recovers the existing partition lane.
++
++## The reversible hook decomposition
++
++The following construction reindexes the *actual* partition list used to compute rank. For an inner partition μ let h be its largest part and ℓ its length, taking both to be zero when μ is empty. For each pair (x,y) of nonnegative integers wrap μ with a new first row of length h+1+x. Beneath it place each old row increased by one box, followed by y rows of length one. This gives a positive decreasing partition. The rank increases by x−y since the new length is 1+ℓ+y.
++
++To invert, remove the first row, retain the number y of terminal one-rows and shorten each remaining row by one. These shortened rows form μ. If the removed row had length a, the new x is a−1−h, which is nonnegative by row ordering. The inverse even works when all rows below the first have length one. Each peel decreases the number of rows and therefore terminates. Reading the pairs from outermost to innermost gives a unique finite list. Its length d is the number of diagonal boxes, since each peel removes the first row and column. The empty partition gives the empty list.
++
++For pairs (x₁,y₁),…,(x_d,y_d) in that order, let uᵢ=xᵢ+yᵢ. Then
++
++    rank = Σᵢ (xᵢ−yᵢ),         area = d² + Σᵢ i uᵢ.
++
++For the area calculation, the largest row plus the length of a wrapped partition equals the old such sum plus 2+x+y. The inner partition thus has perimeter statistic 2(d−1)+Σ_{i≥2} uᵢ. Wrapping adds that statistic plus 1+x₁+y₁ to the inner area. This changes (d−1)² to d² and increases the depth of every inner pair by one. Induction proves the displayed formula. In Lean, `rows_injective` and `rows_surjective` give uniqueness and existence, and `rows_area` and `rows_rank` give the two formulas.
++
++## Signed evaluation at −1
++
++The sign of a hook code is the product of the signs contributed by all its multiplicities xᵢ and yᵢ. Subtraction and addition have the same parity. At a fixed depth j each multiplicity t contributes (−1)ᵗq^(jt), so its generating series is 1/(1+qʲ). In the mechanized proof `coins_series` establishes the exact recurrence by partitioning multiplicities into zero and positive. Lowering a positive multiplicity by one lowers degree by j and reverses the sign. There are two freely chosen multiplicities at each depth, which supplies two identical denominator factors. Thus depth d contributes the coefficient of q^(d²)∏(1+qʲ)⁻². Both the zero denominator length and the shift at d=0 are included.
++
++For each degree n only depths with d²≤n can occur. The proof enumerates all legal codes at these depths without repetitions. Their images form a permutation of the literal partition list by the inverse construction and the area formula (`partitions_perm_hooks`). Weighted summation is invariant under this permutation; summing the depth contributions gives the formal `mockCoeff n` for every n. Equality here concerns ordinary f, before substitution, multiplication by a q-prefactor, or addition of any nonholomorphic term.
++
++## Controls and information content
++
++The empty partition has rank 0 and contributes +1. At n=1 the singleton has rank 0 and ordinary crank −1, giving opposite signs. At n=2 both ranks are odd, giving f₂=−2 and P₂=2. At n=4 the depth-two partition [2,2] adds +1; dropping that slice changes −3 to −4. At n=8 the partitions [8] and [2,2,1,1,1,1] have ranks 7 and −4. Both lie in rank bin 7 modulo 11 and have opposite signs. Thus a reader given only this bin cannot recover a partition's sign even with the degree supplied. An authentic parity observation suffices for the sign. The coefficient proof uses the full literal enumeration; it needs no independently tracked winding.
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/README.md b/evidence/current/cram-research-cycle/p04-rank-specializations/README.md
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/README.md
+@@ -0,0 +1,25 @@
++# P04 · Rank specializations
++
++This portable local checkpoint is based on Skyelabz210/Theory-of-the-One draft #5 at **a14a1032d0620b14c8e95d9a8f37010b64e39e6a**. A read of origin/main returned **fde33876dc4745feb50ba7da43c93b8765ea84a1**. The proof reuses the partition/rank enumeration in `formal/universal/PartitionCrank11.lean`, the formal series in `formal/universal/MockTheta.lean`, and the P02 lane theorem in the draft's `PartitionLanes.lean`. All new proofs are additive and Std-only. The pinned compiler is `leanprover/lean4:v4.27.0-rc1`. No Mathlib dependency is required.
++
++## Result and replay
++
++The named theorem `KElimination.RankSeries.signed_unit_specializations` proves the two integer formal-series identities for all degrees. Independent tests enumerate all ordinary partitions through degree 42 and expand the formal product using integer arithmetic. PROOF.md gives the matching argument and a rank-mod-11 alias at fixed degree. Audit.lean prints the theorem types and their transitive axioms.
++
++With an existing local git checkout at the exact draft SHA and the pinned Lean binary, run from this directory:
++
++```sh
++python3 -I verify.py /path/to/Theory-of-the-One --lean /path/to/lean
++```
++
++The replay uses a new temporary output directory, checks the bytes of each imported project module against the pinned git object and treats Lean warnings as errors. It checks the named axiom reports, then runs the independent integer controls. It does not need a network connection or a prebuilt project cache. `receipts/build.log` and `receipts/exact.log` contain the original fresh runs. `SHA256SUMS` covers the bundle contents other than itself. The included review.patch adds the proof and evidence under `evidence/current/cram-research-cycle/p04-rank-specializations/` on the pinned tree.
++
++| File | Statement coverage |
++| --- | --- |
++| RankHooks.lean | Unique decomposition of a literal partition, signed rank and area at every depth |
++| RankProfiles.lean | Two nonnegative multiplicities per depth with their parity signs, coefficient recurrence, square inverse Pochhammer series |
++| RankSpecializations.lean | Reindexing, stable Euler product, both rank specializations, fixed-degree alias and small controls |
++| Audit.lean | Exact types and transitive kernel axiom reports |
++| check_exact.py | Independent ascending partition generator, signed explicit geometric series, separate checks by Durfee depth |
++
++The `Integer` sign weight retains negative ranks. No crank-to-rank assumption or analytic completion theorem enters the dependency closure.
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/RankHooks.lean b/evidence/current/cram-research-cycle/p04-rank-specializations/RankHooks.lean
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/RankHooks.lean
+@@ -0,0 +1,190 @@
++import PartitionCrank11
++
++namespace KElimination.RankSeries
++open PartitionCrank11
++
++abbrev Code := List (Nat × Nat)
++
++/-- Add a new first row and first column; x and y are their excess lengths. -/
++def wrap (x y : Nat) (p : List Nat) : List Nat :=
++  (p.headD 0 + 1 + x) :: (p.map Nat.succ ++ List.replicate y 1)
++
++def rows : Code → List Nat
++  | [] => []
++  | (x,y) :: cs => wrap x y (rows cs)
++
++def width : Code → Nat
++  | [] => 0
++  | (x,y) :: cs => x + y + width cs
++
++/-- Linear weight, with one-based depth counted from the outer hook. -/
++def cost : Code → Nat
++  | [] => 0
++  | (x,y) :: cs => x + y + width cs + cost cs
++
++def excess : Code → Int
++  | [] => 0
++  | (x,y) :: cs => (x : Int) - y + excess cs
++
++private theorem sum_succ (p : List Nat) : (p.map Nat.succ).sum = p.sum + p.length := by
++  induction p with
++  | nil => rfl
++  | cons a p ih => simp [ih]; omega
++
++theorem rows_perimeter (cs : Code) :
++    (rows cs).headD 0 + (rows cs).length = 2 * cs.length + width cs := by
++  induction cs with
++  | nil => rfl
++  | cons e cs ih => rcases e with ⟨x,y⟩; simp [rows,wrap,width] at *; omega
++
++theorem rows_area (cs : Code) : (rows cs).sum = cs.length * cs.length + cost cs := by
++  induction cs with
++  | nil => rfl
++  | cons e cs ih =>
++    rcases e with ⟨x,y⟩
++    have hp := rows_perimeter cs
++    simp [rows,wrap,cost,sum_succ,ih,Nat.add_mul,Nat.mul_add]
++    simp at hp
++    omega
++
++theorem rows_rank (cs : Code) : rank (rows cs) = excess cs := by
++  induction cs with
++  | nil => rfl
++  | cons e cs ih =>
++    rcases e with ⟨x,y⟩
++    simp [rows,wrap,rank,excess] at *
++    omega
++
++theorem cost_snoc (cs : Code) (x y : Nat) :
++    width (cs ++ [(x,y)]) = width cs + (x+y) ∧
++    cost (cs ++ [(x,y)]) = cost cs + (cs.length + 1) * (x+y) := by
++  induction cs with
++  | nil => simp [width,cost]
++  | cons e cs ih =>
++    rcases e with ⟨u,v⟩
++    simp [width,cost,ih,Nat.succ_mul]
++    omega
++
++theorem excess_snoc (cs : Code) (x y : Nat) :
++    excess (cs ++ [(x,y)]) = excess cs + (x : Int) - y := by
++  induction cs with
++  | nil => simp [excess]
++  | cons e cs ih => rcases e with ⟨u,v⟩; simp [excess,ih]; omega
++
++private theorem one_tail (n y : Nat) (h : 0 < n) :
++    orderedBelow n (List.replicate y 1) := by
++  induction y generalizing n with
++  | zero => trivial
++  | succ y ih => exact ⟨by decide,h,ih 1 (by decide)⟩
++
++private theorem lifted_tail (b y : Nat) (p : List Nat) (h : orderedBelow b p) :
++    orderedBelow (b+1) (p.map Nat.succ ++ List.replicate y 1) := by
++  induction p generalizing b with
++  | nil => exact one_tail _ _ (by omega)
++  | cons a p ih => exact ⟨by omega, Nat.succ_le_succ h.2.1, ih a h.2.2⟩
++
++private theorem ordered_head {b : Nat} {p : List Nat} (hp : orderedBelow b p) :
++    orderedBelow (p.headD 0) p := by
++  cases p with
++  | nil => trivial
++  | cons a ps => exact ⟨hp.1,Nat.le_refl _,hp.2.2⟩
++
++private theorem relax {b h : Nat} {p : List Nat} (hp : orderedBelow b p) (hle : b ≤ h) :
++    orderedBelow h p := by
++  cases p with
++  | nil => trivial
++  | cons a ps => exact ⟨hp.1,Nat.le_trans hp.2.1 hle,hp.2.2⟩
++
++theorem rows_ordered (cs : Code) : orderedBelow ((rows cs).headD 0) (rows cs) := by
++  induction cs with
++  | nil => trivial
++  | cons e cs ih =>
++    rcases e with ⟨x,y⟩
++    exact ⟨by omega,Nat.le_refl _,relax (lifted_tail _ y _ ih) (by omega)⟩
++
++/-- Remove the first column below the corner, recording terminal one-rows. -/
++def splitTail : List Nat → List Nat × Nat
++  | [] => ([],0)
++  | a :: t => if a ≤ 1 then ([],t.length+1) else
++      let (u,y) := splitTail t
++      ((a-1) :: u,y)
++
++private theorem split_ones (y : Nat) : splitTail (List.replicate y 1) = ([],y) := by
++  cases y <;> simp [splitTail,List.replicate_succ]
++
++private theorem split_lift {p : List Nat} {b : Nat} (hp : orderedBelow b p) (y : Nat) :
++    splitTail (p.map Nat.succ ++ List.replicate y 1) = (p,y) := by
++  induction p generalizing b with
++  | nil => exact split_ones y
++  | cons a p ih =>
++    have ha : 0 < a := hp.1
++    simp [splitTail,show ¬a+1 ≤ 1 by omega,ih hp.2.2]
++
++theorem rows_injective {cs ds : Code} (h : rows cs = rows ds) : cs = ds := by
++  induction cs generalizing ds with
++  | nil => cases ds <;> simp_all [rows,wrap]
++  | cons e cs ih =>
++    rcases e with ⟨x,y⟩
++    cases ds with
++    | nil => simp [rows,wrap] at h
++    | cons f ds =>
++      rcases f with ⟨u,v⟩
++      obtain ⟨hhead,htail⟩ := List.cons.inj h
++      have hs := congrArg splitTail htail
++      rw [split_lift (rows_ordered cs), split_lift (rows_ordered ds)] at hs
++      obtain ⟨hp,rfl⟩ := Prod.mk.inj hs
++      obtain rfl := ih hp
++      have : x = u := by change (rows cs).headD 0 + 1 + x = (rows cs).headD 0 + 1 + u at hhead; omega
++      simp [this]
++
++private theorem only_ones {p : List Nat} (hp : orderedBelow 1 p) :
++    p = List.replicate p.length 1 := by
++  induction p with
++  | nil => rfl
++  | cons a t ih =>
++    have ha : a = 1 := by have := hp.1; have := hp.2.1; omega
++    subst a
++    simpa [List.replicate_succ] using congrArg (List.cons 1) (ih hp.2.2)
++
++private theorem split_spec (p : List Nat) (b : Nat) (hp : orderedBelow (b+1) p) :
++    p = (splitTail p).1.map Nat.succ ++ List.replicate (splitTail p).2 1 ∧
++    orderedBelow b (splitTail p).1 := by
++  induction p generalizing b with
++  | nil => exact ⟨rfl,True.intro⟩
++  | cons a t ih =>
++    have ha := hp.1
++    have hb := hp.2.1
++    by_cases he : a ≤ 1
++    · have : a = 1 := by omega
++      subst a
++      exact ⟨by simp [splitTail,List.replicate_succ,← only_ones hp.2.2],True.intro⟩
++    · have ht : orderedBelow ((a-1)+1) t := by simpa [show a-1+1=a by omega] using hp.2.2
++      obtain ⟨hh,ho⟩ := ih (a-1) ht
++      simp only [splitTail, if_neg he, List.map_cons,List.cons_append,List.cons.injEq,orderedBelow]
++      exact ⟨⟨by omega,hh⟩,by omega,by omega,ho⟩
++
++private theorem head_le {b : Nat} {p : List Nat} (h : orderedBelow b p) : p.headD 0 ≤ b := by
++  cases p with
++  | nil => simp
++  | cons a t => exact h.2.1
++
++theorem rows_surjective (p : List Nat) (b : Nat) (hp : orderedBelow b p) :
++    ∃ cs, rows cs = p := by
++  cases p with
++  | nil => exact ⟨[],rfl⟩
++  | cons a t =>
++    have ha := hp.1
++    obtain ⟨ht,ho⟩ := split_spec t (a-1) (by simpa [show a-1+1=a by omega] using hp.2.2)
++    let u := (splitTail t).1
++    have hlen : u.length ≤ t.length := by have hh := congrArg List.length ht; simp at hh; dsimp [u]; omega
++    obtain ⟨cs,hcs⟩ := rows_surjective u (a-1) ho
++    have hhead : u.headD 0 ≤ a-1 := by
++      have hh : orderedBelow (a-1) u := ho
++      exact head_le hh
++    refine ⟨(a-1-u.headD 0,(splitTail t).2)::cs,?_⟩
++    simp only [rows,wrap,hcs,List.cons.injEq]
++    exact ⟨by omega,ht.symm⟩
++termination_by p.length
++decreasing_by subst p; exact Nat.lt_succ_of_le hlen
++
++end KElimination.RankSeries
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/RankProfiles.lean b/evidence/current/cram-research-cycle/p04-rank-specializations/RankProfiles.lean
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/RankProfiles.lean
+@@ -0,0 +1,189 @@
++import RankHooks
++import MockTheta
++
++namespace KElimination.RankSeries
++
++/-- The sum of a signed integer observable over a literal finite list. -/
++def total (f : α → Int) : List α → Int
++  | [] => 0
++  | x :: l => f x + total f l
++
++theorem total_append (f : α → Int) (l t : List α) :
++    total f (l ++ t) = total f l + total f t := by
++  induction l with
++  | nil => simp [total]
++  | cons a l ih => simp [total,ih,Int.add_assoc]
++
++theorem total_map (f : α → β) (g : β → Int) (l : List α) :
++    total g (l.map f) = total (fun a => g (f a)) l := by
++  induction l <;> simp [total, *]
++
++theorem total_neg (f : α → Int) (l : List α) : total (fun a => - f a) l = - total f l := by
++  induction l <;> simp [total, *] <;> omega
++
++theorem total_perm {l t : List α} (p : l.Perm t) (f : α → Int) : total f l = total f t := by
++  induction p <;> simp_all [total] <;> omega
++
++def paritySign (k : Int) : Int := if k % 2 = 0 then 1 else -1
++
++private theorem sign_succ (k : Int) : paritySign (k+1) = -paritySign k := by
++  unfold paritySign
++  split <;> split <;> omega
++
++/-- Every power of the self-inverse unit -1 is determined by parity, also at negative ranks. -/
++theorem sign_eq_unit_power (k : Int) : paritySign k = (-1 : Int)^k.natAbs := by
++  have h : ∀ n : Nat, paritySign (n : Int) = (-1 : Int)^n := by
++    intro n
++    induction n with
++    | zero => rfl
++    | succ n ih => rw [Int.natCast_succ,sign_succ,ih,Int.pow_succ]; simp
++  cases k with
++  | ofNat n => exact h n
++  | negSucc n =>
++    change paritySign (.negSucc n) = (-1 : Int)^(n+1)
++    rw [← h]
++    unfold paritySign
++    split <;> split <;> omega
++
++theorem sign_split (k : Int) (x y : Nat) :
++    paritySign (k + (x : Int) - y) = paritySign x * (paritySign y * paritySign k) := by
++  unfold paritySign
++  split <;> split <;> split <;> split <;> omega
++
++private def next (v : Nat × α) : Nat × α := (v.1+1,v.2)
++
++/-- Adjoin a free multiplicity of parts of size j at fixed remaining degree. -/
++def coins (j : Nat) (hj : 0 < j) (base : Nat → List α) (n : Nat) : List (Nat × α) :=
++  (base n).map (fun a => (0,a)) ++
++    if j ≤ n then (coins j hj base (n-j)).map next else []
++termination_by n
++decreasing_by omega
++
++theorem mem_coins (j : Nat) (hj : 0 < j) (base : Nat → List α) (n x : Nat) (a : α) :
++    (x,a) ∈ coins j hj base n ↔ ∃ k, a ∈ base k ∧ k+j*x=n := by
++  rw [coins]
++  by_cases h : j ≤ n
++  · rw [if_pos h,List.mem_append]
++    cases x with
++    | zero =>
++      simp [List.mem_map,next]
++    | succ x =>
++      have key : (∃ v, v ∈ coins j hj base (n-j) ∧ next v = (x+1,a)) ↔
++          (x,a) ∈ coins j hj base (n-j) := by simp [next]
++      simp only [List.mem_map] at *
++      rw [key,mem_coins j hj base (n-j) x a]
++      simp [Nat.mul_succ]
++      constructor <;> rintro ⟨k,hk,he⟩ <;> exact ⟨k,hk,by omega⟩
++  · rw [if_neg h,List.append_nil]
++    cases x with
++    | zero => simp
++    | succ x =>
++      simp [Nat.mul_succ]
++      intro k _; omega
++termination_by n
++decreasing_by omega
++
++theorem coins_nodup (j : Nat) (hj : 0 < j) (base : Nat → List α) (hb : ∀ k, (base k).Nodup)
++    (n : Nat) : (coins j hj base n).Nodup := by
++  rw [coins]
++  have left : ((base n).map (fun a => ((0 : Nat),a))).Nodup :=
++    (hb n).map _ (fun _ _ h he => h (congrArg Prod.snd he))
++  split
++  next h =>
++    apply List.nodup_append.mpr
++    refine ⟨left,(coins_nodup j hj base hb (n-j)).map next (by
++      intro a b hab he; cases a; cases b; simp [next] at he; grind),?_⟩
++    intro a ha b hb' he
++    obtain ⟨_,_,rfl⟩ := List.mem_map.mp ha
++    obtain ⟨_,_,rfl⟩ := List.mem_map.mp hb'
++    simp [next] at he
++  next => simpa using left
++termination_by n
++decreasing_by omega
++
++/-- One free multiplicity, weighted by its parity, is literal formal division by 1+q^j. -/
++theorem coins_series (j : Nat) (hj : 0 < j) (base : Nat → List α) (f : α → Int) (n : Nat) :
++    total (fun v => paritySign v.1 * f v.2) (coins j hj base n) =
++      MockTheta.divideBinomial j hj 1 (fun k => total f (base k)) n := by
++  rw [coins,total_append,total_map]
++  have hzero : (fun a => paritySign (0 : Nat) * f a) = f := by
++    funext a; simp [paritySign]
++  rw [hzero]
++  by_cases h : j ≤ n
++  · rw [if_pos h,total_map, MockTheta.divideBinomial_at_or_above _ _ _ _ _ h]
++    have flip : (fun v : Nat × α => paritySign (next v).1 * f (next v).2) =
++        fun v => -(paritySign v.1 * f v.2) := by
++      funext v; simp [next,sign_succ,Int.neg_mul]
++    rw [flip,total_neg,coins_series j hj base f (n-j)]
++    simp [Int.sub_eq_add_neg]
++  · rw [if_neg h,MockTheta.divideBinomial_below _ _ _ _ _ (by omega)]
++    simp [total]
++termination_by n
++decreasing_by omega
++
++private def join (v : Nat × (Nat × Code)) : Code := v.2.2 ++ [(v.1,v.2.1)]
++
++def profiles : Nat → Nat → List Code
++  | 0, n => if n=0 then [[]] else []
++  | d+1, n => (coins (d+1) (by omega) (coins (d+1) (by omega) (profiles d)) n).map join
++
++private theorem join_inj {u v : Nat × (Nat × Code)} (h : join u = join v) : u=v := by
++  obtain ⟨hu,hv⟩ := List.append_singleton_inj.mp h
++  rcases u with ⟨a,b,t⟩
++  rcases v with ⟨x,y,s⟩
++  simp_all
++
++theorem profiles_nodup (d n : Nat) : (profiles d n).Nodup := by
++  induction d generalizing n with
++  | zero => simp [profiles]; split <;> simp
++  | succ d ih =>
++    exact (coins_nodup _ _ _ (coins_nodup _ _ _ ih) n).map join (fun _ _ h he => h (join_inj he))
++
++theorem mem_profiles (d n : Nat) (cs : Code) :
++    cs ∈ profiles d n ↔ cs.length=d ∧ cost cs=n := by
++  induction d generalizing n cs with
++  | zero =>
++    by_cases h : n=0 <;> cases cs <;> simp [profiles,cost,h] <;> omega
++  | succ d ih =>
++    constructor
++    · intro h
++      obtain ⟨⟨x,y,t⟩,hm,rfl⟩ := List.mem_map.mp h
++      obtain ⟨k,hk,he⟩ := (mem_coins _ _ _ _ _ _).mp hm
++      obtain ⟨l,hl,hf⟩ := (mem_coins _ _ _ _ _ _).mp hk
++      obtain ⟨hd,hc⟩ := (ih l t).mp hl
++      simp [join,(cost_snoc t x y).2,hd,hc,Nat.mul_add]
++      omega
++    · rintro ⟨hd,hc⟩
++      rcases List.eq_nil_or_concat cs with he | ⟨t,⟨x,y⟩,he⟩
++      · simp [he] at hd
++      · rw [List.concat_eq_append] at he
++        subst cs
++        have hl : t.length=d := by simpa using hd
++        rw [(cost_snoc t x y).2,hl,Nat.mul_add] at hc
++        apply List.mem_map.mpr
++        refine ⟨(x,y,t),(mem_coins _ _ _ _ _ _).mpr ⟨cost t+(d+1)*y,?_,by omega⟩,rfl⟩
++        exact (mem_coins _ _ _ _ _ _).mpr ⟨cost t,(ih _ _).mpr ⟨hl,rfl⟩,rfl⟩
++
++theorem profiles_series (d n : Nat) :
++    total (fun cs => paritySign (excess cs)) (profiles d n) =
++      (MockTheta.inverseSquaredPochhammer d n : Int) := by
++  induction d generalizing n with
++  | zero =>
++    by_cases h : n=0 <;> simp [profiles,MockTheta.inverseSquaredPochhammer,MockTheta.oneSeries,
++      total,excess,paritySign,h]
++  | succ d ih =>
++    rw [profiles,total_map]
++    have weight : (fun v => paritySign (excess (join v))) =
++        fun v : Nat × (Nat × Code) => paritySign v.1 * (paritySign v.2.1 * paritySign (excess v.2.2)) := by
++      funext v
++      exact (congrArg paritySign (excess_snoc _ _ _)).trans (sign_split _ _ _)
++    rw [weight,coins_series _ _ _ (fun u : Nat × Code => paritySign u.1 * paritySign (excess u.2))]
++    rw [show (fun k => total (fun u : Nat × Code => paritySign u.1 * paritySign (excess u.2))
++        (coins (d+1) (by omega) (profiles d) k)) = MockTheta.divideBinomial (d+1) (by omega) 1
++          (fun k => total (fun cs => paritySign (excess cs)) (profiles d k)) by
++            funext k; exact coins_series _ _ (profiles d) (fun cs => paritySign (excess cs)) k]
++    rw [show (fun k => total (fun cs => paritySign (excess cs)) (profiles d k)) =
++      MockTheta.inverseSquaredPochhammer d by funext k; exact ih k]
++    rfl
++
++end KElimination.RankSeries
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean b/evidence/current/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean
+@@ -0,0 +1,174 @@
++import RankProfiles
++import PartitionLanes
++
++namespace KElimination.RankSeries
++
++open PartitionCrank11
++
++def slice (d n : Nat) : List Code :=
++  if d*d ≤ n then profiles d (n-d*d) else []
++
++def through (n : Nat) : Nat → List Code
++  | 0 => []
++  | d+1 => through n d ++ slice d n
++
++theorem mem_slice (cs : Code) (d n : Nat) :
++    cs ∈ slice d n ↔ cs.length=d ∧ d*d + cost cs=n := by
++  by_cases h : d*d ≤ n
++  · rw [slice,if_pos h,mem_profiles]; omega
++  · simp [slice,h]; omega
++
++theorem mem_through (cs : Code) (n D : Nat) :
++    cs ∈ through n D ↔ cs.length<D ∧ cs.length*cs.length+cost cs=n := by
++  induction D with
++  | zero => simp [through]
++  | succ d ih =>
++    rw [through,List.mem_append,ih,mem_slice]
++    constructor
++    · rintro (⟨hd,he⟩|⟨hd,he⟩)
++      · exact ⟨by omega,he⟩
++      · exact ⟨by omega,hd ▸ he⟩
++    · rintro ⟨hb,he⟩
++      by_cases hl : cs.length=d
++      · exact Or.inr ⟨hl,hl ▸ he⟩
++      · exact Or.inl ⟨by omega,he⟩
++
++theorem through_nodup (n D : Nat) : (through n D).Nodup := by
++  induction D with
++  | zero => simp [through]
++  | succ d ih =>
++    apply List.nodup_append.mpr
++    refine ⟨ih,?_,?_⟩
++    · unfold slice; split
++      next => exact profiles_nodup _ _
++      next => simp
++    · intro a ha b hb he
++      subst b
++      have := ((mem_through _ _ _).mp ha).1
++      have := ((mem_slice _ _ _).mp hb).1
++      omega
++
++/-- Reindex the actual partition enumerator; every partition appears exactly once. -/
++theorem partitions_perm_hooks (n : Nat) :
++    (partitions n).Perm ((through n (n+1)).map rows) := by
++  apply List.perm_iff_count.mpr
++  intro p
++  have hn : ((through n (n+1)).map rows).Nodup := (through_nodup n _).map rows
++    (fun _ _ h he => h (rows_injective he))
++  rw [(partitions_nodup n).count,hn.count]
++  suffices h : p ∈ partitions n ↔ p ∈ (through n (n+1)).map rows by simp only [h]
++  rw [mem_partitions,List.mem_map]
++  constructor
++  · rintro ⟨hn,hp⟩
++    obtain ⟨cs,rfl⟩ := rows_surjective _ _ hp
++    rw [rows_area] at hn
++    have := Nat.le_mul_self cs.length
++    exact ⟨cs,(mem_through _ _ _).mpr ⟨by omega,hn⟩,rfl⟩
++  · rintro ⟨cs,hm,rfl⟩
++    have h := ((mem_through _ _ _).mp hm).2
++    rw [← rows_area] at h
++    refine ⟨h,?_⟩
++    have hh := rows_ordered cs
++    generalize he : rows cs = p at hh h ⊢
++    cases p with
++    | nil => trivial
++    | cons a t =>
++      simp only [List.sum_cons] at h
++      exact ⟨hh.1,by omega,hh.2.2⟩
++
++private theorem slice_eval (d n : Nat) :
++    total (fun cs => paritySign (excess cs)) (slice d n) = (MockTheta.mockSummand d n : Int) := by
++  by_cases h : d*d ≤ n
++  · simpa [slice,h,MockTheta.mockSummand,MockTheta.shift] using profiles_series d (n-d*d)
++  · simp [slice,h,total,MockTheta.mockSummand,MockTheta.shift]
++
++private theorem through_eval (n D : Nat) :
++    total (fun cs => paritySign (excess cs)) (through n D) =
++      ResidueSeries.sumBelow D (fun d => (MockTheta.mockSummand d n : Int)) := by
++  induction D with
++  | zero => rfl
++  | succ d ih => rw [through,total_append,ih,slice_eval,ResidueSeries.sumBelow]
++
++/-- Coefficient after applying a weight to the signed Dyson rank. -/
++def rankCoefficient (weight : Int → Int) (n : Nat) : Int :=
++  total (fun p => weight (rank p)) (partitions n)
++
++theorem rank_at_neg_one_eq_mockCoeff (n : Nat) :
++    rankCoefficient paritySign n = (MockTheta.mockCoeff n : Int) := by
++  unfold rankCoefficient
++  rw [total_perm (partitions_perm_hooks n),total_map]
++  simpa only [rows_rank,MockTheta.mockCoeff] using through_eval n (n+1)
++
++private theorem total_ones (l : List α) : total (fun _ => 1) l = (l.length : Int) := by
++  induction l <;> simp [total, *] <;> omega
++
++theorem rank_at_one_eq_partition_count (n : Nat) :
++    rankCoefficient (fun _ => 1) n = ((partitions n).length : Int) :=
++  total_ones _
++
++/-- Coefficients of the finite product of 1/(1-q^j) for 1 ≤ j ≤ b. -/
++def eulerProduct : Nat → Nat → Int
++  | 0 => MockTheta.oneSeries
++  | b+1 => MockTheta.divideBinomial (b+1) (by omega) (-1) (eulerProduct b)
++
++theorem partition_count_eq_eulerProduct (b n : Nat) :
++    ((partitionsAtMost b n).length : Int) = eulerProduct b n := by
++  cases b with
++  | zero => by_cases h : n=0 <;> simp [partitionsAtMost,eulerProduct,MockTheta.oneSeries,h]
++  | succ b =>
++    by_cases h : b+1 ≤ n
++    · rw [partitionsAtMost,dif_pos h,List.length_append,List.length_map,Int.natCast_add,
++        partition_count_eq_eulerProduct b n,partition_count_eq_eulerProduct (b+1) (n-(b+1))]
++      change _ = MockTheta.divideBinomial (b+1) _ (-1) (eulerProduct b) n
++      rw [MockTheta.divideBinomial_at_or_above _ _ _ _ _ h]
++      simp [eulerProduct]
++    · rw [partitionsAtMost,dif_neg h,partition_count_eq_eulerProduct b n,eulerProduct,
++        MockTheta.divideBinomial_below _ _ _ _ _ (by omega)]
++termination_by b+n
++decreasing_by all_goals omega
++
++theorem eulerProduct_stable (b n : Nat) (h : n ≤ b) : eulerProduct b n = eulerProduct n n := by
++  induction b with
++  | zero =>
++    have h0 : n=0 := by omega
++    rw [h0]
++  | succ b ih =>
++    by_cases he : n=b+1
++    · rw [he]
++    · rw [eulerProduct,MockTheta.divideBinomial_below _ _ _ _ _ (by omega),ih (by omega)]
++
++theorem rank_at_one_eq_eulerProduct (n : Nat) :
++    rankCoefficient (fun _ => 1) n = eulerProduct n n :=
++  (rank_at_one_eq_partition_count n).trans (partition_count_eq_eulerProduct n n)
++
++/-- The positive specialization agrees with the existing partition lane on every modulus. -/
++theorem rank_at_one_lane (m n : Nat) :
++    (rankCoefficient (fun _ => 1) n).toNat % m = PartitionLanes.laneCount m n n := by
++  simp [rank_at_one_eq_partition_count,PartitionLanes.lane_coefficient_exact]
++
++/-- Both identities hold as equalities of integer formal coefficient functions. -/
++theorem rank_specializations :
++    rankCoefficient (fun _ => 1) = (fun n => eulerProduct n n) ∧
++    rankCoefficient paritySign = MockTheta.mockCoeff :=
++  ⟨funext rank_at_one_eq_eulerProduct, funext rank_at_neg_one_eq_mockCoeff⟩
++
++/-- On the two units of ℤ, signed powers agree with powers of the absolute exponent. -/
++theorem signed_unit_specializations :
++    rankCoefficient (fun k => (1 : Int)^k.natAbs) = (fun n => eulerProduct n n) ∧
++    rankCoefficient (fun k => (-1 : Int)^k.natAbs) = MockTheta.mockCoeff := by
++  simpa only [Int.one_pow, ← sign_eq_unit_power] using rank_specializations
++
++/-- A single rank-mod-11 bin at a fixed degree can contain both parity signs. -/
++theorem same_degree_rank_alias :
++    [8] ∈ partitions 8 ∧ [2,2,1,1,1,1] ∈ partitions 8 ∧
++    rank [8] % 11 = rank [2,2,1,1,1,1] % 11 ∧
++    paritySign (rank [8]) ≠ paritySign (rank [2,2,1,1,1,1]) := by decide +kernel
++
++theorem rank_controls :
++    rank [] = 0 ∧ rankCoefficient paritySign 0 = 1 ∧
++    rank [1] = 0 ∧ crank [1] = -1 ∧
++    rankCoefficient (fun _ => 1) 2 = 2 ∧ rankCoefficient paritySign 2 = -2 ∧
++    rankCoefficient paritySign 3 = 3 ∧ rankCoefficient paritySign 4 = -3 ∧
++    paritySign (rank [12]) ≠ paritySign (rank [12] % 11) := by decide +kernel
++
++end KElimination.RankSeries
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/build.py b/evidence/current/cram-research-cycle/p04-rank-specializations/build.py
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/build.py
+@@ -0,0 +1,33 @@
++"""Fresh Std-only dependency closure at the reviewed Theory revision."""
++import argparse, hashlib, os, pathlib, re, subprocess, sys
++p = argparse.ArgumentParser()
++p.add_argument('repo', type=pathlib.Path)
++p.add_argument('--lean', default='lean')
++p.add_argument('--out', type=pathlib.Path, required=True)
++p.add_argument('modules', nargs='*')
++a=p.parse_intermixed_args()
++repo=a.repo.resolve()
++here=pathlib.Path(__file__).resolve().parent
++sha='a14a1032d0620b14c8e95d9a8f37010b64e39e6a'
++assert subprocess.check_output(['git','-C',repo,'rev-parse','HEAD'],text=True).strip()==sha
++version=subprocess.check_output([a.lean,'--version'],text=True).strip()
++assert '4.27.0-rc1' in version
++print('base',sha,version,flush=True)
++dirs=[here,repo/'formal/universal',repo/'evidence/current/cram-research-cycle/p02-p03']
++out=a.out.resolve()
++out.mkdir(exist_ok=True,parents=True)
++done=set()
++def build(mod):
++    if mod in done: return
++    src=next((d/(mod+'.lean') for d in dirs if (d/(mod+'.lean')).is_file()),None)
++    if src is None:
++        assert mod.split('.')[0] in ['Init','Lean','Std'],mod
++        return
++    for dep in re.findall(r'^import (\w+(?:\.\w+)*)',src.read_text(),re.M): build(dep)
++    done.add(mod)
++    if src.parent!=here:
++        rel=src.relative_to(repo)
++        assert subprocess.check_output(['git','-C',repo,'show',sha+':'+str(rel)])==src.read_bytes()
++    print('build',mod,hashlib.sha256(src.read_bytes()).hexdigest(),flush=True)
++    subprocess.run([a.lean,'-DwarningAsError=true','--root='+str(src.parent),'-o',out/(mod+'.olean'),src],check=True,env=dict(os.environ,LEAN_PATH=str(out)))
++for mod in a.modules or ['Audit']: build(mod)
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/check_exact.py b/evidence/current/cram-research-cycle/p04-rank-specializations/check_exact.py
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/check_exact.py
+@@ -0,0 +1,81 @@
++"""Independent integer coefficient controls. Requires Python 3 only."""
++from math import isqrt
++
++
++def increasing_partitions(n, least=1):
++    if n == 0:
++        yield ()
++        return
++    for first in range(least, n + 1):
++        for tail in increasing_partitions(n - first, first):
++            yield (first,) + tail
++
++
++def sign(n):
++    return 1 if n % 2 == 0 else -1
++
++
++def square_terms(cap):
++    # Direct expansion of (1+t)^(-2), separately from the Lean recurrence.
++    prod = [1] + [0] * cap
++    result = [1] + [0] * cap
++    slices = {0: tuple(result)}
++    for d in range(1, isqrt(cap) + 1):
++        next_prod = [0] * (cap + 1)
++        for n in range(cap + 1):
++            next_prod[n] = sum(sign(h) * (h + 1) * prod[n - d*h]
++                               for h in range(n//d + 1))
++        prod = next_prod
++        term = [0] * (d*d) + prod[:cap + 1 - d*d]
++        slices[d] = tuple(term)
++        result = [x+y for x, y in zip(result, term)]
++    return result, slices
++
++
++def main(cap=42):
++    coefficients, slices = square_terms(cap)
++    product = [1] + [0] * cap
++    for j in range(1, cap + 1):
++        for n in range(j, cap + 1):
++            product[n] += product[n-j]
++    counts, values = [], []
++    sector_tests = 0
++    for n in range(cap + 1):
++        count, weighted = 0, 0
++        by_depth = [0] * len(slices)
++        for p in increasing_partitions(n):
++            count += 1
++            rank = (p[-1] if p else 0) - len(p)
++            weighted += sign(rank)
++            depth = sum(row >= i for i, row in enumerate(reversed(p), 1))
++            by_depth[depth] += sign(rank)
++        assert (count, weighted) == (product[n], coefficients[n])
++        for d, observed in enumerate(by_depth):
++            assert observed == slices[d][n]
++            sector_tests += 1
++        counts.append(count)
++        values.append(weighted)
++    assert counts[:5] == [1,1,2,3,5] and values[:5] == [1,1,-2,3,-3]
++    assert values[1] != sign(-1)  # ordinary singleton crank
++    assert values[2] != counts[2]
++    assert values[4] - slices[2][4] == -4  # omit the square [2,2]
++    assert sign(12-1) == -1 and sign((12-1) % 11) == 1
++    pairs = list(increasing_partitions(8))
++    two_rows = [(8,), (1,1,1,1,2,2)]
++    assert all(p in pairs for p in two_rows)
++    rk = [p[-1]-len(p) for p in two_rows]
++    assert rk == [7,-4] and rk[0] % 11 == rk[1] % 11 and sign(rk[0]) != sign(rk[1])
++    print('fixed-degree alias: n=8, ranks 7 and -4, shared mod-11 bin 7, signs -1 and +1')
++    print('degrees 0..%d; literal partitions %d; separate depth comparisons %d' %
++          (cap, sum(counts), sector_tests))
++    print('n      ', [0,1,2,3,4,12,24,cap])
++    print('P      ', [counts[i] for i in (0,1,2,3,4,12,24,cap)])
++    print('f      ', [values[i] for i in (0,1,2,3,4,12,24,cap)])
++    print('controls passed: empty, singleton crank substitution, unsigned weight, '
++          'missing 2x2, loss of rank parity upon reduction mod 11')
++
++
++if __name__ == '__main__':
++    if not __debug__:
++        raise RuntimeError('enable Python assertions')
++    main()
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/lean-toolchain b/evidence/current/cram-research-cycle/p04-rank-specializations/lean-toolchain
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/lean-toolchain
+@@ -0,0 +1,1 @@
++leanprover/lean4:v4.27.0-rc1
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/build.log b/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/build.log
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/build.log
+@@ -0,0 +1,212 @@
++base a14a1032d0620b14c8e95d9a8f37010b64e39e6a Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)
++build PartitionCrank11 7670e2ebb690b6f4eb941448076b3e611ac5eab7221bd2bd6d979ee42cfe1617
++'KElimination.PartitionCrank11.mem_partitionsAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.PartitionCrank11.mem_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.PartitionCrank11.nodup_partitionsAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.PartitionCrank11.partitions_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.PartitionCrank11.empty_statistics' does not depend on any axioms
++'KElimination.PartitionCrank11.singleton_one_statistics' does not depend on any axioms
++'KElimination.PartitionCrank11.partitions_six_count' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionCrank11.rank_histogram_six' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionCrank11.crank_histogram_six' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionCrank11.crank_six_uniform' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionCrank11.rank_six_not_uniform' depends on axioms: [propext, Quot.sound]
++build RankHooks 02491529586efe3eb46ec079d1e77fa9b899da689a02f59cea899557012ec466
++build ResidueSeries 7e55991d98f94845494a209f66ac05085d9d4f786598fac6e82dbfc7e67e68c4
++'KElimination.ResidueSeries.sumBelow_zero_bound' does not depend on any axioms
++'KElimination.ResidueSeries.sumBelow_succ' does not depend on any axioms
++'KElimination.ResidueSeries.sumBelow_congr' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.sumBelow_zero' does not depend on any axioms
++'KElimination.ResidueSeries.sumBelow_zero_of' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.sumBelow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.sumBelow_mul_right' depends on axioms: [propext]
++'KElimination.ResidueSeries.sumBelow_mul_left' depends on axioms: [propext]
++'KElimination.ResidueSeries.sumBelow_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.sumBelow_single' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.sumBelow_extend_one' does not depend on any axioms
++'KElimination.ResidueSeries.sumBelow_eq_of_tail_zero' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.packet_at_degree' depends on axioms: [propext]
++'KElimination.ResidueSeries.packet_outside' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.packet_reconstruction' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.packet_refinement' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.weightedPacket_zero' does not depend on any axioms
++'KElimination.ResidueSeries.weightedPacket_outside' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.weightedPacket_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.weightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.packet_pairing' depends on axioms: [propext, Quot.sound]
++'KElimination.ResidueSeries.finite_residue_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.finite_periodic_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.root_power_multiple' depends on axioms: [propext]
++'KElimination.ResidueSeries.root_power_mod' depends on axioms: [propext]
++'KElimination.ResidueSeries.root_of_dividing_order' depends on axioms: [propext]
++'KElimination.ResidueSeries.product_power' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ResidueSeries.finite_root_evaluation_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
++build CoupledAnchors 4357100f2e4b0632d36c1e16cfcaa5da10fe2285a8029773aa1b2112a8b9e95d
++'KElimination.CoupledAnchors.anchor_lcm_dvd_iff' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.anchor_lcm_pos' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.nat_reduced_kernel' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.int_reduced_kernel' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.anchor_lcm_int_dvd_iff' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.combined_kernel' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.resolution_pos' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.source_period' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.combined_kernel_two' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.combined_kernel_as_lcm_of_resolutions' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.resolution_eq_lcm_reduced' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.same_affine_readings_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.CoupledAnchors.signed_window_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.CoupledAnchors.target_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.CoupledAnchors.combined_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.CoupledAnchors.resolution_minimal' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.source_readings_iff' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.main_and_anchor_readings_iff' depends on axioms: [propext, Quot.sound]
++'KElimination.CoupledAnchors.dependent_anchor_resolution' depends on axioms: [propext, Quot.sound]
++build ExactObservation 3e4f0dc07d9ecb189b4b3a7e490d07fad3a0f828e4ad773fa251876263a3f195
++'KElimination.ExactObservation.recoverable_iff' depends on axioms: [Classical.choice]
++'KElimination.ExactObservation.refined_observation_suffices' does not depend on any axioms
++'KElimination.ExactObservation.collision_obstructs_query' does not depend on any axioms
++'KElimination.ExactObservation.refines_identity' does not depend on any axioms
++'KElimination.ExactObservation.refines_composition' does not depend on any axioms
++'KElimination.ExactObservation.finite_program_exact' does not depend on any axioms
++'KElimination.ExactObservation.finite_program_identifies_result' does not depend on any axioms
++'KElimination.ExactObservation.transduction_composes' does not depend on any axioms
++'KElimination.ExactObservation.transduction_round_trip' does not depend on any axioms
++build ProfiniteObservations fab92ff0ca0593e80487aef025de007b02a59b8126d392ddc9985777656ad5ac
++'KElimination.ProfiniteObservations.selected_primary_factorization' does not depend on any axioms
++'KElimination.ProfiniteObservations.point_ext' depends on axioms: [Quot.sound]
++'KElimination.ProfiniteObservations.nat_point_projection' depends on axioms: [propext]
++'KElimination.ProfiniteObservations.int_point_projection' depends on axioms: [propext, Quot.sound]
++'KElimination.ProfiniteObservations.int_point_of_nat' depends on axioms: [propext, Quot.sound]
++'KElimination.ProfiniteObservations.cylinder_evaluation_nat' depends on axioms: [propext]
++'KElimination.ProfiniteObservations.cylinder_evaluation_int' depends on axioms: [propext, Quot.sound]
++'KElimination.ProfiniteObservations.cylinder_refinement' does not depend on any axioms
++'KElimination.ProfiniteObservations.cylinder_fiber_constant' does not depend on any axioms
++'KElimination.ProfiniteObservations.refined_cylinder_fiber_constant' does not depend on any axioms
++'KElimination.ProfiniteObservations.restriction_cylinder' does not depend on any axioms
++'KElimination.ProfiniteObservations.restriction_nat_point' depends on axioms: [propext, Quot.sound]
++'KElimination.ProfiniteObservations.reduced_target_period_pos' depends on axioms: [propext, Quot.sound]
++'KElimination.ProfiniteObservations.reduced_target_dvd_iff' depends on axioms: [propext, Quot.sound]
++'KElimination.ProfiniteObservations.target_divides_source_period' depends on axioms: [propext, Quot.sound]
++'KElimination.ProfiniteObservations.quotient_observation_eq_iff' depends on axioms: [propext]
++'KElimination.ProfiniteObservations.target_constant_on_quotient_fibers_iff' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++'KElimination.ProfiniteObservations.target_recoverable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.ProfiniteObservations.anchor_observation_eq_iff' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++'KElimination.ProfiniteObservations.combined_target_fiber_constant_iff' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++'KElimination.ProfiniteObservations.combined_target_recoverable_iff' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++build CoefficientObservations 8930853125f308e1a7e0f1c6927bea995a4f1f35d04aa68a6ccd2421c54c42a0
++'KElimination.CoefficientObservations.coefficientCylinder_observable' does not depend on any axioms
++'KElimination.CoefficientObservations.coefficientCylinder_refinement' depends on axioms: [propext, Quot.sound]
++'KElimination.CoefficientObservations.finite_root_evaluation_from_reduced_winding' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++'KElimination.CoefficientObservations.finite_root_evaluation_from_coupled_anchors' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++build MockTheta 1eb0029a97dcb10462c885add2fca207cd76113d960f73244cd9f4435e1c0699
++'KElimination.MockTheta.squareSum_stable' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.divideBinomial_at_or_above' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.divideBinomial_below' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mulBinomial_divideBinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.mulBinomial_injective' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.divideBinomial_mulBinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.denominatorAction_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.denominatorAction_injective' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.inverseSquaredPochhammer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.mockSummand_support' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockSummand_zero_of_index_gt' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockCoeff_stable_of_lt_square' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockCoeff_stable' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockPacket_reconstruction' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockPacket_refinement' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockWeightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.mockTheta_finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.mockTheta_finite_root_evaluation_of_dvd' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++'KElimination.MockTheta.mockCylinder_on_diagonal' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockCylinder_refinement' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockCylinder_observable' depends on axioms: [propext, Quot.sound]
++'KElimination.MockTheta.mockWeightedCylinder_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.mockTheta_from_reduced_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
++'KElimination.MockTheta.mockTheta_from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
++build RankProfiles 7a97eb227bab437585bb17a317b377924173f7e86255cfc8ccbe50dda74fac91
++build PartitionLanes 91ffd8c97a95539adeea4ed66ae543beab038035fdf5c3fcac0b60cc3c19398b
++'KElimination.PartitionLanes.lane_coefficient_exact' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionLanes.ordered_packet_exact' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionLanes.offsets_exact' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionLanes.offsets_dominate' depends on axioms: [propext, Quot.sound]
++'KElimination.PartitionLanes.euler_row_reduction' depends on axioms: [propext]
++'KElimination.PartitionLanes.euler_row_of_recurrence' depends on axioms: [propext]
++'KElimination.PartitionLanes.partition_packet_ten' depends on axioms: [propext, Quot.sound]
++build RankSpecializations 5c9affdcd38a51c0f2243bbc649c1b77454703ed7386a302a19e35f3bfadf5de
++build Audit 35fe5f62ef025c380270a32657abb7c83d34222a52afddfc7050ac9e4d8302de
++KElimination.RankSeries.rows_area (cs : Code) : (rows cs).sum = List.length cs * List.length cs + cost cs
++'KElimination.RankSeries.rows_area' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.rows_rank (cs : Code) : PartitionCrank11.rank (rows cs) = excess cs
++'KElimination.RankSeries.rows_rank' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.rows_injective {cs ds : Code} (h : rows cs = rows ds) : cs = ds
++'KElimination.RankSeries.rows_injective' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.rows_surjective (p : List Nat) (b : Nat) (hp : PartitionCrank11.orderedBelow b p) :
++  ∃ cs, rows cs = p
++'KElimination.RankSeries.rows_surjective' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.coins_series.{u_1} {α : Type u_1} (j : Nat) (hj : 0 < j) (base : Nat → List α) (f : α → Int)
++  (n : Nat) :
++  total (fun v => paritySign ↑v.fst * f v.snd) (coins j hj base n) =
++    MockTheta.divideBinomial j hj 1 (fun k => total f (base k)) n
++'KElimination.RankSeries.coins_series' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.profiles_series (d n : Nat) :
++  total (fun cs => paritySign (excess cs)) (profiles d n) = MockTheta.inverseSquaredPochhammer d n
++'KElimination.RankSeries.profiles_series' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.partitions_perm_hooks (n : Nat) :
++  (PartitionCrank11.partitions n).Perm (List.map rows (through n (n + 1)))
++'KElimination.RankSeries.partitions_perm_hooks' depends on axioms: [propext, Classical.choice, Quot.sound]
++KElimination.RankSeries.rank_at_one_eq_partition_count (n : Nat) :
++  rankCoefficient (fun x => 1) n = ↑(PartitionCrank11.partitions n).length
++'KElimination.RankSeries.rank_at_one_eq_partition_count' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.partition_count_eq_eulerProduct (b n : Nat) :
++  ↑(PartitionCrank11.partitionsAtMost b n).length = eulerProduct b n
++'KElimination.RankSeries.partition_count_eq_eulerProduct' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.eulerProduct_stable (b n : Nat) (h : n ≤ b) : eulerProduct b n = eulerProduct n n
++'KElimination.RankSeries.eulerProduct_stable' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.rank_at_one_eq_eulerProduct (n : Nat) : rankCoefficient (fun x => 1) n = eulerProduct n n
++'KElimination.RankSeries.rank_at_one_eq_eulerProduct' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.rank_at_one_lane (m n : Nat) :
++  (rankCoefficient (fun x => 1) n).toNat % m = PartitionLanes.laneCount m n n
++'KElimination.RankSeries.rank_at_one_lane' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.rank_at_neg_one_eq_mockCoeff (n : Nat) : rankCoefficient paritySign n = MockTheta.mockCoeff n
++'KElimination.RankSeries.rank_at_neg_one_eq_mockCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
++KElimination.RankSeries.rank_specializations :
++  ((rankCoefficient fun x => 1) = fun n => eulerProduct n n) ∧ rankCoefficient paritySign = MockTheta.mockCoeff
++'KElimination.RankSeries.rank_specializations' depends on axioms: [propext, Classical.choice, Quot.sound]
++KElimination.RankSeries.rank_controls :
++  PartitionCrank11.rank [] = 0 ∧
++    rankCoefficient paritySign 0 = 1 ∧
++      PartitionCrank11.rank [1] = 0 ∧
++        PartitionCrank11.crank [1] = -1 ∧
++          rankCoefficient (fun x => 1) 2 = 2 ∧
++            rankCoefficient paritySign 2 = -2 ∧
++              rankCoefficient paritySign 3 = 3 ∧
++                rankCoefficient paritySign 4 = -3 ∧
++                  paritySign (PartitionCrank11.rank [12]) ≠ paritySign (PartitionCrank11.rank [12] % 11)
++'KElimination.RankSeries.rank_controls' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.sign_eq_unit_power (k : Int) : paritySign k = (-1) ^ k.natAbs
++'KElimination.RankSeries.sign_eq_unit_power' depends on axioms: [propext, Quot.sound]
++KElimination.RankSeries.signed_unit_specializations :
++  ((rankCoefficient fun k => 1 ^ k.natAbs) = fun n => eulerProduct n n) ∧
++    (rankCoefficient fun k => (-1) ^ k.natAbs) = MockTheta.mockCoeff
++'KElimination.RankSeries.signed_unit_specializations' depends on axioms: [propext, Classical.choice, Quot.sound]
++KElimination.RankSeries.same_degree_rank_alias :
++  [8] ∈ PartitionCrank11.partitions 8 ∧
++    [2, 2, 1, 1, 1, 1] ∈ PartitionCrank11.partitions 8 ∧
++      PartitionCrank11.rank [8] % 11 = PartitionCrank11.rank [2, 2, 1, 1, 1, 1] % 11 ∧
++        paritySign (PartitionCrank11.rank [8]) ≠ paritySign (PartitionCrank11.rank [2, 2, 1, 1, 1, 1])
++'KElimination.RankSeries.same_degree_rank_alias' depends on axioms: [propext, Quot.sound]
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/exact.log b/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/exact.log
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/exact.log
+@@ -0,0 +1,6 @@
++fixed-degree alias: n=8, ranks 7 and -4, shared mod-11 bin 7, signs -1 and +1
++degrees 0..42; literal partitions 313065; separate depth comparisons 301
++n       [0, 1, 2, 3, 4, 12, 24, 42]
++P       [1, 1, 2, 3, 5, 77, 1575, 53174]
++f       [1, 1, -2, 3, -3, -11, -53, -314]
++controls passed: empty, singleton crank substitution, unsigned weight, missing 2x2, loss of rank parity upon reduction mod 11
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/source-refs.txt b/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/source-refs.txt
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/receipts/source-refs.txt
+@@ -0,0 +1,2 @@
++a14a1032d0620b14c8e95d9a8f37010b64e39e6a	refs/heads/codex/cram-research-cycle
++fde33876dc4745feb50ba7da43c93b8765ea84a1	refs/heads/main
+diff --git a/evidence/current/cram-research-cycle/p04-rank-specializations/verify.py b/evidence/current/cram-research-cycle/p04-rank-specializations/verify.py
+new file mode 100644
+--- /dev/null
++++ b/evidence/current/cram-research-cycle/p04-rank-specializations/verify.py
+@@ -0,0 +1,45 @@
++"""Offline replay in a new directory. Requires the pinned checkout and compiler."""
++import argparse
++import hashlib
++import pathlib
++import re
++import subprocess
++import sys
++import tempfile
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('repo', type=pathlib.Path)
++    parser.add_argument('--lean', default='lean')
++    args = parser.parse_args()
++    here = pathlib.Path(__file__).resolve().parent
++    manifest = here / 'SHA256SUMS'
++    if manifest.exists():
++        for line in manifest.read_text().splitlines():
++            digest, name = line.split('  ', 1)
++            path = here / name
++            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
++                raise RuntimeError('changed file: ' + name)
++    with tempfile.TemporaryDirectory(prefix='p04-lean-') as out:
++        build = subprocess.run([sys.executable, '-I', here / 'build.py', args.repo,
++                                '--lean', args.lean, '--out', out],
++                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
++        print(build.stdout, end='')
++        build.check_returncode()
++    expected = set(re.findall(r'^#print axioms (\w+)$',
++                              (here / 'Audit.lean').read_text(), re.M))
++    reports = re.findall(r"'KElimination\.RankSeries\.(\w+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", build.stdout)
++    if not expected or {name for name, _ in reports} != expected:
++        raise RuntimeError('incomplete named audit')
++    permitted = {'propext', 'Quot.sound', 'Classical.choice'}
++    for name, axioms in reports:
++        used = {x.strip() for x in axioms.split(',') if x.strip()}
++        if not used.issubset(permitted):
++            raise RuntimeError('unexpected axiom in ' + name)
++    print('named axiom reports checked:', len(expected), flush=True)
++    subprocess.run([sys.executable, '-I', here / 'check_exact.py'], check=True)
++
++
++if __name__ == '__main__':
++    main()

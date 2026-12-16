@@ -1,0 +1,627 @@
+diff --git a/adapters/MockThetaAnalytic/CrankComposeSeries.lean b/adapters/MockThetaAnalytic/CrankComposeSeries.lean
+new file mode 100644
+--- /dev/null
++++ b/adapters/MockThetaAnalytic/CrankComposeSeries.lean
+@@ -0,0 +1,199 @@
++import CrankQuintuple
++import CrankJacobiRectangle
++import CrankWeightedEuler
++
++namespace CrankCompose
++open CrankQuintuple CrankJacobiRectangle KElimination
++open scoped BigOperators
++variable {R : Type*} [CommRing R]
++
++def width (D : ℕ) := 2*D+2
++def box (D : ℕ) := Finset.Icc (-(width D : ℤ)) (width D : ℤ)
++def moment (q : R) (D u v : ℕ) (w : ℤ → ℤ) :=
++  ∑ m ∈ box D, ((w m * sign m : ℤ) : R)*q^cost u v m
++def eval (q : R) (D : ℕ) (f : ℕ → ℤ) :=
++  ∑ d ∈ Finset.range (D+1), (f d : R)*q^d
++
++theorem nil_pow {q : R} {D : ℕ} (h : q^(D+1)=0) {n : ℕ} (hn : D<n) : q^n=0 := by
++  obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le (show D+1 ≤ n by omega)
++  rw [pow_add,h,zero_mul]
++
++private theorem indices_sub {d D : ℕ} (h : d ≤ D) : indices d ⊆ box D := by
++  intro m hm
++  simp only [indices, box, width, Finset.mem_Icc, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] at *
++  omega
++
++private theorem group_degree {q : R} {D : ℕ} (h : q^(D+1)=0) {α : Type*}
++    (S : Finset α) (a : α → ℕ) (w : α → ℤ) :
++    (∑ x ∈ S, (w x : R)*q^(a x)) =
++    eval q D (fun d => ∑ x ∈ S, if a x=d then w x else 0) := by
++  classical
++  unfold eval
++  simp only [Int.cast_sum, Finset.sum_mul]
++  rw [Finset.sum_comm]
++  apply Finset.sum_congr rfl
++  intro x _
++  simp only [apply_ite (fun z : ℤ => (z:R)), Int.cast_zero, ite_mul, zero_mul]
++  by_cases hx : a x ≤ D
++  · simp [Finset.mem_range, show a x < D+1 by omega]
++  · simp [Finset.mem_range, show ¬a x < D+1 by omega, nil_pow h (show D<a x by omega)]
++
++private def charges (d : ℕ) :=
++  ((indices d).image (fun k => -3*k) ∪ (indices d).image (fun k => 3*k+1)) ∪
++    (indices d).image (fun k => 3*k+2)
++
++private theorem in_charges {d : ℕ} {c j : ℤ} (h : energy c j = 2*(d:ℤ)) : c ∈ charges d := by
++  obtain ⟨k,hk,hr⟩ := covers_charges (mem_js.mpr h)
++  simp only [charges, Finset.mem_union, Finset.mem_image]
++  rcases hr with h | h | h
++  · exact Or.inl (Or.inl ⟨k,hk,h.symm⟩)
++  · exact Or.inl (Or.inr ⟨k,hk,h.symm⟩)
++  · exact Or.inr ⟨k,hk,h.symm⟩
++
++private theorem sum_charges (d : ℕ) (f : ℤ → ℤ) :
++    (∑ c ∈ charges d, f c) =
++    ∑ k ∈ indices d, (f (-3*k)+f (3*k+1)+f (3*k+2)) := by
++  have hd (a b : ℤ → ℤ) (h : ∀ x y : ℤ, a x ≠ b y) :
++      Disjoint ((indices d).image a) ((indices d).image b) := by
++    rw [Finset.disjoint_left]; intro z hz hw
++    obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp hz
++    obtain ⟨y,_,hy⟩ := Finset.mem_image.mp hw
++    exact h x y hy.symm
++  let a := fun k : ℤ => -3*k
++  let b := fun k : ℤ => 3*k+1
++  let c := fun k : ℤ => 3*k+2
++  change (∑ x ∈ ((indices d).image a ∪ (indices d).image b) ∪ (indices d).image c, f x) = _
++  rw [Finset.sum_union (Finset.disjoint_union_left.mpr
++    ⟨hd a c (by dsimp [a,c]; intros; omega),hd b c (by dsimp [b,c]; intros; omega)⟩),
++    Finset.sum_union (hd a b (by dsimp [a,b]; intros; omega))]
++  simp only [Finset.sum_add_distrib]
++  rw [Finset.sum_image (f:=f) (by intro x _ y _ (he : a x=a y); dsimp [a] at he; omega),
++    Finset.sum_image (f:=f) (by intro x _ y _ (he : b x=b y); dsimp [b] at he; omega),
++    Finset.sum_image (f:=f) (by intro x _ y _ (he : c x=c y); dsimp [c] at he; omega)]
++
++private theorem energy_pair (m j : ℤ) :
++    energy (m+2*j) j = 2*((cost 0 1 m + cost 1 1 j : ℕ):ℤ) := by
++  have a := (three_jacobi_costs m).1
++  have b := (three_jacobi_costs j).2.1
++  unfold energy
++  push_cast
++  nlinarith
++
++private theorem m_bound {m j : ℤ} {d : ℕ} (h : cost 0 1 m+cost 1 1 j=d) : m ∈ indices d := by
++  have a := (three_jacobi_costs m).1
++  have z (x : ℤ) : 0 ≤ x*(x-1) := by
++    by_cases hp : 0 < x
++    · exact mul_nonneg (by omega) (by omega)
++    · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
++  have hh : (cost 0 1 m : ℤ) ≤ (d:ℤ) := by omega
++  apply Finset.mem_Icc.mpr
++  constructor <;> nlinarith [z (m-1), z (m+2)]
++
++private theorem two_signs (m j : ℤ) : sign m * sign j = sign (m+j) := by
++  unfold sign
++  split <;> split <;> split <;> omega
++
++private theorem pair_degree {D d : ℕ} (hd : d ≤ D) :
++    (∑ p ∈ (box D) ×ˢ (box D),
++      if cost 0 1 p.1 + cost 1 1 p.2 = d
++      then (p.1+2*p.2)*sign p.1*sign p.2 else 0) = -unaryConvolution d := by
++  classical
++  rw [Finset.sum_product, Finset.sum_comm]
++  calc
++    _ = ∑ j ∈ box D, ∑ c ∈ charges d,
++        if energy c j=2*(d:ℤ) then c*sign (c-j) else 0 := by
++      apply Finset.sum_congr rfl
++      intro j _
++      rw [← Finset.sum_filter, ← Finset.sum_filter]
++      apply Finset.sum_bij' (fun m _ => m+2*j) (fun c _ => c-2*j)
++      · intro m hm
++        have he := (Finset.mem_filter.mp hm).2
++        have hE : energy (m+2*j) j=2*(d:ℤ) := by rw [energy_pair,he]
++        exact Finset.mem_filter.mpr ⟨in_charges hE,hE⟩
++      · intro c hc
++        have he := (Finset.mem_filter.mp hc).2
++        have hp := energy_pair (c-2*j) j
++        rw [sub_add_cancel] at hp
++        have hcost : cost 0 1 (c-2*j)+cost 1 1 j=d := by omega
++        exact Finset.mem_filter.mpr ⟨indices_sub hd (m_bound hcost),hcost⟩
++      · intros; omega
++      · intros; omega
++      · intro m _; rw [mul_assoc,two_signs,show m+2*j-j=m+j by omega]
++    _ = ∑ c ∈ charges d, c*jacobi d c := by
++      rw [Finset.sum_comm]
++      apply Finset.sum_congr rfl
++      intro c _
++      rw [← Finset.sum_filter, jacobi, Finset.mul_sum]
++      apply Finset.sum_congr _ (fun _ _ => rfl)
++      ext j
++      rw [Finset.mem_filter, mem_js]
++      exact and_iff_right_of_imp (fun he => indices_sub hd ((Finset.mem_filter.mp (mem_js.mpr he)).1))
++    _ = _ := by rw [sum_charges]; exact jacobi_jet_eq_literal_unary d
++
++private theorem convolution_degree {d D : ℕ} (hd : d ≤ D) :
++    (∑ p ∈ (box D) ×ˢ (Finset.range (D+1)),
++      if cost 4 2 p.1+p.2=d then sign p.1*CrankShadowRecurrence.unary p.2 else 0) =
++    unaryConvolution d := by
++  rw [Finset.sum_product]
++  dsimp only
++  unfold unaryConvolution
++  rw [Finset.sum_subset (indices_sub hd) (f:=fun s =>
++    if residualDegree s ≤ (d:ℤ) then sign s*CrankShadowRecurrence.unary ((d:ℤ)-residualDegree s).toNat else 0)]
++  · apply Finset.sum_congr rfl
++    intro s _
++    have hs : (cost 4 2 s:ℤ)=residualDegree s := (three_jacobi_costs s).2.2
++    by_cases he : cost 4 2 s ≤ d
++    · rw [if_pos (show residualDegree s ≤ (d:ℤ) by omega)]
++      rw [Finset.sum_eq_single (d-cost 4 2 s)]
++      · rw [if_pos (show cost 4 2 s+(d-cost 4 2 s)=d by omega)]
++        congr 2; omega
++      · intro n _ hn; exact if_neg (by omega)
++      · intro hn; rw [Finset.mem_range] at hn; omega
++    · rw [if_neg (show ¬residualDegree s ≤ (d:ℤ) by omega)]
++      apply Finset.sum_eq_zero; intro n _; exact if_neg (by omega)
++  · intro s _ hn
++    apply if_neg
++    intro h
++    apply hn
++    apply Finset.mem_Icc.mpr
++    unfold residualDegree at h
++    constructor <;> nlinarith [sq_nonneg (s+1), sq_nonneg (s-1), sq_nonneg s]
++
++private theorem eval_congr {R : Type*} [CommRing R] (q : R) (D : ℕ) (f g : ℕ → ℤ)
++    (h : ∀ d ≤ D, f d = g d) : eval q D f = eval q D g := by
++  unfold eval; apply Finset.sum_congr rfl; intro d hd
++  rw [h d (by simpa only [Finset.mem_range, Nat.lt_succ_iff] using hd)]
++
++theorem evaluated_dissection {q : R} {D : ℕ} (hq : q^(D+1)=0) :
++    moment q D 0 1 id * moment q D 1 1 (fun _ => 1) +
++    moment q D 0 1 (fun _ => 1) * moment q D 1 1 (fun j => 2*j) =
++    -(moment q D 4 2 (fun _ => 1) * eval q D CrankShadowRecurrence.unary) := by
++  let S := box D ×ˢ box D
++  let a := fun p : ℤ × ℤ => cost 0 1 p.1+cost 1 1 p.2
++  let w := fun p : ℤ × ℤ => (p.1+2*p.2)*sign p.1*sign p.2
++  let V := box D ×ˢ Finset.range (D+1)
++  let b := fun p : ℤ × ℕ => cost 4 2 p.1+p.2
++  let v := fun p : ℤ × ℕ => sign p.1*CrankShadowRecurrence.unary p.2
++  have lhs : moment q D 0 1 id * moment q D 1 1 (fun _ => 1) +
++      moment q D 0 1 (fun _ => 1) * moment q D 1 1 (fun j => 2*j) =
++      ∑ p ∈ S, (w p : R)*q^(a p) := by
++    simp only [moment, S, w, a, Finset.sum_product, Finset.sum_mul, Finset.mul_sum,
++      ← Finset.sum_add_distrib, id_eq, one_mul, Int.cast_mul, Int.cast_add, pow_add]
++    conv_lhs => rw [Finset.sum_comm]
++    apply Finset.sum_congr rfl; intro m _
++    apply Finset.sum_congr rfl; intro j _
++    ring
++  have rhs : moment q D 4 2 (fun _ => 1) * eval q D CrankShadowRecurrence.unary =
++      ∑ p ∈ V, (v p : R)*q^(b p) := by
++    simp only [moment, eval, V, v, b, Finset.sum_product, Finset.sum_mul, Finset.mul_sum,
++      one_mul, Int.cast_mul, pow_add]
++    conv_lhs => rw [Finset.sum_comm]
++    apply Finset.sum_congr rfl; intro m _
++    apply Finset.sum_congr rfl; intro j _
++    ring
++  rw [lhs,rhs,group_degree hq,group_degree hq,
++    eval_congr q D _ (fun d => -unaryConvolution d) (fun _ hd => pair_degree hd),
++    eval_congr q D _ unaryConvolution (fun _ hd => convolution_degree hd)]
++  simp only [eval, Int.cast_neg, neg_mul, Finset.sum_neg_distrib]
++
++end CrankCompose
+diff --git a/adapters/MockThetaAnalytic/CrankComposeProducts.lean b/adapters/MockThetaAnalytic/CrankComposeProducts.lean
+new file mode 100644
+--- /dev/null
++++ b/adapters/MockThetaAnalytic/CrankComposeProducts.lean
+@@ -0,0 +1,78 @@
++import CrankComposeSeries
++import Mathlib.Algebra.DualNumber
++import Mathlib.Data.ZMod.Basic
++
++namespace CrankCompose
++open CrankJacobiRectangle CrankQuintuple KElimination
++open scoped BigOperators
++variable {R : Type*} [CommRing R]
++
++def lane (q : R) (N u g : ℕ) := ∏ i ∈ Finset.range N, (1-q^(u+g*i))
++
++theorem lane_succ (q : R) (N u g : ℕ) :
++    lane q (N+1) u g = lane q N u g*(1-q^(u+g*N)) := by
++  unfold lane; rw [Finset.prod_range_succ]
++
++theorem lane_stable {q : R} {D N n u g : ℕ} (h : q^(D+1)=0)
++    (hu : 0<u) (hg : 0<g) (hD : D ≤ N) (hn : N ≤ n) :
++    lane q n u g = lane q N u g := by
++  induction n, hn using Nat.le_induction with
++  | base => rfl
++  | succ n hn ih =>
++    have hh : n ≤ g*n := by simpa using Nat.mul_le_mul_right n (show 1 ≤ g by omega)
++    rw [lane_succ, ih, nil_pow h (show D<u+g*n by omega), sub_zero, mul_one]
++
++theorem lane_twice (q : R) (N : ℕ) :
++    lane q (2*N) 1 1 = lane q N 1 2 * lane q N 2 2 := by
++  induction N with
++  | zero => simp [lane]
++  | succ N ih =>
++    rw [show 2*(N+1) = (2*N+1)+1 by omega, lane_succ, lane_succ, ih,
++      lane_succ q N 1 2, lane_succ q N 2 2]
++    rw [show 1+1*(2*N+1)=2+2*N by omega, show 1+1*(2*N)=1+2*N by omega]; ring
++
++theorem lane_thrice (q : R) (N : ℕ) :
++    lane q (3*N) 2 2 = lane q N 2 6 * lane q N 4 6 * lane q N 6 6 := by
++  induction N with
++  | zero => simp [lane]
++  | succ N ih =>
++    rw [show 3*(N+1) = ((3*N+1)+1)+1 by omega, lane_succ, lane_succ, lane_succ, ih,
++      lane_succ q N 2 6, lane_succ q N 4 6, lane_succ q N 6 6]
++    rw [show 2+2*((3*N+1)+1)=6+6*N by omega, show 2+2*(3*N+1)=4+6*N by omega,
++      show 2+2*(3*N)=2+6*N by omega]; ring
++
++theorem euler_lane (q : R) (g N : ℕ) (hn : IsNilpotent (q^g)) :
++    (euler hn N : R) = lane q N g g := by
++  induction N with
++  | zero => simp [euler,lane]
++  | succ n ih =>
++    rw [euler_succ, ih, lane_succ, ← pow_mul, show g*(n+1)=g+g*n by ring]
++
++theorem scalar_jacobi {q : R} {D : ℕ} (h : q^(D+1)=0) (u v : ℕ) (hg : 0<u+v) :
++    moment q D u v (fun _ => 1) =
++    lane q (width D) (u+v) (u+v) * (lane q (width D) u (u+v) * lane q (width D) v (u+v)) := by
++  have hw : 2*D+2 ≤ width D := le_rfl
++  have e := jacobi_evaluate h u v hg _ _ hw hw (1:Rˣ)
++  rw [euler_lane, ← lane_stable h hg hg (le_refl D) (show D ≤ width D by unfold width; omega)] at e
++  simpa only [moment, box, lane, one_mul, one_zpow, inv_one, Units.val_one, mul_one,
++    sign, parity, apply_ite (fun z : ℤ => (z:R)), Int.cast_one, Int.cast_neg] using e.symm
++
++private theorem zero_lane (q : R) (N g : ℕ) (hn : 0<N) : lane q N 0 g = 0 := by
++  unfold lane
++  exact Finset.prod_eq_zero (i:=0) (Finset.mem_range.mpr hn) (by simp)
++
++theorem scalar_J {q : R} {D : ℕ} (h : q^(D+1)=0) : moment q D 0 1 (fun _ => 1) = 0 := by
++  rw [scalar_jacobi h 0 1 (by decide), zero_lane q _ _ (by unfold width; omega), zero_mul, mul_zero]
++
++theorem scalar_K {q : R} {D : ℕ} (h : q^(D+1)=0) :
++    moment q D 1 1 (fun _ => 1) = lane q (width D) 2 2 * (lane q (width D) 1 2)^2 := by
++  rw [scalar_jacobi h 1 1 (by decide), pow_two]
++
++theorem scalar_residual {q : R} {D : ℕ} (h : q^(D+1)=0) :
++    moment q D 4 2 (fun _ => 1) = lane q (width D) 2 2 := by
++  rw [scalar_jacobi h 4 2 (by decide),
++    ← lane_stable h (u:=2) (g:=2) (by decide) (by decide) (show D ≤ width D by unfold width; omega)
++      (show width D ≤ 3*width D by omega), lane_thrice]
++  ring
++
++end CrankCompose
+diff --git a/adapters/MockThetaAnalytic/CrankComposeJet.lean b/adapters/MockThetaAnalytic/CrankComposeJet.lean
+new file mode 100644
+--- /dev/null
++++ b/adapters/MockThetaAnalytic/CrankComposeJet.lean
+@@ -0,0 +1,92 @@
++import CrankComposeProducts
++
++namespace CrankCompose
++open CrankJacobiRectangle CrankQuintuple KElimination TrivSqZeroExt
++open scoped BigOperators
++variable {R : Type*} [CommRing R]
++
++private def slope (m : ℤ) : (DualNumber R)ˣ where
++  val := (1,(m:R))
++  inv := (1,-(m:R))
++  val_inv := by apply TrivSqZeroExt.ext <;> simp
++  inv_val := by apply TrivSqZeroExt.ext <;> simp
++
++private theorem slope_nat (n : ℕ) : (slope (R:=R) 1)^n = slope (n:ℤ) := by
++  induction n with
++  | zero => apply Units.ext; apply TrivSqZeroExt.ext <;> simp [slope]
++  | succ n ih =>
++    rw [pow_succ,ih]
++    apply Units.ext; apply TrivSqZeroExt.ext <;> simp [slope,add_comm]
++
++private theorem slope_pow (m : ℤ) : (slope (R:=R) 1)^m = slope m := by
++  cases m with
++  | ofNat n => exact (zpow_natCast _ _).trans (slope_nat n)
++  | negSucc n =>
++    rw [zpow_negSucc, slope_nat]
++    apply Units.ext; apply TrivSqZeroExt.ext <;> simp [slope]
++
++private theorem fst_prod {α : Type*} (s : Finset α) (f : α → DualNumber R) :
++    (∏ i ∈ s, f i).fst = ∏ i ∈ s, (f i).fst :=
++  map_prod (TrivSqZeroExt.fstHom R R R).toMonoidHom _ _
++
++private theorem fst_lane (x : DualNumber R) (N u g : ℕ) :
++    (lane x N u g).fst = lane x.fst N u g := by simp [lane,fst_prod]
++
++private theorem parity_inl (m : ℤ) :
++    parity (DualNumber R) m = inlHom R R (sign m : R) := by
++  unfold parity sign
++  split <;> simp
++
++/-- At t=1+ε the unique factor of q-degree zero contributes -ε.
++Taking the second coordinate extracts the signed first moment. -/
++theorem linear_J {q : R} {D : ℕ} (h : q^(D+1)=0) :
++    moment q D 0 1 id = -(lane q (width D) 1 1)^3 := by
++  let x : DualNumber R := inlHom R R q
++  let t := slope (R:=R) 1
++  have hx : x^(D+1)=0 := by
++    change ((inlHom R R) q)^(D+1)=0
++    rw [← map_pow,h,map_zero]
++  have hx₀ : x.fst=q := rfl
++  have hw : 2*D+2 ≤ width D := le_rfl
++  let W := width D
++  have hW : x^W=0 := nil_pow hx (by dsimp [W,width]; omega)
++  have eq := jacobi_evaluate hx 0 1 (by decide) _ _ hw hw t
++  rw [euler_lane, ← lane_stable hx (u:=1) (g:=1) (by decide) (by decide)
++      (le_refl D) (show D ≤ width D by unfold width; omega)] at eq
++  change lane x W 1 1 * ((∏ a ∈ Finset.range W, (1-x^(0+(0+1)*a)*(t: DualNumber R))) *
++      (∏ b ∈ Finset.range W, (1-x^(1+(0+1)*b)*(↑t⁻¹: DualNumber R)))) =
++      ∑ m ∈ box D, parity (DualNumber R) m * x^cost 0 1 m * (↑(t^m): DualNumber R) at eq
++  simp only [Nat.zero_add, Nat.one_mul] at eq
++  let F := fun i : ℕ => 1-x^i*(t: DualNumber R)
++  have peel : (∏ i ∈ Finset.range W, F i) =
++      (1-(t: DualNumber R)) * ∏ i ∈ Finset.range W, F (i+1) := by
++    have top := Finset.prod_range_succ F W
++    have bot := Finset.prod_range_succ' F W
++    have z : F W=1 := by dsimp [F]; rw [hW]; simp
++    rw [z,mul_one] at top
++    rw [←top,bot,mul_comm]
++    simp [F]
++  rw [show (∏ i ∈ Finset.range W, (1-x^i*(t: DualNumber R))) = ∏ i ∈ Finset.range W, F i by rfl,
++    peel] at eq
++  have eq' := congrArg TrivSqZeroExt.snd eq
++  have lhs (a b c : DualNumber R) :
++      (a*((1-(t:DualNumber R))*b*c)).snd = -(a.fst*b.fst*c.fst) := by
++    simp [t,slope]; ring
++  rw [lhs, fst_lane, fst_prod, fst_prod, hx₀, TrivSqZeroExt.snd_sum] at eq'
++  have rp (m : ℤ) :
++      (parity (DualNumber R) m * x^cost 0 1 m * (↑(t^m): DualNumber R)).snd =
++      ((m*sign m:ℤ):R)*q^cost 0 1 m := by
++    rw [show t^m=slope m from slope_pow m, parity_inl]
++    unfold x
++    rw [← map_pow, ← map_mul]
++    simp [slope]; ring
++  simp only [rp] at eq'
++  simp [F,t,slope,hx₀, Nat.add_comm 1] at eq'
++  unfold moment
++  simp only [id_eq,Int.cast_mul]
++  rw [←eq']
++  unfold W lane
++  simp only [one_mul,Nat.add_comm 1]
++  ring
++
++end CrankCompose
+diff --git a/adapters/MockThetaAnalytic/CrankComposeFinal.lean b/adapters/MockThetaAnalytic/CrankComposeFinal.lean
+new file mode 100644
+--- /dev/null
++++ b/adapters/MockThetaAnalytic/CrankComposeFinal.lean
+@@ -0,0 +1,76 @@
++import CrankComposeJet
++
++namespace CrankCompose
++open CrankJacobiRectangle CrankQuintuple KElimination
++open KElimination.CrankShadowRecurrence KElimination.CrankParityProduct
++open scoped BigOperators
++variable {R : Type*} [CommRing R]
++
++/-- The denominator-cleared quintuple identity at every nilpotent precision. -/
++theorem unary_product {q : R} {D : ℕ} (hq : q^(D+1)=0) :
++    (lane q (width D) 2 2)^2 * eval q D unary = (lane q (width D) 1 1)^5 := by
++  let W := width D
++  let E := lane q W 1 1
++  let B := lane q W 2 2
++  let O := lane q W 1 2
++  have hD : D ≤ W := by dsimp [W,width]; omega
++  have hEB : E=O*B := (lane_stable hq (u:=1) (g:=1) (by decide) (by decide) hD
++    (show W ≤ 2*W by omega)).symm.trans (lane_twice q W)
++  have unitB : IsUnit B := by
++    have hn : IsNilpotent (q^2) := ⟨D+1,by rw [←pow_mul, Nat.mul_comm, pow_mul,hq,zero_pow (by decide)]⟩
++    change IsUnit (lane q W 2 2)
++    rw [←euler_lane q 2 W hn]; exact Units.isUnit _
++  have h := evaluated_dissection hq
++  rw [linear_J hq,scalar_K hq,scalar_J hq,zero_mul,add_zero,scalar_residual hq] at h
++  change (-E^3)*(B*O^2) = -(B*eval q D unary) at h
++  have ev : eval q D unary = E^3*O^2 := by
++    apply unitB.mul_left_inj.mp
++    linear_combination h
++  change B^2*eval q D unary = E^5
++  rw [ev,hEB]; ring
++
++open scoped Fin.CommRing
++
++private theorem core_product {L : ℕ} [NeZero L] (q : Fin L) (n : ℕ) :
++    prod (minusP q) n = lane q n 1 1 := by
++  induction n with
++  | zero => simp [prod,lane]
++  | succ n ih =>
++    rw [prod,ih,lane_succ]
++    simp [minusP, Nat.add_comm]
++
++private theorem core_ev {L : ℕ} [NeZero L] (q : Fin L) (f : ℕ → ℤ) (n : ℕ) :
++    ev q f n = ∑ i ∈ Finset.range n, (f i : Fin L)*q^i := by
++  induction n generalizing f with
++  | zero => simp [ev]
++  | succ n ih =>
++    rw [ev,ih,Finset.sum_range_succ', Finset.mul_sum]
++    simp only [pow_zero,mul_one]
++    rw [add_comm]
++    congr 1
++    apply Finset.sum_congr rfl
++    intro i _
++    rw [pow_succ]; ring
++
++/-- The two series use the actual repo definitions at every sufficient cutoff. -/
++theorem all_degree_crank_shadow (J n : ℕ) (hn : n ≤ J) : unary n = weighted J n := by
++  apply (KElimination.CrankWeightedEuler.all_degree_iff_unary_product.mpr ?_) J n hn
++  intro D L _ q hq
++  rw [core_product,core_product,core_ev]
++  have h := unary_product hq
++  have hw : D+1 ≤ width D := by unfold width; omega
++  rw [lane_stable hq (u:=1) (g:=1) (by decide) (by decide) (show D ≤ D+1 by omega) hw,
++      lane_stable hq (u:=2) (g:=2) (by decide) (by decide) (show D ≤ D+1 by omega) hw] at h
++  have he : lane (q*q) (D+1) 1 1 = lane q (D+1) 2 2 := by
++    unfold lane; apply Finset.prod_congr rfl; intro i _
++    rw [← pow_two, ← pow_mul, show 2*(1+1*i)=2+2*i by omega]
++  rw [he]; exact h
++
++/-- Integer formulation showing the ordinary partition crank and its singleton term. -/
++theorem ordinary_crank_signed_square (J n : ℕ) (hn : n ≤ J) :
++    eulerSquare J (fun d => ((PartitionCrank11.partitions d).map
++      (fun p => if PartitionCrank11.crank p % 2 = 0 then (1:ℤ) else -1)).sum -
++      (if d=1 then 2 else 0)) n = MockThetaShadow.shadowCoeff (24*n+1) := by
++  exact (all_degree_crank_shadow J n hn).symm
++
++end CrankCompose
+diff --git a/adapters/MockThetaAnalytic/checks/CrankComposeAudit.lean b/adapters/MockThetaAnalytic/checks/CrankComposeAudit.lean
+new file mode 100644
+--- /dev/null
++++ b/adapters/MockThetaAnalytic/checks/CrankComposeAudit.lean
+@@ -0,0 +1,46 @@
++import CrankComposeFinal
++
++#check CrankCompose.nil_pow
++#print axioms CrankCompose.nil_pow
++
++#check CrankCompose.evaluated_dissection
++#print axioms CrankCompose.evaluated_dissection
++
++#check CrankCompose.lane_succ
++#print axioms CrankCompose.lane_succ
++
++#check CrankCompose.lane_stable
++#print axioms CrankCompose.lane_stable
++
++#check CrankCompose.lane_twice
++#print axioms CrankCompose.lane_twice
++
++#check CrankCompose.lane_thrice
++#print axioms CrankCompose.lane_thrice
++
++#check CrankCompose.euler_lane
++#print axioms CrankCompose.euler_lane
++
++#check CrankCompose.scalar_jacobi
++#print axioms CrankCompose.scalar_jacobi
++
++#check CrankCompose.scalar_J
++#print axioms CrankCompose.scalar_J
++
++#check CrankCompose.scalar_K
++#print axioms CrankCompose.scalar_K
++
++#check CrankCompose.scalar_residual
++#print axioms CrankCompose.scalar_residual
++
++#check CrankCompose.linear_J
++#print axioms CrankCompose.linear_J
++
++#check CrankCompose.unary_product
++#print axioms CrankCompose.unary_product
++
++#check CrankCompose.all_degree_crank_shadow
++#print axioms CrankCompose.all_degree_crank_shadow
++
++#check CrankCompose.ordinary_crank_signed_square
++#print axioms CrankCompose.ordinary_crank_signed_square
+diff --git a/docs/reviews/c05/quintuple-composition.md b/docs/reviews/c05/quintuple-composition.md
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/c05/quintuple-composition.md
+@@ -0,0 +1,38 @@
++# C05 · Weighted crank parity and the signed square coefficient
++
++For every natural degree n and cutoff J ≥ n, the Euler-square weighted coefficient of ordinary partition crank parity, with the singleton correction, equals the signed square coefficient at 24n+1. Both functions in this statement are the independent definitions on the PR #9 base. The exact Lean statements are `CrankCompose.all_degree_crank_shadow` and `CrankCompose.ordinary_crank_signed_square`. The second spells out the sum over `PartitionCrank11.partitions`.
++
++Write C(n)=Σ_{λ⊢n}(−1)^crank(λ)−2·[n=1]. Let E(q)=∏_{i≥1}(1−qⁱ) and U(n)=shadowCoeff(24n+1). At a positive square m²=24n+1, U(n)=m for m≡1 modulo 6 and U(n)=−m for m≡5 modulo 6. Elsewhere U(n)=0. The exact all-degree identity is
++
++    [qⁿ] E(q)² Σ_d C(d)qᵈ = U(n).
++    Σ_n U(n)qⁿ = E(q)⁵ / E(q²)².
++
++Since an Euler factor of degree greater than n contributes only its constant to this coefficient, every J≥n is sufficient. At n=1 the sole partition has crank −1, so ordinary parity is −1, the corrected coefficient is −3, and the Euler-square weighted coefficient is −5.
++
++## Classical proof of the composition
++
++Fix D≥0 and a commutative ring R with q^(D+1)=0. All series at q below consist of finitely many contributing terms. Use W=2D+2 and let E, B, and O denote the products at the first W positive, even, and odd exponents respectively. Grouping positive exponents in pairs gives E=OB. Each factor of B is a unit since q is nilpotent. These assertions still hold when R has zero divisors.
++
++**The three Jacobi sums.** Apply the previously proved finite Jacobi theorem to the pairs of initial exponents (0,1), (1,1), (4,2). Their charges m have respective energies m(m−1)/2, m², and 3m²+m, and carry sign (−1)^m. Denote their values at t=1 by J, K, and S. The first product has the factor 1−1, so J=0. The second product gives K=BO². In the third, the factors have exponents 2,4,0 modulo 6. Grouping the even Euler product into these three progressions gives S=B. The finite products may be extended to 2W or 3W for grouping, because each added factor equals one. These are `scalar_J`, `scalar_K`, and `scalar_residual`.
++
++**Extract the linear term.** In the dual-number ring R[ε]/(ε²), t=1+ε is a unit and t^m=1+mε for every integer m. This follows by induction for nonnegative m and inversion for negative m. Substitute t in the first Jacobi identity. Its positive product has the single degree-zero factor 1−t=−ε. After taking its ε component the remaining products contribute their constant components, one copy of E from each of the three factors. Thus
++
++    M_J = Σ_m m(−1)^m q^{m(m−1)/2} = −E³.
++
++This is `linear_J`. The proof extracts the second coordinate of the dual number, an operation valid even when R has zero divisors. For the second Jacobi sum, substitution of t² gives first moment M_K=Σ_j 2j(−1)^j q^{j²}. Only its product with J is needed, and J=0.
++
++**Dissect the product.** The coefficient at q-degree d and charge c in JK has pairs m+2j=c, m(m−1)/2+j²=d. Fix j and change m to c=m+2j, with inverse c−2j. Under this bijection the sign is (−1)^{c−j}. Separating c=−3k, 3k+1, 3k+2 covers the three disjoint residue classes. In the first two use s=j+k and s=k−j respectively. Both give d=k(3k+1)/2+3s²+s, with opposite signs. The last class cancels by j↦2k+1−j. The difference of the two surviving charges is −(6k+1). The earlier square-support lemma identifies this exact weight with U(k(3k+1)/2), because 24·k(3k+1)/2+1=(6k+1)². Summing first by degree, then by the residual index s, yields
++
++    M_J K + J M_K = −S · Σ_{n=0}^D U(n) qⁿ.
++
++In `evaluated_dissection`, finite support and both index changes are proved before applying this equality in R. Terms above D vanish by q^(D+1)=0. In particular this step does not replace a finite root-address observation by an analytic value.
++
++**Cancel and extract.** Substitution gives E³BO²=B·Σ U(n)qⁿ. Cancel the unit B and multiply by B². Since OB=E this gives B²·Σ U(n)qⁿ=E⁵. This universal finite-precision identity is `CrankCompose.unary_product`.
++
++Finally specialize R to the residue ring Fin L, L>0. The recursive product and Horner evaluation in the core agree with these products and the sum over degrees 0 to D. Applying `all_degree_iff_unary_product` recovers the integer coefficients of the literal weighted crank. Its separating argument uses the first possible discrepancy z in degree n, b=|z|+2, L=b^(n+1), q=b mod L. Equal finite evaluations force b^(n+1) to divide bⁿz, whence z=0. This gives the claimed result at every J≥n and completes the Lean composition.
++
++## Evidence
++
++The prerequisite is the preserved local checkpoint on Theory-of-the-One PR #9, head `de2f89a187d98135357261cf3bb07d42aa5656b6`. The proof uses Lean 4.27.0-rc1 and Mathlib `3bdc7047b97538f795b725dc0713c28c0f53ed10`. The classical dissection follows Carlitz and Subbarao, §2. [Primary source](https://www.math.ualberta.ca/~subbarao/documents/1972Quintuple.pdf#page=2)
++
++The signed-charge, partition, degree-320, and small nilpotent-ring replays are independent regression tests. The all-degree result is proved in Lean. Its hypotheses and conclusion concern formal integer coefficients. Theorem statements and their actual transitive axiom reports appear in the build transcript.
+diff --git a/tools/check_crank_composition.py b/tools/check_crank_composition.py
+new file mode 100644
+--- /dev/null
++++ b/tools/check_crank_composition.py
+@@ -0,0 +1,63 @@
++"""Exact finite-ring controls for the C05 composition. Python standard library."""
++from math import isqrt, prod
++
++
++def unary(d):
++    m = isqrt(24*d+1)
++    if m*m != 24*d+1:
++        return 0
++    return m if m % 6 == 1 else -m
++
++
++def sign(m):
++    return 1 if m % 2 == 0 else -1
++
++
++def run():
++    cases = nonzero = unit_rings = 0
++    for D in range(13):
++        width = 2*D+2
++        charges = range(-width,width+1)
++        # Exponents from the independent bilateral sums, in the order J, K, residual.
++        costs = [(m*(m-1)//2,m*m,3*m*m+m) for m in charges]
++        for L in range(1,97):
++            for q in range(L):
++                if pow(q,D+1,L):
++                    continue
++                cases += 1
++                nonzero += q != 0
++                unit_rings += L == 1
++                e = prod(1-pow(q,i,L) for i in range(1,D+2)) % L
++                even = prod(1-pow(q,2*i,L) for i in range(1,D+2)) % L
++                odd = prod(1-pow(q,2*i+1,L) for i in range(D+1)) % L
++                j, dj, k, dk, residual = (0,)*5
++                for m,(a,b,c) in zip(charges,costs):
++                    sa, sb, sc = (sign(m)*pow(q,i,L) for i in (a,b,c))
++                    j += sa
++                    dj += m*sa
++                    k += sb
++                    dk += 2*m*sb
++                    residual += sc
++                u = sum(unary(d)*pow(q,d,L) for d in range(D+1)) % L
++                assert j % L == 0
++                assert dj % L == (-e**3) % L
++                assert k % L == (even*odd**2) % L
++                assert residual % L == even
++                assert (dj*k+j*dk+residual*u) % L == 0
++                assert (even**2*u-e**5) % L == 0
++    assert cases and nonzero and unit_rings == 13
++    print(f"PASS {cases} finite-ring evaluations, including {nonzero} nonzero q and {unit_rings} trivial-ring cases")
++    # D=2, q=2 in Z/8. Reversing the unary sign at d=1 changes the result.
++    assert (sum(unary(d)*2**d for d in range(3)) % 8) == 3
++    assert (sum((abs(unary(d)) if d==1 else unary(d))*2**d for d in range(3)) % 8) == 7
++    # Empty higher cutoff cannot excuse use of nonnilpotent q in the polynomial identity.
++    D,L,q = 1,5,2
++    assert pow(q,D+1,L) != 0
++    e = prod(1-q**i for i in range(1,D+2))
++    even = prod(1-q**(2*i) for i in range(1,D+2))
++    assert (even**2*(1-5*q)-e**5) % L != 0
++    print("CONTROLS wrong d=1 sign at (D,L,q)=(2,8,2) gives 7 in place of 3; dropping nilpotence fails at (1,5,2)")
++
++
++if __name__ == "__main__":
++    run()

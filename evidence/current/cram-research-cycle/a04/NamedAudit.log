@@ -1,0 +1,72 @@
+MockThetaAnalytic.boundaryValue_cyclotomic10 (q : ℂ) (h : IsPrimitiveRoot q 10) :
+  boundaryValue 5 q = 4 * q - 4 * q ^ 2 + 8 * q ^ 3
+MockThetaAnalytic.boundaryValue_cyclotomic34 (q : ℂ) (h : IsPrimitiveRoot q 34) :
+  boundaryValue 17 q =
+    -4 + 8 * q - 4 * q ^ 2 + 8 * q ^ 3 - 8 * q ^ 4 + 12 * q ^ 5 - 8 * q ^ 6 + 8 * q ^ 7 - 4 * q ^ 8 + 8 * q ^ 9 -
+                12 * q ^ 10 +
+              12 * q ^ 11 -
+            8 * q ^ 12 +
+          8 * q ^ 13 -
+        8 * q ^ 14 +
+      12 * q ^ 15
+MockThetaAnalytic.fktyPhi_neg_one_div_34 :
+  fktyPhi (-1 / 34) = fktyScale * integerNome (-1 / 816) * boundaryValue 17 (integerNome (1 / 34))
+MockThetaAnalytic.fktyPhi_neg_one_div_10 :
+  fktyPhi (-1 / 10) = fktyScale * integerNome (-1 / 240) * boundaryValue 5 (integerNome (1 / 10))
+MockThetaAnalytic.transportMatrix34_cusps :
+  Even (-1 / 34).den ∧
+    Even (-1 / 10).den ∧
+      cuspDenom transportMatrix34 (-1 / 34) = 5 / 17 ∧ cuspAction transportMatrix34 (-1 / 34) = -1 / 10
+MockThetaAnalytic.transportMatrix34_multiplier : fktyMultiplier transportMatrix34 = 1
+MockThetaAnalytic.fktyTheta_eq_xiHalf (u : ℂ) (hu : 0 < u.im) : fktyTheta u = xiHalf mockCompletion (u / 24) / 2
+MockThetaAnalytic.fkty_defect34_eq_period :
+  fktyPhi (-1 / 34) - ↑√(17 / 5) * fktyPhi (-1 / 10) = fktyVerticalPeriod fktyTheta (-1 / 24) (-1 / 34)
+MockThetaAnalytic.boundary34_from_period_and_ten_unconditional :
+  boundaryValue 17 (integerNome (1 / 34)) =
+    (fktyVerticalPeriod fktyTheta (-1 / 24) (-1 / 34) +
+        ↑√(17 / 5) * (fktyScale * integerNome (-1 / 240) * boundaryValue 5 (integerNome (1 / 10)))) /
+      (fktyScale * integerNome (-1 / 816))
+MockThetaAnalytic.normalizedPacketDefect_eq_period_unconditional (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34)
+  (h10 : 5 ≤ N10) :
+  Order34Source.normalizedPacketDefect N34 N10 (Order34Source.observe X) =
+    fktyVerticalPeriod (fun u => xiHalf mockCompletion (u / 24) / 2) (-1 / 24) (-1 / 34)
+MockThetaAnalytic.radialF_add_radialB_tendsto_order34 (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) :
+  Tendsto (fun t => radialF (↑t * ζ) + radialB (↑t * ζ)) (𝓝[<] 1) (𝓝 (boundaryValue 17 ζ))
+order10_compensated_positive :
+  Tendsto (fun t => radialF (↑t * integerNome (1 / 10)) + radialB (↑t * integerNome (1 / 10))) (𝓝[<] 1)
+    (𝓝 (boundaryValue 5 (integerNome (1 / 10))))
+MockThetaAnalytic.fPackets34_tendsto_order10_period_unconditional (r : ℕ → ℝ) (hr : ∀ (j : ℕ), 0 < r j ∧ r j < 1)
+  (hrlim : Tendsto r atTop (𝓝[<] 1)) :
+  ∃ K,
+    (∀ (j : ℕ), j ≤ K j) ∧
+      ∀ (N : ℕ → ℕ),
+        (∀ (j : ℕ), K j ≤ N j) →
+          Tendsto
+            (fun j =>
+              fPacketAtRadius (N j) 510510 (r j) (integerNome (1 / 34)) + radialB (↑(r j) * integerNome (1 / 34)))
+            atTop
+            (𝓝
+              ((fktyVerticalPeriod fktyTheta (-1 / 24) (-1 / 34) +
+                  ↑√(17 / 5) * (fktyScale * integerNome (-1 / 240) * boundaryValue 5 (integerNome (1 / 10)))) /
+                (fktyScale * integerNome (-1 / 816))))
+MockThetaAnalytic.translated_tail_4267 (X : ℤ) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+  ‖ShadowPeriod.recoveredTranslatedBoundary34 (ShadowReadings.observe 4267 KElimination.MockTheta.mockCoeff)
+          (Order34Source.observe X) N10 -
+        Order34Source.translatedPacketValue (integerNome (1 / 34)) N34 510510 Order34Source.exponent34
+          (Order34Source.observe X)‖ <
+    4 / 5
+'MockThetaAnalytic.boundaryValue_cyclotomic10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.boundaryValue_cyclotomic34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.fkty_defect34_eq_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.boundary34_from_period_and_ten_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.normalizedPacketDefect_eq_period_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.radialF_add_radialB_tendsto_order34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'order10_compensated_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MockThetaAnalytic.fPackets34_tendsto_order10_period_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MockThetaAnalytic.translated_tail_4267' depends on axioms: [propext, Classical.choice, Quot.sound]

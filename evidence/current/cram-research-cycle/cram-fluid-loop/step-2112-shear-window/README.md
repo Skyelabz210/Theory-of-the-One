@@ -1,0 +1,18 @@
+# Same adjacent-plane shear survives the triple pole
+
+Pinned to e75ef5b730ecae009b1a39aade1cd54034eba00b, step-2110-shear/replay.cjs. Keep S=J0/ρ0−J2/ρ2, ρi=10000·11^e+di, on the original nonsymmetric fixture and unchanged cap257/395 packet. This is one exact discrete read, not a new state continuation or continuum accuracy result.
+
+## Branch and result
+- Output 2110: prior S has sharp width w=6/144.
+- Output 2111: all three density valuations are exactly 1, with units (5,8,9) and J=(5,0,6) mod 11. The same S is stored as (valuation −1, unit coefficient 11S); 11S≡4 mod11 and has sharp width w−1=5/143. Small-profile 11S residue 56621 mod11^5. Ordinary inversion of the unnormalized density is not applicable.
+- Output 2112: the 2111→2112 update bumps scale exponent from 513 to 514 and restores three unit densities (8,10,4). The unscaled read S has sharp width w−1=5/143; small profile 124261 mod11^5. The next unresolved digits of 11S at 2111 and S at 2112 both range over all eleven values. Using just c0=0 and c0=1 along the first original packet generator gives changes of +3 and +4 at the next digit, respectively, on both profiles.
+
+## Complete-fiber proof
+Write b=(1,−2,−1,0). On the whole admitted output-2109 fiber, states differ by λb modulo 11^(w+1), with λ divisible by 11^(w−1). At 2109 input all densities are units, and after one unit update the 2110 densities are (3,5,3) mod11, also units. Because all perturbations are order w−1, these branch choices are invariant. Taylor expansion on the two unit regions from the inverse difference identity and product rules yields error of order ≥2(w−1)≥w. At the corresponding centers, applying the two Jacobians to b mod11 gives successively (6,10,7,0) and (0,0,10,0), with coordinates (d0,d1,J0,J1). The pressure derivative used in each is J δJ/ρ−J² δd/(2ρ²); inserting its three values into the linear transport derivative gives the four coordinates. The direction has become pure momentum to first order. Therefore every 2111 density is known mod11^w, including d2 by balance, while the momentum is known mod11^(w−1). This conclusion is for the entire admitted packet, not just the sampled alternatives.
+
+All depth-one branches at 2111 are certified by ρi/11=(5,8,9) mod11. The two outside momenta are units, so the common β=1 regardless of any higher uncertainty of J1; its vanishing mod11 suffices (the replayed center has valuation 1). Each 2111 unit density ρi/11 is known to w−1 digits, exactly what both the same normalized velocity read and the next pressures Ji²/(2(ρi/11)) consume. Streaming multiplies its linear state terms by 11 at this bump; it cannot spoil w−1. Thus the 2112 outgoing fields agree mod11^(w−1) throughout the original fiber. Its density units certified mod11 give S to that precision. The two adverse witnesses prove sharpness, and all possible next digits were independently sampled. There is no additional shear-digit loss through the triple pole after the 2111 width drop.
+
+Producer uses the already archived 2109 arbitrary representative modulo 11^w assembled from five invariant projections and C12 mod11^(w−1) (choose missing digit zero only for the representative), then performs the same exact three updates and reads the two designated observables; wider physical-source replay only checks results afterward. No rounding, widened feedback, or reconstruction of physical fractions. Do not reuse this representative as a true state or claim extra precision for any other read.
+
+
+Run `node replay.cjs` and compare [receipt.json](receipt.json). The exact producer is checked against the independent source replay and 127 alternative/control representatives per profile.

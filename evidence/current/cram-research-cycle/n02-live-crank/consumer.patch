@@ -1,0 +1,97 @@
+diff --git a/adapters/MockThetaAnalytic/check_order34_native.py b/adapters/MockThetaAnalytic/check_order34_native.py
+index dd71563..56a311e 100644
+--- a/adapters/MockThetaAnalytic/check_order34_native.py
++++ b/adapters/MockThetaAnalytic/check_order34_native.py
+@@ -136,9 +136,13 @@ def observe_and_check():
+     return rows[:3], controls
+ 
+ 
+-def endpoint_report(phases, controls):
++def endpoint_from_period(phases, period, modes):
++    """Translate the degree-4267 recovered period with its admitted phase pairs.
++
++    The 4/5 bound requires the authentic prefix and same-source phase hypotheses
++    of N02Finite.packet_endpoint_tail_4267. Callers establish those at ingress.
++    """
+     require(INPUT_DEGREE == 4267, "changed coefficient prefix")
+-    period, modes = finite_period()
+     scale = (1+i)*arb(6).sqrt()
+     c34, c10 = scale*phase(-1, 24*34), scale*phase(-1, 24*10)
+     finite_center, _ = rounded_disk(period/c34)
+@@ -146,8 +150,8 @@ def endpoint_report(phases, controls):
+     radius = truncation + 3*STEP
+     require(radius < 1, "tolerance unmet")
+     output = []
+-    for x, (p34, p10) in zip(FIXTURES, phases, strict=True):
+-        # x is used only by the independent terminating comparison and receipt.
++    for p34, p10 in phases:
++        require(0 <= p34 < 34 and 0 <= p10 < 10, "noncanonical phase pair")
+         rotated = phase(p34, 34)
+         packet = ten_packet_at(lambda n: (p10+n) % 10)
+         ten_raw = (arb(17)/5).sqrt()*c10*packet/phase(p10, 10)
+@@ -157,15 +161,26 @@ def endpoint_report(phases, controls):
+         normalized = (rotated*(period+ten_raw))/c34
+         require(abs(normalized-center) < arb(3*STEP.numerator)/STEP.denominator,
+                 "three-rounding enclosure failed")
+-        exact_reference = phase(x, 34)*terminating(34)/c34
+-        require(abs(exact_reference-center) < arb(radius.numerator)/radius.denominator,
+-                "terminating reference outside disk")
+-        output.append(dict(source=x, exponent34=p34, exponent10=p10,
++        output.append(dict(exponent34=p34, exponent10=p10,
+                            center_numerators=coords))
+     return dict(degree=INPUT_DEGREE, inclusive_readings=INPUT_DEGREE+1,
+                           modes=modes, radius=str(radius), center_denominator=GRID,
+                           truncation=str(truncation), each_rounding=str(STEP),
+-                          sources=output, controls=controls)
++                          sources=output)
++
++
++def endpoint_report(phases, controls):
++    result = endpoint_from_period(phases, *finite_period())
++    radius = Fraction(result["radius"])
++    c34 = (1+i)*arb(6).sqrt()*phase(-1, 24*34)
++    for index, (x, row) in enumerate(zip(FIXTURES, result["sources"], strict=True)):
++        a, b = row["center_numerators"]
++        center = (arb(a)+i*arb(b))/GRID
++        require(abs(phase(x, 34)*terminating(34)/c34-center) < arb(radius.numerator)/radius.denominator,
++                "terminating reference outside disk")
++        result["sources"][index] = dict(source=x, **row)
++    result["controls"] = controls
++    return result
+ 
+ 
+ def main():
+diff --git a/adapters/MockThetaAnalytic/enclose_shadow_period.py b/adapters/MockThetaAnalytic/enclose_shadow_period.py
+index 4547615..7931fd4 100644
+--- a/adapters/MockThetaAnalytic/enclose_shadow_period.py
++++ b/adapters/MockThetaAnalytic/enclose_shadow_period.py
+@@ -11,19 +11,25 @@ def phase(num, den):
+     return (2 * i * pi * (num % den) / den).exp()
+ 
+ 
+-def finite_period():
++def period_from_weights(weights):
++    """Integrate the supplied (root, FKTY-normalized weight) pairs on the cusp ray."""
+     distance = arb(5) / 408
+     # c = -distance. Along t > 0 the principal root approaches +i sqrt(distance).
+     endpoint_root = i * distance.sqrt()
+     total = acb(0)
+-    weights = recovered_modes()[INPUT_DEGREE]
+-    for m, coefficient in weights.items():
++    count = 0
++    for m, coefficient in weights:
++        count += 1
+         rate = pi * m**2 / 12
+         root = (1 - i) * (rate / 2).sqrt()  # principal sqrt(-i rate)
+         moment = (pi.sqrt() / root * (i * rate * distance).exp()
+                   * (root * endpoint_root).erfc())
+         total += coefficient * phase(-m*m, 576) * moment
+-    return total, len(weights)
++    return total, count
++
++
++def finite_period():
++    return period_from_weights(recovered_modes()[INPUT_DEGREE].items())
+ 
+ 
+ def terminating(b):

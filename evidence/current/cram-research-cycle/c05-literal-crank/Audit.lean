@@ -1,0 +1,32 @@
+import CrankParityProduct
+
+#check KElimination.CrankParitySectors.sector_base
+#print axioms KElimination.CrankParitySectors.sector_base
+#check KElimination.CrankParitySectors.sector_step
+#print axioms KElimination.CrankParitySectors.sector_step
+#check KElimination.CrankParitySectors.sector_divide
+#print axioms KElimination.CrankParitySectors.sector_divide
+#check KElimination.CrankParitySectors.zero_base
+#print axioms KElimination.CrankParitySectors.zero_base
+#check KElimination.CrankParitySectors.clean_step
+#print axioms KElimination.CrankParitySectors.clean_step
+#check KElimination.CrankParitySectors.zero_step
+#print axioms KElimination.CrankParitySectors.zero_step
+#check KElimination.CrankParitySectors.ordinary_eq_sectors
+#print axioms KElimination.CrankParitySectors.ordinary_eq_sectors
+#check KElimination.CrankParitySectors.ordinary_at_cap
+#print axioms KElimination.CrankParitySectors.ordinary_at_cap
+#check KElimination.CrankParitySectors.corrected_one
+#print axioms KElimination.CrankParitySectors.corrected_one
+#check KElimination.CrankParitySummation.finite_remainder
+#print axioms KElimination.CrankParitySummation.finite_remainder
+#check KElimination.CrankParitySummation.finite_product
+#print axioms KElimination.CrankParitySummation.finite_product
+#check KElimination.CrankParityProduct.corrected_euler
+#print axioms KElimination.CrankParityProduct.corrected_euler
+#check KElimination.CrankParityProduct.corrected_eta_quotient
+#print axioms KElimination.CrankParityProduct.corrected_eta_quotient
+#check KElimination.CrankParityProduct.corrected_eq_crankEuler
+#print axioms KElimination.CrankParityProduct.corrected_eq_crankEuler
+#check KElimination.CrankParityProduct.ordinary_parity_product
+#print axioms KElimination.CrankParityProduct.ordinary_parity_product

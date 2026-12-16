@@ -53,6 +53,8 @@ A finite collection of scalar readings comes from some integer exactly when ever
 
 For heterogeneous updates of two scalar-compatible lanes, compatibility of **every** admitted input pair is preserved exactly when the two updates descend to one common map on the shared quotient. Incrementing both 77 and 143 works. Incrementing only the 77 lane is a bijection on that lane, yet it takes the valid pair $(0,0)$ to the invalid pair $(1,0)$. A system intentionally implementing a different joint relation must declare and preserve that relation. [General shared-update theorem](../formal/universal/WindingEngine.lean) · [Concrete NINE65 equivalences and phase-lock theorem](https://github.com/Skyelabz210/NINE65_v7/blob/f92b521b48978ae3be089f5addaa9c62efd72461/lean4/FoliatedCoprimeGeometry/FoliatedCoprimeGeometry/Integration.lean) · [Owner’s fixed-primary contract](https://github.com/Skyelabz210/NINE65_v7/blob/f92b521b48978ae3be089f5addaa9c62efd72461/docs/proofs/cram/FIXED_PRIMARY_SISTER_TRAYS_2026-11-17.md)
 
+A clean sister can also serve as a fault check under a separate, explicit model. In a contiguous source window of cardinality $W\le 30030$, one changed primary lane $m_i$ is always detected exactly when $W\le\operatorname{lcm}(30030/m_i,A)$ for a trusted checker modulo $A$. This is detection, not source authentication or correction. [Pinned proof and counterexamples](../evidence/current/cram-research-cycle/f05/README.md)
+
 ## 6. Infinitely many possible sisters
 
 Two statements have different quantifiers. **For every target** a suitable finite observation can be specified. **For a fixed family** of admitted observations, only the targets dividing one of its refined source periods can be read. A compatible tower for the full profinite integers would need joint periods cofinal for *all* positive moduli, together with the corresponding same-source observations for machine use.
@@ -64,6 +66,20 @@ The selected compatible tuples form a compact Hausdorff space with clopen finite
 ## Signed order-34 endpoint
 
 The [order-34 integration](reviews/order34-native-transduction.md) feeds a same-source reading at 60061 through signed StarLift and the fifth operator into the translated endpoint. It includes the analytic error budget, the producer boundary and an independent parity/mod-17 oracle.
+
+### Zeta as a test of exact residue transport
+
+For a positive integer $n$, let $r=n\bmod 30030$ and let $u=n\bmod17$ be an authentic reading of the same source. Derive the quotient class $k=15(u-r)\bmod17$ on demand. Because $30030\equiv8\pmod{34}$, the order-34 reader returns $(r+8k)\bmod34=n\bmod34$ without reconstructing or retaining the full quotient. The primary by itself cannot do this: 1 and 30,031 have the same primary address but land in classes 1 and 9. Lean proves agreement with the independent parity-plus-mod-17 readout. [Signed-source proof](../adapters/MockThetaAnalytic/Order34Source.lean)
+
+For $\Re(s)>1$, write each positive index uniquely as $34m+j$, with $m\ge0$ and $1\le j\le34$. Routing the absolutely convergent Riemann zeta series by these addresses gives
+
+$\zeta(s)=34^{-s}\sum_{j=1}^{34}\zeta(s,j/34),$
+
+where $\zeta(s,a)$ is the Hurwitz zeta function and $j=34$ represents residue zero. This identity extends meromorphically. The defining Dirichlet series itself does not converge on the critical line. CRAM supplies exact addresses, not the analytic continuation or a statement about zeros.
+
+An independent weighted test uses the primitive quadratic character modulo 17 and its induced character modulo 34. Both give $L(0)=0$, but deleting the even classes changes $L(-1)$ from $-4$ to $+4$. The order-34 reader is unchanged. The pinned Lean audit verifies the routing, two separating controls and finite Bernoulli numerators; the interpretation as analytic special values is classical. [Proof and exact replay](../evidence/current/cram-research-cycle/dirichlet-34/README.md)
+
+For historical context, [Guth and Maynard](https://annals.math.princeton.edu/2026/203-2/p06) improved a zero-density bound, not an exclusion result. [Clay's December 4 statement](https://www.claymath.org/news/millennium-prize-problems-update/) acknowledges Levent Alpöge's November 20 announcement of a formally verified proof of the Riemann Hypothesis and distinguishes it from the ongoing work of rigorous human understanding. Neither result is a premise of the CRAM theorems.
 
 ## Which star orientations do the targets require?
 

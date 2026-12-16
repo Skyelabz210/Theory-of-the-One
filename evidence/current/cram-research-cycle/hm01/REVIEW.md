@@ -1,0 +1,8 @@
+# Review and reproducible control
+
+- Source checkout: `8c2438413f0a2b4941aeb2ef1cde58368920c186`, branch `codex/cram-research-cycle`.
+- Evidence: classical derivation from the primary completion formulas named in [the coverage matrix](README.md), plus exact finite replay of the signed periods. No fresh Lean build. The historical Lean proof of the infinite differential shadow of third-order f is separate.
+- Independent replay: from this directory, run `node verify_masks.js`. Expected: `1608 exact period assertions passed.` This independently checks the 11 and 13 pullbacks over every index in each of nine primitive mask periods and tests four repeated-action controls. No floating comparison is used; every product is an exact safe integer in the tested range.
+- Worker separately reported 34 signed projections, 2,064 residue comparisons, and a signed expansion through Fourier degree 2,433,600. Those figures describe its replay; they are not Lean claims.
+- Consequence: for prime-power degree selection, selecting the zero bin modulo p^e is equivalent on square-supported shadows to selecting roots divisible by p^ceil(e/2). Thus the fifth-order 13 swap first returns to the same component, with negative sign, at degree moduli 13^3 and 13^4. At 13^7 and 13^8 the sign is positive again. The seventh-order 11 cycle first returns to its original row and sign at 11^5 and 11^6. This is an index and signed-mask effect, not reconstruction from residues of the holomorphic series.
+- Next proof target: the two period-60 fifth-order masks, with a separate analytic bridge to the named completions and a separate source-observability test.

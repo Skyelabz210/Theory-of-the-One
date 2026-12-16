@@ -1,0 +1,47 @@
+HM02 build receipt — original run, revision 8c2438413f0a2b4941aeb2ef1cde58368920c186
+Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)
+Lake version 5.0.0-src+2fcce72 (Lean version 4.27.0-rc1)
+
+In formal/universal:
+$ lake build +HM02Coefficients:olean +PartitionCrank11:olean
+Build completed successfully (10 jobs).
+Exit 0.
+
+$ lake env lean HM02Coefficients.lean
+Exit 0. All 22 declarations and exact axiom lists are in HM02-axioms.txt.
+
+$ lake env lean MockThetaShadowSmoke.lean
+PASS Laurent exponents, rank-parity comparison and unit evaluations: 1085 assertions
+PASS signed lattice coefficients, degree packets, weights and ξ scaling: 8169 assertions
+PASS finite unary mass and eleven-fold character pairings: 250 assertions
+Total: 9504 exact assertions.
+
+From the project root:
+$ python3 evidence/hm02/control.py
+Square-divisibility controls: 1125750 residues, d=1..1500
+d=11 t=11 scale=-11 first=(121, -11) through k=50000
+d=13 t=13 scale=+13 first=(169, 13) through k=50000
+d=121 t=11 scale=-11 first=(121, -11) through k=50000
+d=1331 t=121 scale=+121 first=(14641, 121) through k=50000
+d=143 t=143 scale=-143 first=(20449, -143) through k=50000
+d=11 holomorphic kernel pole: +1 Q^(-121)
+d=13 holomorphic kernel pole: -1 Q^(-169)
+d=121 holomorphic kernel pole: +1 Q^(-121)
+d=1331 holomorphic kernel pole: -1 Q^(-14641)
+d=143 holomorphic kernel pole: +1 Q^(-20449)
+f[0..6]=[1, 1, -2, 3, -3, 3, -5]; first 11 and 13 projected H-plus term: -5 Q^143
+Exact rational Mellin coefficient controls: p=11, p=13, both; w=3, N=286
+
+Analytic adapter dependency build:
+$ timeout 720 lake build +MockCompletion:olean +Mathlib.Data.Nat.Factorization.Root:olean
+Exit 124. The pinned Mathlib cache reported 2962 failed downloads (HTTP 403).
+The dependency build stopped before MockCompletion.olean and ShadowProjection.olean existed.
+
+$ lake env lean HM02Shadow.lean
+Exit 1 at the first import: unknown module prefix 'MockCompletion'.
+The general analytic series reindexing and projected-xi specialization have no
+successful Lean elaboration or axiom report from this run. The classical proofs
+and the successful arithmetic checks are documented separately.
+
+The original patch passed git apply --check on a clean detached worktree at the
+revision above. The build and replay commands above are records of the original run.

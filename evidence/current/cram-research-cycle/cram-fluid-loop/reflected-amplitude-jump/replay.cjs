@@ -1,0 +1,256 @@
+'use strict';
+const assert=require('node:assert/strict');
+'use strict';
+
+
+const mod=(x,m)=>(x%m+m)%m;
+function inverse(x,m) {
+  // All scored experiments are over a power of 11.
+  x=mod(x,m);
+  let u=1n;
+  while(u<11n && x*u%11n!==1n)u++;
+  assert.ok(u<11n);
+  let q=11n;
+  while(q<m){q=q*q; if(q>m)q=m; u=mod(u*(2n-x*u),q);}
+  return u;
+}
+function val(x,p,w){
+  if(x===0n)return w;
+  let k=0;while(k<w&&x%p===0n){k++;x/=p}return k;
+}
+function full([d0,d1,j0,j1]){return [[d0,d1,-d0-d1],[j0,j1,-j0-j1]]}
+function step(state,p){
+  let {x,e,w}=state;
+  const [d,j]=full(x);
+  const rho=d.map(v=>v+10000n*p**BigInt(e));
+  const r=rho.map(v=>val(v,p,w)),s=j.map(v=>val(v,p,w));
+  assert.ok(r.every(v=>v<w));
+  const beta=Math.max(0,...r.map((v,i)=>v-2*s[i]));
+  // Conservative density/momentum error budget, deliberately not the shape chart.
+  const loss=Math.max(0,...r.map(v=>2*v-beta));
+  assert.ok(w>loss);
+  w-=loss;
+  const m=p**BigInt(w), B=p**BigInt(beta), h=inverse(2n,m), h6=inverse(6n,m);
+  const g=rho.map((R,i)=>{
+    const a=p**BigInt(r[i]), J=B*j[i]*j[i];
+    assert.equal(J%a,0n);
+    return mod(J/a*inverse(2n*(R/a),m),m);
+  });
+  x=[0,1,0,1].map((i,k)=>{
+    const l=(i+2)%3,q=(i+1)%3;
+    const z=k<2 ? B*h*(d[i]+j[l]-j[q])+g[l]+g[q]-2n*g[i]
+                : B*(h6*(d[l]-d[q])-h*j[i])+g[l]-g[q];
+    return mod(z,m);
+  });
+  return {x,e:e+beta,w,beta};
+}
+
+
+
+class Factored {
+  constructor(p,cap,target){
+    Object.assign(this,{p,cap,target,t:0,e:0,w:cap,k:cap,a:1n,X:1n,J:0n});
+  }
+  pow(k){return this.p**BigInt(k)}
+  fields(m){
+    const x=mod(this.a*this.X,m), j=mod(this.a*this.J,m);
+    return [mod(2n*x,m),mod(-x,m),0n,j];
+  }
+  plan(){
+    if(this.t===0)return {r:0,initial:true,w1:this.w,k1:this.k};
+    const {p,k,w,X,J,e,a}=this, N=this.pow(k);
+    assert.ok(e+w>=k);
+    const L=this.pow(Math.max(0,k-e));
+    const lambda=L===1n?0n:this.pow(e)*mod(10000n*inverse(a,L),L);
+    const R=mod(lambda-X,N);
+    const r=val(R,p,k);
+    if(r===k)return {r,R,reason:'valuation unresolved'};
+    if(r && J%p===0n)return {r,R,reason:'nonunit momentum at density pole'};
+    const w1=r?Math.min(w,k-r):w;
+    const k1=k;
+    return {r,R,w1,k1,reason:w1<this.target?'target below capacity gate':null};
+  }
+  advance(){
+    const q=this.plan();if(q.reason)return q;
+    const {r,R,w1,k1}=q, {a,X,J}=this;
+    if(q.initial){this.X=inverse(2n,this.pow(this.k));this.J=this.X;this.t++;return {...q,g:0n};}
+    if(r===0){
+      const N=this.pow(this.k), h=inverse(2n,N), F=mod(J*J*inverse(2n*R,N),N);
+      const S=mod(h*(X-J),N);
+      this.X=mod(S+F,N);this.J=mod(S-F,N);this.t++;
+      return {...q,g:mod(a*F,this.pow(w1))};
+    }
+    const M=this.pow(w1), B=this.pow(r), N=this.pow(k1), L=this.pow(k1-r);
+    const F=mod(inverse(2n,L)*B*(X-J)+J*J*inverse(2n*(R/B),L),L);
+    const invF=inverse(F,L);
+    const g=mod(a*J*J*inverse(2n*(R/B),M),M);
+    this.a=mod(a*F,M);this.X=1n;this.J=mod(-1n+B*mod((X-J)*invF,L),N);
+    const newE=this.e+r;
+    this.e=newE;this.w=w1;this.k=k1;this.t++;
+    return {...q,g};
+  }
+}
+function refFlux(q,p,beta,m){
+  const [d,j]=full(q.x), R=10000n*p**BigInt(q.e)+d[1];
+  const r=val(R,p,q.w), factor=p**BigInt(r), num=p**BigInt(beta)*j[1]**2n;
+  assert.equal(num%factor,0n);
+  return mod(num/factor*inverse(2n*(R/factor),m),m);
+}
+
+
+
+const p=11n, pow=n=>p**BigInt(n);
+function conv(a,b,L,m=0n) {
+ const c=Array(L).fill(0n);
+ for(let i=0;i<a.length&&i<L;i++) if(a[i]) for(let j=0;j<b.length&&i+j<L;j++) if(b[j]) c[i+j]+=a[i]*b[j];
+ return m?c.map(z=>mod(z,m)):c;
+}
+function homPhi(a,b) {
+ const L=2*Math.max(a.length,b.length)-1;
+ const aa=conv(a,a,L),ab=conv(a,b,L),bb=conv(b,b,L);
+ return [aa.map((z,i)=>z-ab[i]-bb[i]),aa.map((z,i)=>z-ab[i]+bb[i])];
+}
+const [A,B]=homPhi(...homPhi(...homPhi([0n,1n],[1n])));
+function phaseMap(K) {
+ const M=K-1, L=M+1, ring=pow(M);
+ const a=Array.from({length:L},(_,i)=>mod(i===0?(A[0]/p):(A[i]??0n)*pow(i-1),ring));
+ assert.equal(A[0]%p,0n);
+ const b=Array.from({length:L},(_,i)=>mod((B[i]??0n)*pow(i),ring));
+ const bb=[inverse(b[0],ring)];
+ for(let i=1;i<L;i++) {
+   let x=0n;
+   for(let k=1;k<=i;k++)x+=b[k]*bb[i-k];
+   bb.push(mod(-bb[0]*x,ring));
+ }
+ const f=conv(a,bb,L,ring), ladder=[f];
+ assert.equal(f[0]%p,mod(-inverse(7n,p),p));assert.equal(f[1]%p,1n);
+ function compose(a,b) {
+   let c=Array(L).fill(0n);
+   for(let i=L-1;i>=0;i--){
+      c=conv(c,b,L,ring);c[0]=mod(c[0]+a[i],ring);
+   }
+   for(let i=2;i<L;i++)assert.equal(c[i]%pow(i-1),0n);
+   return c;
+ }
+ for(let t=2n;t<ring;t*=2n)ladder.push(compose(ladder.at(-1),ladder.at(-1)));
+ function get(y,n) {
+   n=mod(n,ring);
+   let i=0;
+   while(n) {
+      if(n&1n){
+         let z=0n;
+         for(let k=L-1;k>=0;k--)z=mod(z*y+ladder[i][k],ring);
+         y=z;
+      }
+      n>>=1n;i++;
+   }
+   return y;
+ }
+ function derivative(y,n) {
+   n=mod(n,ring);let i=0,d=1n;
+   while(n){
+     if(n&1n){
+       let value=0n, deriv=0n;
+       for(let k=L-1;k>=0;k--){deriv=mod(deriv*y+value,ring);value=mod(value*y+ladder[i][k],ring);}
+       y=value;d=mod(d*deriv,ring);
+     }
+     n>>=1n;i++;
+   }
+   return d;
+ }
+ return {get,derivative,ring,coeffSlots:ladder.length*L,coeffDigits:M,levels:ladder.length};
+}
+function next(u,v,M){
+ const D=mod(v-u,M),F=mod((u-1n)*D-1n,M),I=inverse(F,M);
+ return [mod(1n+2n*I,M),mod(2n*v*D*I,M),D,F];
+}
+
+
+function setup(K,maxR){
+  const M=pow(K),clock=phaseMap(K);let u=1n,v=mod(20000n,M),e=0,t=1;
+  while(!(e>=K&&u%p===0n)){
+    const [a,b,d]=next(u,v,M);const r=val(d,p,K);assert.ok(r<K);e+=r;u=a;v=b;t++;
+  }
+  assert.equal(v,0n);
+  const y=u/p;
+  let n=0n;const rows=[];
+  for(let r=1;r<=maxR;r++){
+    const s=pow(r-1);
+    if(r>1){
+      const ar=Array.from({length:11},(_,i)=>n+BigInt(i)*pow(r-2)).filter(i=>clock.get(y,i)%s===0n);
+      assert.equal(ar.length,1);n=ar[0];
+    }
+    const yy=clock.get(y,n); assert.equal(yy%s,0n);
+    rows.push({r,n,s,input:BigInt(t)+3n*n,unit:mod(-yy/s,pow(4))});
+  }
+  return {y,t,e,rows,clock};
+}
+
+const K=16, M=pow(K), m=pow(4), S=setup(K,12);
+const inverses=Array.from({length:Number(m)},(_,i)=>i%11===0?0n:inverse(BigInt(i),m));
+const inv=x=>{let a=inverses[Number(mod(x,m))];assert.notEqual(a,0n);return a};
+const factor=(D,F,r)=>mod(F*inv(2n*(D/pow(r))),m);
+let jb=inv(2n), bootu=1n,bootv=mod(20000n,M);
+for(let t=1;t<S.t;t++){
+ const [a,b,D,F]=next(bootu,bootv,M),r=val(D,p,K);
+ jb=mod(jb*factor(D,F,r),m);[bootu,bootv]=[a,b];
+}
+assert.equal(bootu,p*S.y);assert.equal(bootv,0n);
+function prefSample(offs,stride,period,r,i){
+ let y=S.clock.get(S.y,offs),pref=[1n],counts=[0];
+ for(let n=0;n<period;n++){
+   let u=p*y;
+   for(let j=0;j<i;j++) u=next(u,0n,M)[0];
+   let [,,D,F]=next(u,0n,M);
+   assert.equal(D%pow(r),0n);
+   const included=D%pow(r+1)!==0n;
+   pref.push(included?mod(pref.at(-1)*factor(D,F,r),m):pref.at(-1));
+   counts.push(counts.at(-1)+Number(included));
+   y=S.clock.get(y,stride);
+ }
+ assert.equal(mod(y-S.clock.get(S.y,offs),pow(i>0?3:r+3)),0n);
+ assert.equal(counts.at(-1), i>0?period:period-period/11);
+ return {pref,counts,offs,stride,period,r,i};
+}
+function modPower(a,b){
+ let z=1n;while(b){if(b&1n)z=mod(z*a,m);a=mod(a*a,m);b>>=1n;}return z;
+}
+const tables=[prefSample(0n,1n,1331,0,1),prefSample(0n,1n,1331,0,2),
+ ...S.rows.slice(0,11).map(({n,s,r})=>prefSample(n,s,14641,r,0))];
+function readJ(T){
+ let j=jb, total=0n,e=BigInt(S.e);const details=[];
+ for(const {pref,counts,offs,stride,period,r,i} of tables){
+   const n=T-BigInt(S.t+i)-3n*offs,d=3n*stride;
+   const N=n>0n?(n+d-1n)/d:0n;
+   const q=N/BigInt(period), h=Number(N%BigInt(period));
+   const admitted=q*BigInt(counts.at(-1))+BigInt(counts[h]);
+   const multiplier=mod(modPower(pref.at(-1),q)*pref[h],m);
+   total+=admitted;e+=BigInt(r)*admitted;j=mod(j*multiplier,m);
+   details.push({r,i,admitted,periodProduct:pref.at(-1),mul:multiplier});
+ }
+ assert.equal(total,T-BigInt(S.t));
+ return {j,scale:e,details};
+}
+function readPressure(T){
+ const n=(T-BigInt(S.t))/3n,i=Number((T-BigInt(S.t))%3n);
+ let u=p*S.clock.get(S.y,n);
+ for(let k=0;k<i;k++)u=next(u,0n,M)[0];
+ const [a,,D,F]=next(u,0n,M),r=val(D,p,K);
+ assert.ok(r<=11);
+ const unit=mod(D/pow(r),m), result=readJ(T),g=mod(result.j*inv(2n*unit),m),j1=mod(g*F,m),x1=mod(a*j1,m);
+ return {T,r,unit,g,j1,x1,j:result.j,scale:result.scale,details:result.details};
+}
+const ref=new Factored(p,13,4);ref.advance();
+const checkpoints=new Set([47,55,71,104,257,1556,21521,49999,50000]);
+for(let t=1;t<=50000;t++){
+ const z=ref.advance();assert.ok(!z.reason);
+ if(checkpoints.has(t)){
+  const c=readPressure(BigInt(t));assert.equal(c.r,z.r);assert.equal(c.g,mod(z.g,m));assert.equal(c.scale+BigInt(c.r),BigInt(ref.e));
+  assert.deepEqual([mod(2n*c.x1,m),mod(-c.x1,m),0n,c.j1],ref.fields(m));
+ }
+}
+const targets=[416828n,3798899n,9113582n,301421147n,301421148n,1587574433n,1587574434n];
+const results=targets.map(readPressure);
+assert.deepEqual(results.slice(0,3).map(c=>c.g),[6679n,12853n,108n]);assert.equal(results[3].unit,1139n);assert.equal(results[5].r,11);assert.equal(results[5].unit,8840n);assert.equal(results[5].details.find(z=>z.r===10).admitted,0n);
+const out={bootstrap:{input:S.t,e:S.e,j:jb,y:S.y},tableSamples:tables.reduce((n,t)=>n+t.period,0),checkpoints:[...checkpoints],results};
+console.log(JSON.stringify(out,(_,v)=>typeof v==='bigint'?v.toString():v,2));

@@ -1,0 +1,37 @@
+KElimination.ExactObservation.recoverable_iff.{u, v, w} {X : Type u} {R : Type v} {Y : Type w} (observe : X → R)
+  (query : X → Y) :
+  (∃ answer, ∀ (x : X), answer (KElimination.ExactObservation.reading observe x) = query x) ↔
+    KElimination.ExactObservation.FiberConstant observe query
+KElimination.ExactObservation.refined_observation_suffices.{u, v, w, z} {X : Type u} {R : Type v} {S : Type z}
+  {Y : Type w} (observe : X → R) (finer : X → S) (forget : S → R) (query : X → Y)
+  (hsource : ∀ (x : X), forget (finer x) = observe x)
+  (hquery : KElimination.ExactObservation.FiberConstant observe query) :
+  KElimination.ExactObservation.FiberConstant finer query
+KElimination.ExactObservation.collision_obstructs_query.{u, v, w} {X : Type u} {R : Type v} {Y : Type w}
+  (observe : X → R) (query : X → Y) (x y : X) (hobs : observe x = observe y) (hdiff : query x ≠ query y) :
+  ¬KElimination.ExactObservation.FiberConstant observe query
+KElimination.ProfiniteObservations.combined_target_recoverable_iff (M b : Nat) (anchors : List Nat) (r : Int)
+  (hb : 0 < b) (hpos : ∀ (a : Nat), a ∈ anchors → 0 < a) :
+  (∃ answer,
+      ∀ (k : Int),
+        answer
+            (KElimination.ExactObservation.reading (KElimination.ProfiniteObservations.anchorObservation M anchors r)
+              k) =
+          KElimination.ProfiniteObservations.affineTarget M b r k) ↔
+    KElimination.ProfiniteObservations.reducedTargetPeriod M b ∣ KElimination.CoupledAnchors.resolution M anchors
+TheoryF01.no_primary_decoder :
+  ¬∃ answer, ∀ (x : Int), answer (KElimination.ExactObservation.reading TheoryF01.primary x) = TheoryF01.target x
+TheoryF01.project_exact (x : Int) : TheoryF01.project (TheoryF01.observation x) = TheoryF01.target x
+TheoryF01.sister_decoder :
+  ∃ answer, ∀ (x : Int), answer (KElimination.ExactObservation.reading TheoryF01.observation x) = TheoryF01.target x
+'KElimination.ExactObservation.recoverable_iff' depends on axioms: [Classical.choice]
+'KElimination.ExactObservation.refined_observation_suffices' does not depend on any axioms
+'KElimination.ExactObservation.collision_obstructs_query' does not depend on any axioms
+'KElimination.ProfiniteObservations.combined_target_recoverable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TheoryF01.primary_alias' does not depend on any axioms
+'TheoryF01.no_primary_decoder' depends on axioms: [propext, Classical.choice]
+'TheoryF01.project_exact' depends on axioms: [propext, Quot.sound]
+'TheoryF01.sister_decoder' depends on axioms: [propext, Quot.sound]
+'TheoryF01.sister_fiber_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
