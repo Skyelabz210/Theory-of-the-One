@@ -1,4 +1,5 @@
 """Replay the actual Lean transduction readout and its Arb endpoint on bound reference events."""
+import argparse
 import json
 import subprocess
 from dataclasses import InitVar, dataclass, field
@@ -136,13 +137,13 @@ def observe_and_check():
     return rows[:3], controls
 
 
-def endpoint_report(phases, controls):
-    require(INPUT_DEGREE == 4267, "changed coefficient prefix")
-    period, modes = finite_period()
+def endpoint_report(phases, controls, degree=INPUT_DEGREE):
+    require(degree in (145, 1617, 4267), "no certified tail for this degree")
+    period, modes = finite_period(degree)
     scale = (1+i)*arb(6).sqrt()
     c34, c10 = scale*phase(-1, 24*34), scale*phase(-1, 24*10)
     finite_center, _ = rounded_disk(period/c34)
-    truncation = Fraction(4, 5)
+    truncation = Fraction(981, 1000) if degree == 145 else Fraction(4, 5)
     radius = truncation + 3*STEP
     require(radius < 1, "tolerance unmet")
     output = []
@@ -162,15 +163,18 @@ def endpoint_report(phases, controls):
                 "terminating reference outside disk")
         output.append(dict(source=x, exponent34=p34, exponent10=p10,
                            center_numerators=coords))
-    return dict(degree=INPUT_DEGREE, inclusive_readings=INPUT_DEGREE+1,
+    return dict(degree=degree, inclusive_readings=degree+1,
                           modes=modes, radius=str(radius), center_denominator=GRID,
                           truncation=str(truncation), each_rounding=str(STEP),
                           sources=output, controls=controls)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--degree", choices=(4267, 1617, 145), type=int, default=INPUT_DEGREE)
+    degree = parser.parse_args().degree
     rows, controls = observe_and_check()
-    report = endpoint_report([(p34, p10) for _, p34, p10 in rows], controls)
+    report = endpoint_report([(p34, p10) for _, p34, p10 in rows], controls, degree)
     for row, (q, _, _) in zip(report["sources"], rows, strict=True):
         row["q17"] = q
     print(json.dumps(report, indent=2))

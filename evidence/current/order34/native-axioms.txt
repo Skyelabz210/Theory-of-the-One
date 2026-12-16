@@ -1,0 +1,51 @@
+KElimination.Order34Readout.star_signed (X : ℤ) :
+  KElimination.Order34Readout.starClass (X % 30030) (X % 60061) = X / 30030 % 60061
+'KElimination.Order34Readout.star_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.Order34Readout.q17_signed (X : ℤ) :
+  KElimination.Order34Readout.q17 (X % 30030) (X % 60061) = X / 30030 % 17
+'KElimination.Order34Readout.q17_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.Order34Readout.phases_signed (X : ℤ) :
+  KElimination.Order34Readout.phase34 (X % 30030) (X % 60061) = X % 34 ∧
+    KElimination.Order34Readout.phase10 (X % 30030) = X % 10
+'KElimination.Order34Readout.phases_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.Order34Readout.mixed_signed (X : ℤ) :
+  KElimination.Order34Readout.mixed (X % 30030) (X % 60061) (X % 4) =
+    List.map (fun b => X % ↑b) KElimination.Order34Readout.mixedTargets
+'KElimination.Order34Readout.mixed_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.Order34Native.shell_signed {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes} {s : ℤ}
+  (h : MockThetaAnalytic.Order34Native.SameSource X v s) : MockThetaAnalytic.Order34Native.shell v = X % 30030
+'MockThetaAnalytic.Order34Native.shell_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.Order34Native.readout_eq_oracle {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes}
+  {s : ℤ} (h : MockThetaAnalytic.Order34Native.SameSource X v s) :
+  KElimination.Order34Readout.phase34 (MockThetaAnalytic.Order34Native.shell v) s =
+      MockThetaAnalytic.Order34Source.exponent34 (MockThetaAnalytic.Order34Source.observe X) ∧
+    KElimination.Order34Readout.phase10 (MockThetaAnalytic.Order34Native.shell v) =
+      MockThetaAnalytic.Order34Source.exponent10 (MockThetaAnalytic.Order34Source.observe X)
+'MockThetaAnalytic.Order34Native.readout_eq_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.Order34Native.packet10_signed (N : ℕ) (X : ℤ) :
+  MockThetaAnalytic.Order34Native.packet10 N (X % 10) =
+    MockThetaAnalytic.Order34Source.translatedPacketValue (MockThetaAnalytic.integerNome (1 / 10)) N 30030
+      MockThetaAnalytic.Order34Source.exponent10 (MockThetaAnalytic.Order34Source.observe X)
+'MockThetaAnalytic.Order34Native.packet10_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.Order34Native.endpoint_eq {D : ℕ} (reading : MockThetaAnalytic.ShadowReadings.Prefix D) {X : ℤ}
+  {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes} {s : ℤ}
+  (h : MockThetaAnalytic.Order34Native.SameSource X v s) (N10 : ℕ) :
+  MockThetaAnalytic.Order34Native.endpoint reading v s N10 =
+    MockThetaAnalytic.ShadowPeriod.recoveredTranslatedBoundary34 reading (MockThetaAnalytic.Order34Source.observe X) N10
+'MockThetaAnalytic.Order34Native.endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.Order34Native.translated_tail {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes}
+  {s : ℤ} (h : MockThetaAnalytic.Order34Native.SameSource X v s) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+  ‖MockThetaAnalytic.Order34Native.endpoint
+          (MockThetaAnalytic.ShadowReadings.observe 4267 KElimination.MockTheta.mockCoeff) v s N10 -
+        MockThetaAnalytic.Order34Source.translatedPacketValue (MockThetaAnalytic.integerNome (1 / 34)) N34 510510
+          MockThetaAnalytic.Order34Source.exponent34 (MockThetaAnalytic.Order34Source.observe X)‖ <
+    4 / 5
+'MockThetaAnalytic.Order34Native.translated_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+MockThetaAnalytic.Order34Native.translated_tail_1617 {X : ℤ} {v : KElimination.ProfiniteObservations.SafeBasisCRT.Lanes}
+  {s : ℤ} (h : MockThetaAnalytic.Order34Native.SameSource X v s) (N34 N10 : ℕ) (h34 : 17 ≤ N34) (h10 : 5 ≤ N10) :
+  ‖MockThetaAnalytic.Order34Native.endpoint
+          (MockThetaAnalytic.ShadowReadings.observe 1617 KElimination.MockTheta.mockCoeff) v s N10 -
+        MockThetaAnalytic.Order34Source.translatedPacketValue (MockThetaAnalytic.integerNome (1 / 34)) N34 510510
+          MockThetaAnalytic.Order34Source.exponent34 (MockThetaAnalytic.Order34Source.observe X)‖ <
+    4 / 5
+'MockThetaAnalytic.Order34Native.translated_tail_1617' depends on axioms: [propext, Classical.choice, Quot.sound]

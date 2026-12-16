@@ -444,4 +444,278 @@ theorem watson_rootMultiplicity_at_neg_one {p k : ℕ} [Fact p.Prime] (hp : 3 < 
     exact watson_rootMultiplicity_at_neg_one_of_even (hprime.odd_of_ne_two (by omega)) hk he
   simpa only [ho, true_and] using watson_rootMultiplicity_at_neg_one_of_odd hp ho
 
+/-! ### The cubic Taylor coefficient at −1 for odd half-periods -/
+
+private theorem third_derivative_mul_at_neg_one (P Q : R[X]) :
+    (P*Q).derivative.derivative.derivative.eval (-1) =
+      P.derivative.derivative.derivative.eval (-1)*Q.eval (-1) +
+      3*P.derivative.derivative.eval (-1)*Q.derivative.eval (-1) +
+      3*P.derivative.eval (-1)*Q.derivative.derivative.eval (-1) +
+      P.eval (-1)*Q.derivative.derivative.derivative.eval (-1) := by
+  simp only [derivative_mul, derivative_add, eval_add, eval_mul]
+  ring
+
+private theorem third_derivative_neg_X_pow_at_neg_one (m : ℕ) :
+    ((-X : R[X])^m).derivative.derivative.derivative.eval (-1) = -((m:R)*(m-1)*(m-2)) := by
+  rcases m with _ | _ | _ | m
+  · simp
+  · simp
+  · simp [derivative_pow, derivative_mul]
+  · simp [derivative_pow, derivative_mul]
+    ring_nf
+
+private theorem watsonDen_two_at_neg_one (n : ℕ) :
+    (watsonDen (X : R[X]) 2 n).eval (-1) = (2:R)^n ∧
+      2*(watsonDen (X : R[X]) 2 n).derivative.eval (-1) = -(2:R)^n*n*(n+1) := by
+  induction n with
+  | zero => simp [watsonDen]
+  | succ n ih =>
+    have he : Even (2*n+2) := ⟨n+1, by omega⟩
+    have ho : Odd (2*n+2-1) := ⟨n, by omega⟩
+    have hden : watsonDen (X : R[X]) 2 (n+1) = watsonDen X 2 n * (1+X^(2*n+2)) := by
+      simp only [watsonDen, prod_range_succ]
+    have hf : (1+X^(2*n+2) : R[X]).eval (-1) = 2 := by norm_num [he.neg_one_pow]
+    have hf' : (1+X^(2*n+2) : R[X]).derivative.eval (-1) = -(2*(n:R)+2) := by
+      rw [derivative_add, derivative_one, zero_add, derivative_X_pow, eval_mul, eval_C,
+        eval_pow, eval_X, ho.neg_one_pow]
+      push_cast
+      ring
+    rw [hden, derivative_mul, eval_add, eval_mul, eval_mul, eval_mul, hf, hf', ih.1]
+    refine ⟨by rw [pow_succ], ?_⟩
+    push_cast
+    linear_combination 2*ih.2
+
+private theorem uPartial_third_derivative_at_neg_one {k : ℕ} (hk : 3 ≤ k) :
+    (uPartial k (X : R[X])).derivative.derivative.derivative.eval (-1) = 108 := by
+  have hp (n : ℕ) : (uProduct (X : R[X]) (n+3)).eval (-1) = 0 ∧
+      (uProduct (X : R[X]) (n+3)).derivative.eval (-1) = 0 ∧
+      (uProduct (X : R[X]) (n+3)).derivative.derivative.eval (-1) = 0 ∧
+      (uProduct (X : R[X]) (n+3)).derivative.derivative.derivative.eval (-1) = 0 := by
+    induction n with
+    | zero => norm_num [uProduct, derivative_pow, derivative_mul]
+    | succ n ih =>
+      rw [show n.succ+3=n+3+1 by omega, uProduct]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · simp [ih.1]
+      · simp [ih.1, ih.2.1]
+      · simp [ih.1, ih.2.1, ih.2.2.1]
+      · rw [third_derivative_mul_at_neg_one]
+        simp [ih.1, ih.2.1, ih.2.2.1, ih.2.2.2]
+  obtain ⟨n, rfl⟩ : ∃ n, k = n+3 := ⟨k-3, by omega⟩
+  induction n with
+  | zero => norm_num [uPartial, uPolynomial, sumBelow, uProduct, derivative_pow, derivative_mul]
+  | succ n ih =>
+    change ((uPartial (n+3) X + uProduct X (n+3)*X^(n+4)) : R[X]).derivative.derivative.derivative.eval (-1) = 108
+    rw [derivative_add, derivative_add, derivative_add, eval_add, third_derivative_mul_at_neg_one,
+      ih (by omega), (hp n).1, (hp n).2.1, (hp n).2.2.1, (hp n).2.2.2]
+    ring
+
+private theorem oddLinearDifference_third_at_neg_one (n : ℕ) :
+    (oddLinearDifference R n).derivative.derivative.derivative.eval (-1) =
+      -18*(2:R)^n*n*(n+1) - 216*(2:R)^n + 2*(n:R)^6 + 6*(n:R)^5 + 12*(n:R)^4 +
+        32*(n:R)^3 + 82*(n:R)^2 + 166*n + 216 := by
+  induction n with
+  | zero => simp [oddLinearDifference, watsonClearedNumerator, watsonDen]
+  | succ n ih =>
+    obtain ⟨g0, g1, g2⟩ := oddLinearDifference_at_neg_one (R := R) n
+    have he : Even (2*n+2) := ⟨n+1, by omega⟩
+    have ho : Odd (2*n+2-1) := ⟨n, by omega⟩
+    have hf : (1+X^(2*n+2) : R[X]).eval (-1) = 2 := by norm_num [he.neg_one_pow]
+    have hf' : (1+X^(2*n+2) : R[X]).derivative.eval (-1) = -(2*(n:R)+2) := by
+      rw [derivative_add, derivative_one, zero_add, derivative_X_pow, eval_mul, eval_C,
+        eval_pow, eval_X, ho.neg_one_pow]
+      push_cast
+      ring
+    have hf'' : (1+X^(2*n+2) : R[X]).derivative.derivative.eval (-1) =
+        (2*(n:R)+2)*(2*(n:R)+1) := by
+      rw [derivative_add, derivative_one, zero_add, ← he.neg_pow (X : R[X]),
+        second_derivative_neg_X_pow_at_neg_one]
+      push_cast
+      ring
+    have hf''' : (1+X^(2*n+2) : R[X]).derivative.derivative.derivative.eval (-1) =
+        -((2*(n:R)+2)*(2*(n:R)+1)*(2*n)) := by
+      rw [derivative_add, derivative_add, derivative_add, derivative_one, derivative_zero,
+        derivative_zero, zero_add, ← he.neg_pow (X : R[X]), third_derivative_neg_X_pow_at_neg_one]
+      push_cast
+      ring
+    have hn' : ((-X : R[X])^(n^2)).derivative.eval (-1) = -(n:R)^2 := by
+      simp [derivative_pow]
+    have hn'' : ((-X : R[X])^(n^2)).derivative.derivative.eval (-1) =
+        (n:R)^2*((n:R)^2-1) := by
+      rw [second_derivative_neg_X_pow_at_neg_one, Nat.cast_pow]
+    have hn''' : ((-X : R[X])^(n^2)).derivative.derivative.derivative.eval (-1) =
+        -((n:R)^2*((n:R)^2-1)*((n:R)^2-2)) := by
+      rw [third_derivative_neg_X_pow_at_neg_one, Nat.cast_pow]
+    rw [oddLinearDifference_succ, derivative_sub, derivative_sub, derivative_sub, eval_sub,
+      third_derivative_mul_at_neg_one, hf, hf', hf'', hf''']
+    simp only [derivative_add, eval_add, ih, g0, g1, g2, hn', hn'', hn''',
+      eval_pow, eval_neg, eval_X, neg_neg, one_pow]
+    simp [pow_succ (2:R) n]
+    ring
+
+/-- For odd k ≥ 3 the third formal derivative at −1, in any coefficient ring.
+Equivalently the cubic Taylor coefficient is k(k⁵+3k⁴+6k³+16k²+41k+83)/3. -/
+theorem watson_third_derivative_at_neg_one {k : ℕ} (hk : Odd k) (hk3 : 3 ≤ k) :
+    (watsonCongruenceDifference k (X : R[X])).derivative.derivative.derivative.eval (-1) =
+      2*(k:R)*((k:R)^5+3*(k:R)^4+6*(k:R)^3+16*(k:R)^2+41*k+83) := by
+  have hD := watsonDen_two_at_neg_one (R := R) k
+  have hu := uPartial_at_neg_one_first_order (R := R) hk.pos
+  have hu2 := uPartial_second_derivative_at_neg_one (R := R) hk3
+  have hu3 := uPartial_third_derivative_at_neg_one (R := R) hk3
+  rw [watson_odd_difference_eq hk, derivative_add, derivative_add, derivative_add, eval_add,
+    third_derivative_mul_at_neg_one, oddLinearDifference_third_at_neg_one]
+  simp [hu.1, hu.2, hu2, hu3, hD.1]
+  linear_combination (-18:R) * hD.2
+
+/-! ### The quartic Taylor coefficient at −1 for odd half-periods -/
+
+private theorem fourth_derivative_mul_at_neg_one (P Q : R[X]) :
+    (P*Q).derivative.derivative.derivative.derivative.eval (-1) =
+      P.derivative.derivative.derivative.derivative.eval (-1)*Q.eval (-1) +
+      4*P.derivative.derivative.derivative.eval (-1)*Q.derivative.eval (-1) +
+      6*P.derivative.derivative.eval (-1)*Q.derivative.derivative.eval (-1) +
+      4*P.derivative.eval (-1)*Q.derivative.derivative.derivative.eval (-1) +
+      P.eval (-1)*Q.derivative.derivative.derivative.derivative.eval (-1) := by
+  simp only [derivative_mul, derivative_add, eval_add, eval_mul]
+  ring
+
+private theorem fourth_derivative_neg_X_pow_at_neg_one (m : ℕ) :
+    ((-X : R[X])^m).derivative.derivative.derivative.derivative.eval (-1) =
+      (m:R)*(m-1)*(m-2)*(m-3) := by
+  rcases m with _ | _ | _ | _ | m
+  · simp
+  · simp
+  · simp [derivative_pow, derivative_mul]
+  · simp [derivative_pow, derivative_mul]
+  · simp [derivative_pow, derivative_mul]
+    ring_nf
+
+private theorem watsonDen_two_second_at_neg_one (n : ℕ) :
+    12*(watsonDen (X : R[X]) 2 n).derivative.derivative.eval (-1) =
+      (2:R)^n*(3*(n:R)^2*(n+1)^2 + 4*((n:R)-1)*n*(n+1)) := by
+  induction n with
+  | zero => simp [watsonDen]
+  | succ n ih =>
+    have h := watsonDen_two_at_neg_one (R := R) n
+    have he : Even (2*n+2) := ⟨n+1, by omega⟩
+    have ho : Odd (2*n+2-1) := ⟨n, by omega⟩
+    have hden : watsonDen (X : R[X]) 2 (n+1) = watsonDen X 2 n * (1+X^(2*n+2)) := by
+      simp only [watsonDen, prod_range_succ]
+    have hf : (1+X^(2*n+2) : R[X]).eval (-1) = 2 := by norm_num [he.neg_one_pow]
+    have hf' : (1+X^(2*n+2) : R[X]).derivative.eval (-1) = -(2*(n:R)+2) := by
+      rw [derivative_add, derivative_one, zero_add, derivative_X_pow, eval_mul, eval_C,
+        eval_pow, eval_X, ho.neg_one_pow]
+      push_cast
+      ring
+    have hf'' : (1+X^(2*n+2) : R[X]).derivative.derivative.eval (-1) =
+        (2*(n:R)+2)*(2*(n:R)+1) := by
+      rw [derivative_add, derivative_one, zero_add, ← he.neg_pow (X : R[X]),
+        second_derivative_neg_X_pow_at_neg_one]
+      push_cast
+      ring
+    rw [hden, second_derivative_mul_at_neg_one, hf, hf', hf'', h.1]
+    push_cast
+    linear_combination 2*ih - 12*(2*(n:R)+2)*h.2
+
+private theorem uPartial_fourth_derivative_at_neg_one {k : ℕ} (hk : 5 ≤ k) :
+    (uPartial k (X : R[X])).derivative.derivative.derivative.derivative.eval (-1) = -3624 := by
+  have hp (n : ℕ) : (uProduct (X : R[X]) (n+5)).eval (-1) = 0 ∧
+      (uProduct (X : R[X]) (n+5)).derivative.eval (-1) = 0 ∧
+      (uProduct (X : R[X]) (n+5)).derivative.derivative.eval (-1) = 0 ∧
+      (uProduct (X : R[X]) (n+5)).derivative.derivative.derivative.eval (-1) = 0 ∧
+      (uProduct (X : R[X]) (n+5)).derivative.derivative.derivative.derivative.eval (-1) = 0 := by
+    induction n with
+    | zero => norm_num [uProduct, derivative_pow, derivative_mul]
+    | succ n ih =>
+      rw [show n.succ+5=n+5+1 by omega, uProduct]
+      obtain ⟨i0, i1, i2, i3, i4⟩ := ih
+      refine ⟨?_, ?_, ?_, ?_, ?_⟩
+      · simp [i0]
+      · simp [i0, i1]
+      · simp [i0, i1, i2]
+      · rw [third_derivative_mul_at_neg_one]
+        simp [i0, i1, i2, i3]
+      · rw [fourth_derivative_mul_at_neg_one]
+        simp [i0, i1, i2, i3, i4]
+  obtain ⟨n, rfl⟩ : ∃ n, k = n+5 := ⟨k-5, by omega⟩
+  induction n with
+  | zero => norm_num [uPartial, uPolynomial, sumBelow, uProduct, derivative_pow, derivative_mul]
+  | succ n ih =>
+    change ((uPartial (n+5) X + uProduct X (n+5)*X^(n+6)) : R[X]).derivative.derivative.derivative.derivative.eval (-1) = -3624
+    obtain ⟨i0, i1, i2, i3, i4⟩ := hp n
+    rw [derivative_add, derivative_add, derivative_add, derivative_add, eval_add,
+      fourth_derivative_mul_at_neg_one, ih (by omega), i0, i1, i2, i3, i4]
+    ring
+
+private theorem oddLinearDifference_fourth_at_neg_one (n : ℕ) :
+    (oddLinearDifference R n).derivative.derivative.derivative.derivative.eval (-1) =
+      (2:R)^n*(18*(n:R)^4 + 60*(n:R)^3 + 450*(n:R)^2 + 408*n + 7248) -
+        (2*(n:R)^8 + 8*(n:R)^7 + 20*(n:R)^6 + 68*(n:R)^5 + 254*(n:R)^4 +
+          860*(n:R)^3 + 2472*(n:R)^2 + 5436*n + 7248) := by
+  induction n with
+  | zero => simp [oddLinearDifference, watsonClearedNumerator, watsonDen]
+  | succ n ih =>
+    obtain ⟨g0, g1, g2⟩ := oddLinearDifference_at_neg_one (R := R) n
+    have g3 := oddLinearDifference_third_at_neg_one (R := R) n
+    have he : Even (2*n+2) := ⟨n+1, by omega⟩
+    have ho : Odd (2*n+2-1) := ⟨n, by omega⟩
+    have hf : (1+X^(2*n+2) : R[X]).eval (-1) = 2 := by norm_num [he.neg_one_pow]
+    have hf' : (1+X^(2*n+2) : R[X]).derivative.eval (-1) = -(2*(n:R)+2) := by
+      rw [derivative_add, derivative_one, zero_add, derivative_X_pow, eval_mul, eval_C,
+        eval_pow, eval_X, ho.neg_one_pow]
+      push_cast
+      ring
+    have hf'' : (1+X^(2*n+2) : R[X]).derivative.derivative.eval (-1) =
+        (2*(n:R)+2)*(2*(n:R)+1) := by
+      rw [derivative_add, derivative_one, zero_add, ← he.neg_pow (X : R[X]),
+        second_derivative_neg_X_pow_at_neg_one]
+      push_cast
+      ring
+    have hf''' : (1+X^(2*n+2) : R[X]).derivative.derivative.derivative.eval (-1) =
+        -((2*(n:R)+2)*(2*(n:R)+1)*(2*n)) := by
+      rw [derivative_add, derivative_add, derivative_add, derivative_one, derivative_zero,
+        derivative_zero, zero_add, ← he.neg_pow (X : R[X]), third_derivative_neg_X_pow_at_neg_one]
+      push_cast
+      ring
+    have hf'''' : (1+X^(2*n+2) : R[X]).derivative.derivative.derivative.derivative.eval (-1) =
+        (2*(n:R)+2)*(2*(n:R)+1)*(2*n)*(2*n-1) := by
+      rw [derivative_add, derivative_add, derivative_add, derivative_add, derivative_one,
+        derivative_zero, derivative_zero, derivative_zero, zero_add, ← he.neg_pow (X : R[X]),
+        fourth_derivative_neg_X_pow_at_neg_one]
+      push_cast
+      ring
+    have hn' : ((-X : R[X])^(n^2)).derivative.eval (-1) = -(n:R)^2 := by
+      simp [derivative_pow]
+    have hn'' : ((-X : R[X])^(n^2)).derivative.derivative.eval (-1) =
+        (n:R)^2*((n:R)^2-1) := by
+      rw [second_derivative_neg_X_pow_at_neg_one, Nat.cast_pow]
+    have hn''' : ((-X : R[X])^(n^2)).derivative.derivative.derivative.eval (-1) =
+        -((n:R)^2*((n:R)^2-1)*((n:R)^2-2)) := by
+      rw [third_derivative_neg_X_pow_at_neg_one, Nat.cast_pow]
+    have hn'''' : ((-X : R[X])^(n^2)).derivative.derivative.derivative.derivative.eval (-1) =
+        (n:R)^2*((n:R)^2-1)*((n:R)^2-2)*((n:R)^2-3) := by
+      rw [fourth_derivative_neg_X_pow_at_neg_one, Nat.cast_pow]
+    rw [oddLinearDifference_succ, derivative_sub, derivative_sub, derivative_sub, derivative_sub,
+      eval_sub, fourth_derivative_mul_at_neg_one, hf, hf', hf'', hf''', hf'''']
+    simp only [derivative_add, eval_add, ih, g0, g1, g2, g3, hn', hn'', hn''', hn'''',
+      eval_pow, eval_neg, eval_X, neg_neg, one_pow]
+    simp [pow_succ (2:R) n]
+    ring
+
+/-- For odd k ≥ 5 the fourth formal derivative at −1, in any coefficient ring. Equivalently
+the quartic Taylor coefficient is −k(k⁷+4k⁶+10k⁵+34k⁴+127k³+430k²+1236k+2718)/12. -/
+theorem watson_fourth_derivative_at_neg_one {k : ℕ} (hk : Odd k) (hk5 : 5 ≤ k) :
+    (watsonCongruenceDifference k (X : R[X])).derivative.derivative.derivative.derivative.eval (-1) =
+      -2*(k:R)*((k:R)^7+4*(k:R)^6+10*(k:R)^5+34*(k:R)^4+127*(k:R)^3+430*(k:R)^2+1236*k+2718) := by
+  have hD := watsonDen_two_at_neg_one (R := R) k
+  have hD2 := watsonDen_two_second_at_neg_one (R := R) k
+  have hu := uPartial_at_neg_one_first_order (R := R) hk.pos
+  have hu2 := uPartial_second_derivative_at_neg_one (R := R) (by omega : 3 ≤ k)
+  have hu3 := uPartial_third_derivative_at_neg_one (R := R) (by omega : 3 ≤ k)
+  have hu4 := uPartial_fourth_derivative_at_neg_one (R := R) hk5
+  rw [watson_odd_difference_eq hk, derivative_add, derivative_add, derivative_add, derivative_add,
+    eval_add, fourth_derivative_mul_at_neg_one, oddLinearDifference_fourth_at_neg_one]
+  simp [hu.1, hu.2, hu2, hu3, hu4, hD.1]
+  linear_combination (-6:R) * hD2 + (432:R) * hD.2
+
 end MockThetaAnalytic

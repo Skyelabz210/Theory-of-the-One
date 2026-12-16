@@ -5,10 +5,11 @@
   "fresh_temporary_build": true,
   "project_olean_reused": false,
   "imports": "Pinned Lean bundled Std; no Mathlib dependency",
-  "theorem_declarations": 367,
+  "theorem_declarations": 406,
   "module_theorem_counts": {
     "ExactObservation": 9,
     "UniversalLift": 15,
+    "DresdenLifts": 7,
     "RingReadout": 16,
     "IntegerSpecialization": 28,
     "CostedReadout": 7,
@@ -19,6 +20,7 @@
     "StarLift": 13,
     "ResidueSeries": 29,
     "ProfiniteObservations": 21,
+    "WindingEngine": 8,
     "CoefficientObservations": 4,
     "MockTheta": 24,
     "MockThetaPhi": 11,
@@ -33,6 +35,10 @@
     "CrankCharacter11": 10,
     "MockThetaShadow": 18,
     "QuantumRadial": 20,
+    "CrankParitySectors": 10,
+    "CrankParitySummation": 2,
+    "CrankParityProduct": 5,
+    "CrankShadowRecurrence": 7,
     "UniversalKElimination": 0
   },
   "reused_observation_theorems": 9,
@@ -174,6 +180,66 @@
         {
           "name": "KElimination.UniversalLift.direct_target_query",
           "axioms": []
+        }
+      ]
+    },
+    {
+      "file": "DresdenLifts.lean",
+      "sha256": "11601809a76d1337480ce6a5bcd4afd28ad44122b8f8b7350800b090c32056ec",
+      "theorem_count": 7,
+      "theorems": [
+        {
+          "name": "KElimination.DresdenLifts.gap_correct",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.carrier_correct",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f25_eb_ben",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f26_caban_etznab",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f27_ik_akbal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.f28_manik_lamat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.DresdenLifts.transcribed_pairs",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
         }
       ]
     },
@@ -1289,6 +1355,74 @@
             "propext",
             "Classical.choice",
             "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "WindingEngine.lean",
+      "sha256": "c61e7092fbed5be8393e8a53f94dc53053435087bc21f49645e38d21d33bccd0",
+      "theorem_count": 8,
+      "theorems": [
+        {
+          "name": "KElimination.WindingEngine.star_inverse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.star_winding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.transduction_lane_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.transduction_signature_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.transduction_from_sister",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.scaled_sister_resolution",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.selected_target_accessible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.WindingEngine.phase_lock_updates_iff",
+          "axioms": [
+            "propext"
           ]
         }
       ]
@@ -2775,8 +2909,219 @@
       ]
     },
     {
+      "file": "CrankParitySectors.lean",
+      "sha256": "3016b268b36c22734e857be67aa12317af08d4e3cdd34b77f2666e9c0fc4879b",
+      "theorem_count": 10,
+      "theorems": [
+        {
+          "name": "KElimination.CrankParitySectors.sector_base",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.sector_step",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.sector_divide",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.zero_base",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.clean_step",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.zero_step",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.ordinary_eq_sectors",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.corrected_one",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.ordinary_at_cap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySectors.clean_base",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "CrankParitySummation.lean",
+      "sha256": "cb97061513c85db464f56373f4c912f220fba749f5937a83c38b37c25c8218eb",
+      "theorem_count": 2,
+      "theorems": [
+        {
+          "name": "KElimination.CrankParitySummation.finite_remainder",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParitySummation.finite_product",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "CrankParityProduct.lean",
+      "sha256": "c5d795fd26847be0c6310089f7f110768919d9144f80fd7071c1469d0e96f94e",
+      "theorem_count": 5,
+      "theorems": [
+        {
+          "name": "KElimination.CrankParityProduct.ev_shift",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParityProduct.corrected_euler",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParityProduct.corrected_eta_quotient",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParityProduct.corrected_eq_crankEuler",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankParityProduct.ordinary_parity_product",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "CrankShadowRecurrence.lean",
+      "sha256": "7ba4eb27c7c6c99851370bd7bd8d9c2ca033c5aa5e30dac875f0540c2478de8f",
+      "theorem_count": 7,
+      "theorems": [
+        {
+          "name": "KElimination.CrankShadowRecurrence.kernel_prior",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankShadowRecurrence.weighted_recurrence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankShadowRecurrence.prefix_iff_recurrence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankShadowRecurrence.lam_eq_multiples",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankShadowRecurrence.kernel_eq_divisorAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankShadowRecurrence.unary_prefix_iff_divisor_recurrence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "KElimination.CrankShadowRecurrence.all_shadow_iff_divisor_recurrence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
       "file": "UniversalKElimination.lean",
-      "sha256": "76a59fe7603fd21dbe388991c549a603d5aa3ecffb917d66ffd515e54144d5be",
+      "sha256": "4e641e1012171605e3509c8ce82e7c0f6b7ea2cd35a836a8e977ab4aaa203771",
       "theorem_count": 0,
       "theorems": []
     }

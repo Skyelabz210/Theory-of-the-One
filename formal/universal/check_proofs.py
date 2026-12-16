@@ -15,12 +15,13 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ["ExactObservation", "UniversalLift", "RingReadout",
+MODULES = ["ExactObservation", "UniversalLift", "DresdenLifts", "RingReadout",
            "IntegerSpecialization", "CostedReadout", "ReferenceChange",
            "CoupledAnchors", "ResidueAlgorithms", "ResiduePrimitives", "StarLift",
            "ResidueSeries", "ProfiniteObservations", "WindingEngine", "CoefficientObservations", "MockTheta", "MockThetaPhi",
            "MockThetaPsi", "MockThetaChi", "FifthOrderSeries", "MockThetaFifthZero", "MockThetaFifthOne", "MockThetaSeventh",
-           "PartitionCrank11", "CrankShadow11", "CrankCharacter11", "MockThetaShadow", "QuantumRadial", "UniversalKElimination"]
+           "PartitionCrank11", "CrankShadow11", "CrankCharacter11", "MockThetaShadow", "QuantumRadial", "Stirling",
+           "CrankParitySectors", "CrankParitySummation", "CrankParityProduct", "CrankShadowRecurrence", "UniversalKElimination"]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 

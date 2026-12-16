@@ -26,3 +26,6 @@ import checks.Order34Native
 
 #check MockThetaAnalytic.Order34Native.translated_tail
 #print axioms MockThetaAnalytic.Order34Native.translated_tail
+
+#check MockThetaAnalytic.Order34Native.translated_tail_1617
+#print axioms MockThetaAnalytic.Order34Native.translated_tail_1617

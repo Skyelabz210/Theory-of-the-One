@@ -1,10 +1,11 @@
 # Mock theta coefficients, unary shadow, and partition crank execution receipts
 
-The 20 November 2026 audit compiled **367 theorem declarations** with
+The Dresden lift integration audit compiled **382 theorem declarations** with
 `leanprover/lean4:v4.27.0-rc1` and its bundled standard library. Of those
 declarations, 46 have empty axiom lists. The remaining lists contain only
 `propext`, `Classical.choice`, and `Quot.sound`. All ten commands passed
-without compiler warnings.
+without compiler warnings. The fresh build includes the four Dresden carrier
+equivalences, their common phase and decoder laws, and the two-column sign fixture.
 
 | File | Meaning |
 |---|---|
@@ -21,6 +22,7 @@ without compiler warnings.
 | [third-order-shadow-smoke.log](third-order-shadow-smoke.log) | 9,504 exact assertions for the Laurent normalization of $f$ and the integer coefficients and packets of its unary shadow |
 | [quantum-radial-smoke.log](quantum-radial-smoke.log) | 1,579 exact assertions for terminating even-order boundary sums and the order-11 rank/crank specialization |
 | [crank-shadow-smoke.log](crank-shadow-smoke.log) | 247 finite partition, character, and signed observation checks |
+| [crank-parity.log](crank-parity.log) | Ordinary parity by number of ones, the corrected Euler quotient, signed square modes, and the divisor recurrence through degree 4,096 |
 
 Four independent finite factor calculations give the integer coefficients of
 $f$, $\phi$, $\psi$, and $\chi$ through degree 40. For $\psi$, geometric
