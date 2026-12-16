@@ -4,14 +4,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pchart as C, oracle as O
 P = C.P
 seed = tuple(int(x) for x in sys.argv[1].split(',')); cap = 252; T = int(sys.argv[2])
-lo = O.run(P, seed, 320, T); hi = O.run(P, seed, 1200, T)
+lo = O.run(P, seed, 320, T, C.BACK); hi = O.run(P, seed, 1200, T, C.BACK)
 cons = [320 - O.agree(a[1], b[1], P, 320) for a, b in zip(lo, hi)]
 c = C.Chart(cap, 4, seed)
 stats = {}
 for t in range(T):
     if t > 0:
         d, j = C.full(c.x); ring = c.mod
-        bg = 0 if c.e >= cap else 10000 * P ** c.e
+        bg = 0 if c.e >= cap else C.BACK * P ** c.e
         r = [C.vp((bg + x) % ring, cap) for x in d]; s = [C.vp(x % ring, cap) for x in j]
         beta = max([0] + [v - 2 * u for v, u in zip(r, s)])
         loss = max([0] + [2 * (v - u) - beta for v, u in zip(r, s)])
