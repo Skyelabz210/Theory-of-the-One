@@ -62,7 +62,8 @@ python3 -B scale/replay.py strong /tmp/out --clock 512 && python3 -B scale/repla
 for f in scale/results/*; do cmp "$f" "/tmp/out/${f##*/}"; done
 python3 -B source/ns/scripts/certify_fourier_flow.py --amplitude 1/4 --verify scale/results/certificate-512.json
 python3 -B source/ns/scripts/certify_fourier_flow.py --amplitude 1/4 --verify scale/results/certificate-65536.json
-bash omega/run.sh /tmp/omega-build && cmp omega/result.json /tmp/omega-build/result.json
+bash omega/run.sh /tmp/omega-build
+cmp omega/result.json /tmp/omega-build/result.json && cmp omega/proof.log /tmp/omega-build/proof.log
 ```
 
 `scale/replay.py` needs NumPy. `omega/run.sh` needs Lean 4.27.0-rc1 on the path.
