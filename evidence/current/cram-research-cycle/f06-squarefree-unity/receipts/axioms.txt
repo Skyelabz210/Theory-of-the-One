@@ -1,0 +1,29 @@
+CRAM.SquarefreeUnity.rootsCRT {m n : ℕ} (h : m.Coprime n) :
+  CRAM.SquarefreeUnity.Roots (m * n) ≃ CRAM.SquarefreeUnity.Roots m × CRAM.SquarefreeUnity.Roots n
+'CRAM.SquarefreeUnity.rootsCRT' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.rootCount_mul {m n : ℕ} (h : m.Coprime n) :
+  CRAM.SquarefreeUnity.rootCount (m * n) = CRAM.SquarefreeUnity.rootCount m * CRAM.SquarefreeUnity.rootCount n
+'CRAM.SquarefreeUnity.rootCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.rootCount_one : CRAM.SquarefreeUnity.rootCount 1 = 1
+'CRAM.SquarefreeUnity.rootCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.rootCount_two : CRAM.SquarefreeUnity.rootCount 2 = 1
+'CRAM.SquarefreeUnity.rootCount_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.rootCount_prime {p : ℕ} (hp : Nat.Prime p) :
+  CRAM.SquarefreeUnity.rootCount p = if p = 2 then 1 else 2
+'CRAM.SquarefreeUnity.rootCount_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.squarefree_root_count {n : ℕ} (hn : Squarefree n) :
+  CRAM.SquarefreeUnity.rootCount n = 2 ^ CRAM.SquarefreeUnity.oddPrimeCount n
+'CRAM.SquarefreeUnity.squarefree_root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.eight_not_squarefree : ¬Squarefree 8
+'CRAM.SquarefreeUnity.eight_not_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.roots_eight (x : ZMod 8) : x ^ 2 = 1 ↔ x = 1 ∨ x = 3 ∨ x = 5 ∨ x = 7
+'CRAM.SquarefreeUnity.roots_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.repeated_two_control :
+  CRAM.SquarefreeUnity.rootCount 8 = 4 ∧ 2 ^ CRAM.SquarefreeUnity.oddPrimeCount 8 = 1
+'CRAM.SquarefreeUnity.repeated_two_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.roots_143 (x : ZMod 143) : x ^ 2 = 1 ↔ x = 1 ∨ x = 12 ∨ x = 131 ∨ x = 142
+'CRAM.SquarefreeUnity.roots_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRAM.SquarefreeUnity.twelve_changes_tray : 12 ^ 2 = 1 ∧ 12 ^ 2 = -1 ∧ 12 ^ 2 ≠ 1
+'CRAM.SquarefreeUnity.twelve_changes_tray' depends on axioms: [propext, Quot.sound]
+CRAM.SquarefreeUnity.safe_basis_count : CRAM.SquarefreeUnity.rootCount 30030 = 32
+'CRAM.SquarefreeUnity.safe_basis_count' depends on axioms: [propext, Classical.choice, Quot.sound]

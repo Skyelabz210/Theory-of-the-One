@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,array,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,enumitem}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,urlcolor=teal!65!black,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{17334A}
+\definecolor{sea}{HTML}{12645F}
+\hypersetup{pdftitle={Prime-Power Observability in an Exact Three-Plane Fluid},
+pdfsubject={Proofs, source digits, precision budgets and reproducible CRAM fluid certificates},
+pdfkeywords={CRAM, p-adic observability, D1Q3, exact arithmetic, uncertainty, rational recovery}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{ink}{Prime-power observability}}
+\rhead{\small\textcolor{ink}{Three-plane D1Q3}}
+\rfoot{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setcounter{tocdepth}{1}\setlist{nosep,leftmargin=1.65em}
+\newtheoremstyle{paper}{6pt}{3pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\vp}{v_p}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\C}{\mathcal C}\newcommand{\T}{\mathcal T}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\repobase}{https://github.com/Skyelabz210/Theory-of-the-One/blob/cd99e8b16acc8d514fe6ae645aab900ee9980eb1/evidence/current/cram-research-cycle/cram-fluid-loop}
+\newcommand{\recentbase}{https://github.com/Skyelabz210/Theory-of-the-One/blob/684a05c8f18abaaf8d69c63e440c6e0961846385/evidence/current/cram-research-cycle/cram-fluid-loop}
+\newcommand{\pinned}[2]{\href{\repobase/#1}{#2}}
+\newcommand{\recent}[2]{\href{\recentbase/#1}{#2}}
+\newcommand{\smallcap}[1]{{\small\sffamily\bfseries\color{sea} #1}}
+\newcommand{\vect}[1]{\left(#1\right)}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\smallcap{CONFIGURABLE RESIDUE ARITHMETIC MACHINES}\hfill{\small 6 December 2026}
+\vspace{8mm}
+
+{\sffamily\bfseries\color{ink}\fontsize{29}{33}\selectfont Prime-Power Observability\\in an Exact Three-Plane Fluid\par}
+\vspace{2mm}
+{\large Source digits, denominator budgets and rational predecessors\par}
+\vspace{4mm}
+\smallcap{Abstract}
+
+How much of an initial density field must a source reveal to determine a later pressure difference? For a balanced neighborhood of a three-plane D1Q3 pulse at prime 11, one additional combined digit determines a five-digit pressure contrast at step 1,000. Given the common 117-digit prefix, the digit is \(9u+v\bmod11\). All eleven answers occur. We prove the formula for every rational or 11-adic lift in the neighborhood by tracking two linear responses and bounding the exact nonlinear remainder at every step.
+
+A forward evaluation from the reference pulse uses a different resource. Carrying the denominator's exponent and unit separately reduces the required starting width of the polynomial producer from 468 to 240 base-11 digits for this read. We derive exact all-time strict-width laws at 2 and 3, determine two later budget increases at 5 and 7, recover all seven raw step-10 integers, and construct distinct positive-density rational predecessors with identical raw outputs. At prime 7 a second example proves a sharp limit of affine decoding by evaluating a second finite difference. The accompanying skill executes the proofs' finite parts and generates certificates for new horizons and targets on the same physical model.
+
+At the collision into output 2,063, the fixed-capacity chart first refuses a joint pressure read. We prove that its current enclosure determines exactly 5 and 7 digits of the two individual contrasts in the six-digit profile, and exactly 143 and 145 in the 144-digit profile. An independent homogeneous producer checks both contrasts at every earlier certified transition.
+
+\smallcap{Three quantities in the step-1,000 result}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Quantity} & \textbf{What is supplied or computed}\\\midrule
+1 extra digit & Source information still needed on the certified 117-digit neighborhood.\\
+240 starting digits & Precision of the split forward producer on the named input. The shared producer requires 468.\\
+660 working digits & Initial precision of the reusable proof calculation that obtains the reference and the two slopes.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{Evidence.} The proof combines exact identities, finite computations with explicit valuation bounds, and cycle inductions. This study builds on Anthony Diaz’s \emph{Theory of the One / CRAM Technical White Paper} of December 5 and the supplied fluid scripts and receipts. The numeric claims below were replayed in Python. The existing Lean fiber theorem is cited at its own scope in Section~\ref{sec:reproduce}.
+
+\clearpage
+\tableofcontents
+\vspace{3mm}
+\smallcap{Reading the results}
+
+Section~\ref{sec:model} defines the observation, including its scale and sign. Sections~\ref{sec:general}--\ref{sec:seven} give the source-information proof and a counterexample at the next output digit. Sections~\ref{sec:normal}--\ref{sec:cost} account for internal precision. Sections~\ref{sec:integer} and~\ref{sec:inverse} address recovery of an integer and recovery of its predecessor. Section~\ref{sec:fixed} determines which pressure survives the chart's first refusal. The executable proof index is in Section~\ref{sec:reproduce}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Notation} & \textbf{Meaning}\\\midrule
+\(d_i,J_i,\rho_i,g_i\)& Physical density deviation, momentum, total density and pressure on plane \(i\).\\
+\(a_t,\beta_t\)& Physical denominator exponent and additional pressure scaling on the incoming state at time \(t\).\\
+\(k,m,w\)& Common source-prefix length, requested output digits, current working digits.\\
+\(u,v\)& Independent coordinates of the balanced density perturbation.\\
+\(k_t,S_t,H_t\)& Common polynomial shift at a step, cumulative shifts, total common order in the unreduced integers.\\
+\bottomrule
+\end{tabularx}\end{center}
+\clearpage
+\section{The physical model and the observation}\label{sec:model}
+
+There are three periodic planes, indexed by \(\Z/3\Z\). Each holds three population groups moving left, staying, or moving right. The background density is \(b=10{,}000\). Let \(d_i\) be the deviation from background and \(J_i\) the momentum. The collision produces population deviations \(q_i\) (left-moving), \(q_i+J_i\) (right-moving) and \(d_i-2q_i-J_i\) (stationary). Adding background populations \(b/6,b/6,2b/3\), respectively, gives their physical totals. The update uses
+\begin{equation}
+ \rho_i=b+d_i,\qquad g_i=\frac{J_i^2}{2\rho_i},\qquad
+ q_i=\frac{d_i-3J_i}{6}+g_i.                                      \label{eq:q}
+\end{equation}
+These equations require nonzero \(\rho_i\). In real physical examples we also check positivity. Let \(Sz_i=z_{i-1}\), write \(\C=S-S^{-1}\) and \(\Delta=S+S^{-1}-2I\). Streaming the three groups gives
+\begin{equation}
+ d'=d+(S-I)J+\Delta q,\qquad J'=SJ+\C q.                         \label{eq:stream}
+\end{equation}
+Both sums \(\sum_i d_i\) and \(\sum_i J_i\) are conserved. We use balanced fields with each sum zero. The reference initial state is \(d=(1,-1,0), J=(0,0,0)\). On balanced three-vectors \(I+S+S^2=0\), \(\Delta=-3I\) and \(\C^2=-3I\). Substitution in \eqref{eq:stream} gives
+\begin{equation}
+ d'=\tfrac12(d+\C J)+\Delta g,\qquad J'=\tfrac16\C d-\tfrac12J+\C g.
+ \label{eq:balanced}
+\end{equation}
+Here \(\Delta\) and \(\C\) act on all three pressure values. The pressure triple itself can have nonzero sum.
+
+For a prime \(p\), let \(\vp(0)=+\infty\). A nonzero rational \(p^a n/u\) with \(p\nmid nu\) has valuation \(a\). A residue modulo \(p^w\) gives \(w\) base-\(p\) digits and a zero residue establishes valuation at least \(w\). Write
+\[
+ a_t=\max\{0,-\min_i(\vp(d_i),\vp(J_i))\},\quad
+ z_i=p^{a_t}d_i,\quad j_i=p^{a_t}J_i,\quad R_i=p^{a_t}b+z_i.
+\]
+For \(p\ge5\), put \(r_i=\vp(R_i)\), \(s_i=\vp(j_i)\) and
+\(\beta_t=\max(0,\max_i(r_i-2s_i))\). The target at time \(t\), for ordered distinct planes \(l,r\), is
+\begin{equation}
+ C_{lr}(t)=p^{a_t+\beta_t}(g_l-g_r)
+ =p^{\beta_t}\left(\frac{j_l^2}{2R_l}-\frac{j_r^2}{2R_r}\right)\pmod{p^m}.
+ \label{eq:target}
+\end{equation}
+It is evaluated on the state after \(t\) completed updates, before the next collision. The scale \(a_t+\beta_t\) makes each pressure integral. Streaming can cancel equal leading poles. The certificate checks primitivity of the next state before using that scale as its true physical exponent.
+
+\section{A certificate for every lift of an initial reading}\label{sec:general}
+
+Fix \(p\ge5\), \(k,m\ge1\), a horizon \(T\), and the input family
+\begin{equation}
+  d(0)=(1,-1,0)+p^k(u,v,-u-v),\quad J(0)=0,\quad (u,v)\in\Z_p^2 .
+  \label{eq:ball}
+\end{equation}
+The ring \(\Z_p\) includes all rationals with reduced denominator prime to \(p\). Members of the family share the first \(k\) initial density digits. To relate this condition to a later read, propagate the reference and the two independent changes in initial density.
+
+\begin{lemma}[Exact pressure remainder]\label{lem:taylor}
+For \(f(R,j)=j^2/(2R)\) and nonzero \(R,R+x\),
+\begin{equation}
+ f(R+x,j+y)-f(R,j)=\frac{j}{R}y-\frac{j^2}{2R^2}x
+                   +\frac{(y-jx/R)^2}{2(R+x)}.                 \label{eq:taylor}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(j+y=(j/R)(R+x)+(y-jx/R)\), square, divide by \(2(R+x)\) and subtract \(j^2/(2R)\). This is an identity in the fraction field and requires no infinite Taylor series.
+\end{proof}
+
+At step \(t\), in the reference scale, write the six-component state difference as
+\[
+ A_tu+B_tv+E_t(u,v),\qquad \vp(E_{t,i})\ge e_t\quad\text{for every }i,u,v.
+\]
+The initial columns are \(p^k(1,0,-1)\) and \(p^k(0,1,-1)\) in density, with zero momenta. The initial error is zero. On a given plane, let \(X\) be the minimum of \(e_t\) and the valuations of its two density-column entries. Define \(Y\) in the same way for momentum. Then \(\vp(x)\ge X,\ \vp(y)\ge Y\) simultaneously for every lift. A truncated zero in a column contributes its known lower bound.
+
+\begin{lemma}[A common scale and an error bound]\label{lem:guard}
+Suppose \(X_i>r_i\) and the full differences on every plane are divisible by \(p\). Require
+\[
+ r_i-2\min(s_i,Y_i)\le\beta_t \quad\text{for each }i.
+\]
+When \(\beta_t>0\), require a maximizing plane with \(r_i-2s_i=\beta_t\) and \(Y_i>s_i\). If \(a_t>0\), require a unit among the six scaled reference coordinates. Then the whole ball has the same incoming \(a_t\) and \(\beta_t\). A lower bound on the scaled pressure error after subtracting its two propagated linear columns is
+\begin{equation}
+ b_i=\min\left\{e_t+\beta_t+\min(s_i-r_i,\,2s_i-2r_i),\
+          \beta_t+2\min(Y_i,s_i-r_i+X_i)-r_i\right\}.          \label{eq:bound}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The density order stays \(r_i\) because \(X_i>r_i\). The upper inequality bounds every pressure pole on the ball. The maximizing plane retains its exact momentum order, attaining the bound when it is positive. If the scaled reference has a unit, agreement modulo \(p\) transfers the unit to every lift. If \(a_t=0\), integrality at this scale suffices. Applying the two linear terms of \eqref{eq:taylor} to the old error gives the first bound. The square in that identity has valuation at least \(2\min(Y_i,s_i-r_i+X_i)\). Its denominator has order \(r_i\), since 2 is a unit. Multiplying by \(p^{\beta_t}\) gives the second bound.
+\end{proof}
+
+Use \eqref{eq:balanced} to advance the reference. Apply the same linear streaming to each column with the pressure differential in place of \(g\). The linear state terms acquire \(p^{\beta_t}\) from the scale change. All streaming coefficients are integral for \(p\ge5\), so
+\begin{equation}
+ e_{t+1}=\min(e_t+\beta_t,b_0,b_1,b_2)                         \label{eq:enext}
+\end{equation}
+is a valid next error bound. When the requested endpoint is reached only the two selected \(b_i\)'s enter the final contrast.
+
+\begin{lemma}[Finite arithmetic suffices]\label{lem:finite}
+If every input to the update is known modulo \(p^w\), all \(r_i<w\) have been resolved, and \(w-2\max_i r_i\ge1\), the scaled pressures and their two integral differentials can be computed at width \(w-2\max_i r_i\).
+\end{lemma}
+\begin{proof}
+The pressure numerator is \(p^{\beta_t}j_i^2\). For a column \((x,y)\), the differential numerator is \(p^{\beta_t}j_i(2R_i y-j_i x)\) over \(2R_i^2\). All numerators and denominators are polynomials in the current residues. Divide numerator and denominator by their known common \(p\)-power \(p^{r_i}\) or \(p^{2r_i}\), checking integrality. The quotient is determined modulo the correspondingly reduced power. A unit quotient \(n/D\) can be read by choosing the unique \(c\in\{0,\ldots,p-1\}\) such that \(n-cD\) is divisible by \(p\), recording \(c\), and replacing \(n\) by \((n-cD)/p\). Iteration proves the digit rule. Computing \(c\) by repeated subtraction keeps the proof calculation in exact integers.
+\end{proof}
+
+\begin{theorem}[Optimal combined source class]\label{thm:affine}
+Assume the preceding guards and precision checks pass through \(T\) and the two final error bounds are at least \(m\). Let \(c,L_0,L_1\) be the computed reference contrast and the two contrast slopes modulo \(p^m\). On all of \eqref{eq:ball},
+\[
+ C_{lr}(T)=c+L_0u+L_1v\pmod{p^m}.
+\]
+Let \(h=\min(m,\vp(L_0),\vp(L_1))\). Precisely \(p^{m-h}\) different outputs occur. One combined source class modulo \(p^{m-h}\) is necessary and sufficient to select the output on this family.
+\end{theorem}
+\begin{proof}
+Induct on time using Lemmas~\ref{lem:guard}--\ref{lem:finite} and \eqref{eq:enext}. The two final error terms vanish modulo \(p^m\). If \(h=m\) the result is constant. Otherwise at least one of \(L_0/p^h,L_1/p^h\) is a unit, so their linear combination of \(u,v\) takes every residue modulo \(p^{m-h}\), including on rational inputs. Distinct classes give distinct outputs. Any source message that always succeeds must distinguish that many classes. Conversely, multiply the two initial deviations from the reference by these reduced weights, add, cancel the known factor \(p^k\) and retain \(m-h\) digits. Ordinary initial readings modulo \(p^{k+m-h}\) suffice. If one fewer uniform digit is known, changing a unit-weight direction by \(p^{m-h-1}\) in parameter space produces a different output with the same readings. This last sharpness statement concerns \(h<m\).
+\end{proof}
+
+\section{The prime-11 pressure contrast at step 1,000}\label{sec:eleven}
+
+\begin{theorem}\label{thm:eleven}
+For \(p=11\), \(k=117\), \(T=1000\), \(m=5\), and ordered planes \((0,2)\), every lift of \eqref{eq:ball} satisfies \(a_T=228,\ \beta_T=0\), and
+\begin{equation}
+ \boxed{\;11^{228}(g_0-g_2)\equiv97{,}431+11^4(9u+v)\pmod{161{,}051}.\;}  \label{eq:eleven}
+\end{equation}
+One extra base-11 digit resolves the output after the common 117-digit source prefix.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:affine}. The finite computation is fully specified in Section~\ref{sec:reproduce}. The following values are its intermediate and final checks. The table includes the minimum over the whole trajectory, which is needed to justify the common pole itinerary.
+\begin{center}\small
+\begin{tabularx}{.98\linewidth}{@{}Xr@{}}
+\toprule
+Quantity in the induction & Recorded value\\\midrule
+Reference states examined, including the source & 1,001\\
+Setup width and final pressure read width & 660,\quad190\\
+Minimum \(X_i-r_i\), minimum full state-difference order & 4,\quad4\\
+Lowest state nonlinear remainder bound on the path & 5\\
+Final lower bounds \(b_0,b_1,b_2\) & \(6,5,5\)\\
+Reference, first slope, second slope modulo \(11^5\) & \(97{,}431,\ 131{,}769,\ 14{,}641\)\\
+\bottomrule
+\end{tabularx}\end{center}
+Here \(131{,}769=9\cdot11^4\), \(14{,}641=11^4\). The final errors on planes 0 and 2 have order at least five. The second slope attains order four, so the answer takes exactly eleven distinct values. An authentic sensor of the initial state can read \(9(d_0-1)+(d_1+1)\bmod11^{118}\), cancel \(11^{117}\) and export the single residue modulo 11.
+\end{proof}
+
+A separate forward calculation tests real-positive rational representatives. For all \(0\le i,j<11\), set \((u,v)=(i,j)/(1+11^{121})\). Their residues are \((i,j)\bmod11\), and their real density perturbations are small. Of the 121 inputs, eleven produce each output. The original pulse gives 97,431, the \((i,j)=(1,0)\) input gives 68,149, and \((0,1)\) gives 112,072. These tests check the calculated slopes on actual trajectories. The remainder proof supplies the quantifier over all higher digits.
+
+Generating the certificate evaluated 3,003 reference pressures and 6,006 linearized pressures. Across pressures and streaming it read 11,355,102 quotient digits using 51,221,594 trial subtractions. An online read from an already certified neighborhood uses the initial linear form. The certificate is tied to its physical model, target scale, horizon and ordered planes.
+
+\paragraph{An earlier observation and its horizon.}
+At \(T=17\), \(k=6\), \(m=5\) the same algorithm gives \(a=2,\beta=1\) and \(C_{02}=78{,}316+11^4(7u+2v)\bmod11^5\). The independent earlier carrier experiment checked 14,641 input pairs modulo \(11^8\). After three guarded pole transitions the working width still covers five target digits. The joint read history through step 16 and the direct state at step 17 are common on this ball. The first contrast separates two real-positive inputs as 78,316 and 19,752, followed by plane-0 density readings 5,662 and 122,790 at step 18. A second pair agreeing on that initial digit has distinct \(C_{12}(20)\), 59,354 and 132,559. A decoder for an endpoint has to be rederived when it is used at a later time.
+
+\section{A sharp nonlinear boundary at prime 7}\label{sec:seven}
+
+This example changes the prime, plane order, horizon and target width. Its closed form gives an independent check on the general certificate and shows what a precision refusal can mean mathematically.
+
+\begin{proposition}
+On the ball \(d=(1,-1,0)+7^3(u,v,-u-v)\), \(J=0\), the step-1 contrast on planes \((1,2)\) has \(a=0,\ \beta=1\). At four digits it satisfies
+\begin{equation}
+  7(g_1-g_2)\equiv169+49(28u+27v)\pmod{2401}.                  \label{eq:seven}
+\end{equation}
+It takes exactly 49 values. At five output digits no affine function of \((u,v)\) gives the contrast on the entire same ball.
+\end{proposition}
+\begin{proof}
+Put \(s=343\). At the first update \(g(0)=0\), so \(d'_i=d_i/2,\ J'_i=(\C d)_i/6\) by \eqref{eq:balanced}. Hence \(g_i(1)=(\C d)_i^2/[36(20000+d_i)]\). Since \(19999=7\cdot2857\), the scaled target is
+\begin{equation}
+\frac{1}{36}\left(
+\frac{(1+s(2u+v))^2}{2857+49v}
+-\frac{7(-2+s(v-u))^2}{20000-s(u+v)}\right).                 \label{eq:sevenr}
+\end{equation}
+Both displayed denominators are units at 7. The pole on plane 1 has precisely order one before scaling. Modulo \(7^4\) expand the first reciprocal as \(2857^{-1}-49v\,2857^{-2}\). The next term is divisible by \(7^4\). In the second quotient all terms depending on \(u,v\) have a factor \(7s\). Reduction gives constant 169 and slopes \(1{,}372,\ 1{,}323\), proving \eqref{eq:seven}. The second reduced coefficient 27 is a unit modulo 49. Thus all 49 classes occur and five ordinary source digits suffice including the three-digit prefix.
+
+For \(u=0\) and \(v=0,1,2\), exact reduction of \eqref{eq:sevenr} modulo \(7^5=16{,}807\) gives \(169,13{,}497,14{,}820\). The second finite difference is \(4{,}802=2\cdot7^4\bmod7^5\). An affine function on this line has zero second difference. This proves the obstruction at the fifth digit.
+\end{proof}
+
+The finite verifier with 12 working digits finishes at width 10, returning final remainder orders \((7,4,7)\). Its five-digit run still refuses with 32 working digits. A separate test used \((u,v)=(i,j)/(1+7^6)\) for all \(0\le i,j<49\). These 2,401 rational inputs have initial \(|d_i|<2\) and all their densities are positive. Each of the 49 target values occurs 49 times. Reversing the plane order changes the reference answer from 169 to \(2{,}232=-169\bmod2{,}401\). At five digits a nonlinear decoder could retain curvature. The proved obstruction concerns a single affine formula on this ball.
+
+\section{The homogeneous polynomial and its three valuation accounts}\label{sec:normal}
+
+Write \(d_i=n_i/D\), \(J_i=m_i/D\), with \(D\ne0\). In this section the integer \(R_i=bD+n_i\) denotes the numerator of the density. Define \(P_i=R_{i-1}R_{i+1}\) and \(P=R_0R_1R_2\). A polynomial step on seven integers is
+\begin{align}
+ D'_{\rm raw}&=6DP,\qquad Q_i=(n_i-3m_i)P+3m_i^2P_i,\nonumber\\
+ n'_{i,\rm raw}&=6P(n_i+m_{i-1}-m_i)+Q_{i-1}+Q_{i+1}-2Q_i,\label{eq:poly}\\
+ m'_{i,\rm raw}&=6Pm_{i-1}+Q_{i-1}-Q_{i+1}.\nonumber
+\end{align}
+Every coordinate is homogeneous of degree four. To verify the physical interpretation, divide \(Q_i\) by \(6DP\) and use \(P=R_iP_i\) to recover \(q_i\) in \eqref{eq:q}. Equations \eqref{eq:stream} then give the two numerator equations. Each update consists of additions and products before a declared normalization. The polynomial continues to exist when \(R_i=0\). The physical collision in \eqref{eq:q} requires its nonzero-density domain.
+
+For a fixed prime divide the seven coordinates by the common power \(p^{k_{t+1}}\) after each step, where \(k_{t+1}\) is the least order of the raw outputs of the primitive input. Call the resulting tuple \(z(t+1)\) primitive at \(p\). Write \(D_t=p^{a_t}U_t\) with \(p\nmid U_t\).
+\begin{proposition}\label{prop:shift}
+For a primitive state the order of \(D_t\) equals the deepest physical denominator exponent. Moreover,
+\[
+ k_{t+1}=\vp(6)+\sum_i\vp(R_i)+a_t-a_{t+1},\qquad
+ S_t=\sum_{j=1}^t k_j,\qquad H_{t+1}=4H_t+k_{t+1},\quad H_0=0 .
+\]
+\(S_t\) counts the precision spent by a shared modulus. \(H_t\) is the common order in the completely unreduced integer orbit.
+\end{proposition}
+\begin{proof}
+If \(a_t>0\), some numerator must be a unit by primitivity, and division by \(D_t\) exhibits the full physical pole. If \(a_t=0\) every physical coordinate is integral. Take the order of \(6D_tP\) before and after normalization to obtain \(k_{t+1}\). Applying a homogeneous quartic to a tuple \(p^{H_t}z(t)\) contributes \(4H_t\) to the common order, followed by the new primitive-input shift. At shared width \(w\), exact division of a residue by \(p^{k_{t+1}}\) leaves width \(w-k_{t+1}\).
+\end{proof}
+
+At prime 11 and step 10 the raw audit gives \(H_{10}=262{,}192\) and \(S_{10}=4\). At step 1,000 the physical exponent is 228 and \(S_{1000}=235\). These numbers answer different questions about the same physical trajectory.
+
+\begin{lemma}[Strict readability in a shared lane]\label{lem:strict}
+If the exact-zero fields are identified, the least shared starting width giving one unit digit of every nonzero coordinate after every step \(1,\ldots,T\) is
+\[
+ E_{\rm all}(T)=1+\max_{1\le t\le T}\left(S_t+\max_{i:z_i(t)\ne0}\vp(z_i(t))\right).
+\]
+\end{lemma}
+\begin{proof}
+At time \(t\) every primitive coordinate is known modulo \(p^{e-S_t}\). A nonzero coordinate of order \(v\) has a visible unit digit exactly when \(v<e-S_t\). Intersect these conditions over all coordinates, including \(D_t\), and times. This bound also leaves enough precision for the normalizations, since \(S_t\) is nondecreasing.
+\end{proof}
+
+At \(p=7\), \(t=20\), starting width 5, the supplied permissive H routine returns success without a comparison mask. Its reading of momentum on plane 1 is zero modulo the available power. The wider calculation gives order 5 there, and the strict run refuses. The dyadic chart in the next section supplies an exact-zero mask for the named rational pulse at every prime.
+
+\section{All-time strict budgets and finite staircase records}\label{sec:charts}
+
+\begin{theorem}\label{thm:budgets}
+On the reference pulse and for every \(T\ge2\), the following quantities are exact. The split column refers to the producer specified in Section~\ref{sec:cost}.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+ \(p\)&\(a_T\)&\(S_T\)&\(E_{\rm all}\), shared&\(E_{\rm all}\), split\\\midrule
+ 2 & \(T+3\)&\(T+4\)&\(2T+8\)&\(T+9\)\\
+ 3 & \(3\)&\(T+3\)&\(T+7\)&\(T+5+\mathbf1_{3\mid T}\)\\\bottomrule
+\end{tabular}
+\end{center}
+At \(T=1\) the strict width is six at prime 2 and four at prime 3 in either implementation.
+\end{theorem}
+
+\paragraph{Dyadic finite chart.}
+At \(t\ge2\) propose scale \(2^{t+3}\) and denote the scaled deviations and momenta by \(z,j\). Work modulo 32 with background \(B=2^{t+3}b\), divisible by 512. Put
+\[
+ Q_i=(z_i-3j_i)/3+j_i^2/(B+z_i).
+\]
+This is twice the scaled \(q_i\) in \eqref{eq:q}. The extra factor of two in the proposed next scale gives a transition
+\[
+ z'_i=2(z_i+j_{i-1}-j_i)+Q_{i-1}+Q_{i+1}-2Q_i,\quad
+ j'_i=2j_{i-1}+Q_{i-1}-Q_{i+1}.
+\]
+On planes 0 and 1 the density is odd. On plane 2 the chart tests \(z_2=2v\bmod4\) with \(v\) odd and \(j_2=4u\). Then \(j_2^2/(B+z_2)=8u^2/((B+z_2)/2)\), determined modulo 32 by a unit quotient modulo four. All the displayed operations therefore define the same next residue for \emph{every} lift of the current chart state.
+
+At \(t=2\) exact rational scaling gives \((z,j)=(17,1,14,17,31,16)\bmod32\). Apply the transition until a state repeats. The first repeated state, at \(t=13\), equals the state at \(t=5\), namely \((1,17,14,5,11,16)\). Over the transient and cycle the order pattern is always \((0,0,1,0,0,4)\). A unit scaled coordinate at each step proves the proposed scale is the actual physical exponent. All six coordinates are nonzero at every \(t\ge2\).
+
+\paragraph{Ternary finite chart.}
+There is a unique zero-sum \(h\) over \(\Q\) with \(d=(S-I)h\). It has \(h_0=(d_1-d_0)/3,\ h_1=h_0-d_1,\ h_2=h_0+d_0\). Use scaled \(h,j\) at factor 27 and \(z=(S-I)h\). Set \(G_i=j_i^2/[2(270000+z_i)]\). The integral chart is
+\begin{align}
+ h'_i&=(h_i+j_i+j_{i+1})/2+G_i-G_{i+1},\nonumber\\
+ j'_i&=(h_{i+1}-j_i)/2+G_{i-1}-G_{i+1}.                    \label{eq:hchart}
+\end{align}
+Applying \(S-I\) to the first equation and using \(I+S+S^2=0\) on balanced vectors recovers the first equation of \eqref{eq:balanced}. Also \(\C(S-I)h=3S^2h\), giving the second one. The sums of \(h'\) and \(j'\) vanish. Thus the gauge remains fixed.
+
+The exact step-2 seed is \((16,6,5,21,22,11)\bmod27\). All densities \(270000+z_i\) are units on the visited states, so the transition modulo 27 is valid for every lift. The first repeat at \(t=30\) returns to \(t=3\), state \((26,21,7,18,3,6)\). The three \(z_i\) have order zero. The momentum orders are \((2,1,1)\) at multiples of three and \((1,0,0)\) otherwise. Hence the physical exponent stays three.
+
+\paragraph{Completing the induction.}
+The finite parts above use the exact rational step-2 seeds, evaluate each unit quotient on the small finite ring, record the order pattern at every state, and compare the returning state itself. A period divisible by three in the ternary case preserves the claimed time residue. Combined with lift-valid transitions this is an induction for arbitrary \(T\). At \(t=1\), the deviations are \((1/2,-1/2,0)\) and the momenta \((1/6,1/6,-1/3)\). This proves that the sole exact zero after initialization is \(d_2(1)\). The chart arguments specialize earlier all-time physical-scale proofs to the nonzero orders needed by a strict polynomial read. \pinned{dyadic-live/README.md}{Dyadic chart source}\enspace\(\cdot\)\enspace\pinned{ternary-live/README.md}{ternary chart source}.
+
+The first two primitive shifts are \((4,2)\) at 2 and \((2,3)\) at 3 by \eqref{eq:poly}. On the dyadic tail the integer density orders are \((0,0,1)\). At 3 they are \((0,0,0)\), since the primitive density numerators differ from these scaled physical densities by a unit. Proposition~\ref{prop:shift} now gives one common shift at every transition out of \(t\ge2\). At 2 the denominator order \(T+3\) is larger than the maximum numerator order of four. At 3 the denominator has order three and the numerator orders are at most two. Inserting these values in Lemma~\ref{lem:strict} proves both shared columns. Section~\ref{sec:cost} completes the split columns.
+
+\paragraph{Primes with late budget increases.}
+For \(p=5,7,13\), scale the exact short-prefix state by \(p^a\), then propagate \eqref{eq:balanced} modulo \(p\). At positive \(a\) the background term vanishes there. Every scaled density is a unit on the visited states, preserving scale and making each transition a function of the preceding residue. The following first cycle entries and periods follow from a return of the complete six-coordinate state. With \(\vp(6)=0\) and all \(r_i=0\), Proposition~\ref{prop:shift} proves that subsequent shifts vanish.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+\(p\)&Start step&Cycle entry&Period&Eventual \(a\)&Eventual \(S\)\\\midrule
+5&2&3&4&4&4\\
+7&2&2&12&1&0\\
+13&3&3&60&1&0\\\bottomrule
+\end{tabular}\end{center}
+A momentum approaching zero modulo a higher power can still raise the maximum in Lemma~\ref{lem:strict}. The pre-registered forecast windows \([50000,75000]\) at 5 and \([18000,28000]\) at 7 missed the measured increases at 100,841 and 28,160. After step 200,000 the next increases are \(16\to17\) at 257,091 for \(p=5\) and \(10\to11\) at 690,836 for \(p=7\). The triggering momentum orders are respectively \(12\) on plane 2 and \(10\) on plane 1. For example \(4+12+1=17\). The verifier runs the old width until first refusal, the new width through that step, and scans an independently seeded physical recurrence for the first crossing of the corresponding divisibility threshold. These are first-event statements on finite intervals. They do not supply an all-time spacing law.
+
+\section{Separating the denominator unit and charging the work}\label{sec:cost}
+
+A shared modulus spends \(a_t\) places before the first denominator unit digit becomes visible. In a split representation store the two independent density numerators, two independent momentum numerators, \(a\) and the unit \(U\) of \(D=p^aU\). Balance recovers the third numerator of each kind. Let \(w_n\) be absolute numerator width and \(w_u\) the unit width. The numerator density \(R_i=bp^a U+n_i\) is known to width
+\[
+ W=\min(w_n,a+w_u+\vp(b)).
+\]
+Require \(r_i=\vp(R_i)<W\). Evaluate the polynomial numerators modulo \(p^W\). Put \(c=\vp(6)\), \(d_*=a+c+\sum r_i\), and obtain \(k\) by taking the minimum of \(d_*\) and the four computed numerator orders, using \(W\) as the zero-residue lower bound. The order of a dependent third numerator cannot be below both independent orders. Require \(k<W\).
+
+\begin{proposition}[Sound split update]
+The next representation has
+\[
+ a'=d_*-k,\qquad U'=(6/p^c)U\prod_i (R_i/p^{r_i}),\qquad
+ w'_n=W-k,\quad w'_u=\min(w_u,W-\max_i r_i).
+\]
+\end{proposition}
+\begin{proof}
+Clearing the denominator by \eqref{eq:poly} gives \(6p^aU\prod R_i\). Its order is exactly \(d_*\). Each unit factor \(R_i/p^{r_i}\) is known to width \(W-r_i\). Multiplying the unit factors cannot reduce precision below their minimum. Each normalized numerator is an exact division by \(p^k\), hence known to width \(W-k\). One primitive unit survives because \(k\) was the true least order. The exponent is stored as an ordinary integer.
+\end{proof}
+
+\paragraph{Strict split-width law.}
+With starting width \(e\) in each register, after step 2 the dyadic pair \((w_n,w_u)\) is \((e-6,e-9)\), and the ternary pair is \((e-5,e-4)\). These values follow from the first two triples of density orders, \((0,0,4),(0,0,5)\) at 2 and \((0,2,0),(2,1,1)\) at 3. On the dyadic tail \(r_{\max}=1\), and induction gives \(w_n=e-t-4\), \(w_u=\min(e-9,w_n)\) and \(W=w_n\). On the ternary tail \(r_{\max}=0\), \(w_n=e-t-3\), \(w_u=w_n+1\) and \(W=w_n\). At 2, \(w_n>4\) is necessary to reveal the plane-2 momentum. At 3 the largest numerator order is two on multiples of three and one otherwise. Taking the maximum through \(T\), including the preceding multiple when \(T\equiv1\pmod3\), yields the split formulas in Theorem~\ref{thm:budgets}. The stated widths resolve all transient densities and unit factors. Runs at the formulas and one digit below checked nine horizons per prime up to 3,000.
+
+\paragraph{Terminal unit demand.}
+In the primitive representation put \(s_i=\vp(m_i)\). A term of \eqref{eq:target} is
+\[
+ p^{o_i}\frac{(m_i/p^{s_i})^2}{2U(R_i/p^{r_i})},\qquad
+ o_i=\beta+2s_i-r_i .
+\]
+If \(o_i\ge m\), its residue is zero at the target. Otherwise \(m-o_i\) digits of the two numerator/density units and denominator unit suffice. The reader checks available widths before division. A zero momentum residue supplies a lower bound on \(s_i\), sufficient to omit a term only where the bound makes it invisible. This procedure reads pressure on the two requested planes while evolving four independent numerators in the interior.
+
+\begin{center}\small
+\begin{tabular}{@{}rrcccr@{}}\toprule
+\(p\)&\(T\)&Strict shared/split&Contrast shared/split&\((a,\beta)\)&\(C_{02}\bmod p^5\)\\\midrule
+11&18&8/6&12/10&(3,0)&143,057\\
+11&100&61/34&65/38&(28,1)&16,276\\
+11&256&137/72&141/75&(66,0)&97,265\\
+11&512&243/127&246/128&(118,1)&142,934\\
+11&1,000&464/237&468/240&(228,0)&97,431\\
+29&512&145/76&149/80&(70,1)&3,932,210\\\bottomrule
+\end{tabular}\end{center}
+These are minimum starting widths for the stated implementations and workloads. Each accepted boundary is checked against a one-short refusal and a wider run. Congruence under reduction makes successful guards monotone with starting width. The terminal contrasts also match an independent guarded physical-coordinate calculation. At step 1,000 shared width 468 leaves \(468-235=233\) numerator digits and \(233-228=5\) denominator-unit digits. Starting with 240, the split representation finishes with five digits of both. Only three quotient digits are needed on plane 0 and five on plane 2.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Prime 11, step 1,000, five-digit contrast & Shared & Split\\\midrule
+Variable products at minimum accepted starting width &20,004&20,004\\
+Sum of squared product widths at that starting width&2,515,579,148&373,467,665\\
+Cold variable products, including failed attempts&58,784&38,752\\
+Cold sum of squared product widths&3,683,721,868&514,980,516\\
+First successful cold starting width&512&256\\\bottomrule
+\end{tabularx}\end{center}
+A completed transition charges 20 variable products. The split path uses 17 for numerator arithmetic and three for its denominator unit. Each active terminal pressure uses two more. The cold schedule starts at width eight and doubles on refusal. The searches used to identify a minimum are outside these production counts. The squared-width measure models schoolbook multiplication and excludes addition, guards, memory traffic and elapsed time. The terminal quotients take eight digit reads and 59 subtractions in either run.
+
+\paragraph{Comparison with current project evidence.}
+The earlier guarded physical producer uses 71 starting live digits for five digits of all six fields at every step through 256. Its coordinate-specific schedule uses total stored width 57,150 versus 57,690, with an additional itinerary probe. A separate step-6 local result requires 33 extra digits in two forms on a family sharing at least 132 digits. At the later project revision the same three-plane step-256 contrast at \emph{six} digits is 258,316. A fresh split run at width 80 reproduces it and reduction modulo \(11^5\) gives 97,265 above. The published target-only and warm-cache experiments both peak at 72 digits and charge different cache workloads. The integer-producer reduction here compares the two polynomial representations for one workload. \pinned{limb-source/README.md}{Physical producer}\enspace\(\cdot\)\enspace\pinned{sparse-horizon/README.md}{step-6 information bound}\enspace\(\cdot\)\enspace\recent{target-reads/README.md}{later target reads}.
+
+The later project also classifies pressure cancellation in linear targets. For example \(\C d'-\Delta J'=\C d+\Delta J\) on any periodic row, by commutativity and \(\C(S-I)-\Delta S=\Delta\) in \eqref{eq:stream}. The terminal nonlinear pressure differences studied here require a different acquisition rule. The newer ledger records the one- and two-step target work as verified. The paper retains distinct source revisions for those results. \recent{compose-targets/README.md}{Two-step classification}\enspace\(\cdot\)\enspace\recent{seam_queue.json}{research ledger}.
+
+\section{Exact integer recovery and the Safe Basis upper digit}\label{sec:integer}
+
+A finite set of residues determines a residue class. To select a signed integer within it, the producer requires interval information. The two-lane step-10 read obtains it from the coefficients of the raw polynomial, before observing its actual output.
+
+\begin{lemma}[A uniform bit bound]
+For the named initial integers let \(b_0=1\) and \(b_{t+1}=4b_t+47\). Every raw coordinate at time \(t\) has absolute value less than \(2^{b_t}\).
+\end{lemma}
+\begin{proof}
+The initial maximum is one. If all current coordinates have absolute value below \(B=2^{b_t}\), put \(A=10001\). Then \(|R_i|<AB\), \(|P_i|<A^2B^2\), \(|P|<A^3B^3\), and \(|Q_i|<(4A^3+3A^2)B^4\). By \eqref{eq:poly} every density numerator is bounded by \((34A^3+12A^2)B^4\), while the momentum numerators and denominator have smaller coefficient bounds. Since \(34A^3+12A^2<2^{47}\), induction proves the claim.
+\end{proof}
+
+\begin{proposition}[Signed adjacent-lane read]
+Take \(A_*=4M+1\) and authentic readings \(r=X\bmod M\), \(v=X\bmod A_*\) of the same raw coordinate. Then the signed winding \(K=(X-r)/M\) satisfies \(K\equiv4(r-v)\pmod{A_*}\). If \(|X|<2^{b_t}\), \(A_*\ge5\), and \(MA_*>4\cdot2^{b_t}\), its centered representative is the actual \(K\).
+\end{proposition}
+\begin{proof}
+Use the same \(r\) in both readings of \(X=r+MK\). The multiplier \(-4\) satisfies \(-4M\equiv1\pmod{A_*}\). Also \(|K|<2^{b_t}/M+1<A_*/4+1<A_*/2\). There is a unique centered representative. Form \(X=r+MK\) at the integer output boundary. A further modulus \(B\) can instead be read by \(r+(K\bmod B)(M\bmod B)\) reduced modulo \(B\).
+\end{proof}
+
+Two independent modular lanes start at the seven original integers. At \(t=10\), \(b_{10}=17{,}476{,}251\), \(M\) has 8,738,132 bits and \(M(4M+1)\) has 17,476,265 bits. All seven recovered coordinates match direct unreduced integer evolution. Cross-multiplication with a direct reduced-fraction collision and stream checks all six physical coordinates at each of the ten steps. The signed byte digests of the seven step-10 outputs are in the bundled receipt.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}\toprule
+Step&Raw common denominator, bits&Largest reduced component denominator, bits\\\midrule
+8&927,279&242,955\\
+9&3,709,158&971,857\\
+10&14,836,673&3,887,467\\\bottomrule
+\end{tabular}\end{center}
+
+The fixed six-prime Safe Basis has period \(B=2\cdot3\cdot5\cdot7\cdot11\cdot13=30030\). An auxiliary prime such as 29 is a separate experiment. For tray 1, take either the coefficient above the first base-\(B\) digit or each second base-\(p\) digit. If \(r_0=X\bmod B\), \(r_2=X\bmod B^2\), both in their canonical nonnegative intervals, then
+\[
+ \left\lfloor X/B\right\rfloor\bmod B=(r_2-r_0)/B.
+\]
+Indeed \(r_2=r_0+Bh\) with \(0\le h<B\), and \(X-r_2\) is divisible by \(B^2\). This proof includes negative \(X\). The same calculation with \(p,p^2\) gives the independent local digits. Exact successive cancellations by \(2,3,5,7,11,13\) also evaluate the quotient by \(B\). At step 10 the seven base-\(B\) upper digits, ordered as density numerators, momentum numerators, denominator, are
+\[
+ (3978,8924,17127,\ 29605,17769,12685,\ 5940).
+\]
+The checks cover 70 base-\(B\) and 420 prime-local second digits across ten steps. \(X+B\) has the same lower \(B\)-reading as \(X\) and a different upper digit. The large adjacent pair above supplies the bounded full integer read.
+
+\section{Distinct positive-density rational predecessors}\label{sec:inverse}
+
+Full observation of a state and identification of its predecessor are different inverse problems. Here the forward map itself identifies two admissible initial states.
+
+\begin{theorem}
+On the balanced positive-density rational domain the three-plane step is noninjective. Two distinct primitive seven-integer representations with common input denominator 7 give the very same seven raw output integers.
+\end{theorem}
+\begin{proof}
+Since \(\C^2=-3I\) on balanced triples, \eqref{eq:balanced} can be written
+\[
+ d'=\tfrac12(d+\C J)+\Delta g,\qquad
+ J'=\tfrac16\C(d+\C J)+\C g .
+\]
+Choose physical densities \((r,r,3b-2r)\) and momenta \((A-r,r-A,0)\). Direct substitution gives \(d+\C J=(A-b,A-b,-2(A-b))\). The first two pressures coincide at \((A-r)^2/(2r)\) and the third is zero. The substitution \(r\mapsto A^2/r\) preserves that pressure, because \(2g=r-2A+A^2/r\). The two physical outputs therefore coincide.
+
+To preserve the raw output denominator too, take \(r_+=Aq,\ r_-=A/q\) with \(q>0,\ q\ne1\). Equating the two density products \(r^2(3b-2r)\) gives
+\[
+ 3b(q^2-q^{-2})=2A(q^3-q^{-3}),\qquad
+ A=\frac{3b(q+q^{-1})}{2(q^2+1+q^{-2})}.
+\]
+Both product and physical output now agree. With equal input denominator \(D\), formula \eqref{eq:poly} gives equal raw output denominator, and the physical equality gives equal raw numerators. At \(q=2\) the two primitive inputs are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+&\((n_0,n_1,n_2)\)&\((m_0,m_1,m_2)\)&\(D\)\\\midrule
+\(x\)&\((30000,30000,-60000)\)&\((-50000,50000,0)\)&7\\
+\(y\)&\((-45000,-45000,90000)\)&\((25000,-25000,0)\)&7\\\bottomrule
+\end{tabular}\end{center}
+The total-density numerators \(R_i=bD+n_i\) in the two rows are
+\[
+ R(x)=(100000,100000,10000),\qquad R(y)=(25000,25000,160000).
+\]
+Both triples are positive and have product \(10^{14}\). Each input seven-tuple has gcd one. The common output has density numerators \(10^{17}(-135,-135,270)\), momentum numerators \(10^{17}(-15,15,0)\) and denominator \(4{,}200{,}000{,}000{,}000{,}000\). The independent fraction and integer updates check all coordinates.
+\end{proof}
+
+As rational \(q\) tends to one, \(A,r_\pm\) tend to \(b\) and the physical input pair tends to rest. For \(q=10001/10000\) the verifier also checks two primitive representations with denominator \(10{,}002{,}000{,}233{,}346{,}667\), all six deviations and momenta below three in absolute value. These witnesses disprove unrestricted uniqueness. Determining the complete predecessor set of a particular named trajectory state is a narrower problem.
+
+\paragraph{Finite rational readings.}
+For a separate ambiguity from finite observations, take \(L=30030^2\) and \(D=L(L+1)+1\). Then \(1/D\) and \((1+L)/D\) are distinct reduced fractions with unit denominators modulo \(L\) and identical readings at that period. Conversely, if reduced candidates satisfy \(|a|,|a'|\le A,\ 0<b,b'\le H\), with both denominators units modulo \(L\), equality of their readings gives \(L\mid ab'-a'b\). When \(L>2AH\), the determinant must be zero. This is bounded rational recovery within a declared domain.
+
+\section{Related carrier, denominator and pulse proofs}\label{sec:earlier}
+
+\paragraph{A common quotient mechanism.}
+For \(X=r+MK\) and a second authentic reading \(s=X\bmod A\), the exact defect satisfies \(MK\equiv s-r\pmod A\). If \(h=\gcd(M,A)\), compatibility gives \(h\mid(s-r)\). Cancelling \(h\) leaves \(M/h\) invertible modulo \(A/h\), so the data determine exactly one class of \(K\bmod A/h\). The Dresden replay instantiates \(M=65,A=20\) and the fluid carrier example uses \(M=30030,A=72\), giving periods four and twelve. Two candidate calendar strides agree modulo 20 but differ modulo 13 in the earlier 28-station arithmetic. That calculation concerns the supplied model and transcription. It illustrates the quotient mechanism used here. \href{https://github.com/Skyelabz210/Theory-of-the-One/blob/fde33876dc4745feb50ba7da43c93b8765ea84a1/formal/universal/DresdenLifts.lean}{Dresden lift source}.
+
+\paragraph{Fresh denominator factors.}
+On a step with all physical inputs integral at an odd prime \(p\ne3\), a new pole contributed by plane \(i\) has candidate exponent \(\max(0,\vp(\rho_i)-2\vp(J_i))\). This follows from \eqref{eq:q}. Remove from each reduced density numerator all powers already in the historical denominator support or in 6, and cancel factors shared with its squared momentum numerator. Call the three surviving positive factors \(A_0,A_1,A_2\). If they are pairwise coprime and \(P=A_0A_1A_2\), the fresh parts of the six outgoing denominators are
+\[
+                    (P,P,P,\ P/A_0,P/A_1,P/A_2).
+\]
+Indeed any new prime divides a unique surviving \(A_i\). All three density coefficients of that pressure in \(\Delta g\) are units at the prime, whereas its momentum on its own plane omits it in \(\C g\). Every other term at that prime is integral, so the uniquely present pole cannot cancel. Equal poles on multiple planes require their own difference calculation. This conditional factor assignment agrees with 54 component predictions through step nine and has separate one-plane and uniform-pressure cancellation controls.
+
+At step nine the fresh part of the denominator lcm has 728,902 bits. The five newly entering primes below \(2^{20}\) are \(37,349,7079,19979,54713\), each to the first power. Three additional nontrivial, pairwise coprime remaining factors imply at least eight distinct entering primes. The cumulative count of 44 individually identified primes is a lower bound. The step-10 integer result in Section~\ref{sec:integer} extends the size census. The factor census reported here ends at step nine.
+
+\paragraph{The 300 recorded ternary pulses.}
+Use the potential update \eqref{eq:hchart} at scale \(3^e\) with background \(3^e b\). When \(e>0\), background vanishes modulo 3. A zero-sum triple over \(\F_3\) has constant successive differences. Let \(D=(S-I)h\) and \(U=(S-I)j\) denote these scalar differences in the scaled chart. If \(D\ne0\), all three densities are units. Since \(j_{i-1}=j_i+U\) and \(j_{i+1}=j_i-U\), the pressure difference is \(\Delta G=[(j_i+U)^2+(j_i-U)^2-2j_i^2]/(2D)=U^2/D\). Differencing \eqref{eq:hchart} gives
+\[
+ D'=D/2+U+U^2/D=D\bigl(2+U/D+(U/D)^2\bigr)\pmod3.
+\]
+The parenthesis is \(2,1,2\) for ratios \(0,1,2\), so \(D'\ne0\). This proves the density-denominator exponent stays exactly \(e\) and the momentum exponents stay at most \(e\) after entry. The finite chart finds 54 such states among the 81 zero-sum residue pairs. They reach six three-cycles within three transitions.
+
+At \(e=0\), nine chart states with unit densities reach zero modulo 3 within two steps. To see what happens thereafter, split the \(h,j\) update as \(T(z)=Lz+N(z)\), where
+\[
+ L=\frac12\begin{pmatrix}I&I+S^2\\S^2&-I\end{pmatrix},\qquad
+ L^2=\frac14\operatorname{diag}(I+S+S^2,I+S+S^2)=0
+\]
+on balanced triples, and \(N\) contains pressure differences. If \(3^a\) divides all chart coordinates for \(a\ge1\), unit densities imply \(3^{2a}\mid N(z)\). The first step keeps order at least \(a\). The second satisfies \(T^2(z)=LN(z)+N(T(z))\), of order at least \(2a\). Thus these pulses converge 3-adically to rest. Replaying the 300 archived seeds, 284 enter a positive-exponent invariant and 16 enter the contracting class. Every certificate applies by step eight. This proves the all-time conclusion for those seeds after entry.
+
+The same nilpotence supplies a real check for the small rational witnesses in Section~\ref{sec:eleven}. If \(m=\|(h,J)\|_\infty\le1\), then \(\|L\|_\infty\le3/2\) and \(\|N(z)\|_\infty\le m^2/(10000-2m)\). Consequently the first-step norm is below 2, and the two-step norm is bounded by \(3/(2\cdot9998)+4/9996<1\). Induction gives physical densities greater than \(9996\) throughout. All 121 representatives satisfy the initial \(h,J\) norm bound by exact rational evaluation. \pinned{real-decay/README.md}{Real small-pulse source}.
+
+\section{Which pressure survives the first refused output?}\label{sec:fixed}
+
+The fixed-capacity charts use the same original integer pulse at \(p=11\). A trace row labelled \(t+1\) records the state after streaming and the pressures consumed to produce it. Its two contrasts are \(C_{02}(t),C_{12}(t)\) in \eqref{eq:target}. Throughout this section \(w\) is the requested field width, \(N\) the center capacity and \(e\) the incoming physical scale. Write \(R_i=10000\,p^e+z_i\) and \(G_i=p^\beta j_i^2/(2R_i)\) for the scaled pressure. Then \(C_{i2}=G_i-G_2\).
+
+\paragraph{The pole into output 2,050.}
+At input 2,049, \(e=500\), the density orders are \((0,0,1)\), all momenta are units and \(\beta=1\). Write \(R_2=11u\) with \(u\equiv6\) and \(j_2\equiv1\bmod11\). Replacing \(R_2\) by \(R_2+m11^w\) changes each contrast, modulo \(11^w\), by
+\[
+   m11^{w-1}\frac{j_2^2}{2u^2}\equiv 2m11^{w-1}.
+\]
+Indeed inversion of \(u+m11^{w-1}\) contributes the displayed first difference. Its quadratic correction is divisible by \(11^{2(w-1)}\). Changes of the other \(w\)-digit fields contribute zero at the requested width. The older enclosure admits all eleven values of the missing density digit. Evaluating the chosen integer center at capacity \(N\) and transporting the physical uncertainty separately preserves this digit on the original pulse.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(N\)& \(w\)& Digit of \(R_2\) at \(11^w\)& Top digits of \((C_{02},C_{12})\)& Last output& First refusal\\\midrule
+252&6&0&\((5,4)\)&2,062&2,063\\
+390&144&8&\((10,2)\)&2,062&2,063\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both reads reduce to \((845756,748417)\bmod 11^6\). Each chart crosses 431 scale-bump collisions. The independent 910-digit modular reference finishes with 407 digits. The polynomial calculation in the skill starts separately at width 1,100 and agrees on all 24,756 recorded field coordinates and 8,248 contrast residues across the two profiles. Its wider source is used for verification. The earlier step-6 source certificate also determines 73 digits through output 2,050 from its 319-digit reading. Each count refers to a different input or representation.
+\href{https://github.com/Skyelabz210/Theory-of-the-One/tree/fe840faf5d00934b39771d5a7bb271426c8b743a/evidence/current/cram-research-cycle/prime-observables}{Pinned fixed-capacity producers and receipts}.
+
+\paragraph{A direct read from a field packet.}
+For \(p\ge5\), suppose the six normalized fields are known to \(n\) digits and each \(r_i=v_p(R_i)<n\). Let \(s_i\) be the momentum order capped at \(n\). The tags determine \(\beta\), since an unresolved zero momentum contributes \(r_i-2n<0\). Put \(h_i=\beta+2s_i-r_i\). To read \(G_i\bmod p^m\), return zero if \(h_i\ge m\). Otherwise \(m-h_i\) digits of the two units suffice when
+\[
+       m-h_i\le \min(n-r_i,n-s_i).
+\]
+Indeed, compatible division leaves the two units at these widths. Form their squared-momentum quotient modulo \(p^{m-h_i}\), with unit divisor \(2(R_i/p^{r_i})\), and multiply by \(p^{h_i}\). Applying the test only to the two selected pressures gives a sufficient pair read. Sharpness on a correlated enclosure requires examining its allowed variations.
+
+\begin{theorem}[Sharp precision of the two contrasts into output 2,063]\label{thm:2063}
+For either profile above, let the domain be the \emph{entire stored state enclosure} at input \(2,062\). The largest numbers of common base-11 digits of \(C_{02}(2062)\) and \(C_{12}(2062)\) on this domain are \(w-1\) and \(w+1\), respectively.
+\end{theorem}
+\begin{proof}
+Here \(e=502\). In order \((z_0,j_0,z_1,j_1,z_2,j_2)\), the fields reduce modulo 11 to \((0,9,10,9,1,4)\). The orders of \(R_i\) are \((1,0,0)\), \(R_0/11\equiv2\bmod11\), and \(\beta=1\). These tags are fixed by the available fields since \(w\ge6\). The public background vanishes at all widths used in this argument.
+
+For plane 0, \(G_0=j_0^2/(2(R_0/11))\). The fields give \(w-1\) digits of its unit denominator. For planes 1 and 2 the densities are units, so each \(G_i=11j_i^2/(2R_i)\) is determined modulo \(11^{w+1}\) from the \(w\)-digit fields. This proves both lower bounds and supplies a direct read of \(C_{12}\).
+
+For sharpness, the stored enclosure is the center plus \(11^w\) times its column span with an isotropic \(11^4\) tail. In balanced coordinate order \((z_0,z_1,j_0,j_1)\) it has a column \(v\equiv(1,0,7,0)\bmod11\). Use the actual stored column and the eleven states \(x_t=x_{\rm center}+t11^w v\) for \(0\le t<11\). They have the same visible fields. In \(R_0/11\) their perturbation starts at \(t11^{w-1}\). The first differing place of \(C_{02}\) has coefficient
+\[
+      -\frac{9^2}{2\cdot2^2}\,t \equiv 5t \pmod{11}.
+\]
+The change in \(j_0\) is divisible by \(11^w\). The quadratic inverse correction vanishes modulo \(11^w\).
+
+For \(C_{12}\), the leading displacements of plane 1 vanish modulo 11 after removing \(t11^w\). Balance gives plane-2 displacements \((-1,-7)\) in density and momentum. Set \(h=j_2/R_2\equiv4\bmod11\). The differential of \(j^2/(2R)\) is \(h\,\delta j-(h^2/2)\delta R\). Subtraction of the plane-2 pressure therefore gives
+\[
+ C_{12}(x_t)-C_{12}(x_0)
+       \equiv t11^{w+1}(7h-h^2/2)
+       \equiv 9t11^{w+1}\pmod{11^{w+2}} .
+\]
+The unit denominators and the factor 11 put the quadratic remainder at order at least \(2w+1\). Both coefficients are units modulo 11. Thus each next digit takes all eleven values. These witnesses lie in the carried enclosure. Reachability from a single fixed initial seed is a separate condition.
+\end{proof}
+
+On the actual trajectory the two residues at output 2,063 are \((717905,416009)\bmod11^6\). The wider polynomial calculation supplies the first value at this precision. The six-digit online packet itself reads \(C_{12}=12816936\bmod11^7\). The 144-digit packet similarly reads \(C_{12}\bmod11^{145}\). A program can return this single contrast at the refused transition. Advancing the full state past that transition still requires a certified state update.
+
+\subsection*{What the multi-prime measurements establish}
+With \(N=252,w=6\), the archives cover thirteen prescribed pulses at each of seven primes and fifteen additional prime-specific seeds. The terminal-step column in the raw data is named \code{refusal} even when the run reached its requested horizon. The table uses the stop reason in each row.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+Primes & Cases & Horizon stops & Observed precision refusals\\\midrule
+\(5,7,13,17,19\)&77&77&Each completed 12,000 transitions.\\
+\(11\)&13&0&First refused outputs range from 674 to 2,123.\\
+\(29\)&16&0&First refused outputs range from 2,466 to 3,339.\\
+\bottomrule
+\end{tabularx}\end{center}
+Over these 106 runs, the exact-rational comparisons cover the seed and eight updates, 954 state comparisons in total. The two modular reference runs use widths 320 and 336. They agree with the tested fields and scales over the certified prefix, 991,574 states in total. Agreement of the two finite reference rings is an empirical precision measurement. In particular, the raw field \code{true_consumption_final} measures their loss of common digits.
+
+There are also 125 capacity observations, eleven paired capacity/width observations, and four separate 441-seed scans through horizon 1,000. On the original pulse at \(p=11,w=6\), the first refusal rises from 2,063 at \(N=252\) to 7,213 at \(N=892\). Adjacent capacities in the dense 252--300 interval have refusal-step changes \(0,3,4,7,10,13,16\). At \(p=29\) the same pulse first refuses at 3,276 for \(N=252\) and 9,204 for \(N=700\). Those are finite observations of register capacity on a three-plane grid. A growth law for untested capacities requires another argument.
+
+\section{Proof index, reproduction and scope}\label{sec:reproduce}
+
+The accompanying project skill is named \code{cram-fluid-prime-power}. The repository contains its instructions, scripts, data and cached step-1,000 certificate under \code{.agents/skills/}. From the skill directory use a Python environment with the pinned dependency. The verification run for this edition used Python 3.12.14 and gmpy2 2.2.2.
+\begin{verbatim}
+python3 -m pip install -r requirements.txt
+python3 -B scripts/controls.py
+python3 -B scripts/fluid.py replay --supplied
+python3 -B scripts/earlier/verify.py
+python3 -B scripts/fluid.py check assets/prime11-step1000.json
+\end{verbatim}
+To generate the prime-7 certificate and read an example from its initial density residues, run
+\begin{verbatim}
+python3 -B scripts/fluid.py certify --prime 7 --steps 1 --prefix 3 \
+  --digits 4 --width 12 --planes 1 2 > local.json
+python3 -B scripts/fluid.py read --certificate local.json \
+  --densities 344 -1 --known-digits 5
+\end{verbatim}
+The returned value is 1,541 modulo 2,401. The command \code{python3 -B scripts/fluid.py proof local.json} recomputes the certificate and writes the specialized theorem and proof as Markdown. To regenerate the prime-11 theorem, use \code{--prime 11 --steps 1000 --prefix 117 --digits 5 --width 660 --planes 0 2}. A cached certificate binds the ordered parameters, evidence and decoder with a digest. Recompute an imported certificate with \code{check} to establish its arithmetic content. The generic affine verifier handles primes \(p\ge5\) for this model. The strict all-time charts for 2 and 3 have dedicated verifiers.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Executable evidence inside the skill\\\midrule
+All-lifts theorem and ranks &
+\code{scripts/replay/local_certificate.py}, \code{certify}, and \code{assets/prime11-step1000.json}.\\
+Finite-difference obstruction and 49 classes &
+\code{scripts/controls.py} derives the rational target and compares every representative to the polynomial step.\\
+Physical and strict laws &
+\code{scripts/replay/charts.py} returns each finite chart. \code{experiments.py} checks nonzero fields, width boundaries and first crossings.\\
+Forward work and source reads &
+\code{scripts/replay/producer.py} executes both representations. \code{experiments.py} checks the independent physical path and wider starts.\\
+All seven integers, tray 1, predecessors &
+\code{scripts/replay/boundary.py} compares modular, integer and rational calculations.\\
+Earlier carrier results &
+\code{scripts/earlier/verify.py} checks the 11-adic histories, ternary pulse sample and step-nine denominator assignment.\\
+Sharp contrast limits at output 2,063 &
+\code{scripts/packet.py} reads the surviving contrast. The two offline profiled results are in \code{assets/prime11-step2063.json}.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+\paragraph{Input provenance.}
+In the repository, change to the directory below. The two replays regenerate the step-2,063 receipt and compare each saved sweep record with a fresh execution.
+\begin{verbatim}
+cd evidence/current/cram-research-cycle/prime-observables
+python3 -B replay_packet.py
+python3 -B replay_sweeps.py --jobs 4
+\end{verbatim}
+The two step-2,050 archive digests are recorded in \code{archives/SHA256SUMS}. The present paper adds a target-specific read and a polynomial cross-check to those primary sources.
+
+The original prime-power ZIP, prime-power receipt and repeated census receipt have SHA-256 prefixes \code{edf7cf1f55d65270}, \code{852a4a462749555e} and \code{aa8f59d4f99390a1}. Full digests and seven original script hashes are in \code{scripts/replay/receipts.json}. The repeated census is byte-identical to the first uploaded census. Original scripts F through K were rerun. F recovered seven integers at each of steps 1--9, and the deterministic G--K transcripts match the 238 lines in the supplied receipt. The seven computational result groups are checked against their full structured data. The prior carrier replay has its own hashes and three result groups.
+
+\paragraph{Mathematical dependencies.}
+The general fiber criterion is stated in Lean. In the namespace \code{KElimination.ExactObservation}, the theorem \code{recoverable_iff} gives factorization on the observed image. The theorem \code{collision_obstructs_query} gives the two-input obstruction. In this paper the explicit linear form constructs a decoder on the stated source family, and the nonzero second difference obstructs an affine decoder at a higher precision. The cited Lean source was inspected. The fluid charts, cost counts and numerical slopes here have classical derivations and exact Python certificates. A Lean formalization of those fixture-specific calculations would be additional work. \href{https://github.com/Skyelabz210/NINE65_v7/blob/64c1c89b191093dc12cf81b87da5fb1a02c46dc1/lean4/CRAMUniversal/KElimination/UniversalResearch/ExactObservation.lean}{Exact observation theorems}.
+
+\paragraph{Scope and open questions.}
+The recurrence is exact on three periodic planes. The equality for every lift at \(T=1000\) uses the declared initial ball, plane pair, five target digits and zero momentum. As Section~\ref{sec:seven} shows, increasing target precision can require nonlinear information. The all-time results use closed charts at the specified primes. Growth laws at 11 and 29, later staircase spacings, minimal working width across every possible implementation, and a complete classification of rational predecessors remain open here. The supplied \emph{Theory of the One} white paper contains additional subjects. The proofs in this edition concern its discrete fluid and residue-observation framework.
+
+\end{document}

@@ -1,0 +1,22 @@
+import N02CrankLive
+
+#check CrankCompose.ordinary_crank_signed_square
+#print axioms CrankCompose.ordinary_crank_signed_square
+#check MockThetaAnalytic.N02CrankLive.crank_mode_eq_true
+#print axioms MockThetaAnalytic.N02CrankLive.crank_mode_eq_true
+#check MockThetaAnalytic.N02CrankLive.crank_packet_authentic
+#print axioms MockThetaAnalytic.N02CrankLive.crank_packet_authentic
+#check MockThetaAnalytic.N02CrankLive.crank_decoded_theta
+#print axioms MockThetaAnalytic.N02CrankLive.crank_decoded_theta
+#check MockThetaAnalytic.N02CrankLive.crank_endpoint_eq
+#print axioms MockThetaAnalytic.N02CrankLive.crank_endpoint_eq
+#check MockThetaAnalytic.N02CrankLive.crank_endpoint_tail
+#print axioms MockThetaAnalytic.N02CrankLive.crank_endpoint_tail
+#check KElimination.CrankParityProduct.corrected_eta_quotient
+#print axioms KElimination.CrankParityProduct.corrected_eta_quotient
+#check KElimination.CrankWeightedEuler.weighted_eta_quotient
+#print axioms KElimination.CrankWeightedEuler.weighted_eta_quotient
+#check MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer
+#print axioms MockThetaAnalytic.ShadowPacketAudit.decoded_theta_eq_consumer
+#check MockThetaAnalytic.translated_tail_4267
+#print axioms MockThetaAnalytic.translated_tail_4267

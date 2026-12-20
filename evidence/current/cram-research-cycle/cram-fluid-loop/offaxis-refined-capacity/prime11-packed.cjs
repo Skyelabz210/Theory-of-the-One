@@ -1,0 +1,155 @@
+"use strict";
+const N=16,p=11n, grid=Array.from({length:256},(_,i)=>i);
+const P=w=>p**BigInt(w), mod=(x,q)=>(x%q+q)%q, qxy=i=>[i>>4,i&15], addr=(x,y)=>((x&15)<<4)+(y&15);
+const check=(ok,msg)=>{if(!ok)throw Error(msg);};
+const full=[],group=[], Z=[0n,0n,0n,0n], C=x=>[x,0n,0n,0n], One=C(1n);
+const eq=(a,b)=>a.every((x,i)=>x===b[i]);
+for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++){
+ group.push([x,y,BigInt((x===0?4:1)*(y===0?4:1))]);
+ for(let z=-1;z<=1;z++){
+   const d=x*x+y*y+z*z;
+   if(d<3)full.push([x,y,d===0?12n:d===1?2n:1n]);
+ }
+}
+function root(w){
+ let a=3n,M=p;
+ for(let i=1;i<w;i++){let q=M*p;while(mod(a*a+2n,q)!==0n)a+=M;M=q;}
+ return a;
+}
+function arithmetic(w,a){
+ const M=P(w),read=x=>mod(x,M);
+ const add=(a,b)=>a.map((x,i)=>read(x+b[i])), sc=(a,t)=>a.map(x=>read(x*t));
+ const unit=a=>a.some(x=>x%p!==0n);
+ function mulMod(u,v,q){
+  const y=Array(7).fill(0n);
+  for(let j=0;j<4;j++)for(let k=0;k<4;k++)y[j+k]+=u[j]*v[k];
+  for(let j=6;j>=4;j--){const x=mod(y[j],q);y[j-4]+=x;y[j-2]-=a*x;}
+  return y.slice(0,4).map(x=>mod(x,q));
+ }
+ const mul=(u,v)=>mulMod(u,v,M), sq=u=>mul(u,u);
+ function pow(u,k,q=M){
+  let r=One;for(;k;k>>=1n,u=mulMod(u,u,q))if(k&1n)r=mulMod(r,u,q);return r;
+ }
+ function inv(u){
+  check(unit(u),"nonunit refusal");
+  let x=pow(u,p**4n-2n,p);
+  for(let k=1;k<w;k*=2)x=mul(x,add(C(2n),sc(mul(u,x),-1n)));
+  check(eq(mul(u,x),One),"invalid reciprocal");
+  return x;
+ }
+ const z=[0n,1n,0n,0n],zp=Array.from({length:16},(_,i)=>pow(z,BigInt(i)));
+ check(eq(zp[8],C(M-1n)),"root order");
+ const i2=inv(C(2n))[0];
+ const cos=t=>sc(add(zp[t&15],zp[-t&15]),i2);
+ const sin=t=>sc(mul(add(zp[t&15],sc(zp[-t&15],-1n)),zp[4]),-i2);
+ return {M,read,add,sc,mul,sq,unit,inv,cos,sin};
+}
+function run(w){
+ const a=root(w);
+ const {M,read,add,sc,mul,sq,unit,inv,cos,sin}=arithmetic(w,a);
+ const i64=inv(C(64n))[0], i8192=inv(C(8192n))[0], i72=inv(C(72n))[0];
+ const source=grid.map(i=>{
+  const [x,y]=qxy(i), s=sin(x+2*y),t=sin(2*x+y);
+  const rho=add(One,sc(add(cos(3*x+3*y),sc(cos(y-x),9n)),-3n*i8192));
+  return [rho,sc(add(sc(s,2n),t),i64),sc(add(s,sc(t,2n)),-i64)];
+ });
+ const mk=()=>grid.map(()=>[Z,Z,Z]);
+ function first(xs,dirs){
+  const ys=mk();
+  for(const [i,[rho,u,v]] of xs.entries()){
+   const [x,y]=qxy(i),norm=add(sq(u),sq(v));
+   for(const [a,b,w] of dirs){
+    const z=add(sc(u,BigInt(a)),sc(v,BigInt(b)));
+    const f=sc(mul(rho,add(add(C(2n),sc(z,6n)),add(sc(sq(z),9n),sc(norm,-3n)))),w*i72);
+    const k=addr(x+a,y+b);
+    for(const [j,t] of [1n,BigInt(a),BigInt(b)].entries())ys[k][j]=add(ys[k][j],sc(f,t));
+   }
+  }
+  return ys;
+ }
+ function step(xs,dirs){
+  const ys=mk();
+  for(const [i,[rho,j,k]] of xs.entries()){
+   const [x,y]=qxy(i),norm=add(sq(j),sq(k)),rInv=inv(rho);
+   for(const [a,b,w] of dirs){
+    const z=add(sc(j,BigInt(a)),sc(k,BigInt(b)));
+    const f=sc(add(sc(add(rho,sc(z,3n)),2n),mul(add(sc(sq(z),9n),sc(norm,-3n)),rInv)),w*i72);
+    const jj=addr(x+a,y+b);
+    for(const [k,t] of [1n,BigInt(a),BigInt(b)].entries())ys[jj][k]=add(ys[jj][k],sc(f,t));
+   }
+  }
+  return ys;
+ }
+
+ const tr=(i,g)=>{let [x,y]=qxy(i);if(g&2)[x,y]=[y+8,x+8];if(g&1)[x,y]=[-x,-y];return addr(x,y);};
+ const reps=[], where=grid.map(()=>null);
+ for(const i of grid)if(!where[i]){
+   const j=reps.length, members=new Set();
+   for(let g=0;g<4;g++){const k=tr(i,g);members.add(k);if(!where[k])where[k]=[j,g];}
+   reps.push({i,n:members.size,b:tr(i,1)===i?0:tr(i,2)===i?1:tr(i,3)===i?-1:2});
+ }
+ const pack=([r,u,v],b)=>{
+  check(b===2||(b===0?eq(u,Z)&&eq(v,Z):eq(v,sc(u,BigInt(b)))),"stabilizer");
+  return b===2?[r,u,v]:b===0?[r]:[r,u];
+ };
+ const get=(st,j,g)=>{
+  const [r,u=Z,v=Z]=st[j],b=reps[j].b, uv=b===2?[u,v]:[u,sc(u,BigInt(b))];
+  if(g&2)uv.reverse();
+  if(g&1)return [r,sc(uv[0],-1n),sc(uv[1],-1n)];
+  return [r,...uv];
+ };
+ function packedStep(st,launch){
+  return reps.map(({i,b})=>{
+   const [x,y]=qxy(i), field=[Z,Z,Z];
+   for(const [a,bp,w] of group){
+    const [j,g]=where[addr(x-a,y-bp)],[rho,u,v]=get(st,j,g);
+    const z=add(sc(u,BigInt(a)),sc(v,BigInt(bp))), E=add(sc(sq(z),9n),sc(add(sq(u),sq(v)),-3n));
+    const f=sc(launch?mul(rho,add(add(C(2n),sc(z,6n)),E)):add(sc(add(rho,sc(z,3n)),2n),mul(E,inv(rho))),w*i72);
+    for(const [k,s] of [1n,BigInt(a),BigInt(bp)].entries())field[k]=add(field[k],sc(f,s));
+   }
+   return pack(field,b);
+  });
+ }
+ let packed=reps.map(({i,b})=>pack(source[i],b)), packedChecks=0;
+ const initials=grid.filter(i=>!unit(source[i][0])), poles=[initials];
+ let state,ref,comparisons=0;
+ for(let t=0;t<4;t++){
+  state=t===0?first(source,group):step(state,group);
+  ref=t===0?first(source,full):step(ref,full);
+  for(let k=0;k<3;k++){
+   const s=state.reduce((a,z)=>add(a,z[k]),Z);
+   check(eq(s,C(k===0?read(256n):0n)),"mass or momentum conservation");
+   for(let i=0;i<256;i++){check(eq(state[i][k],ref[i][k]),"full population mismatch");comparisons++;}
+  }
+  packed=packedStep(packed,t===0);
+  for(const [i,[j,g]] of where.entries())for(const [m,f] of get(packed,j,g).entries()){
+   check(eq(f,ref[i][m]),"packed state with independent full populations");packedChecks++;
+  }
+  poles.push(grid.filter(i=>!unit(state[i][0])));
+ }
+ function readPressure(xs,qx,qy,expand){
+  const z=xs.reduce((acc,[rho,j,k],i)=>{
+   const [x,y]=qxy(i), invR=inv(rho), u=sc(mul(j,invR),BigInt(qx)), v=sc(mul(k,invR),BigInt(qy));
+   const H=expand?add(add(sq(u),sq(v)),sc(mul(u,v),2n)):sq(add(u,v));
+   return add(acc,mul(H,cos(qx*x+qy*y)));
+  },Z);
+  return sc(z,-8n*inv(C(BigInt(256*(qx*qx+qy*qy))))[0]);
+ }
+ const compressed=[[3,3],[-1,1]].map(([qx,qy])=>{
+  const a=reps.reduce((agg,{i,n},j)=>{
+   const [rho,u,v]=get(packed,j,0),[x,y]=qxy(i),q=add(sc(u,BigInt(qx)),sc(v,BigInt(qy)));
+   return add(agg,sc(mul(sq(mul(q,inv(rho))),cos(qx*x+qy*y)),BigInt(n)));
+  },Z);
+  return sc(a,-8n*inv(C(BigInt(256*(qx*qx+qy*qy))))[0]);
+ });
+ const pressure=[[3,3],[-1,1]].map(([x,y])=>{
+  const a=readPressure(state,x,y,false), b=readPressure(ref,x,y,true);
+  check(eq(a,b),"pressure cross expansion mismatch");check(eq(a,compressed[x===3?0:1]),"packed pressure");check(unit(a),"expected unit pressure target");
+  return a.map(String);
+ });
+ return {width:w,packedOrbits:reps.length,packedCoordinates:packed.reduce((s,x)=>s+x.length,0),packedChecks,root:String(a),nonunitIndices:poles,comparisons,scaleBump:[0,0,0,0],widthLoss:[0,0,0,0],pressure};
+}
+const runs=[run(1),run(12),run(20)];
+for(const r of runs.slice(0,-1))for(let j=0;j<2;j++)check(r.pressure[j].every((x,i)=>BigInt(x)===mod(BigInt(runs[2].pressure[j][i]),P(r.width))),"nested precision mismatch");
+check(runs.every(r=>r.nonunitIndices.slice(1).every(x=>x.length===0)),"unexpected post-launch poles");
+console.log(JSON.stringify(runs,null,2));

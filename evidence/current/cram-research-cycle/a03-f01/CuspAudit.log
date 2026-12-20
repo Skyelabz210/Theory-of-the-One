@@ -1,0 +1,26 @@
+def MockThetaAnalytic.radialB : ℂ → ℂ :=
+fun q => ∏' (n : ℕ), (1 - q ^ (n + 1)) / (1 + q ^ (n + 1)) ^ 2
+MockThetaAnalytic.radialB_eq_pochhammers {q : ℂ} (hq : ‖q‖ < 1) :
+  radialB q = radialEulerProduct q / radialPlusProduct q ^ 2
+MockThetaAnalytic.radialPlus_mul_radialB_eq_gauss (q : ℂ) (hq : ‖q‖ < 1) :
+  radialPlusProduct q * radialB q = 1 + 2 * ∑' (k : ℕ), (-1) ^ (k + 1) * q ^ (k + 1) ^ 2
+MockThetaAnalytic.watson_compensated_identity (q : ℂ) (hq : ‖q‖ < 1) : radialF q + radialB q = 2 * watsonPhi q
+MockThetaAnalytic.watson_compensated_sub_identity (q : ℂ) (hq : ‖q‖ < 1) : radialF q - radialB q = -4 * watsonPsi q
+MockThetaAnalytic.watsonPhi_radial_limit_of_odd {ζ : ℂ} {k : ℕ} (hk : 0 < k) (hζ : IsPrimitiveRoot ζ (2 * k))
+  (hodd : Odd k) : Tendsto (fun t => watsonPhi (↑t * ζ)) (𝓝[<] 1) (𝓝 (watsonPhi ζ))
+MockThetaAnalytic.watsonPsi_radial_limit_of_even {ζ : ℂ} {k : ℕ} (hk : 0 < k) (hζ : IsPrimitiveRoot ζ (2 * k))
+  (heven : Even k) : Tendsto (fun t => watsonPsi (↑t * ζ)) (𝓝[<] 1) (𝓝 (watsonPsi ζ))
+MockThetaAnalytic.watsonFiniteBoundary_eq_boundaryValue {q : ℂ} {k : ℕ} (hk : 0 < k) (hq : IsPrimitiveRoot q (2 * k)) :
+  watsonFiniteBoundary k q = boundaryValue k q
+MockThetaAnalytic.radialF_compensated_tendsto_boundary_of_half_power {ζ : ℂ} {k : ℕ} (hζ : ζ ^ k = -1) :
+  Tendsto (fun t => radialF (↑t * ζ) - (-1) ^ k * radialB (↑t * ζ)) (𝓝[<] 1) (𝓝 (boundaryValue k ζ))
+TheoryA03.compensated_at_neg_one : Tendsto (fun t => radialF (-↑t) + radialB (-↑t)) (𝓝[<] 1) (𝓝 4)
+TheoryA03.compensated_at_i : Tendsto (fun t => radialF (↑t * I) - radialB (↑t * I)) (𝓝[<] 1) (𝓝 (4 * I))
+TheoryA03.totalized_radialF_at_neg_one : radialF (-1) = 1
+TheoryA03.totalized_radialF_at_i : radialF I = 3 / 2
+'MockThetaAnalytic.radialF_compensated_tendsto_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoryA03.compensated_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoryA03.compensated_at_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoryA03.totalized_radialF_of_half_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoryA03.totalized_radialF_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoryA03.totalized_radialF_at_i' depends on axioms: [propext, Classical.choice, Quot.sound]

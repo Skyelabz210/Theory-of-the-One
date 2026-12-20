@@ -12,9 +12,17 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 Local runs on 17 December 2026: `sh tools/verify_winding_engine.sh` exited 0 (457 core theorem declarations; ten module audits, including SisterSchedule 86 / 111, ScheduleTower 24 / 32, ScheduleCharacters 64 / 81 and SafeBasisPhase 34 / 35 theorems / kernel declarations). `python3 verify_analytic.py` exited 0: `PASS analytic audit: 2172 declarations in 70 modules`, with ScheduleRadial 31 / 33. [Analytic receipt](../adapters/MockThetaAnalytic/verification.json)
 
+## 6 December 2026 — fixed-capacity prime-11 checkpoint
+
+[Prime observables](current/cram-research-cycle/prime-observables/README.md): imported fixed-capacity profiles crossed 431 poles, passed through output 2062, and first refused 2063. Supplied hashes and reference replays were checked. General local precision proofs are classical with exact replay; six normalization, invisibility and alias lemmas passed a targeted pinned Lean build. The full local precision formalization and wider-machine transfer remain open.
+
 ## 5 December 2026 — Watson root at −1 in characteristics 2 and 3
 
 **Lean, every positive k in characteristic 3:** `watson_rootMultiplicity_char_three` gives the multiplicity \(3^{v_3(k)}\), except for odd \(k\equiv2\pmod3\). There it is 4 when \(k\equiv17\pmod{18}\) and 3 otherwise (`FORWatsonCharThree.lean`). The exceptional class rests on two new theorems, which hold over any commutative ring for odd \(k\): \(\Delta_k'''(-1)=2k(k^5+3k^4+6k^3+16k^2+41k+83)\) for \(k\ge3\), and \(\Delta_k''''(-1)=-2k(k^7+4k^6+10k^5+34k^4+127k^3+430k^2+1236k+2718)\) for \(k\ge5\). **Lean, every odd k in characteristic 2:** \((X^k+1)^2\mid\Delta_k\) over \(\mathbb F_2\), and the multiplicity is exactly 2 (`FORWatsonCharTwo.lean`). All new declarations use only `propext`, `Classical.choice` and `Quot.sound`. **Executed, not proved:** characteristic 2 with even \(k\) gives \(2^{v_2(k)+1}\). Full-degree division over \(\mathbb F_2\) shows \((X^k+1)^2\mid\Delta_k\) with a unit cofactor for every \(k\le256\). Truncated Taylor arithmetic agrees through \(k=600\). [Review and dependency graph](../docs/reviews/2026-12-05-watson-exceptional-characteristics.md) · [Receipt](current/quantum-radial/watson-exceptional-characteristics.json)
+
+## 17 December 2026 — independent replay of the CRAM fluid bundle
+
+The fluid replay bundle on `main` was regenerated on a separate machine, and every receipt matched the archive byte for byte. That covers the 25-step N32 production readout, the 16³ to 128³ recovery, both amplitude-1/4 continuum chains and the Lean proof. The certified statement is unchanged: one explicit initial datum, with general three-dimensional regularity open. [Replay record](current/cram-research-cycle/cram-fluid-loop/session-bundle/INDEPENDENT_REPLAY_2026-12-14.md)
 
 ## 30 November 2026 — current CRAM evidence reconciliation
 

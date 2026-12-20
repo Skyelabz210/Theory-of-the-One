@@ -1,0 +1,1806 @@
+{
+  "provenance": {
+    "uploaded_files_sha256": {
+      "1-CRAM-Native-PrimePower-Receipts.txt": "852a4a462749555eb2360c07c8be770f76e38d3a7b7b4907cf422276ca98ca8e",
+      "2-CRAM-Native-PrimePower-Scripts.zip": "edf7cf1f55d6527003982da581d80e668ecd971664389144e79b190d010edf90",
+      "3-Fluid-Census-Receipts-2.txt": "aa8f59d4f99390a14dc3e8f6e931d6e6d683f27ff38b255b2a2b18ee6c17011e"
+    },
+    "earlier_census_sha256": "aa8f59d4f99390a14dc3e8f6e931d6e6d683f27ff38b255b2a2b18ee6c17011e",
+    "supplied_scripts_sha256": {
+      "cram_native_f.py": "95adca97a7fbb1900158ecdfa3c3f2b35092856599f3d7cf6660acc6e4761076",
+      "cram_native_g.py": "0d2d51a5570b943fa0be1f0b8bd8a5efb473dfc233884496f4a76aeb40115a4f",
+      "cram_native_h.py": "75750eebc3893c6d682821bc96e0fe8e095fe987be9f8969f9a258ee539b4c16",
+      "cram_native_i.py": "74f3ee49b88f75bac85971ee379d3bdb98e0a8f977185430fa56191feff0752c",
+      "cram_native_j.py": "b5f258275671145c3e8410bc4fcf5f9dc94ef2af03f6b00d89acb5a19007aad4",
+      "cram_native_k.py": "17e81dab28dedf686810fe9357a35742f13280de40a6c2c06b4ac6ea43418736",
+      "fl.py": "7856c6749f428af93b4fae3b746606b7d6685bd33ebc14a679baa17aab8ceb14"
+    },
+    "supplied_transcripts": {
+      "f": {
+        "stable_check": "all seven integers, steps 1 to 9; timings vary"
+      },
+      "g": {
+        "sha256": "5ccd8ee4c417a7a52deacb4cbcf842b6b4ca849dc6f40606df969427a2c9e8fc",
+        "lines": 73,
+        "verbatim_in_uploaded_receipt": true
+      },
+      "h": {
+        "sha256": "80ec8849365ea0b5aec78f8223dbd8e7628e1fb1fd7dd6bc0392fcf2f715eda5",
+        "lines": 22,
+        "verbatim_in_uploaded_receipt": true
+      },
+      "i": {
+        "sha256": "129a3b7b0296846a6c37451cf002753e1ef98d43ed1e4209fe13b4bff214f0b5",
+        "lines": 110,
+        "verbatim_in_uploaded_receipt": true
+      },
+      "j": {
+        "sha256": "aa52227d9c46b7d5cc5821d76a65ac4f0fd165481929c2d2c87d381084d571cf",
+        "lines": 26,
+        "verbatim_in_uploaded_receipt": true
+      },
+      "k": {
+        "sha256": "2f20cad902aea250323c367aec1edade2780821121a0fc5e0b4c676a127cd5e6",
+        "lines": 7,
+        "verbatim_in_uploaded_receipt": true
+      }
+    },
+    "pinned_research_ledger": "https://github.com/Skyelabz210/Theory-of-the-One/blob/cd99e8b16acc8d514fe6ae645aab900ee9980eb1/evidence/current/cram-research-cycle/cram-fluid-loop/seam_queue.json",
+    "prior_report_research_commit": "9f187f6cf1997ee42efc36923460f53e68a2be49",
+    "runtime": "Python 3.12.14, gmpy2 2.2.2"
+  },
+  "checks": {
+    "guard_control": {
+      "prime": 7,
+      "step": 20,
+      "start_digits": 5,
+      "momentum_plane": 1,
+      "resolved_order": 5
+    },
+    "chart_cycles": {
+      "2": {
+        "modulus": 32,
+        "cycle_entry": 5,
+        "period": 8,
+        "valuation_patterns": [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            4
+          ]
+        ]
+      },
+      "3": {
+        "modulus": 27,
+        "cycle_entry": 3,
+        "period": 27,
+        "valuation_patterns": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "strict_laws": [
+      {
+        "p": 2,
+        "T": 1,
+        "shared": 6,
+        "split": 6
+      },
+      {
+        "p": 2,
+        "T": 2,
+        "shared": 12,
+        "split": 11
+      },
+      {
+        "p": 2,
+        "T": 3,
+        "shared": 14,
+        "split": 12
+      },
+      {
+        "p": 2,
+        "T": 4,
+        "shared": 16,
+        "split": 13
+      },
+      {
+        "p": 2,
+        "T": 5,
+        "shared": 18,
+        "split": 14
+      },
+      {
+        "p": 2,
+        "T": 6,
+        "shared": 20,
+        "split": 15
+      },
+      {
+        "p": 2,
+        "T": 99,
+        "shared": 206,
+        "split": 108
+      },
+      {
+        "p": 2,
+        "T": 100,
+        "shared": 208,
+        "split": 109
+      },
+      {
+        "p": 2,
+        "T": 3000,
+        "shared": 6008,
+        "split": 3009
+      },
+      {
+        "p": 3,
+        "T": 1,
+        "shared": 4,
+        "split": 4
+      },
+      {
+        "p": 3,
+        "T": 2,
+        "shared": 9,
+        "split": 7
+      },
+      {
+        "p": 3,
+        "T": 3,
+        "shared": 10,
+        "split": 9
+      },
+      {
+        "p": 3,
+        "T": 4,
+        "shared": 11,
+        "split": 9
+      },
+      {
+        "p": 3,
+        "T": 5,
+        "shared": 12,
+        "split": 10
+      },
+      {
+        "p": 3,
+        "T": 6,
+        "shared": 13,
+        "split": 12
+      },
+      {
+        "p": 3,
+        "T": 99,
+        "shared": 106,
+        "split": 105
+      },
+      {
+        "p": 3,
+        "T": 100,
+        "shared": 107,
+        "split": 105
+      },
+      {
+        "p": 3,
+        "T": 3000,
+        "shared": 3007,
+        "split": 3006
+      }
+    ],
+    "source_benchmarks": {
+      "budgets": [
+        {
+          "prime": 11,
+          "step": 18,
+          "shared_all": {
+            "minimum": 8,
+            "one_short_at": 18,
+            "one_short_reason": "denominator unit unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 360,
+              "product_digit_pairs": 11340,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                true,
+                18
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 360,
+              "product_digit_pairs": 11340,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "shared_contrast": {
+            "minimum": 12,
+            "one_short_at": 18,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              3,
+              0,
+              143057
+            ],
+            "work_at_minimum": {
+              "variable_products": 364,
+              "product_digit_pairs": 32688,
+              "quotient_digits": 8,
+              "trial_subtractions": 54
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                18
+              ],
+              [
+                16,
+                true,
+                18
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 724,
+              "product_digit_pairs": 76828,
+              "quotient_digits": 8,
+              "trial_subtractions": 54
+            }
+          },
+          "split_all": {
+            "minimum": 6,
+            "one_short_at": 9,
+            "one_short_reason": "field 5 unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 360,
+              "product_digit_pairs": 4849,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                true,
+                18
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 360,
+              "product_digit_pairs": 11085,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "split_contrast": {
+            "minimum": 10,
+            "one_short_at": 18,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              3,
+              0,
+              143057
+            ],
+            "work_at_minimum": {
+              "variable_products": 364,
+              "product_digit_pairs": 20269,
+              "quotient_digits": 8,
+              "trial_subtractions": 54
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                18
+              ],
+              [
+                16,
+                true,
+                18
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 726,
+              "product_digit_pairs": 76000,
+              "quotient_digits": 11,
+              "trial_subtractions": 74
+            }
+          },
+          "terminal_widths": {
+            "shared_shifts": 4,
+            "shared_numerator_digits": 8,
+            "shared_denominator_unit_digits": 5,
+            "split_numerator_digits": 6,
+            "split_denominator_unit_digits": 5,
+            "density_orders": [
+              0,
+              0,
+              0
+            ],
+            "momentum_orders_or_lower_bounds": [
+              1,
+              0,
+              0
+            ],
+            "required_pressure_unit_digits_by_plane": [
+              3,
+              0,
+              5
+            ]
+          }
+        },
+        {
+          "prime": 11,
+          "step": 100,
+          "shared_all": {
+            "minimum": 61,
+            "one_short_at": 100,
+            "one_short_reason": "denominator unit unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 2000,
+              "product_digit_pairs": 4730880,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                21
+              ],
+              [
+                16,
+                false,
+                37
+              ],
+              [
+                32,
+                false,
+                67
+              ],
+              [
+                64,
+                true,
+                100
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 4500,
+              "product_digit_pairs": 6204840,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "shared_contrast": {
+            "minimum": 65,
+            "one_short_at": 100,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              28,
+              1,
+              16276
+            ],
+            "work_at_minimum": {
+              "variable_products": 2004,
+              "product_digit_pairs": 5530962,
+              "quotient_digits": 9,
+              "trial_subtractions": 56
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                100
+              ],
+              [
+                128,
+                true,
+                100
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 7806,
+              "product_digit_pairs": 32859354,
+              "quotient_digits": 13,
+              "trial_subtractions": 82
+            }
+          },
+          "split_all": {
+            "minimum": 34,
+            "one_short_at": 100,
+            "one_short_reason": "field 2 unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 2000,
+              "product_digit_pairs": 999054,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                61
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                true,
+                100
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 5694,
+              "product_digit_pairs": 6263970,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "split_contrast": {
+            "minimum": 38,
+            "one_short_at": 100,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              28,
+              1,
+              16276
+            ],
+            "work_at_minimum": {
+              "variable_products": 2004,
+              "product_digit_pairs": 1365888,
+              "quotient_digits": 9,
+              "trial_subtractions": 56
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                true,
+                100
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 5778,
+              "product_digit_pairs": 6264345,
+              "quotient_digits": 9,
+              "trial_subtractions": 56
+            }
+          },
+          "terminal_widths": {
+            "shared_shifts": 32,
+            "shared_numerator_digits": 33,
+            "shared_denominator_unit_digits": 5,
+            "split_numerator_digits": 6,
+            "split_denominator_unit_digits": 7,
+            "density_orders": [
+              0,
+              0,
+              1
+            ],
+            "momentum_orders_or_lower_bounds": [
+              0,
+              0,
+              0
+            ],
+            "required_pressure_unit_digits_by_plane": [
+              4,
+              0,
+              5
+            ]
+          }
+        },
+        {
+          "prime": 11,
+          "step": 256,
+          "shared_all": {
+            "minimum": 137,
+            "one_short_at": 250,
+            "one_short_reason": "denominator unit unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 5120,
+              "product_digit_pairs": 54401520,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                21
+              ],
+              [
+                16,
+                false,
+                37
+              ],
+              [
+                32,
+                false,
+                67
+              ],
+              [
+                64,
+                false,
+                104
+              ],
+              [
+                128,
+                false,
+                233
+              ],
+              [
+                256,
+                true,
+                256
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 14360,
+              "product_digit_pairs": 299934520,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "shared_contrast": {
+            "minimum": 141,
+            "one_short_at": 256,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              66,
+              0,
+              97265
+            ],
+            "work_at_minimum": {
+              "variable_products": 5124,
+              "product_digit_pairs": 58615060,
+              "quotient_digits": 10,
+              "trial_subtractions": 48
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                false,
+                256
+              ],
+              [
+                256,
+                true,
+                256
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 18444,
+              "product_digit_pairs": 302579580,
+              "quotient_digits": 10,
+              "trial_subtractions": 48
+            }
+          },
+          "split_all": {
+            "minimum": 72,
+            "one_short_at": 251,
+            "one_short_reason": "field 3 unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 5120,
+              "product_digit_pairs": 8869239,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                61
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                true,
+                256
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 13211,
+              "product_digit_pairs": 52663947,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "split_contrast": {
+            "minimum": 75,
+            "one_short_at": 256,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              66,
+              0,
+              97265
+            ],
+            "work_at_minimum": {
+              "variable_products": 5124,
+              "product_digit_pairs": 10015045,
+              "quotient_digits": 10,
+              "trial_subtractions": 48
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                true,
+                256
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 13295,
+              "product_digit_pairs": 52664340,
+              "quotient_digits": 10,
+              "trial_subtractions": 48
+            }
+          },
+          "terminal_widths": {
+            "shared_shifts": 70,
+            "shared_numerator_digits": 71,
+            "shared_denominator_unit_digits": 5,
+            "split_numerator_digits": 5,
+            "split_denominator_unit_digits": 5,
+            "density_orders": [
+              0,
+              0,
+              0
+            ],
+            "momentum_orders_or_lower_bounds": [
+              0,
+              0,
+              0
+            ],
+            "required_pressure_unit_digits_by_plane": [
+              5,
+              0,
+              5
+            ]
+          }
+        },
+        {
+          "prime": 11,
+          "step": 512,
+          "shared_all": {
+            "minimum": 243,
+            "one_short_at": 503,
+            "one_short_reason": "denominator unit unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 10240,
+              "product_digit_pairs": 333081040,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                21
+              ],
+              [
+                16,
+                false,
+                37
+              ],
+              [
+                32,
+                false,
+                67
+              ],
+              [
+                64,
+                false,
+                104
+              ],
+              [
+                128,
+                false,
+                233
+              ],
+              [
+                256,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 19480,
+              "product_digit_pairs": 432014600,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "shared_contrast": {
+            "minimum": 246,
+            "one_short_at": 512,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              118,
+              1,
+              142934
+            ],
+            "work_at_minimum": {
+              "variable_products": 10244,
+              "product_digit_pairs": 344039504,
+              "quotient_digits": 8,
+              "trial_subtractions": 27
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                false,
+                512
+              ],
+              [
+                256,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 28684,
+              "product_digit_pairs": 441105144,
+              "quotient_digits": 8,
+              "trial_subtractions": 27
+            }
+          },
+          "split_all": {
+            "minimum": 127,
+            "one_short_at": 491,
+            "one_short_reason": "field 4 unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 10240,
+              "product_digit_pairs": 50622599,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                61
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 18331,
+              "product_digit_pairs": 59089913,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "split_contrast": {
+            "minimum": 128,
+            "one_short_at": 512,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              118,
+              1,
+              142934
+            ],
+            "work_at_minimum": {
+              "variable_products": 10244,
+              "product_digit_pairs": 51877941,
+              "quotient_digits": 8,
+              "trial_subtractions": 27
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 18415,
+              "product_digit_pairs": 59090270,
+              "quotient_digits": 8,
+              "trial_subtractions": 27
+            }
+          },
+          "terminal_widths": {
+            "shared_shifts": 124,
+            "shared_numerator_digits": 122,
+            "shared_denominator_unit_digits": 4,
+            "split_numerator_digits": 4,
+            "split_denominator_unit_digits": 4,
+            "density_orders": [
+              0,
+              1,
+              0
+            ],
+            "momentum_orders_or_lower_bounds": [
+              0,
+              0,
+              0
+            ],
+            "required_pressure_unit_digits_by_plane": [
+              4,
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "prime": 11,
+          "step": 1000,
+          "shared_all": {
+            "minimum": 464,
+            "one_short_at": 999,
+            "one_short_reason": "denominator unit unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 20000,
+              "product_digit_pairs": 2460083720,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                21
+              ],
+              [
+                16,
+                false,
+                37
+              ],
+              [
+                32,
+                false,
+                67
+              ],
+              [
+                64,
+                false,
+                104
+              ],
+              [
+                128,
+                false,
+                233
+              ],
+              [
+                256,
+                false,
+                546
+              ],
+              [
+                512,
+                true,
+                1000
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 40160,
+              "product_digit_pairs": 3611509040,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "shared_contrast": {
+            "minimum": 468,
+            "one_short_at": 1000,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              228,
+              0,
+              97431
+            ],
+            "work_at_minimum": {
+              "variable_products": 20004,
+              "product_digit_pairs": 2515579148,
+              "quotient_digits": 8,
+              "trial_subtractions": 59
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                false,
+                529
+              ],
+              [
+                256,
+                false,
+                1000
+              ],
+              [
+                512,
+                true,
+                1000
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 58784,
+              "product_digit_pairs": 3683721868,
+              "quotient_digits": 8,
+              "trial_subtractions": 59
+            }
+          },
+          "split_all": {
+            "minimum": 237,
+            "one_short_at": 1000,
+            "one_short_reason": "field 3 unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 20000,
+              "product_digit_pairs": 359153763,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                61
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                false,
+                529
+              ],
+              [
+                256,
+                true,
+                1000
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 38668,
+              "product_digit_pairs": 514980155,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "split_contrast": {
+            "minimum": 240,
+            "one_short_at": 1000,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              228,
+              0,
+              97431
+            ],
+            "work_at_minimum": {
+              "variable_products": 20004,
+              "product_digit_pairs": 373467665,
+              "quotient_digits": 8,
+              "trial_subtractions": 59
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                24
+              ],
+              [
+                16,
+                false,
+                66
+              ],
+              [
+                32,
+                false,
+                100
+              ],
+              [
+                64,
+                false,
+                220
+              ],
+              [
+                128,
+                false,
+                529
+              ],
+              [
+                256,
+                true,
+                1000
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 38752,
+              "product_digit_pairs": 514980516,
+              "quotient_digits": 8,
+              "trial_subtractions": 59
+            }
+          },
+          "terminal_widths": {
+            "shared_shifts": 235,
+            "shared_numerator_digits": 233,
+            "shared_denominator_unit_digits": 5,
+            "split_numerator_digits": 5,
+            "split_denominator_unit_digits": 5,
+            "density_orders": [
+              0,
+              0,
+              0
+            ],
+            "momentum_orders_or_lower_bounds": [
+              1,
+              0,
+              0
+            ],
+            "required_pressure_unit_digits_by_plane": [
+              3,
+              0,
+              5
+            ]
+          }
+        },
+        {
+          "prime": 29,
+          "step": 512,
+          "shared_all": {
+            "minimum": 145,
+            "one_short_at": 503,
+            "one_short_reason": "denominator unit unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 10240,
+              "product_digit_pairs": 130550560,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                36
+              ],
+              [
+                16,
+                false,
+                73
+              ],
+              [
+                32,
+                false,
+                124
+              ],
+              [
+                64,
+                false,
+                238
+              ],
+              [
+                128,
+                false,
+                456
+              ],
+              [
+                256,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 28780,
+              "product_digit_pairs": 613913120,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "shared_contrast": {
+            "minimum": 149,
+            "one_short_at": 512,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              70,
+              1,
+              3932210
+            ],
+            "work_at_minimum": {
+              "variable_products": 10244,
+              "product_digit_pairs": 139792868,
+              "quotient_digits": 8,
+              "trial_subtractions": 93
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                73
+              ],
+              [
+                16,
+                false,
+                124
+              ],
+              [
+                32,
+                false,
+                234
+              ],
+              [
+                64,
+                false,
+                446
+              ],
+              [
+                128,
+                false,
+                512
+              ],
+              [
+                256,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 38024,
+              "product_digit_pairs": 619648308,
+              "quotient_digits": 8,
+              "trial_subtractions": 93
+            }
+          },
+          "split_all": {
+            "minimum": 76,
+            "one_short_at": 501,
+            "one_short_reason": "field 3 unresolved",
+            "output": "all fields readable",
+            "work_at_minimum": {
+              "variable_products": 10240,
+              "product_digit_pairs": 22621729,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                73
+              ],
+              [
+                16,
+                false,
+                122
+              ],
+              [
+                32,
+                false,
+                234
+              ],
+              [
+                64,
+                false,
+                445
+              ],
+              [
+                128,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 27714,
+              "product_digit_pairs": 110746146,
+              "quotient_digits": 0,
+              "trial_subtractions": 0
+            }
+          },
+          "split_contrast": {
+            "minimum": 80,
+            "one_short_at": 512,
+            "one_short_reason": "pressure contrast unit unresolved",
+            "output": [
+              70,
+              1,
+              3932210
+            ],
+            "work_at_minimum": {
+              "variable_products": 10244,
+              "product_digit_pairs": 26203805,
+              "quotient_digits": 8,
+              "trial_subtractions": 93
+            },
+            "cold_attempts": [
+              [
+                8,
+                false,
+                73
+              ],
+              [
+                16,
+                false,
+                124
+              ],
+              [
+                32,
+                false,
+                234
+              ],
+              [
+                64,
+                false,
+                446
+              ],
+              [
+                128,
+                true,
+                512
+              ]
+            ],
+            "cold_work": {
+              "variable_products": 27755,
+              "product_digit_pairs": 110746362,
+              "quotient_digits": 8,
+              "trial_subtractions": 93
+            }
+          },
+          "terminal_widths": {
+            "shared_shifts": 74,
+            "shared_numerator_digits": 75,
+            "shared_denominator_unit_digits": 5,
+            "split_numerator_digits": 6,
+            "split_denominator_unit_digits": 5,
+            "density_orders": [
+              1,
+              1,
+              1
+            ],
+            "momentum_orders_or_lower_bounds": [
+              0,
+              0,
+              1
+            ],
+            "required_pressure_unit_digits_by_plane": [
+              5,
+              0,
+              3
+            ]
+          }
+        }
+      ],
+      "prior_contrast_controls": [
+        {
+          "step": 17,
+          "planes": [
+            0,
+            2
+          ],
+          "reference_and_neighbor": [
+            78316,
+            19752
+          ]
+        },
+        {
+          "step": 20,
+          "planes": [
+            1,
+            2
+          ],
+          "reference_and_neighbor": [
+            59354,
+            132559
+          ]
+        }
+      ]
+    },
+    "local_source_digit": {
+      "prime": 11,
+      "step": 1000,
+      "neighborhood_exponent": 117,
+      "a": 228,
+      "beta": 0,
+      "reference_contrast": 97431,
+      "slope_residues": [
+        131769,
+        14641
+      ],
+      "pressure_remainder_orders": [
+        6,
+        5,
+        5
+      ],
+      "minimum_density_order_margin": 4,
+      "minimum_state_difference_order": 4,
+      "minimum_nonlinear_remainder_order": 5,
+      "certificate_initial_width": 660,
+      "certificate_final_read_width": 190,
+      "reference_pressures_evaluated": 3003,
+      "linearized_pressures_evaluated": 6006,
+      "setup_quotient_digits": 11355102,
+      "setup_trial_subtractions": 51221594,
+      "rational_source_pairs_checked": 121,
+      "classes": 11,
+      "pairs_per_class": 11,
+      "examples": [
+        {
+          "u": 0,
+          "v": 0,
+          "contrast": 97431
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "contrast": 112072
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "contrast": 68149
+        }
+      ]
+    },
+    "staircases": {
+      "regular_cycles_entry_and_period": {
+        "5": [
+          3,
+          4
+        ],
+        "7": [
+          2,
+          12
+        ],
+        "13": [
+          3,
+          60
+        ]
+      },
+      "first_exits_beyond_200000": [
+        {
+          "p": 5,
+          "previous_budget": 16,
+          "first_exit": 257091,
+          "new_budget": 17,
+          "reason": "field 5 unresolved",
+          "S": 4,
+          "normalized_orders": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            4
+          ]
+        },
+        {
+          "p": 7,
+          "previous_budget": 10,
+          "first_exit": 690836,
+          "new_budget": 11,
+          "reason": "field 4 unresolved",
+          "S": 0,
+          "normalized_orders": [
+            0,
+            0,
+            0,
+            1,
+            10,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "integer_boundary": {
+      "prefix": [
+        {
+          "step": 1,
+          "unreduced_D_bits": 43,
+          "max_reduced_denominator_bits": 3,
+          "base_30030_upper_digit": [
+            20318,
+            9711,
+            0,
+            26792,
+            26792,
+            6474,
+            10607
+          ]
+        },
+        {
+          "step": 2,
+          "unreduced_D_bits": 213,
+          "max_reduced_denominator_bits": 47,
+          "base_30030_upper_digit": [
+            26345,
+            24427,
+            9287,
+            15056,
+            24343,
+            20659,
+            20053
+          ]
+        },
+        {
+          "step": 3,
+          "unreduced_D_bits": 892,
+          "max_reduced_denominator_bits": 224,
+          "base_30030_upper_digit": [
+            26555,
+            27382,
+            6121,
+            188,
+            12438,
+            17402,
+            3960
+          ]
+        },
+        {
+          "step": 4,
+          "unreduced_D_bits": 3609,
+          "max_reduced_denominator_bits": 936,
+          "base_30030_upper_digit": [
+            26080,
+            4166,
+            29812,
+            22110,
+            28608,
+            9341,
+            10230
+          ]
+        },
+        {
+          "step": 5,
+          "unreduced_D_bits": 14475,
+          "max_reduced_denominator_bits": 3784,
+          "base_30030_upper_digit": [
+            23342,
+            27056,
+            9660,
+            8061,
+            9417,
+            12550,
+            21120
+          ]
+        },
+        {
+          "step": 6,
+          "unreduced_D_bits": 57942,
+          "max_reduced_denominator_bits": 15173,
+          "base_30030_upper_digit": [
+            23694,
+            409,
+            5925,
+            14331,
+            6930,
+            8768,
+            16830
+          ]
+        },
+        {
+          "step": 7,
+          "unreduced_D_bits": 231810,
+          "max_reduced_denominator_bits": 60728,
+          "base_30030_upper_digit": [
+            24688,
+            17968,
+            17402,
+            26164,
+            12438,
+            21457,
+            21780
+          ]
+        },
+        {
+          "step": 8,
+          "unreduced_D_bits": 927279,
+          "max_reduced_denominator_bits": 242955,
+          "base_30030_upper_digit": [
+            9841,
+            16387,
+            3800,
+            15840,
+            7996,
+            6193,
+            27390
+          ]
+        },
+        {
+          "step": 9,
+          "unreduced_D_bits": 3709158,
+          "max_reduced_denominator_bits": 971857,
+          "base_30030_upper_digit": [
+            12826,
+            28543,
+            18690,
+            28285,
+            7996,
+            23778,
+            26070
+          ]
+        },
+        {
+          "step": 10,
+          "unreduced_D_bits": 14836673,
+          "max_reduced_denominator_bits": 3887467,
+          "base_30030_upper_digit": [
+            3978,
+            8924,
+            17127,
+            29605,
+            17769,
+            12685,
+            5940
+          ]
+        }
+      ],
+      "step10_bound_bits": 17476251,
+      "step10_primary_bits": 8738132,
+      "step10_pair_window_bits": 17476265,
+      "seven_signed_digests_at_10": [
+        "51c35b7e8655591dfe837810172bf8ba4d36b50fed8475710bb7d490bd4c308d",
+        "6c001ba3a0241e242cad536b2dd739119912c0435f745372d762c9a4ee89f6c2",
+        "fa745dc9006cdb682ced6436eaf709dbe77b8dae186d853f248621fad7d425b3",
+        "87888347ea0ceaf5251c384de30ae4d702b8072ad440a9ac57483cf96f6155ec",
+        "8e8a1c9847f51dd97240a12ae60737e5ba1efe207860739a8feccf42d496be95",
+        "3742e0d23ad05a93b558da3e33e08a7c605490bd06f5bbefad877be67c118e3f",
+        "62d9800bc74189ede0b138678f3f7de972d8501817a1f87153cc1efdb65ddec2"
+      ],
+      "reduced_rational_checks": 60,
+      "base_30030_digit_checks": 70,
+      "local_second_digit_checks": 420,
+      "raw_common_orders_at_10": {
+        "2": 1201493,
+        "3": 742741,
+        "5": 1048576,
+        "7": 0,
+        "11": 262192,
+        "13": 0
+      },
+      "cumulative_shifts_at_10": {
+        "2": 14,
+        "3": 13,
+        "5": 4,
+        "7": 0,
+        "11": 4,
+        "13": 0
+      },
+      "preimage_collision": {
+        "inputs": [
+          [
+            30000,
+            30000,
+            -60000,
+            -50000,
+            50000,
+            0,
+            7
+          ],
+          [
+            -45000,
+            -45000,
+            90000,
+            25000,
+            -25000,
+            0,
+            7
+          ]
+        ],
+        "common_unreduced_output": [
+          -13500000000000000000,
+          -13500000000000000000,
+          27000000000000000000,
+          -1500000000000000000,
+          1500000000000000000,
+          0,
+          4200000000000000
+        ],
+        "weak_pair_parameter": "10001/10000",
+        "weak_pair_common_denominator": 10002000233346667,
+        "finite_read_period": 901800900,
+        "finite_read_common_denominator": 813244864142610901
+      }
+    }
+  }
+}

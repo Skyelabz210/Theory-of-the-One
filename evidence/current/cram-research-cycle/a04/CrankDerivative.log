@@ -1,0 +1,11 @@
+TheoryC05.derivative_bridge (a : ℤ → ℂ) (G : ℂ → ℂ) (bound : ℤ → ℝ) (hG : DifferentiableAt ℂ G 1)
+  (hbound : Summable bound)
+  (hmajor : ∀ (k : ℤ), ∀ z ∈ Metric.ball 1 (1 / 2), ‖TheoryC05.termDerivative a k z‖ ≤ bound k)
+  (hQP : (fun z => ∑' (k : ℤ), TheoryC05.term a k z) =ᶠ[𝓝 1] fun z => (1 - z) * G z) :
+  ∑' (k : ℤ), (6 * ↑k + 1) * a k = G 1
+TheoryC05.signed_crank_product (q : ℂ) (hq : ‖q‖ < 1) :
+  radialEulerProduct q ^ 2 * radialB q = radialEulerProduct q ^ 3 / radialPlusProduct q ^ 2
+'TheoryC05.hasDerivAt_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoryC05.derivative_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoryC05.signed_crank_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.crankEuler_degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]

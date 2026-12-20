@@ -1,0 +1,597 @@
+Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)
+Theory-of-the-One de2f89a187d98135357261cf3bb07d42aa5656b6
+dependency mathlib 3bdc7047b97538f795b725dc0713c28c0f53ed10
+dependency plausible b3dd6c3ebc0a71685e86bea9223be39ea4c299fb
+dependency LeanSearchClient 5ce7f0a355f522a952a3d678d696bd563bb4fd28
+dependency importGraph cff9dd30f2c161b9efd7c657cafed1f967645890
+dependency proofwidgets ef8377f31b5535430b6753a974d685b0019d0681
+dependency aesop fa78cf032194308a950a264ed87b422a2a7c1c6c
+dependency Qq 8920dcbb96a4e8bf641fc399ac9c0888e4a6be72
+dependency batteries 2e16f91af2a97975e5d2fac906494cd6c17ba255
+dependency Cli 726b98c53e2da249c1de768fbbbb5e67bc9cef60
+patches 44b34996bd0a1d3477d2a09f41ac4e1c9b3229ce279e5b069ec02466860aab19 cb7bb0b9815545ff40cd0e10c8c9206d2097e1254268075b8e077a6a8de0fc6e
+build PartitionCrank11 7670e2ebb690b6f4eb941448076b3e611ac5eab7221bd2bd6d979ee42cfe1617
+'KElimination.PartitionCrank11.mem_partitionsAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.mem_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.nodup_partitionsAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.partitions_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.PartitionCrank11.empty_statistics' does not depend on any axioms
+'KElimination.PartitionCrank11.singleton_one_statistics' does not depend on any axioms
+'KElimination.PartitionCrank11.partitions_six_count' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.rank_histogram_six' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.crank_histogram_six' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.crank_six_uniform' depends on axioms: [propext, Quot.sound]
+'KElimination.PartitionCrank11.rank_six_not_uniform' depends on axioms: [propext, Quot.sound]
+build ResidueSeries 7e55991d98f94845494a209f66ac05085d9d4f786598fac6e82dbfc7e67e68c4
+'KElimination.ResidueSeries.sumBelow_zero_bound' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_succ' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_congr' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_zero' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_zero_of' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_mul_right' depends on axioms: [propext]
+'KElimination.ResidueSeries.sumBelow_mul_left' depends on axioms: [propext]
+'KElimination.ResidueSeries.sumBelow_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_single' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.sumBelow_extend_one' does not depend on any axioms
+'KElimination.ResidueSeries.sumBelow_eq_of_tail_zero' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.packet_at_degree' depends on axioms: [propext]
+'KElimination.ResidueSeries.packet_outside' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.packet_reconstruction' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.packet_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.weightedPacket_zero' does not depend on any axioms
+'KElimination.ResidueSeries.weightedPacket_outside' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.weightedPacket_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.weightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.packet_pairing' depends on axioms: [propext, Quot.sound]
+'KElimination.ResidueSeries.finite_residue_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.finite_periodic_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.root_power_multiple' depends on axioms: [propext]
+'KElimination.ResidueSeries.root_power_mod' depends on axioms: [propext]
+'KElimination.ResidueSeries.root_of_dividing_order' depends on axioms: [propext]
+'KElimination.ResidueSeries.product_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ResidueSeries.finite_root_evaluation_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CoupledAnchors 4357100f2e4b0632d36c1e16cfcaa5da10fe2285a8029773aa1b2112a8b9e95d
+'KElimination.CoupledAnchors.anchor_lcm_dvd_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.anchor_lcm_pos' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.nat_reduced_kernel' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.int_reduced_kernel' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.anchor_lcm_int_dvd_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.combined_kernel' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.resolution_pos' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.source_period' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.combined_kernel_two' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.combined_kernel_as_lcm_of_resolutions' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.resolution_eq_lcm_reduced' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.same_affine_readings_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.signed_window_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.target_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.combined_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CoupledAnchors.resolution_minimal' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.source_readings_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.main_and_anchor_readings_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.CoupledAnchors.dependent_anchor_resolution' depends on axioms: [propext, Quot.sound]
+build ExactObservation 3e4f0dc07d9ecb189b4b3a7e490d07fad3a0f828e4ad773fa251876263a3f195
+'KElimination.ExactObservation.recoverable_iff' depends on axioms: [Classical.choice]
+'KElimination.ExactObservation.refined_observation_suffices' does not depend on any axioms
+'KElimination.ExactObservation.collision_obstructs_query' does not depend on any axioms
+'KElimination.ExactObservation.refines_identity' does not depend on any axioms
+'KElimination.ExactObservation.refines_composition' does not depend on any axioms
+'KElimination.ExactObservation.finite_program_exact' does not depend on any axioms
+'KElimination.ExactObservation.finite_program_identifies_result' does not depend on any axioms
+'KElimination.ExactObservation.transduction_composes' does not depend on any axioms
+'KElimination.ExactObservation.transduction_round_trip' does not depend on any axioms
+build ProfiniteObservations fab92ff0ca0593e80487aef025de007b02a59b8126d392ddc9985777656ad5ac
+'KElimination.ProfiniteObservations.selected_primary_factorization' does not depend on any axioms
+'KElimination.ProfiniteObservations.point_ext' depends on axioms: [Quot.sound]
+'KElimination.ProfiniteObservations.nat_point_projection' depends on axioms: [propext]
+'KElimination.ProfiniteObservations.int_point_projection' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.int_point_of_nat' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.cylinder_evaluation_nat' depends on axioms: [propext]
+'KElimination.ProfiniteObservations.cylinder_evaluation_int' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.cylinder_refinement' does not depend on any axioms
+'KElimination.ProfiniteObservations.cylinder_fiber_constant' does not depend on any axioms
+'KElimination.ProfiniteObservations.refined_cylinder_fiber_constant' does not depend on any axioms
+'KElimination.ProfiniteObservations.restriction_cylinder' does not depend on any axioms
+'KElimination.ProfiniteObservations.restriction_nat_point' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.reduced_target_period_pos' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.reduced_target_dvd_iff' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.target_divides_source_period' depends on axioms: [propext, Quot.sound]
+'KElimination.ProfiniteObservations.quotient_observation_eq_iff' depends on axioms: [propext]
+'KElimination.ProfiniteObservations.target_constant_on_quotient_fibers_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.ProfiniteObservations.target_recoverable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.ProfiniteObservations.anchor_observation_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.ProfiniteObservations.combined_target_fiber_constant_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.ProfiniteObservations.combined_target_recoverable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build CoefficientObservations 8930853125f308e1a7e0f1c6927bea995a4f1f35d04aa68a6ccd2421c54c42a0
+'KElimination.CoefficientObservations.coefficientCylinder_observable' does not depend on any axioms
+'KElimination.CoefficientObservations.coefficientCylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.CoefficientObservations.finite_root_evaluation_from_reduced_winding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.CoefficientObservations.finite_root_evaluation_from_coupled_anchors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build MockTheta 1eb0029a97dcb10462c885add2fca207cd76113d960f73244cd9f4435e1c0699
+'KElimination.MockTheta.squareSum_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.divideBinomial_at_or_above' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.divideBinomial_below' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mulBinomial_divideBinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mulBinomial_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.divideBinomial_mulBinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.denominatorAction_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.denominatorAction_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.inverseSquaredPochhammer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockSummand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockSummand_zero_of_index_gt' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCoeff_stable_of_lt_square' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCoeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockPacket_reconstruction' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockPacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockWeightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_finite_root_evaluation_of_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.MockTheta.mockCylinder_on_diagonal' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockCylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockTheta.mockWeightedCylinder_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_from_reduced_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockTheta.mockTheta_from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CrankParitySectors 3016b268b36c22734e857be67aa12317af08d4e3cdd34b77f2666e9c0fc4879b
+'KElimination.CrankParitySectors.sector_base' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.sector_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.sector_divide' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.zero_base' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.clean_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.zero_step' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.ordinary_eq_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySectors.corrected_one' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankParitySectors.ordinary_at_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySectors.clean_base' depends on axioms: [propext, Quot.sound]
+build CrankParitySummation cb97061513c85db464f56373f4c912f220fba749f5937a83c38b37c25c8218eb
+'KElimination.CrankParitySummation.finite_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParitySummation.finite_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+build IntegerSpecialization c7788921b59a7244e54d53cf1bda2013e3bacea98b9392b29c67b1fe91a3fa88
+'KElimination.IntegerSpecialization.query_fused' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.query_of_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.query_chart_of_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_quotient_congruence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_exact_of_quotient_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_exact_of_source_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.window_decode_exact' depends on axioms: [propext, Quot.sound]
+'KElimination.IntegerSpecialization.query_exact_signed_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.star_inverse_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.star_query_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.adjacent_query_subtraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.adjacent_readout_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.affine_defect_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_query_of_affine_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_query_of_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_chart_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_chart_query_signed_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.target_projection_of_decomposition' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.target_projection_of_period_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_target_projection_of_period_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.target_lane_projection_eq' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.chart_query_target_lane_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.nonunit_chart_target_lane_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.query_target_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.signed_query_target_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.IntegerSpecialization.same_views_source_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.IntegerSpecialization.paired_views_periodic' depends on axioms: [propext]
+'KElimination.IntegerSpecialization.no_unbounded_pair_quotient_decoder' depends on axioms: [propext]
+build CrankShadow11 7ab6c345ee8293b2a380617112a30a4ed475468e796a0815b40dfe5548dd0816
+'KElimination.CrankShadow11.statClass_lt' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadow11.direct_statistic_coordinate' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadow11.s6_statistic_coordinate' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadow11.splitPayload_factorization' does not depend on any axioms
+'KElimination.CrankShadow11.splitPayload_inverse' does not depend on any axioms
+'KElimination.CrankShadow11.s8_increment_statClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadow11.s8_quotient_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadow11.s8_quotient_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadow11.s8_joint_period' depends on axioms: [propext, Quot.sound]
+build FifthOrderSeries ac57cdbece347b339a16a3c06d305a3ad52401893743b5791374f809d0667df4
+'KElimination.FifthOrderSeries.mulProduct_reciprocalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.FifthOrderSeries.mulProduct_injective' depends on axioms: [propext, Quot.sound]
+'KElimination.FifthOrderSeries.reciprocalProduct_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.FifthOrderSeries.mulProduct_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.FifthOrderSeries.triangular_mono' depends on axioms: [propext]
+'KElimination.FifthOrderSeries.le_triangular' depends on axioms: [propext, Quot.sound]
+'KElimination.FifthOrderSeries.shiftedCoeff_stable' depends on axioms: [propext, Quot.sound]
+build MockThetaSeventh 6ab14991170f18d37f59717dda9873deca444be3b5e4dd66b37720fb8028e17a
+'KElimination.MockThetaSeventh.exponent_mono' does not depend on any axioms
+'KElimination.MockThetaSeventh.le_exponent' depends on axioms: [propext]
+'KElimination.MockThetaSeventh.denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.factors_constant' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.summand_support' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.summand_at_leading_degree' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.f1_summand_eq_f2_shift' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.f0_summand_at_index_zero' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.f2_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.f1_summand_at_index_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.coeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.degreePacket_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.cylinder_observable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.cylinder_refinement' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaSeventh.weightedPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.finite_root_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaSeventh.from_coupled_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CrankCharacter11 96fe982d0e55fe57a1cd72159a9127601f2baeb6d1b31a64d22f41a3649e5f0d
+'KElimination.CrankCharacter11.histPair_eq_samplePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.reduced_zero_iff_uniform' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankCharacter11.histPair_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.weighted_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.seventh_crank_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.statistic_character_add' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankCharacter11.s8_crank_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.crank_six_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankCharacter11.rank_six_reduced_witness' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankCharacter11.seventh_crank_from_s8' depends on axioms: [propext, Classical.choice, Quot.sound]
+build QuantumRadial eb0849b15059c1314213dd0ef06cf215e55cde854a781f3132660d3e5d7d2aaf
+'KElimination.QuantumRadial.uProduct_eq_pochhammer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uProduct_zero_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uPolynomial_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.twice_half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uPolynomial_as_degrees' depends on axioms: [propext]
+'KElimination.QuantumRadial.uPacket_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uPacket_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_from_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_from_coupled_anchors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.boundaryValue_at_fourth_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uTwoPartial_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.rankCrankRhs_at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.pochhammer_one_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.uTwoPartial_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.rankCrankRhs_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.rankCrankRhs_eleventh_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.crankEuler_degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.QuantumRadial.crankEuler_minus_ordinary_degree_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build CrankParityProduct 48b442e3db4270a2ce876444e7c9304c36a9dc7423571ac7cd14481a64f4f034
+'KElimination.CrankParityProduct.ev_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.corrected_eq_crankEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankParityProduct.ordinary_parity_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+build MockThetaShadow 7541436d118a3e57a7b5321fb9021a310ad10681319e4b058ae6dcc7ed238fad
+'KElimination.MockThetaShadow.holomorphicCoeff_at_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.exponent_range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.holomorphicCoeff_off_lattice' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.laurentPower_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.normalizedTrunc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowSign_period' depends on axioms: [propext]
+'KElimination.MockThetaShadow.shadowWeight_natAbs_le' depends on axioms: [propext]
+'KElimination.MockThetaShadow.shadowWeight_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowWeight_signed_lattice' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.shadowWeight_lattice_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_stable' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_square' depends on axioms: [propext, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_mod_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.eleven_dvd_shadowCoeff_square_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_bin_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowCoeff_sector_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.MockThetaShadow.shadowTrunc_eq_magnitude_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+build CrankShadowRecurrence 7ba4eb27c7c6c99851370bd7bd8d9c2ca033c5aa5e30dac875f0540c2478de8f
+'KElimination.CrankShadowRecurrence.kernel_prior' depends on axioms: [propext, Quot.sound]
+'KElimination.CrankShadowRecurrence.weighted_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.prefix_iff_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.lam_eq_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.kernel_eq_divisorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KElimination.CrankShadowRecurrence.unary_prefix_iff_divisor_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KElimination.CrankShadowRecurrence.all_shadow_iff_divisor_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+build CrankWeightedEuler c59a615db36e74f845d2109ae221f0cf9e9d227a1dd6e421f2b04cd92f947be3
+Std-only modules 19
+build Mathlib/Algebra/TrivSqZeroExt.lean e5247fb41dc5bdd8a905cc94245be0bc2c84fac5390200b91124dcbc8d9aa458
+build Mathlib/Algebra/DualNumber.lean c464995fc88accd0c3ac2f6c31f7476d149aa8ac9f57b29d506a553105fe610b
+build CrankJacobiRectangle c51aa29f21fb1f49ae76d6afac7194037ed0e81f18ed81778ee9b5050826e5ef
+build CrankQuintuple 17ad09f08d123c117f02ab529f512bc8188ad9fd5fc84b85f820d7106375badf
+build CrankComposeSeries 0bc39079e41cc1a3eda56531827d7018b7e7012570cc68b7306279bb01f91b4d
+build CrankComposeProducts 8c23cd42d009ee6e6b5a2bccbe0e01c8426cc431e2d84823f874957605a79ddc
+build CrankComposeJet f09a08a0e0f632c4a9518229d850d8480ed0ec5b38465c327fb3ac77a2a4d0ee
+build CrankComposeFinal 50a3ba347d0bdff61077c259c204fa47b85ac87ab2564fb2add84f5561ecac16
+KElimination.CrankParityProduct.ordinary_parity_product (n J : ℕ) (hj : n ≤ J) :
+  ((List.map (fun p => if KElimination.PartitionCrank11.crank p % 2 = 0 then 1 else -1)
+          (KElimination.PartitionCrank11.partitions n)).sum -
+      if n = 1 then 2 else 0) =
+    KElimination.QuantumRadial.crankEuler (-1) (-1) J n
+'KElimination.CrankParityProduct.ordinary_parity_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankParityProduct.corrected_eta_quotient {R : Type} [Lean.Grind.CommRing R] (q : R) (N : ℕ)
+  (hn : q ^ (N + 1) = 0) :
+  KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP (q * q)) (N + 1) ^ 2 *
+      KElimination.CrankParityProduct.ev q KElimination.CrankParitySectors.corrected (N + 1) =
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) (N + 1) ^ 3
+'KElimination.CrankParityProduct.corrected_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankShadowRecurrence.all_shadow_iff_divisor_recurrence :
+  (∀ (J n : ℕ), n ≤ J → KElimination.CrankShadowRecurrence.unary n = KElimination.CrankShadowRecurrence.weighted J n) ↔
+    ∀ (n : ℕ),
+      0 < n →
+        ↑n * KElimination.CrankShadowRecurrence.unary n =
+          KElimination.CrankShadowRecurrence.divisorAction n KElimination.CrankShadowRecurrence.unary n
+'KElimination.CrankShadowRecurrence.all_shadow_iff_divisor_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.CrankParityProduct.eq_at_of_nilpotent_eval (f g : ℕ → ℤ) (n : ℕ) (lower : ∀ i < n, f i = g i)
+  (equalEval :
+    ∀ (L : ℕ) [inst : NeZero L] (q : Fin L),
+      q ^ (n + 1) = 0 →
+        KElimination.CrankParityProduct.ev q f (n + 1) = KElimination.CrankParityProduct.ev q g (n + 1)) :
+  f n = g n
+'KElimination.CrankParityProduct.eq_at_of_nilpotent_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankParityProduct.cancel_euler_square {R : Type} [Lean.Grind.CommRing R] (q : R) (D N : ℕ)
+  (hn : q ^ (D + 1) = 0) (x y : R)
+  (h :
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) N ^ 2 * x =
+      KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) N ^ 2 * y) :
+  x = y
+'KElimination.CrankParityProduct.cancel_euler_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankWeightedEuler.weighted_stable (n J : ℕ) (hn : n ≤ J) :
+  KElimination.CrankShadowRecurrence.weighted J n = KElimination.CrankShadowRecurrence.weighted n n
+'KElimination.CrankWeightedEuler.weighted_stable' depends on axioms: [propext, Quot.sound]
+KElimination.CrankWeightedEuler.all_degree_iff_unary_product :
+  (∀ (J n : ℕ), n ≤ J → KElimination.CrankShadowRecurrence.unary n = KElimination.CrankShadowRecurrence.weighted J n) ↔
+    ∀ (D L : ℕ) [inst : NeZero L] (q : Fin L),
+      q ^ (D + 1) = 0 →
+        KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP (q * q)) (D + 1) ^ 2 *
+            KElimination.CrankParityProduct.ev q KElimination.CrankShadowRecurrence.unary (D + 1) =
+          KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) (D + 1) ^ 5
+'KElimination.CrankWeightedEuler.all_degree_iff_unary_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+KElimination.CrankWeightedEuler.eulerSquare_eval {R : Type} [Lean.Grind.CommRing R] (q : R) (N J : ℕ)
+  (hn : q ^ (N + 1) = 0) (f : ℕ → ℤ) :
+  KElimination.CrankParityProduct.ev q (KElimination.CrankShadowRecurrence.eulerSquare J f) (N + 1) =
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) J ^ 2 *
+      KElimination.CrankParityProduct.ev q f (N + 1)
+'KElimination.CrankWeightedEuler.eulerSquare_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+KElimination.CrankWeightedEuler.weighted_eta_quotient {R : Type} [Lean.Grind.CommRing R] (q : R) (D : ℕ)
+  (hn : q ^ (D + 1) = 0) :
+  KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP (q * q)) (D + 1) ^ 2 *
+      KElimination.CrankParityProduct.ev q (KElimination.CrankShadowRecurrence.weighted (D + 1)) (D + 1) =
+    KElimination.CrankParityProduct.prod (KElimination.CrankParityProduct.minusP q) (D + 1) ^ 5
+'KElimination.CrankWeightedEuler.weighted_eta_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.euler_succ.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (n : ℕ) :
+  ↑(CrankJacobiRectangle.euler hn (n + 1)) = ↑(CrankJacobiRectangle.euler hn n) * (1 - q ^ (n + 1))
+'CrankJacobiRectangle.euler_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.gaussian_symm.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (l r : ℕ) :
+  CrankJacobiRectangle.gaussian hn l r = CrankJacobiRectangle.gaussian hn r l
+'CrankJacobiRectangle.gaussian_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.gaussian_zero.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (n : ℕ) :
+  CrankJacobiRectangle.gaussian hn 0 n = 1
+'CrankJacobiRectangle.gaussian_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.gaussian_zero_right.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (n : ℕ) :
+  CrankJacobiRectangle.gaussian hn n 0 = 1
+'CrankJacobiRectangle.gaussian_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.gaussian_pascal.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (l r : ℕ) :
+  ↑(CrankJacobiRectangle.gaussian hn (l + 1) (r + 1)) =
+    ↑(CrankJacobiRectangle.gaussian hn (l + 1) r) + q ^ (r + 1) * ↑(CrankJacobiRectangle.gaussian hn l (r + 1))
+'CrankJacobiRectangle.gaussian_pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.euler_stable.{u_1} {R : Type u_1} [CommRing R] {q : R} {D n : ℕ} (h : q ^ (D + 1) = 0)
+  (hn : D ≤ n) : CrankJacobiRectangle.euler ⋯ n = CrankJacobiRectangle.euler ⋯ D
+'CrankJacobiRectangle.euler_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.gaussian_stable.{u_1} {R : Type u_1} [CommRing R] {q : R} {D l r : ℕ} (h : q ^ (D + 1) = 0)
+  (hl : D ≤ l) (hr : D ≤ r) : CrankJacobiRectangle.gaussian ⋯ l r = (CrankJacobiRectangle.euler ⋯ D)⁻¹
+'CrankJacobiRectangle.gaussian_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.twice_cost (u v : ℕ) (m : ℤ) :
+  2 * ↑(CrankJacobiRectangle.cost u v m) = ↑u * m * (m + 1) + ↑v * m * (m - 1)
+'CrankJacobiRectangle.twice_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.three_jacobi_costs (m : ℤ) :
+  2 * ↑(CrankJacobiRectangle.cost 0 1 m) = m * (m - 1) ∧
+    ↑(CrankJacobiRectangle.cost 1 1 m) = m * m ∧ ↑(CrankJacobiRectangle.cost 4 2 m) = 3 * m * m + m
+'CrankJacobiRectangle.three_jacobi_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.slot_flip.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (u v : ℕ) (hg : 0 < u + v)
+  (A B : ℕ) (m : ℤ) : CrankJacobiRectangle.slot hn v u ⋯ B A (-m) = CrankJacobiRectangle.slot hn u v hg A B m
+'CrankJacobiRectangle.slot_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.slot_step.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (u v : ℕ) (hg : 0 < u + v)
+  (A B : ℕ) (m : ℤ) :
+  CrankJacobiRectangle.slot hn u v hg (A + 1) B m =
+    CrankJacobiRectangle.slot hn u v hg A B m + q ^ (u + (u + v) * A) * CrankJacobiRectangle.slot hn u v hg A B (m - 1)
+'CrankJacobiRectangle.slot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.slot_negative_step.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (u v : ℕ)
+  (hg : 0 < u + v) (A B : ℕ) (m : ℤ) :
+  CrankJacobiRectangle.slot hn u v hg A (B + 1) m =
+    CrankJacobiRectangle.slot hn u v hg A B m + q ^ (v + (u + v) * B) * CrankJacobiRectangle.slot hn u v hg A B (m + 1)
+'CrankJacobiRectangle.slot_negative_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.rectangle_closed.{u_1} {R : Type u_1} [CommRing R] {q : R} (hn : IsNilpotent q) (u v : ℕ)
+  (hg : 0 < u + v) (A B : ℕ) (m : ℤ) :
+  CrankJacobiRectangle.rectangle q u v B A m =
+    CrankJacobiRectangle.parity R m * CrankJacobiRectangle.slot hn u v hg A B m
+'CrankJacobiRectangle.rectangle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.jacobi_coefficient.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0)
+  (u v : ℕ) (hg : 0 < u + v) (A B : ℕ) (hA : 2 * D + 2 ≤ A) (hB : 2 * D + 2 ≤ B) (m : ℤ) :
+  ↑(CrankJacobiRectangle.euler ⋯ D) * CrankJacobiRectangle.rectangle q u v B A m =
+    CrankJacobiRectangle.parity R m * q ^ CrankJacobiRectangle.cost u v m
+'CrankJacobiRectangle.jacobi_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.pair_factor.{u_1} {R : Type u_1} [CommRing R] (x e : R) (he : e * e = 0) :
+  (1 - (1 + e) * x) * (1 - (1 - e) * x) = (1 - x) ^ 2 ∧ (1 - (1 + e) ^ 2 * x) * (1 - (1 - e) ^ 2 * x) = (1 - x) ^ 2
+'CrankJacobiRectangle.pair_factor' depends on axioms: [propext, Quot.sound]
+CrankJacobiRectangle.product_first_order.{u_1} {R : Type u_1} [CommRing R] (q e : R) (he : e * e = 0) (D : ℕ) :
+  ((((1 - (1 + e)) * CrankJacobiRectangle.factors D fun i => 1 - (1 + e) * q ^ (i + 1)) *
+          CrankJacobiRectangle.factors D fun i => 1 - (1 - e) * q ^ (i + 1)) *
+        CrankJacobiRectangle.factors D fun i => 1 - q ^ (i + 1)) *
+      (((CrankJacobiRectangle.factors D fun i => 1 - (1 + e) ^ 2 * q ^ (2 * i + 1)) *
+          CrankJacobiRectangle.factors D fun i => 1 - (1 - e) ^ 2 * q ^ (2 * i + 1)) *
+        CrankJacobiRectangle.factors D fun i => 1 - q ^ (2 * (i + 1))) =
+    -e * (CrankJacobiRectangle.factors D fun i => 1 - q ^ (i + 1)) ^ 3 *
+        (CrankJacobiRectangle.factors D fun i => 1 - q ^ (2 * i + 1)) ^ 2 *
+      CrankJacobiRectangle.factors D fun i => 1 - q ^ (2 * (i + 1))
+'CrankJacobiRectangle.product_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.laurent_rectangle_apply.{u_1} {R : Type u_1} [CommRing R] (q : R) (u v B A : ℕ) (m : ℤ) :
+  (CrankJacobiRectangle.laurentRectangle q u v B A) m = CrankJacobiRectangle.rectangle q u v B A m
+'CrankJacobiRectangle.laurent_rectangle_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.jacobi_laurent.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) (u v : ℕ)
+  (hg : 0 < u + v) (A B : ℕ) (hA : 2 * D + 2 ≤ A) (hB : 2 * D + 2 ≤ B) :
+  AddMonoidAlgebra.single 0 ↑(CrankJacobiRectangle.euler ⋯ D) * CrankJacobiRectangle.laurentRectangle q u v B A =
+    ∑ m ∈ Finset.Icc (-↑B) ↑A,
+      AddMonoidAlgebra.single m (CrankJacobiRectangle.parity R m * q ^ CrankJacobiRectangle.cost u v m)
+'CrankJacobiRectangle.jacobi_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankJacobiRectangle.jacobi_evaluate.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) (u v : ℕ)
+  (hg : 0 < u + v) (A B : ℕ) (hA : 2 * D + 2 ≤ A) (hB : 2 * D + 2 ≤ B) (t : Rˣ) :
+  ↑(CrankJacobiRectangle.euler ⋯ D) *
+      ((∏ a ∈ Finset.range A, (1 - q ^ (u + (u + v) * a) * ↑t)) *
+        ∏ b ∈ Finset.range B, (1 - q ^ (v + (u + v) * b) * ↑t⁻¹)) =
+    ∑ m ∈ Finset.Icc (-↑B) ↑A, CrankJacobiRectangle.parity R m * q ^ CrankJacobiRectangle.cost u v m * ↑(t ^ m)
+'CrankJacobiRectangle.jacobi_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.mem_js {d : ℕ} {c j : ℤ} : j ∈ CrankQuintuple.js d c ↔ CrankQuintuple.energy c j = 2 * ↑d
+'CrankQuintuple.mem_js' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.mem_ss {d : ℕ} {k s : ℤ} :
+  s ∈ CrankQuintuple.ss d k ↔ CrankQuintuple.outer k + CrankQuintuple.inner s = 2 * ↑d
+'CrankQuintuple.mem_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.charge_zero (d : ℕ) (k : ℤ) : CrankQuintuple.jacobi d (-3 * k) = CrankQuintuple.pentagonal d k
+'CrankQuintuple.charge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.charge_one (d : ℕ) (k : ℤ) : CrankQuintuple.jacobi d (3 * k + 1) = -CrankQuintuple.pentagonal d k
+'CrankQuintuple.charge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.charge_two (d : ℕ) (k : ℤ) : CrankQuintuple.jacobi d (3 * k + 2) = 0
+'CrankQuintuple.charge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.first_jet (d : ℕ) (k : ℤ) :
+  CrankQuintuple.jacobi d (-3 * k) + CrankQuintuple.jacobi d (3 * k + 1) + CrankQuintuple.jacobi d (3 * k + 2) = 0 ∧
+    -3 * k * CrankQuintuple.jacobi d (-3 * k) + (3 * k + 1) * CrankQuintuple.jacobi d (3 * k + 1) +
+        (3 * k + 2) * CrankQuintuple.jacobi d (3 * k + 2) =
+      -(6 * k + 1) * CrankQuintuple.pentagonal d k
+'CrankQuintuple.first_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.covers_charges {d : ℕ} {c j : ℤ} (h : j ∈ CrankQuintuple.js d c) :
+  ∃ k ∈ CrankQuintuple.indices d, c = -3 * k ∨ c = 3 * k + 1 ∨ c = 3 * k + 2
+'CrankQuintuple.covers_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.total_first_jet (d : ℕ) :
+  ∑ k ∈ CrankQuintuple.indices d,
+      (-3 * k * CrankQuintuple.jacobi d (-3 * k) + (3 * k + 1) * CrankQuintuple.jacobi d (3 * k + 1) +
+        (3 * k + 2) * CrankQuintuple.jacobi d (3 * k + 2)) =
+    -∑ k ∈ CrankQuintuple.indices d, (6 * k + 1) * CrankQuintuple.pentagonal d k
+'CrankQuintuple.total_first_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.unary_on_outer {d : ℕ} {k : ℤ} (h : CrankQuintuple.outer k = 2 * ↑d) :
+  KElimination.CrankShadowRecurrence.unary d = 6 * k + 1
+'CrankQuintuple.unary_on_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.unary_support (d : ℕ) :
+  KElimination.CrankShadowRecurrence.unary d ≠ 0 ↔ ∃ k, CrankQuintuple.outer k = 2 * ↑d
+'CrankQuintuple.unary_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.outer_injective : Function.Injective CrankQuintuple.outer
+'CrankQuintuple.outer_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.pentagonal_unary_convolution (d : ℕ) :
+  ∑ k ∈ CrankQuintuple.indices d, (6 * k + 1) * CrankQuintuple.pentagonal d k = CrankQuintuple.unaryConvolution d
+'CrankQuintuple.pentagonal_unary_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankQuintuple.jacobi_jet_eq_literal_unary (d : ℕ) :
+  ∑ k ∈ CrankQuintuple.indices d,
+      (-3 * k * CrankQuintuple.jacobi d (-3 * k) + (3 * k + 1) * CrankQuintuple.jacobi d (3 * k + 1) +
+        (3 * k + 2) * CrankQuintuple.jacobi d (3 * k + 2)) =
+    -CrankQuintuple.unaryConvolution d
+'CrankQuintuple.jacobi_jet_eq_literal_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 41 named transitive axiom reports
+CrankCompose.nil_pow.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) {n : ℕ} (hn : D < n) :
+  q ^ n = 0
+'CrankCompose.nil_pow' depends on axioms: [propext, Quot.sound]
+CrankCompose.evaluated_dissection.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (hq : q ^ (D + 1) = 0) :
+  ((CrankCompose.moment q D 0 1 id * CrankCompose.moment q D 1 1 fun x => 1) +
+      (CrankCompose.moment q D 0 1 fun x => 1) * CrankCompose.moment q D 1 1 fun j => 2 * j) =
+    -((CrankCompose.moment q D 4 2 fun x => 1) * CrankCompose.eval q D KElimination.CrankShadowRecurrence.unary)
+'CrankCompose.evaluated_dissection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.lane_succ.{u_1} {R : Type u_1} [CommRing R] (q : R) (N u g : ℕ) :
+  CrankCompose.lane q (N + 1) u g = CrankCompose.lane q N u g * (1 - q ^ (u + g * N))
+'CrankCompose.lane_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.lane_stable.{u_1} {R : Type u_1} [CommRing R] {q : R} {D N n u g : ℕ} (h : q ^ (D + 1) = 0) (hu : 0 < u)
+  (hg : 0 < g) (hD : D ≤ N) (hn : N ≤ n) : CrankCompose.lane q n u g = CrankCompose.lane q N u g
+'CrankCompose.lane_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.lane_twice.{u_1} {R : Type u_1} [CommRing R] (q : R) (N : ℕ) :
+  CrankCompose.lane q (2 * N) 1 1 = CrankCompose.lane q N 1 2 * CrankCompose.lane q N 2 2
+'CrankCompose.lane_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.lane_thrice.{u_1} {R : Type u_1} [CommRing R] (q : R) (N : ℕ) :
+  CrankCompose.lane q (3 * N) 2 2 = CrankCompose.lane q N 2 6 * CrankCompose.lane q N 4 6 * CrankCompose.lane q N 6 6
+'CrankCompose.lane_thrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.euler_lane.{u_1} {R : Type u_1} [CommRing R] (q : R) (g N : ℕ) (hn : IsNilpotent (q ^ g)) :
+  ↑(CrankJacobiRectangle.euler hn N) = CrankCompose.lane q N g g
+'CrankCompose.euler_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.scalar_jacobi.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) (u v : ℕ)
+  (hg : 0 < u + v) :
+  (CrankCompose.moment q D u v fun x => 1) =
+    CrankCompose.lane q (CrankCompose.width D) (u + v) (u + v) *
+      (CrankCompose.lane q (CrankCompose.width D) u (u + v) * CrankCompose.lane q (CrankCompose.width D) v (u + v))
+'CrankCompose.scalar_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.scalar_J.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) :
+  (CrankCompose.moment q D 0 1 fun x => 1) = 0
+'CrankCompose.scalar_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.scalar_K.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) :
+  (CrankCompose.moment q D 1 1 fun x => 1) =
+    CrankCompose.lane q (CrankCompose.width D) 2 2 * CrankCompose.lane q (CrankCompose.width D) 1 2 ^ 2
+'CrankCompose.scalar_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.scalar_residual.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) :
+  (CrankCompose.moment q D 4 2 fun x => 1) = CrankCompose.lane q (CrankCompose.width D) 2 2
+'CrankCompose.scalar_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.linear_J.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (h : q ^ (D + 1) = 0) :
+  CrankCompose.moment q D 0 1 id = -CrankCompose.lane q (CrankCompose.width D) 1 1 ^ 3
+'CrankCompose.linear_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.unary_product.{u_1} {R : Type u_1} [CommRing R] {q : R} {D : ℕ} (hq : q ^ (D + 1) = 0) :
+  CrankCompose.lane q (CrankCompose.width D) 2 2 ^ 2 * CrankCompose.eval q D KElimination.CrankShadowRecurrence.unary =
+    CrankCompose.lane q (CrankCompose.width D) 1 1 ^ 5
+'CrankCompose.unary_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.all_degree_crank_shadow (J n : ℕ) (hn : n ≤ J) :
+  KElimination.CrankShadowRecurrence.unary n = KElimination.CrankShadowRecurrence.weighted J n
+'CrankCompose.all_degree_crank_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrankCompose.ordinary_crank_signed_square (J n : ℕ) (hn : n ≤ J) :
+  KElimination.CrankShadowRecurrence.eulerSquare J
+      (fun d =>
+        (List.map (fun p => if KElimination.PartitionCrank11.crank p % 2 = 0 then 1 else -1)
+              (KElimination.PartitionCrank11.partitions d)).sum -
+          if d = 1 then 2 else 0)
+      n =
+    KElimination.MockThetaShadow.shadowCoeff (24 * n + 1)
+'CrankCompose.ordinary_crank_signed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 15 named transitive axiom reports
+PASS 3 independent Laurent products and sums, degrees 0..320
+PASS JK charge-by-charge, residual E(q²), constant jet and linear jet
+PASS 11732 literal ordinary partitions at n=0..26; singleton -1 -> -3
+PASS E(q)² corrected ordinary vs literal signed square at all 321 degrees
+CONTROLS d=1,c=2 omitted partner leaves +1; omitting E(q²) first fails at d=2 (-6 vs -7); dropping sign gives +5 vs -5 at d=1
+PASS 3360 finite-ring evaluations, including 2112 nonzero q and 13 trivial-ring cases
+CONTROLS wrong d=1 sign at (D,L,q)=(2,8,2) gives 7 in place of 3; dropping nilpotence fails at (1,5,2)
+PASS clean local replay
