@@ -55,7 +55,7 @@ $ sh tools/verify_winding_engine.sh
     "propext"
   ]
 }
-ℹ [2/273] Replayed CoupledAnchors
+ℹ [2/6] Replayed CoupledAnchors
 info: CoupledAnchors.lean:218:0: 'KElimination.CoupledAnchors.anchor_lcm_dvd_iff' depends on axioms: [propext, Quot.sound]
 info: CoupledAnchors.lean:219:0: 'KElimination.CoupledAnchors.anchor_lcm_pos' depends on axioms: [propext, Quot.sound]
 info: CoupledAnchors.lean:220:0: 'KElimination.CoupledAnchors.nat_reduced_kernel' depends on axioms: [propext, Quot.sound]
@@ -75,7 +75,7 @@ info: CoupledAnchors.lean:233:0: 'KElimination.CoupledAnchors.resolution_minimal
 info: CoupledAnchors.lean:234:0: 'KElimination.CoupledAnchors.source_readings_iff' depends on axioms: [propext, Quot.sound]
 info: CoupledAnchors.lean:235:0: 'KElimination.CoupledAnchors.main_and_anchor_readings_iff' depends on axioms: [propext, Quot.sound]
 info: CoupledAnchors.lean:236:0: 'KElimination.CoupledAnchors.dependent_anchor_resolution' depends on axioms: [propext, Quot.sound]
-ℹ [3/273] Replayed ExactObservation
+ℹ [3/6] Replayed ExactObservation
 info: ExactObservation.lean:136:0: 'KElimination.ExactObservation.recoverable_iff' depends on axioms: [Classical.choice]
 info: ExactObservation.lean:137:0: 'KElimination.ExactObservation.refined_observation_suffices' does not depend on any axioms
 info: ExactObservation.lean:138:0: 'KElimination.ExactObservation.collision_obstructs_query' does not depend on any axioms
@@ -85,7 +85,7 @@ info: ExactObservation.lean:141:0: 'KElimination.ExactObservation.finite_program
 info: ExactObservation.lean:142:0: 'KElimination.ExactObservation.finite_program_identifies_result' does not depend on any axioms
 info: ExactObservation.lean:143:0: 'KElimination.ExactObservation.transduction_composes' does not depend on any axioms
 info: ExactObservation.lean:144:0: 'KElimination.ExactObservation.transduction_round_trip' does not depend on any axioms
-ℹ [4/273] Replayed ProfiniteObservations
+ℹ [4/6] Replayed ProfiniteObservations
 info: ProfiniteObservations.lean:249:0: 'KElimination.ProfiniteObservations.selected_primary_factorization' does not depend on any axioms
 info: ProfiniteObservations.lean:250:0: 'KElimination.ProfiniteObservations.point_ext' depends on axioms: [Quot.sound]
 info: ProfiniteObservations.lean:251:0: 'KElimination.ProfiniteObservations.nat_point_projection' depends on axioms: [propext]
@@ -115,7 +115,7 @@ info: ProfiniteObservations.lean:268:0: 'KElimination.ProfiniteObservations.comb
 info: ProfiniteObservations.lean:269:0: 'KElimination.ProfiniteObservations.combined_target_recoverable_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [1818/1821] Replayed IntegerSpecialization
+ℹ [1795/1821] Replayed IntegerSpecialization
 info: IntegerSpecialization.lean:363:0: 'KElimination.IntegerSpecialization.query_fused' depends on axioms: [propext]
 info: IntegerSpecialization.lean:364:0: 'KElimination.IntegerSpecialization.query_of_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: IntegerSpecialization.lean:365:0: 'KElimination.IntegerSpecialization.query_chart_of_decomposition' depends on axioms: [propext,
@@ -172,7 +172,7 @@ info: IntegerSpecialization.lean:387:0: 'KElimination.IntegerSpecialization.sign
 info: IntegerSpecialization.lean:388:0: 'KElimination.IntegerSpecialization.same_views_source_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: IntegerSpecialization.lean:389:0: 'KElimination.IntegerSpecialization.paired_views_periodic' depends on axioms: [propext]
 info: IntegerSpecialization.lean:390:0: 'KElimination.IntegerSpecialization.no_unbounded_pair_quotient_decoder' depends on axioms: [propext]
-ℹ [1819/1821] Replayed WindingEngine
+ℹ [1796/1821] Replayed WindingEngine
 info: WindingEngine.lean:133:0: 'KElimination.WindingEngine.star_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: WindingEngine.lean:134:0: 'KElimination.WindingEngine.star_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: WindingEngine.lean:135:0: 'KElimination.WindingEngine.transduction_lane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -181,7 +181,7 @@ info: WindingEngine.lean:137:0: 'KElimination.WindingEngine.transduction_from_si
 info: WindingEngine.lean:138:0: 'KElimination.WindingEngine.scaled_sister_resolution' depends on axioms: [propext, Quot.sound]
 info: WindingEngine.lean:139:0: 'KElimination.WindingEngine.selected_target_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: WindingEngine.lean:140:0: 'KElimination.WindingEngine.phase_lock_updates_iff' depends on axioms: [propext]
-✔ [1820/1821] Built ResidueReadout (1.6s)
+✔ [1820/1821] Built ResidueReadout (106s)
 Build completed successfully (1821 jobs).
 KElimination.ProfiniteObservations.SafeBasisCRT.coordinates :
   ZMod KElimination.ProfiniteObservations.selectedPrimary ≃+* Lanes

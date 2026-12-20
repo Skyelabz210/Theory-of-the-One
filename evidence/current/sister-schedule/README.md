@@ -1,10 +1,10 @@
 # Sister-tray schedules: local verification
 
-Local replay on 17 December 2026. Base `0abf900ec0e591a2bfbcb2d33d2b2f9059a9ecf8` plus the changes in this directory's commit. Lean `4.27.0-rc1` (compiler `2fcce7258eeb6e324366bc25f9058293b04b7547`), Mathlib `3bdc7047b97538f795b725dc0713c28c0f53ed10`. No hosted job was used. [Review and dependency graph](../../../docs/reviews/2026-12-17-safe-basis-to-continuum.md) · [Architecture guide §6](../../../docs/WINDING_ENGINE.md#6-infinitely-many-possible-sisters)
+Local replay on 17 December 2026. Base `0abf900ec0e591a2bfbcb2d33d2b2f9059a9ecf8` merged with main `31e5fe0` plus the changes in this directory's commit. Lean `4.27.0-rc1` (compiler `2fcce7258eeb6e324366bc25f9058293b04b7547`), Mathlib `3bdc7047b97538f795b725dc0713c28c0f53ed10`. No hosted job was used. [Review and dependency graph](../../../docs/reviews/2026-12-17-safe-basis-to-continuum.md) · [Architecture guide §6](../../../docs/WINDING_ENGINE.md#6-infinitely-many-possible-sisters)
 
 ## Command and outcome
 
-`sh tools/verify_winding_engine.sh` from the repository root exited 0 in 2 min 14 s wall time. The universal core compiled in a fresh temporary directory. Lake reused cached builds of unchanged Mathlib modules. The [verbatim output](audit.txt) omits only the shell's `time` lines and the exit line.
+`sh tools/verify_winding_engine.sh` from the repository root exited 0 in 5 min 54 s wall time (merged tree). The universal core compiled in a fresh temporary directory. Lake reused cached builds of unchanged Mathlib modules. The [verbatim output](audit.txt) omits only the shell's `time` lines and the exit line.
 
 | Check | Observed result |
 |---|---|
@@ -34,7 +34,7 @@ Order 34 is among them at refined stage 2 and at no power of the primary.
 PASS sister-schedule controls
 ```
 
-The fifth module, `ScheduleRadial`, needs the analytic library. `python3 verify_analytic.py` in `adapters/MockThetaAnalytic` exited 0 in 16 min 27 s. It rebuilt the local modules (`Build completed successfully (3222 jobs)`) and printed `MODULE ScheduleRadial 31 33` and `PASS analytic audit: 2172 declarations in 70 modules`. The receipt replaces the earlier 69-module one: 2,139 declarations became 2,172, and 1,846 theorem entries became 1,877. No existing module's count and no core source digest changed. [Analytic receipt](../../../adapters/MockThetaAnalytic/verification.json)
+The fifth module, `ScheduleRadial`, needs the analytic library. `python3 verify_analytic.py` in `adapters/MockThetaAnalytic` exited 0 in 17 min 33 s. It rebuilt the local modules (`Build completed successfully (3225 jobs)`) and printed `MODULE ScheduleRadial 31 33` and `PASS analytic audit: 2251 declarations in 72 modules`. The receipt replaces the earlier 69-module one: 2,139 declarations became 2,251 and 1,846 theorem entries became 1,947. Main's lakefile already listed ShadowDirichlet and ShadowMellin, but `AnalyticAudit.lean` did not, so `verify_analytic.py` failed its module-set check on main; both modules are now audited (31 / 35 and 39 / 44), with 12 required names. No existing module's count and no core source digest changed. [Analytic receipt](../../../adapters/MockThetaAnalytic/verification.json)
 
 The order control in `formal/controls/OrderTest.lean` was replayed on the same tree with the command from the research handoff. Its output matched `evidence/current/profinite-mock-theta/order-test.log` byte for byte.
 

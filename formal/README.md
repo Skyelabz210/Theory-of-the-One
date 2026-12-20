@@ -38,13 +38,13 @@ The first runs the core audit in a fresh temporary directory, the Mathlib `Prima
 
 Each item mirrors the numbered entry in [CRAM_HYGIENE_REPORT.md](../CRAM_HYGIENE_REPORT.md). Items marked applied were done in that pass; the rest wait for the owner.
 
-- [x] [5] README — formal/ and formal/controls/ had no README. formal/README.md created: folder map, import order of the core read from the import lines, verification commands, A1/A2/K rules in the owner's words. controls/ is covered there.
-- [ ] [12] SECURITY — The author field of 20 commits carries the owner's personal address while 26 commits use the GitHub noreply address. No history rewrite proposed. For future commits set user.email to the noreply address on every machine; GitHub's 'block command line pushes that expose my email' can enforce it. Owner decides.
-- [ ] [27] CI/DEPS/AGENT — The committed instruction scopes the Garner/mixed-radix ban to 'the residue compute path'; the owner's A2 (2026-07-22) is stated without that scope. Flagged for the owner's review only; the file is not edited.
-- [ ] [28] CI/DEPS/AGENT — No hosted workflows exist, matching AGENTS.md:3 (hosted CI retired except NINE65_v7's floating-point check). None needed. No CI added.
-- [ ] [29] SECURITY — The five committed agent-context files contain no machine-specific path, host or personal address. Reviewed, not propagated. No change.
-- [ ] [30] SECURITY — Ignores .lake/, olean/ilean and the generated formal/universal verification files. Proposed: add both entries. Not added in this pass.
-- [ ] [31] SECURITY — A scan of the 25 files this pass adds or changes for machine paths, scratch locations, personal addresses and model identifiers found none. None needed.
-- [x] [32] STALE — 7 of 20 recorded digests no longer match the tree; each traces to a later commit. The 2026-11-29 record is untouched. A dated 2026-12-17 note listing each change and commit was appended to its README.
-- [ ] [33] COLLECTED — The custodian's 'v8 documents section' is specific to NINE65 v8 and has no counterpart in this repository. Nothing collected. Named once as a friction; no copy made.
-- [ ] [34] FILED — Every file under formal/ is a Lake root, an audit input, a smoke program or a linked control. Nothing archived or deleted.
+- [x] [5] README | formal/README.md — formal/ and formal/controls/ had no README. formal/README.md created: folder map, import order of the core read from the import lines, verification commands, A1/A2/K rules in the owner's words. controls/ is covered there.
+- [ ] [12] SECURITY | (git history) — The author field of 20 commits carries the owner's personal address while 26 commits use the GitHub noreply address. No history rewrite proposed. For future commits set user.email to the noreply address on every machine; GitHub's 'block command line pushes that expose my email' can enforce it. Owner decides.
+- [ ] [27] CI/DEPS/AGENT | AGENTS.md:20 — The committed instruction scopes the Garner/mixed-radix ban to 'the residue compute path'; the owner's A2 (2026-07-22) is stated without that scope. Flagged for the owner's review only; the file is not edited.
+- [ ] [28] CI/DEPS/AGENT | .github/ — No hosted workflows exist, matching AGENTS.md:3 (hosted CI retired except NINE65_v7's floating-point check). None needed. No CI added.
+- [ ] [29] SECURITY | AGENTS.md, .agents/skills/cram-mock-theta-bridge/ — The five committed agent-context files contain no machine-specific path, host or personal address. Reviewed, not propagated. No change.
+- [ ] [30] SECURITY | .gitignore — Ignores .lake/, olean/ilean and the generated formal/universal verification files. Proposed: add both entries. Not added in this pass.
+- [ ] [31] SECURITY | (this pass's changed files) — A scan of the 25 files this pass adds or changes for machine paths, scratch locations, personal addresses and model identifiers found none. None needed.
+- [x] [32] STALE | evidence/current/winding-engine/SHA256SUMS — 7 of 20 recorded digests no longer match the tree; each traces to a later commit. The 2026-11-29 record is untouched. A dated 2026-12-17 note listing each change and commit was appended to its README.
+- [ ] [33] COLLECTED | (v8 documents section) — The custodian's 'v8 documents section' is specific to NINE65 v8 and has no counterpart in this repository. Nothing collected. Named once as a friction; no copy made.
+- [ ] [34] FILED | (archive) — Every file under formal/ is a Lake root, an audit input, a smoke program or a linked control. Nothing archived or deleted.

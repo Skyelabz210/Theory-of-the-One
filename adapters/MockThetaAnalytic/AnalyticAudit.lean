@@ -42,6 +42,8 @@ import FORWatsonMultiplicity
 import FORWatsonCharTwo
 import FORWatsonCharThree
 import ScheduleRadial
+import ShadowDirichlet
+import ShadowMellin
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -530,7 +532,8 @@ run_cmd do
       `ShadowReconstruction, `ShadowPeriod, `GaussianEndpoint, `ShadowEndpoint,
       `ShadowEndpointValue24, `FORPsiRadial, `FOROrder24, `FORWatsonTerms, `FKTYReflection,
       `FORFiniteTransform, `FORWatsonBoundary, `FORWatsonQuotient, `FOREvenRoot, `FORWatsonCongruence,
-      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharThree, `ScheduleRadial]
+      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharThree, `ScheduleRadial,
+      `ShadowDirichlet, `ShadowMellin]
   let mut audited := #[]
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
@@ -848,6 +851,13 @@ run_cmd do
       ``MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_eval₂,
       ``MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_lane,
       ``MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_address,
-      ``MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_integer]
+      ``MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_integer,
+      ``MockThetaAnalytic.ShadowDirichlet.chi_mul, ``MockThetaAnalytic.ShadowDirichlet.coeff_square,
+      ``MockThetaAnalytic.ShadowDirichlet.xi_from_weights, ``MockThetaAnalytic.ShadowDirichlet.degree_zero,
+      ``MockThetaAnalytic.ShadowDirichlet.zero_hasSum, ``MockThetaAnalytic.ShadowDirichlet.complement_hasSum,
+      ``MockThetaAnalytic.ShadowDirichlet.three_series,
+      ``MockThetaAnalytic.ShadowMellin.ray_expansion, ``MockThetaAnalytic.ShadowMellin.zero_expansion,
+      ``MockThetaAnalytic.ShadowMellin.three_mellin, ``MockThetaAnalytic.ShadowMellin.three_convergent,
+      ``MockThetaAnalytic.ShadowMellin.three_hasMellin]
   unless required.all audited.contains do throwError "required public result missing from the audit"
   logInfo m!"PASS analytic audit: {audited.size} declarations in {modules.size} modules"
