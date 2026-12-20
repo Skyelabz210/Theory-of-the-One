@@ -1,6 +1,7 @@
 import SafeBasisCRT
 import ResidueReadout
 import ResidueParameters
+import SafeBasisPhase
 import WindingEngine
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
@@ -16,13 +17,14 @@ open Lean Elab Command KElimination.WindingEngine
 #check selected_target_accessible
 #check phase_lock_updates_iff
 
-/- Inspect transitive dependencies of every declaration in the six local
+/- Inspect transitive dependencies of every declaration in the ten local
 modules. The individual module audits also expose types for selected results. -/
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for mod in #[`WindingEngine, `SafeBasisCRT, `ResidueTopology, `ResidueCharacters,
-      `ResidueParameters, `ResidueReadout] do
+      `ResidueParameters, `ResidueReadout, `SisterSchedule, `ScheduleTower,
+      `ScheduleCharacters, `SafeBasisPhase] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let decls := env.header.moduleData[idx]!.constants
     let mut proofs := 0

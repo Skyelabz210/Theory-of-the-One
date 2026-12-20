@@ -107,7 +107,15 @@ rank/crank specialization at eleven against cyclotomic calculations.
 | [CrankCharacter11](CrankCharacter11.lean) | 10 |
 | [MockThetaShadow](MockThetaShadow.lean) | 18 |
 | [QuantumRadial](QuantumRadial.lean) | 20 |
-| **Total** | **382** |
+| [CrankParitySectors](CrankParitySectors.lean) | 10 |
+| [CrankParitySummation](CrankParitySummation.lean) | 2 |
+| [CrankParityProduct](CrankParityProduct.lean) | 5 |
+| [CrankShadowRecurrence](CrankShadowRecurrence.lean) | 7 |
+| [Stirling](Stirling.lean) | 51 |
+| UniversalKElimination (imports only) | 0 |
+| **Total** | **457** |
+
+Counts from the 17 December 2026 run of `sh tools/verify_winding_engine.sh` on base `0abf900` ([transcript](../../evidence/current/sister-schedule/audit.txt)). The table read 382 at its 5 December revision (`69cc919`), before the crank-parity and Stirling modules were added.
 
 The original compiler receipt and log are retained in `../../evidence/historical/formal/`. Read the root architecture contract before interpreting proof variables as runtime state.
 
@@ -147,3 +155,32 @@ source and execution records are available for each proof package.
 `ResiduePrimitives` discharges the abstract arithmetic obligations in `ResidueAlgorithms` using actual paired-residue operations. State has only main/anchor readings; winding is computed on demand. Concrete divmod and GCD are proved for natural inputs below the public frame capacity `M*A`; positive divisors may share factors with the observer moduli. Division uses repeated subtraction. Signed query theorems, nonunit-anchor readouts and the single-subtraction adjacent expression do not by themselves replace that concrete API or algorithm.
 
 The [14-section manuscript coverage map](../../docs/reviews/2026-11-16-formal-coverage.md) identifies exact, partial and absent matches. Source binding, dynamic admission, full heterogeneous scheduling, and application-specific refinement belong to the integration work described in [the machine contract](../../docs/ARCHITECTURE.md).
+
+## Hygiene action items (CRAM_HYGIENE_REPORT.md, pass 1, 2026-12-17)
+
+Each item mirrors the numbered entry in [CRAM_HYGIENE_REPORT.md](../../CRAM_HYGIENE_REPORT.md). Items marked applied were done in that pass; the rest wait for the owner.
+
+- [x] [1] STALE — Theorem-count table totalled 382 (set in 69cc919, 2026-12-05); the 2026-12-17 run compiles 457 because Stirling 51, CrankParitySectors 10, CrankParitySummation 2, CrankParityProduct 5, CrankShadowRecurrence 7 and the 0-theorem aggregator were missing. Table rows and total corrected, with a dated source note linking evidence/current/sister-schedule/audit.txt.
+- [ ] [2] README — The 'What the checked package establishes' paragraph omits ReferenceChange and WindingEngine, and describes only the adjacent-anchor part of StarLift's 13 theorems. Proposed: name both modules; replace the StarLift sentence with 'proves both subtraction orientations at an adjacent anchor, the negative query at a general anchor with a public inverse, the nonunit negative query after exact defect division, the public-window negative decode, and kernel equality under a valid inverse certificate.' Owner decides.
+- [ ] [3] STALE — Undated snapshot of 2026-11-15 (b4c4172). Not moved. Proposed: first line '# Publication snapshot of 2026-11-15 (b4c4172); not a current-tree manifest.' (sha256sum -c ignores # lines) and 'Retrieved 2026-11-15' scoping in docs/SOURCES.md:3. The historical copy stays untouched. Owner decides.
+- [ ] [4] README — IntegerSpecialization and StarLift exist here and in NINE65_v7 lean4/CRAMUniversal, with the same declaration namespaces. Proposed: one provenance sentence in formal/universal/README.md. The canonical copy is the owner's call (docs/SOURCE_RECONCILIATION.md:9 records this package as 'Source imported with pinned toolchain'). NINE65_v7 is not modified.
+- [ ] [6] WIRING — The aggregator reaches every Lake root through imports except Stirling and the smoke helper FifthOrderSmokeCommon, so 'import UniversalKElimination' omits Stirling's 51 theorems. Owner decides: add 'import Stirling', or say in the README that it is a separate root. Not changed.
+- [ ] [7] FLAG-ELIMINATION — Lines 8-9 are an assistant-authored meta note (af81176, assistant trailer). Flagged only; owner decides.
+- [ ] [8] STALE — Lines 20 and 196 refer to an external 'problem' statement that is not in the repository; the header (lines 11, 33) numbers the sections inconsistently with the file's four sections. Proposed: '(the selection-sum definition of h_r(1,…,k))' at line 20, '(the selection-sum definition of h_r)' at line 196, 'sections 1–3' at line 11 and 'section 4' at line 33. Owner decides.
+- [ ] [9] WIRING — The smoke only prints values and cannot fail, no script or README runs it, and its header comment misdescribes three of four lines. Proposed: convert each line to an assertion in the house style (expect helper) and add it to tools/verify_profinite_mock_theta.py. Not changed.
+- [ ] [10] README — No README section describes Stirling.lean (the working-tree count row is the only mention). Proposed: a short 'Stirling numbers of the second kind' section naming S(n,k) = h_{n-k}(1..k), the finite-difference form and the residue transport. Owner decides wording.
+- [ ] [11] STALE — Receipt links at lines 16-17 are undated but record the 2026-12-07 run (base 02f0e8a, 406 declarations, before Stirling). Proposed: date the links '(7 Dec 2026, base 02f0e8a, 406 declarations, before Stirling)'. Owner decides.
+- [ ] [13] STALE — Doc comments call a program, an anchor list, a requested residue, the target lanes and the residue views 'finite'; each object is a Lean list or any positive modulus. Proposed rewordings, e.g. 'A program, given as a list of operations, preserves…' and 'Exact resolution of arbitrary lists of positive anchor moduli.' Doc comments only; owner decides.
+- [ ] [14] STALE — Docstring says 'including shared-prime powers'. Proposed: 'including targets that share factors with the primary'. Owner decides.
+- [ ] [15] WIRING — The audit regex counts lines that begin with 'theorem'. Checked by grep on 2026-12-17. Receipt README notes the scope. Proposed: count and query private theorems too, or document the exclusion. Not changed.
+- [ ] [16] CI/DEPS/AGENT — The named subtotals (bridge_modules, closure_modules, crank_shadow_declarations) were not extended for the four 7 Dec crank modules or Stirling; they count only in the grand total, and tools/verify_profinite_mock_theta.py copies only crank_shadow_declarations. Proposed: add subtotals. Not changed.
+- [ ] [17] WIRING — Runs check_proofs.py, the Mathlib PrimaryResidueTower target, its audits and the integer controls, but no smoke program. Proposed: add OrderTest to a script; record the date of the next full tools/verify_profinite_mock_theta.py run (done 2026-12-17: 457 declarations, 44,196 assertions, exit 0).
+- [ ] [18] README — The runner list at lines 40-46 omits the crank-parity check that tools/verify_profinite_mock_theta.py executes; root README.md:131-145 repeats the gap. Proposed: add 'python3 -I ../../tools/check_crank_parity.py' to both lists. Owner decides.
+- [ ] [19] STALE — Calls the 2026-11-16 run (130 declarations) the 'fresh' receipts without a date. Proposed: date it. The current count is 457 (2026-12-17). Owner decides.
+- [ ] [20] STALE — Module docstring predates the seventh-order module that now imports it. Proposed: add the seventh-order scope. Owner decides.
+- [ ] [21] README — Described as shared by the two fifth-order groups, but SeventhSmoke.lean also imports it; the README never says why a theorem-free module is a Lake root outside check_proofs.py. Proposed: README sentence and docstring fix.
+- [ ] [22] README — The only audited module without a /-! … -/ module docstring. Proposed: add one.
+- [ ] [23] FLAG-ELIMINATION — Private lemma restates CrankParitySummation.lean:18 'pow_mul'; the identical 'expect' helper appears in five smoke sources (MockThetaSmoke:24, MockThetaShadowSmoke:14, QuantumRadialSmoke:15, CrankShadowSmoke:13, FifthOrderSmokeCommon:10). Flagged as duplicates only; owner decides whether to share them.
+- [ ] [24] WIRING — Cites a file in 'NINE65's' repository without a version or commit, ambiguous between NINE65_v7 and v8. Proposed: name the repository and commit. Owner decides.
+- [ ] [25] CI/DEPS/AGENT — Consumes formal/universal by git pin (c59b985), while MockThetaAnalytic uses the live tree by path, so the two packages see different snapshots. Flagged. No change.
+- [ ] [26] CI/DEPS/AGENT — Predates the 7 Dec crank-parity modules; line 55 tells readers to measure an 11-adic valuation with prime-power moduli 11^e, which the owner's 2026-12-15 'not used' list excludes. Flagged for the owner's review; the file is his committed agent-context file and is not edited.

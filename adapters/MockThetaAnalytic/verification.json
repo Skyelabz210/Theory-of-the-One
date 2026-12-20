@@ -4,7 +4,7 @@
   "lean": "Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)",
   "lake": "Lake version 5.0.0-src+2fcce72 (Lean version 4.27.0-rc1)",
   "source_sha256": {
-    "AnalyticAudit.lean": "9f3fef1bb72ef1f2c2dcc9b5e7790b32aea29d5eeb9a1995804fda740ffc7834",
+    "AnalyticAudit.lean": "d86d61f772fe1342c49f779f886f4f4e382d10b9f1bd40bd5964102e059304b3",
     "BoundaryObservation34.lean": "73318ea3eb934774e0161e6110befe6ab3b8794ca33045eda40291c324d521c6",
     "BoundaryValues34.lean": "c66a4831ac0630cc459a6da9ae50c8583f360c6089e95d7015edb46bac269604",
     "CoefficientEvaluation.lean": "b2c60c60d2341f0477d6433cd1aae12627e5dcdad856d2ad232298f7572b410b",
@@ -61,6 +61,10 @@
     "ResidueReadout.lean": "bafd7a49b56069c05ad2b309b1cc04f4ff5fbefe98f72af26342ae90b07d38ac",
     "ResidueTopology.lean": "b6f2212cf2c831b30bc9ce7073b6264d6e8a43662c027c8de7d7a3a06e883be4",
     "SafeBasisCRT.lean": "4d5b4074e3c6d01797f2b1dc5fa422bdc404029610bb94b5056cc84e53795538",
+    "SafeBasisPhase.lean": "0f58ec5568d46f6a251bbd9296b9a470ba5007c9b3d76087c2b7e47023039723",
+    "ScheduleCharacters.lean": "46dd2958b49ef31ff4d988d1ad8a19c5d6651cd26e71dfdc5f7b6867b25ce891",
+    "ScheduleRadial.lean": "0d4929d26333f87a027f16f024218fc8848ae8be1174bf9f4b537947878e5f2f",
+    "ScheduleTower.lean": "ff9312c06e7859ad8589b5eb54d46efb766a4fde53aecc6258be77e5c6c249fa",
     "ShadowBounds.lean": "e2063b71dc32ab01aeab3aadcc2fa7b154b34a1cb80ba8c1e757a7ac8fe7ef3c",
     "ShadowConvergence.lean": "500423590e73923b515f81ed5ffd6bcfa239e2808656cdd01d5154993b2441cc",
     "ShadowEndpoint.lean": "bda6fe117e17397a3d2698b1669ba58c69194d3d60809c92c6b428ae9ba38965",
@@ -77,10 +81,11 @@
     "ShadowReadings.lean": "c44e42e87dbaec39d6e0538116ed7f0ff6dba5697683ba3d10a68acad202c2be",
     "ShadowReconstruction.lean": "1507fa4d744e60d6d8f12bec8b19af5959ef29164d38f411614014bc313462fb",
     "ShadowSectors.lean": "2737494692b2354190b7ff1607bc3210c4a8bf61bc241c6549291ba86404eede",
+    "SisterSchedule.lean": "3dda3224eab8b5be6b313cd8a9920956fc48825273978b225836f91d327a7999",
     "ThirdOrderRows.lean": "e4ab038de9d557b04d214e03034716ca66cb245bf5a5004a9c71f0100a93a339",
     "ThirdOrderTaylor.lean": "5aecf2287b8754df83ec5558f63b9de7b39aaa400affe08ce0ca2d2cc9f32466",
     "lake-manifest.json": "8d378ae8a3b5ddea4958ac94aed50eb575998f8e083c8d04aed4c52b0e5ce765",
-    "lakefile.toml": "1f87d8704e6837db7db3eae3239f6611f22cba5ce2cb3a06eb6ccb1296e8eafe",
+    "lakefile.toml": "ec70b97ed70bd6fb28697e90d4cdedfa9348b13b5638970b5d05ce5a8f404207",
     "lean-toolchain": "194fcae7a59d3268baa175bd3e352dafab6954fe08a5b7caec13bedf36f80315",
     "verify_analytic.py": "bde7abd4e67bc96e97699f70d2df11e2ce6ac2e14fe050db5234896f19e501a3"
   },
@@ -388,6 +393,10 @@
     "FORWatsonCharThree": {
       "theorems": 23,
       "declarations": 24
+    },
+    "ScheduleRadial": {
+      "theorems": 31,
+      "declarations": 33
     }
   },
   "theorem_axioms": {
@@ -8524,6 +8533,143 @@
         "propext"
       ],
       "_private.FORWatsonCharThree.0.MockThetaAnalytic.three_power_factorization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ScheduleRadial": {
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_address": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_eval\u2082": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_lane": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_fPackets_tendsto_boundary._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_iff_covers_even": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_iff_covers_even._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.covered_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.covered_fPackets_tendsto_fkty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.map_boundaryValue": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.refinedStar_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_order34": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_tendsto_fkty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_tendsto_fkty._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_2": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_3": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_4": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_5": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_6": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_8": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot._proof_1": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_integer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_pow_primitive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_pow_primitive._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_primitive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stage_fPackets_tendsto_boundary": [
         "Classical.choice",
         "Quot.sound",
         "propext"
