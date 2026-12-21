@@ -99,7 +99,7 @@ Each friction is named once here and turned into a test.
 | D5 | Producer binding of star and lock readings. | D4 | OPEN (F4) |
 | D6 | Rate and uniformity of the radial limits. | D3 | OPEN (F5) |
 | D7 | Infinite transform with summability or measure hypotheses. | D2, D6 | OPEN |
-| D8 | Watson root over $\mathbb F_2$, even $k$: multiplicity $2^{v_2(k)+1}$. | — | OPEN (executed to $k\le256$, not proved) |
+| D8 | Watson root over $\mathbb F_2$, even $k$: multiplicity $2^{v_2(k)+1}$. | — | OPEN (executed to $k\le256$, not proved). 21 Dec: reduced to the sign-free identity $E_k=0$ in $\mathbb F_2[X]/(X^{2k}+1)$, executed $k\le200$; see the 2026-12-05 note |
 
 ## Replay
 

@@ -52,6 +52,22 @@ Over \(\mathbb F_3\) the ordinary third and fourth derivatives vanish identicall
 
 The replay records four failures of the \(p>3\) formula: \(p=3,k=5\) (generic formula 2, observed 3), \(p=3,k=17\) (generic formula 2, observed 4), \(p=2,k=1\) (generic formula 1, observed 2), and \(p=2,k=4\) (\(p^{v_p(k)}=4\), observed 8). The previous characteristic-3 control, multiplicity 3 at \(k=5\), is reproduced. The six cases whose expected multiplicity exceeds 130 are listed in the receipt as not executed.
 
+## Even characteristic 2: reduction to one finite identity (21 December 2026)
+
+Work over \(\mathbb F_2\) and write \(R_k=\mathbb F_2[X]/(X^{2k}+1)\). Since \(X^{2k}+1=(X^k+1)^2\), the claim \((X^k+1)^2\mid\Delta_k\) is the claim \(\Delta_k=0\) in \(R_k\). Put \(P_m=\prod_{j<m}(1+X^{2j+1})\) and \(S_n=\prod_{j=n}^{k-1}(1+X^{2j+1})\).
+
+**Symmetry lemma (paper proof; Lean pending).** For even \(k\), \(X^{n^2}S_n=P_{k-n}\) in \(R_k\) for \(0\le n<k\). In \(R_k\), \(1+X^{2(k-1-i)+1}=1+X^{-(2i+1)}=X^{-(2i+1)}(1+X^{2i+1})\). Reindexing \(j=k-1-i\) and using \(\sum_{i<t}(2i+1)=t^2\) gives \(S_n=X^{-(k-n)^2}P_{k-n}\). Then \(X^{n^2}S_n=X^{2kn-k^2}P_{k-n}\), and \(X^{2k}=1\) with \(k\) even gives \(X^{k^2}=1\). Summing over \(n\) turns the cleared numerator into \(W=\sum_{m=1}^{k}P_m\) in \(R_k\).
+
+Hence for even \(k\), \(\Delta_k=E_k\) in \(R_k\), with
+\[
+E_k=\sum_{m=1}^{k}P_m+(P_k+1)(1+U_k),\qquad U_k=\sum_{n<k}u_nX^{n+1},\quad u_n=\prod_{i=1}^{n}(1+X^{2i}).
+\]
+The remaining claim is \(E_k=0\) in \(R_k\). It involves no signs, no even-k branch and no \(c\) parameter.
+
+**Executed.** [Replay program](../../tools/check_watson_char_two_even_reduction.py) · [Receipt](../../evidence/current/quantum-radial/watson-char-two-even-reduction.json). For every even \(k\le200\) the congruence \(\Delta_k\equiv E_k\) and \(\Delta_k\equiv0\) hold modulo \(X^{2k}+1\). Divisibility of \(E_k\) by \(X^{2k}+1\) also holds for every odd \(k\le200\), so the identity is not an artifact of parity. Dropping the \(+1\) in \(P_k+1\), or shifting the \(P\)-sum by one index, fails at every even \(k\) in 2..20. Truncating \(U\) at \(N\ge k\) terms gives the same class; at \(k=4,8,12\) fewer terms already suffice (\(N\ge3,4,9\)), because \(u_n\) vanishes in \(R_k\) once \(n\) is large enough.
+
+Tension, stated once: this does not yet prove \(E_k=0\). The integer proof gets its vanishing from `watsonFiniteBoundary_eq_boundaryValue` at a root of unity, which has no direct analogue in the non-reduced ring \(R_k\), where \(X^k+1\) is nonzero but nilpotent. The reduction moves the work to a sign-free identity and drops the exactness question (cofactor 1 at \(X=1\)), which stays with the replay to \(k\le256\).
+
 ## Remaining work as a test-driven dependency graph
 
 Each node gives the check that completes it. A node depends on those listed before it. Nodes 1–4 were completed on 5 December 2026. Each closing check passed as a Lean example in the analytic audit: \(\Delta_3'''(-1)=6\cdot998\), \(\Delta_5''''(-1)=24\cdot(-95270)\), and over \(\mathbb F_3\) the multiplicities 3, 4, 4, 1 at \(k=5,17,35,7\).
@@ -61,6 +77,8 @@ Each node gives the check that completes it. A node depends on those listed befo
 3. **Done.** **Characteristic-3 exceptional theorem.** Use nodes 1–2 and the mod-9 and mod-36 residue tables to prove multiplicity 3 or 4 over \(\mathbb Z/3\). Regression: \(k=5,11\) give 3, and \(k=17,35\) give 4.
 4. **Done.** **Unified p = 3 theorem.** Combine node 3 with the three existing theorems into one statement for every positive \(k\), as `watson_rootMultiplicity_at_neg_one` does for \(p>3\).
 5. **Even characteristic-2 divisibility.** Prove \((X^k+1)^2\mid\Delta_k\) over \(\mathbb F_2\) for even \(k\), or find the first counterexample. The full-degree replay now covers every \(k\le256\), including 64 and 128. The direct Frobenius relation between \(\Delta_{2k}\) and \(\Delta_k\) fails, as noted above. Remaining candidate: lift the integer root-of-unity proof to second order. That means proving \(Q_k\equiv0\) modulo \((2,X^k+1)\) for \(Q_k=\Delta_k/(X^k+1)\), or showing that each \(h\)-th root of unity over \(\overline{\mathbb F}_2\) is a root of \(\Delta_k\) of multiplicity \(2^{v_2(k)+1}\).
+5a. **Symmetry lemma in Lean.** Prove \(X^{n^2}S_n=P_{k-n}\) in \(R_k\) for even \(k\), hence \(\Delta_k=E_k\) there. Check: the receipt's \(\Delta_k\equiv E_k\) rows for even \(k\le200\). Status: paper proof written, Lean PENDING.
+5b. **The sign-free identity.** Prove \(E_k=0\) in \(R_k\) for every \(k\) (executed \(k\le200\)). Candidate routes: induction on \(k\) through a deformation \(X^k=1+\varepsilon\), \(\varepsilon^{2^{v+1}}=0\); or a \(q\)-series identity for \(\sum P_m\) against \(\sum u_nX^{n+1}\). Check: first counterexample if any.
 6. **Unified p = 2 theorem.** Combine node 5 with `watson_rootMultiplicity_char_two_of_odd`.
 
 ## Reproduction
