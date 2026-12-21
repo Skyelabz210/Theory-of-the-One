@@ -95,7 +95,7 @@ Each friction is named once here and turned into a test.
 | D1 | Directed schedule, exact coverage, cofinality or obstruction. | — | PASS (this pass) |
 | D2 | Tower and characters over a cofinal schedule. | D1 | PASS |
 | D3 | Radial limit at every even order, and its integer return. | D1, D2 | PASS |
-| D4 | Lock moduli chosen by the owner. | D1 | PENDING (F1) |
+| D4 | Lock moduli chosen by the owner. | D1 | DECIDED 2026-12-21: keep $22^{i+1}$ as the formal family; theorems still take any $L$ (F1 answered) |
 | D5 | Producer binding of star and lock readings. | D4 | OPEN (F4) |
 | D6 | Rate and uniformity of the radial limits. | D3 | OPEN (F5) |
 | D7 | Infinite transform with summability or measure hypotheses. | D2, D6 | OPEN |
