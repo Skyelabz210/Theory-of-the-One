@@ -1,0 +1,245 @@
+A1 self-gate on this file: PASS (no float literal, no float(), no true division)
+source sha256: 75c54db749b554f29d2c23505d6d1c04f50063584bc5ee5727ad197d81b1cf80
+python: 3.13.18
+[MATCH ] A01  unit-density table phi(m)/(m-1) in per-mille
+         stated  : {11: 1000, 13: 1000, 35: 706, 36: 343, 37: 1000, 49: 875, 73: 1000, 30030: 192}
+         computed: {11: 1000, 13: 1000, 35: 706, 36: 343, 37: 1000, 49: 875, 73: 1000, 30030: 192}
+[MATCH ] A02  Z/mZ has all nonzero elements invertible iff m prime (m=2..300)
+         stated  : iff prime
+         computed: violations: []
+[MATCH ] A03  rails=phi(30030)=5760 (19.1808%), void=24270 (80.8192%)
+         stated  : {'rails': 5760, 'void': 24270, 'rails_pct': '19.1808', 'void_pct': '80.8192'}
+         computed: {'rails': 5760, 'void': 24270, 'rails_pct': '19.1808', 'void_pct': '80.8192'}
+[DIFFER] A03b  'any integer on the void is composite' (compendium 2.1)
+         stated  : no primes on the void
+         computed: {'primes_on_void_in_[0,30030)': [2, 3, 5, 7, 11, 13], 'zero_on_void': True, 'composites_on_rails_in_[4,30030)': 2517}
+         note    : the void holds the six Safe Basis primes themselves and 0; composites also sit on the rails
+[MATCH ] A04  Tri-Tray 6*35*143=30030, T+1 -> {7, 2^2 3^2, 2^4 3^2}, T-1 -> {5, 2*17, 2*71}
+         stated  : as stated
+         computed: {'plus1': [{7: 1}, {2: 2, 3: 2}, {2: 4, 3: 2}], 'minus1': [{5: 1}, {2: 1, 17: 1}, {2: 1, 71: 1}], '71_73_twin': True, '365=5*73': True, '584=8*73': True}
+[MATCH ] A05  star numbers S_n=6n(n-1)+1 = 12*T(n-1)+1 ; S_2,S_3,S_4 = 13,37,73
+         stated  : {'S2': 13, 'S3': 37, 'S4': 73, 'ladder': [13, 37, 73, 181]}
+         computed: {'S': {1: 1, 2: 13, 3: 37, 4: 73, 5: 121, 6: 181, 7: 253}, 'star_primes': [13, 37, 73, 181]}
+         note    : n=5 gives 121=11^2, so the prime ladder skips it: 13,37,73,181
+[MATCH ] A06  [DC] fixture X=1001: r=29, s=2, K=27, 27*36+29=1001; v_37=(r-K) mod 37 on [0,5000)
+         stated  : {'r': 29, 's': 2, 'K': 27, 'mismatches': 0}
+         computed: {'r': 29, 's': 2, 'K': 27, 'mismatches': 0}
+         note    : arithmetic identity N=36K+r only; K-Elimination itself is not re-tested here
+[MATCH ] A07  pullback Z/77 x_(Z/11) Z/143 has 77*143/11=1001 states and is the image of Z/1001
+         stated  : 1001
+         computed: 1001
+[MATCH ] A07b  2730=2*3*5*7*13, 2730 mod 11 = 2, 2^-1 mod 11 = 6
+         stated  : as stated
+         computed: {'2730': {2: 1, 3: 1, 5: 1, 7: 1, 13: 1}, 'mod11': 2, 'inv2': 6}
+[MATCH ] A08a  p(5n+4)=0 mod 5, p(7n+5)=0 mod 7, p(11n+6)=0 mod 11 for n in [0,500]
+         stated  : all n in [0,500], no exception
+         computed: {5: True, 7: True, 11: True}
+[MATCH ] A08b  delta with 24*delta=1 mod l : l=5,7,11,13,23,73
+         stated  : {5: 4, 7: 5, 11: 6, 13: 6, 23: 1, 73: 70}
+         computed: {5: 4, 7: 5, 11: 6, 13: 6, 23: 1, 73: 70}
+[MATCH ] A08c  l=13: p(13n+6) mod 13 successes in n in [0,199]
+         stated  : 21 of 200 (10.5%)
+         computed: 21 of 200 (10.5%)
+[MATCH ] A08d  l=13: best shift over delta in [0,12], n in [0,99]
+         stated  : max 13% at delta=6
+         computed: {'best_delta': 6, 'successes_of_100': 13, 'all': {0: 2, 1: 7, 2: 6, 3: 8, 4: 3, 5: 8, 6: 13, 7: 5, 8: 10, 9: 5, 10: 9, 11: 10, 12: 10}}
+[MATCH ] A08e  l=23 delta=1 and l=73 delta=70 successes in n in [0,19]
+         stated  : 0 and 0
+         computed: {'l23': 0, 'l73': 0}
+[MATCH ] A08f  prime l in [5,97]: shifts d with p(l n+d)=0 mod l for all n<30
+         stated  : only l=5,7,11, each only at the 24d=1 shift
+         computed: {5: [4], 7: [5], 11: [6]}
+         note    : consistent with the necessary condition 24d=1 (mod l); finite scan, not a proof for all l
+[MATCH ] A08g  dim S_{l-1}(SL2(Z)) = 0 exactly for l in {5,7,11} among primes 5..97 (l=13: dim 1)
+         stated  : {'zero_at': [5, 7, 11], 'dim_13': 1}
+         computed: {'zero_at': [5, 7, 11], 'dim_13': 1}
+         note    : finite match with the compendium's cusp-form narrative; the narrative is not a proof (theorem: Ahlgren-Boylan)
+[DIFFER] A08h  composite lifting table: printed Delta column vs the CRT offset built from delta_5=4, delta_7=5, delta_11=6, delta_13=6
+         stated  : {35: 19, 55: 39, 77: 61, 385: 369, 65: 24, 91: 19}
+         computed: {35: 19, 55: 39, 77: 61, 385: 369, 65: 19, 91: 19}
+         note    : row M=65 prints Delta=24 but the CRT offset is 19 (24 mod 13 = 11, not 6); 24 is the best-scoring Delta of the scan below
+[MATCH ] A08i  rows M=35,55,77,385 reproduce 50/50 at their CRT Delta; rows M=65 and M=91 reproduce '8/50 (16%)' at their printed Delta (65 -> 24, 91 -> 19)
+         stated  : {'35,55,77,385 at CRT Delta': '50/50 each', '65@Delta=24': '8/50', '91@Delta=19': '8/50'}
+         computed: {'35,55,77,385 at CRT Delta': {35: '50/50', 55: '50/50', 77: '50/50', 385: '50/50'}, '65@Delta=24': '8/50', '65@CRT Delta=19': '3/50', '65 best Delta of scan': (24, 8), '91@CRT Delta=19': '8/50', '91 best Delta of scan': (54, 10)}
+         note    : the printed numbers are reproduced; the Delta column mixes two conventions: row 65 shows the best-scoring Delta of a scan (24), row 91 shows the CRT offset (19; the best scan Delta for 91 is 54 with 10/50)
+[MATCH ] A08j  scan every Delta in [0,M): best success of p(Mn+Delta)=0 mod M (n<50; 819 uses n<20)
+         stated  : no Delta gives a full congruence for 65, 91, 819
+         computed: {'65': (24, 8), '91': (54, 10), '819': (180, 2)}
+         note    : finite scan over the stated range; the (=>) direction of 4.3 needs the sub-progression argument below
+         ... computing p(n) mod 13 up to 52,200 for Atkin's progression (a few seconds)
+[MATCH ] A08k  Atkin-type sub-progression: p(17303 n + 237) = 0 mod 13, n=0..3 (17303 = 11^3 * 13)
+         stated  : congruence mod 13 on a progression of difference 17303
+         computed: {'residues_mod_13': [0, 0, 0, 0], '17303=11^3*13': True}
+         note    : four data points only; the congruence is Atkin (1968).  It shows a mod-13 congruence on a thin progression exists although p(13n+6) mod 13 has none, which is the gap in the (=>) step of 4.3
+[MATCH ] A09a  gaps after 2,3,5,7,11 = 1,2,2,4,2 (mean 2.20); 20 primes in (11,100] mean 4.40; ratio 2
+         stated  : {'mean_le11': '11/5', 'mean_hi': '22/5', 'ratio': 2}
+         computed: {'gaps_le11': [1, 2, 2, 4, 2], 'n_hi': 20, 'sum_hi': 88, 'mean_hi': '22/5', 'ratio': '2'}
+[MATCH ] A09b  congruence primes {5,7,11} gaps {2,4,2} mean 8/3; candidates {13,23,73} gaps {4,6,6} mean 16/3; ratio 2
+         stated  : ratio 2.00
+         computed: {'gaps_cong': [2, 4, 2], 'gaps_fail': [4, 6, 6]}
+[MATCH ] A09c  null for A09b: how special is the hand-picked triple {13,23,73} among all 3-subsets of primes in (11,100]?
+         stated  : ratio 2.00 presented as a boundary effect
+         computed: {'subsets': 1140, 'with_mean_gap_>=16/3': 308, 'fraction': '77/285'}
+         note    : every prime l>=5 has a delta with 24 delta=1 (mod l), so {13,23,73} is a selection, not the set of candidates
+[MATCH ] A09d  null for the 'doubling at 11': ratio of mean(next 20 gaps)/mean(previous 5 gaps) at every boundary prime
+         stated  : 2.00 at the boundary prime 11
+         computed: {'ratio_at_11': '2', 'rank_among_boundaries(1=largest)': '1 of 55', 'first_boundaries': {11: '2.000', 13: '1.536', 17: '1.571', 19: '1.344', 23: '1.167', 29: '1.333', 31: '1.175', 37: '1.091'}}
+         note    : small primes always sit on a rising trend; the rank says how unusual 11 is against the other boundaries
+[DIFFER] A09e  (11,13) is the unique twin pair with exactly one congruence prime; (7,11) the unique cousin pair with both
+         stated  : {'twin_exactly_one': [(11, 13)], 'cousin_both': [(7, 11)]}
+         computed: {'twin_exactly_one': [(3, 5), (11, 13)], 'cousin_both': [(7, 11)]}
+         note    : (3,5) also has exactly one element (5) in {5,7,11}: the scope is 'twin pairs with both members >= 5'
+[MATCH ] A09f  model null for the doubling: observed boundary ratio vs the ln(p) growth model ln(mean prime after)/ln(mean prime before)
+         stated  : ratio 2.00 presented as a boundary effect of the congruence set
+         computed: {'boundary_at_11': {'observed': '2.0', 'model': '2.289', 'observed_over_model': '0.8737'}, 'rank_of_q_at_11 (1 = largest)': '41 of 55', 'q_min': '0.6899', 'q_max': '1.668', 'q_median': '0.9537', 'first_rows (boundary prime: observed, model)': {11: ('2.0', '2.289'), 13: ('1.536', '1.96'), 17: ('1.571', '1.736'), 19: ('1.344', '1.607'), 23: ('1.167', '1.507'), 29: ('1.333', '1.428')}}
+         note    : measured baseline from tools/baseline_hl.py (mpmath); q = observed/model.  If q at the boundary 11 sits inside the range of q at the other boundaries, the doubling is what ordinary prime-gap growth predicts
+[MATCH ] A10  n=6: 11 partitions; crank hits every class mod 11 once; rank mod 11 misses exactly {4,7}
+         stated  : {'crank_mod_11': 'each class once', 'rank_empty': [4, 7]}
+         computed: {'cranks': [-6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6], 'crank_mod_11': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'ranks': [-5, -3, -2, -1, -1, 0, 1, 1, 2, 3, 5], 'rank_empty_classes': [4, 7]}
+[DIFFER] A11  shadow of f vanishes on 'm^2 mod 11 in {1,3,4,5,9}' (compendium 5.3, as labelled)
+         stated  : {'label': 'm^2 mod 11', 'vanishing_set': [1, 3, 4, 5, 9]}
+         computed: {'QR_11': [1, 3, 4, 5, 9], 'shadow_degree_classes_m2_mod_11_with_support': [0, 1, 3, 4, 5, 9], 'shadow_degree_classes_empty': [2, 6, 7, 8, 10], 'completion_sector_index_e=-m^2_mod_11_with_support': [0, 2, 6, 7, 8, 10], 'completion_sector_index_empty': [1, 3, 4, 5, 9], 'holomorphic_part_sectors_(24n-1)_mod_11': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+         note    : the set {1,3,4,5,9} is right as the empty COMPLETION sectors (Lean: MockCompletion.lean:55-66, xiHalf_project11_mockCompletion_eq_zero_iff, r.val in [1,3,4,5,9]); in the shadow's own degree classes m^2 mod 11 the empty set is {2,6,7,8,10} and {1,3,4,5,9} is where it is supported
+[MATCH ] A12  Legendre pairs among 3,5,7,11,13: attract {(3,13),(5,11)}, repel five, asymmetric {(3,7),(3,11),(7,11)}
+         stated  : {'attract': [(3, 13), (5, 11)], 'asym': [(3, 7), (3, 11), (7, 11)], 'repel': 5}
+         computed: {'attract': [(3, 13), (5, 11)], 'repel': [(3, 5), (5, 7), (5, 13), (7, 13), (11, 13)], 'asym': [(3, 7), (3, 11), (7, 11)]}
+[DIFFER] A12b  asymmetric pairs form the directed chain 3 -> 7 -> 11 (arc u->v when v is a QR mod u)
+         stated  : {'arcs': [(3, 7), (7, 11)]}
+         computed: {'arcs': [(3, 7), (7, 11), (11, 3)], 'acyclic': False, 'nodes_on_a_directed_cycle': [3, 7, 11]}
+         note    : the third asymmetric pair gives 11 -> 3, so the three arcs close a directed 3-cycle (no linear order); 10 pairs are the pairs among the five odd primes, S6 itself has 15
+[MATCH ] A13a  General Carry Separation: separates iff g>1 and (p-1)/g odd (odd primes p<400, every k in [1,p-1])
+         stated  : iff
+         computed: {'cases': 13808, 'separating_cases': 4697, 'violations': []}
+         note    : 'separates' = carry-1 frequency of the image I differs from that of its complement; parity of |I|=(p-1)/g is the reason: odd |I| cannot split evenly across the two halves
+[MATCH ] A13b  squaring separates iff p = 3 mod 4
+         stated  : iff p=3 mod 4
+         computed: {'separating_primes_below_60': [3, 7, 11, 19, 23, 31, 43, 47, 59]}
+[MATCH ] A13c  every odd prime has a separating power k=2^v2(p-1)
+         stated  : every prime
+         computed: {'primes_checked': 77, 'failures': []}
+[MATCH ] A13d  carry(x^2 mod p) is not a function of the Legendre symbol for p>=7
+         stated  : {'reducible_primes': [3, 5]}
+         computed: {'reducible_primes': [3, 5]}
+         note    : p=5: carry(x^2 mod 5) = [x is a non-residue]; p=3: constant.  Irreducible for 7<=p<400
+[MATCH ] A14  M=360, A=13, 360=9 mod 13, 9^-1=3: X=4680 gives r=0,s=0,K_read=0 'recovering the exact quotient'
+         stated  : {'X': 4680, 'K_read': 0, 'K_true': 'exact quotient'}
+         computed: {'inv': 3, 'rows(X,r,s,K_read,K_true)': [(4679, 359, 12, 12, 12), (4680, 0, 0, 0, 13), (4681, 1, 1, 0, 13)], 'first_alias': 4680}
+         note    : 4680=M*A is the window edge: K_read=K_true mod 13 always, and equals K_true exactly only for X<M*A=4680; X=4679 (r=359, s=12, K=12) is the last exact case
+[MATCH ] A15  tropical theta: argmin_n (Q n^2 + 2 n z) = -K and T_Q(z) = -2Kg - QK^2 for centered g (odd Q)
+         stated  : K = -argmin
+         computed: {'odd_Q_violations (centered g, Q in 3,5,7,9,31)': 0}
+[MATCH ] A15b  with the Euclidean floor winding K=floor(z/Q): argmin = -(K+b), b=[2r>=Q]; Hermite floor(2z/Q)-floor(z/Q)=K+b
+         stated  : (off-by-one note) -(K+b)
+         computed: {'even_Q_floor_violations (Q in 2,4,6,8,30,36)': 0, 'hermite_violations': 0, 'ties_2r=Q': 516}
+         note    : the compendium's K = -argmin is the centered winding; for the floor winding the minimizer is -(K+b); at a tie 2r=Q the minimizers are {-K-1,-K}
+[MATCH ] A15c  off-by-one note: Hermite identity and minimizer -(K+b) with 0 violations across 60,060 cases (Q=30030, z in [0,2Q))
+         stated  : 0 violations across 60,060 cases
+         computed: {'cases': 60060, 'violations': 0, 'ties_2r=Q': 2}
+         note    : the second note states the b term; the first note's K = -argmin is the centered winding
+[MATCH ] A16a  Holte chain: stationary law pi_j=A(n,j)/n! (n=2..7, M=2..9); char poly = prod(x - M^-r)
+         stated  : exact
+         computed: {'stationary': True, 'eigenvalues_M^-r': True, 'failures': []}
+[MATCH ] A16b  n=2,3 reversible (all J=0); n>=4 has nonzero current for every M in 2..9
+         stated  : dichotomy
+         computed: {'reversible_n<=3_and_irreversible_n>=4': True}
+[MATCH ] A16c  [DC] chain M=36, n=2: P = [[37/72,35/72],[35/72,37/72]], eigenvalues {1,1/36}
+         stated  : [['37/72', '35/72'], ['35/72', '37/72']]
+         computed: [['37/72', '35/72'], ['35/72', '37/72']]
+         note    : eigenvalues: trace=37/36=1+1/36, det=(37^2-35^2)/72^2=1/36
+[MATCH ] A16d  n=4 currents: J01=J13=-(M^2-1)/(144 M^3), J02=J23=+, J03=J12=0; circulation (M^2-1)/(36 M^3); M=2,3,5,10
+         stated  : {'J01': {2: '-1/384', 3: '-1/486', 5: '-1/750'}, 'C(10,4)': '11/4000'}
+         computed: {'M=2..20 formulas hold': True, 'J01': {2: '-1/384', 3: '-1/486', 5: '-1/750'}}
+[MATCH ] A16e  total circulation C(n,10) = sum_{i<j}|J_ij| for n=2..6 = 0, 0, 11/4000, 231/200000, 119251/60000000
+         stated  : ['0', '0', '11/4000', '231/200000', '119251/60000000']
+         computed: {2: '0', 3: '0', 4: '11/4000', 5: '231/200000', 6: '119251/60000000'}
+         note    : the slip named in the note (positive currents over i<j only) gives {2: '0', 3: '0', 4: '11/8000', 5: '231/400000', 6: '119251/120000000'}: half of the total at n=4
+[MATCH ] A16f  Dobrushin coefficient formulas n=2..6 (M=2..9)
+         stated  : closed forms
+         computed: {'mismatches': {}}
+[MATCH ] A16g  compendium 3.2 laws on exact interpolated polynomials M^(n-1)J_ij (n=4..12): stationary pi=A(n,j)/n! at every fitted and held-out M; degree<=n and 6 held-out M; (M^2-1) divides M^(n-1)J_ij, n=4,5,6; centrosymmetry J_{n-1-i,n-1-j}=J_ij; anti-diagonal J_{i,n-1-i}=0; reflection law n=4..10; reflection law n=11,12 (extra)
+         stated  : four laws, reflection law in 35 cases
+         computed: {'laws': {'stationary pi=A(n,j)/n! at every fitted and held-out M': True, 'degree<=n and 6 held-out M': True, '(M^2-1) divides M^(n-1)J_ij, n=4,5,6': True, 'centrosymmetry J_{n-1-i,n-1-j}=J_ij': True, 'anti-diagonal J_{i,n-1-i}=0': True, 'reflection law n=4..10': True, 'reflection law n=11,12 (extra)': True}, 'reflection_cases_n4-10': 35, 'interpolated_polynomials': 282}
+         note    : exact polynomial identity on interpolated forms (fit on n+1 points, 6 held-out points); not a symbolic proof for all n (the note's own verification-status table says: general-n symbolic proof open)
+[MATCH ] A16h  resonance locus: integer zeros M>=2 of J_{0,n-2} are exactly {2..floor((n-1)/2)}, n=5..10 (and 11,12)
+         stated  : {5: [2], 6: [2], 7: [2, 3], 8: [2, 3], 9: [2, 3, 4], 10: [2, 3, 4], 11: [2, 3, 4, 5], 12: [2, 3, 4, 5]}
+         computed: {5: [2], 6: [2], 7: [2, 3], 8: [2, 3], 9: [2, 3, 4], 10: [2, 3, 4], 11: [2, 3, 4, 5], 12: [2, 3, 4, 5]}
+         note    : exact integer roots of the interpolated polynomial (Cauchy bound), not a scan to a fixed M
+[MATCH ] A16i  (M-2) is an exact factor of J_03 at n=5 and of J_04 at n=6 (binary-base resonance)
+         stated  : both vanish at M=2
+         computed: {'J03(n=5) at M=2': '0', 'J04(n=6) at M=2': '0'}
+[MATCH ] A16j  T16: n=5 J01 = -(M^2-1)(M+2)/(480 M^4), M=2..8
+         stated  : closed form
+         computed: {2: '-1/640', 3: '-1/972', 4: '-3/4096', 5: '-7/12500', 6: '-7/15552', 7: '-9/24010', 8: '-21/65536'}
+[MATCH ] A16k  Dobrushin asymptotics: lim M*delta(P_{M,n}) = A(n-1, floor((n-2)/2))/(n-2)! for n=2..6
+         stated  : {2: '1', 3: '1', 4: '2', 5: '11/6', 6: '11/4'}
+         computed: {2: '1', 3: '1', 4: '2', 5: '11/6', 6: '11/4'}
+         note    : left: leading coefficient of the closed forms checked in A16f; right: Eulerian formula
+[MATCH ] A17a  A=60061=2M+1=17*3533, 30030 = 8 mod 34, gcd(30030,34)=2, h_34=17
+         stated  : as stated
+         computed: {'A': 60061, '3533_prime': True, 'M_mod_34': 8, 'gcd': 2, 'h': 17}
+[MATCH ] A17b  radius 0.800000000006 = 4/5 + three Arb allowances of 2/10^12
+         stated  : 0.800000000006
+         computed: {'fraction': '400000000003/500000000000', 'decimal': '0.800000000006', 'greater_than_4/5': True}
+         note    : the two statements '< 4/5' (Lean truncation bound) and 'rho=0.800000000006' (Arb-certified total) are different quantities and are consistent
+[MATCH ] A17c  period-route bound 7680/floor(sqrt(24D+1)) of ShadowPeriod.lean: D=4267 gives 24; D=2,457,600 n^2 gives 1/n
+         stated  : {'D=4267': 24, 'n=1': 'D=2,457,600 -> floor sqrt = 7680'}
+         computed: {'floor_sqrt(24*4267+1)': 320, 'bound': '24', 'floor_sqrt(24*2457600+1)': 7680}
+         note    : this is the translated-endpoint bound (docs/reviews/2026-11-22-cram-shadow-period.md:36-43), a different quantity from the native truncation bound 4/5 at D=4,267
+[MATCH ] A18  Dresden identities: 11960=46*260=2^3*5*13*23; 9*148+52*177+8*178=11960 (69 stations); 3*3986=11958; 3*36*37-3986=10; K_260 45->46; K_23 519->520; 11959 = 4 mod 5
+         stated  : as stated
+         computed: {'all_identities': True}
+         note    : arithmetic only.  The station table, the 148 shift, K_36 isolation of the six 178 stations and the F74 counts need the station data, which was not supplied: reported, not run
+[MATCH ] A19  7105*177=1,257,585; 7106*177=1,257,762 (diff 177); 70/9,699,690=1/138,567; C8/19=510,510; Hamming-1 ball 1+69=70
+         stated  : as stated
+         computed: {'70/323': '21.67%', '70/9699690': '1/138567'}
+[MATCH ] A20  (l^2+5)/6 is an integer for the 9,590 primes 5<=l<=10^5; M0 = 5, 9, 21, 29, 49 at l=5,7,11,13,17
+         stated  : {'primes': 9590, 'M0': {5: 5, 7: 9, 11: 21, 13: 29, 17: 49}}
+         computed: {'primes': 9590, 'M0': {5: 5, 7: 9, 11: 21, 13: 29, 17: 49}}
+         note    : the 'one step later at l=5' statement needs the order-3 psi coefficients, not supplied: reported
+[MATCH ] A21  3.6 projection identity X mod a = ((r mod a) + (K mod a)(M mod a)) mod a for every a >= 1 (no coprimality, no inverse), and 3.4 the output depends on K only through K mod h, h = a/gcd(M,a); M=30030, a in [1,400], r stride 997, K in [-30,30]
+         stated  : holds for every a >= 1; K enters only mod h_b
+         computed: {'identity_cases': 756400, 'identity_violations': 0, 'reduced_winding_cases': 756400, 'reduced_winding_violations': 0, 'literal_form_with_K_mod_h_violations': 0}
+         note    : plain integer arithmetic over a finite range; the identity is ordinary modular arithmetic of X = r + M K and holds for negative K as well (floor quotient).  Wording: the compendium says 'carried identity (r, K)'; in the owner's terms nothing is carried: r is the reading and K is derived at the read (S6 counterpart: group B B06, B09)
+[DIFFER] A22  Hardy-Littlewood correction 'invariant 1.20 +- 0.02' over ten gaps (g=2,4,..,20): actual pair count / prediction, pairs counted exactly (p and p+g both prime, p<=N), prediction = measured baseline in two standard forms
+         stated  : 1.20 +- 0.02 for ten gaps at the tested N (N not stated in the note)
+         computed: {'per_N': {100000: {'crude': {'range_over_ten_gaps': ('1.2152', '1.2649'), 'all_ten_in_1.18..1.22': False}, 'integral': {'range_over_ten_gaps': ('0.9694', '1.009'), 'all_ten_in_1.18..1.22': False}}, 1000000: {'crude': {'range_over_ten_gaps': ('1.1773', '1.1915'), 'all_ten_in_1.18..1.22': False}, 'integral': {'range_over_ten_gaps': ('0.98739', '0.99927'), 'all_ten_in_1.18..1.22': False}}, 10000000: {'crude': {'range_over_ten_gaps': ('1.1529', '1.1605'), 'all_ten_in_1.18..1.22': False}, 'integral': {'range_over_ten_gaps': ('0.9973', '1.0038'), 'all_ten_in_1.18..1.22': False}}}, 'stable_in_band_at_all_three_N': {'crude': False, 'integral': False}, 'table (gap: pairs, actual/integral_HL, actual/crude_N_over_ln2N)': {'100000': {2: (1224, '0.98021', '1.2288'), 4: (1216, '0.97381', '1.2207'), 6: (2447, '0.97981', '1.2283'), 8: (1260, '1.009', '1.2649'), 10: (1624, '0.97541', '1.2228'), 12: (2421, '0.9694', '1.2152'), 14: (1488, '0.99303', '1.2448'), 16: (1233, '0.98742', '1.2378'), 18: (2477, '0.99182', '1.2433'), 20: (1645, '0.98802', '1.2386')}, '1000000': {2: (8169, '0.99042', '1.1809'), 4: (8144, '0.98739', '1.1773'), 6: (16386, '0.99333', '1.1844'), 8: (8242, '0.99927', '1.1915'), 10: (10934, '0.99424', '1.1855'), 12: (16378, '0.99284', '1.1838'), 14: (9878, '0.99802', '1.19'), 16: (8210, '0.99539', '1.1869'), 18: (16451, '0.99727', '1.1891'), 20: (10972, '0.99769', '1.1896')}, '10000000': {2: (58980, '1.0038', '1.1605'), 4: (58622, '0.99776', '1.1535'), 6: (117207, '0.99744', '1.1531'), 8: (58595, '0.9973', '1.1529'), 10: (78211, '0.99837', '1.1542'), 12: (117486, '0.99982', '1.1559'), 14: (70463, '0.99941', '1.1554'), 16: (58606, '0.99748', '1.1532'), 18: (117463, '0.99962', '1.1556'), 20: (78218, '0.99846', '1.1543')}}}
+         note    : ratio columns are a measured baseline from tools/baseline_hl.py (mpmath, 40 digits), not CRAM; 'matches' is True only if some baseline form puts all ten gaps in the band at all three N
+[MATCH ] A23  T03f defect D_a = (r_a - s - A (kappa mod a)) mod a with kappa = (g - s) mod M on (M=30, A=31, a in {4,6,10,12}): authentic readings give D_a = 0, every pair (g, s) is realized (so (g, s) alone is never inauthentic), and 26,040 of 26,040 wrong r_a are refused
+         stated  : {'inauthentic_triples': 26040, 'refused': 26040, 'pairs_(g,s)_realized': 930}
+         computed: {'authentic_D_a_is_zero': True, 'X = s + A*kappa on [0, M*A)': True, 'pairs_(g,s)_realized': 930, 'inauthentic_triples': 26040, 'refused': 26040, '26040 = 930*(3+5+9+11)': True}
+         note    : toy tray, plain integers, S6 not loaded.  On [0, M*A) the quotient of X by A equals kappa, so D_a is exactly (r_a - X mod a) mod a and every wrong r_a is refused by construction; the count is 930 states times the (a-1) wrong values for each a.  S6 counterpart: group B node B02 (2,062 authentic states per +1 mutant) and the kernel's 2,062/2,062
+[MATCH ] A24  4.2 carry tower: A_t = P_t + 1, P_{t+1} = P_t A_t, c_t = P_t/M; rung t reads K = c_t (r - s_t) mod A_t on [0, M A_t); the 'epoch' E = floor(X/(M A)) is the next rung's winding (X mod P_1 - X mod A_1) mod A_1; rung-0 window M(M+1) = 901,830,930
+         stated  : {'window_M(M+1)': 901830930, 'mismatches': 0}
+         computed: {'window_M(M+1)': 901830930, 'P_1': 901830930, 'A_1': 901830931, 'P_2': 813299027206495830, 'rungs': {'rung 0: P_t=30030, A_t=30031, c_t=1': {'states': 3010, 'K_read_mismatches': 0}, 'rung 1: P_t=901830930, A_t=901830931, c_t=30031': {'states': 3010, 'K_read_mismatches': 0}, 'rung 2: P_t=813299027206495830, A_t=813299027206495831, c_t=27082884688861': {'states': 3010, 'K_read_mismatches': 0}}, 'E_states': 5007, 'E_mismatches': 0, 'E_window_P1*A1': 813299027206495830}
+         note    : plain integers on abstract moduli, S6 not loaded; fixed-seed integer sample plus both window edges and the multiples of M and A_t at the edges (not every state of a 10^17..10^22 window).  S6 counterpart on the kernel: group B nodes B12 and B13
+[MATCH ] A25  6: nearest-integer quotient (half up) = floor quotient + [2r >= s]; the share of pixels that differ by 1 LSB is the share with 2r >= s
+         stated  : identity holds; observed share 49.47% to 50.06% on the pipeline's pixels
+         computed: {'cases': 200100, 'violations': 0, 'structural_share_floor(s/2)/s_for_uniform_r': {2: '1/2', 3: '1/3', 4: '1/2', 5: '2/5', 7: '3/7', 36: '1/2', 37: '18/37', 94: '1/2', 95: '47/95'}}
+         note    : the identity is arithmetic and holds.  For uniformly distributed r the share is exactly 1/2 for even s and 1/2 - 1/(2s) for odd s; the observed 49.47%..50.06% depend on the image-filter pipeline and its pixel data, which were not supplied: reported
+[MATCH ] A26  note 2.2: squaring mod an odd prime p is 2-to-1 on nonzero residues and hits (p+1)/2 classes (7 of 13 mod 13, 19 of 37 mod 37)
+         stated  : {13: 7, 37: 19}
+         computed: {'violations_for_odd_primes_below_400': [], 13: 7, 37: 19}
+         note    : classes counted include 0
+[MATCH ] A27  2.1 Invisibility, [DC] base 36, two operands per digit: the emitted triple (d0, d1, d2) has probability exactly 1/36^3 on all 46,656 triples; a biased operand ensemble (base 4, arity 3, bias (2/5,1/10,1/10,2/5)) gives a non-uniform first digit
+         stated  : {'triples': 46656, 'deviation': 0}
+         computed: {'triples_seen': 46656, 'count_per_triple_(of 36^6)': [46656], 'expected': 46656, 'biased_first_digit_distribution': ['223/1000', '223/1000', '277/1000', '277/1000']}
+         note    : exact integer counts over all 36^6 operand tuples by dynamic programming on the carry (a + b has 71 possible sums with multiplicities); this is the additive channel only: the squaring exception and the heterogeneous Fifth Operator's emission profile are other statements (the compendium lists the latter as open)
+[MATCH ] A28  Dresden and [DC] side arithmetic: 178 = 2*89 with 89 = 5 mod 12 not a star number; stations 6,14,29,37,52,60 step +8/+15 and sit at {6,14} mod 23; (72,73) x 5 = (360,365), x 8 = (576,584), 5*584 = 8*365 = 2920 = 5*8*73 with 73 | 365 and 73 | 584 and (71,73) a twin pair; 143 = 12^2 - 1; closed shells N = 36,72,108,144 read v_37 = 36,35,34,33 and N = 37 reads 0; 584, 364, 819, 11959 = 4 mod 5
+         stated  : as stated
+         computed: {'all_identities': True, 'station_steps': [8, 15, 8, 15, 8], 'v_37_on_closed_shells': {36: 36, 72: 35, 108: 34, 144: 33}}
+         note    : arithmetic only; the 69-station table, the 148 shift, the K_36 isolation of the six 178 stations and the F74 counts need the station data, not supplied
+[MATCH ] A29  1.3 Exact Fiber Observability: a decoder G with G(O(x)) = F(x) exists iff F is constant on every fibre of O (all pairs of maps on domains of size 1..4 into codomains of size <= 3, decoder found by exhaustive search) and, for O = x mod a, F = x mod b on Z/360, iff b divides a (ker O inside ker F)
+         stated  : iff, in both forms
+         computed: {'map_pairs': 11132, 'criterion_violations': 0, 'divisor_pairs_of_360': 576, 'kernel_form_violations': 0}
+         note    : finite exhaustive check of a set-theoretic statement the compendium proves in two lines; it adds no content to the proof
+[MATCH ] A30  5.3 shadow S_f = 4 sum over m = 1 (mod 6), m in Z, of m q^(m^2): the sum over all integers m = 1 mod 6 equals the sum over k >= 1 of sign_6(k) k q^(k^2), and sign_6(k) = chi_4(k) chi_12(k) for gcd(k,6) = 1 (chi_4 = (-4/.), chi_12 = (12/.))
+         stated  : sign_6 = chi_4 * chi_12; signed sum over Z = folded sum
+         computed: {'k_below_3000_with_sign_6_different_from_chi_4_chi_12': [], 'exponents_compared_(|m|<=200)': 67, 'signed_sum_equals_folded_sum': True}
+         note    : the repo's weights 2m sign_6(m) (order-34 documents) are the same signed sum; the compendium's two factors chi_12(m) and chi_4(m) multiply to sign_6(m)
+[DIFFER] A31  6.1 'the step function carry(v,p) = [2v >= p] cannot be expressed as a polynomial over Z/pZ'
+         stated  : not a polynomial over Z/pZ
+         computed: {'odd_primes_below_80_checked': 21, 'interpolating_polynomial_fails_to_reproduce_carry_at': [], 'degree_is_p_minus_1_with_top_coefficient_(p+1)/2_for_all': True, 'exceptions': []}
+         note    : every function on Z/pZ is a polynomial of degree at most p - 1 (Lagrange); here the degree is exactly p - 1 and the top coefficient is -(p-1)/2, so the carry bit IS a polynomial, of maximal degree.  What holds is that it is not additive or multiplicative and not of low degree.  Corrected scope, not a refusal of 6.1: the separation theorem (A13a to A13d) does not use the sentence
+
+SUMMARY: 66 nodes, 59 match the stated value, 7 differ (see notes)
+receipt written: evidence/current/compendium-audit/claims.json
