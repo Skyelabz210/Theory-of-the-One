@@ -10,6 +10,9 @@ Exact integer arithmetic only. Checks, for each k in the range:
       u_n = prod_{i=1..n}(1+X^(2i)).
   (B) every k: X^(2k)+1 divides E_k.
   (C) even k: X^(2k)+1 = (X^k+1)^2 divides Delta_k, which follows from (A),(B).
+  (D) every k: P_k^2 = 0 modulo X^(2k)+1, so P_k+1 is its own inverse there.
+  (E) every k: U = 1 + S + P_k S modulo X^(2k)+1, S = sum_{m=1..k} P_m.
+      Given (D), (E) is equivalent to (B).
 
 Mutation controls must fail: dropping the +1 of (P_k+1), and shifting the
 range of the P-sum by one.
@@ -55,6 +58,14 @@ def mul(a, b):
     return r
 
 
+def sum_prefix(k):
+    P, _ = parts(k)
+    S = 0
+    for m in range(1, k+1):
+        S ^= P[m]
+    return S
+
+
 def delta(k):
     P, U = parts(k)
     suffix = [1]*(k+1)
@@ -93,6 +104,14 @@ def main():
                 sys.exit(f"FAIL (A)/(C) at k={k}")
         if not ok_b:
             sys.exit(f"FAIL (B) at k={k}")
+        P, U = parts(k)
+        if reduce_mod(mul(P[k], P[k]), n) != 0:
+            sys.exit(f"FAIL (D) at k={k}")
+        S = 0
+        for m in range(1, k+1):
+            S ^= P[m]
+        if reduce_mod(U ^ 1 ^ S ^ mul(P[k], S), n) != 0:
+            sys.exit(f"FAIL (E) at k={k}")
         rows.append(k)
     # Mutation controls on the first even k where the claim is non-trivial.
     for name, kwargs in (("drop +1", {"drop_one": True}), ("shift P range", {"shift": 1})):
@@ -100,7 +119,12 @@ def main():
         if not broken:
             sys.exit(f"FAIL: mutation '{name}' was not caught")
         print(f"mutation '{name}' caught at {len(broken)} of 10 even k in 2..20")
-    print(f"PASS: (B) for all k in 1..{args.last}; (A),(C) for the {args.last//2} even k among them")
+    weak = [k for k in range(2, 21)
+            if reduce_mod(parts(k)[1] ^ 1 ^ sum_prefix(k), 2*k) != 0]
+    if not weak:
+        sys.exit("FAIL: mutation 'E without P_k S term' was not caught")
+    print(f"mutation 'E without P_k S term' caught at {len(weak)} of 19 k in 2..20")
+    print(f"PASS: (B),(D),(E) for all k in 1..{args.last}; (A),(C) for the {args.last//2} even k among them")
     if args.receipt:
         body = {"last": args.last, "even_checked": args.last//2, "script_sha256":
                 sha256(Path(__file__).read_bytes()).hexdigest()}

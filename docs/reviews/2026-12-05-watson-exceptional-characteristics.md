@@ -66,6 +66,14 @@ The remaining claim is \(E_k=0\) in \(R_k\). It involves no signs, no even-k bra
 
 **Executed.** [Replay program](../../tools/check_watson_char_two_even_reduction.py) · [Receipt](../../evidence/current/quantum-radial/watson-char-two-even-reduction.json). For every even \(k\le200\) the congruence \(\Delta_k\equiv E_k\) and \(\Delta_k\equiv0\) hold modulo \(X^{2k}+1\). Divisibility of \(E_k\) by \(X^{2k}+1\) also holds for every odd \(k\le200\), so the identity is not an artifact of parity. Dropping the \(+1\) in \(P_k+1\), or shifting the \(P\)-sum by one index, fails at every even \(k\) in 2..20. Truncating \(U\) at \(N\ge k\) terms gives the same class; at \(k=4,8,12\) fewer terms already suffice (\(N\ge3,4,9\)), because \(u_n\) vanishes in \(R_k\) once \(n\) is large enough.
 
+**A closed form for \(U\) (paper proof; executed).** In \(R_k\), \(P_k^2=0\). Over \(\mathbb F_2\), \(P_k^2=\prod_{j<k}(1+X^{2(2j+1)})\). Write \(k=2^eh\) with \(h\) odd. Then \(X^{2k}+1=(X^h+1)^{2^{e+1}}\), and an irreducible factor \(\psi\) of \(X^h+1\) of order \(d\mid h\) appears once in each \(1+X^a\) with \(d\mid a\). Among odd \(a<2k\) there are \(k/d\) such \(a\), so \(v_\psi(P_k)=k/d\) and \(v_\psi(P_k^2)=2^{e+1}h/d\ge2^{e+1}\). Hence \((P_k+1)^2=1\) in \(R_k\), and \(P_k+1\) is its own inverse. Therefore
+\[
+E_k=0\iff U_k=1+(1+P_k)\sum_{m=1}^{k}P_m\quad\text{in }R_k .
+\]
+The executed tool checks both sides' equality for every \(k\le200\) and the mutation that drops the \(P_kS\) term fails at every \(k\) in 2..20. The target is now one explicit statement: the series \(U_k=\sum_{n<k}X^{n+1}\prod_{i\le n}(1+X^{2i})\) equals a polynomial in the odd-exponent products \(P_m\).
+
+Negative results from this pass, stated once. The classes \(G_k=E_k/(X^{2k}+1)\) satisfy no recursion \(G_{k+1}=aG_k+b\) with \(a\in\{X^c,1+X^c,1+X^c+X^{2c}\}\) and light \(b\) for \(k\le13\). For \(k=2^e\) the \(t\)-adic valuations with \(t=1+X\) are \(v(P_m)=m\), \(v(P_k+1)=0\), \(v(S)=v(1+U)=1\), and \(v(u_nX^{n+1})=0,2,6,8,16,18,22,24,32,\dots\) (twice the running sum of \(2^{v_2(i)}\)), so the identity is not a leading-term matching; it needs the full expansions.
+
 Tension, stated once: this does not yet prove \(E_k=0\). The integer proof gets its vanishing from `watsonFiniteBoundary_eq_boundaryValue` at a root of unity, which has no direct analogue in the non-reduced ring \(R_k\), where \(X^k+1\) is nonzero but nilpotent. The reduction moves the work to a sign-free identity and drops the exactness question (cofactor 1 at \(X=1\)), which stays with the replay to \(k\le256\).
 
 ## Remaining work as a test-driven dependency graph
@@ -78,7 +86,7 @@ Each node gives the check that completes it. A node depends on those listed befo
 4. **Done.** **Unified p = 3 theorem.** Combine node 3 with the three existing theorems into one statement for every positive \(k\), as `watson_rootMultiplicity_at_neg_one` does for \(p>3\).
 5. **Even characteristic-2 divisibility.** Prove \((X^k+1)^2\mid\Delta_k\) over \(\mathbb F_2\) for even \(k\), or find the first counterexample. The full-degree replay now covers every \(k\le256\), including 64 and 128. The direct Frobenius relation between \(\Delta_{2k}\) and \(\Delta_k\) fails, as noted above. Remaining candidate: lift the integer root-of-unity proof to second order. That means proving \(Q_k\equiv0\) modulo \((2,X^k+1)\) for \(Q_k=\Delta_k/(X^k+1)\), or showing that each \(h\)-th root of unity over \(\overline{\mathbb F}_2\) is a root of \(\Delta_k\) of multiplicity \(2^{v_2(k)+1}\).
 5a. **Symmetry lemma in Lean.** Prove \(X^{n^2}S_n=P_{k-n}\) in \(R_k\) for even \(k\), hence \(\Delta_k=E_k\) there. Check: the receipt's \(\Delta_k\equiv E_k\) rows for even \(k\le200\). Status: paper proof written, Lean PENDING.
-5b. **The sign-free identity.** Prove \(E_k=0\) in \(R_k\) for every \(k\) (executed \(k\le200\)). Candidate routes: induction on \(k\) through a deformation \(X^k=1+\varepsilon\), \(\varepsilon^{2^{v+1}}=0\); or a \(q\)-series identity for \(\sum P_m\) against \(\sum u_nX^{n+1}\). Check: first counterexample if any.
+5b. **The sign-free identity.** Prove \(E_k=0\) in \(R_k\) for every \(k\) (executed \(k\le200\)); equivalently, with \(P_k^2=0\) shown above, \(U_k=1+(1+P_k)\sum_{m\le k}P_m\). Candidate routes: induction on \(k\) through a deformation \(X^k=1+\varepsilon\), \(\varepsilon^{2^{v+1}}=0\); or a \(q\)-series identity for \(\sum P_m\) against \(\sum u_nX^{n+1}\). Check: first counterexample if any.
 6. **Unified p = 2 theorem.** Combine node 5 with `watson_rootMultiplicity_char_two_of_odd`.
 
 ## Reproduction
