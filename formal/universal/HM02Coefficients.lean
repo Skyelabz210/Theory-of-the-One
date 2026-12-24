@@ -341,27 +341,30 @@ theorem shadow143_value : projectCoeff 143 20449 = -143 := by
   rw [shadowCoeff_square]
   decide
 
-#print axioms correction_sign
-#print axioms identity_kernel
-#print axioms ramified_kernel
-#print axioms kernel_pole
-#print axioms five_kernel_poles
-#print axioms matched_first
-#print axioms matched_value
-#print axioms shadow143_first
-#print axioms shadow143_value
-#print axioms prime_power_selection
-#print axioms factorization_exists
-#print axioms factorization_stride
-#print axioms square_selection
-#print axioms projected_coeff
-#print axioms stride_unique
-#print axioms sign_mul
-#print axioms weight_mul
-#print axioms five_selections
-#print axioms coeff_of_selection
-#print axioms five_streams
-#print axioms same_stream
-#print axioms different_stream
+#print axioms MockThetaAnalytic.HM02.correction_sign
+#print axioms MockThetaAnalytic.HM02.identity_kernel
+#print axioms MockThetaAnalytic.HM02.ramified_kernel
+#print axioms MockThetaAnalytic.HM02.kernel_pole
+#print axioms MockThetaAnalytic.HM02.five_kernel_poles
+#print axioms MockThetaAnalytic.HM02.matched_first
+#print axioms MockThetaAnalytic.HM02.matched_value
+#print axioms MockThetaAnalytic.HM02.shadow143_first
+#print axioms MockThetaAnalytic.HM02.shadow143_value
+#print axioms MockThetaAnalytic.HM02.prime_power_selection
+#print axioms MockThetaAnalytic.HM02.factorization_exists
+#print axioms MockThetaAnalytic.HM02.factorization_stride
+#print axioms MockThetaAnalytic.HM02.square_selection
+#print axioms MockThetaAnalytic.HM02.projected_coeff
+#print axioms MockThetaAnalytic.HM02.stride_unique
+#print axioms MockThetaAnalytic.HM02.sign_mul
+#print axioms MockThetaAnalytic.HM02.weight_mul
+#print axioms MockThetaAnalytic.HM02.five_selections
+#print axioms MockThetaAnalytic.HM02.coeff_of_selection
+#print axioms MockThetaAnalytic.HM02.five_streams
+#print axioms MockThetaAnalytic.HM02.same_stream
+#print axioms MockThetaAnalytic.HM02.different_stream
+#print axioms MockThetaAnalytic.HM02.selection_of_table
+#print axioms MockThetaAnalytic.HM02.rootStride_pos
+#print axioms MockThetaAnalytic.HM02.Factorization.selection
 
 end MockThetaAnalytic.HM02
