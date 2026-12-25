@@ -1,6 +1,6 @@
 # Mock theta coefficients, unary shadow, and partition crank execution receipts
 
-The Dresden lift integration audit compiled **382 theorem declarations** with
+The 7 December 2026 run recorded here compiled **406 theorem declarations** with
 `leanprover/lean4:v4.27.0-rc1` and its bundled standard library. Of those
 declarations, 46 have empty axiom lists. The remaining lists contain only
 `propext`, `Classical.choice`, and `Quot.sound`. All ten commands passed
