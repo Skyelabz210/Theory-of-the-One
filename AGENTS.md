@@ -5,15 +5,17 @@ ContractViolation naming the gate, and nothing runs past it.
 
 1  Safe Basis S6 = (2,3,5,7,11,13), M = 30,030, immutable. Only internal split: 2,730 x 11 (11-sheet foliation).
    Extension lanes ride on top. Initialization from the source's own offset (the caller passes written states).
-   Primes coprime to 30,030 that the domain needs are declared as carried registers.
+   Primes coprime to 30,030 that the domain needs are declared as sisters like any other: d = gcd(M, A) = 1.
+   Nothing is carried. Their K is derived at the read.
 2  No floats, no Garner / mixed radix / DynCRT, no Fermat inverses, no stored K / epoch / rollover,
    no X += step accumulation, no lane-wrap carries, no standalone sisters.
-3  Coverage gate (union of primes of gcd(M, A_i) == S6) and readability gate (h_b | R).
-4  Fail-closed phase lock: overlapping sisters s = r (mod d) and pairwise s_i = s_j (mod gcd);
-   coprime sisters: SameSource/event binding AND defect check D_a = 0 on (M, A = M + 1).
+3  Coverage gate (union of primes of gcd(M, A_i) == S6) and readability gate (h_b | A_i/d_i for one sister, no join).
+4  Fail-closed phase lock: overlapping sisters s = r (mod d) and pairwise s_i = s_j (mod gcd), extension lanes included;
+   SameSource/event binding AND defect check D_a = 0 on the star pair (P, A = P + 1) for every sister and extension lane.
+   The star pair is (M, M + 1) and lifts itself to P_t = P_(t-1)*A_(t-1), A_t = P_t + 1 before X can pass it.
    Update Law: independent rows are ingested directly; sequential steps move every tray by the same map.
-5  Lazy K (star anchor, overlapping sister) and transduction (fifth operator); X only at an I/O boundary.
-6  Four negative controls before any data: T05, T08b, O8, T03f.
+5  Lazy K (star anchor, overlapping sister) and transduction (fifth operator); signed X only at an I/O boundary.
+6  Four negative controls before any data, on every configuration: T05, T08b, O8, T03f.
 Lane 1 (time): carried here as the event/epoch tag every reading must share (Claude's reading of "hook Lane 1").
 """
 from math import gcd, lcm, prod
@@ -33,18 +35,14 @@ def _primes_of(n):
 
 
 class Config:
-    """Section 3: configuration-time gates. sisters: overlapping or composite moduli; carried: moduli coprime
-    to M that the domain needs (declared, never assumed derivable from S6)."""
-    def __init__(self, sisters, carried=(), extension=()):
-        for v in list(sisters) + list(carried) + list(extension):
+    """Section 3: configuration-time gates. sisters: any moduli the domain needs, sharing lanes with M or not
+    (declared, never assumed derivable from S6). A sister with gcd(M, a) = 1 guards no lane; the defect check covers it."""
+    def __init__(self, sisters, extension=()):
+        for v in list(sisters) + list(extension):
             if not isinstance(v, int) or v < 2:
                 raise ContractViolation(f"gate 1: modulus {v!r} is not an integer >= 2")
         self.sisters = tuple(sisters)
-        self.carried = tuple(carried)
         self.extension = tuple(extension)
-        for c in self.carried:
-            if gcd(M, c) != 1:
-                raise ContractViolation(f"gate 1: carried register {c} shares a factor with 30,030; declare it as a sister")
         guarded = set().union(*[_primes_of(gcd(M, a)) for a in self.sisters]) if self.sisters else set()
         if guarded != set(S6):
             raise ContractViolation(f"gate 3 coverage: sisters guard {sorted(guarded)}, missing {sorted(set(S6) - guarded)}")
@@ -52,10 +50,22 @@ class Config:
             if lane not in guarded:
                 raise ContractViolation(f"gate 3 coverage: lane {lane} not hooked")
         self.guarded = sorted(guarded)
-        self.R = lcm(*[a // gcd(M, a) for a in self.sisters + self.carried + (A_ADJ,)])
+        # What all readings resolve together. A target is read through one of them (covering), never by joining classes.
+        self.R = lcm(*[a // gcd(M, a) for a in self.sisters + self.extension + (A_ADJ,)])
+
+    def covering(self, b):
+        """The one reading whose own reduced modulus covers h_b = b / gcd(M, b), or None. No joining of two K classes (A2)."""
+        h = b // gcd(M, b)
+        return next((a for a in self.sisters + self.extension + (A_ADJ,) if (a // gcd(M, a)) % h == 0), None)
 
     def readable(self, b):
-        return self.R % (b // gcd(M, b)) == 0
+        return self.covering(b) is not None
+
+
+def sister_for(b):
+    """The smallest sister that reads target b by itself: h_b, times each S6 prime that divides h_b."""
+    h = b // gcd(M, b)
+    return h * prod(_primes_of(h))
 
 
 class Reading:
@@ -65,97 +75,154 @@ class Reading:
         self.mod, self.val, self.source, self.event = mod, val % mod, source, event
 
 
+def _signed(c, n):
+    """The signed member of a class mod n: c up to n/2, c - n above it."""
+    return c if 2 * c < n else c - n
+
+
+def _inside(k, P):
+    """True while a winding k over shell P is read exactly by the star pair (P, P + 1), either sign."""
+    return -P // 2 < k < P // 2
+
+
 class State:
-    """Section 3 state layout: primary residues, shell reading g = X mod M, sister / carried / adjacent readings.
-    Never X, never K, never a counter."""
-    def __init__(self, cfg, lanes, g, sis, car, adj, source, event):
-        self.cfg, self.lanes, self.g, self.sis, self.car, self.adj = cfg, lanes, g, sis, car, adj
-        self.source, self.event = source, event
+    """Section 3 state layout: primary residues, shell reading g = X mod M, sister / adjacent readings and, once X
+    needs it, the readings on the lifted star pair (P, P + 1). Never X, never K, never a counter."""
+    def __init__(self, cfg, lanes, g, sis, adj, source, event, star=()):
+        self.cfg, self.lanes, self.g, self.sis, self.adj = cfg, lanes, g, sis, adj
+        self.source, self.event, self.star = source, event, star
 
     @classmethod
     def ingest(cls, cfg, x, source, event):
-        """Boundary ingest, once, of a written state x (Update Law, independent-state datasets)."""
+        """Boundary ingest, once, of a written signed state x (Update Law, independent-state datasets)."""
         if not isinstance(x, int):
             raise ContractViolation("gate 2: ingest takes an exact integer")
         lanes = {p: Reading(p, x, source, event) for p in S6 + cfg.extension}
         g = Reading(M, x, source, event)
         sis = {a: Reading(a, x, source, event) for a in cfg.sisters}
-        car = {a: Reading(a, x, source, event) for a in cfg.carried}
         adj = Reading(A_ADJ, x, source, event)
-        st = cls(cfg, lanes, g, sis, car, adj, source, event)
+        P = M
+        while not _inside(x // P, P):                        # bind the rung that holds x
+            P *= P + 1
+        star = () if P == M else (Reading(P, x, source, event), Reading(P + 1, x, source, event))
+        st = cls(cfg, lanes, g, sis, adj, source, event, star)
         st.admit()
         return st
+
+    def but(self, **kw):
+        """A copy with the named readings replaced (used by the update law and the controls)."""
+        f = dict(cfg=self.cfg, lanes=self.lanes, g=self.g, sis=self.sis, adj=self.adj,
+                 source=self.source, event=self.event, star=self.star)
+        f.update(kw)
+        return State(**f)
+
+    def pair(self):
+        """The active star pair: readings mod P and mod P + 1."""
+        return self.star or (self.g, self.adj)
 
     # ---- Section 4: fail-closed admission ------------------------------------------------------------
     def admit(self):
         tag = (self.source, self.event)
-        every = list(self.lanes.values()) + [self.g, self.adj] + list(self.sis.values()) + list(self.car.values())
+        every = list(self.lanes.values()) + [self.g, self.adj] + list(self.sis.values()) + list(self.star)
         if any((r.source, r.event) != tag for r in every):
             raise ContractViolation("gate 4 (O8): SameSource / event binding failed")
         for p in S6:                                         # primary lanes agree with the shell reading
             if self.g.val % p != self.lanes[p].val:
                 raise ContractViolation(f"gate 4 (T05): lane {p} disagrees with the shell reading")
-        for a, s in self.sis.items():                        # overlapping sisters: s = r (mod d)
-            d = gcd(M, a)
+        views = list(self.sis.values()) + [self.lanes[p] for p in self.cfg.extension]
+        for s in views:                                      # overlapping sisters: s = r (mod d)
+            d = gcd(M, s.mod)
             if (s.val - self.g.val) % d:
-                raise ContractViolation(f"gate 4 (T05): sister {a} out of lock mod {d}")
-        sl = list(self.sis.values())
-        for i in range(len(sl)):                             # pairwise sister locks
-            for j in range(i + 1, len(sl)):
-                d = gcd(sl[i].mod, sl[j].mod)
-                if (sl[i].val - sl[j].val) % d:
-                    raise ContractViolation(f"gate 4 (T05): sisters {sl[i].mod} and {sl[j].mod} out of lock mod {d}")
-        kappa = (self.g.val - self.adj.val) % M              # defect check on (M, M+1) for every carried rail
-        for a, r in self.car.items():
-            if (r.val - self.adj.val - A_ADJ * (kappa % a)) % a:
-                raise ContractViolation(f"gate 4 (T03f): defect D_{a} != 0")
+                raise ContractViolation(f"gate 4 (T05): sister {s.mod} out of lock mod {d}")
+        for i in range(len(views)):                          # pairwise locks, extension lanes included
+            for j in range(i + 1, len(views)):
+                d = gcd(views[i].mod, views[j].mod)
+                if (views[i].val - views[j].val) % d:
+                    raise ContractViolation(f"gate 4 (T05): sisters {views[i].mod} and {views[j].mod} out of lock mod {d}")
+        for r in (self.g, self.adj) if self.star else ():    # a lifted pair stays locked to (M, M + 1)
+            if self.star[0].val % r.mod != r.val:
+                raise ContractViolation(f"gate 4 (T05): lifted shell out of lock mod {r.mod}")
+        G, A = self.pair()                                   # defect check on (P, P + 1), signed
+        kappa = _signed((G.val - A.val) % G.mod, G.mod)
+        for r in views:
+            if (r.val - A.val - A.mod * kappa) % r.mod:
+                raise ContractViolation(f"gate 4 (T03f): defect D_{r.mod} != 0")
         return True
 
     # ---- Update Law for sequential runs: one map on every tray ---------------------------------------
     def step_add(self, v, event):
+        st = self
+        while not _inside(st.K_signed() + (st.pair()[0].val + v) // st.pair()[0].mod, st.pair()[0].mod):
+            st = st._lifted()                                # the pair lifts itself before the step
         def mv(r): return Reading(r.mod, r.val + v, r.source, event)
-        st = State(self.cfg, {p: mv(r) for p, r in self.lanes.items()}, mv(self.g),
-                   {a: mv(r) for a, r in self.sis.items()}, {a: mv(r) for a, r in self.car.items()},
-                   mv(self.adj), self.source, event)
+        st = st.but(lanes={p: mv(r) for p, r in st.lanes.items()}, g=mv(st.g), adj=mv(st.adj),
+                    sis={a: mv(r) for a, r in st.sis.items()}, event=event, star=tuple(mv(r) for r in st.star))
         st.admit()
         return st
 
+    def _lifted(self):
+        """The next star pair, P' = P*(P + 1) and P' + 1, each read by transduction from the active pair."""
+        G, A = self.pair()
+        k = self.K_signed()
+        def read(b): return Reading(b, (G.val % b) + (G.mod % b) * (k % b), self.source, self.event)
+        return self.but(star=(read(G.mod * A.mod), read(G.mod * A.mod + 1)))
+
     # ---- Section 5: lazy K and transduction ----------------------------------------------------------
     def K_star(self, A_reading, c, e):
-        """Star anchor A = c*M + e: K = e*c*(r - s) mod A (exact for 0 <= X < M*A)."""
+        """Star anchor A = c*M + e: K = e*c*(r - s) mod A."""
         A = A_reading.mod
         if A != c * M + e or e not in (1, -1):
             raise ContractViolation("gate 5: not a star anchor c*M + e")
         return (e * c * (self.g.val - A_reading.val)) % A
 
+    def K_signed(self):
+        """Signed K over the active star pair: (g - s) mod (P + 1), one subtraction, read as the signed class."""
+        G, A = self.pair()
+        return _signed((G.val - A.val) % A.mod, A.mod)
+
     def K_overlap(self, a_mod):
-        """Sister or carried register (d = 1 is the coprime case): K mod a = ((s - r)/d) * (M/d)^-1 mod a."""
-        s = self.sis[a_mod] if a_mod in self.sis else self.car[a_mod]; d = gcd(M, a_mod); a = a_mod // d
+        """Any sister (d = 1 is the coprime case): K mod a = ((s - r)/d) * (M/d)^-1 mod a."""
+        s = next(r for r in (*self.sis.values(), *self.lanes.values(), self.adj) if r.mod == a_mod)
+        d = gcd(M, a_mod); a = a_mod // d
         if a == 1:
             return 0, 1
         return (((s.val - self.g.val) // d) * pow(M // d, -1, a)) % a, a
 
     def transduce(self, b):
-        """Fifth operator: X mod b from the shell view and a winding class from a sister, X never formed."""
-        h = b // gcd(M, b)
-        if h == 1:
+        """Fifth operator: X mod b from the shell view and a winding class from one sister, X never formed."""
+        if b // gcd(M, b) == 1:
             return self.g.val % b
-        for a_mod in list(self.sis) + list(self.car):     # one reading whose reduced modulus covers h
-            q, a = self.K_overlap(a_mod)
-            if a % h == 0:
-                return ((self.g.val % b) + (M % b) * (q % b)) % b
-        raise ContractViolation(f"gate 3 readability: no sister resolves target {b} (h = {h})")
+        a_mod = self.cfg.covering(b)
+        if a_mod is None:
+            raise ContractViolation(f"gate 3 readability: no single sister resolves target {b} (h = {b // gcd(M, b)}); "
+                                    f"declare a sister at {sister_for(b)}")
+        q, _ = self.K_overlap(a_mod)
+        return ((self.g.val % b) + (M % b) * (q % b)) % b
 
     def sheet11(self):
         """The one internal split: 2,730 x 11. k = 6*((x mod 11) - (x mod 2730)) mod 11."""
         return (pow(SHEET_SHELL, -1, SHEET_ANCHOR) * (self.lanes[11].val - self.g.val % SHEET_SHELL)) % SHEET_ANCHOR
 
     def boundary_X(self):
-        """I/O boundary only: X = g + M*K, K from the adjacent anchor (window [0, M*(M+1)))."""
-        return self.g.val + M * self.K_star(self.adj, 1, 1)
+        """I/O boundary only: signed X = g + P*K, K from the active star pair, which lifts itself."""
+        G, _ = self.pair()
+        return G.val + G.mod * self.K_signed()
 
 
 # ---- Section 6: mandatory negative controls ---------------------------------------------------------
+def _refused_by(st, gate):
+    """True only when admission refuses, and refuses at the gate under test."""
+    try:
+        st.admit()
+    except ContractViolation as v:
+        return gate in str(v)
+    return False
+
+
+def _plus(r, n=1):
+    return Reading(r.mod, r.val + n, r.source, r.event)
+
+
 def run_controls(cfg):
     """All four controls plus the 30,030-tuple and oracle checks. Raises on any failure; returns a report."""
     rep = {}
@@ -165,38 +232,37 @@ def run_controls(cfg):
     base = State.ingest(cfg, 12345, "ctl", 0)
     # T05: incompatible pair
     a = next(a for a in cfg.sisters if gcd(M, a) > 1)
-    bad = State(cfg, base.lanes, base.g, {**base.sis, a: Reading(a, base.sis[a].val + 1, "ctl", 0)},
-                base.car, base.adj, "ctl", 0)
-    try: bad.admit(); raise RuntimeError
-    except ContractViolation: rep["T05 incompatible pair refused"] = True
-    except RuntimeError: raise ContractViolation("control T05 failed: mismatched sister admitted")
+    if not _refused_by(base.but(sis={**base.sis, a: _plus(base.sis[a])}), "(T05)"):
+        raise ContractViolation("control T05 failed: mismatched sister admitted")
+    rep["T05 incompatible pair refused"] = True
     # T08b: single-tray step mutant: every tray steps +1 by the Update Law except sister a, which stays put
     moved = base.step_add(1, 0)
-    lone = State(cfg, moved.lanes, moved.g, {**moved.sis, a: base.sis[a]}, moved.car, moved.adj, "ctl", 0)
-    try: lone.admit(); raise RuntimeError
-    except ContractViolation: rep["T08b single-tray step refused"] = True
-    except RuntimeError: raise ContractViolation("control T08b failed")
-    if cfg.carried:
-        c = cfg.carried[0]
-        # O8: foreign-source splice on a coprime sister
-        other = State.ingest(cfg, 54321, "foreign", 0)
-        spl = State(cfg, base.lanes, base.g, base.sis, {**base.car, c: other.car[c]}, base.adj, "ctl", 0)
-        try: spl.admit(); raise RuntimeError
-        except ContractViolation: rep["O8 foreign splice refused"] = True
-        except RuntimeError: raise ContractViolation("control O8 failed")
-        # T03f: off-by-one defect mutant (same source, so only the defect check can catch it)
-        caught = 0; total = 0
-        for x in range(0, 200000, 97):
-            st = State.ingest(cfg, x, "ctl", 0)
-            mut = State(cfg, st.lanes, st.g, st.sis, {**st.car, c: Reading(c, st.car[c].val + 1, "ctl", 0)}, st.adj, "ctl", 0)
-            total += 1
-            try: mut.admit()
-            except ContractViolation: caught += 1
-        if caught != total:
-            raise ContractViolation(f"control T03f failed: {total - caught} of {total} mutants admitted")
-        rep["T03f off-by-one caught"] = f"{caught}/{total}"
-    # oracle check of transduction and boundary read (verification only)
-    for x in range(0, 30000, 7):
+    if not _refused_by(moved.but(sis={**moved.sis, a: base.sis[a]}), "(T05)"):
+        raise ContractViolation("control T08b failed")
+    rep["T08b single-tray step refused"] = True
+    # O8: foreign-source splice on every d = 1 reading. The adjacent anchor is always one of them.
+    other = State.ingest(cfg, 54321, "foreign", 0)
+    coprime = [c for c in cfg.sisters if gcd(M, c) == 1]
+    lanes = [p for p in cfg.extension if gcd(M, p) == 1]
+    spliced = [base.but(adj=other.adj)] + [base.but(sis={**base.sis, c: other.sis[c]}) for c in coprime] \
+        + [base.but(lanes={**base.lanes, p: other.lanes[p]}) for p in lanes]
+    if not all(_refused_by(st, "(O8)") for st in spliced):
+        raise ContractViolation("control O8 failed")
+    rep["O8 foreign splice refused"] = True
+    # T03f: off-by-one defect mutant on every d = 1 reading (same source, so only the defect check can catch it)
+    caught = total = 0
+    for x in range(-100000, 100000, 97):
+        st = State.ingest(cfg, x, "ctl", 0)
+        muts = [st.but(adj=_plus(st.adj))] + [st.but(sis={**st.sis, c: _plus(st.sis[c])}) for c in coprime] \
+            + [st.but(lanes={**st.lanes, p: _plus(st.lanes[p])}) for p in lanes]
+        total += len(muts)
+        caught += sum(_refused_by(m, "gate 4 (T0") for m in muts)
+    if caught != total:
+        raise ContractViolation(f"control T03f failed: {total - caught} of {total} mutants admitted")
+    rep["T03f off-by-one caught"] = f"{caught}/{total}"
+    # oracle check of transduction and boundary read (verification only), both signs, across the first lift
+    step = 2 * M * (M + 1) // 2000
+    for x in [*range(-15000, 15000, 7), *range(-M * (M + 1), M * (M + 1), step)]:
         st = State.ingest(cfg, x, "ctl", 1)
         for b in (23, 37, 89, 178, 260, 11960):
             if cfg.readable(b) and st.transduce(b) != x % b:
