@@ -11,7 +11,8 @@ ContractViolation naming the gate, and nothing runs past it.
    no X += step accumulation, no lane-wrap carries, no standalone sisters.
 3  Coverage gate (union of primes of gcd(M, A_i) == S6) and readability gate (h_b | A_i/d_i for one sister, no join).
 4  Fail-closed phase lock: overlapping sisters s = r (mod d) and pairwise s_i = s_j (mod gcd), extension lanes included;
-   SameSource/event binding AND defect check D_a = 0 on the star pair (P, A = P + 1) for every sister and extension lane.
+   SameSource/event binding AND defect check D_a = 0 on the star pair (P, A = P + 1) for every sister, extension lane and P - 1.
+   Its other orientation, P - 1, is the witness: a wrong reading at P + 1 always shows there, whatever the sisters are.
    The star pair is (M, M + 1) and lifts itself to P_t = P_(t-1)*A_(t-1), A_t = P_t + 1 before X can pass it.
    Update Law: independent rows are ingested directly; sequential steps move every tray by the same map.
 5  Lazy K (star anchor, overlapping sister) and transduction (fifth operator); signed X only at an I/O boundary.
@@ -24,6 +25,7 @@ S6 = (2, 3, 5, 7, 11, 13)
 M = prod(S6)                      # 30,030
 SHEET_SHELL, SHEET_ANCHOR = 2730, 11   # the one internal split
 A_ADJ = M + 1                     # 30,031, adjacent star anchor for the defect check
+A_LOW = M - 1                     # 30,029, the opposite star orientation, its witness
 
 
 class ContractViolation(Exception):
@@ -51,12 +53,12 @@ class Config:
                 raise ContractViolation(f"gate 3 coverage: lane {lane} not hooked")
         self.guarded = sorted(guarded)
         # What all readings resolve together. A target is read through one of them (covering), never by joining classes.
-        self.R = lcm(*[a // gcd(M, a) for a in self.sisters + self.extension + (A_ADJ,)])
+        self.R = lcm(*[a // gcd(M, a) for a in self.sisters + self.extension + (A_ADJ, A_LOW)])
 
     def covering(self, b):
         """The one reading whose own reduced modulus covers h_b = b / gcd(M, b), or None. No joining of two K classes (A2)."""
         h = b // gcd(M, b)
-        return next((a for a in self.sisters + self.extension + (A_ADJ,) if (a // gcd(M, a)) % h == 0), None)
+        return next((a for a in self.sisters + self.extension + (A_ADJ, A_LOW) if (a // gcd(M, a)) % h == 0), None)
 
     def readable(self, b):
         return self.covering(b) is not None
@@ -87,9 +89,9 @@ def _inside(k, P):
 
 class State:
     """Section 3 state layout: primary residues, shell reading g = X mod M, sister / adjacent readings and, once X
-    needs it, the readings on the lifted star pair (P, P + 1). Never X, never K, never a counter."""
-    def __init__(self, cfg, lanes, g, sis, adj, source, event, star=()):
-        self.cfg, self.lanes, self.g, self.sis, self.adj = cfg, lanes, g, sis, adj
+    needs it, the readings on the lifted star (P, P + 1, P - 1). Never X, never K, never a counter."""
+    def __init__(self, cfg, lanes, g, sis, adj, low, source, event, star=()):
+        self.cfg, self.lanes, self.g, self.sis, self.adj, self.low = cfg, lanes, g, sis, adj, low
         self.source, self.event, self.star = source, event, star
 
     @classmethod
@@ -100,36 +102,36 @@ class State:
         lanes = {p: Reading(p, x, source, event) for p in S6 + cfg.extension}
         g = Reading(M, x, source, event)
         sis = {a: Reading(a, x, source, event) for a in cfg.sisters}
-        adj = Reading(A_ADJ, x, source, event)
+        adj, low = Reading(A_ADJ, x, source, event), Reading(A_LOW, x, source, event)
         P = M
         while not _inside(x // P, P):                        # bind the rung that holds x
             P *= P + 1
-        star = () if P == M else (Reading(P, x, source, event), Reading(P + 1, x, source, event))
-        st = cls(cfg, lanes, g, sis, adj, source, event, star)
+        star = () if P == M else tuple(Reading(n, x, source, event) for n in (P, P + 1, P - 1))
+        st = cls(cfg, lanes, g, sis, adj, low, source, event, star)
         st.admit()
         return st
 
     def but(self, **kw):
         """A copy with the named readings replaced (used by the update law and the controls)."""
-        f = dict(cfg=self.cfg, lanes=self.lanes, g=self.g, sis=self.sis, adj=self.adj,
+        f = dict(cfg=self.cfg, lanes=self.lanes, g=self.g, sis=self.sis, adj=self.adj, low=self.low,
                  source=self.source, event=self.event, star=self.star)
         f.update(kw)
         return State(**f)
 
     def pair(self):
         """The active star pair: readings mod P and mod P + 1."""
-        return self.star or (self.g, self.adj)
+        return self.star[:2] or (self.g, self.adj)
 
     # ---- Section 4: fail-closed admission ------------------------------------------------------------
     def admit(self):
         tag = (self.source, self.event)
-        every = list(self.lanes.values()) + [self.g, self.adj] + list(self.sis.values()) + list(self.star)
+        every = list(self.lanes.values()) + [self.g, self.adj, self.low] + list(self.sis.values()) + list(self.star)
         if any((r.source, r.event) != tag for r in every):
             raise ContractViolation("gate 4 (O8): SameSource / event binding failed")
         for p in S6:                                         # primary lanes agree with the shell reading
             if self.g.val % p != self.lanes[p].val:
                 raise ContractViolation(f"gate 4 (T05): lane {p} disagrees with the shell reading")
-        views = list(self.sis.values()) + [self.lanes[p] for p in self.cfg.extension]
+        views = list(self.sis.values()) + [self.lanes[p] for p in self.cfg.extension] + [self.low, *self.star[2:]]
         for s in views:                                      # overlapping sisters: s = r (mod d)
             d = gcd(M, s.mod)
             if (s.val - self.g.val) % d:
@@ -155,17 +157,18 @@ class State:
         while not _inside(st.K_signed() + (st.pair()[0].val + v) // st.pair()[0].mod, st.pair()[0].mod):
             st = st._lifted()                                # the pair lifts itself before the step
         def mv(r): return Reading(r.mod, r.val + v, r.source, event)
-        st = st.but(lanes={p: mv(r) for p, r in st.lanes.items()}, g=mv(st.g), adj=mv(st.adj),
+        st = st.but(lanes={p: mv(r) for p, r in st.lanes.items()}, g=mv(st.g), adj=mv(st.adj), low=mv(st.low),
                     sis={a: mv(r) for a, r in st.sis.items()}, event=event, star=tuple(mv(r) for r in st.star))
         st.admit()
         return st
 
     def _lifted(self):
-        """The next star pair, P' = P*(P + 1) and P' + 1, each read by transduction from the active pair."""
+        """The next star, P' = P*(P + 1) with P' + 1 and P' - 1, each read by transduction from the active pair."""
         G, A = self.pair()
         k = self.K_signed()
         def read(b): return Reading(b, (G.val % b) + (G.mod % b) * (k % b), self.source, self.event)
-        return self.but(star=(read(G.mod * A.mod), read(G.mod * A.mod + 1)))
+        P = G.mod * A.mod
+        return self.but(star=(read(P), read(P + 1), read(P - 1)))
 
     # ---- Section 5: lazy K and transduction ----------------------------------------------------------
     def K_star(self, A_reading, c, e):
@@ -182,7 +185,7 @@ class State:
 
     def K_overlap(self, a_mod):
         """Any sister (d = 1 is the coprime case): K mod a = ((s - r)/d) * (M/d)^-1 mod a."""
-        s = next(r for r in (*self.sis.values(), *self.lanes.values(), self.adj) if r.mod == a_mod)
+        s = next(r for r in (*self.sis.values(), *self.lanes.values(), self.adj, self.low) if r.mod == a_mod)
         d = gcd(M, a_mod); a = a_mod // d
         if a == 1:
             return 0, 1
@@ -240,21 +243,22 @@ def run_controls(cfg):
     if not _refused_by(moved.but(sis={**moved.sis, a: base.sis[a]}), "(T05)"):
         raise ContractViolation("control T08b failed")
     rep["T08b single-tray step refused"] = True
-    # O8: foreign-source splice on every d = 1 reading. The adjacent anchor is always one of them.
+    # O8: foreign-source splice on every d = 1 reading. 30,031 and 30,029 are always among them.
     other = State.ingest(cfg, 54321, "foreign", 0)
     coprime = [c for c in cfg.sisters if gcd(M, c) == 1]
     lanes = [p for p in cfg.extension if gcd(M, p) == 1]
-    spliced = [base.but(adj=other.adj)] + [base.but(sis={**base.sis, c: other.sis[c]}) for c in coprime] \
+    spliced = [base.but(adj=other.adj), base.but(low=other.low)] + [base.but(sis={**base.sis, c: other.sis[c]}) for c in coprime] \
         + [base.but(lanes={**base.lanes, p: other.lanes[p]}) for p in lanes]
     if not all(_refused_by(st, "(O8)") for st in spliced):
         raise ContractViolation("control O8 failed")
     rep["O8 foreign splice refused"] = True
     # T03f: off-by-one defect mutant on every d = 1 reading (same source, so only the defect check can catch it)
     caught = total = 0
-    for x in range(-100000, 100000, 97):
+    for x in [*range(-100000, 100000, 97), *(s * 10 ** n for n in range(9, 60, 3) for s in (1, -1))]:   # past the first lift too
         st = State.ingest(cfg, x, "ctl", 0)
-        muts = [st.but(adj=_plus(st.adj))] + [st.but(sis={**st.sis, c: _plus(st.sis[c])}) for c in coprime] \
+        muts = [st.but(adj=_plus(st.adj)), st.but(low=_plus(st.low))] + [st.but(sis={**st.sis, c: _plus(st.sis[c])}) for c in coprime] \
             + [st.but(lanes={**st.lanes, p: _plus(st.lanes[p])}) for p in lanes]
+        muts += [st.but(star=st.star[:i] + (_plus(st.star[i]),) + st.star[i + 1:]) for i in range(len(st.star))]
         total += len(muts)
         caught += sum(_refused_by(m, "gate 4 (T0") for m in muts)
     if caught != total:

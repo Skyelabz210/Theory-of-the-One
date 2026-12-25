@@ -33,11 +33,12 @@ def refused(state):
 
 
 # 1. All four controls run on every configuration.
-for sisters, extension in ((S, ()), (S + (23,), ()), (S, (17, 19)), (S + (23, 34, 184), (17, 19))):
+SETUPS = ((C.S6, ()), ((M,), ()), (S, ()), (S + (23,), ()), (S, (17, 19)), (S + (23, 34, 184), (17, 19)))
+for sisters, extension in SETUPS:
     report = C.run_controls(C.Config(sisters, extension))
     ran = [name for name in ("T05", "T08b", "O8", "T03f") if any(key.startswith(name) for key in report)]
     need(len(ran) == 4, f"controls on {sisters} {extension}: only {ran} ran")
-print("PASS 1  all four controls run on 4 of 4 configurations, with and without a coprime sister")
+print(f"PASS 1  all four controls run on {len(SETUPS)} of {len(SETUPS)} configurations, with and without a coprime sister")
 
 # 2. A coprime sister is guarded by the defect check. 3. So is an extension lane.
 cfg = C.Config(S + (23,), (17, 19))
@@ -52,6 +53,19 @@ for x in points:
 need(all(n == len(points) for n in hit.values()), f"off-by-one readings admitted: {hit}")
 print(f"PASS 2  off-by-one on sister 23 refused {hit[23]} of {len(points)}")
 print(f"PASS 3  off-by-one on lane 17 refused {hit[17]} of {len(points)}, on lane 19 {hit[19]} of {len(points)}")
+
+# A wrong star reading is refused on every configuration, before and after the lift.
+tried = 0
+for sisters, extension in SETUPS:
+    cfg = C.Config(sisters, extension)
+    for x in (0, 12345, -1, M * M, -M * M, 10 ** 12, -10 ** 40, 10 ** 90):
+        st = C.State.ingest(cfg, x, "s", 0)
+        for n in (1, 2, -1, 12345):
+            bad = [st.but(adj=C._plus(st.adj, n)), st.but(low=C._plus(st.low, n))]
+            bad += [st.but(star=st.star[:i] + (C._plus(st.star[i], n),) + st.star[i + 1:]) for i in range(len(st.star))]
+            need(all(refused(b) for b in bad), f"wrong star reading admitted: {sisters} {x} {n}")
+            tried += len(bad)
+print(f"PASS 3b wrong star readings refused {tried} of {tried}, on every configuration, before and after the lift")
 
 # 4. Signed reads across the lift, and far past it, by ingest and by steps.
 cfg = C.Config(S + (184,))
