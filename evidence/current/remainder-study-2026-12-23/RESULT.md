@@ -36,3 +36,12 @@ theta(-q) = sum (-1)^k q^(k^2) (so c(0) = 2, c(m) = 2 (-1)^(m+1) r2(m)), and E(n
 3. Orders 5/7: the same "sign by the character, defect on l | n" form with the family's own character ((10/l), (5/l), (7/l)) and a
    weight-1 theta of discriminant 40/20/28; test against l | N, N = den (n + d).
 4. l = 179 (B) and the G pairs (29,113), (139,223): longer windows.
+
+## R-5 R-4 form tested on orders 5/7 (24 Dec 2026; r4ext11.py, r4ext12.py)
+Test: at absent primes, D = Q:X(l^2 n + r) - s Q:Y(n+t) is zero off a locus L below a clock (order 3: L = l | n, clock (l^2+5)/6).
+Best over Y in family, t in {0,1}, s = +-1; loci l | N_Y(n+t), l | n, l | (n+t); l < 400; 4M window (chi 1.4M).
+- A, B, C: not observed. No cell is clean off the locus for even l terms (A 0/136, B 0/136, C 0/90 under every locus).
+  Longest: B F0->F0 l = 179, 50 terms (the l = 179 lead again).
+- G: lead. G0->G1 at l = 53 (s = -1, t = 1): clean off l | N_Y to n = 153 (about l^2/18.4), off l | n to n = 54.
+  G2->G0 l = 53: 44; G2->G1 l = 19: 23 (l | N). 2 of 105 cells reach l terms. No clock law across primes.
+- Next: on-locus values at G0->G1 l = 53 against a weight-1 theta of discriminant 28 (the R-4 analogue); 10M+ window for l = 179 (B).
