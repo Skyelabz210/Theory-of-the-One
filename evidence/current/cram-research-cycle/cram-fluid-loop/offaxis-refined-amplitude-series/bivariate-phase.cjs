@@ -1,6 +1,6 @@
 const d=8,p=193n,M=p**3n,mod=n=>(n%M+M)%M;
 const pow=(x,n,m)=>{let y=1n;for(;n;n>>=1n,x=x*x%m)if(n&1n)y=y*x%m;return y;};
-const inv=x=>{let y=pow(mod(x),p*p*(p-1n)-1n,M);if(mod(x*y)!==1n)throw Error("unit");return y;};
+const inv=x=>{let a=mod(x),b=M,s=1n,t=0n;while(b){const q=a/b;[a,b,s,t]=[b,a-q*b,t,s-q*t];}const y=mod(s);if(mod(x*y)!==1n)throw Error("unit");return y;}; // extended Euclid
 const assert=(x,m)=>{if(!x)throw Error(m);};
 let root=2n;while(pow(root,8n,p)!==p-1n)root++;
 for(let q=p;q<M;q*=p)while(pow(root,16n,q*p)!==1n)root+=q;

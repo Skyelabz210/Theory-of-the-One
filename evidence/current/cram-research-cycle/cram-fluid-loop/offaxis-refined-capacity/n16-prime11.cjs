@@ -30,9 +30,30 @@ function arithmetic(w,a){
  function pow(u,k,q=M){
   let r=One;for(;k;k>>=1n,u=mulMod(u,u,q))if(k&1n)r=mulMod(r,u,q);return r;
  }
+ // Inverse on the base lane mod 11: extended Euclid on the element and the ring's relation.
+ function euclid(u,relation){
+  const at=x=>mod(x,p);
+  const unit=x=>{let a=x,b=p,s=1n,t=0n;while(b){const q=a/b;[a,b,s,t]=[b,a-q*b,t,s-q*t];}return at(s);};
+  const trim=v=>{while(v.length&&!v[v.length-1])v.pop();return v;};
+  let r=relation.map(at),s=trim(u.map(at)),t=[],v=[1n];
+  while(s.length>1){
+   const k=unit(s[s.length-1]),a=r.slice(),c=Array.from({length:relation.length},(_,i)=>t[i]??0n);
+   while(a.length>=s.length){
+    const h=a.length-s.length,q=at(a[a.length-1]*k);
+    s.forEach((x,i)=>{a[i+h]=at(a[i+h]-q*x);});
+    v.forEach((x,i)=>{if(x)c[i+h]=at(c[i+h]-q*x);});
+    trim(a);
+   }
+   [r,s,t,v]=[s,a,v,c];
+  }
+  if(!s.length)throw Error('nonunit');
+  const k=unit(s[0]);
+  return u.map((_,i)=>at((v[i]??0n)*k));
+ }
+ const relation=[-1n,0n,a,0n,1n]; // z^4 + a z^2 - 1
  function inv(u){
   check(unit(u),"nonunit refusal");
-  let x=pow(u,p**4n-2n,p);
+  let x=euclid(u,relation);
   for(let k=1;k<w;k*=2)x=mul(x,add(C(2n),sc(mul(u,x),-1n)));
   check(eq(mul(u,x),One),"invalid reciprocal");
   return x;
