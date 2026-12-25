@@ -3,7 +3,8 @@ periodic until c2=(2l^2+1)/3. Find every break: n where the support/values stop 
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 P1,P2=2147145001,2147024881
-DD='/tmp/claude-0/s/000425554061/scratchpad/laws/agents2/o7o3/data4m/'
+import os
+DD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','order3_data4m','')
 def lift(nm):
     a=np.fromfile(DD+nm+'.P1.u32','<u4').astype(np.int64); b=np.fromfile(DD+nm+'.P2.u32','<u4').astype(np.int64)
     la=np.where(a>P1//2,a-P1,a); lb=np.where(b>P2//2,b-P2,b); assert (la==lb).all(); return la

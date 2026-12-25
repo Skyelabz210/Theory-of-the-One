@@ -1,8 +1,9 @@
 """Remainder study, orders 5 and 7. Pure integer arithmetic on signed Q:X coefficients (no residue lanes, no K)."""
 import numpy as np, os
 from fractions import Fraction as Fr
-L='/tmp/claude-0/s/000425554061/scratchpad/laws/'
-D4M=L+'agents2/d1/data4m/'; D14=L+'agents/gen/data1400k/'
+HERE=os.path.dirname(os.path.abspath(__file__))
+D4M=os.path.join(HERE,'data','data4m','')
+D14=os.path.join(HERE,'data','data1400k','')
 P1,P2=2147145001,2147024881
 D={'f0':Fr(1,40),'f1':Fr(9,40),'psi0':Fr(1,40),'psi1':Fr(9,40),
    'F0':Fr(1,30),'F1':Fr(19,30),'chi0':Fr(1,30),'chi1':Fr(19,30),'phi0':Fr(1,30),'phi1':Fr(-11,30),
