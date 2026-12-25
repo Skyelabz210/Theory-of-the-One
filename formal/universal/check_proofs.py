@@ -21,7 +21,9 @@ MODULES = ["ExactObservation", "UniversalLift", "DresdenLifts", "RingReadout",
            "ResidueSeries", "ProfiniteObservations", "WindingEngine", "CoefficientObservations", "MockTheta", "MockThetaPhi",
            "MockThetaPsi", "MockThetaChi", "FifthOrderSeries", "MockThetaFifthZero", "MockThetaFifthOne", "MockThetaSeventh",
            "PartitionCrank11", "CrankShadow11", "CrankCharacter11", "MockThetaShadow", "QuantumRadial", "Stirling",
-           "CrankParitySectors", "CrankParitySummation", "CrankParityProduct", "CrankShadowRecurrence", "UniversalKElimination"]
+           "CrankParitySectors", "CrankParitySummation", "CrankParityProduct", "CrankShadowRecurrence",
+           "HM02Coefficients", "PrimeObservableCenter", "PrimeObservableInvisibility", "PrimeObservableTie",
+           "UniversalKElimination"]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
