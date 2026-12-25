@@ -1,0 +1,97 @@
+=== STEP 0: fail-closed pre-flight (full output, exit must be 0) ===
+ alone: ['STEP_UNCOUPLED']
+  [PASS] O8 splice invisible without binding (proves gcd=1 passes foreign integers): []
+  [PASS] O8 SameSource binding rejects the splice: ['SOURCE_MISMATCH']
+  [PASS] O8b event-epoch binding rejects same-source/other-epoch splice: ['SOURCE_MISMATCH']
+  [PASS] T03f r_a+1 at a=37: ['DEFECT_NONZERO']
+  [PASS] T03f r_a+1 at a=73: ['DEFECT_NONZERO']
+  [PASS] T03f r_a+1 at a=59 (a | A, no inverse exists): ['DEFECT_NONZERO']
+== CONFIG GATES ==
+  [PASS] declared hooks (time=1, parity=2, shadow=11) -> config passes: []
+  [PASS] Lane 1 hook declared as a prime (2) refused: ['HOOKS_UNDECLARED']
+  [PASS] Lane 2 hook missing refused: ['HOOKS_UNDECLARED']
+  [PASS] Lane 2 hook wrong prime (3) refused: ['HOOKS_UNDECLARED']
+  [PASS] Lane 11 hook wrong prime (13) refused: ['HOOKS_UNDECLARED']
+  [PASS] undeclared starting-offset source refused: ['OFFSET_UNDECLARED']
+  [PASS] split 210x143 refused: ['BAD_SPLIT']
+  [PASS] split 2730x11 allowed: []
+  [PASS] coverage gap refused: ['COVERAGE']
+  [PASS] undeclared carried prime 23 refused: ['CARRIED_UNDECLARED']
+  [PASS] declared carried prime 23 accepted: 
+  [PASS] every divisor b of L = M*R is readable: 4095 divisors of L=786778045443390; unreadable: []
+  [PASS] transduce == X mod b for all divisors b | L, 6 sources: mismatches=0 refused=0 of 24570 checks
+  [PASS] non-readable b is refused (no guessing): [8, 24, 4, 25, 49, 121, 16]
+  [PASS] b=323 (17*19) via pairwise combination: (52, 52)
+  [PASS] bypass: contradicting state really is rejected by validate_state (so the test below is bypassing a live gate): ['DEFECT_NONZERO']
+  [PASS] INCONSISTENT_K: transduce refuses every b with h_b>1 on a contradicting state (incl. single-sister fast-path b): 4032/4032 refused; leaked=[]
+  [PASS] h_b=1 reads no K: still answered on the same state (no over-refusal): [2, 3, 5]
+  [PASS] same b on the unperturbed state is NOT refused (guard has no false positives on valid input): 4032 b
+  -- wired kernel: /tmp/claude-0/s/000425554061/scratchpad/laws/cram_harness/v3_1/cram_contract_v3_2.py
+  [PASS] v3_2 kernel present and hash-pinned (owner's active kernel, unmodified): 8457b0e8e2c99d82...
+  [PASS] v3_2 passes its own static gate (A1 floats, banned names, Fermat inverse): check_static_compliance
+     v3_2 setup: primary S6 M=30030; sisters (3570, 2717) (d=[210, 143]); carried d=1 rails (37, 73, 59); extension (); A_ADJ=30031
+  [PASS] v3_2 control T05_incompatible_pair: REJECTED by T05 (all gates fired: ['T03f', 'T05'])
+  [PASS] v3_2 control T08b_single_tray_step: REJECTED by T05 (all gates fired: ['T03f', 'T05'])
+  [PASS] v3_2 control O8_foreign_coprime_splice: REJECTED by O8 (all gates fired: ['O8', 'T03f'])
+  [PASS] v3_2 control T03f_off_by_one_defect: 2062/2062 REJECTED BY T03f
+  [PASS] v3_2 R equals this harness's R (same K moduli: 17,19,37,73,59,30031): 26199735113 vs 26199735113
+  [PASS] readable(b) agrees on every b in 2..6000 and all 4095 divisors of L: 9826 b tested; disagreements=[]
+  [PASS] transduce(b) agrees VALUE-FOR-VALUE (answers equal, refusals equal): 40 X x 9826 b = 393040 pairs: both answer & equal=163800, both refuse=229240, disagree=0 []
+  [PASS] every jointly-answered value equals X mod b (oracle): 163800 answered values, 0 wrong
+  [PASS] v3_2 admit() flags the contradicting state (gate T03f): ['T03f']
+     INFO v3_2 transduce() called directly on that state (admit bypassed): refused 0/4032; answered 4032, of which wrong vs oracle 2944
+== REAL-CONFIG GATE (CFG as declared in oracle.py) ==
+  check_config(CFG) -> [] 
+== VERDICT ==
+  45/45 checks passed; controls+lint OK
+  READY
+
+=== STEP 1: setup (contract skill addendum) ===
+  primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (not split; only internal split 2730x11 not used)
+  sister A=3570: d=gcd(M,A)=210 guards lanes [2, 3, 5, 7]; K mod a=17 read via K_overlap
+  sister A=2717: d=gcd(M,A)=143 guards lanes [11, 13]; K mod a=19 read via K_overlap
+  coprime star sister A=30031=59*509 (d=1): SameSource/event binding + defect D_a=0; K read via K_star (e=+1,c=1)
+  hooks: Lane 1 time = modulus 1, Lane 2 parity = prime 2, Lane 11 shadow = prime 11 -> check_config = []
+  starting offset and its source: n=0; Q:X coefficient index n=0 of the generator window q^0..q^1,400,000 (agents/gen/MANIFEST.json, gen.c); every row loaded independently (T08), nothing carried between rows
+  declared carried registers: none (this domain needs none; 23 is Dresden-only)
+  K reads per row: boundary_X (K_star on 30031); transductions per row: b=323 (17*19 pairwise via sisters 3570,2717), b=509 (star fast path)
+  signed domain: |a| <= 84 << M*A/2; signed boundary = centered lift of X mod M*A; decode of source = symmetric lift of P1 residue, P2 must agree
+  v3_2 controls on THIS config: {'distinct_primary_tuples': 30030, 'T05_incompatible_pair': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'T08b_single_tray_step': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'O8_foreign_coprime_splice': "REJECTED by O8 (all gates fired: ['O8', 'T03f'])", 'T03f_off_by_one_defect': '2062/2062 REJECTED BY T03f', 'oracle_tested_targets': [], 'oracle_skipped_unreadable': [23, 37, 89, 178, 260, 11960]}
+=== STEP 2: rows ===
+  [raw   ] phi   rows=1400001 admitted=1067553 refused=332448 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=84 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.0s)
+  [raw   ] chi   rows=1400001 admitted=1009561 refused=390440 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=66 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.3s)
+  [raw   ] psi   rows=1400001 admitted=1199063 refused=200938 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=7 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.3s)
+  [raw   ] f     rows=1400001 admitted=1041464 refused=358537 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=72 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.2s)
+  [raw   ] f1    rows=1400001 admitted=1205398 refused=194603 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.0s)
+  [raw   ] f0    rows=1400001 admitted=1205415 refused=194586 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.6s)
+  [raw   ] F1    rows=1400001 admitted=1166310 refused=233691 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=8 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (14.6s)
+  [raw   ] F0    rows=1400001 admitted=1166311 refused=233690 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=8 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.4s)
+  [raw   ] phi0  rows=1400001 admitted=1112442 refused=287559 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=24 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (14.6s)
+  [raw   ] phi1  rows=1400001 admitted=1112395 refused=287606 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=20 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.9s)
+  [raw   ] psi1  rows=1400001 admitted=1172259 refused=227742 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=12 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.7s)
+  [raw   ] psi0  rows=1400001 admitted=1172095 refused=227906 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=15 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.6s)
+  [raw   ] chi0  rows=1400001 admitted=1104003 refused=295998 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (14.8s)
+  [raw   ] chi1  rows=1400001 admitted=1103860 refused=296141 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (14.5s)
+  [raw   ] G0    rows=1400001 admitted=1250941 refused=149060 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=12 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.5s)
+  [raw   ] G1    rows=1400001 admitted=1250990 refused=149011 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=12 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.4s)
+  [raw   ] G2    rows=1400001 admitted=1250940 refused=149061 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=14 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (13.7s)
+  [window] f     rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=72 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.3s)
+  [window] phi   rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=84 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.6s)
+  [window] psi   rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=7 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.2s)
+  [window] chi   rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=66 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.9s)
+  [window] f0    rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.0s)
+  [window] f1    rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.1s)
+  [window] F0    rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=8 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.7s)
+  [window] F1    rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=8 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (18.3s)
+  [window] phi0  rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=24 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.7s)
+  [window] phi1  rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=20 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.6s)
+  [window] psi0  rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=15 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.9s)
+  [window] psi1  rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=12 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.7s)
+  [window] chi0  rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.9s)
+  [window] G0    rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=12 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.9s)
+  [window] chi1  rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=18 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (17.6s)
+  [window] G1    rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=12 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (15.1s)
+  [window] G2    rows=1400001 admitted=1400001 refused=0 (of which a>=0: 0) P1/P2 lane mism=0 max|a|=14 | on admitted rows: S6==regen mism=0 by_p=[0, 0, 0, 0, 0, 0] roundtrip=0 t323=0 t509=0 (16.0s)
+TOTAL [raw] rows=23800017 admitted=19591000 refused=4209017 (a>=0 refused: 0) | on admitted rows: S6 shell vs regen mism=0, per-prime mism=0, signed round-trip mism=0, transduce323 mism=0, transduce509 mism=0
+TOTAL [window] rows=23800017 admitted=23800017 refused=0 (a>=0 refused: 0) | on admitted rows: S6 shell vs regen mism=0, per-prime mism=0, signed round-trip mism=0, transduce323 mism=0, transduce509 mism=0
+wall 146s

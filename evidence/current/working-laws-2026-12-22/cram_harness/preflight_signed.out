@@ -1,0 +1,72 @@
+== SETUP ==
+contract.py sha256: 5d732c74b961ca4be4db7b572e6f9e282bd6334396f7d29d1121b8cd817f0a7b
+S6 = (2, 3, 5, 7, 11, 13)  M = 30030  only split = (2730, 11)  fixture X1 = 123456789 (window M*30031 = 901830930)
+  overlap sister A=3570: d=gcd(M,A)=210  m=M/d=143  a=A/d=17  gcd(m,a)=1  guards lanes (primes of d)=[2, 3, 5, 7]  K read: K mod a=17 via pow(m,-1,a)
+  overlap sister A=2717: d=gcd(M,A)=143  m=M/d=210  a=A/d=19  gcd(m,a)=1  guards lanes (primes of d)=[11, 13]  K read: K mod a=19 via pow(m,-1,a)
+  starting offset source: SYNTHETIC FIXTURE: X supplied by test oracle (not a data start)
+  star sister A=30031 (=1*M+1, e=+1, c=1; composite 30031 = 59*509); d=1 guards no lane; K read: K = e*c*(r-s) mod A = (r-s) mod A
+  coprime small sisters a = (37, 73, 59)  (59 divides A: tests that A^-1 mod a is never used)
+  coverage = union primes(d_i) = [2, 3, 5, 7, 11, 13]  carried primes = none declared
+  hooks: Lane 1 time = modulus 1 (x mod 1 = 0, trivially covered); Lane 2 parity/overflow = prime 2; Lane 11 shadow = prime 11 -> {'time': 1, 'parity': 2, 'shadow': 11}
+  R = lcm(A_i/d_i) = 26199735113 ; b=8 readable: False
+== LINT (A1/A2/INV) ==
+  [PASS] lint contract.py: clean
+  [PASS] lint catches its own mutants: {'float': True, 'div': True, 'fermat': True, 'accum': True, 'carry': True}
+  [PASS] State holds no K / counters: ['overlap', 'primary', 'small', 'star']
+== POSITIVE CONTROL ==
+  [PASS] valid state accepted: set()
+  [PASS] negative states accepted as written: E = -1 for [-M*A, 0)
+  [PASS] coupled step accepted: all trays +1
+== MANDATORY NEGATIVE CONTROLS (each isolated: exact code set must equal the expected one) ==
+  [PASS] T05 incompatible pair on A=3570 (d=210): ['OVERLAP_MISMATCH']
+  [PASS] T05 incompatible pair on A=2717 (d=143): ['OVERLAP_MISMATCH']
+  [PASS] T08b S6 stepped +1 alone: ['STEP_UNCOUPLED']
+  [PASS] T08b sister A=3570 stepped +1 alone: ['STEP_UNCOUPLED']
+  [PASS] O8 splice invisible without binding (proves gcd=1 passes foreign integers): []
+  [PASS] O8 SameSource binding rejects the splice: ['SOURCE_MISMATCH']
+  [PASS] O8b event-epoch binding rejects same-source/other-epoch splice: ['SOURCE_MISMATCH']
+  [PASS] T03f r_a+1 at a=37: ['DEFECT_NONZERO']
+  [PASS] T03f r_a+1 at a=73: ['DEFECT_NONZERO']
+  [PASS] T03f r_a+1 at a=59 (a | A, no inverse exists): ['DEFECT_NONZERO']
+  [PASS] T03f in-lock overlap shift +d on A=3570: ['DEFECT_NONZERO']
+  [PASS] T03f in-lock overlap shift +d on A=2717: ['DEFECT_NONZERO']
+== CONFIG GATES ==
+  [PASS] declared hooks (time=1, parity=2, shadow=11) -> config passes: []
+  [PASS] Lane 1 hook declared as a prime (2) refused: ['HOOKS_UNDECLARED']
+  [PASS] Lane 2 hook missing refused: ['HOOKS_UNDECLARED']
+  [PASS] Lane 2 hook wrong prime (3) refused: ['HOOKS_UNDECLARED']
+  [PASS] Lane 11 hook wrong prime (13) refused: ['HOOKS_UNDECLARED']
+  [PASS] undeclared starting-offset source refused: ['OFFSET_UNDECLARED']
+  [PASS] split 210x143 refused: ['BAD_SPLIT']
+  [PASS] split 2730x11 allowed: []
+  [PASS] coverage gap refused: ['COVERAGE']
+  [PASS] undeclared carried prime 23 refused: ['CARRIED_UNDECLARED']
+  [PASS] declared carried prime 23 accepted: 
+  [PASS] every divisor b of L = M*R is readable: 4095 divisors of L=786778045443390; unreadable: []
+  [PASS] transduce == X mod b for all divisors b | L, 10 sources (4 negative): mismatches=0 refused=0 of 40950 checks
+  [PASS] non-readable b is refused (no guessing): [8, 24, 4, 25, 49, 121, 16]
+  [PASS] b=323 (17*19) via pairwise combination: (52, 52)
+  [PASS] bypass: contradicting state really is rejected by validate_state (so the test below is bypassing a live gate): ['DEFECT_NONZERO']
+  [PASS] INCONSISTENT_K: transduce refuses every b with h_b>1 on a contradicting state (incl. single-sister fast-path b): 4032/4032 refused; leaked=[]
+  [PASS] h_b=1 reads no K: still answered on the same state (no over-refusal): [2, 3, 5]
+  [PASS] same b on the unperturbed state is NOT refused (guard has no false positives on valid input): 4032 b
+  -- wired kernel: /tmp/claude-0/s/000425554061/scratchpad/laws/cram_harness/v3_1/cram_contract_v3_3.py
+  [PASS] v3_3 kernel present and hash-pinned (v3_2 + signed window, transduce guard, implied targets): 7271144aafc15f8b...
+  [PASS] v3_3 passes its own static gate (A1 floats, banned names, Fermat inverse): check_static_compliance
+     v3_3 setup: primary S6 M=30030; sisters (3570, 2717) (d=[210, 143]); carried d=1 rails (37, 73, 59); extension (); A_ADJ=30031
+  [PASS] v3_3 control T05_incompatible_pair: REJECTED by T05 (all gates fired: ['T03f', 'T05'])
+  [PASS] v3_3 control T08b_single_tray_step: REJECTED by T05 (all gates fired: ['T03f', 'T05'])
+  [PASS] v3_3 control O8_foreign_coprime_splice: REJECTED by O8 (all gates fired: ['O8', 'T03f'])
+  [PASS] v3_3 control T03f_off_by_one_defect: 8828/8828 REJECTED BY T03f over rails [37, 73, 59, 30031]
+  [PASS] v3_3 R equals this harness's R (same K moduli: 17,19,37,73,59,30031): 26199735113 vs 26199735113
+  [PASS] readable(b) agrees on every b in 2..6000 and all 4095 divisors of L: 9826 b tested; disagreements=[]
+  [PASS] transduce(b) agrees VALUE-FOR-VALUE (answers equal, refusals equal): 80 X x 9826 b = 786080 pairs: both answer & equal=327600, both refuse=458480, disagree=0 []
+  [PASS] every jointly-answered value equals X mod b (oracle): 327600 answered values, 0 wrong
+  [PASS] v3_3 admit() flags the contradicting state (gate T03f): ['T03f']
+  [PASS] v3_3 transduce() called directly on that state refuses every b with h_b>1: refused 4032/4032; wrong values 0
+  [PASS] v3_3 boundary_X returns the authentic signed integer: 80 X, 40 negative
+== REAL-CONFIG GATE (CFG as declared in oracle.py) ==
+  check_config(CFG) -> [] 
+== VERDICT ==
+  50/50 checks passed; controls+lint OK
+  READY
