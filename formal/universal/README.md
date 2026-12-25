@@ -18,7 +18,7 @@ lists the transitive axioms of every theorem.
 
 ### Ordinary crank parity and the unary shadow
 
-The [ordinary coefficient theorem](CrankParityProduct.lean) identifies the signed partition sum minus the degree-one correction with the finite crank Euler product at every sufficient cutoff. [CrankShadowRecurrence.lean](CrankShadowRecurrence.lean) proves that matching its Euler-square weight to the signed unary shadow is equivalent to a triangular integer divisor recurrence. The all-degree verification of that recurrence on the unary input remains open. [Proof and replay](../../docs/reviews/c05/shadow-recurrence.md)
+The [ordinary coefficient theorem](CrankParityProduct.lean) identifies the signed partition sum minus the degree-one correction with the finite crank Euler product at every sufficient cutoff. [CrankShadowRecurrence.lean](CrankShadowRecurrence.lean) proves that matching its Euler-square weight to the signed unary shadow is equivalent to a triangular integer divisor recurrence. [CrankWeightedEuler.lean](CrankWeightedEuler.lean) reduces the equality to one product identity at every nilpotent precision, and the Mathlib package proves that identity: [`all_degree_crank_shadow` and `ordinary_crank_signed_square`](../../adapters/MockThetaAnalytic/CrankComposeFinal.lean) hold in every degree. [Proof](../../docs/reviews/c05/quintuple-composition.md) · [Recurrence and replay](../../docs/reviews/c05/shadow-recurrence.md)
 
 ### Dresden carrier proofs
 
