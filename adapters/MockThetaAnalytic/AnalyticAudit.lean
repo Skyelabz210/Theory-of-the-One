@@ -41,6 +41,9 @@ import FOREvenRoot
 import FORWatsonMultiplicity
 import FORWatsonCharTwo
 import FORWatsonCharThree
+import ScheduleRadial
+import ShadowDirichlet
+import ShadowMellin
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -481,6 +484,35 @@ example : (∑ n ∈ Finset.range 2, pochhammer (2:ℂ) 1 n * (1:ℂ)^n) ≠
 
 end
 
+-- Order 34 over the Safe Basis: read at the second stage of the refined star
+-- schedule, at no stage of the primary-power tower, and at no stage of the
+-- single-precision star schedule for the targets 4 and 242.
+example :
+    34 ∣ (KElimination.ProfiniteObservations.SisterSchedule.refinedStar
+      KElimination.ProfiniteObservations.selectedPrimary (by decide)).period 2 ∧
+    ¬ (KElimination.ProfiniteObservations.SisterSchedule.powerSchedule
+      KElimination.ProfiniteObservations.selectedPrimary (by decide)).Covers 34 :=
+  ⟨KElimination.ProfiniteObservations.SisterSchedule.refinedStar_reads_thirty_four,
+    KElimination.ProfiniteObservations.SisterSchedule.power_misses_thirty_four⟩
+
+-- A stage whose period is divisible by 34 carries a primitive 34th root as a
+-- power of its own stage root.
+example (S : KElimination.ProfiniteObservations.SisterSchedule.Schedule) (n : ℕ)
+    (h : 2 * 17 ∣ S.period n) :
+    IsPrimitiveRoot (MockThetaAnalytic.ScheduleRadial.stageRoot S n ^ (S.period n / (2 * 17))) (2 * 17) :=
+  MockThetaAnalytic.ScheduleRadial.stageRoot_pow_primitive S (by decide) h
+
+-- The return leg on a small case: the second boundary polynomial has integer
+-- coefficients, and the coefficient −4 has the lane address (0, 2, 1, 3, 7, 9).
+example : MockThetaAnalytic.ScheduleRadial.boundaryPolynomial 2 =
+    Polynomial.C (-4) * (Polynomial.X + (1 + Polynomial.X)^2 * Polynomial.X^2) := by
+  simp [MockThetaAnalytic.ScheduleRadial.boundaryPolynomial, KElimination.QuantumRadial.boundaryValue,
+    KElimination.QuantumRadial.uPartial, KElimination.QuantumRadial.uPolynomial,
+    KElimination.ResidueSeries.sumBelow, KElimination.QuantumRadial.uProduct]
+example : KElimination.ProfiniteObservations.SafeBasisCRT.coordinates
+    (((-4 : ℤ)) : ZMod KElimination.ProfiniteObservations.selectedPrimary) = (0, 2, 1, 3, 7, 9) := by
+  rw [KElimination.ProfiniteObservations.SafeBasisCRT.reads_signed]; decide
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
@@ -500,7 +532,8 @@ run_cmd do
       `ShadowReconstruction, `ShadowPeriod, `GaussianEndpoint, `ShadowEndpoint,
       `ShadowEndpointValue24, `FORPsiRadial, `FOROrder24, `FORWatsonTerms, `FKTYReflection,
       `FORFiniteTransform, `FORWatsonBoundary, `FORWatsonQuotient, `FOREvenRoot, `FORWatsonCongruence,
-      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharThree]
+      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharThree, `ScheduleRadial,
+      `ShadowDirichlet, `ShadowMellin]
   let mut audited := #[]
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
@@ -800,6 +833,31 @@ run_cmd do
       ``MockThetaAnalytic.watson_odd_progression_at_odd_half_period,
       ``MockThetaAnalytic.radialF_compensated_tendsto_boundary, ``MockThetaAnalytic.fPackets_tendsto_boundary,
       ``MockThetaAnalytic.fPackets_tendsto_boundary_from_coupled_anchors,
-      ``MockThetaAnalytic.normalized_fPackets_tendsto_fkty]
+      ``MockThetaAnalytic.normalized_fPackets_tendsto_fkty,
+      ``MockThetaAnalytic.ScheduleRadial.cofinal_iff_covers_even,
+      ``MockThetaAnalytic.ScheduleRadial.stage_fPackets_tendsto_boundary,
+      ``MockThetaAnalytic.ScheduleRadial.covered_fPackets_tendsto_boundary,
+      ``MockThetaAnalytic.ScheduleRadial.cofinal_fPackets_tendsto_boundary,
+      ``MockThetaAnalytic.ScheduleRadial.covered_fPackets_tendsto_fkty,
+      ``MockThetaAnalytic.ScheduleRadial.refinedStar_fPackets_tendsto_boundary,
+      ``MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_tendsto_fkty,
+      ``MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_order34,
+      ``MockThetaAnalytic.ScheduleRadial.stageRoot_primitive,
+      ``MockThetaAnalytic.ScheduleRadial.stagePhase_root,
+      ``MockThetaAnalytic.ScheduleRadial.stageRoot_pow_primitive,
+      ``MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_boundary,
+      ``MockThetaAnalytic.ScheduleRadial.map_boundaryValue,
+      ``MockThetaAnalytic.ScheduleRadial.boundaryPolynomial,
+      ``MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_eval₂,
+      ``MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_lane,
+      ``MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_address,
+      ``MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_integer,
+      ``MockThetaAnalytic.ShadowDirichlet.chi_mul, ``MockThetaAnalytic.ShadowDirichlet.coeff_square,
+      ``MockThetaAnalytic.ShadowDirichlet.xi_from_weights, ``MockThetaAnalytic.ShadowDirichlet.degree_zero,
+      ``MockThetaAnalytic.ShadowDirichlet.zero_hasSum, ``MockThetaAnalytic.ShadowDirichlet.complement_hasSum,
+      ``MockThetaAnalytic.ShadowDirichlet.three_series,
+      ``MockThetaAnalytic.ShadowMellin.ray_expansion, ``MockThetaAnalytic.ShadowMellin.zero_expansion,
+      ``MockThetaAnalytic.ShadowMellin.three_mellin, ``MockThetaAnalytic.ShadowMellin.three_convergent,
+      ``MockThetaAnalytic.ShadowMellin.three_hasMellin]
   unless required.all audited.contains do throwError "required public result missing from the audit"
   logInfo m!"PASS analytic audit: {audited.size} declarations in {modules.size} modules"

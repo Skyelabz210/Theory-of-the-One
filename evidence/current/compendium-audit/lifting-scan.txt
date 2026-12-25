@@ -1,0 +1,121 @@
+A1 self-gate on this file: PASS (no float literal, no float(), no true division)
+source sha256: 65ca690dff7db18556ad7942b821a13010caf72b8de17cdc7bc3f493a6a225a2
+python: 3.13.18
+preregistered gates sha256: 50828b5264810f5d031fd369f90c025f9f35edbd0062a800974dda1667e43555
+T-LIFT preregistered gates.  The pass and fail rule of the core row (G1) is the one written in node T-LIFT of
+docs/reviews/2026-12-22-compendium-audit.md at commit 5c72a55; everything else below is fixed here before the run and hashed.
+Statement scanned: for squarefree M, p(M n + D) = 0 (mod M) for every n >= 0 only if every prime factor of M is in {5, 7, 11}.
+Necessary condition scanned: for a prime l dividing M with l not in {5, 7, 11}, no D in [0, M) has p(M n + D) = 0 (mod l) for every n < N(M),
+with N(M) = min(1000, (L + 1) // M) for the table limit L.
+G1   core row: M = l*c with l in {13,17,19,23}, c in {5,7,11} (12 moduli).
+     PASS (the claim survives as a witness) iff no D survives.  FAIL iff some D survives.  A survivor is then tested modulo every prime factor
+     of M: a survivor modulo all of them is a counterexample candidate to the statement; one that survives modulo l only breaks the
+     compendium's proof step and not the statement.
+G1x  extension, same rule, reported separately: l in {13,17,19,23} with c in {1,35,55,77,385}; l in {2,3} with c in {1,5,7,11,35,55,77,385}.
+G2   positive controls.  For M in {5,7,11} the survivors are exactly the classes D = 4, 5, 6.  For M in {35,55,77,385} the survivors modulo
+     each prime factor l are exactly the classes with D = d_l (mod l), their intersection is exactly one class (D = 19, 39, 61, 369), and that
+     class shifted by +1 or -1 loses the congruence within 8 terms.
+G3   oracle.  The table equals the exact partition numbers (pentagonal recurrence, and an independent coin-change DP up to 1000) for m <= 2000,
+     equals an independent second implementation for m <= 100000, and Ramanujan's three congruences hold at every index of the table.
+     The recalled values p(5), p(10), p(100), p(200), p(1000) are compared and reported, not gated.
+G4   mutation sensitivity.  Each of three corrupted builders (no sign alternation, second pentagonal off by one, recurrence stopped at half range)
+     differs from the exact values at some m <= 400.
+G5   reported, not gated: (a) the thin-progression structure of the class D = 94 inside M = 143 (mod 13); (b) pairs of primes outside {5,7,11};
+     (c) the squarefree boundary: moduli l*Q^k (Q prime <= 37, k = 1..4) and l^j for l in {13,17,19,23}, with the congruences recalled from
+     the literature (17303 n + 237 mod 13; 14375 n + 3474 mod 23) marked observed or not observed.
+Exit status: 0 when G2, G3 and G4 pass, 1 otherwise.  Nothing is concluded from absence beyond the ranges stated in each line.
+== G3 oracle and table (L = 300000, table modulus 223092870 = 2*3*5*7*11*13*17*19*23)
+exact pentagonal recurrence == coin-change DP for m <= 1000: True
+recalled values (informational): p(5) = 7 matches, p(10) = 42 matches, p(100) = 190569292 matches, p(200) = 3972999029388 matches, p(1000) = 24061467864032622473692149727991 matches
+table A == exact partition numbers mod 223092870 for m <= 2000: True
+table A == independent implementation B for m <= 100000: True
+Ramanujan congruences at every index of the table: p(5n+4) = 0 mod 5: True (60000 indices), p(7n+5) = 0 mod 7: True (42857 indices), p(11n+6) = 0 mod 11: True (27273 indices)
+table sha256 (decimal entries joined by commas): 5ce298adca6cf64cfb971a24e60798dc10b8590f309c31b8bed332b58278a2a3
+G3: PASS
+== G4 mutation sensitivity of the builder (each mutant must differ from the exact values for some m <= 400)
+  no_alternation           first wrong index: 5
+  pentagonal_off_by_one    first wrong index: 2
+  stops_at_half            first wrong index: 1
+G4: PASS
+== G2 positive controls: the scan must find Ramanujan's classes, and the shifted classes must lose within 8 terms
+  M=   5 = 5        N=1000  survivors per prime: 5: 1 classes | common D = [4] | expected [4] | D+-1 lost: True | extra {} missing {} | ok
+  M=   7 = 7        N=1000  survivors per prime: 7: 1 classes | common D = [5] | expected [5] | D+-1 lost: True | extra {} missing {} | ok
+  M=  11 = 11       N=1000  survivors per prime: 11: 1 classes | common D = [6] | expected [6] | D+-1 lost: True | extra {} missing {} | ok
+  M=  35 = 5*7      N=1000  survivors per prime: 5: 7 classes, 7: 5 classes | common D = [19] | expected [19] | D+-1 lost: True | extra {} missing {} | ok
+  M=  55 = 5*11     N=1000  survivors per prime: 5: 11 classes, 11: 5 classes | common D = [39] | expected [39] | D+-1 lost: True | extra {} missing {} | ok
+  M=  77 = 7*11     N=1000  survivors per prime: 7: 11 classes, 11: 7 classes | common D = [61] | expected [61] | D+-1 lost: True | extra {} missing {} | ok
+  M= 385 = 5*7*11   N= 779  survivors per prime: 5: 77 classes, 7: 55 classes, 11: 35 classes | common D = [369] | expected [369] | D+-1 lost: True | extra {} missing {} | ok
+G2: PASS
+== G1 core row: M = l*c, l in {13,17,19,23}, c in {5,7,11}; test p(M n + D) = 0 (mod l) for every n < N
+   n*(D) = first n with p(M n + D) != 0 (mod l).  Each cell is 'observed / expected', the expected count M / l^k being what
+   independent uniform residues would give; it is a yardstick, not a model of the partition function.
+M=    65 = 5*13       l=13 N=1000 | n*>=1: 2/5.00  n*>=2: 0/0.38 | max n*=1 | survivors=0
+M=    91 = 7*13       l=13 N=1000 | n*>=1: 3/7.00  n*>=2: 0/0.53 | max n*=1 | survivors=0
+M=   143 = 11*13      l=13 N=1000 | n*>=1: 6/11.00  n*>=2: 2/0.84  n*>=3: 0/0.06 | max n*=2 | survivors=0
+M=    85 = 5*17       l=17 N=1000 | n*>=1: 2/5.00  n*>=2: 0/0.29 | max n*=1 | survivors=0
+M=   119 = 7*17       l=17 N=1000 | n*>=1: 3/7.00  n*>=2: 0/0.41 | max n*=1 | survivors=0
+M=   187 = 11*17      l=17 N=1000 | n*>=1: 8/11.00  n*>=2: 1/0.64  n*>=3: 0/0.03 | max n*=2 | survivors=0
+M=    95 = 5*19       l=19 N=1000 | n*>=1: 3/5.00  n*>=2: 0/0.26 | max n*=1 | survivors=0
+M=   133 = 7*19       l=19 N=1000 | n*>=1: 3/7.00  n*>=2: 0/0.36 | max n*=1 | survivors=0
+M=   209 = 11*19      l=19 N=1000 | n*>=1: 7/11.00  n*>=2: 0/0.57 | max n*=1 | survivors=0
+M=   115 = 5*23       l=23 N=1000 | n*>=1: 7/5.00  n*>=2: 1/0.21  n*>=3: 0/<0.01 | max n*=2 | survivors=0
+M=   161 = 7*23       l=23 N=1000 | n*>=1: 7/7.00  n*>=2: 0/0.30 | max n*=1 | survivors=0
+M=   253 = 11*23      l=23 N=1000 | n*>=1: 12/11.00  n*>=2: 0/0.47 | max n*=1 | survivors=0
+G1: PASS (no survivor at any of 12 moduli)
+== G1x extension, same rule: l in {13,17,19,23} with c in {1,35,55,77,385}; l in {2,3} with c in {1,5,7,11,35,55,77,385}
+M=    13 = 13         l=13 N=1000 | n*>=1: 0/1.00 | max n*=0 | survivors=0
+M=   455 = 5*7*13     l=13 N= 659 | n*>=1: 27/35.00  n*>=2: 2/2.69  n*>=3: 0/0.20 | max n*=2 | survivors=0
+M=   715 = 5*11*13    l=13 N= 419 | n*>=1: 47/55.00  n*>=2: 5/4.23  n*>=3: 0/0.32 | max n*=2 | survivors=0
+M=  1001 = 7*11*13    l=13 N= 299 | n*>=1: 69/77.00  n*>=2: 7/5.92  n*>=3: 1/0.45  n*>=4: 0/0.03 | max n*=3 | survivors=0
+M=  5005 = 5*7*11*13  l=13 N=  59 | n*>=1: 384/385.00  n*>=2: 34/29.61  n*>=3: 3/2.27  n*>=4: 1/0.17  n*>=5: 0/0.01 | max n*=4 | survivors=0
+M=    17 = 17         l=17 N=1000 | n*>=1: 0/1.00 | max n*=0 | survivors=0
+M=   595 = 5*7*17     l=17 N= 504 | n*>=1: 30/35.00  n*>=2: 2/2.05  n*>=3: 0/0.12 | max n*=2 | survivors=0
+M=   935 = 5*11*17    l=17 N= 320 | n*>=1: 54/55.00  n*>=2: 3/3.23  n*>=3: 0/0.19 | max n*=2 | survivors=0
+M=  1309 = 7*11*17    l=17 N= 229 | n*>=1: 70/77.00  n*>=2: 6/4.52  n*>=3: 0/0.26 | max n*=2 | survivors=0
+M=  6545 = 5*7*11*17  l=17 N=  45 | n*>=1: 337/385.00  n*>=2: 17/22.64  n*>=3: 1/1.33  n*>=4: 0/0.07 | max n*=3 | survivors=0
+M=    19 = 19         l=19 N=1000 | n*>=1: 0/1.00 | max n*=0 | survivors=0
+M=   665 = 5*7*19     l=19 N= 451 | n*>=1: 30/35.00  n*>=2: 4/1.84  n*>=3: 0/0.09 | max n*=2 | survivors=0
+M=  1045 = 5*11*19    l=19 N= 287 | n*>=1: 46/55.00  n*>=2: 2/2.89  n*>=3: 0/0.15 | max n*=2 | survivors=0
+M=  1463 = 7*11*19    l=19 N= 205 | n*>=1: 78/77.00  n*>=2: 5/4.05  n*>=3: 1/0.21  n*>=4: 0/0.01 | max n*=3 | survivors=0
+M=  7315 = 5*7*11*19  l=19 N=  41 | n*>=1: 399/385.00  n*>=2: 15/20.26  n*>=3: 0/1.06 | max n*=2 | survivors=0
+M=    23 = 23         l=23 N=1000 | n*>=1: 0/1.00 | max n*=0 | survivors=0
+M=   805 = 5*7*23     l=23 N= 372 | n*>=1: 38/35.00  n*>=2: 0/1.52 | max n*=1 | survivors=0
+M=  1265 = 5*11*23    l=23 N= 237 | n*>=1: 53/55.00  n*>=2: 4/2.39  n*>=3: 0/0.10 | max n*=2 | survivors=0
+M=  1771 = 7*11*23    l=23 N= 169 | n*>=1: 72/77.00  n*>=2: 3/3.34  n*>=3: 0/0.14 | max n*=2 | survivors=0
+M=  8855 = 5*7*11*23  l=23 N=  33 | n*>=1: 387/385.00  n*>=2: 24/16.73  n*>=3: 2/0.72  n*>=4: 0/0.03 | max n*=3 | survivors=0
+M=     2 = 2          l= 2 N=1000 | n*>=1: 0/1.00 | max n*=0 | survivors=0
+M=    10 = 2*5        l= 2 N=1000 | n*>=1: 3/5.00  n*>=2: 1/2.50  n*>=3: 0/1.25 | max n*=2 | survivors=0
+M=    14 = 2*7        l= 2 N=1000 | n*>=1: 5/7.00  n*>=2: 2/3.50  n*>=3: 0/1.75 | max n*=2 | survivors=0
+M=    22 = 2*11       l= 2 N=1000 | n*>=1: 8/11.00  n*>=2: 2/5.50  n*>=3: 0/2.75 | max n*=2 | survivors=0
+M=    70 = 2*5*7      l= 2 N=1000 | n*>=1: 30/35.00  n*>=2: 18/17.50  n*>=3: 9/8.75  n*>=4: 2/4.37  n*>=5: 0/2.18 | max n*=4 | survivors=0
+M=   110 = 2*5*11     l= 2 N=1000 | n*>=1: 48/55.00  n*>=2: 19/27.50  n*>=3: 8/13.75  n*>=4: 5/6.87  n*>=5: 2/3.43  n*>=6: 0/1.71 | max n*=5 | survivors=0
+M=   154 = 2*7*11     l= 2 N=1000 | n*>=1: 72/77.00  n*>=2: 27/38.50  n*>=3: 9/19.25  n*>=4: 6/9.62  n*>=5: 1/4.81  n*>=6: 0/2.40 | max n*=5 | survivors=0
+M=   770 = 2*5*7*11   l= 2 N= 389 | n*>=1: 357/385.00  n*>=2: 170/192.50  n*>=3: 80/96.25  n*>=4: 39/48.12  n*>=5: 14/24.06  n*>=6: 8/12.03  n*>=7: 3/6.01 | max n*=9 | survivors=0
+M=     3 = 3          l= 3 N=1000 | n*>=1: 0/1.00 | max n*=0 | survivors=0
+M=    15 = 3*5        l= 3 N=1000 | n*>=1: 5/5.00  n*>=2: 2/1.66  n*>=3: 1/0.55  n*>=4: 0/0.18 | max n*=3 | survivors=0
+M=    21 = 3*7        l= 3 N=1000 | n*>=1: 8/7.00  n*>=2: 4/2.33  n*>=3: 1/0.77  n*>=4: 0/0.25 | max n*=3 | survivors=0
+M=    33 = 3*11       l= 3 N=1000 | n*>=1: 14/11.00  n*>=2: 5/3.66  n*>=3: 0/1.22 | max n*=2 | survivors=0
+M=   105 = 3*5*7      l= 3 N=1000 | n*>=1: 37/35.00  n*>=2: 12/11.66  n*>=3: 6/3.88  n*>=4: 2/1.29  n*>=5: 1/0.43  n*>=6: 0/0.14 | max n*=5 | survivors=0
+M=   165 = 3*5*11     l= 3 N=1000 | n*>=1: 53/55.00  n*>=2: 17/18.33  n*>=3: 8/6.11  n*>=4: 2/2.03  n*>=5: 1/0.67  n*>=6: 0/0.22 | max n*=5 | survivors=0
+M=   231 = 3*7*11     l= 3 N=1000 | n*>=1: 78/77.00  n*>=2: 22/25.66  n*>=3: 7/8.55  n*>=4: 4/2.85  n*>=5: 1/0.95  n*>=6: 1/0.31  n*>=7: 0/0.10 | max n*=6 | survivors=0
+M=  1155 = 3*5*7*11   l= 3 N= 259 | n*>=1: 365/385.00  n*>=2: 124/128.33  n*>=3: 52/42.77  n*>=4: 12/14.25  n*>=5: 2/4.75  n*>=6: 0/1.58 | max n*=5 | survivors=0
+G1x: PASS (no survivor at any of 36 moduli)
+== G5a thin-progression structure: M = 143 = 11*13, D = 94 (94 = 6 mod 11, Ramanujan's class; 94 = 3 mod 13)
+  n < 1700: p(143 n + 94) = 0 (mod 11) for every n: True
+  n < 1700: n with p(143 n + 94) = 0 (mod 13): 206 of 1700; the first 12: [0, 1, 18, 23, 34, 50, 52, 56, 67, 78, 88, 101]
+  17303 n + 237 = 143 (121 n + 1) + 94: the n = 1 (mod 121) below 1700 are [1, 122, 243, 364, 485, 606, 727, 848, 969, 1090, 1211, 1332, 1453, 1574, 1695]; all of them are zeros mod 13: True
+  so p(143 m + 94) = 0 (mod 143) holds at 206 of 1700 values of m, all of m = 1 (mod 121) among them, and not at all m
+== G5b squarefree M with two primes outside {5,7,11} (each prime tested on its own)
+  30 (M, l) pairs over 15 moduli; survivors in total: 0; largest first failure: 8 at M=38, l=2, N=1000
+== G5c the squarefree boundary: M = l*Q^k (Q prime <= 37, Q != l, k = 1..4) and M = l^j (j = 1..4), l in {13,17,19,23}
+   scanned when N(M) >= 8; a survivor is a full congruence modulo l along M n + D for n < N
+  moduli scanned: 135, of which squarefree: 48; survivors expected by chance over all of them (sum of M / l^N): about 1 in 117101
+  moduli with a full congruence: 2, of which squarefree: 0
+  HIT  M = 17303 = 11^3*13  l = 13  N = 17  D in [237, 358, 600, 1931, 2778, 4230, 4351, 4956, 5561, 5924, 6892, 8102, 8223, 8949, 9675, 10280, 11248, 11611, 12095, 12216, 12942, 13426, 13668, 14757, 14999, 15241, 16088, 16330, 16572, 16935]
+  HIT  M = 14375 = 5^4*23  l = 23  N = 20  D in [3474, 6349, 9224, 12099]
+  recalled p(17303 n + 237) = 0 (mod 13), 17303 = 11^3*13: observed for n < 17
+  recalled p(14375 n + 3474) = 0 (mod 23), 14375 = 5^4*23: observed for n < 20
+== summary
+G3 oracle PASS; G4 mutation PASS; G2 positive controls PASS; G1 core PASS: no survivor; G1x no survivor
+SUMMARY: 12 core and 36 extension squarefree moduli scanned (N up to 1000), 0 with a survivor; 135 boundary moduli scanned, 2 with a full congruence
+receipt written: evidence/current/compendium-audit/lifting-scan.json

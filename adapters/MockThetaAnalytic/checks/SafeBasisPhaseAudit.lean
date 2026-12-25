@@ -1,0 +1,31 @@
+import SafeBasisPhase
+#check KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase
+#check KElimination.ProfiniteObservations.SafeBasisPhase.lane_weights
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.lane_weights
+#check KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase_signed
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase_signed
+#check KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase_coordinates
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase_coordinates
+#check KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase_injective
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.lanePhase_injective
+#check KElimination.ProfiniteObservations.SafeBasisPhase.lane_from_address
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.lane_from_address
+#check KElimination.ProfiniteObservations.SafeBasisPhase.winding_floor
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.winding_floor
+#check KElimination.ProfiniteObservations.SafeBasisPhase.shell_fract
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.shell_fract
+#check KElimination.ProfiniteObservations.SafeBasisPhase.phase_forgets_winding
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.phase_forgets_winding
+#check KElimination.ProfiniteObservations.SafeBasisPhase.phase_separated
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.phase_separated
+#check KElimination.ProfiniteObservations.SafeBasisPhase.phase_readback
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.phase_readback
+#check KElimination.ProfiniteObservations.SafeBasisPhase.round_readback
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.round_readback
+#check KElimination.ProfiniteObservations.SafeBasisPhase.readback_margin_sharp
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.readback_margin_sharp
+#check KElimination.ProfiniteObservations.SafeBasisPhase.lanes_readback
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.lanes_readback
+#check KElimination.ProfiniteObservations.SafeBasisPhase.stage_readback
+#print axioms KElimination.ProfiniteObservations.SafeBasisPhase.stage_readback
