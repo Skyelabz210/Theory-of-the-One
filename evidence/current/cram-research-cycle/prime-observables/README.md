@@ -2,7 +2,7 @@
 
 ## What the machine now does
 
-On the original three-plane integer pulse, at prime 11, the imported chart crosses the former output-2050 refusal without increasing register capacity, replaying the prefix, rounding the represented state, or reconstructing physical fractions. **Both profiles certify every output through step 2062, crossing 431 scale-bump collisions.** Both first refuse output 2063. That is a measured boundary, not an all-time guarantee.
+On the original three-plane integer pulse, at prime 11, the imported chart crosses the former output-2050 refusal without increasing register capacity, replaying the prefix, rounding the represented state, or reconstructing physical fractions. **Both profiles certify every output through step 2062, crossing 431 scale-bump collisions.** Both first refuse output 2063 in this configuration. Later configurations move the first refusal to [2076](../cram-fluid-loop/step-2063-source-digit-trade/README.md) and to [2109](../cram-fluid-loop/step-2076-compact-shape/README.md), after 440 collisions.
 
 | Fixed nominal center width | Requested field/contrast width | Former first refusal | Last certified output | Depth at the new refusal |
 |---:|---:|---:|---:|---:|

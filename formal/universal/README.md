@@ -77,37 +77,50 @@ through degree 625, and their degree packets modulo 11. `QuantumRadialSmoke`
 checks terminating even-order boundary products and the two-variable
 rank/crank specialization at eleven against cyclotomic calculations.
 
-| Module | Freshly checked theorem count |
+| Module | Theorems checked |
 |---|---:|
-| ExactObservation | 9 |
-| UniversalLift | 15 |
+| [ExactObservation](ExactObservation.lean) | 9 |
+| [UniversalLift](UniversalLift.lean) | 15 |
 | [DresdenLifts](DresdenLifts.lean) | 7 |
-| RingReadout | 16 |
-| IntegerSpecialization | 28 |
-| CostedReadout | 7 |
-| ReferenceChange | 3 |
-| CoupledAnchors | 19 |
-| ResidueAlgorithms | 6 |
-| ResiduePrimitives | 14 |
-| StarLift | 13 |
-| ResidueSeries | 29 |
-| ProfiniteObservations | 21 |
-| WindingEngine | 8 |
-| CoefficientObservations | 4 |
-| MockTheta | 24 |
-| MockThetaPhi | 11 |
-| MockThetaPsi | 14 |
-| MockThetaChi | 14 |
-| FifthOrderSeries | 7 |
-| MockThetaFifthZero | 13 |
-| MockThetaFifthOne | 15 |
-| MockThetaSeventh | 17 |
+| [RingReadout](RingReadout.lean) | 16 |
+| [IntegerSpecialization](IntegerSpecialization.lean) | 28 |
+| [CostedReadout](CostedReadout.lean) | 7 |
+| [ReferenceChange](ReferenceChange.lean) | 3 |
+| [CoupledAnchors](CoupledAnchors.lean) | 19 |
+| [ResidueAlgorithms](ResidueAlgorithms.lean) | 6 |
+| [ResiduePrimitives](ResiduePrimitives.lean) | 14 |
+| [StarLift](StarLift.lean) | 13 |
+| [ResidueSeries](ResidueSeries.lean) | 29 |
+| [ProfiniteObservations](ProfiniteObservations.lean) | 21 |
+| [WindingEngine](WindingEngine.lean) | 8 |
+| [CoefficientObservations](CoefficientObservations.lean) | 4 |
+| [MockTheta](MockTheta.lean) | 24 |
+| [MockThetaPhi](MockThetaPhi.lean) | 11 |
+| [MockThetaPsi](MockThetaPsi.lean) | 14 |
+| [MockThetaChi](MockThetaChi.lean) | 14 |
+| [FifthOrderSeries](FifthOrderSeries.lean) | 7 |
+| [MockThetaFifthZero](MockThetaFifthZero.lean) | 13 |
+| [MockThetaFifthOne](MockThetaFifthOne.lean) | 15 |
+| [MockThetaSeventh](MockThetaSeventh.lean) | 17 |
 | [PartitionCrank11](PartitionCrank11.lean) | 11 |
 | [CrankShadow11](CrankShadow11.lean) | 9 |
 | [CrankCharacter11](CrankCharacter11.lean) | 10 |
 | [MockThetaShadow](MockThetaShadow.lean) | 18 |
 | [QuantumRadial](QuantumRadial.lean) | 20 |
-| **Total** | **382** |
+| [Stirling](Stirling.lean) | 51 |
+| [CrankParitySectors](CrankParitySectors.lean) | 10 |
+| [CrankParitySummation](CrankParitySummation.lean) | 2 |
+| [CrankParityProduct](CrankParityProduct.lean) | 9 |
+| [CrankShadowRecurrence](CrankShadowRecurrence.lean) | 7 |
+| [CrankWeightedEuler](CrankWeightedEuler.lean) | 4 |
+| [HM02Coefficients](HM02Coefficients.lean) | 25 |
+| [PrimeObservableCenter](PrimeObservableCenter.lean) | 4 |
+| [PrimeObservableInvisibility](PrimeObservableInvisibility.lean) | 2 |
+| [PrimeObservableTie](PrimeObservableTie.lean) | 2 |
+| [UniversalKElimination](UniversalKElimination.lean) (imports only) | 0 |
+| **Total** | **498** |
+
+Counts from the 25 December 2026 run of `python3 check_proofs.py --lean lean`: 39 files, status PASS.
 
 The original compiler receipt and log are retained in `../../evidence/historical/formal/`. Read the root architecture contract before interpreting proof variables as runtime state.
 
