@@ -54,3 +54,7 @@ sha256sum -c evidence/current/sister-schedule/SHA256SUMS
 sh tools/verify_winding_engine.sh
 python3 -I tools/check_sister_schedule.py
 ```
+
+## Later change on main
+
+This record keeps its 17 December date and counts. On 25 December, `sha256sum -c` reported 17 of 18 files OK. The one change is `adapters/MockThetaAnalytic/lakefile.toml`, where main added the `CrankComposition` library for the crank-to-shadow proof. The lists of schedule modules in it are the same. Main's core check now passes 498 theorems in 39 files.

@@ -18,7 +18,7 @@ lists the transitive axioms of every theorem.
 
 ### Ordinary crank parity and the unary shadow
 
-The [ordinary coefficient theorem](CrankParityProduct.lean) identifies the signed partition sum minus the degree-one correction with the finite crank Euler product at every sufficient cutoff. [CrankShadowRecurrence.lean](CrankShadowRecurrence.lean) proves that matching its Euler-square weight to the signed unary shadow is equivalent to a triangular integer divisor recurrence. The all-degree verification of that recurrence on the unary input remains open. [Proof and replay](../../docs/reviews/c05/shadow-recurrence.md)
+The [ordinary coefficient theorem](CrankParityProduct.lean) identifies the signed partition sum minus the degree-one correction with the finite crank Euler product at every sufficient cutoff. [CrankShadowRecurrence.lean](CrankShadowRecurrence.lean) proves that matching its Euler-square weight to the signed unary shadow is equivalent to a triangular integer divisor recurrence. [CrankWeightedEuler.lean](CrankWeightedEuler.lean) reduces the equality to one product identity at every nilpotent precision, and the Mathlib package proves that identity: [`all_degree_crank_shadow` and `ordinary_crank_signed_square`](../../adapters/MockThetaAnalytic/CrankComposeFinal.lean) hold in every degree. [Proof](../../docs/reviews/c05/quintuple-composition.md) · [Recurrence and replay](../../docs/reviews/c05/shadow-recurrence.md)
 
 ### Dresden carrier proofs
 
@@ -77,45 +77,50 @@ through degree 625, and their degree packets modulo 11. `QuantumRadialSmoke`
 checks terminating even-order boundary products and the two-variable
 rank/crank specialization at eleven against cyclotomic calculations.
 
-| Module | Freshly checked theorem count |
+| Module | Theorems checked |
 |---|---:|
-| ExactObservation | 9 |
-| UniversalLift | 15 |
+| [ExactObservation](ExactObservation.lean) | 9 |
+| [UniversalLift](UniversalLift.lean) | 15 |
 | [DresdenLifts](DresdenLifts.lean) | 7 |
-| RingReadout | 16 |
-| IntegerSpecialization | 28 |
-| CostedReadout | 7 |
-| ReferenceChange | 3 |
-| CoupledAnchors | 19 |
-| ResidueAlgorithms | 6 |
-| ResiduePrimitives | 14 |
-| StarLift | 13 |
-| ResidueSeries | 29 |
-| ProfiniteObservations | 21 |
-| WindingEngine | 8 |
-| CoefficientObservations | 4 |
-| MockTheta | 24 |
-| MockThetaPhi | 11 |
-| MockThetaPsi | 14 |
-| MockThetaChi | 14 |
-| FifthOrderSeries | 7 |
-| MockThetaFifthZero | 13 |
-| MockThetaFifthOne | 15 |
-| MockThetaSeventh | 17 |
+| [RingReadout](RingReadout.lean) | 16 |
+| [IntegerSpecialization](IntegerSpecialization.lean) | 28 |
+| [CostedReadout](CostedReadout.lean) | 7 |
+| [ReferenceChange](ReferenceChange.lean) | 3 |
+| [CoupledAnchors](CoupledAnchors.lean) | 19 |
+| [ResidueAlgorithms](ResidueAlgorithms.lean) | 6 |
+| [ResiduePrimitives](ResiduePrimitives.lean) | 14 |
+| [StarLift](StarLift.lean) | 13 |
+| [ResidueSeries](ResidueSeries.lean) | 29 |
+| [ProfiniteObservations](ProfiniteObservations.lean) | 21 |
+| [WindingEngine](WindingEngine.lean) | 8 |
+| [CoefficientObservations](CoefficientObservations.lean) | 4 |
+| [MockTheta](MockTheta.lean) | 24 |
+| [MockThetaPhi](MockThetaPhi.lean) | 11 |
+| [MockThetaPsi](MockThetaPsi.lean) | 14 |
+| [MockThetaChi](MockThetaChi.lean) | 14 |
+| [FifthOrderSeries](FifthOrderSeries.lean) | 7 |
+| [MockThetaFifthZero](MockThetaFifthZero.lean) | 13 |
+| [MockThetaFifthOne](MockThetaFifthOne.lean) | 15 |
+| [MockThetaSeventh](MockThetaSeventh.lean) | 17 |
 | [PartitionCrank11](PartitionCrank11.lean) | 11 |
 | [CrankShadow11](CrankShadow11.lean) | 9 |
 | [CrankCharacter11](CrankCharacter11.lean) | 10 |
 | [MockThetaShadow](MockThetaShadow.lean) | 18 |
 | [QuantumRadial](QuantumRadial.lean) | 20 |
+| [Stirling](Stirling.lean) | 51 |
 | [CrankParitySectors](CrankParitySectors.lean) | 10 |
 | [CrankParitySummation](CrankParitySummation.lean) | 2 |
-| [CrankParityProduct](CrankParityProduct.lean) | 5 |
+| [CrankParityProduct](CrankParityProduct.lean) | 9 |
 | [CrankShadowRecurrence](CrankShadowRecurrence.lean) | 7 |
-| [Stirling](Stirling.lean) | 51 |
-| UniversalKElimination (imports only) | 0 |
-| **Total** | **457** |
+| [CrankWeightedEuler](CrankWeightedEuler.lean) | 4 |
+| [HM02Coefficients](HM02Coefficients.lean) | 25 |
+| [PrimeObservableCenter](PrimeObservableCenter.lean) | 4 |
+| [PrimeObservableInvisibility](PrimeObservableInvisibility.lean) | 2 |
+| [PrimeObservableTie](PrimeObservableTie.lean) | 2 |
+| [UniversalKElimination](UniversalKElimination.lean) (imports only) | 0 |
+| **Total** | **498** |
 
-Counts from the 17 December 2026 run of `sh tools/verify_winding_engine.sh` on base `0abf900` ([transcript](../../evidence/current/sister-schedule/audit.txt)). The table read 382 at its 5 December revision (`69cc919`), before the crank-parity and Stirling modules were added.
+Counts from the 25 December 2026 run of `python3 check_proofs.py --lean lean`: 39 files, status PASS.
 
 The original compiler receipt and log are retained in `../../evidence/historical/formal/`. Read the root architecture contract before interpreting proof variables as runtime state.
 
@@ -160,11 +165,11 @@ The [14-section manuscript coverage map](../../docs/reviews/2026-11-16-formal-co
 
 Each item mirrors the numbered entry in [CRAM_HYGIENE_REPORT.md](../../CRAM_HYGIENE_REPORT.md). Items marked applied were done in that pass; the rest wait for the owner.
 
-- [x] [1] STALE | formal/universal/README.md — Theorem-count table totalled 382 (set in 69cc919, 2026-12-05); the 2026-12-17 run compiles 457 because Stirling 51, CrankParitySectors 10, CrankParitySummation 2, CrankParityProduct 5, CrankShadowRecurrence 7 and the 0-theorem aggregator were missing. Table rows and total corrected, with a dated source note linking evidence/current/sister-schedule/audit.txt.
+- [x] [1] STALE | formal/universal/README.md — Theorem-count table totalled 382 (set in 69cc919, 2026-12-05); the 2026-12-17 run compiles 457 because Stirling 51, CrankParitySectors 10, CrankParitySummation 2, CrankParityProduct 5, CrankShadowRecurrence 7 and the 0-theorem aggregator were missing. Table rows and total corrected. The table was redone on 25 December 2026, when four files joined the check and CrankWeightedEuler was added: 498 theorems in 39 files.
 - [ ] [2] README | formal/universal/README.md — The 'What the checked package establishes' paragraph omits ReferenceChange and WindingEngine, and describes only the adjacent-anchor part of StarLift's 13 theorems. Proposed: name both modules; replace the StarLift sentence with 'proves both subtraction orientations at an adjacent anchor, the negative query at a general anchor with a public inverse, the nonunit negative query after exact defect division, the public-window negative decode, and kernel equality under a valid inverse certificate.' Owner decides.
 - [ ] [3] STALE | evidence/PUBLICATION_SHA256SUMS.txt — Undated snapshot of 2026-11-15 (b4c4172). Not moved. Proposed: first line '# Publication snapshot of 2026-11-15 (b4c4172); not a current-tree manifest.' (sha256sum -c ignores # lines) and 'Retrieved 2026-11-15' scoping in docs/SOURCES.md:3. The historical copy stays untouched. Owner decides.
 - [ ] [4] README | adapters/CRAMMockThetaBridge/README.md — IntegerSpecialization and StarLift exist here and in NINE65_v7 lean4/CRAMUniversal, with the same declaration namespaces. Proposed: one provenance sentence in formal/universal/README.md. The canonical copy is the owner's call (docs/SOURCE_RECONCILIATION.md:9 records this package as 'Source imported with pinned toolchain'). NINE65_v7 is not modified.
-- [ ] [6] WIRING | formal/universal/UniversalKElimination.lean — The aggregator reaches every Lake root through imports except Stirling and the smoke helper FifthOrderSmokeCommon, so 'import UniversalKElimination' omits Stirling's 51 theorems. Owner decides: add 'import Stirling', or say in the README that it is a separate root. Not changed.
+- [ ] [6] WIRING | formal/universal/UniversalKElimination.lean — The aggregator reaches every Lake root through imports except Stirling, HM02Coefficients, the three PrimeObservable modules and the smoke helper FifthOrderSmokeCommon (25 December 2026), so 'import UniversalKElimination' omits their 84 theorems. All of them are audited by check_proofs.py. Owner decides: add the imports, or say in the README that they are separate roots. Not changed.
 - [ ] [7] FLAG-ELIMINATION | formal/universal/Stirling.lean — Lines 8-9 are an assistant-authored meta note (af81176, assistant trailer). Flagged only; owner decides.
 - [ ] [8] STALE | formal/universal/Stirling.lean — Lines 20 and 196 refer to an external 'problem' statement that is not in the repository; the header (lines 11, 33) numbers the sections inconsistently with the file's four sections. Proposed: '(the selection-sum definition of h_r(1,…,k))' at line 20, '(the selection-sum definition of h_r)' at line 196, 'sections 1–3' at line 11 and 'section 4' at line 33. Owner decides.
 - [ ] [9] WIRING | formal/universal/StirlingSmoke.lean — The smoke only prints values and cannot fail, no script or README runs it, and its header comment misdescribes three of four lines. Proposed: convert each line to an assertion in the house style (expect helper) and add it to tools/verify_profinite_mock_theta.py. Not changed.
@@ -176,7 +181,7 @@ Each item mirrors the numbered entry in [CRAM_HYGIENE_REPORT.md](../../CRAM_HYGI
 - [ ] [16] CI/DEPS/AGENT | formal/universal/check_proofs.py:126 — The named subtotals (bridge_modules, closure_modules, crank_shadow_declarations) were not extended for the four 7 Dec crank modules or Stirling; they count only in the grand total, and tools/verify_profinite_mock_theta.py copies only crank_shadow_declarations. Proposed: add subtotals. Not changed.
 - [ ] [17] WIRING | tools/verify_winding_engine.sh — Runs check_proofs.py, the Mathlib PrimaryResidueTower target, its audits and the integer controls, but no smoke program. Proposed: add OrderTest to a script; record the date of the next full tools/verify_profinite_mock_theta.py run (done 2026-12-17: 457 declarations, 44,196 assertions, exit 0).
 - [ ] [18] README | formal/universal/README.md — The runner list at lines 40-46 omits the crank-parity check that tools/verify_profinite_mock_theta.py executes; root README.md:131-145 repeats the gap. Proposed: add 'python3 -I ../../tools/check_crank_parity.py' to both lists. Owner decides.
-- [ ] [19] STALE | docs/ARCHITECTURE.md:47 — Calls the 2026-11-16 run (130 declarations) the 'fresh' receipts without a date. Proposed: date it. The current count is 457 (2026-12-17). Owner decides.
+- [ ] [19] STALE | docs/ARCHITECTURE.md:47 — Calls the 2026-11-16 run (130 declarations) the 'fresh' receipts without a date. Proposed: date it. The current count is 498 (2026-12-25). Owner decides.
 - [ ] [20] STALE | formal/universal/FifthOrderSeries.lean:3 — Module docstring predates the seventh-order module that now imports it. Proposed: add the seventh-order scope. Owner decides.
 - [ ] [21] README | formal/universal/FifthOrderSmokeCommon.lean — Described as shared by the two fifth-order groups, but SeventhSmoke.lean also imports it; the README never says why a theorem-free module is a Lake root outside check_proofs.py. Proposed: README sentence and docstring fix.
 - [ ] [22] README | formal/universal/CrankParityProduct.lean — The only audited module without a /-! … -/ module docstring. Proposed: add one.

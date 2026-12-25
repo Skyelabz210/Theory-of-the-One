@@ -26,9 +26,30 @@ function run(N){
   for(;k>0;k=Math.floor(k/2),u=mul(u,u,q))if(k%2)v=mul(u,v,q);
   return v;
  }
+ // Inverse on the base lane mod 17: extended Euclid on the element and the ring's relation.
+ function euclid(u,relation){
+  const at=x=>mod(x,17);
+  const unit=x=>{let a=x,b=17,s=1,t=0;while(b){const q=Math.floor(a/b);[a,b,s,t]=[b,a-q*b,t,s-q*t];}return at(s);};
+  const trim=v=>{while(v.length&&!v[v.length-1])v.pop();return v;};
+  let r=relation.map(at),s=trim(u.map(at)),t=[],v=[1];
+  while(s.length>1){
+   const k=unit(s[s.length-1]),a=r.slice(),c=Array.from({length:relation.length},(_,i)=>t[i]??0);
+   while(a.length>=s.length){
+    const h=a.length-s.length,q=at(a[a.length-1]*k);
+    s.forEach((x,i)=>{a[i+h]=at(a[i+h]-q*x);});
+    v.forEach((x,i)=>{if(x)c[i+h]=at(c[i+h]-q*x);});
+    trim(a);
+   }
+   [r,s,t,v]=[s,a,v,c];
+  }
+  if(!s.length)throw Error('nonunit');
+  const k=unit(s[0]);
+  return u.map((_,i)=>at((v[i]??0)*k));
+ }
+ const relation=make(d+1,i=>i===d?1:i===0?-a:0); // z^d - a
  function inv(u){
   if(u.every(x=>x%17===0))return null;
-  let v=pow(u.map(x=>mod(x,17)),17**d-2,17);
+  let v=euclid(u,relation);
   for(const q of [289,4913])v=mul(v,plus(C(2),sc(mul(u,v,q),-1,q)),q);
   if(mul(u,v).join()!==one.join())throw Error('invalid reciprocal');
   return v;

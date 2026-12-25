@@ -23,3 +23,4 @@ import CrankCharacter11
 import MockThetaShadow
 import QuantumRadial
 import CrankShadowRecurrence
+import CrankWeightedEuler

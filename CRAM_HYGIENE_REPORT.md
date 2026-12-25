@@ -57,3 +57,13 @@ Friction, named once: the custodian skill was written for NINE65 v8 and assumes 
 | WIRING | 5 |
 
 Needs the owner's decision: entries 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 (proposals not applied).
+
+## Follow-up to pass 1, 25 December 2026
+
+Checked against main at `0433d10`, merged into this branch. The entries above keep their 17 December text. These have been overtaken since:
+
+- [1] The count table was redone on main: 498 theorems in 39 files. The four new rows are HM02Coefficients 25, PrimeObservableCenter 4, PrimeObservableInvisibility 2 and PrimeObservableTie 2, which had been left off the check. CrankWeightedEuler adds 4, and CrankParityProduct went from 5 to 9.
+- [6] The aggregator also leaves out HM02Coefficients and the three PrimeObservable modules. `check_proofs.py` audits all of them.
+- [15] There are now 83 private theorems, in CrankParityProduct (35), CrankShadowRecurrence (24), CrankParitySectors (13), HM02Coefficients (7), CrankParitySummation (2) and CrankWeightedEuler (2).
+- [19] The current count is 498, not 457.
+- [27] Closed. The line quoted from AGENTS.md is gone, and the ban on Garner and mixed radix there has no scope attached.
