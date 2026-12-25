@@ -27,4 +27,4 @@ The reset width is an input contract, not a proof that a bounded producer always
 
 ## Reproduction
 
-Run the adjacent `node replay.cjs` and compare `receipt.json`. The replay checks balance, checks the reset and terminal against source widths 28 and 40, varies only the reader width, and uses modular exponentiation for unit inverses. An independent extended-Euclid recurrence produced the same terminal packets. No Lean claim is made here.
+Run the adjacent `node replay.cjs` and compare `receipt.json`. The replay checks balance, checks the reset and terminal against source widths 28 and 40, varies only the reader width, and uses extended Euclid for unit inverses. An independent extended-Euclid recurrence produced the same terminal packets. No Lean claim is made here.

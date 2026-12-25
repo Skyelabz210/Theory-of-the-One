@@ -2,14 +2,10 @@
 const assert=require('node:assert/strict');
 const p=11n;
 const mod=(x,m)=>(x%m+m)%m;
-const pow=(x,k,m)=>{
- let y=1n;x=mod(x,m);
- while(k){if(k&1n)y=y*x%m;x=x*x%m;k>>=1n;}
- return y;
-};
 const inv=(x,m)=>{
  assert.notEqual(mod(x,p),0n);
- const y=pow(x,m-m/p-1n,m);assert.equal(mod(x*y,m),1n);return y;
+ let a=mod(x,m),b=m,s=1n,t=0n;while(b){const q=a/b;[a,b,s,t]=[b,a-q*b,t,s-q*t];} // extended Euclid
+ const y=mod(s,m);assert.equal(mod(x*y,m),1n);return y;
 };
 function v(x,w) {
  let k=0;

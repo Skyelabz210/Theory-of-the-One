@@ -7,7 +7,7 @@ for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
 function lane(p,g){
  const m=p**3n, mod=(x,q=m)=>(x%q+q)%q;
  const pw=(x,n,q=m)=>{let a=1n;for(;n;n>>=1n,x=mod(x*x,q))if(n&1n)a=mod(a*x,q);return a;};
- const inv=x=>{check(mod(x,p)!==0n,"nonunit inversion");const a=pw(x,p**3n-p*p-1n);check(mod(a*x)===1n,"inverse");return a;};
+ const inv=x=>{check(mod(x,p)!==0n,"nonunit inversion");let a=mod(x),b=m,s=1n,t=0n;while(b){const q=a/b;[a,b,s,t]=[b,a-q*b,t,s-q*t];}const y=mod(s);check(mod(y*x)===1n,"inverse");return y;}; // extended Euclid
  let z=pw(g,(p-1n)/16n,p);
  for(let P=p;P<m;P*=p)while(pw(z,16n,P*p)!==1n)z+=P;
  check(pw(z,8n)===m-1n,"root");

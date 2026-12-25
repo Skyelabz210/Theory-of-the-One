@@ -19,4 +19,4 @@ For the unscaled real recurrence let `B=max(4 max|d|/7, max|J|)`. All three seed
 
 ## Reproduce
 
-From any working directory, run `node path/to/replay.cjs` and compare its output with `receipt.json`. The reader uses a three-plane scaled state and modular exponentiation to invert units. Run `node path/to/referee.cjs` for the independent four-coordinate path with extended Euclidean inverses; it verifies all six reset and terminal packet pairs against the shared receipt. This is an exact replay with a classical scope argument, not a Lean or continuum result.
+From any working directory, run `node path/to/replay.cjs` and compare its output with `receipt.json`. The reader uses a three-plane scaled state and extended Euclid to invert units. Run `node path/to/referee.cjs` for the independent four-coordinate path with extended Euclidean inverses; it verifies all six reset and terminal packet pairs against the shared receipt. This is an exact replay with a classical scope argument, not a Lean or continuum result.

@@ -3,7 +3,7 @@ const assert=(x,m)=>{if(!x)throw Error(m)};
 const p=BigInt(process.argv[2]||193), M=Number(process.argv[3]||40);
 const mod=x=>((x%p)+p)%p;
 function pow(x,n){let r=1n;for(;n;n>>=1n,x=mod(x*x))if(n&1n)r=mod(r*x);return r;}
-const iv=x=>{assert(x!==0n,"nonunit");return pow(x,p-2n);};
+const iv=x=>{let a=mod(x),b=p,s=1n,t=0n;while(b){const q=a/b;[a,b,s,t]=[b,a-q*b,t,s-q*t];}assert(a===1n,"nonunit");return mod(s);}; // extended Euclid
 let z=2n;while(pow(z,8n)!==p-1n)z++;
 const cs=j=>{j=BigInt((j%16+16)%16);return mod(pow(z,j)+pow(z,(16n-j)%16n));},sn=j=>cs(4-j);
 const at=(x,y)=>((x&15)<<4)+(y&15),xy=i=>[i>>4,i&15],grid=Array.from({length:256},(_,i)=>i);
