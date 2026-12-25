@@ -40,6 +40,16 @@ At a primitive root of order \(2k\), the Watson denominator block and radial maj
 
 The cleared difference is divisible by \(X^k+1\) in \(\mathbb Z[X]\), and the congruence specializes to every commutative ring. For even \(k>0\), every odd divisor \(s\) of \(k\) supplies the additional divisor \(X^s+1\), whose quotient at \(-1\) is \(2k/s\). For odd \(k\), the quotient by \(X^k+1\) evaluates to \(2(k+1)\) at \(-1\). Its derivative completes the classification for primes \(p>3\). The multiplicity is two when \(k\) is odd and \(p\mid k+1\), and \(p^{v_p(k)}\) otherwise. [Universal polynomial congruences](FORWatsonCongruence.lean) · [Quotients and exact multiplicities](FORWatsonMultiplicity.lean) · [Derivation and replay](../../docs/reviews/2026-11-22-cram-even-roots.md)
 
+## From the ordinary crank to the signed shadow in every degree
+
+The `CrankComposition` library proves that the Euler-square weighted coefficient of ordinary crank parity, with its singleton correction, equals the signed square coefficient at \(24n+1\) for every degree \(n\) and every cutoff \(J\ge n\). Its six modules use the core package's own definitions on both sides. [Final theorems](CrankComposeFinal.lean) · [Proof](../../docs/reviews/c05/quintuple-composition.md)
+
+```sh
+lake --wfail build CrankComposition
+lake env lean -DwarningAsError=true checks/CrankQuintupleAudit.lean
+lake env lean -DwarningAsError=true checks/CrankComposeAudit.lean
+```
+
 ## Reproduction
 
 With Git, Python 3.11 or newer and the pinned Lean/Lake installation on `PATH`, run from the repository root

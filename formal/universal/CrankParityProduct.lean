@@ -13,7 +13,7 @@ def ev (q : R) (f : Nat → Int) : Nat → R
   | 0 => 0
   | n+1 => (f 0 : R) + q * ev q (fun d => f (d+1)) n
 
-private theorem ev_congr (q : R) (f g : Nat → Int) (n : Nat) (e : ∀ d < n, f d = g d) :
+theorem ev_congr (q : R) (f g : Nat → Int) (n : Nat) (e : ∀ d < n, f d = g d) :
     ev q f n = ev q g n := by
   induction n generalizing f g with
   | zero => rfl
@@ -315,7 +315,7 @@ private theorem geometric_clears (x : R) (n : Nat) :
       _ = (1-x) + x*((1-x)*geometric x n) := by grind
       _ = _ := by rw [ih]; grind
 
-private theorem nil_multiple (q c : R) (B : Nat) (hn : q^B=0) : (q*c)^B=0 := by
+theorem nil_multiple (q c : R) (B : Nat) (hn : q^B=0) : (q*c)^B=0 := by
   rw [power_mul, hn]; grind
 
 private theorem corrected_eval (q : R) (N : Nat) (hn : q^(N+1)=0) :
@@ -507,45 +507,67 @@ private theorem fin_cast_in_window {L : Nat} [NeZero L] (a : Int) (ha : a.natAbs
     simp only [Fin.val_ofNat, Fin.val_zero, Nat.mod_eq_of_lt ha] at e
     omega
 
+/-- Recover the next integer coefficient from nilpotent evaluations once all previous
+coefficients agree. The modulus for the separating test can depend on the discrepancy. -/
+theorem eq_at_of_nilpotent_eval (f g : Nat → Int) (n : Nat)
+    (lower : ∀ i<n, f i=g i)
+    (equalEval : ∀ (L : Nat) [NeZero L] (q : Fin L), q^(n+1)=0 →
+      ev q f (n+1) = ev q g (n+1)) : f n=g n := by
+  let D := f n-g n
+  let b := D.natAbs+2
+  let L := b^(n+1)
+  have hb : 0<b := by dsimp [b]; omega
+  have hp : 0<b^n := Nat.pow_pos hb
+  letI : NeZero L := ⟨Nat.ne_of_gt (Nat.pow_pos hb)⟩
+  let q : Fin L := (b : Fin L)
+  have hn : q^(n+1)=0 := by
+    change (b:Fin L)^(n+1)=0
+    rw [← Semiring.natCast_pow]
+    apply Fin.ext
+    change L%L=0
+    exact Nat.mod_self L
+  have eq := equalEval L q hn
+  change ev q f (n+1)=ev q g (n+1) at eq
+  have e := ev_top q f g n lower
+  rw [eq] at e
+  have z : q^n*(D:Fin L)=0 := by rw [← e, AddCommGroup.sub_self]
+  have castZ : (((b^n:Nat):Int)*D : Int) = 0 := by
+    apply fin_cast_in_window (L := L)
+    · rw [Int.natAbs_mul, Int.natAbs_natCast]
+      change b^n * D.natAbs < b^(n+1)
+      rw [Nat.pow_succ]
+      exact Nat.mul_lt_mul_of_pos_left (by dsimp [b]; omega) hp
+    · rw [Ring.intCast_mul, Ring.intCast_natCast, Semiring.natCast_pow]
+      exact z
+  have nonzero : ((b^n : Nat) : Int) ≠ 0 := by omega
+  have eD : D=0 := (Int.mul_eq_zero.mp castZ).resolve_left nonzero
+  omega
+
+/-- A finite Euler product at a nilpotent base can be canceled even over a ring
+with zero divisors. -/
+theorem cancel_euler_square (q : R) (D N : Nat) (hn : q^(D+1)=0) (x y : R)
+    (h : (prod (minusP q) N)^2*x = (prod (minusP q) N)^2*y) : x=y := by
+  let inv := fun i : Nat => geometric (q^(i+1)) (D+1)
+  have hi (i : Nat) : minusP q i*inv i = 1 := by
+    change (1-q^(i+1))*geometric _ _ = 1
+    rw [geometric_clears]
+    have e : q^(i+1)=q*q^i := by rw [Semiring.pow_succ]; grind
+    rw [e, nil_multiple _ _ _ hn]; grind
+  have hprod := prod_cancel _ _ hi N
+  have hi2 : (prod (minusP q) N)^2 * (prod inv N)^2 = 1 := by
+    calc
+      _ = (prod (minusP q) N * prod inv N)^2 := by grind
+      _ = _ := by rw [hprod]; grind
+  exact (recover _ _ _ _ hi2 h).trans (recover _ _ _ _ hi2 rfl).symm
+
 /-- All integer coefficients of the literal corrected ordinary crank agree with
 the repository's Euler product once its cutoff covers the requested degree. -/
 theorem corrected_eq_crankEuler (n J : Nat) (hj : n ≤ J) :
     corrected n = QuantumRadial.crankEuler (-1:Int) (-1) J n := by
-  let f := corrected
-  let g := QuantumRadial.crankEuler (-1:Int) (-1) J
-  change f n = g n
   induction n using Nat.strongRecOn with
   | ind n ih =>
-    let D := f n-g n
-    let b := D.natAbs+2
-    let L := b^(n+1)
-    have hb : 0<b := by dsimp [b]; omega
-    have hp : 0<b^n := Nat.pow_pos hb
-    letI : NeZero L := ⟨Nat.ne_of_gt (Nat.pow_pos hb)⟩
-    let q : Fin L := (b : Fin L)
-    have hn : q^(n+1)=0 := by
-      change (b:Fin L)^(n+1)=0
-      rw [← Semiring.natCast_pow]
-      apply Fin.ext
-      change L%L=0
-      exact Nat.mod_self L
-    have eq := ev_repo_eq q n J hn hj
-    change ev q f (n+1)=ev q g (n+1) at eq
-    have e := ev_top q f g n (fun i hi => ih i hi (by omega))
-    rw [eq] at e
-    have z : q^n*(D:Fin L)=0 := by rw [← e, AddCommGroup.sub_self]
-    have castZ : (((b^n:Nat):Int)*D : Int) = 0 := by
-      apply fin_cast_in_window (L := L)
-      · rw [Int.natAbs_mul, Int.natAbs_natCast]
-        change b^n * D.natAbs < b^(n+1)
-        rw [Nat.pow_succ]
-        exact Nat.mul_lt_mul_of_pos_left (by dsimp [b]; omega) hp
-      · rw [Ring.intCast_mul, Ring.intCast_natCast, Semiring.natCast_pow]
-        exact z
-    have nonzero : ((b^n : Nat) : Int) ≠ 0 := by omega
-    have eD : D=0 := (Int.mul_eq_zero.mp castZ).resolve_left nonzero
-    omega
-
+    exact eq_at_of_nilpotent_eval _ _ n (fun i hi => ih i hi (by omega))
+      (fun _ _ q hq => ev_repo_eq q n J hq hj)
 
 /-- Same identity with the literal list sum and the signed singleton visible. -/
 theorem ordinary_parity_product (n J : Nat) (hj : n ≤ J) :
@@ -560,3 +582,7 @@ end KElimination.CrankParityProduct
 #print axioms KElimination.CrankParityProduct.corrected_eta_quotient
 #print axioms KElimination.CrankParityProduct.corrected_eq_crankEuler
 #print axioms KElimination.CrankParityProduct.ordinary_parity_product
+#print axioms KElimination.CrankParityProduct.ev_congr
+#print axioms KElimination.CrankParityProduct.nil_multiple
+#print axioms KElimination.CrankParityProduct.eq_at_of_nilpotent_eval
+#print axioms KElimination.CrankParityProduct.cancel_euler_square
