@@ -1,0 +1,32 @@
+Replay of the repository's own radial check (review item C17, test node T-FOR11)
+22 December 2026, Python 3.13.18, mpmath 1.3.0, run from the repository root at base commit b58dda7.
+The replay receipt was written outside the repository; its path is shortened to quantum-radial.replay.json below.
+
+$ python3 -I tools/check_quantum_radial.py --dps 340 --receipt quantum-radial.replay.json
+wall 9.953 s
+exit 0
+
+$ diff evidence/current/quantum-radial/numerical.json quantum-radial.replay.json
+9c9
+<   "python": "3.12.14",
+---
+>   "python": "3.13.18",
+diff exit 1
+
+The two receipts differ only in the recorded Python version. Both record the script sha256
+a1fc2cbd6cbb2883671ff56deee7bef40f7a3279bd6140546242c89061bb0eb0, which is the sha256 of tools/check_quantum_radial.py now.
+Receipt sha256: stored ed0d6a50af98c0862077ac335d12d2db62b5a9d04efd7640a2c18edbf012bd5c, replay b5ae46554a1d7b5b3b9539cbe7ddde3e5ae18b44235878828abed32ef52932fc.
+
+Inline check (python3 -I, mpmath at 60 digits): zeta = exp(2 pi i / 11); the order-11 case is read from the replay receipt
+(its "finite_endpoint" and "samples" entries), and (1 - zeta)^2 is computed directly.
+(1-zeta)^2 = -0.2670920526604759121943 -0.1716496395566767928036
+repo finite_endpoint = ['-0.2670920526604759121943', '-0.1716496395566767928036']
+|repo finite_endpoint - (1-zeta)^2| = 6.5617e-23
+199/200 distance_to_endpoint 0.070963406801 wrong_sign_distance 321.5497388649
+399/400 distance_to_endpoint 0.041607464333 wrong_sign_distance 6899.090803534
+799/800 distance_to_endpoint 0.022981383428 wrong_sign_distance 2244240.340812
+1599/1600 distance_to_endpoint 0.012173829861 wrong_sign_distance 167832367694.2
+
+The 6.5617e-23 is the rounding of the 22-digit decimal strings in the receipt, not a difference of values.
+The receipt's own stated scope: "Interior samples and exact-series tail estimates evaluated in multiprecision; no interval rounding
+certificate or numerical proof of the limit." The limit is Folsom-Ono-Rhoades Theorem 1.2; nothing here proves it.

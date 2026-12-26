@@ -137,6 +137,8 @@ Griffin, Ono and Rolen proved that Ramanujan’s examples satisfy his original d
 
 **Merged for the selected primary-power tower.** The topology, finite-stage discrete readout factorization and continuous character parameterization are complete for that family. Remaining: declare a directed sister-tray schedule, prove its exact finite-stage coverage and cofinality or characterize its obstruction. An infinite transform remains a distinct analytic obligation.
 
+**17 December 2026.** Directed schedules are declared, with exact coverage at each stage. Cofinality is proved for refined stars over the Safe Basis and for composite locks that contain the primary. The obstruction is characterized for fixed stars, for the primary alone and for locks coprime to a shared lane. The tower and character results extend to every cofinal schedule. Remaining: producer binding of star and lock readings, the rate of the radial limits and the infinite transform. [Review](2026-12-17-safe-basis-to-continuum.md)
+
 Define the inverse-limit topology and prove continuity of the cylinders. For a specified cofinal family, identify the Pontryagin dual with the direct limit of its finite character groups, or exhibit an admission obstruction. List the additional summability or measure hypotheses for an infinite transform. [Profinite construction and open obligations](2026-11-20-profinite-mock-theta-formalization.md)
 
 ### Test one proposed BPS coefficient identification

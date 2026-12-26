@@ -1,0 +1,51 @@
+import ScheduleTower
+#check KElimination.ProfiniteObservations.ScheduleTower.X
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.X
+#check KElimination.ProfiniteObservations.ScheduleTower.cofinal_stage
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.cofinal_stage
+#check KElimination.ProfiniteObservations.ScheduleTower.approx
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.approx
+#check KElimination.ProfiniteObservations.ScheduleTower.dense_int
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.dense_int
+#check KElimination.ProfiniteObservations.ScheduleTower.window
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.window
+#check KElimination.ProfiniteObservations.ScheduleTower.window_clopen
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.window_clopen
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_eq
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_eq
+#check KElimination.ProfiniteObservations.ScheduleTower.window_basis
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.window_basis
+#check KElimination.ProfiniteObservations.ScheduleTower.finite_readout
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.finite_readout
+#check KElimination.ProfiniteObservations.ScheduleTower.Full
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.Full
+#check KElimination.ProfiniteObservations.ScheduleTower.admitted
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.admitted
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_residue
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_residue
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_continuous
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_continuous
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_int
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_int
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_injective
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_injective
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_collision
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_collision
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_injective_iff
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_injective_iff
+#check KElimination.ProfiniteObservations.ScheduleTower.firstStage
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.firstStage
+#check KElimination.ProfiniteObservations.ScheduleTower.firstStage_spec
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.firstStage_spec
+#check KElimination.ProfiniteObservations.ScheduleTower.extend
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.extend
+#check KElimination.ProfiniteObservations.ScheduleTower.restrict_extend
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.restrict_extend
+#check KElimination.ProfiniteObservations.ScheduleTower.fullEquiv
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.fullEquiv
+#check KElimination.ProfiniteObservations.ScheduleTower.fullEquiv_apply
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.fullEquiv_apply
+#check KElimination.ProfiniteObservations.ScheduleTower.refinedStarFull
+#print axioms KElimination.ProfiniteObservations.ScheduleTower.refinedStarFull

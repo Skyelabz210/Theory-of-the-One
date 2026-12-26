@@ -1,0 +1,539 @@
+{
+ "script": "tools/check_compendium_cram_runs.py",
+ "source_sha256": "37249067209a8178cef2c0052ea1bd2e83f80deb4cb45c9a1e270a2fbd38b762",
+ "kernel_sha256": "7b4e6418fccc1c6f22b27fe600bc4b83d3a439a51c5bd36d48a126b84b2d1007",
+ "python": "3.13.18",
+ "command": "python3 -I tools/check_compendium_cram_runs.py --kernel <path> --kernel-sha256 <hex> --receipt <path>",
+ "controls": {
+  "T05": {
+   "admitted": false,
+   "message": "gate 4 (T05): sister 260 out of lock mod 130",
+   "label": "T05"
+  },
+  "T08b_overlapping_sister_left_behind": {
+   "admitted": false,
+   "message": "gate 4 (T05): sister 260 out of lock mod 130",
+   "label": "T05"
+  },
+  "T08b_coprime_tray_left_behind": {
+   "admitted": false,
+   "message": "gate 4 (T03f): defect D_23 != 0",
+   "label": "T03f"
+  },
+  "T08b_S6_stepped_alone": {
+   "admitted": false,
+   "message": "gate 4 (T05): sister 260 out of lock mod 130",
+   "label": "T05"
+  },
+  "T05_pairwise": {
+   "admitted": false,
+   "message": "gate 4 (T05): sisters 260 and 584 out of lock mod 4",
+   "label": "T05"
+  },
+  "O8_foreign_adjacent": {
+   "admitted": false,
+   "message": "gate 4 (O8): SameSource / event (Lane 1) binding failed",
+   "label": "O8"
+  },
+  "O8_isolated_foreign_tag": {
+   "admitted": false,
+   "message": "gate 4 (O8): SameSource / event (Lane 1) binding failed",
+   "label": "O8"
+  },
+  "O8_isolated_same_tag_control": {
+   "admitted": true,
+   "message": null,
+   "label": null
+  },
+  "O8_isolated_d1_sister_60061": {
+   "admitted": false,
+   "message": "gate 4 (O8): SameSource / event (Lane 1) binding failed",
+   "label": "O8"
+  },
+  "O8_isolated_d1_sister_same_tag_control": {
+   "admitted": true,
+   "message": null,
+   "label": null
+  }
+ },
+ "t03f_matrix": {
+  "states_each": 2062,
+  "table": {
+   "carried 23": {
+    "T03f": 2062
+   },
+   "carried 37": {
+    "T03f": 2062
+   },
+   "adjacent 30031": {
+    "T09": 2062
+   },
+   "sister 260 (d=130)": {
+    "T05": 2062
+   },
+   "sister 819 (d=273)": {
+    "T05": 2062
+   },
+   "extension lane 17": {
+    "T09": 2062
+   },
+   "S6 lane 7": {
+    "T05": 2062
+   },
+   "shell g (mod 30030)": {
+    "T05": 2062
+   }
+  }
+ },
+ "kernel_run_controls": {
+  "distinct_primary_tuples": 30030,
+  "T05_incompatible_pair": "REJECTED",
+  "T08b_single_tray_step": "REJECTED",
+  "O8_foreign_coprime_splice": "REJECTED",
+  "T03f_off_by_one_defect": "2062/2062 REJECTED",
+  "oracle_tested_targets": [
+   23,
+   37,
+   260,
+   11960
+  ],
+  "oracle_skipped_unreadable": [
+   89,
+   178
+  ]
+ },
+ "k_reads": [
+  "K_star (A=30031 c=1 e=+1; 30029 c=1 e=-1; 60061 c=2 e=+1; 60059 c=2 e=-1): 305792 reads",
+  "K_overlap (sisters [260, 365, 584, 819, 242, 11960, 36, 530, 60061], carried [23, 37], A_ADJ): 917376 reads",
+  "sheet11() (2730 x 11 foliation) at every state of [0,30030)",
+  "boundary_X (declared I/O boundary) at 50260 states of [0, 9,699,690)",
+  "K_star/K_overlap/transduce on 1154 authentic NEGATIVE readings (admit() bypassed)",
+  "tower: boundary_X at 307 states of [0, 813299027206495830) with tower_rungs=2"
+ ],
+ "transductions_sample": [
+  "transduce(242) at X=30031",
+  "transduce(34) at X=30031",
+  "transduce(34) at X=0",
+  "transduce(34) at X=30030",
+  "transduce(170) at X=30031",
+  "transduce(340) at X=30030",
+  "transduce(b) for every b in [2,1000] at 65 states each (sisters 260,365,584,819,242)",
+  "transduce(34), transduce(10) at 90093 states (K = 0..30030)",
+  "transduce(260), transduce(23) at X=11958",
+  "transduce(260), transduce(23) at X=11959",
+  "transduce(260), transduce(23) at X=11960"
+ ],
+ "ingests": 267338,
+ "nodes": 14,
+ "matching": 14,
+ "results": [
+  {
+   "id": "B01",
+   "claim": "four mandatory controls, message-checked: which gate fired for each control",
+   "matches": true,
+   "stated": {
+    "T05": "gate 4 (T05)",
+    "T08b": "lock check (contract text)",
+    "O8": "gate 4 (O8)",
+    "T03f": "gate 4 (T03f)"
+   },
+   "computed": {
+    "T05": "T05",
+    "T08b_kernel_variant": "T05",
+    "T08b_coprime_tray": "T03f",
+    "T08b_S6_alone": "T05",
+    "T05_pairwise": "T05",
+    "O8_foreign_adjacent": "O8",
+    "O8_isolated": "O8",
+    "O8_isolated_d1_sister": "O8",
+    "T03f_carried_23": "T03f",
+    "kernel_run_controls": {
+     "distinct_primary_tuples": 30030,
+     "T05_incompatible_pair": "REJECTED",
+     "T08b_single_tray_step": "REJECTED",
+     "O8_foreign_coprime_splice": "REJECTED",
+     "T03f_off_by_one_defect": "2062/2062 REJECTED",
+     "oracle_tested_targets": [
+      23,
+      37,
+      260,
+      11960
+     ],
+     "oracle_skipped_unreadable": [
+      89,
+      178
+     ]
+    }
+   },
+   "note": "T05, O8 and T03f fire their own labelled gates.  The kernel's T08b variant is rejected by the sister-lock gate, which carries the T05 label (the contract text for T08b is 'lock check must fail').  A coprime tray left behind is invisible to every lock and is caught by T03f, so a T08b mutant with its own label would need either a separate message or that coprime variant.  O8 isolated (arithmetically perfect reading, foreign tag) is refused by O8 alone and is admitted with the right tag"
+  },
+  {
+   "id": "B02",
+   "claim": "off-by-one (+1) matrix: every +1 mutant is refused, and the gate that refuses each kind (2,062 authentic states each)",
+   "matches": true,
+   "stated": "every off-by-one mutant refused",
+   "computed": {
+    "carried 23": {
+     "T03f": 2062
+    },
+    "carried 37": {
+     "T03f": 2062
+    },
+    "adjacent 30031": {
+     "T09": 2062
+    },
+    "sister 260 (d=130)": {
+     "T05": 2062
+    },
+    "sister 819 (d=273)": {
+     "T05": 2062
+    },
+    "extension lane 17": {
+     "T09": 2062
+    },
+    "S6 lane 7": {
+     "T05": 2062
+    },
+    "shell g (mod 30030)": {
+     "T05": 2062
+    }
+   },
+   "note": "adjacent-anchor and extension-lane mutants are caught by the T09 extension gate (when extension lanes are declared) before T03f can look; sisters and lanes by the T05 lock; carried registers only by T03f"
+  },
+  {
+   "id": "B03",
+   "claim": "kernel run_controls() replay equals the report of the first replay of the uploaded kernel",
+   "matches": true,
+   "stated": {
+    "distinct_primary_tuples": 30030,
+    "T05_incompatible_pair": "REJECTED",
+    "T08b_single_tray_step": "REJECTED",
+    "O8_foreign_coprime_splice": "REJECTED",
+    "T03f_off_by_one_defect": "2062/2062 REJECTED",
+    "oracle_tested_targets": [
+     23,
+     37,
+     260,
+     11960
+    ],
+    "oracle_skipped_unreadable": [
+     89,
+     178
+    ]
+   },
+   "computed": {
+    "distinct_primary_tuples": 30030,
+    "T05_incompatible_pair": "REJECTED",
+    "T08b_single_tray_step": "REJECTED",
+    "O8_foreign_coprime_splice": "REJECTED",
+    "T03f_off_by_one_defect": "2062/2062 REJECTED",
+    "oracle_tested_targets": [
+     23,
+     37,
+     260,
+     11960
+    ],
+    "oracle_skipped_unreadable": [
+     89,
+     178
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "B04",
+   "claim": "no stored K / epoch / rollover counter / scalar X in State",
+   "matches": true,
+   "stated": "K is derived at the read, never carried",
+   "computed": {
+    "State attributes": [
+     "adj",
+     "car",
+     "cfg",
+     "event",
+     "g",
+     "lanes",
+     "ledger",
+     "sis",
+     "source",
+     "tower_readings"
+    ],
+    "banned names present": []
+   },
+   "note": ""
+  },
+  {
+   "id": "B05",
+   "claim": "K reads against the integer oracle floor(X/M) mod a: star anchors A = cM + e (c=1,2; e=+-1) and overlapping/coprime sisters, X in [0,60060] plus a stride over the whole K window K <= 30030",
+   "matches": true,
+   "stated": "K = e*c*(r-s) mod A  and  K mod a = ((s-r)/d)*m^-1 mod a",
+   "computed": {
+    "states": 76448,
+    "star_reads": 305792,
+    "star_mismatches": 0,
+    "overlap_reads": 917376,
+    "overlap_mismatches": 0,
+    "first_mismatches": []
+   },
+   "note": "oracle-fidelity of the kernel's reads; K-Elimination itself is applied, not re-tested"
+  },
+  {
+   "id": "B06",
+   "claim": "Fifth Operator transduction examples: b=242 at X=30031 (h=11, sister 242); b=34 with sister A=60061 (h=17) at X=0, 30030, 30031; b=170, 340 at the same anchors",
+   "matches": true,
+   "stated": "output_b = ((r mod b) + (M mod b)(q mod b)) mod b = X mod b",
+   "computed": {
+    "result": "all equal X mod b",
+    "rows": {
+     "b=242 X=30031": {
+      "transduce": 23,
+      "X mod b": 23
+     },
+     "b=34 X=30031": {
+      "transduce": 9,
+      "X mod b": 9
+     },
+     "b=34 X=0": {
+      "transduce": 0,
+      "X mod b": 0
+     },
+     "b=34 X=30030": {
+      "transduce": 8,
+      "X mod b": 8
+     },
+     "b=170 X=30031": {
+      "transduce": 111,
+      "X mod b": 111
+     },
+     "b=340 X=30030": {
+      "transduce": 110,
+      "X mod b": 110
+     }
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "B07",
+   "claim": "readability: b readable iff h_b = b/gcd(M,b) divides R (sisters {260,365,584,819,242}); b in [2,1000]; kernel R vs the guide's R for the same schedule",
+   "matches": true,
+   "stated": "guide T07: R = 9,636 and b readable iff h_b | R",
+   "computed": {
+    "kernel_R": 289378716,
+    "guide_R_(without the adjacent anchor)": 9636,
+    "b_checked": 999,
+    "readable_by_kernel_R": 148,
+    "readable_by_guide_R": 132,
+    "states_per_b": 65,
+    "readable_flag_vs_transduction_mismatches": 0,
+    "b_readable_only_because_of_the_adjacent_anchor_30031(first 8)": [
+     59,
+     118,
+     177,
+     236,
+     295,
+     354,
+     413,
+     472
+    ],
+    "detail": {}
+   },
+   "note": "the kernel folds the adjacent anchor 30031 into R (and into transduce); the guide's 9,636 is the lcm of the five sisters alone.  Both criteria agree with what transduce() does"
+  },
+  {
+   "id": "B08",
+   "claim": "2730 x 11 sheet foliation k = 6(s - r0) mod 11 over all 30,030 states; the (r0 - s) sign form is right on 2,730",
+   "matches": true,
+   "stated": "k correct on 30,030/30,030; sign-flipped form right on 2,730, wrong on 27,300",
+   "computed": {
+    "states": 30030,
+    "sheet11_correct": 30030,
+    "sign_flipped_right": 2730,
+    "sign_flipped_wrong": 27300
+   },
+   "note": ""
+  },
+  {
+   "id": "B09",
+   "claim": "order-34 chain: sister A=60061=2M+1=17*3533; q17 = ((-2(s-r)) mod A) mod 17, phase34 = (r + 8*q17) mod 34 against X mod 34, and the kernel's transduce(34), over the whole K window K <= 30030 (non-negative)",
+   "matches": true,
+   "stated": "phase34 = X mod 34 (and the order-10 read h=1)",
+   "computed": {
+    "result": "no mismatch",
+    "states": 90093,
+    "formula_mismatches": 0,
+    "transduce34_mismatches": 0,
+    "transduce10_mismatches": 0
+   },
+   "note": "K mod 17 is carried by K mod A for every integer X (17 | A); the harness window is non-negative, see B11 for the signed domain"
+  },
+  {
+   "id": "B10",
+   "claim": "S8 = S6 + {17,19} (product 9,699,690): every integer of [0, 9,699,690) is admitted and read back exactly at the declared boundary (stride 193 plus both ends)",
+   "matches": true,
+   "stated": "boundary_X returns X on every admitted state",
+   "computed": {
+    "result": "no mismatch",
+    "states": 50260,
+    "boundary_X_mismatches": 0
+   },
+   "note": "strided sample, not the full 9,699,690 states"
+  },
+  {
+   "id": "B11",
+   "claim": "signed domain and window of admit(): authentic integers below 0 and at/above M*A_ADJ = 901,830,930",
+   "matches": true,
+   "stated": "contract 3: b readable for all signed sources; contract 4: beyond M*A bind the next tower rung",
+   "computed": {
+    "Dresden config (extension 17,19)": {
+     "-30030": "REJECTED gate 4 (T09): extension lane 17 fault detected (expected 13, got 9)",
+     "-5": "REJECTED gate 4 (T09): extension lane 17 fault detected (expected 16, got 12)",
+     "-1": "REJECTED gate 4 (T09): extension lane 17 fault detected (expected 3, got 16)",
+     "0": "admitted, boundary_X = 0",
+     "901830929": "admitted, boundary_X = 901830929",
+     "901830930": "REJECTED gate 4 (T09): extension lane 17 fault detected (expected 0, got 4)",
+     "901830931": "REJECTED gate 4 (T09): extension lane 17 fault detected (expected 1, got 5)"
+    },
+    "T07 sisters only (no extension)": {
+     "-30030": "REJECTED gate 4 (T03f): defect D_260 != 0",
+     "-5": "REJECTED gate 4 (T03f): defect D_260 != 0",
+     "-1": "REJECTED gate 4 (T03f): defect D_260 != 0",
+     "0": "admitted, boundary_X = 0",
+     "901830929": "admitted, boundary_X = 901830929",
+     "901830930": "REJECTED gate 4 (T03f): defect D_260 != 0",
+     "901830931": "REJECTED gate 4 (T03f): defect D_260 != 0"
+    },
+    "tower_rungs=1": {
+     "-5": "REJECTED gate 4 (T09): extension lane 17 fault detected",
+     "0": "admitted, boundary_X = 0",
+     "901830929": "admitted, boundary_X = 901830929",
+     "901830930": "REJECTED gate 4 (T09): extension lane 17 fault detected"
+    },
+    "tower_rungs=2": {
+     "-5": "REJECTED gate 4 (T09): extension lane 17 fault detected",
+     "0": "admitted, boundary_X = 0",
+     "901830930": "admitted, boundary_X = 901830930",
+     "901830931": "admitted, boundary_X = 901830931",
+     "800000000000000000": "admitted, boundary_X = 800000000000000000"
+    },
+    "reads on authentic negative readings (admit bypassed)": {
+     "states": 1154,
+     "mismatches_vs_floor_oracle": 0,
+     "admit_refuses_every_negative_integer_tried": true
+    }
+   },
+   "note": "OBSERVED: admit() refuses authentic negative integers (label shown per row) in every configuration tried, while the K reads and transductions on the same readings are exact against the floor-quotient oracle (last row).  The refusal is fail-closed.  It records that the v3.1 admission covers the non-negative window [0, M*A_ADJ), or [0, P_T*A_T) with tower rungs.  Test node T-SIGNED: admit a declared signed window using the centred K and compare detection over the same mutant matrix"
+  },
+  {
+   "id": "B12",
+   "claim": "tower path exercised (never reached by the kernel's own replay, which uses tower_rungs=0): rungs (P_t, A_t) = (30030, 30031), (901830930, 901830931); authentic states in [0, P_2) with tower_rungs=2 are admitted and read back; tower_rungs=1 refuses X >= P_1",
+   "matches": true,
+   "stated": "A_t = P_t + 1, P_{t+1} = P_t * A_t; window P_T*A_T",
+   "computed": {
+    "result": "authentic states admitted inside the window",
+    "rung_shape_ok": true,
+    "states": 307,
+    "mismatches": 0,
+    "tower_rungs=1 beyond window": [
+     [
+      901830929,
+      "admitted"
+     ],
+     [
+      901830930,
+      "gate 4 (T09): extension lane 17 fault detected"
+     ],
+     [
+      901843275,
+      "gate 4 (T09): extension lane 17 fault detected"
+     ]
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "B13",
+   "claim": "tower_rungs=2: +1 mutants on each reading and the gate that fires (600 authentic states each)",
+   "matches": true,
+   "stated": "every off-by-one mutant refused",
+   "computed": {
+    "rung 30031": {
+     "Tower": 600
+    },
+    "rung 901830931": {
+     "T09": 600
+    },
+    "adjacent 30031": {
+     "Tower": 600
+    },
+    "carried 23": {
+     "T03f": 600
+    },
+    "sister 819": {
+     "T05": 600
+    },
+    "extension lane 19": {
+     "T09": 600
+    }
+   },
+   "note": "structural observation, named once: with tower_rungs>0 admit() rebuilds the number-line value by an ascending chain cur_r += cur_p*k_t (State._tower_value) on every admission.  It is the digit-by-digit shape the rules say to avoid, and the AST gate cannot see it (it matches names only).  Test node T-TOWER: replace it by per-rung defect checks and compare detection over this mutant family"
+  },
+  {
+   "id": "B14",
+   "claim": "Dresden delta 11,959 -> 11,960 through the tray: lanes 2, 5, 13 and the carried rail 23 and sister 260 all close at 11,960",
+   "matches": true,
+   "stated": "11,960 = 46*260 = 2^3*5*13*23: lanes 2, 5, 13 read 0, carried 23 reads 0, transduce(260) goes 259 -> 0",
+   "computed": {
+    "result": "as stated",
+    "rows": {
+     "11958": {
+      "lanes_2_3_5_7_11_13": [
+       0,
+       0,
+       3,
+       2,
+       1,
+       11
+      ],
+      "carried_23": 21,
+      "transduce_260": 258,
+      "transduce_23": 21,
+      "X_mod_260": 258,
+      "X_mod_23": 21
+     },
+     "11959": {
+      "lanes_2_3_5_7_11_13": [
+       1,
+       1,
+       4,
+       3,
+       2,
+       12
+      ],
+      "carried_23": 22,
+      "transduce_260": 259,
+      "transduce_23": 22,
+      "X_mod_260": 259,
+      "X_mod_23": 22
+     },
+     "11960": {
+      "lanes_2_3_5_7_11_13": [
+       0,
+       2,
+       0,
+       4,
+       3,
+       0
+      ],
+      "carried_23": 0,
+      "transduce_260": 0,
+      "transduce_23": 0,
+      "X_mod_260": 0,
+      "X_mod_23": 0
+     }
+    }
+   },
+   "note": "only the compendium's written integers 11,958, 11,959, 11,960 are used; the 69-station table was not supplied, so station-level claims (148 shift, K_36 isolation, F74) were not run"
+  }
+ ]
+}

@@ -33,3 +33,7 @@ lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Topology.Instances.Nat \
 ```
 
 The published wider regression can be run separately from the root with `python3 tools/verify_profinite_mock_theta.py --lean lean`. That command regenerates its own existing receipt files in the checkout where it runs.
+
+## 17 December 2026 — later changes to the recorded sources
+
+This record keeps its 29 November date and scope. On 17 December, `sha256sum -c evidence/current/winding-engine/SHA256SUMS` reported 13 of 20 files OK and 7 changed. Each change comes from a later commit. `formal/universal/lakefile.toml`: 69cc919, 02f0e8a, af81176 and 002ccf7. `formal/universal/UniversalKElimination.lean`: 69cc919 and 02f0e8a. `formal/universal/check_proofs.py`: 69cc919, 02f0e8a, 029a3ce and 002ccf7. `tools/check_winding_engine.py`: 68f4c82. `adapters/MockThetaAnalytic/lakefile.toml`: 82be063, 2bac8cf and the sister-schedule commit. `adapters/MockThetaAnalytic/checks/PrimaryResidueAudit.lean` and `tools/verify_winding_engine.sh`: the sister-schedule commit. The same gate passed on the current tree with 457 core theorem declarations and ten module audits. That run is recorded in the [sister-schedule receipt](../sister-schedule/README.md).

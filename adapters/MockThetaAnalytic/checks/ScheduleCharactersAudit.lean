@@ -1,0 +1,75 @@
+import ScheduleCharacters
+#check KElimination.ProfiniteObservations.ScheduleCharacters.I
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.I
+#check KElimination.ProfiniteObservations.ScheduleCharacters.Q
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.Q
+#check KElimination.ProfiniteObservations.ScheduleCharacters.red
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.red
+#check KElimination.ProfiniteObservations.ScheduleCharacters.compatible
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.compatible
+#check KElimination.ProfiniteObservations.ScheduleCharacters.G
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.G
+#check KElimination.ProfiniteObservations.ScheduleCharacters.model
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.model
+#check KElimination.ProfiniteObservations.ScheduleCharacters.proj
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.proj
+#check KElimination.ProfiniteObservations.ScheduleCharacters.onto
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.onto
+#check KElimination.ProfiniteObservations.ScheduleCharacters.continuous_proj
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.continuous_proj
+#check KElimination.ProfiniteObservations.ScheduleCharacters.kernel_basis
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.kernel_basis
+#check KElimination.ProfiniteObservations.ScheduleCharacters.factor
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.factor
+#check KElimination.ProfiniteObservations.ScheduleCharacters.common
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.common
+#check KElimination.ProfiniteObservations.ScheduleCharacters.dual
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.dual
+#check KElimination.ProfiniteObservations.ScheduleCharacters.hom
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.hom
+#check KElimination.ProfiniteObservations.ScheduleCharacters.pull
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.pull
+#check KElimination.ProfiniteObservations.ScheduleCharacters.realize
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.realize
+#check KElimination.ProfiniteObservations.ScheduleCharacters.exhaustive
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.exhaustive
+#check KElimination.ProfiniteObservations.ScheduleCharacters.pull_eq
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.pull_eq
+#check KElimination.ProfiniteObservations.ScheduleCharacters.discrete_dual
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.discrete_dual
+#check KElimination.ProfiniteObservations.ScheduleCharacters.transition
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.transition
+#check KElimination.ProfiniteObservations.ScheduleCharacters.generator
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.generator
+#check KElimination.ProfiniteObservations.ScheduleCharacters.generator_proj
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.generator_proj
+#check KElimination.ProfiniteObservations.ScheduleCharacters.evaluate
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.evaluate
+#check KElimination.ProfiniteObservations.ScheduleCharacters.label
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.label
+#check KElimination.ProfiniteObservations.ScheduleCharacters.injective
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.injective
+#check KElimination.ProfiniteObservations.ScheduleCharacters.image
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.image
+#check KElimination.ProfiniteObservations.ScheduleCharacters.torsion
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.torsion
+#check KElimination.ProfiniteObservations.ScheduleCharacters.mem_torsion
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.mem_torsion
+#check KElimination.ProfiniteObservations.ScheduleCharacters.parameter
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.parameter
+#check KElimination.ProfiniteObservations.ScheduleCharacters.parameter_apply
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.parameter_apply
+#check KElimination.ProfiniteObservations.ScheduleCharacters.mem_torsion_of_cofinal
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.mem_torsion_of_cofinal
+#check KElimination.ProfiniteObservations.ScheduleCharacters.cofinal_iff_torsion
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.cofinal_iff_torsion
+#check KElimination.ProfiniteObservations.ScheduleCharacters.order_thirty_four
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.order_thirty_four
+#check KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase
+#check KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase_apply
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase_apply
+#check KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase_parameter
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase_parameter
+#check KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase_eq_iff
+#print axioms KElimination.ProfiniteObservations.ScheduleCharacters.stagePhase_eq_iff

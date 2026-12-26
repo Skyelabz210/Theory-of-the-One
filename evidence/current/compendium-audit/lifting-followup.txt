@@ -1,0 +1,34 @@
+A1 self-gate on this file: PASS
+source sha256: f336aef0dadc414c552e179901970af669ad14bd606b060564e9d6767cd87c9f
+python: 3.13.18
+scan source sha256 verified: 65ca690dff7db18556ad7942b821a13010caf72b8de17cdc7bc3f493a6a225a2
+table sha256: 5ce298adca6cf64cfb971a24e60798dc10b8590f309c31b8bed332b58278a2a3  equals the scan's table: True
+== FU1 closest calls of the core row (classes with the largest first failure n*)
+  M=  65 l=13 max n*=1 classes=[28, 62] (count 2); D mod l=[2, 10]; 24D=1 mod l for []
+  M=  91 l=13 max n*=1 classes=[28, 62, 84] (count 3); D mod l=[2, 6, 10]; 24D=1 mod l for [84]
+  M= 143 l=13 max n*=2 classes=[84, 94] (count 2); D mod l=[3, 6]; 24D=1 mod l for [84]
+  M=  85 l=17 max n*=1 classes=[54, 60] (count 2); D mod l=[3, 9]; 24D=1 mod l for []
+  M= 119 l=17 max n*=1 classes=[54, 60, 94] (count 3); D mod l=[3, 9]; 24D=1 mod l for []
+  M= 187 l=17 max n*=2 classes=[137] (count 1); D mod l=[1]; 24D=1 mod l for []
+  M=  95 l=19 max n*=1 classes=[20, 47, 59] (count 3); D mod l=[1, 2, 9]; 24D=1 mod l for []
+  M= 133 l=19 max n*=1 classes=[20, 47, 59] (count 3); D mod l=[1, 2, 9]; 24D=1 mod l for []
+  M= 209 l=19 max n*=1 classes=[20, 47, 59, 155, 167, 201, 204] (count 7); D mod l=[1, 2, 3, 9, 11, 14, 15]; 24D=1 mod l for []
+  M= 115 l=23 max n*=2 classes=[86] (count 1); D mod l=[17]; 24D=1 mod l for []
+  M= 161 l=23 max n*=1 classes=[32, 33, 52, 73, 75, 86, 109] (count 7); D mod l=[4, 6, 9, 10, 17]; 24D=1 mod l for []
+  M= 253 l=23 max n*=1 classes=[32, 33, 52, 73, 75, 86, 109, 182] ... (count 12); D mod l=[4, 6, 8, 9, 10, 16, 17, 21]; 24D=1 mod l for []
+  expectation: D = 94 among the n* = 2 classes at M = 143: True
+== FU2 classes mod 17303 found at l = 13 (N = 17)
+  N=17; classes found: 30; with 121 | 24 D - 1: 30 (of the 143 classes mod 17303 with 121 | 24 D - 1)
+  q = (24 D - 1) / 121: residues mod 11 [1, 3, 4, 5, 9], mod 13 [2, 5, 6, 7, 8, 11]
+  expectation: 121 | 24 D - 1 for every class found: True
+== FU3 zeros of p(143 m + 94) modulo 13, m < 1700, against the sub-progressions m = m0 (mod 121)
+  classes among the FU2 classes with D = 94 (mod 143): 5; m0 = [1, 34, 56, 67, 78]
+  |Z| = 206; |S| = 71; S contained in Z: True; |Z - S| = 135; expected by independent residues for the 1629 other m: 1629/13 (truncated to two places: 125.30)
+== FU4 the classes found at M = 14375, l = 23 (N = 20)
+  N=20; classes: [3474, 6349, 9224, 12099]; gaps: [2875, 2875, 2875]; 14375 / 5 = 2875
+  n = 0 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None
+  n = 1 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None
+  n = 2 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None
+  n = 3 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None
+  n = 4 (mod 5): 20 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): 4
+receipt written: evidence/current/compendium-audit/lifting-followup.json
