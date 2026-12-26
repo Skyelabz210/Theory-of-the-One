@@ -56,3 +56,16 @@ Full write-up, scripts and exact outputs: `order7-split-primes/RESULT.md`. Summa
   sparseness is because its off-locus failures are confined to N with a second split prime factor, which is rare.
 - The workflow's broad-scan, decomposition-narrative and adversarial-verify agents did not complete (usage limit);
   that work is still open.
+
+## R-7 R-1, R-5 and R-6 run through CRAM (26 Dec 2026; cram-order57/REPORT.md)
+Full record, scripts, kernel copy and exact outputs: `cram-order57/`. Signed v3.2 kernel plus a tray engine holding the
+same formulas; Safe Basis intact; every coefficient ingested once; remainders formed lanewise and admitted; K read lazily.
+- Parity law: 1,512 / 1,512 on G0, G1, G2, lane 2 of every coefficient, trays and kernel; with one 22*l sister per split
+  prime l < 400 the lanes alone pick out the 1,512 squares.
+- Lattice formula: 7.2M lattice points summed lanewise, 4,000,001 addresses per series, 0 mismatches on every modulus.
+- l = 53 cell and decomposition: 1,424 / 1,424, both parts, trays and kernel. n = 153 is the first unbalanced conjugate
+  pair; the adjacent pairs are the lattice step 68 + 74 sqrt7.
+- Square-locus law: 108 cells, 1,085 points, 0 violations, multiplier read lanewise; mu_l = (l/7) + 2 kappa(pi^2),
+  kappa = weight of the cone translate of pi^2, 108 / 108 cells (|mu_l| = 3 at 31, 167, 283, 317).
+- R-1 and R-5: 1,401 / 1,401 cells equal r4ext12.json; present-prime closure A 80, G 36 cells.
+- Fifth order: the square-locus law transposed holds at every absent prime l < 400 for A (34) and B (34); C 18 of 45, open.
