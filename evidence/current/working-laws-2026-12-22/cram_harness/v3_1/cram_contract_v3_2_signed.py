@@ -75,7 +75,7 @@ def check_static_compliance(source_code):
         # [patch] the same names as a def, an attribute or an import alias
         for nm in ((node.name,) if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else
                    (node.attr,) if isinstance(node, ast.Attribute) else
-                   tuple(al.asname or al.name for al in node.names) if isinstance(node, (ast.Import, ast.ImportFrom)) else ()):
+                   tuple(n for al in node.names for n in (al.name, al.asname) if n) if isinstance(node, (ast.Import, ast.ImportFrom)) else ()):
             if nm.lower().split(".")[-1] in banned_names:
                 raise ContractViolation(f"static gate: banned identifier {nm!r} detected")
         # [patch] true division makes a float with no float literal (A1)
@@ -517,7 +517,12 @@ class State:
     def K_overlap(self, a_mod):
         if a_mod == A_ADJ:
             return self.K_star(self.adj, 1, 1), A_ADJ
-        s = self.sis[a_mod] if a_mod in self.sis else self.car[a_mod]
+        if a_mod in self.sis:
+            s = self.sis[a_mod]
+        elif a_mod in self.car:
+            s = self.car[a_mod]
+        else:
+            s = self.tower_readings[a_mod]  # [patch] tower rungs feed transduction, matching Config.R
         d = gcd(M, a_mod)
         a = a_mod // d
         if a == 1:
@@ -533,6 +538,7 @@ class State:
             return self.g.val % b
 
         all_mods = list(self.sis) + list(self.car) + [A_ADJ]
+        all_mods += [a_t for _, a_t in self.cfg.tower if a_t not in all_mods]  # [patch]
         for a_mod in all_mods:
             q, a = self.K_overlap(a_mod)
             if a % h == 0:
@@ -562,6 +568,7 @@ class State:
     def boundary_X(self):
         self.ledger.record("Materialization", "boundary_X")
         if self.cfg.signed:
+            self.admit()  # [patch] fail closed on a state changed after ingest
             return self._window_rep()
         if self.cfg.tower:
             return self._tower_value()

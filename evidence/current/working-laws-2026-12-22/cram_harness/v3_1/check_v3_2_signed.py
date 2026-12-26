@@ -61,3 +61,29 @@ for code, (a, b) in probes.items():
 for f in ("cram_contract_v3_2.py", "cram_contract_v3_2_signed.py", "check_v3_2_signed.py"):
     S.check_static_compliance(open(f).read())
 print("3. patched gate passes v3.2, the patched kernel and this check file")
+
+# 4. review fixes (PR 20): aliased imports, tower rungs in transduction, boundary fails closed
+for code in ("from helper import garner as g", "import mixed_radix as mr"):
+    try:
+        S.check_static_compliance(code); r = "admitted"
+    except S.ContractViolation:
+        r = "rejected"
+    print(f"4a. {code!r:34s} patched {r}")
+cfg = S.Config(sisters=SIS, carried=CAR, extension=EXT, tower_rungs=2, signed=True)
+a2 = cfg.tower[1][1]
+ok = n = 0
+for X in list(range(-4000, 4000, 7)) + [10 ** 17 + 12345, -(10 ** 17) - 99]:
+    st = S.State.ingest(cfg, X, "c", 0); n += 1
+    ok += (st.transduce(a2) == X % a2)
+try:
+    V.State.ingest(V.Config(sisters=SIS, carried=CAR, extension=EXT, tower_rungs=2), 5, "c", 0).transduce(a2); r = "reads it"
+except V.ContractViolation:
+    r = "refuses it"
+print(f"4b. tower rung {a2} is readable in Config.R; v3.2 {r}; patched transduce == X mod a2: {ok}/{n}")
+st = S.State.ingest(S.Config(sisters=SIS, carried=CAR, extension=EXT, signed=True), -12345, "c", 0)
+st.adj = S.Reading(S.A_ADJ, st.adj.val + 1, "c", 0)
+try:
+    st.boundary_X(); r = "returned a value"
+except S.ContractViolation as e:
+    r = "refused (" + str(e).split(":")[0] + ")"
+print(f"4c. signed boundary_X on a state changed after ingest: {r}")
