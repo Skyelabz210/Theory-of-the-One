@@ -45,3 +45,14 @@ Best over Y in family, t in {0,1}, s = +-1; loci l | N_Y(n+t), l | n, l | (n+t);
 - G: lead. G0->G1 at l = 53 (s = -1, t = 1): clean off l | N_Y to n = 153 (about l^2/18.4), off l | n to n = 54.
   G2->G0 l = 53: 44; G2->G1 l = 19: 23 (l | N). 2 of 105 cells reach l terms. No clock law across primes.
 - Next: on-locus values at G0->G1 l = 53 against a weight-1 theta of discriminant 28 (the R-4 analogue); 10M+ window for l = 179 (B).
+
+## R-6 The l = 53 lead, decomposed exactly (26 Dec 2026; order7-split-primes/RESULT.md)
+Full write-up, scripts and exact outputs: `order7-split-primes/RESULT.md`. Summary:
+- Found and verified (0 mismatches, 4M window) an exact double-sum / Z[sqrt(7)] lattice-point formula for all three
+  seventh-order series; 53 = pi*pibar splits in that ring, and D(n) at l = 53 is exactly the sum over representations
+  of 53^2 N not divisible by 53 (0 mismatches, all 1424 terms).
+- l = 53 is the sparsest split-prime cell found of 36 checked (l < 400), not a generic one: new square-locus law
+  a_X(l^2 N) = mu_l P(X,Y) a_Y(N) holds exactly (0 violations) wherever N carries no second split prime; l = 53's
+  sparseness is because its off-locus failures are confined to N with a second split prime factor, which is rare.
+- The workflow's broad-scan, decomposition-narrative and adversarial-verify agents did not complete (usage limit);
+  that work is still open.
