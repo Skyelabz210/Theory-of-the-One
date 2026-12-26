@@ -1,0 +1,493 @@
+[
+ {
+  "id": "P32-R01",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "242",
+  "where": "eq (1) (Landau)",
+  "statement_as_written": "pi_nu(x) ~ x (log log x)^(nu-1) / ((nu-1)! log x) as x -> infinity, for every fixed nu; the results are substantially the same whether multiple factors are counted multiply or not",
+  "transcription_note": "display (1) lost in OCR; restored from the text ('Landau's result') and the series (3)",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "exact pi_nu(10^6) for both countings and the normalised ratio bracketed",
+  "reason_if_not_full": "limit for fixed nu; data only",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r01",
+   "sequence": "P32-R01_distinct, P32-R01_mult"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (Landau's relation is asymptotic for fixed nu): exact pi_nu(10^6), both countings, with outward brackets of the normalised ratio",
+   "detail": {
+    "distinct": {
+     "pi_nu(10^6)": {
+      "0": 1,
+      "1": 78734,
+      "2": 288726,
+      "3": 379720,
+      "4": 208034,
+      "5": 42492,
+      "6": 2285,
+      "7": 8
+     },
+     "pi_nu x (nu-1)! log x / (x (loglog x)^(nu-1)), nu=1..6": {
+      "1": "1087/1000..1088/1000",
+      "2": "1519/1000..1520/1000",
+      "3": "1521/1000..1522/1000",
+      "4": "952/1000..953/1000",
+      "5": "296/1000..297/1000",
+      "6": "30/1000..31/1000"
+     }
+    },
+    "with multiplicity": {
+     "pi_nu(10^6)": {
+      "0": 1,
+      "1": 78498,
+      "2": 210035,
+      "3": 250853,
+      "4": 198062,
+      "5": 124465,
+      "6": 68963,
+      "7": 35585,
+      "8": 17572,
+      "9": 8491,
+      "10": 4016,
+      "11": 1878,
+      "12": 865,
+      "13": 400,
+      "14": 179,
+      "15": 79,
+      "16": 35,
+      "17": 14,
+      "18": 7,
+      "19": 2
+     },
+     "pi_nu x (nu-1)! log x / (x (loglog x)^(nu-1)), nu=1..6": {
+      "1": "1084/1000..1085/1000",
+      "2": "1105/1000..1106/1000",
+      "3": "1005/1000..1006/1000",
+      "4": "906/1000..907/1000",
+      "5": "868/1000..869/1000",
+      "6": "915/1000..916/1000"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "P32-R02",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "242",
+  "where": "eq (2)",
+  "statement_as_written": "[x] = pi_1(x) + pi_2(x) + pi_3(x) + ...",
+  "transcription_note": "the term counting n = 1 (no prime factor) is implicit; checked with pi_0(x) = 1 included",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact partition of 1..x by the number of prime factors, both countings, x = 10..10^6",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r02",
+   "sequence": "P32-R02_sum_omega"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(2): [x] = pi_0(x) + pi_1(x) + pi_2(x) + ... (pi_0 counting n = 1), both countings, x = 10..10^6",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P32-R03",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "242",
+  "where": "eq (3)",
+  "statement_as_written": "x = (x/log x){1 + log log x + (log log x)^2/2! + ...}",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "the exponential series e^(log log x) = log x; no integer content beyond the coefficients 1/nu!",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P32-R04",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "242",
+  "where": "after (3)",
+  "statement_as_written": "the first series is finite, for it is obvious that pi_nu(x) = 0 if nu > (log x)/(log 2)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "2^Omega(n) <= n for n <= 10^6 (equality only at powers of 2)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "pi_nu(x) = 0 if nu > log x/log 2, i.e. 2^Omega(n) <= n (equality only for powers of 2), n <= 10^6",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P32-R05",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "242",
+  "where": "after (3)",
+  "statement_as_written": "the greatest term of the series (3) occurs when nu is about log log x",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "argmax of L^nu/nu! is [L] (ties at L-1, L for integral L), exact over a rational grid of L",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "the greatest term L^nu/nu! of the series (3) (L = log log x) is at nu = [L] (two equal greatest terms nu = L-1, L when L is an integer); exact for 1596 rational L",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P32-R06",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "242",
+  "where": "eq (4)",
+  "statement_as_written": "if we consider the block of terms for which log log x - phi(x) sqrt(log log x) < nu < log log x + phi(x) sqrt(log log x), phi -> infinity, these terms contribute almost all the sum of the series (3)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Poisson second-moment identity sum (nu-L)^2 L^nu/nu! = L e^L, exact coefficientwise; it bounds the outside of the block by e^L/phi^2",
+  "reason_if_not_full": "a limit statement; the identity is its exact core",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "power-series identity exact for all coefficients L^m, m < 80",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P32-R07",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "243",
+  "where": "Theorem 1",
+  "statement_as_written": "almost all numbers n less than x are formed of more than log log x - phi(x) sqrt(log log x) and less than log log x + phi(x) sqrt(log log x) prime factors, in whichever manner the factors are counted",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact counts of n <= x inside the window for x = 10^3..10^6, phi = 1, 2, 3, both countings; log log x bracketed exactly",
+  "reason_if_not_full": "'almost all' is a limit statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r07",
+   "sequence": "P32-R07_omega, P32-R07_Omega"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (Theorem 1 is a limit statement): exact counts of n <= x with |nu(n) - log log x| < phi sqrt(log log x), log log x bracketed exactly",
+   "detail": [
+    {
+     "counting": "distinct",
+     "phi": 1,
+     "fraction of n <= x inside the window, x = 10^3..10^6": [
+      "976/1000",
+      "9072/10000",
+      "98158/100000",
+      "876480/1000000"
+     ]
+    },
+    {
+     "counting": "distinct",
+     "phi": 2,
+     "fraction of n <= x inside the window, x = 10^3..10^6": [
+      "1000/1000",
+      "10000/10000",
+      "99975/100000",
+      "997707/1000000"
+     ]
+    },
+    {
+     "counting": "distinct",
+     "phi": 3,
+     "fraction of n <= x inside the window, x = 10^3..10^6": [
+      "1000/1000",
+      "10000/10000",
+      "100000/100000",
+      "1000000/1000000"
+     ]
+    },
+    {
+     "counting": "with multiplicity",
+     "phi": 1,
+     "fraction of n <= x inside the window, x = 10^3..10^6": [
+      "714/1000",
+      "6423/10000",
+      "77270/100000",
+      "658950/1000000"
+     ]
+    },
+    {
+     "counting": "with multiplicity",
+     "phi": 2,
+     "fraction of n <= x inside the window, x = 10^3..10^6": [
+      "864/1000",
+      "9099/10000",
+      "88456/100000",
+      "861914/1000000"
+     ]
+    },
+    {
+     "counting": "with multiplicity",
+     "phi": 3,
+     "fraction of n <= x inside the window, x = 10^3..10^6": [
+      "977/1000",
+      "9584/10000",
+      "97362/100000",
+      "966462/1000000"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P32-R08",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "243",
+  "where": "Theorem 2",
+  "statement_as_written": "almost all numbers n are formed of more than log log n - phi(n) sqrt(log log n) and less than log log n + phi(n) sqrt(log log n) prime factors",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact count for n <= 10^5 with the per-n window (n-range of each nu found by bisection on certified predicates)",
+  "reason_if_not_full": "limit statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (Theorem 2 is a limit statement): exact count of n with |nu(n) - loglog n| < phi sqrt(loglog n), the n-range for each nu located by bisection on certified predicates",
+   "detail": [
+    {
+     "counting": "distinct",
+     "phi": 1,
+     "inside, 3 <= n <= 10^5": "83296/99998",
+     "n-interval for each nu": {
+      "0": [
+       3,
+       15
+      ],
+      "1": [
+       5,
+       100000
+      ],
+      "2": [
+       16,
+       100000
+      ],
+      "3": [
+       235,
+       100000
+      ],
+      "4": [
+       94395,
+       100000
+      ]
+     }
+    },
+    {
+     "counting": "distinct",
+     "phi": 2,
+     "inside, 3 <= n <= 10^5": "99970/99998",
+     "n-interval for each nu": {
+      "0": [
+       3,
+       100000
+      ],
+      "1": [
+       4,
+       100000
+      ],
+      "2": [
+       6,
+       100000
+      ],
+      "3": [
+       16,
+       100000
+      ],
+      "4": [
+       101,
+       100000
+      ],
+      "5": [
+       3550,
+       100000
+      ]
+     }
+    },
+    {
+     "counting": "with multiplicity",
+     "phi": 1,
+     "inside, 3 <= n <= 10^5": "59571/99998",
+     "n-interval for each nu": {
+      "0": [
+       3,
+       15
+      ],
+      "1": [
+       5,
+       100000
+      ],
+      "2": [
+       16,
+       100000
+      ],
+      "3": [
+       235,
+       100000
+      ],
+      "4": [
+       94395,
+       100000
+      ]
+     }
+    },
+    {
+     "counting": "with multiplicity",
+     "phi": 2,
+     "inside, 3 <= n <= 10^5": "88132/99998",
+     "n-interval for each nu": {
+      "0": [
+       3,
+       100000
+      ],
+      "1": [
+       4,
+       100000
+      ],
+      "2": [
+       6,
+       100000
+      ],
+      "3": [
+       16,
+       100000
+      ],
+      "4": [
+       101,
+       100000
+      ],
+      "5": [
+       3550,
+       100000
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "P32-R09",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "243",
+  "where": "text after Theorem 2",
+  "statement_as_written": "the only serious difficulty lies in replacing Landau's asymptotic relations (1) by inequalities valid for all values of nu and x",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "a remark about the proof; the inequalities themselves are Lemmas A-C of P35",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P32-R10",
+  "paper": "P32",
+  "paper_title": "Proof that almost all numbers n are composed of about log log n prime factors",
+  "joint_with_hardy": true,
+  "page_1927": "242",
+  "where": "introduction",
+  "statement_as_written": "1200 = 2^4 . 3 . 5^2 would generally be said to be a round number",
+  "transcription_note": "exponent read from '2 J . 3 . o 2'",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact factorisation and omega/Omega of 1200",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P32.py",
+   "check": "r10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1200 = 2^4 . 3 . 5^2 exactly; omega = 3, Omega = 7",
+   "detail": {}
+  }
+ }
+]

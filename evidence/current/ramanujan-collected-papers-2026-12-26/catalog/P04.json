@@ -1,0 +1,340 @@
+[
+ {
+  "id": "P04-R01",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "20",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "Let a_2, a_3, a_5, a_7, ... denote numbers less than unity, the subscripts being the primes. Then 1/((1 - a_2)(1 - a_3)(1 - a_5)...) = 1 + a_2 + a_3 + a_2.a_2 + a_5 + a_2.a_3 + a_7 + a_2.a_2.a_2 + a_3.a_3 + ..., the terms being so arranged that the products of the subscripts are the natural numbers 2, 3, 4, 5, 6, 7, 8, 9, ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Dirichlet coefficients of the formal Euler product, every m <= 20000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Dirichlet coefficients m = 1..20000",
+   "detail": "1/((1-a_2)(1-a_3)(1-a_5)...) = 1 + a_2 + a_3 + a_2a_2 + a_5 + a_2a_3 + a_7 + ...: every natural number once"
+  }
+ },
+ {
+  "id": "P04-R02",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "20",
+  "where": "section 2, eq (2)",
+  "statement_as_written": "1/((1 + a_2)(1 + a_3)(1 + a_5)...) = 1 - a_2 - a_3 + a_2.a_2 - a_5 + a_2.a_3 - a_7 - a_2.a_2.a_2 + a_3.a_3 + ..., where the sign is negative whenever a term contains an odd number of prime subscripts.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Dirichlet coefficients of the formal Euler product, every m <= 20000. (Liouville's lambda).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R02",
+   "sequence": "P04-R02_liouville_lambda(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m = 1..20000",
+   "detail": "1/((1+a_2)(1+a_3)...) = 1 - a_2 - a_3 + a_2a_2 - a_5 + ...: sign (-1)^(number of prime factors)"
+  }
+ },
+ {
+  "id": "P04-R03",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "20",
+  "where": "section 3, eq (3)",
+  "statement_as_written": "Put a_2 = 1/2^n, a_3 = 1/3^n, ... in (1): 1/((1 - 2^-n)(1 - 3^-n)(1 - 5^-n)...) = S_n, where S_n denotes 1/1^n + 1/2^n + 1/3^n + ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Dirichlet coefficients of the formal Euler product, every m <= 20000. Plus certified n = 2: pi^2/6 within [partial product, partial product x 2001/2000] (primes <= 2000).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients (as R01) + certified n = 2 with primes <= 2000",
+   "detail": "prod 1/(1-p^-n) = S_n: S_2 = pi^2/6 lies in [partial product, partial product * 2001/2000]"
+  }
+ },
+ {
+  "id": "P04-R04",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "20",
+  "where": "section 3, eq (4)",
+  "statement_as_written": "Changing n into 2n in (3) and dividing by the original: (1 + 2^-n)(1 + 3^-n)(1 + 5^-n)... = S_n/S_2n.",
+  "transcription_note": "Display garbled; read as the quotient of (3) at 2n and n.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Dirichlet convolution: lambda = (indicator of squares) * mu, m <= 20000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m = 1..20000",
+   "detail": "prod 1/(1+p^-n) = S_{2n}/S_n: Liouville = (squares) * Moebius as Dirichlet series"
+  }
+ },
+ {
+  "id": "P04-R05",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "20",
+  "where": "section 3, example (5)",
+  "statement_as_written": "(i) (1 + 1/2^2)(1 + 1/3^2)(1 + 1/5^2)... = 15/pi^2, since S_2 = pi^2/6, S_4 = pi^4/90, S_8 = pi^8/9450.",
+  "transcription_note": "Exponents garbled; read as squares (value 15/pi^2 = S_2/S_4); confirmed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact rational core (1/6)/(1/90) = 15; certified product enclosure with tail factor (P+1)/P vs Machin pi.",
+  "reason_if_not_full": "pi^2",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified, primes <= 3000",
+   "detail": {
+    "(1+1/2^2)(1+1/3^2)(1+1/5^2)... = 15/pi^2": true,
+    "product": "[1.519761..., 1.520268...]",
+    "15/pi^2": "[1.519817..., 1.519817...]"
+   }
+  }
+ },
+ {
+  "id": "P04-R06",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "20",
+  "where": "section 3, example (6)",
+  "statement_as_written": "(ii) (1 + 1/2^4)(1 + 1/3^4)(1 + 1/5^4)... = 105/pi^4.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact rational core (1/90)/(1/9450) = 105; certified enclosure.",
+  "reason_if_not_full": "pi^4",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "(1+1/2^4)(1+1/3^4)... = 105/pi^4 (S_8 = pi^8/9450)": true,
+    "product": "[1.0779281367..., 1.0782874461...]",
+    "105/pi^4": "[1.0779281367..., 1.0779281367...]"
+   }
+  }
+ },
+ {
+  "id": "P04-R07",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "20",
+  "where": "section 4",
+  "statement_as_written": "Subtract (2) from (1) and put a_2 = 2^-n, ...; then 1/2^n + 1/3^n + 1/5^n + 1/7^n + 1/8^n + 1/11^n + 1/12^n + ... = (S_n^2 - S_2n)/(2 S_n), where 2, 3, 5, 7, 8, ... contain an odd number of prime divisors.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "coefficients: indicator(odd number of prime factors) = (1 - lambda)/2, m <= 20000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R07",
+   "sequence": "P04-R07_odd_number_of_prime_divisors_indicator(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m = 1..20000",
+   "detail": "sum over numbers with an odd number of prime divisors = (S_n^2 - S_2n)/(2 S_n)"
+  }
+ },
+ {
+  "id": "P04-R08",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "21",
+  "where": "section 4, examples (7), (8)",
+  "statement_as_written": "(i) 1/2^2 + 1/3^2 + 1/5^2 + 1/7^2 + 1/8^2 + ... = pi^2/20; (ii) 1/2^4 + 1/3^4 + 1/5^4 + 1/7^4 + 1/8^4 + ... = pi^4/1260.",
+  "transcription_note": "Right sides lost in the OCR; computed from the formula of section 4 and confirmed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified partial sums with tail bound 1/((s-1)N^{s-1}) vs Machin pi.",
+  "reason_if_not_full": "pi",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified partial sums + tail",
+   "detail": {
+    "1/2^2 + 1/3^2 + 1/5^2 + 1/7^2 + 1/8^2 + ... = pi^2/20": true,
+    "sum": "[0.493313..., 0.493646...]",
+    "pi^2/20": "[0.493480..., 0.493480...]",
+    "1/2^4 + 1/3^4 + ... = pi^4/1260": true,
+    "sum4": "[0.0773088023..., 0.0773088024...]",
+    "pi^4/1260": "[0.0773088024..., 0.0773088024...]"
+   }
+  }
+ },
+ {
+  "id": "P04-R09",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "21",
+  "where": "section 5, eqs (9), (10)",
+  "statement_as_written": "(1 + a_2)(1 + a_3)(1 + a_5)... = 1 + a_2 + a_3 + a_5 + a_2.a_3 + a_7 + ..., the products of subscripts being the numbers containing dissimilar prime divisors; (1 - a_2)(1 - a_3)... = 1 - a_2 - a_3 - a_5 + a_2.a_3 - a_7 - ..., negative whenever the number of factors is odd.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Dirichlet coefficients of the formal Euler product, every m <= 20000. (squarefree indicator and Moebius).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R09",
+   "sequence": "P04-R09_mobius_mu(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m = 1..20000",
+   "detail": "(1+a_2)(1+a_3)... = sum over squarefree; (1-a_2)(1-a_3)... = sum with Moebius signs"
+  }
+ },
+ {
+  "id": "P04-R10",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "21",
+  "where": "section 6, eq (11)",
+  "statement_as_written": "1 + 1/2^n + 1/3^n + 1/5^n + 1/6^n + 1/7^n + ... = S_n/S_2n, where 2, 3, 5, 6, 7, ... are the numbers containing dissimilar prime divisors.",
+  "transcription_note": "Display lost; read from the text and the pattern of (4).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact convolution |mu| = 1 * (mu at squares), m <= 20000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R10",
+   "sequence": "P04-R10_squarefree_indicator(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m = 1..20000",
+   "detail": "1 + 1/2^n + 1/3^n + 1/5^n + 1/6^n + 1/7^n + ... (squarefree) = S_n/S_2n"
+  }
+ },
+ {
+  "id": "P04-R11",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "21",
+  "where": "section 7, eqs (12)-(14)",
+  "statement_as_written": "Taking half the difference: 1/2^n + 1/3^n + 1/5^n + 1/7^n + 1/11^n + 1/13^n + 1/17^n + 1/19^n + 1/23^n + 1/29^n + 1/30^n + ... = 1/2 (S_n/S_2n - 1/S_n), the numbers containing an odd number of dissimilar prime divisors. Examples: (i) ... = 9/(2 pi^2); (ii) ... = 15/(2 pi^4).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "coefficients exact (m <= 20000); the two examples certified.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R11",
+   "sequence": "P04-R11_squarefree_with_odd_number_of_primes_indicator(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients m <= 20000; examples certified",
+   "detail": {
+    "(12) 1/2^n + 1/3^n + 1/5^n + 1/7^n + ... + 1/30^n + ... = 1/2 (S_n/S_2n - 1/S_n)": true,
+    "(13) = 9/(2 pi^2)": true,
+    "sum": "[0.455844..., 0.456177...]",
+    "(14) = 15/(2 pi^4)": true,
+    "sum4": "[0.0769948668..., 0.0769948669...]"
+   }
+  }
+ },
+ {
+  "id": "P04-R12",
+  "paper": "P04",
+  "paper_title": "Irregular numbers",
+  "joint_with_hardy": false,
+  "page_1927": "21",
+  "where": "section 8",
+  "statement_as_written": "Subtracting (11) from (3) we have 1/4^n + 1/8^n + 1/9^n + 1/12^n + ... = S_n - S_n/S_2n, where 4, 8, 9, ... are the composite numbers having at least two equal prime divisors. [examples lost]",
+  "transcription_note": "Section 8 is cut off in the OCR after the first line; formula reconstructed from (3) - (11); n = 2 value pi^2/6 - 15/pi^2 checked.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "coefficients exact (m <= 20000); n = 2 certified.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P04.py",
+   "check": "P04-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients m <= 20000; n = 2 certified",
+   "detail": {
+    "1/4^n + 1/8^n + 1/9^n + 1/12^n + ... = S_n - S_n/S_2n": true,
+    "n=2: pi^2/6 - 15/pi^2": true,
+    "sum": "[0.124985..., 0.125319...]",
+    "value": "[0.125116..., 0.125116...]"
+   }
+  }
+ }
+]

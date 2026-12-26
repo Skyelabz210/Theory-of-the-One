@@ -1,0 +1,266 @@
+[
+ {
+  "id": "QNS-Q260",
+  "holds": true,
+  "tested": "telescoping identity N<=400; certified log2 enclosure",
+  "detail": "1/2+sum_{n<=N} 1/((2n)^3-2n) == H_2N - H_N + 1/(2(2N+1)) exactly for N<=400; S_400 < log2 < S_400 + 1/(8*400^2) with log2 in 693147180559945309417232121458e-30"
+ },
+ {
+  "id": "QNS-Q261a",
+  "holds": true,
+  "tested": "N=3000 partial product with certified tail factor",
+  "detail": "claim cosh(pi*sqrt3/2)/pi in 242818979209887032873e-20 ; LHS in [P_N, P_N(1+1/N^2)] with P_N=242818965724440016328e-20"
+ },
+ {
+  "id": "QNS-Q261b",
+  "holds": true,
+  "tested": "N=3000 partial product with certified tail factor",
+  "detail": "claim cosh(pi*sqrt3/2)/(3pi) in 80939659736629010957e-20 ; LHS in [P_N(1-1/N^2), P_N], P_N=80939664231778266186e-20"
+ },
+ {
+  "id": "QNS-Q261c",
+  "holds": true,
+  "tested": "N=2..300 exact",
+  "detail": "prod_{2..N}(1-1/n^3) / prod_{1..N}(1+1/n^3) == (N^2+N+1)/(3N(N+1)) -> 1/3 (telescoping: (n+1)^2-(n+1)+1 = n^2+n+1)"
+ },
+ {
+  "id": "QNS-Q283",
+  "holds": true,
+  "tested": "200 random exact instances + OCR instance",
+  "detail": "method (Hankel recurrence for the elementary symmetric functions of p,q,r, then Vandermonde for x,y,z) recovers 200 random exact instances; OCR data a..f=2,3,4,8,12,32 gives 3t^3-4t^2-16t+20=0 (three real irrational roots, rational roots []); with f=28 instead: e=(1,-4,-4) -> p,q,r = -2,1,2, x,y,z = -1/12,4/3,3/4"
+ },
+ {
+  "id": "QNS-Q284",
+  "holds": true,
+  "tested": "symbolic in Z[alpha,beta,gamma]",
+  "detail": "x^5 - sum alpha^5 == 5(x^2-y)(xy-e3) and y^5 - sum (alpha beta)^5 == 5(y^2-e3 x)(e3 xy - e3^2) as integer polynomials; with e3=1 the system means sum alpha^5=6, sum (alpha beta)^5=9, so alpha^5.. are roots of t^3-6t^2+9t-1, which under t=2+u is u^3-3u+1 (roots 2cos40,2cos80,2cos160, giving 4cos^2 20, 4cos^2 40, 4cos^2 80)"
+ },
+ {
+  "id": "QNS-Q289i",
+  "holds": true,
+  "tested": "n=1..20000",
+  "detail": "n(n+2) = n*sqrt(1+(n+1)(n+3)) exactly (squares compared, both sides positive); iterating f(n)=n sqrt(1+f(n+1)), n=1 gives sqrt(1+2sqrt(1+3sqrt(1+...)))=3"
+ },
+ {
+  "id": "QNS-Q289ii",
+  "holds": true,
+  "tested": "n=1..20000",
+  "detail": "n(n+3) = n*sqrt(n+5+(n+1)(n+4)) exactly; n=1 gives sqrt(6+2sqrt(7+3sqrt(8+...)))=4"
+ },
+ {
+  "id": "QNS-Q294",
+  "holds": true,
+  "tested": "n=1..150 (positive integers), certified e^n bounds",
+  "detail": "1/3 < theta_n < 1/2 for every n<=150; theta_1 in 359140914229e-12, theta_150 in 333530738225e-12; failures: None"
+ },
+ {
+  "id": "QNS-Q294b",
+  "holds": true,
+  "tested": "n=40..150 step 10",
+  "detail": "n^2(theta_n - 1/3 - 4/(135n)) = -8/2835 + O(1/n): |residual| < 1/(300n); n*residual: [(40, '-1864e-6'), (50, '-1867e-6'), (60, '-1870e-6'), (70, '-1871e-6'), (80, '-1873e-6'), (90, '-1874e-6'), (100, '-1875e-6'), (110, '-1875e-6'), (120, '-1876e-6'), (130, '-1876e-6'), (140, '-1877e-6'), (150, '-1877e-6')]"
+ },
+ {
+  "id": "QNS-Q308ii",
+  "holds": true,
+  "tested": "symbolic rational identities",
+  "detail": "x=(1-t)/(1+t): (x+t)/(1-xt)=1 so atan x = pi/4 - atan t, and dx/(1+x) = -dt/(1+t); hence I = (pi/4)log2 - I, I=(pi/8)log2 (log 2 = int_0^1 dt/(1+t))"
+ },
+ {
+  "id": "QNS-Q327",
+  "holds": true,
+  "tested": "finite identity N<=7 exact; series vs gamma certified",
+  "detail": "series in 577215651350365|577215668773295e-15 ; gamma (Euler-Maclaurin, m=1000) in 577215664901532e-15"
+ },
+ {
+  "id": "QNS-Qp325",
+  "holds": true,
+  "tested": "q-series to q^500 exact; value certified",
+  "detail": "continued fraction 1/(1+q/(1+q^2/...)) == prod (1-q^(5n-1))(1-q^(5n-4))/((1-q^(5n-2))(1-q^(5n-3))) to q^500: True; at q=e^(-2pi): LHS 998136044598509332150024459047e-30, RHS 998136044598509332150024459047e-30"
+ },
+ {
+  "id": "QNS-Q358",
+  "holds": true,
+  "tested": "n in {4,8,12,16} certified enclosures contain 0; controls n=2,6,10 exclude 0",
+  "detail": "n=4: |S|<10^-30; n=8: |S|<10^-30; n=12: |S|<10^-30; n=16: |S|<10^-30; n=2: S=348300982421e-12; n=6: S=-2028174582200e-12; n=10: S=248013468847906e-12"
+ },
+ {
+  "id": "QNS-Q359",
+  "holds": true,
+  "tested": "certified enclosures (about 30 digits) at his verification values",
+  "detail": "sin(x+y)-2sin((x-y)/2) in -1|0e-25 ; sin(y+z)-2sin((y-z)/2) in -1|0e-25 ; LHS 10544126044878458033616708e-25 ; 2^(1/4)(sin2y)^(1/12) 10544126044878458033616708e-25"
+ },
+ {
+  "id": "QNS-Q386",
+  "holds": true,
+  "tested": "q-series to r^1000 exact; partial fractions M<=6 at r=1/2,2/3,3/7",
+  "detail": "(r;r^2)_inf * sum r^{n(n+1)/2} == (r^2;r^2)_inf; sum (-1)^k r^{k^2}/(r^2;r^2)_k == (r;r^2)_inf; finite integral/(pi/2) == sum_k (-1)^k r^{k^2}/((r^2;r^2)_k (r^2;r^2)_{M-k}) exactly; so the integral is (pi/2)(r;r^2)_inf/(r^2;r^2)_inf = pi/(2 sum r^{n(n+1)/2})"
+ },
+ {
+  "id": "QNS-Q387",
+  "holds": true,
+  "tested": "certified, 29 terms + tail",
+  "detail": "LHS 1877930893692832724445725823e-30 ; 1/24-1/(8pi) 1877930893692832724445725823e-30"
+ },
+ {
+  "id": "QNS-Q427",
+  "holds": true,
+  "tested": "symbolic in Z[x,y,p,q]",
+  "detail": "4(2x^2+3xy+5y^2)(2p^2+3pq+5q^2) == 2U^2+3U(2v)+5(2v)^2 with U=2u: u=(5/2)(x+y)(p+q)-2xp, v=2qy-(x+y)(p+q) (coefficient 5/2 read from exact search; OCR digit unreadable)"
+ },
+ {
+  "id": "QNS-Q441",
+  "holds": true,
+  "tested": "symbolic in Z[a,b]",
+  "detail": "integer polynomial identity of degree 6 holds coefficientwise"
+ },
+ {
+  "id": "QNS-Q464",
+  "holds": true,
+  "tested": "n=1..6000 exact",
+  "detail": "n with 2^n-7 a perfect square: [3, 4, 5, 7, 15] (x = [1, 3, 5, 11, 181])"
+ },
+ {
+  "id": "QNS-Q469",
+  "holds": true,
+  "tested": "n=1..1200 exact",
+  "detail": "n with n!+1 a perfect square: [4, 5, 7] (x = 5, 11, 71)"
+ },
+ {
+  "id": "QNS-Q489",
+  "holds": true,
+  "tested": "certified enclosure",
+  "detail": "LHS 10008895330115493637266963593661870010328e-40 ; RHS 10008895330115493637266963593661870010328e-40"
+ },
+ {
+  "id": "QNS-Q507",
+  "holds": true,
+  "tested": "d=0..24 (a=(d^2+7)/4), polynomial identities in x of degrees 8 and 6",
+  "detail": "degree-8 equation == (x^2-x-a) * sextic, and sextic == product of the two cubics x^3+(1+-d)x^2/2-(2a+1-+d)x/2+(a-2-+a d)/2 with d=sqrt(4a-7) (his (4) with u,v=-(1+-d)/2); 25 values of d exceed the degree in d, so the identity holds identically"
+ },
+ {
+  "id": "QNS-Q507a",
+  "holds": true,
+  "tested": "exact in Q[t]/(t^3-9t+9) + certified identification",
+  "detail": "X=1+2sqrt3 sin20=218479253090409537270e-20, W=1+2sqrt3 sin40=322668159690567746581e-20, V=2sqrt3 sin80-1=241147412780977283851e-20; X^2=8-W, W^2=8+V, V^2=8-X exactly, so X = sqrt(8-sqrt(8+sqrt(8-X))) (all values positive); f(t1) encl -1|0e-20"
+ },
+ {
+  "id": "QNS-Q507b",
+  "holds": true,
+  "tested": "exact in Q[t]/(t^3-12t+8) + certified identification",
+  "detail": "X=1+4sin10=169459271066772139540e-20, W=1+4sin50=406417777247591214080e-20, V=4sin70-1=275877048314363353621e-20; X^2=11-2W, W^2=11+2V, V^2=11-2X exactly; f(t1) encl -1|0e-20"
+ },
+ {
+  "id": "QNS-Q507c",
+  "holds": true,
+  "tested": "exact in Q[t]/(t^3-36t+72) + certified identification",
+  "detail": "X=1+4sqrt3 sin20=336958506180819074540e-20, W=1+4sqrt3 sin40=545336319381135493162e-20, V=4sqrt3 sin80-1=582294825561954567702e-20; X^2=23-2V, V^2=23+2W, W^2=23+2X exactly, so X = sqrt(23-2sqrt(23+2sqrt(23+2X))); f(t1) encl -1|0e-20"
+ },
+ {
+  "id": "QNS-Q524i",
+  "holds": true,
+  "tested": "symbolic + exact in Q(cbrt7)",
+  "detail": "cosines have e1=-1/2,e2=-1/2,e3=1/8 (from x^3+x^2-2x-1 for 2cos(2k pi/7), checked against 1+z+..+z^6); m=uv satisfies ['-5/2', '27/4', '-9/2', '1'] (disc -1323/64<0, unique real root) and m=(3-cbrt7)/2 is that root; u^3 = 3m-2 = (5-3cbrt7)/2"
+ },
+ {
+  "id": "QNS-Q524ii",
+  "holds": true,
+  "tested": "symbolic + exact in Q(cbrt3)",
+  "detail": "cosines of 2pi/9,4pi/9,8pi/9: e1=0,e2=-3/4,e3=-1/8 (x^3-3x+1, checked against z^6+z^3+1); m=uv satisfies ['9/4', '27/4', '9/2', '1'] (disc -2187/64), m=(cbrt9-3)/2, u^3=3m+3/2=(3cbrt9-6)/2"
+ },
+ {
+  "id": "QNS-Q525i",
+  "holds": true,
+  "tested": "exact in Q(cbrt2,cbrt5)",
+  "detail": "(cbrt2+cbrt20-cbrt25)^2 == 9(cbrt5-cbrt4); both sides positive (35010697609230455692e-20)"
+ },
+ {
+  "id": "QNS-Q525ii",
+  "holds": true,
+  "tested": "exact in Q(cbrt2,cbrt7)",
+  "detail": "(cbrt98-cbrt28-1)^2 == 9(cbrt28-3); both sides positive (19128244006092801675e-20)"
+ },
+ {
+  "id": "QNS-Q526",
+  "holds": true,
+  "tested": "n=1..8 certified (2000 terms, bracketed tail)",
+  "detail": "D(n)=1/n - sum k^(k-2)/(n+k)^k > 0, and n^2 e^n D(n) increases toward 2 from below: [(1, '62726|62727e-5'), (2, '93345|93346e-5'), (3, '112219|112220e-5'), (4, '125193|125197e-5'), (5, '134721|134730e-5'), (6, '142039|142056e-5'), (7, '147846|147878e-5'), (8, '152571|152624e-5')]"
+ },
+ {
+  "id": "QNS-Q526b",
+  "holds": true,
+  "tested": "certified magnitude of 2 e^-1000/1000^2",
+  "detail": "2e^-1000/10^6 = 1015191e-6 x 10^-440 (direct summation at n=1000 is out of reach: the tail decays like e^-n/K)"
+ },
+ {
+  "id": "QNS-Q541",
+  "holds": true,
+  "tested": "certified; continued fraction bracketed by convergents 600/601",
+  "detail": "(S+CF)^2 in 4269867111336e-12 ; pi e/2 in 4269867111336e-12 (CF width 0e-12)"
+ },
+ {
+  "id": "QNS-Q584",
+  "holds": true,
+  "tested": "power series in x to x^400 exact",
+  "detail": "C(x)^5 (1+3u+4u^2+2u^3+u^4) == C(x^5)(1-2u+4u^2-3u^3+u^4) with u = x C(x^5), C the Rogers-Ramanujan continued fraction"
+ },
+ {
+  "id": "QNS-Q661",
+  "holds": true,
+  "tested": "6 integer instances",
+  "detail": "6^3-5^3-3^3=2^6, 12^3-10^3+1^3=3^6, 174^3+133^3-45^3=14^6, 8^3+6^3+1^3=3^6, 46^3-37^3-3^3=6^6, 1188^3-509^3-3^3=34^6 all exact"
+ },
+ {
+  "id": "QNS-Q666",
+  "holds": true,
+  "tested": "family n<=40 exact; exhaustive search numerator,denominator<=400",
+  "detail": "every solution x>y>1 in the box: [('256/81', '64/27'), ('27/8', '9/4'), ('4', '2')], all of the form ((1+1/n)^(n+1),(1+1/n)^n)"
+ },
+ {
+  "id": "QNS-Q681",
+  "holds": true,
+  "tested": "6 integer instances",
+  "detail": "each a^3+b^3 = c^3 +- 1 holds exactly (so a^3+b^3+(-c)^3 = +-1)"
+ },
+ {
+  "id": "QNS-Q682",
+  "holds": true,
+  "tested": "exact in Q(cbrt2)",
+  "detail": "(1-cbrt2+cbrt4)^3/9 == cbrt2 - 1, both sides positive"
+ },
+ {
+  "id": "QNS-Q754",
+  "holds": true,
+  "tested": "n=1..60 (positive integers; x=n), certified",
+  "detail": "3/10 < theta_n < 1; theta_n: [(1, '33592874e-8'), (2, '51176232e-8'), (5, '75623203e-8'), (10, '87000636e-8'), (30, '95496901e-8'), (60, '97728164e-8')]"
+ },
+ {
+  "id": "QNS-Q770i",
+  "holds": true,
+  "tested": "Dirichlet identity n<=3000; hyperbola identity N=1600 exact; certified error bound",
+  "detail": "S_1600 = 6117245463e-10, pi^2/16 = 6168502750e-10, |S_N - pi^2/16| <= 2/sqrt N + 1/N holds"
+ },
+ {
+  "id": "QNS-Q785",
+  "holds": true,
+  "tested": "symbolic in Z[a,b,c]/(c^3-a^3-b^3)",
+  "detail": "3(c-a)(c-b) = (s-c)^3/s with s=a+b, so its cube root is (s-c)/s^(1/3) = s^(2/3) - (c^3/s)^(1/3) = (a+b)^(2/3)-(a^2-ab+b^2)^(1/3) (real roots; s>c>0 for a,b>0)"
+ },
+ {
+  "id": "QNS-Q785b",
+  "holds": true,
+  "tested": "symbolic in Z[a,b,c]/(c^2-a^2-b^2)",
+  "detail": "2(c-a)(c-b) == (a+b-c)^2 with c^2 = a^2+b^2 (a+b-c > 0)"
+ },
+ {
+  "id": "QNS-Q1076i",
+  "holds": true,
+  "tested": "exact in Q(cbrt2,cbrt5)",
+  "detail": "((cbrt5-cbrt2)/cbrt3)^6 == 7cbrt20-19, both positive"
+ },
+ {
+  "id": "QNS-Q1076ii",
+  "holds": true,
+  "tested": "exact in Q(5^(1/4))",
+  "detail": "(w+1)^4(3-2w) == (w-1)^4(3+2w) with w^4=5; 3-2w>0 so both fourth roots are real positive"
+ }
+]

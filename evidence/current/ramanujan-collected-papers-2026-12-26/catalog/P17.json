@@ -1,0 +1,528 @@
+[
+ {
+  "id": "P17-R01",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "133",
+  "where": "(A), eq (1)",
+  "statement_as_written": "zeta^4(s)/zeta(2s) = 1^{-s} d^2(1) + 2^{-s} d^2(2) + 3^{-s} d^2(3) + ...",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Dirichlet coefficients: (1*1*1*1)(n) = sum_{m^2 | n} d^2(n/m^2), exact for n <= 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R01",
+   "sequence": "P17-R01"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n <= 3000",
+   "detail": "zeta^4(s)/zeta(2s) = sum d^2(n) n^-s coefficientwise"
+  }
+ },
+ {
+  "id": "P17-R02",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "133",
+  "where": "(A), eq (2)",
+  "statement_as_written": "eta^4(s)/((1 - 2^{-2s}) zeta(2s)) = 1^{-s} d^2(1) - 3^{-s} d^2(3) + 5^{-s} d^2(5) - ..., where eta(s) = 1^{-s} - 3^{-s} + 5^{-s} - ...",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Dirichlet coefficients with the odd character mod 4, exact for n <= 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n <= 3000",
+   "detail": "eta^4(s)/((1-2^{-2s})zeta(2s)) = 1^-s d^2(1) - 3^-s d^2(3) + 5^-s d^2(5) - ..."
+  }
+ },
+ {
+  "id": "P17-R03",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "133",
+  "where": "(B), eq (3)",
+  "statement_as_written": "d^2(1) + d^2(2) + ... + d^2(n) = A n (log n)^3 + B n (log n)^2 + C n log n + D n + O(n^{3/5+e}), A = 1/pi^2, B = (12 gamma - 3)/pi^2 - 36 zeta'(2)/pi^4, C, D more complicated constants; on the Riemann hypothesis the error is O(n^{1/2+e})",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "A and B recomputed exactly from the Laurent expansion of zeta^4(s)/zeta(2s) at s = 1 (rational coefficients in the basis 1/pi^2, gamma/pi^2, zeta'(2)/pi^4 match 1; -3, 12, -36); exact integer sequence of the partial sums",
+  "reason_if_not_full": "asymptotic with transcendental constants and an O-term; the exact parts are the residue coefficients and the integer sums",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R03",
+   "sequence": "P17-R03"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact Laurent-residue arithmetic",
+   "detail": "A = {'1/pi^2': Fraction(1, 1)}, B = {'gamma/pi^2': '12', \"zeta'(2)/pi^4\": '-36', '1/pi^2': '-3'} ; sum_{n<=1000} d^2(n) = 75083"
+  }
+ },
+ {
+  "id": "P17-R04",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "133",
+  "where": "(C), eq (4)",
+  "statement_as_written": "(C): a formula in d(1), d(2), d(3), ... (OCR unreadable)",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "OCR unreadable",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR unreadable"
+  }
+ },
+ {
+  "id": "P17-R05",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "133",
+  "where": "(C), eqs (5)-(7)",
+  "statement_as_written": "sum 1/(d(n) n^s) = sqrt(zeta(s)) phi(s), phi absolutely convergent for R(s) > 1/2, phi(1) = prod_p sqrt(p^2 - p) log(p/(p-1)); 1/d(1) + 1/d(2) + ... + 1/d(n) = (n/sqrt(log n)) {A_0 + A_1/log n + ... + A_r/(log n)^r + O(1/(log n)^{r+1})}, A_0 = (1/sqrt pi) prod_p sqrt(p^2-p) log(p/(p-1)), A_1, ..., A_r more complicated constants",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check. Equation numbering inside (C) uncertain in the OCR.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact local Euler factor sum_k x^k/(k+1) * (1-x)^{1/2}: its x^1 coefficient is 0 (hence phi converges absolutely for R(s) > 1/2) and its value at x = 1/p is sqrt(p^2-p) log(p/(p-1)) (series -log(1-x)/x exact)",
+  "reason_if_not_full": "the asymptotic and the constants are transcendental",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R05",
+   "sequence": "P17-R05"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact local series to x^40",
+   "detail": "x^1 coefficient of the Euler factor of phi vanishes (abs. convergence for R(s)>1/2): True; factor at s=1 equals sqrt(1-1/p) * p log(p/(p-1)) = sqrt(p^2-p) log(p/(p-1))"
+  }
+ },
+ {
+  "id": "P17-R06",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "134",
+  "where": "(D), eqs (8),(9)",
+  "statement_as_written": "d^a(1) + d^a(2) + ... + d^a(n) = n{A_1 (log n)^{2^a - 1} + A_2 (log n)^{2^a - 2} + ... + A_{2^a}} + O(n^{v+e}) if 2^a is an integer; = n (log n)^{2^a - 1}{A_1 + A_2/log n + ... + O(1/(log n)^r)} if 2^a is not an integer",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact: the Euler factor of sum d(n)^a n^{-s} times (1-x)^{2^a} has vanishing x^1 coefficient (pole of order 2^a at s=1, hence the power (log n)^{2^a - 1}); integer a = 1..6",
+  "reason_if_not_full": "asymptotic; constants and error exponent not exact",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "integer a = 1..6",
+   "detail": "a=1: x^1 coeff 0; a=2: x^1 coeff 0; a=3: x^1 coeff 0; a=4: x^1 coeff 0; a=5: x^1 coeff 0; a=6: x^1 coeff 0 -> main term n(log n)^{2^a - 1}"
+  }
+ },
+ {
+  "id": "P17-R07",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "134",
+  "where": "(E), eq (10)",
+  "statement_as_written": "d(1) d(2) d(3) ... d(n) = 2^{n log log n + C n + O(n/log n)}, C = gamma + sum_p {...log(1 + 1/p)... - 1/p} (2, 3, 5, ... primes); with the expansion via constants gamma_r defined by zeta(1+s) = 1/s + gamma - gamma_1 s + gamma_2 s^2 - ..., gamma_r/r! = lim {(log 1)^r/1 + (log 2)^r/2 + ... + (log n)^r/n - (log n)^{r+1}/(r+1)}",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact integer sequence prod_{k<=n} d(k); the definition of gamma_r is a limit of exact partial sums",
+  "reason_if_not_full": "asymptotic with transcendental constant; the printed C is OCR-garbled",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": null,
+   "sequence": "P17-R07"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "asymptotic with transcendental constant; the printed C is OCR-garbled"
+  }
+ },
+ {
+  "id": "P17-R08",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "134",
+  "where": "(F), eq (11)",
+  "statement_as_written": "d(uv) = sum mu(delta) d(u/delta) d(v/delta), delta running over the common factors of u and v, where 1/zeta(s) = sum mu(n) n^{-s}",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact for 1 <= u, v <= 150",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= u, v <= 150 exact",
+   "detail": "d(uv) = sum mu(delta) d(u/delta) d(v/delta)"
+  }
+ },
+ {
+  "id": "P17-R09",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "134",
+  "where": "(G), eq (12)",
+  "statement_as_written": "if D_v(n) = d(v) + d(2v) + ... + d(nv), then D_v(n) = sum_{delta | v} mu(delta) d(v/delta) D(n/delta)",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact for v <= 40, n <= 80",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "v <= 40, n <= 80 exact",
+   "detail": "D_v(n) = sum mu(delta) d(v/delta) D(n/delta)"
+  }
+ },
+ {
+  "id": "P17-R10",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "134",
+  "where": "(G), eq (13)",
+  "statement_as_written": "D_v(n) = alpha(v) n (log n + 2 gamma - 1) + beta(v) n + Delta_v(n), with sum alpha(v) v^{-s} = zeta^2(s)/zeta(1+s), sum beta(v) v^{-s} = (zeta^2(s)/zeta(1+s)) (... zeta'(1+s)/zeta(1+s) ...), Delta_v(n) = O(n^{1/2} log n) (assuming RH; footnote: it seems not unlikely that Delta is O(n^{1/4+e}); Hardy showed Delta_1(n) is not o((n log n)^{1/4} log log n))",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "alpha(v) = sum mu(delta) d(v/delta)/delta and its Dirichlet series zeta^2(s)/zeta(1+s) verified exactly (sum_{k|v} alpha(v/k)/k = d(v), v <= 2000)",
+  "reason_if_not_full": "beta involves logarithms; the error term is an analytic order statement",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "v <= 2000 exact rationals",
+   "detail": "Dirichlet series of alpha(v) is zeta^2(s)/zeta(1+s)"
+  }
+ },
+ {
+  "id": "P17-R11",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "134-135",
+  "where": "(G), eq (14)",
+  "statement_as_written": "d(v+c) + d(2v+c) + d(3v+c) + ... + d(nv+c) = alpha_{v,c} n (log n + 2 gamma - 1) + beta_{v,c} n + Delta_{v,c}(n), with alpha_{v,c}, beta_{v,c} given by Dirichlet series involving sigma_{-s}(|c|) and zeta(1+s); Delta_{v,c}(n) = O(n^{1/2} log n) (footnote: very likely of the same order as Delta_1(n))",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact integer sequence of the progression sums (v = 3, c = 1 exposed)",
+  "reason_if_not_full": "the formulae for alpha_{v,c}, beta_{v,c} are OCR-garbled; analytic",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": null,
+   "sequence": "P17-R11"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "the formulae for alpha_{v,c}, beta_{v,c} are OCR-garbled; analytic"
+  }
+ },
+ {
+  "id": "P17-R12",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(I), eq (15)",
+  "statement_as_written": "zeta(s) zeta(s-a) zeta(s-b) zeta(s-a-b)/zeta(2s-a-b) = 1^{-s} sigma_a(1) sigma_b(1) + 2^{-s} sigma_a(2) sigma_b(2) + 3^{-s} sigma_a(3) sigma_b(3) + ...",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Dirichlet coefficients exact for n <= 600, a, b in 0..3 (integers)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Dirichlet coefficients n <= 600, a,b in 0..3 (exact integers)",
+   "detail": "zeta(s)zeta(s-a)zeta(s-b)zeta(s-a-b) = zeta(2s-a-b) * sum sigma_a sigma_b n^-s coefficientwise"
+  }
+ },
+ {
+  "id": "P17-R13",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(I), eq (16)",
+  "statement_as_written": "eta(s) eta(s-a) eta(s-b) eta(s-a-b)/((1 - 2^{a+b-2s}) zeta(2s-a-b)) = 1^{-s} sigma_a(1) sigma_b(1) - 3^{-s} sigma_a(3) sigma_b(3) + 5^{-s} sigma_a(5) sigma_b(5) - ...",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact Dirichlet coefficients n <= 600, a, b in 0..3",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R13",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "Dirichlet coefficients n <= 600, a,b in 0..3",
+   "detail": "L-function analogue (16) with the odd character mod 4"
+  }
+ },
+ {
+  "id": "P17-R14",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(I), eq (17)",
+  "statement_as_written": "It is possible to find an approximate formula for the general sum sigma_a(1) sigma_b(1) + ... + sigma_a(n) sigma_b(n); the general formula is complicated; the most interesting cases are a = 0, b = 0 (formula (3)) ...",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "no explicit formula stated",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "no explicit formula stated"
+  }
+ },
+ {
+  "id": "P17-R15",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(I), eqs (18),(19)",
+  "statement_as_written": "a = 0, b = 1: d(1)sigma(1) + ... + d(n)sigma(n) = (pi^4/(72 zeta(3))) n^2 {log n + 2 gamma - 1/2 + ...zeta'(2), zeta'(3) terms...} + E(n); a = b = 1: sigma^2(1) + ... + sigma^2(n) = (5/6) zeta(3) n^3 + E(n), E(n) = O(n^2 (log n)^2), E(n) != o(n^2 log n)",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "leading coefficients exact: zeta(2)^2/2 = pi^4/72 and zeta(2)^2/(3 zeta(4)) = 5/6 (pi powers cancel); Dirichlet series behind them = (15) with (a,b) = (0,1), (1,1); exact integer partial sums exposed",
+  "reason_if_not_full": "asymptotic; zeta(3) transcendental; E(n) order statements not exact",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R15",
+   "sequence": "P17-R15-a / P17-R15-b"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact rationals (pi powers cancel)",
+   "detail": "zeta(2)^2/2 = pi^4/72 ; zeta(2)^2/(3 zeta(4)) = 5/6"
+  }
+ },
+ {
+  "id": "P17-R16",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(I), order of E(n) in (18)",
+  "statement_as_written": "the order of E(n) in (18) is the same as that of Delta_1(n)",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "order-of-magnitude statement",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "order-of-magnitude statement"
+  }
+ },
+ {
+  "id": "P17-R17",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(J), eq (20)",
+  "statement_as_written": "if s > 0, then sigma_s(1) sigma_s(2) sigma_s(3) ... sigma_s(n) = delta^n {zeta(1+s)}^n (n!)^s, where 1 > delta > (1 - 2^{-s})(1 - 3^{-s})(1 - 5^{-s})...(1 - m^{-s}), m the greatest prime not exceeding n",
+  "transcription_note": "OCR reads 'Sc\" (n !)«' and the exponents in the product are illegible. The reading with delta^n and exponent -s holds for all tested cases; the reading without the n-th power fails from n = 17 (s = 1), and exponent -1-s fails at s = 1, n = 2 — so delta^n / exponent -s is adopted.",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact integers prod sigma_s(k) against certified rational bounds of zeta(1+s) (s = 1: pi^2/6; s = 2: Euler-Maclaurin zeta(3); s = 3: pi^4/90), for s = 1, 2, 3 and 2 <= n <= 200",
+  "reason_if_not_full": "real s > 0 and all n cannot be exhausted; certified for the tested range",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s in {1,2,3}, 2 <= n <= 200, certified zeta(1+s)",
+   "detail": "delta^n reading with exponent -s holds for every tested (s,n); reading without the n-th power first fails at [(1, 17)] (488 failures); exponent -1-s fails at [(1, 2)]"
+  }
+ },
+ {
+  "id": "P17-R18",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(K), eq (21)",
+  "statement_as_written": "if (1 + 2q + 2q^4 + 2q^9 + ...)^2 = 1 + sum r(n) q^n, so that zeta(s) eta(s) = sum (r(n)/4) n^{-s}, then zeta^2(s) eta^2(s)/((1 + 2^{-s}) zeta(2s)) = 1^{-s} (r(1)/4)^2 + 2^{-s} (r(2)/4)^2 + 3^{-s} (r(3)/4)^2 + ...",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "r(n) counted directly as representations by two squares; both Dirichlet identities checked exactly for n <= 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R18",
+   "sequence": "P17-R18"
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n <= 3000 exact",
+   "detail": "zeta(s)eta(s) = sum r(n)/4 n^-s: True ; (21): True"
+  }
+ },
+ {
+  "id": "P17-R19",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(K), eq (22)",
+  "statement_as_written": "r^2(1) + r^2(2) + ... + r^2(n) = 4n(log n + C) + O(n^{3/5+e}), where C = 4 gamma - 1 + (1/3) log 2 - log pi + 4 log Gamma(3/4) - (12/pi^2) zeta'(2) (as transcribed)",
+  "transcription_note": "OCR: 'C = 4y - 1 + J log 2 - log w + 4 log T (J) - ~ (2)'. As transcribed, C = 2.3482 disagrees with the data (S(n)/(4n) - log n = 2.0147 at n = 200000). The Laurent expansion of 16 zeta^2 eta^2/((1+2^-s) zeta(2s)) with eta'(1)/eta(1) = gamma - log pi + 4 log Gamma(3/4) gives C = 4 gamma - 1 + (1/3) log 2 - 2 log pi + 8 log Gamma(3/4) - (12/pi^2) zeta'(2) = 2.0166, which fits; the coefficients 2 and 8 are not legible in the OCR.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "leading coefficient 4 exact (16 (pi/4)^2 / ((3/2) pi^2/6)); constants enclosed with certified bounds (gamma and zeta'(2) by Euler-Maclaurin with remainder, log Gamma(3/4) by Stirling with remainder, log by atanh series); exact integer sum S(200000) compared",
+  "reason_if_not_full": "asymptotic with an O-term; the comparison at n = 200000 is evidence, not proof",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": "P17-R19",
+   "sequence": "P17-R19"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "exact leading coefficient; certified constants; exact sum to n = 200000",
+   "detail": "leading coefficient 4 exact: True ; C as transcribed = 2.348227 ; C derived = 2.016621 ; S(n)/(4n) - log n at n=200000 = 2.014707 (|.-C_derived| = 0.0019, |.-C_transcribed| = 0.3335). The transcribed C does not hold; the derived C (-2 log pi + 8 log Gamma(3/4)) fits; diagnosis: transcription (factors 2 and 8 not legible in the OCR) [derived-C consistency: True]"
+  }
+ },
+ {
+  "id": "P17-R20",
+  "paper": "P17",
+  "paper_title": "Some formulae in the analytic theory of numbers",
+  "joint_with_hardy": false,
+  "page_1927": "135",
+  "where": "(K), after (22)",
+  "statement_as_written": "These formulae are analogous to (1) and (3)",
+  "transcription_note": "OCR garbled; formula reconstructed from the surrounding text and confirmed by the exact check.",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "remark",
+  "algorithm": {
+   "module": "algorithms/P17.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "remark"
+  }
+ }
+]

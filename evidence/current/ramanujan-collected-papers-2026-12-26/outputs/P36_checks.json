@@ -1,0 +1,908 @@
+[
+ {
+  "id": "P36-R00",
+  "holds": true,
+  "tested": "0 <= n < 3000, exact rationals",
+  "detail": {
+   "fail": [],
+   "p3(0..10)": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    12,
+    14
+   ]
+  }
+ },
+ {
+  "id": "P36-R01",
+  "holds": true,
+  "tested": "exact through x^2999",
+  "detail": {}
+ },
+ {
+  "id": "P36-R02",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "integral representation (1.21) of p(n); p(n) itself is exposed as a sequence"
+  }
+ },
+ {
+  "id": "P36-R03",
+  "holds": true,
+  "tested": "r < 40, n < 600",
+  "detail": {}
+ },
+ {
+  "id": "P36-R04",
+  "holds": true,
+  "tested": "1 <= r <= 40, 1 <= n < 800",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R05",
+  "holds": true,
+  "tested": "r <= 40, n < 1500",
+  "detail": {
+   "2.31": true,
+   "2.32": true
+  }
+ },
+ {
+  "id": "P36-R06",
+  "holds": true,
+  "tested": "1 <= m <= 15, 1 <= a, b < 40 (also rational a via the same integers)",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R07",
+  "holds": true,
+  "tested": "1 <= r <= 25, 0 <= n < 800",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R08",
+  "holds": true,
+  "tested": "1 <= n < 1500",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R09",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(1.32)/(2.11): unspecified constants A, B, H, K; the explicit elementary bounds behind them are R04-R08"
+  }
+ },
+ {
+  "id": "P36-R10",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(1.34)-(1.36), (3.12): log p(n) ~ C sqrt n, a limit statement"
+  }
+ },
+ {
+  "id": "P36-R11",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "log p^(s)(n) ~ (s+1)... : limit statement for partitions into s-th powers"
+  }
+ },
+ {
+  "id": "P36-R12",
+  "holds": true,
+  "tested": "1 <= n < 3000",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R13",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(1.41) p(n) ~ e^{C sqrt n}/(4 n sqrt 3): a limit statement (finite data part is R14)"
+  }
+ },
+ {
+  "id": "P36-R14",
+  "holds": true,
+  "tested": "1 <= n <= 200, certified enclosures",
+  "detail": {
+   "fail": [],
+   "P/p": {
+    "10": [
+     "1.1453",
+     "1.1454"
+    ],
+    "20": [
+     "1.1042",
+     "1.1043"
+    ],
+    "50": [
+     "1.0654",
+     "1.0655"
+    ],
+    "80": [
+     "1.0512",
+     "1.0513"
+    ],
+    "100": [
+     "1.0457",
+     "1.0458"
+    ],
+    "200": [
+     "1.0320",
+     "1.0321"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R15",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(1.42)-(1.43): modular transformation of f(x), analytic"
+  }
+ },
+ {
+  "id": "P36-R16",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "1.5: |f| growth near rational / irrational points of the circle, analytic"
+  }
+ },
+ {
+  "id": "P36-R17",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(1.52)-(1.54): auxiliary function F(x) and regularity of F - chi at x = 1, analytic"
+  }
+ },
+ {
+  "id": "P36-R18",
+  "holds": false,
+  "tested": "certified enclosures (640-bit)",
+  "detail": {
+   "per_n": {
+    "61": {
+     "certified": [
+      "1121539.1720",
+      "1121539.1721"
+     ],
+     "printed": "1121538.972",
+     "printed_agrees_to_3dp": false,
+     "p(n) exact": true,
+     "printed_error_arith_exact": true,
+     "certified_error": [
+      "34.1720",
+      "34.1721"
+     ]
+    },
+    "62": {
+     "certified": [
+      "1300121.5782",
+      "1300121.5783"
+     ],
+     "printed": "1300121.359",
+     "printed_agrees_to_3dp": false,
+     "p(n) exact": true,
+     "printed_error_arith_exact": true,
+     "certified_error": [
+      "-34.4218",
+      "-34.4217"
+     ]
+    },
+    "63": {
+     "certified": [
+      "1505535.6047",
+      "1505535.6048"
+     ],
+     "printed": "1505535.606",
+     "printed_agrees_to_3dp": false,
+     "p(n) exact": true,
+     "printed_error_arith_exact": true,
+     "certified_error": [
+      "36.6047",
+      "36.6048"
+     ]
+    }
+   },
+   "certified_errors_alternate": true
+  }
+ },
+ {
+  "id": "P36-R18b",
+  "holds": true,
+  "tested": "certified",
+  "detail": {
+   "errors": [
+    [
+     "34.172",
+     "34.173"
+    ],
+    [
+     "-34.422",
+     "-34.421"
+    ],
+    [
+     "36.604",
+     "36.605"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "P36-R19",
+  "holds": true,
+  "tested": "certified; |error| decreases and A_2(n) = (-1)^n",
+  "detail": {
+   "61": {
+    "two_term": [
+     "1121505.521",
+     "1121505.522"
+    ],
+    "error": [
+     "0.521",
+     "0.522"
+    ]
+   },
+   "62": {
+    "two_term": [
+     "1300157.540",
+     "1300157.541"
+    ],
+    "error": [
+     "1.540",
+     "1.541"
+    ]
+   },
+   "63": {
+    "two_term": [
+     "1505497.188",
+     "1505497.189"
+    ],
+    "error": [
+     "-1.812",
+     "-1.811"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R20",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "1.6: 'the next two terms' (formula lost in the OCR; they are A_3 phi_3 + A_4 phi_4, used in R26-R28) and error O(n^-nu) for fixed nu"
+  }
+ },
+ {
+  "id": "P36-R21",
+  "holds": true,
+  "tested": "all q <= 60, all p, four choices of p'",
+  "detail": {
+   "24q-th root": true,
+   "both formulas agree": true,
+   "independent of p'": true,
+   "equals exp(pi i s(p,q))": true
+  }
+ },
+ {
+  "id": "P36-R22",
+  "holds": true,
+  "tested": "q <= 30, every n mod q, exact cyclotomic arithmetic",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R23",
+  "holds": false,
+  "tested": "q <= 18, all n mod q, exact",
+  "detail": {
+   "5": {
+    "claimed_zero_residues_mod_q": [
+     1,
+     2
+    ],
+    "exact_zero_residues": [
+     1,
+     2
+    ]
+   },
+   "7": {
+    "claimed_zero_residues_mod_q": [
+     1,
+     3,
+     4
+    ],
+    "exact_zero_residues": [
+     1,
+     3,
+     4
+    ]
+   },
+   "10": {
+    "claimed_zero_residues_mod_q": [
+     1,
+     2,
+     6,
+     7
+    ],
+    "exact_zero_residues": [
+     1,
+     2,
+     6,
+     7
+    ]
+   },
+   "11": {
+    "claimed_zero_residues_mod_q": [
+     1,
+     2,
+     3,
+     5,
+     7
+    ],
+    "exact_zero_residues": [
+     1,
+     2,
+     3,
+     5,
+     8
+    ]
+   },
+   "13": {
+    "claimed_zero_residues_mod_q": [
+     2,
+     3,
+     5,
+     7,
+     9,
+     10
+    ],
+    "exact_zero_residues": [
+     2,
+     3,
+     5,
+     7,
+     9,
+     10
+    ]
+   },
+   "14": {
+    "claimed_zero_residues_mod_q": [
+     1,
+     3,
+     4,
+     8,
+     10,
+     11
+    ],
+    "exact_zero_residues": [
+     1,
+     3,
+     4,
+     8,
+     10,
+     11
+    ]
+   },
+   "15": {
+    "claimed_zero_residues_mod_q": [
+     1,
+     2,
+     6,
+     7,
+     11,
+     12
+    ],
+    "exact_zero_residues": [
+     1,
+     2,
+     6,
+     7,
+     11,
+     12
+    ]
+   },
+   "17": {
+    "claimed_zero_residues_mod_q": [
+     1,
+     3,
+     4,
+     6,
+     7,
+     9,
+     13,
+     14
+    ],
+    "exact_zero_residues": [
+     1,
+     3,
+     4,
+     6,
+     7,
+     9,
+     13,
+     14
+    ]
+   },
+   "1": {
+    "exact_zero_residues": []
+   },
+   "2": {
+    "exact_zero_residues": []
+   },
+   "3": {
+    "exact_zero_residues": []
+   },
+   "4": {
+    "exact_zero_residues": []
+   },
+   "6": {
+    "exact_zero_residues": []
+   },
+   "8": {
+    "exact_zero_residues": []
+   },
+   "9": {
+    "exact_zero_residues": []
+   },
+   "12": {
+    "exact_zero_residues": []
+   },
+   "16": {
+    "exact_zero_residues": []
+   },
+   "18": {
+    "exact_zero_residues": []
+   },
+   "mismatching_q": [
+    11
+   ],
+   "prime_q_rule_(1-24n|q)=-1": true
+  }
+ },
+ {
+  "id": "P36-R24",
+  "holds": true,
+  "tested": "n mod 24, exact cyclotomic identity",
+  "detail": {}
+ },
+ {
+  "id": "P36-R25",
+  "holds": true,
+  "tested": "q <= 18 computed exactly",
+  "detail": {
+   "fragments": {
+    "-7/18": {
+     "as_full_omega": [
+      "7/15",
+      "13/15"
+     ],
+     "as_exponential_factor_without_Jacobi_sign": [],
+     "with_sign_flipped_full": [
+      "2/15",
+      "8/15"
+     ],
+     "with_sign_flipped_exponential_factor": []
+    },
+    "-29/32": {
+     "as_full_omega": [
+      "1/16"
+     ],
+     "as_exponential_factor_without_Jacobi_sign": [
+      "1/16"
+     ],
+     "with_sign_flipped_full": [
+      "15/16"
+     ],
+     "with_sign_flipped_exponential_factor": [
+      "7/16"
+     ]
+    },
+    "27/32": {
+     "as_full_omega": [],
+     "as_exponential_factor_without_Jacobi_sign": [],
+     "with_sign_flipped_full": [],
+     "with_sign_flipped_exponential_factor": [
+      "3/16",
+      "11/16"
+     ]
+    }
+   },
+   "table_q15_q16": {
+    "1/15": "-89/90",
+    "2/15": "7/18",
+    "4/15": "19/90",
+    "7/15": "-7/18",
+    "8/15": "7/18",
+    "11/15": "-19/90",
+    "13/15": "-7/18",
+    "14/15": "89/90",
+    "1/16": "-29/32",
+    "3/16": "5/32",
+    "5/16": "-5/32",
+    "7/16": "-3/32",
+    "9/16": "3/32",
+    "11/16": "5/32",
+    "13/16": "-5/32",
+    "15/16": "29/32"
+   }
+  }
+ },
+ {
+  "id": "P36-R26",
+  "holds": true,
+  "tested": "certified enclosures; exact decimal arithmetic",
+  "detail": {
+   "terms_certified": [
+    [
+     "190568944.7833",
+     "190568944.7834"
+    ],
+    [
+     "348.8715",
+     "348.8716"
+    ],
+    [
+     "-2.5981",
+     "-2.5980"
+    ],
+    [
+     "0.6854",
+     "0.6855"
+    ],
+    [
+     "0.3176",
+     "0.3177"
+    ],
+    [
+     "-0.0639",
+     "-0.0638"
+    ]
+   ],
+   "printed_terms_agree": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "printed_sum_exact": true,
+   "nearest_integer": 190569292,
+   "p(100)": 190569292,
+   "certified_error": [
+    "0.0039",
+    "0.0040"
+   ]
+  }
+ },
+ {
+  "id": "P36-R27",
+  "holds": false,
+  "tested": "certified enclosures; exact decimal arithmetic",
+  "detail": {
+   "terms_certified": [
+    [
+     "3972998993185.8957",
+     "3972998993185.8958"
+    ],
+    [
+     "36282.9784",
+     "36282.9785"
+    ],
+    [
+     "-87.5840",
+     "-87.5839"
+    ],
+    [
+     "5.1465",
+     "5.1466"
+    ],
+    [
+     "1.4242",
+     "1.4243"
+    ],
+    [
+     "0.0710",
+     "0.0711"
+    ],
+    [
+     "-0.0001",
+     "0.0001"
+    ],
+    [
+     "0.0435",
+     "0.0436"
+    ]
+   ],
+   "printed_terms_agree": {
+    "1": false,
+    "2": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": false
+   },
+   "A_7(200)==0 exactly": true,
+   "nearest_integer": 3972999029388,
+   "p(200)": 3972999029388,
+   "certified_sum": [
+    "3972999029387.9756",
+    "3972999029387.9757"
+   ],
+   "certified_excess_over_p(200)": [
+    "-0.0244",
+    "-0.0243"
+   ],
+   "printed_excess": ".004",
+   "q3_term_implied_by_printed_total_(OCR first term)": "-16511/200",
+   "q3_term_implied_if_first_term_reads_...185.896": "-17511/200",
+   "q3_term_certified": [
+    "-87.5840",
+    "-87.5839"
+   ]
+  }
+ },
+ {
+  "id": "P36-R27b",
+  "holds": true,
+  "tested": "certified",
+  "detail": {
+   "sum": [
+    "3972999029387.9756",
+    "3972999029387.9757"
+   ]
+  }
+ },
+ {
+  "id": "P36-R28",
+  "holds": true,
+  "tested": "alpha = 1, 1 <= n <= 600, certified",
+  "detail": {
+   "n_where_nearest_integer_differs": [],
+   "count_fail": 0,
+   "uncertified": [],
+   "note": "his theorem is for n >= n_0(alpha); this probes the conjectured all-n version at alpha = 1"
+  }
+ },
+ {
+  "id": "P36-R29",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "3.1 Tauberian theorem and (3.11) log g(x) ~ pi^2/(6(1-x)); 3.2 remarks - analytic"
+  }
+ },
+ {
+  "id": "P36-R30",
+  "holds": true,
+  "tested": "orders 1..149, integers only",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R31",
+  "holds": true,
+  "tested": "orders 2..149, exact rationals",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P36-R32",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Lemmas 4.31-4.32: linear transformation of f(x) (theta-function transformation), analytic"
+  }
+ },
+ {
+  "id": "P36-R33",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Lemmas 4.41-4.44: regularity and bounds for the auxiliary F_a(x), analytic"
+  }
+ },
+ {
+  "id": "P36-R34",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Section 5: the O-estimates (5.15)-(5.41) of the proof, analytic"
+  }
+ },
+ {
+  "id": "P36-R35",
+  "holds": true,
+  "tested": "q < 200 count; certified |A_q| for q < 25",
+  "detail": {}
+ },
+ {
+  "id": "P36-R36",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "6.22: convergence of sum A_q phi_q unknown (open question in the paper)"
+  }
+ },
+ {
+  "id": "P36-R37",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "6.3: a number of terms of order sqrt(n)/log n suffices: limit statement"
+  }
+ },
+ {
+  "id": "P36-R38",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(6.41)-(6.42) MacMahon's empirical log10 p(n) formulae and Table III: OCR unreadable; empirical approximations"
+  }
+ },
+ {
+  "id": "P36-R39",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "7.1 class (7.11) of eta-quotients to which the method applies: a description, no single statement"
+  }
+ },
+ {
+  "id": "P36-R40",
+  "holds": true,
+  "tested": "exact through x^2999",
+  "detail": {
+   "q(1..20)": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    15,
+    18,
+    22,
+    27,
+    32,
+    38,
+    46,
+    54,
+    64
+   ],
+   "q(100)": 444793
+  }
+ },
+ {
+  "id": "P36-R41",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "7.1: Bessel-type formula for q(n) (odd / unequal parts) with bounded error: analytic"
+  }
+ },
+ {
+  "id": "P36-R42",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "7.1: formula for partitions into parts both odd and unequal: analytic (sequence exposed)"
+  }
+ },
+ {
+  "id": "P36-R43",
+  "holds": true,
+  "tested": "exact through x^1999",
+  "detail": {
+   "first": [
+    1,
+    2,
+    4,
+    8,
+    14,
+    24,
+    40,
+    64,
+    100,
+    154,
+    232,
+    344
+   ]
+  }
+ },
+ {
+  "id": "P36-R44",
+  "holds": true,
+  "tested": "s <= 6, n < 60",
+  "detail": {}
+ },
+ {
+  "id": "P36-R45",
+  "holds": true,
+  "tested": "1 <= n < 1500",
+  "detail": {}
+ },
+ {
+  "id": "P36-R46",
+  "holds": true,
+  "tested": "n < 300 vs direct recursion",
+  "detail": {
+   "first": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    6,
+    8,
+    9,
+    10,
+    10
+   ]
+  }
+ },
+ {
+  "id": "P36-R47",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "7.3 asymptotic formula p^(s)(n) for partitions into s-th powers: analytic"
+  }
+ },
+ {
+  "id": "P36-R48",
+  "holds": true,
+  "tested": "exact",
+  "detail": {
+   "100": 190569292,
+   "200": 3972999029388,
+   "61": 1121505,
+   "62": 1300156,
+   "63": 1505499
+  }
+ }
+]

@@ -1,0 +1,158 @@
+[
+ {
+  "id": "P16-R01",
+  "paper": "P16",
+  "paper_title": "On certain infinite series",
+  "joint_with_hardy": false,
+  "page_1927": "129",
+  "where": "section 1, eqs (1)-(4)",
+  "statement_as_written": "(definitions of the functions and series treated; lost in the OCR)",
+  "transcription_note": "Printed pages 129-131 are almost entirely missing from the OCR; only fragments survive.",
+  "kind": "definition",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "text lost in the OCR",
+  "algorithm": {
+   "module": "algorithms/P16.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "text lost in the OCR"
+  }
+ },
+ {
+  "id": "P16-R02",
+  "paper": "P16",
+  "paper_title": "On certain infinite series",
+  "joint_with_hardy": false,
+  "page_1927": "129",
+  "where": "eqs (5),(6)",
+  "statement_as_written": "an integral involving cosh{(1-i)sqrt(alpha t)} cosh{(1+i)sqrt(beta t)} ...; using a result of Lerch, F(alpha) = f(alpha) (6)",
+  "transcription_note": "Printed pages 129-131 are almost entirely missing from the OCR; only fragments survive.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "text mostly lost; analytic",
+  "algorithm": {
+   "module": "algorithms/P16.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "text mostly lost; analytic"
+  }
+ },
+ {
+  "id": "P16-R03",
+  "paper": "P16",
+  "paper_title": "On certain infinite series",
+  "joint_with_hardy": false,
+  "page_1927": "130-131",
+  "where": "eqs (7)-(16)",
+  "statement_as_written": "(the general transformation formulae of the paper; lost in the OCR)",
+  "transcription_note": "Printed pages 129-131 are almost entirely missing from the OCR; only fragments survive.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "text lost in the OCR",
+  "algorithm": {
+   "module": "algorithms/P16.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "text lost in the OCR"
+  }
+ },
+ {
+  "id": "P16-R04",
+  "paper": "P16",
+  "paper_title": "On certain infinite series",
+  "joint_with_hardy": false,
+  "page_1927": "132",
+  "where": "eqs (17)-(19)",
+  "statement_as_written": "particular cases of (16): 1/(8pi)? + cos(pi/a)/(e^{2pi}-1) + 2cos(4pi/a)/(e^{4pi}-1) + 3cos(9pi/a)/(e^{6pi}-1) + ... = (closed form) if a is a positive even integer; similar series with denominators 8pi + ... and cos(pi n^2 ... /a) for a a positive odd integer, and with cos(2pi/a), 2cos(8pi/a), 3cos(18pi/a)",
+  "transcription_note": "Printed pages 129-131 are almost entirely missing from the OCR; only fragments survive.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "the right-hand sides are lost in the OCR; the left sides can be enclosed with certified bounds but there is no stated value to compare",
+  "algorithm": {
+   "module": "algorithms/P16.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "the right-hand sides are lost in the OCR; the left sides can be enclosed with certified bounds but there is no stated value to compare"
+  }
+ },
+ {
+  "id": "P16-R05",
+  "paper": "P16",
+  "paper_title": "On certain infinite series",
+  "joint_with_hardy": false,
+  "page_1927": "132",
+  "where": "eq (20)",
+  "statement_as_written": "different functions have the same asymptotic expansion for small n: 1/(8pi) + cos n/(e^{2pi}-1) + 2cos 4n/(e^{4pi}-1) + 3cos 9n/(e^{6pi}-1) + ... and int_0^inf x cos(n x^2)/(e^{2 pi x} - 1) dx both have the expansion 1/24 - n^2/1008 + n^4/6336 - n^6/17280 + ...",
+  "transcription_note": "1/(8pi) read from the fragment '^ + ^zr 1'; confirmed by the m = 0 certified identity.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "the coefficients are exactly (-1)^m B_{4m+2}/((2m)!(8m+4)) (checked); certified enclosures confirm sum_k k^{4m+1}/(e^{2pi k}-1) = B_{4m+2}/(8m+4) for m = 1..4 (= the integral moments) and = 1/24 - 1/(8pi) for m = 0, which is why the sum carries the extra 1/(8pi)",
+  "reason_if_not_full": "an asymptotic statement about functions; the exact content is the moment identities and their rational values",
+  "algorithm": {
+   "module": "algorithms/P16.py",
+   "check": "P16-R05",
+   "sequence": "P16-R05-num / P16-R05-den"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact Bernoulli coefficients; certified exp sums (60 terms + tail bound)",
+   "detail": "coefficients 1/24, -1/1008, 1/6336, -1/17280 exact; sum_k k^{4m+1}/(e^{2pi k}-1) vs B_{4m+2}/(8m+4) (m=0: 1/24 - 1/(8pi), so the series in (20) carries the 1/(8pi) term): m=0: 64 digits; m=1: 64 digits; m=2: 64 digits; m=3: 64 digits; m=4: 64 digits"
+  }
+ },
+ {
+  "id": "P16-R06",
+  "paper": "P16",
+  "paper_title": "On certain infinite series",
+  "joint_with_hardy": false,
+  "page_1927": "132",
+  "where": "footnote to (20)",
+  "statement_as_written": "This series (in spite of the appearance of the first few terms) diverges for all values of n",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios |c_{m+1}/c_m| of the coefficients increase without bound (checked m = 5..60, reaching about 148), so the series diverges for every n != 0",
+  "reason_if_not_full": "divergence is a limit statement; the exact check shows the growth of the ratio over the tested range",
+  "algorithm": {
+   "module": "algorithms/P16.py",
+   "check": "P16-R06",
+   "sequence": "P16-R05-num / P16-R05-den"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact rationals m = 5..60",
+   "detail": "|c_{m+1}/c_m| increasing, reaching 147.827 at m = 59 (terms ~ (4m)!/((2m)!(2pi)^{4m}) n^{2m} -> divergence for all n != 0)"
+  }
+ }
+]

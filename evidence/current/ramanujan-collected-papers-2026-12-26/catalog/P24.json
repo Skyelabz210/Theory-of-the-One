@@ -1,0 +1,583 @@
+[
+ {
+  "id": "P24-R01",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1",
+  "statement_as_written": "there is at least one prime p such that x < p <= 2x, if x >= 1 (Bertrand's postulate)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "a prime in (n, 2n] for every integer n <= 10^6 (equivalent for real x)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r01",
+   "sequence": "P24-R01"
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every integer n <= 10^6 has a prime in (n, 2n] (equivalent to the statement for real x in [n, n+1))",
+   "detail": {
+    "bad": [],
+    "x < 162 verified directly": true
+   }
+  }
+ },
+ {
+  "id": "P24-R02",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "psi(x) = theta(x) + theta(sqrt x) + theta(x^(1/3)) + ...",
+  "transcription_note": "his v(x) is theta(x), the sum of the logarithms of the primes not exceeding x",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exponentiated: lcm(1..n) = prod_k (product of primes <= n^(1/k)), exact for n <= 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r02",
+   "sequence": "P24-R02"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(1) exponentiated: lcm(1..n) = prod_k (product of primes <= n^(1/k)), n <= 3000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R03",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (2)",
+  "statement_as_written": "log [x]! = psi(x) + psi(x/2) + psi(x/3) + ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exponentiated: [x]! = prod_k lcm(1..[x/k]), n <= 800",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(2) exponentiated: [x]! = prod_k lcm(1..[x/k]), n <= 800",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R04",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (3)",
+  "statement_as_written": "psi(x) - 2 psi(sqrt x) = theta(x) - theta(sqrt x) + theta(x^(1/3)) - ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rational identity lcm(n)/lcm([sqrt n])^2 = prod_k P(n^(1/k))^((-1)^(k+1)), n <= 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(3) exponentiated: lcm(1..n)/lcm(1..[sqrt n])^2 = prod_k P(n^(1/k))^((-1)^(k+1)), n <= 3000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R05",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (4)",
+  "statement_as_written": "log [x]! - 2 log [x/2]! = psi(x) - psi(x/2) + psi(x/3) - ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rational identity [x]!/[x/2]!^2 = prod_k lcm(1..[x/k])^((-1)^(k+1)), n <= 1200",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r05",
+   "sequence": "P24-R05"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(4) exponentiated: [x]!/[x/2]!^2 = prod_k lcm(1..[x/k])^((-1)^(k+1)), n <= 1200",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R06",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (5)",
+  "statement_as_written": "psi(x) - 2 psi(sqrt x) <= theta(x) <= psi(x)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "lcm(n) <= P(n) lcm([sqrt n])^2 and P(n) | lcm(n), n <= 6000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r06",
+   "sequence": "P24-R06"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(5): psi(x) - 2 psi(sqrt x) <= theta(x) <= psi(x) as lcm(n) <= P(n) lcm([sqrt n])^2 and P(n) | lcm(n), n <= 6000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R07",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (6)",
+  "statement_as_written": "psi(x) - psi(x/2) <= log [x]! - 2 log [x/2]! <= psi(x) - psi(x/2) + psi(x/3)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exponentiated integer comparisons, n <= 4000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(6) exponentiated: lcm(n)/lcm(n/2) <= [x]!/[x/2]!^2 <= lcm(n) lcm(n/3)/lcm(n/2), n <= 4000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R08",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (7)",
+  "statement_as_written": "log Gamma(x) - 2 log Gamma(x/2 + 1/2) <= log [x]! - 2 log [x/2]! <= log Gamma(x+1) - 2 log Gamma(x/2 + 1/2)",
+  "transcription_note": "Gamma arguments partly garbled ('4\u00ae+4', 'i\u00ae + i'); the reading x/2 + 1/2 in both members is the one that holds (x/2 + 1 in the left member fails at x = 1)",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "every integer x <= 800: factorials exact, half-integer Gamma values via Gamma(m+1/2)^2 = pi ((2m)!/(4^m m!))^2 with Machin brackets of pi",
+  "reason_if_not_full": "for non-integral x the statement rests on monotonicity of Gamma (real-variable)",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(7) at every integer x <= 800 with exact factorials and Machin brackets of pi for half-integer Gamma values; non-integral x rests on the monotonicity of Gamma (not re-checked)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R09",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (8)",
+  "statement_as_written": "log [x]! - 2 log [x/2]! < (3/4) x, if x > 0",
+  "transcription_note": "fraction read as 3/4 ('i x'), consistent with (10),(12)",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "logarithmic inequality exponentiated into an integer comparison; for real x in [n, n+1) the worst end of the interval is used; e replaced by 2718/1000 or 2719/1000 on the safe side; n <= 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(8): log[x]! - 2 log[x/2]! < (3/4)x for x > 0: ([n]!/[n/2]!^2)^4 < e^(3n) with e > 2718/1000, every n <= 3000 (worst point of [n, n+1) is x = n)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R10",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (9)",
+  "statement_as_written": "log [x]! - 2 log [x/2]! > (2/3) x, if x > 300",
+  "transcription_note": "fraction read as 2/3 ('\u00a7x')",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "logarithmic inequality exponentiated into an integer comparison; for real x in [n, n+1) the worst end of the interval is used; e replaced by 2718/1000 or 2719/1000 on the safe side; 300 <= n <= 3000 (it holds from n = 125 on, through 400)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(9): log[x]! - 2 log[x/2]! > (2/3)x for x > 300: B^3 > e^(2(n+1)) with e < 2719/1000, n = 300..3000",
+   "detail": {
+    "bad": [],
+    "from which integer n the inequality holds through 400": 125
+   }
+  }
+ },
+ {
+  "id": "P24-R11",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (10)",
+  "statement_as_written": "psi(x) - psi(x/2) < (3/4) x, if x > 0",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "logarithmic inequality exponentiated into an integer comparison; for real x in [n, n+1) the worst end of the interval is used; e replaced by 2718/1000 or 2719/1000 on the safe side; n <= 4000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(10): psi(x) - psi(x/2) < (3/4)x for x > 0: (lcm(n)/lcm(n/2))^4 < e^(3n), n <= 4000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R12",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "208",
+  "where": "section 1, eq (11)",
+  "statement_as_written": "psi(x) - psi(x/2) + psi(x/3) > (2/3) x, if x > 300",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "logarithmic inequality exponentiated into an integer comparison; for real x in [n, n+1) the worst end of the interval is used; e replaced by 2718/1000 or 2719/1000 on the safe side; 300 <= n <= 4000 (last failure below 300 is at n = 26)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(11): psi(x) - psi(x/2) + psi(x/3) > (2/3)x for x > 300, n = 300..4000 (worst point x -> n+1)",
+   "detail": {
+    "bad": [],
+    "largest n < 300 where it fails": 26
+   }
+  }
+ },
+ {
+  "id": "P24-R13",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 1, eq (12)",
+  "statement_as_written": "psi(x) < (3/2) x, if x > 0 (changing x to x/2, x/4, ... in (10) and adding)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "logarithmic inequality exponentiated into an integer comparison; for real x in [n, n+1) the worst end of the interval is used; e replaced by 2718/1000 or 2719/1000 on the safe side; n <= 4000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(12): psi(x) < (3/2)x for x > 0: lcm(1..n)^2 < e^(3n), n <= 4000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R14",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 1, eq (13)",
+  "statement_as_written": "psi(x) - psi(x/2) + psi(x/3) <= theta(x) + 2 psi(sqrt x) - theta(x/2) + psi(x/3) < theta(x) - theta(x/2) + x/2 + 3 sqrt x",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "both steps exponentiated, n <= 4000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r14",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(13): both steps exponentiated, n <= 4000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R15",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 1, eq (14)",
+  "statement_as_written": "theta(x) - theta(x/2) > x/6 - 3 sqrt x, if x > 300",
+  "transcription_note": "fraction read as 1/6 (=2/3 - 1/2)",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "logarithmic inequality exponentiated into an integer comparison; for real x in [n, n+1) the worst end of the interval is used; e replaced by 2718/1000 or 2719/1000 on the safe side; 300 <= n <= 6000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r15",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(14): theta(x) - theta(x/2) > x/6 - 3 sqrt x for x > 300: (P(n)/P(n/2))^6 > e^((n+1) - 18[sqrt(n+1)]), n = 300..6000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R16",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 1",
+  "statement_as_written": "it is obvious that x/6 - 3 sqrt x > 0, if x > 324",
+  "transcription_note": "relation sign before 324 garbled; at x = 324 the expression is exactly 0",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "x/6 > 3 sqrt x <=> x^2 > 324 x <=> x > 324 (exact)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r16",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x/6 - 3 sqrt x > 0  <=>  x^2 > 324 x  <=>  x > 324 (zero at x = 324 exactly)",
+   "detail": {
+    "value at 324": 0
+   }
+  }
+ },
+ {
+  "id": "P24-R17",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 1, eq (15)",
+  "statement_as_written": "theta(2x) - theta(x) > 0, if x >= 162: there is at least one prime between x and 2x if x > 162; by actual verification, true for smaller values",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "n <= 10^6, including all n < 162",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r17",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   162
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "(15): theta(2x) - theta(x) > 0 for x >= 162 (and all smaller x by direct verification), n <= 10^6",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R18",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 2, eq (16)",
+  "statement_as_written": "theta(x) - theta(x/2) <= {pi(x) - pi(x/2)} log x for all values of x",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "P(n)/P([n/2]) <= n^(pi(n)-pi(n/2)), n <= 6000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(16): theta(x) - theta(x/2) <= (pi(x) - pi(x/2)) log x: P(n)/P(n/2) <= n^(pi(n)-pi(n/2)), n <= 6000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R19",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 2, eq (17)",
+  "statement_as_written": "pi(x) - pi(x/2) > (1/log x)(x/6 - 3 sqrt x), if x > 300",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "logarithmic inequality exponentiated into an integer comparison; for real x in [n, n+1) the worst end of the interval is used; e replaced by 2718/1000 or 2719/1000 on the safe side; 300 <= n <= 5000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r19",
+   "sequence": "P24-R19"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(17): pi(x) - pi(x/2) > (x/6 - 3 sqrt x)/log x for x > 300, as n^(6c) > e^((n+1) - 18[sqrt(n+1)]), n = 300..5000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P24-R20",
+  "paper": "P24",
+  "paper_title": "A proof of Bertrand's postulate",
+  "joint_with_hardy": false,
+  "page_1927": "209",
+  "where": "section 2, eq (18)",
+  "statement_as_written": "pi(x) - pi(x/2) >= 1, 2, 3, 4, 5, ..., if x >= 2, 11, 17, 29, 41, ... respectively",
+  "transcription_note": "",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "least thresholds computed exactly from pi(n) - pi([n/2]) for n <= 200000; the tail beyond 200000 is (17), whose right side exceeds 1000 there (exact certificate); the continuation of his '...' is the sequence P24-R20",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P24.py",
+   "check": "r20",
+   "sequence": "P24-R20"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(18) the thresholds 2, 11, 17, 29, 41 for pi(x) - pi(x/2) >= 1..5: exact counts for x <= 200000, the tail x > 200000 from (17) whose right side there exceeds 1000",
+   "detail": {
+    "first 12 thresholds": [
+     2,
+     11,
+     17,
+     29,
+     41,
+     47,
+     59,
+     67,
+     71,
+     97,
+     101,
+     107
+    ],
+    "tail certificate (RHS of (17) > 1000 at 200000)": true
+   }
+  }
+ }
+]

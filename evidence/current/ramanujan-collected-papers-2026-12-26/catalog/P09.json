@@ -1,0 +1,431 @@
+[
+ {
+  "id": "P09-R01",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "47",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "sqrt1 + sqrt2 + sqrt3 + ... + sqrt n = C_1 + (2/3) n sqrt n + (1/2) sqrt n + (1/6)[{sqrt n + sqrt(n+1)}^-3 + {sqrt(n+1) + sqrt(n+2)}^-3 + {sqrt(n+2) + sqrt(n+3)}^-3 + ...], where C_1 is a constant such that phi_1(1) = 0.",
+  "transcription_note": "The coefficient of the bracket is unreadable ('i'); solved exactly from the telescoping condition: 1/6.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact identity in Q[sqrt n, sqrt(n+1)] for n = 0..400 (1/(a+b) = b - a).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R01",
+   "sequence": "P09-R15_floor(sqrt1+...+sqrt n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[sqrt n, sqrt(n+1)] for n = 0..400",
+   "detail": "sqrt1+...+sqrt n = C1 + 2/3 n sqrt n + 1/2 sqrt n + 1/6 sum_v (sqrt(n+v)+sqrt(n+v+1))^-3; failures []"
+  }
+ },
+ {
+  "id": "P09-R02",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "47",
+  "where": "section 1, eq (2)",
+  "statement_as_written": "But it is known that C_1 = -(1/(4pi))(1/(1 sqrt1) + 1/(2 sqrt2) + 1/(3 sqrt3) + ...).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "certified: C_1 from (14) at n = 400 (integer square-root bounds) vs -zeta(3/2)/(4pi) (convexity tail bounds); agree to 1e-10.",
+  "reason_if_not_full": "zeta(3/2), pi",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: C1 from (14) at n = 400 vs -zeta(3/2)/(4 pi) (zeta tail by convexity)",
+   "detail": {
+    "C1": "[-0.2078862251..., -0.2078862249...]",
+    "-(1/(4pi))(1/1sqrt1 + 1/2sqrt2 + ...)": "[-0.2078862249..., -0.2078862249...]",
+    "agree": true
+   }
+  }
+ },
+ {
+  "id": "P09-R03",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "47",
+  "where": "section 1, eq (3)",
+  "statement_as_written": "Putting n = 1 in (1) and using (2), we obtain 2pi{1/(sqrt0 + sqrt1)^3 + 1/(sqrt1 + sqrt2)^3 + 1/(sqrt2 + sqrt3)^3 + ...} = 3{1/(sqrt1)^3 + 1/(sqrt2)^3 + 1/(sqrt3)^3 + ...}.",
+  "transcription_note": "Factors 2pi and 3 read from the OCR fragments and fixed by (1)-(2); confirmed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified: direct sum v <= 3000 + tail by convexity with the exact antiderivative 2(a^3+b^3) - 8/5(b^5 - a^5).",
+  "reason_if_not_full": "pi, zeta(3/2)",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: v = 0..3000 + convexity tail with the exact antiderivative",
+   "detail": {
+    "2pi{1/(sqrt0+sqrt1)^3 + 1/(sqrt1+sqrt2)^3 + ...}": "[7.83712604..., 7.83712604...]",
+    "3{1/(sqrt1)^3 + 1/(sqrt2)^3 + ...}": "[7.83712604..., 7.83712604...]",
+    "agree": true
+   }
+  }
+ },
+ {
+  "id": "P09-R04",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "47",
+  "where": "section 2, eq (4)",
+  "statement_as_written": "1 sqrt1 + 2 sqrt2 + 3 sqrt3 + ... + n sqrt n = C_2 + (2/5) n^2 sqrt n + (1/2) n sqrt n + (1/8) sqrt n + (1/40)[{sqrt n + sqrt(n+1)}^-5 + {sqrt(n+1) + sqrt(n+2)}^-5 + ...]",
+  "transcription_note": "Bracket coefficient read as 1/40 and confirmed exactly.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact identity in Q[sqrt n, sqrt(n+1)] for n = 0..400 (1/(a+b) = b - a).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[sqrt n, sqrt(n+1)] for n = 0..400",
+   "detail": "1 sqrt1 + ... + n sqrt n = C2 + 2/5 n^2 sqrt n + 1/2 n sqrt n + 1/8 sqrt n + 1/40 sum_v (...)^-5; failures []"
+  }
+ },
+ {
+  "id": "P09-R05",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "48",
+  "where": "section 2, eq (5)",
+  "statement_as_written": "But it is known that C_2 = -(3/(16 pi^2))(1/(1^2 sqrt1) + 1/(2^2 sqrt2) + 1/(3^2 sqrt3) + ...).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosures.",
+  "reason_if_not_full": "zeta(5/2), pi^2",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: C2 from (4) at n = 400 vs -3 zeta(5/2)/(16 pi^2)",
+   "detail": {
+    "C2": "[-0.0254852021..., -0.0254851367...]",
+    "-(3/(16pi^2))(1/1^2sqrt1 + 1/2^2sqrt2 + ...)": "[-0.0254852018..., -0.0254852018...]",
+    "agree": true
+   }
+  }
+ },
+ {
+  "id": "P09-R06",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "48",
+  "where": "section 2, eq (6)",
+  "statement_as_written": "It is easy to see from (4) and (5) that 2pi^2{1/(sqrt0 + sqrt1)^5 + 1/(sqrt1 + sqrt2)^5 + 1/(sqrt2 + sqrt3)^5 + ...} = 15{1/(sqrt1)^5 + 1/(sqrt2)^5 + 1/(sqrt3)^5 + ...}.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosures.",
+  "reason_if_not_full": "pi^2, zeta(5/2)",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "2pi^2{1/(sqrt0+sqrt1)^5 + 1/(sqrt1+sqrt2)^5 + ...}": "[20.1223063..., 20.1223088...]",
+    "15{1/(sqrt1)^5 + 1/(sqrt2)^5 + ...}": "[20.1223088..., 20.1223088...]",
+    "agree": true
+   }
+  }
+ },
+ {
+  "id": "P09-R07",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "48",
+  "where": "section 3, eq (7)",
+  "statement_as_written": "1^2 sqrt1 + 2^2 sqrt2 + ... + n^2 sqrt n = C_3 + sqrt n ((2/7) n^3 + (1/2) n^2 + (5/24) n) - (1/96)[{sqrt n + sqrt(n+1)}^-3 + ...] + (1/224)[{sqrt n + sqrt(n+1)}^-7 + ...]",
+  "transcription_note": "Coefficients and exponents of the two brackets unreadable; solved exactly from the telescoping condition (unique): -1/96 with exponent -3, +1/224 with exponent -7.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact identity in Q[sqrt n, sqrt(n+1)] for n = 0..400 (1/(a+b) = b - a).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[sqrt n, sqrt(n+1)] for n = 0..400",
+   "detail": "sum k^2 sqrt k = C3 + sqrt n (2/7 n^3 + 1/2 n^2 + 5/24 n) - 1/96 sum(...)^-3 + 1/224 sum(...)^-7; failures []"
+  }
+ },
+ {
+  "id": "P09-R08",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "48",
+  "where": "section 3, eq (8)",
+  "statement_as_written": "1^3 sqrt1 + 2^3 sqrt2 + ... + n^3 sqrt n = C_4 + sqrt n ((2/9) n^4 + (1/2) n^3 + (7/24) n^2 - 7/384) - (1/192)[{sqrt n + sqrt(n+1)}^-5 + ...] + (1/1152)[{sqrt n + sqrt(n+1)}^-9 + ...]",
+  "transcription_note": "Polynomial and bracket coefficients largely unreadable; solved exactly (unique) and confirmed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact identity in Q[sqrt n, sqrt(n+1)] for n = 0..400 (1/(a+b) = b - a).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[sqrt n, sqrt(n+1)] for n = 0..400",
+   "detail": "sum k^3 sqrt k = C4 + sqrt n (2/9 n^4 + 1/2 n^3 + 7/24 n^2 - 7/384) - 1/192 sum(...)^-5 + 1/1152 sum(...)^-9; failures []"
+  }
+ },
+ {
+  "id": "P09-R09",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "48",
+  "where": "section 3, eq (9)",
+  "statement_as_written": "The constants C_3, C_4, ... can be ascertained from the well-known result that the constant in the approximate summation of the series 1^{r-1} + 2^{r-1} + 3^{r-1} + ... is 2 Gamma(r) cos(pi r/2)/(2pi)^r (1/1^r + 1/2^r + 1/3^r + 1/4^r + ...), provided that the real part of r is greater than 1.",
+  "transcription_note": "Gamma(r) and cos(pi r/2) factors read from the standard functional equation (the OCR shows '2ξ(?) ... (2π)^r'); confirmed.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "exact at even r: the constant left by the terminating Euler-Maclaurin polynomial of sum k^{r-1} equals (-1)^{r/2} B_r/r = 2 Gamma(r) cos(pi r/2) zeta(r)/(2pi)^r, r = 2..30; half-integer r covered by R02 and R05.",
+  "reason_if_not_full": "at non-even r the value is transcendental",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "even r = 2..30 (exact rationals)",
+   "detail": "2 Gamma(r) cos(pi r/2) zeta(r)/(2pi)^r = (-1)^{r/2} B_r/r is exactly the constant of sum k^(r-1); failures []"
+  }
+ },
+ {
+  "id": "P09-R10",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "48",
+  "where": "section 4, eq (10)",
+  "statement_as_written": "1/sqrt1 + 1/sqrt2 + 1/sqrt3 + ... + 1/sqrt n = C_0 + 2 sqrt n + 1/(2 sqrt n) - (1/2)[{sqrt n + sqrt(n+1)}^-3/sqrt{n(n+1)} + {sqrt(n+1) + sqrt(n+2)}^-3/sqrt{(n+1)(n+2)} + ...]",
+  "transcription_note": "Coefficient read as -1/2 and confirmed exactly.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact identity in Q[sqrt n, sqrt(n+1)] for n = 1..400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[sqrt n, sqrt(n+1)] for n = 1..400",
+   "detail": "sum 1/sqrt k = C0 + 2 sqrt n + 1/(2 sqrt n) - 1/2 sum_v (...)^-3/sqrt((n+v)(n+v+1)); failures []"
+  }
+ },
+ {
+  "id": "P09-R11",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "48",
+  "where": "section 4, eqs (11), (12)",
+  "statement_as_written": "from (10), 1/sqrt1 + 1/sqrt2 + ... + 1/sqrt n - 2 sqrt n -> C_0 as n -> infinity (11); also sqrt2(1/sqrt2 + 1/sqrt4 + ... + 1/sqrt(2n)) - 2 sqrt(2n) -> ... (12)",
+  "transcription_note": "(12) partly garbled; the limit form is tested through (10): 0 < sum - 2 sqrt n - C_0 <= 1/(2 sqrt n).",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified at n = 10, 100, 1000.",
+  "reason_if_not_full": "C_0 irrational",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified, n = 10, 100, 1000",
+   "detail": {
+    "(11): 1/sqrt1 + ... + 1/sqrt n - 2 sqrt n -> C0 (difference in (0, 1/(2 sqrt n)])": true,
+    "rows": [
+     {
+      "n": 10,
+      "sum - 2 sqrt n - C0": "[0.15679708..., 0.15679755...]"
+     },
+     {
+      "n": 100,
+      "sum - 2 sqrt n - C0": "[0.04995833..., 0.04995879...]"
+     },
+     {
+      "n": 1000,
+      "sum - 2 sqrt n - C0": "[0.01581007..., 0.01581053...]"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "P09-R12",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "49",
+  "where": "section 4, eq (13)",
+  "statement_as_written": "Subtracting (12) from (11) we see that C_0 = -(1 + sqrt2)(1/sqrt1 - 1/sqrt2 + 1/sqrt3 - 1/sqrt4 + ...).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified: C_0 from (10) at n = 2000 vs -(1+sqrt2) eta(1/2) (paired terms, convexity tail with exact antiderivative).",
+  "reason_if_not_full": "irrational constants",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: C0 from (10) at n = 2000 vs -(1+sqrt2)(1/sqrt1 - 1/sqrt2 + 1/sqrt3 - ...)",
+   "detail": {
+    "C0": "[-1.4603549..., -1.4603545...]",
+    "-(1+sqrt2) eta(1/2)": "[-1.4603545..., -1.4603545...]",
+    "agree": true
+   }
+  }
+ },
+ {
+  "id": "P09-R13",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "49",
+  "where": "section 4, eq (14)",
+  "statement_as_written": "We can also shew, by induction, that sqrt1 + sqrt2 + sqrt3 + ... + sqrt n = C_1 + (2/3) n sqrt n + (1/2) sqrt n + 1/(24 sqrt n) - (1/24)[{sqrt n + sqrt(n+1)}^-5/sqrt{n(n+1)} + {sqrt(n+1) + sqrt(n+2)}^-5/sqrt{(n+1)(n+2)} + ...]",
+  "transcription_note": "Coefficients 1/24 visible; exponent -5 confirmed exactly.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact identity for n = 1..400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[sqrt n, sqrt(n+1)] for n = 1..400",
+   "detail": "sum sqrt k = C1 + 2/3 n sqrt n + 1/2 sqrt n + 1/(24 sqrt n) - 1/24 sum_v (...)^-5/sqrt((n+v)(n+v+1)); failures []"
+  }
+ },
+ {
+  "id": "P09-R14",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "49",
+  "where": "section 4, eq (15)",
+  "statement_as_written": "The asymptotic expansion of sqrt1 + sqrt2 + ... + sqrt n for large values of n can be shewn to be C_1 + (2/3) n sqrt n + (1/2) sqrt n + (1/(24 sqrt n))(1 - 1/(80 n^2) + 1/(384 n^4) - ...) [= ... + 1/(24 sqrt n) - 1/(1920 n^2 sqrt n) + 1/(9216 n^4 sqrt n) - ...], using the Euler-Maclaurin sum formula.",
+  "transcription_note": "OCR shows '1920' and '9216'; coefficients confirmed exactly from Bernoulli numbers.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Euler-Maclaurin coefficients; enveloping certified on differences (C_1 cancels).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R14",
+   "sequence": "P09-R14_EM_coefficient_numerators"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact coefficients; certified enveloping on differences",
+   "detail": {
+    "coefficients 1/24, -1/1920, 1/9216 (then -11/163840, 65/786432)": true,
+    "C1 + 2/3 n sqrt n + 1/2 sqrt n + 1/(24 sqrt n) - 1/(1920 n^2 sqrt n) + 1/(9216 n^4 sqrt n) - ... enveloping": "holds"
+   }
+  }
+ },
+ {
+  "id": "P09-R15",
+  "paper": "P09",
+  "paper_title": "On the sum of the square roots of the first n natural numbers",
+  "joint_with_hardy": false,
+  "page_1927": "47-49",
+  "where": "integer core of (1), (14)",
+  "statement_as_written": "[consequence of (1)/(14) with (2): the integer part of sqrt1 + ... + sqrt n is given by his expansion]",
+  "transcription_note": "Not a printed statement; the integer-sequence core asked for: floor(sum sqrt k) from his formula vs direct certified floor.",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "floor values for n = 1..1500 agree; also exposes sum isqrt(k).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P09.py",
+   "check": "P09-R15",
+   "sequence": "P09-R15_floor(sqrt1+...+sqrt n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 1..1500",
+   "detail": "floor of C1 + 2/3 n^1.5 + 1/2 n^0.5 + 1/(24 n^0.5) - (tail of (14)) equals the exact floor of the sum; mismatches []; undecided (enclosure straddles an integer) 1"
+  }
+ }
+]

@@ -1,0 +1,115 @@
+[
+ {
+  "id": "P33-R01",
+  "paper": "P33",
+  "paper_title": "Asymptotic formulae in combinatory analysis (Proc. LMS Records, 1917, with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "244",
+  "where": "abstract",
+  "statement_as_written": "The asymptotic formula for p(n), the number of unrestricted partitions of n, of which only the first three terms were given [in the Comptes Rendus], is completed",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified: the three Comptes Rendus approximations P(63), Q(63), two-term value approach p(63) = 1505499 monotonically",
+  "reason_if_not_full": "a description of an asymptotic expansion",
+  "algorithm": {
+   "module": "algorithms/P33.py",
+   "check": "r02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "P(63)": [
+     "1592972.19",
+     "1592972.20"
+    ],
+    "Q(63)": [
+     "1505535.60",
+     "1505535.61"
+    ],
+    "two-term": [
+     "1505497.18",
+     "1505497.19"
+    ],
+    "p(63)": 1505499
+   }
+  }
+ },
+ {
+  "id": "P33-R02",
+  "paper": "P33",
+  "paper_title": "Asymptotic formulae in combinatory analysis (Proc. LMS Records, 1917, with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "244",
+  "where": "abstract",
+  "statement_as_written": "it is shewn that, by taking a number of terms of order sqrt n, the exact value of p(n) can be obtained for all sufficiently large values of n",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified: nearest integer to sum_{q<=v} A_q phi_q equals p(n) at n = 100 (v = 6) and n = 200 (v = 8)",
+  "reason_if_not_full": "'all sufficiently large n' is not finite; instances checked (a wider all-n test is P36-R28)",
+  "algorithm": {
+   "module": "algorithms/P33.py",
+   "check": "r01",
+   "sequence": "P33-p(n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures",
+   "detail": {
+    "100": {
+     "terms": 6,
+     "sum": [
+      "190569291.9960",
+      "190569291.9961"
+     ],
+     "nearest": 190569292,
+     "p(n)": 190569292
+    },
+    "200": {
+     "terms": 8,
+     "sum": [
+      "3972999029387.9756",
+      "3972999029387.9757"
+     ],
+     "nearest": 3972999029388,
+     "p(n)": 3972999029388
+    }
+   }
+  }
+ },
+ {
+  "id": "P33-R03",
+  "paper": "P33",
+  "paper_title": "Asymptotic formulae in combinatory analysis (Proc. LMS Records, 1917, with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "244",
+  "where": "abstract",
+  "statement_as_written": "Some account is also given of actual or possible applications of the method used to other problems in Combinatory Analysis or the Analytic Theory of Numbers",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "description, no statement",
+  "algorithm": {
+   "module": "algorithms/P33.py",
+   "check": "r03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "'Some account is also given of actual or possible applications of the method': description"
+   }
+  }
+ }
+]

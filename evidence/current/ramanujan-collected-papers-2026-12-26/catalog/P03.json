@@ -1,0 +1,98 @@
+[
+ {
+  "id": "P03-R01",
+  "paper": "P03",
+  "paper_title": "Note on a set of simultaneous equations",
+  "joint_with_hardy": false,
+  "page_1927": "18",
+  "where": "section 1, method",
+  "statement_as_written": "Consider the equations x_1 y_1 + x_2 y_2 + ... = a_2 ... [x_1 y_1^k + ... + x_n y_n^k = a_{k+1}]. Take x_1/(1 - theta y_1) + x_2/(1 - theta y_2) + ... + x_n/(1 - theta y_n) and expand in ascending powers of theta: = a_1 + a_2 theta + a_3 theta^2 + ... = (A_1 + A_2 theta + ... + A_n theta^{n-1})/(1 + B_1 theta + ... + B_n theta^n); equating coefficients, A_1 = a_1, A_2 = a_2 + a_1 B_1, ..., 0 = a_{2n} + a_{2n-1} B_1 + ... + a_n B_n; from these B_1..B_n can be found, then A's; splitting into partial fractions gives x's and y's.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Fraction linear algebra on 30 random systems with known integer y's and rational x's: B(theta) = prod(1 - theta y_i) and every x_i recovered.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P03.py",
+   "check": "P03-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "30 random systems (n = 1..6, integer y's, rational x's)",
+   "detail": "B(theta) = prod(1 - theta y_i) recovered from the 2n equations and x_i recovered by partial fractions; failures 0"
+  }
+ },
+ {
+  "id": "P03-R02",
+  "paper": "P03",
+  "paper_title": "Note on a set of simultaneous equations",
+  "joint_with_hardy": false,
+  "page_1927": "19",
+  "where": "section 2, worked example",
+  "statement_as_written": "Solve x+y+z+u+v = 2, px+qy+rz+su+tv = 3, p^2x+... = 16, 31, 103, 235, 674, 1669, 4526, 11595. ... (2 + theta + 3theta^2 + 2theta^3 + theta^4)/(1 - theta - 5theta^2 + theta^3 + 3theta^4 - theta^5); splitting into partial fractions we get the values of the unknowns: p = -1, ...",
+  "transcription_note": "The rational function and most of the printed solution are garbled in the OCR ('1 - 0 - 50^2 -', 'p = -1', '(8 - sqrt5)/(2 sqrt5)'); recomputed exactly: y's = -1, (3 +- sqrt5)/2, (-1 +- sqrt5)/2 and x's = -3/5, (18 +- sqrt5)/10, -(8 +- sqrt5)/(2 sqrt5) [= -1/2 -+ (4/5)sqrt5], consistent with the surviving fragments.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact arithmetic in Q(sqrt5): all ten equations verified.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P03.py",
+   "check": "P03-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all 10 equations verified exactly in Q(sqrt5)",
+   "detail": {
+    "expansion": "(2 + theta + 3 theta^2 + 2 theta^3 + theta^4)/(1 - theta - 5 theta^2 + theta^3 + 3 theta^4 - theta^5)",
+    "A,B as found": true,
+    "y values (p,q,r,s,t)": [
+     "-1 + 0 sqrt5",
+     "3/2 + 1/2 sqrt5",
+     "3/2 + -1/2 sqrt5",
+     "-1/2 + 1/2 sqrt5",
+     "-1/2 + -1/2 sqrt5"
+    ],
+    "x values (x,y,z,u,v)": [
+     "-3/5 + 0 sqrt5",
+     "9/5 + 1/10 sqrt5",
+     "9/5 + -1/10 sqrt5",
+     "-1/2 + -4/5 sqrt5",
+     "-1/2 + 4/5 sqrt5"
+    ],
+    "every equation holds": true
+   }
+  }
+ },
+ {
+  "id": "P03-R03",
+  "paper": "P03",
+  "paper_title": "Note on a set of simultaneous equations",
+  "joint_with_hardy": false,
+  "page_1927": "19",
+  "where": "section 2 (consequence)",
+  "statement_as_written": "[the expansion a_1 + a_2 theta + ... = A(theta)/B(theta) means the moments a_k obey the recurrence with the coefficients of B]",
+  "transcription_note": "Not a separately printed result; exposed as the integer sequence behind the example.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "sum x_i y_i^k = a_{k+1} for k <= 29 with a_k = a_{k-1} + 5a_{k-2} - a_{k-3} - 3a_{k-4} + a_{k-5}.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P03.py",
+   "check": "P03-R03",
+   "sequence": "P03-R03_example_moments_sum_x_i_y_i^n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "k = 0..29",
+   "detail": "the moments of the solved system obey the linear recurrence read off B(theta) (integer sequence exposed)"
+  }
+ }
+]

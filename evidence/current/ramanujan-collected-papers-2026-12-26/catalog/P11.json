@@ -1,0 +1,740 @@
+[
+ {
+  "id": "P11-R01",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "53",
+  "where": "section 1, first display",
+  "statement_as_written": "{1 + x^2/a^2}{1 + x^2/(a+1)^2} ... {1 + x^2/(a+n-1)^2} = Gamma(a+n-ix) Gamma(a+n+ix) {Gamma(a)}^2 / (Gamma(a-ix) Gamma(a+ix) {Gamma(a+n)}^2), n any positive integer.",
+  "transcription_note": "OCR garbled; the Gamma quotient is read from 'r(a + \u00bb-i!)r(a+\u00ab+t)[r(g)p / r(a-<)r(a + f)[r(a + \u00ab)} 3'.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "each Gamma quotient is the finite product prod (a+k +- ix); checked exactly in Q(i) for rational a, x",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "72 (a, n, x) triples",
+   "detail": "prod (1+x^2/(a+k)^2) = prod (a+k+ix)(a+k-ix)/(a+k)^2, i.e. the Gamma-quotient form, exactly in Q(i)"
+  }
+ },
+ {
+  "id": "P11-R02",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "53",
+  "where": "section 1, partial fractions",
+  "statement_as_written": "1/[{1+x^2/a^2}...{1+x^2/(a+n-1)^2}] = 2Gamma(2a){Gamma(a+n)}^2/({Gamma(a)}^2 Gamma(n) Gamma(2a+n)) { a/(a^2+x^2) - (2a/1!)((n-1)/(n+2a)) (a+1)/((a+1)^2+x^2) + (2a(2a+1)/2!)((n-1)(n-2)/((n+2a)(n+2a+1))) (a+2)/((a+2)^2+x^2) - ... }.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "rational-function identity in x: both sides evaluated exactly at rational x for rational a and n <= 7; Gamma ratio = 2 (a)_n^2/((n-1)! (2a)_n)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R02",
+   "sequence": "P11-R02"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "140 (a, n, x) cases, a in {1/3,1/2,1,5/4,3}, n<=7",
+   "detail": "partial-fraction expansion with C = 2Gamma(2a)Gamma(a+n)^2/(Gamma(a)^2 Gamma(n) Gamma(2a+n)) and coefficients (-1)^k (2a)_k/k! (n-1)...(n-k)/((n+2a)...(n+2a+k-1)) is exact"
+  }
+ },
+ {
+  "id": "P11-R03",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "53",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "int_0^inf cos 2mx dx / ([1 + x^2/a^2][1 + x^2/(a+1)^2][1 + x^2/(a+2)^2]...) = (sqrt pi/2) (Gamma(a+1/2)/Gamma(a)) sech^{2a} m, m and a positive; obtained as the limit (pi/2)(Gamma(2a)/Gamma(a)^2){e^{-2ma} - 2a e^{-2m(a+1)} + (2a(2a+1)/2!) e^{-2m(a+2)} - ...}.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "for integer and half-integer a the integrand is (pi x/sinh pi x) or 1/cosh(pi x) times a polynomial; Taylor coefficients in m are exact Bernoulli/Euler-number moments, compared with the exact series of sech^{2a} m (pi kept as an indeterminate)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "a in {1/2,1,3/2,2,5/2,3}, Taylor coefficients m^0..m^18",
+   "detail": "moments of 1/P_a (Bernoulli / Euler numbers) reproduce (sqrt pi/2)(Gamma(a+1/2)/Gamma(a)) sech^{2a} m exactly; the limit pi Gamma(2a)/(Gamma(a)^2 2^{2a}) agrees (duplication)"
+  }
+ },
+ {
+  "id": "P11-R04",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "54",
+  "where": "section 1, eq (2)",
+  "statement_as_written": "Since {1 + x^2/a^2}{1 + x^2/(a+1)^2}... = {Gamma(a)}^2/(Gamma(a+ix)Gamma(a-ix)), (1) is equivalent to int_0^inf |Gamma(a+ix)|^2 cos 2mx dx = (sqrt pi/2) Gamma(a) Gamma(a+1/2) sech^{2a} m.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "same exact moment identity as (1) (multiply by Gamma(a)^2)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "a in {1/2,1,3/2,2,5/2,3}, Taylor coefficients m^0..m^18",
+   "detail": "moments of 1/P_a (Bernoulli / Euler numbers) reproduce (sqrt pi/2)(Gamma(a+1/2)/Gamma(a)) sech^{2a} m exactly; the limit pi Gamma(2a)/(Gamma(a)^2 2^{2a}) agrees (duplication)"
+  }
+ },
+ {
+  "id": "P11-R05",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "54",
+  "where": "section 2, eq (3)",
+  "statement_as_written": "When 0 < a < b - 1/2: int_0^inf {1+x^2/b^2}{1+x^2/(b+1)^2}.../({1+x^2/a^2}{1+x^2/(a+1)^2}...) dx = (sqrt pi/2) Gamma(a+1/2) Gamma(b) Gamma(b-a-1/2)/(Gamma(a) Gamma(b-1/2) Gamma(b-a)) (the m = 0 case of the general cosine formula of section 2).",
+  "transcription_note": "OCR garbled; the cosine series formula preceding (3) is only partly legible; (3) and (4) are clear.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "for b - a = N a positive integer the integrand is 1/prod_{k<N}(1+x^2/(a+k)^2): partial fractions give exactly (pi/2)(a)_N(1/2)_{N-1}/((a+1/2)_{N-1}(N-1)!), his Gamma value; one non-terminating case (a,b) = (1/2,2) checked by an exact telescoping sum",
+  "reason_if_not_full": "for general real b - a the infinite products do not terminate; exact only on the lattice b - a in Z",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "42 (a, N) cases with b-a = N integer; plus (a,b) = (1/2, 2) by a telescoping series",
+   "detail": "partial fractions give exactly (pi/2) (a)_N (1/2)_{N-1}/((a+1/2)_{N-1} (N-1)!), his Gamma expression"
+  }
+ },
+ {
+  "id": "P11-R06",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "54",
+  "where": "section 2, eq (4)",
+  "statement_as_written": "int_0^inf |Gamma(a+ix)/Gamma(b+ix)|^2 dx = (sqrt pi/2) Gamma(a) Gamma(a+1/2) Gamma(b-a-1/2)/(Gamma(b-1/2) Gamma(b) Gamma(b-a)).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "b = a + N: integrand 1/prod_{k<N}((a+k)^2+x^2); exact partial fractions give (pi/2)(1/2)_{N-1}/((a)_N (a+1/2)_{N-1}(N-1)!) = his value",
+  "reason_if_not_full": "exact for b - a a positive integer only",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "35 (a, N) cases",
+   "detail": "|Gamma(a+ix)/Gamma(a+N+ix)|^2 = 1/prod((a+k)^2+x^2); integral = (pi/2) (1/2)_{N-1}/((a)_N (a+1/2)_{N-1} (N-1)!) exactly"
+  }
+ },
+ {
+  "id": "P11-R07",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "54",
+  "where": "section 2, example",
+  "statement_as_written": "int_0^inf dx/((x^2+11^2)(x^2+21^2)(x^2+31^2)(x^2+41^2)(x^2+51^2)) = 5pi/(12.13.16.17.18.22.23.24.31.32.41).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact partial fractions: (pi/2) sum_k 1/(a_k prod_{j!=k}(a_j^2-a_k^2)) equals the printed rational multiple of pi",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11,
+   21,
+   31,
+   41,
+   51
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact partial fractions",
+   "detail": "int_0^inf dx/((x^2+11^2)...(x^2+51^2)) = pi * 5/377244828499968 ; printed 5pi/(12.13.16.17.18.22.23.24.31.32.41) = pi * 5/377244828499968"
+  }
+ },
+ {
+  "id": "P11-R08",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "54",
+  "where": "section 3",
+  "statement_as_written": "By Fourier's theorem, when a and n are positive: int_0^inf sech^{2a} x cos 2nx dx = (sqrt pi Gamma(a)/(2 Gamma(a+1/2))) / ({1+n^2/a^2}{1+n^2/(a+1)^2}{1+n^2/(a+2)^2}...).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "integer a: moments int x^{2j} sech^{2a} x dx expanded through sech^{2a} = 2^{2a} sum (-1)^k C(2a+k-1,k) e^{-2(a+k)x} become eta values in Q[pi^2]; the right side for integer a is (pi n/sinh pi n) prod_{k<a}(1+n^2/k^2) times a rational; Taylor coefficients agree exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "a = 1..4, Taylor coefficients n^0..n^16 as polynomials in pi^2",
+   "detail": "moments of sech^{2a} (eta values, Abel-summed at s <= 0) reproduce (sqrt pi/2)(Gamma(a)/Gamma(a+1/2))/prod(1+n^2/(a+k)^2) exactly"
+  }
+ },
+ {
+  "id": "P11-R09",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "55",
+  "where": "section 3, functional equation",
+  "statement_as_written": "Hence phi(a) = int_0^inf sech^a x cos nx dx (0 < a < 2) satisfies phi(a) phi(2-a) = pi sin(pi a)/(2(1-a)(cosh pi n - cos pi a)).",
+  "transcription_note": "OCR garbled; right side read from '2(1 -a)(Iosh^-cos^)'; the numerator pi sin pi a is reconstructed (it is what the reflection formula gives).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "at a = 1 (the limit) phi(1) = int sech x cos nx dx from exact Euler-number moments, squared, equals pi^2/(2(cosh pi n + 1)) coefficientwise",
+  "reason_if_not_full": "for 0 < a < 2, a != 1, the identity involves Gamma at complex points; only the a = 1 member is exact",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "a = 1, Taylor coefficients in pi n to (pi n)^18",
+   "detail": "phi(1)^2 from exact sech moments equals pi^2/(2(cosh pi n + 1)), the a -> 1 limit of the right side"
+  }
+ },
+ {
+  "id": "P11-R10",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "55-56",
+  "where": "sections 4-5, eqs (6), (14)-(16)",
+  "statement_as_written": "If int_0^inf f(x) F(nx) dx = psi(n) and int_0^inf phi(x) F(nx) dx = chi(n), then int_0^inf f(x) chi(x) dx = int_0^inf phi(y) psi(y) dy (order of integration indifferent); and with Fourier's double-integral theorem int phi(a,x) phi(b,nx) dx = int psi(b,x) psi(a,nx) dx, in particular int phi^2 = int psi^2 (n = 1).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "a general interchange-of-integration principle; no specific numbers to compute (its specialisations (17), (18) are checked exactly)",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "a general interchange-of-integration principle; no specific numbers to compute (its specialisations (17), (18) are checked exactly)"
+  }
+ },
+ {
+  "id": "P11-R11",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "55",
+  "where": "section 4, eq (7)",
+  "statement_as_written": "int_0^inf cos 2nx/cosh(pi x) dx = 1/(2 cosh n).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "Taylor coefficients in n: (-4)^j/(2j)! times int x^{2j}/cosh(pi x) dx = |E_{2j}|/2^{2j+1}, equal to the coefficients of (1/2) sech n",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Taylor coefficients n^0..n^22",
+   "detail": "int_0^inf cos 2nx/cosh(pi x) dx = 1/(2 cosh n): exact Euler-number moments"
+  }
+ },
+ {
+  "id": "P11-R12",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "55",
+  "where": "section 4, eq (8)",
+  "statement_as_written": "int_0^inf cos 2nx dx/(1 + 2 cosh(2 pi x/3)) = sqrt3/(2(1 + 2 cosh 2n)).",
+  "transcription_note": "OCR garbled; 'cosh \u00a7rrx' read as cosh(2 pi x/3); the reading cosh(2 pi x/sqrt3) is excluded because it fails at n = 0.",
+  "kind": "integral",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "moments int x^{2j}/(1+2cosh(2pi x/3)) dx = (-1)^{j+1}(sqrt3/2) B_{2j+1,chi_{-3}}/(2j+1) (generalized Bernoulli numbers, pi cancels); Taylor coefficients equal those of sqrt3/(2(1+2cosh 2n))",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "Taylor coefficients n^0..n^22 (common factor sqrt 3 removed)",
+   "detail": "moments via L(2j+1, chi_{-3}) = (-1)^(j+1)(sqrt3/2)(2pi/3)^(2j+1) B_{2j+1,chi}/(2j+1)! reproduce sqrt3/(2(1+2cosh 2n)) exactly; the reading cosh(2 pi x/3) is forced (n = 0 gives sqrt3/6)"
+  }
+ },
+ {
+  "id": "P11-R13",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "55",
+  "where": "section 4, eq (9)",
+  "statement_as_written": "int_0^inf e^{-x^2} cos 2nx dx = (1/2) sqrt(pi) e^{-n^2}.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "Gaussian moments Gamma(j+1/2)/2 give the Taylor coefficients of (sqrt pi/2) e^{-n^2} exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Taylor coefficients n^0..n^28",
+   "detail": "int e^{-x^2} cos 2nx dx = (sqrt pi/2) e^{-n^2}: exact Gaussian moments"
+  }
+ },
+ {
+  "id": "P11-R14",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "55",
+  "where": "section 4, eqs (10)-(12)",
+  "statement_as_written": "Applying (6) to (7) and (8), (8) and (9), (7) and (9): e.g. if alpha beta = (2/3)... pi^2, int_0^inf dx/(cosh alpha x (1 + 2 cosh pi x))-type reciprocal relations; alpha int_0^inf e^{-x^2} dx/(1+2cosh alpha x) = beta int e^{-x^2}dx/(1+2cosh beta x)-type relations with alpha beta = (2/3)pi^2 or pi^2.",
+  "transcription_note": "OCR garbled; the exact constants and integrands of (10)-(12) are only partly legible (footnote: formulae equivalent to (11), (12) were given by Hardy, Quart. J. 35, p. 193).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "relations between two transcendental integrals with transcendental parameters; no rational or integer content once the Fourier pairs (7)-(9), which are checked exactly, are used",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "relations between two transcendental integrals with transcendental parameters; no rational or integer content once the Fourier pairs (7)-(9), which are checked exactly, are used"
+  }
+ },
+ {
+  "id": "P11-R15",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "56",
+  "where": "section 4, eq (13)",
+  "statement_as_written": "Similarly from int_0^inf e^{-x^2} ... and int_0^inf x e^{-x^2} sin nx dx = (1/2) sqrt(pi) n e^{-n^2/4}-type pairs: if alpha beta = pi^2, a reciprocal relation (13).",
+  "transcription_note": "OCR garbled; (13) itself is illegible.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible; reciprocal relation between transcendental integrals",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible; reciprocal relation between transcendental integrals"
+  }
+ },
+ {
+  "id": "P11-R16",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "57",
+  "where": "section 5, eq (17)",
+  "statement_as_written": "int_0^inf dx/([1+x^2/a^2][1+x^2/(a+1)^2]...[1+x^2/b^2][1+x^2/(b+1)^2]...) = (sqrt pi/2) Gamma(a+1/2) Gamma(b+1/2) Gamma(a+b)/(Gamma(a) Gamma(b) Gamma(a+b+1/2)), a, b positive.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "integer a, b: integrand (pi x/sinh pi x)^2 times a polynomial; int x^{2m}(pi x)^2/sinh^2(pi x) dx = (-1)^m B_{2m+2} pi exactly; equal to his Gamma value (pi times a rational) for all 36 pairs a, b <= 6",
+  "reason_if_not_full": "for non-integer a, b the integrand is not elementary; exact on the integer lattice",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R16",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "36 integer pairs 1 <= a, b <= 6",
+   "detail": "both sides equal pi times the same rational; (18) is the same statement times Gamma(a)^2 Gamma(b)^2"
+  }
+ },
+ {
+  "id": "P11-R17",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "57",
+  "where": "section 5, eq (18)",
+  "statement_as_written": "int_0^inf |Gamma(a+ix) Gamma(b+ix)|^2 dx = (sqrt pi/2) Gamma(a) Gamma(a+1/2) Gamma(b) Gamma(b+1/2) Gamma(a+b)/Gamma(a+b+1/2).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "(17) times Gamma(a)^2 Gamma(b)^2; same exact check on the integer lattice",
+  "reason_if_not_full": "as (17)",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R17",
+   "sequence": "P11-R17"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "36 integer pairs 1 <= a, b <= 6",
+   "detail": "both sides equal pi times the same rational; (18) is the same statement times Gamma(a)^2 Gamma(b)^2"
+  }
+ },
+ {
+  "id": "P11-R18",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "57",
+  "where": "section 5, particular cases",
+  "statement_as_written": "b = 1: int_0^inf x dx/(sinh(pi x){1+x^2/a^2}{1+x^2/(a+1)^2}...) = a/(2(1+2a)); b = 2: int_0^inf x(1+x^2) dx/(sinh(pi x){1+x^2/a^2}...) = 3a(a+1)/(2(1+2a)(3+2a)); and so on. Since prod{1+x^2/(a+n)^2} is elementary when 2a is an integer, many special formulas follow.",
+  "transcription_note": "OCR garbled; left sides reconstructed from b = 1, 2 in (17) (1/P_1(x) = pi x/sinh pi x, 1/P_2 = pi x (1+x^2)/sinh pi x); the printed right sides '2(1+2a)' and '(1+2a)(3+2a)' match.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact for integer a = 1..9 by the sinh^2 moments",
+  "reason_if_not_full": "checked on integer a only",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "integer a = 1..9",
+   "detail": "both particular cases hold exactly (pi cancels)"
+  }
+ },
+ {
+  "id": "P11-R19",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "57",
+  "where": "section 6, eq (19)",
+  "statement_as_written": "If 0 < r < 1, n > 0, 0 < a < r^{n-1}: int_0^inf x^{n-1} (1+arx)(1+ar^2x).../((1+x)(1+rx)(1+r^2x)...) dx = (pi/sin n pi) prod_{k>=1} (1-r^{k-n})(1-ar^k)/((1-r^k)(1-ar^{k-n})).",
+  "transcription_note": "OCR garbled; the right side is reconstructed (it reduces to (20) at a = r^p, which is legible, and to (22) at a = 0); his own proof is by a general formula 'whose conditions I have not yet investigated completely'.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "at a = r^p it terminates to (20), checked exactly (the q-binomial polynomial identity); a = 0 gives (22), checked exactly",
+  "reason_if_not_full": "for general a the infinite products are q-series in a transcendental parameter; exact only on a in {0, r, r^2, ...}",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R19",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "96 (r, p, s) cases",
+   "detail": "sum_k [prod_{j!=k} 1/(1-r^(j-k))] s^k = prod_{j=1}^p (1-r^j s)/((1-r)...(1-r^p)) exactly (s stands for r^-n)"
+  }
+ },
+ {
+  "id": "P11-R20",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "57",
+  "where": "section 6, eq (20)",
+  "statement_as_written": "If n is an integer or a = r^p, p a positive integer: int_0^inf x^{n-1} dx/((1+x)(1+rx)...(1+r^p x)) = (pi/sin n pi) (1-r^{1-n})(1-r^{2-n})...(1-r^{p-n})/((1-r)(1-r^2)...(1-r^p)).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "partial fractions plus int x^{n-1}/(1+bx) dx = b^{-n} pi/sin n pi reduce it to the exact identity sum_k [prod_{j!=k}(1-r^{j-k})^{-1}] s^k = prod_{j=1}^p (1-r^j s)/((1-r)...(1-r^p)), s = r^{-n}, checked with rational r, s",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "96 (r, p, s) cases",
+   "detail": "sum_k [prod_{j!=k} 1/(1-r^(j-k))] s^k = prod_{j=1}^p (1-r^j s)/((1-r)...(1-r^p)) exactly (s stands for r^-n)"
+  }
+ },
+ {
+  "id": "P11-R21",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "57",
+  "where": "section 6, integer n",
+  "statement_as_written": "If n is an integer the value of the integral is in any case a rational function of r times log r: here -r^{-n(n-1)/2}(1-r)...(1-r^{n-1})(1-r)...(1-r^{p-n}) log r/((1-r)...(1-r^p)) for (20).",
+  "transcription_note": "OCR garbled; 'logr (1 - ?') (1 - r s )... (1 - r n ~ l )' \u2014 the full multiplier is reconstructed by taking the limit n -> integer in (20).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the rational multiplier of log r: (-1)^{n-1} sum_k k c_k r^{-kn} equals the product formula exactly; the vanishing of sum_k c_k r^{-km} (1 <= m <= p) is checked too",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R21",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "63 (r, p, n) cases",
+   "detail": "the coefficient of log r is exactly -r^{-n(n-1)/2}(1-r)...(1-r^{n-1})(1-r)...(1-r^{p-n})/((1-r)...(1-r^p)); the moment sums vanish (convergence)"
+  }
+ },
+ {
+  "id": "P11-R22",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "58",
+  "where": "section 6, eq (21)",
+  "statement_as_written": "Let f(t) = A_0 + A_1 t + A_2 t^2 + ...; then (1-at) f(t) = (1-bt) f(tx), A_0 = 1 and f(t) = 1 + ((a-b)/(1-x)) t + ((a-b)(a-bx)/((1-x)(1-x^2))) t^2 + ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "q-binomial theorem: prod_k (1-btx^k)/(1-atx^k) expanded as an exact bivariate series in (x, t) equals sum_n t^n (a-b)...(a-bx^{n-1})/((1-x)...(1-x^n))",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R22",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "three (a, b) pairs; coefficients x^0..x^11, t^0..t^6",
+   "detail": "the q-binomial expansion he derives for Hardy's formula holds exactly"
+  }
+ },
+ {
+  "id": "P11-R23",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "58",
+  "where": "section 7, eq (22)",
+  "statement_as_written": "As a particular case of (19), a = 0: int_0^inf x^{n-1} dx/((1+x)(1+rx)(1+r^2x)...) = (pi/sin n pi) prod_{k>=1}(1-r^{k-n})/(1-r^k); when n is an integer the value reduces to -r^{-n(n-1)/2}(1-r)(1-r^2)...(1-r^{n-1}) log r.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "partial fractions over infinitely many poles reduce to Euler's identity sum (-1)^k r^{k(k+1)/2} s^k/(r;r)_k = prod (1-r^j s), checked as an exact bivariate series; the integer-n multiplier of log r checked as an exact Laurent series in r",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R23",
+   "sequence": "P11-R23"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Euler identity to r^29 (s free); integer n = 1..5 to r^39",
+   "detail": "(22): partial fractions give sum c_k s^k = (rs;r)_inf/(r;r)_inf (Euler), and for integer n the multiplier of log r is exactly -r^{-n(n-1)/2}(1-r)...(1-r^{n-1})"
+  }
+ },
+ {
+  "id": "P11-R24",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "58",
+  "where": "section 7, eq (23)",
+  "statement_as_written": "Putting n = 1/2 in (19): int_0^inf (1+ar^2x^2)(1+ar^4x^2).../((1+x^2)(1+r^2x^2)(1+r^4x^2)...) dx = (pi/2) prod_{k>=1} (1-r^{2k-1})(1-ar^{2k})/((1-r^{2k})(1-ar^{2k-1})).",
+  "transcription_note": "OCR garbled; reconstructed from (19) with x -> x^2, r -> r^2; the printed factors '(1 - ar...)(1-r)/(1-r^2)' are consistent.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "at a = r^{2p} the integral terminates: exact identity sum_k c_k r^{-k} = prod_{k<=p}(1-r^{2k-1})/(1-r^{2k}); a = 0 is (24)",
+  "reason_if_not_full": "general a: transcendental q-product",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R24",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "32 (r, p) cases",
+   "detail": "at a = r^{2p} the integral terminates and equals (pi/2) prod_{k<=p}(1-r^{2k-1})/(1-r^{2k}) exactly"
+  }
+ },
+ {
+  "id": "P11-R25",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "58",
+  "where": "section 7, eq (24)",
+  "statement_as_written": "If n = 1/2 in (22) or a = 0 in (23): int_0^inf dx/((1+x^2)(1+r^2x^2)(1+r^4x^2)...) = pi/(2(1 + r + r^3 + r^6 + r^10 + ...)), the n-th term of the denominator being r^{n(n-1)/2}.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "partial fractions: (pi/2) sum (-1)^k r^{k^2}/((r^2;r^2)_k (r^2;r^2)_inf); exact series identity [sum (-1)^k r^{k^2}/(r^2;r^2)_k][sum r^{j(j+1)/2}] = (r^2;r^2)_inf and Gauss's identity, to r^79",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R25",
+   "sequence": "P11-R25"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "power series in r to r^79",
+   "detail": "partial fractions of prod 1/(1+r^{2k}x^2) give (pi/2) sum (-1)^k r^{k^2}/((r^2;r^2)_k (r^2;r^2)_inf) = (pi/2)/sum r^{j(j+1)/2} exactly; the n-th term of the denominator is r^{n(n-1)/2}"
+  }
+ },
+ {
+  "id": "P11-R26",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "58",
+  "where": "section 7, first example",
+  "statement_as_written": "int_0^inf dx/((1+x^2)(1+e^{-2pi}x^2)(1+e^{-4pi}x^2)...) = pi/(2(1 + e^{-pi} + e^{-3pi} + e^{-6pi} + ...)) = pi^{3/4} Gamma(3/4) 2^{-3/8} e^{-pi/8}.",
+  "transcription_note": "OCR garbled; the closed form is reconstructed from the theta-function value theta_3(e^{-pi}) = pi^{1/4}/Gamma(3/4) and confirmed by certified enclosure; the printed closed form is not fully legible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosures: S by exact partial sums of e^{-pi k(k+1)/2}, Gamma(1/4)^2 = (2pi)^{3/2}/AGM(sqrt2, 1) by exact AGM iteration, roots by exact bisection",
+  "reason_if_not_full": "closed form in Gamma(3/4) and pi powers: transcendental, certified to ~1e-28",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R26",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures (~1e-28)",
+   "detail": "pi/(2S) in [1.5056114449532349946365545, 1.5056114449532349946365545] ; pi^{3/4}Gamma(3/4)2^{-3/8}e^{-pi/8} in [1.5056114449532349946365545, 1.5056114449532349946365545]"
+  }
+ },
+ {
+  "id": "P11-R27",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "58",
+  "where": "section 7, second example",
+  "statement_as_written": "int_0^inf dx/((1+x^2)(1+e^{-2pi sqrt5}x^2)(1+e^{-4pi sqrt5}x^2)...) = pi^{3/4} Gamma(3/4) sqrt5 ... {(1+sqrt5)/2}^... e^{-pi sqrt5 ...} (closed form).",
+  "transcription_note": "OCR garbled; the exponents in the closed form are illegible; not reconstructed.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "closed form illegible in the source; the integral = pi/(2 sum q^{k(k+1)/2}) step is covered by (24)",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "closed form illegible in the source; the integral = pi/(2 sum q^{k(k+1)/2}) step is covered by (24)"
+  }
+ },
+ {
+  "id": "P11-R28",
+  "paper": "P11",
+  "paper_title": "Some definite integrals (Messenger of Math. 44, 1915, 10-18)",
+  "joint_with_hardy": false,
+  "page_1927": "58",
+  "where": "section 7, third example",
+  "statement_as_written": "int_0^inf dx/((1+x^2)(1+.01x^2)(1+.0001x^2)...) = pi/2.202 002 000 200 002 000 002 ...",
+  "transcription_note": "OCR garbled; factors printed '-001x^2', '-00001x^2' read as .01, .0001 (r = 1/10); the printed denominator 2.202002000200002000002 = 2(1+.1+.001+.000001+...) confirms r = 1/10.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact digits of 2 sum 10^{-k(k+1)/2}",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P11.py",
+   "check": "P11-R28",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   10
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact digits through 10^-21",
+   "detail": "int_0^inf dx/((1+x^2)(1+.01x^2)(1+.0001x^2)...) = pi/(2 S), 2S = 2.202002000200002000002... (printed 2.202 002 000 200 002 000 002)"
+  }
+ }
+]

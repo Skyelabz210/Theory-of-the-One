@@ -1,0 +1,1573 @@
+[
+ {
+  "id": "P01-R01",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "1",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "x cot x = 1 - B_2 (2x)^2/2! - B_4 (2x)^4/4! - B_6 (2x)^6/6! - ...  (1), from which we infer that B_0 may be supposed to be -1.",
+  "transcription_note": "OCR of this display is heavily garbled; read from the surviving fragments '(2 x)^2 ... (2x)^4 ...' and the rest of the paper (B_2 = 1/6 etc.); confirmed by exact series through x^80.",
+  "kind": "definition",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "cot series x cos x/sin x as exact power series vs the Bernoulli numbers from integer tangent numbers; B_0 = -1 reproduces the constant 1.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R01",
+   "sequence": "P01-R01_numerator_B2n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x cot x = 1 - sum B_n (2x)^n/n! through x^80; B_0=-1 makes the constant term -B_0 = 1",
+   "detail": "B_2..B_80 from the cot series equal the integer tangent-number formula; B_0 = -1 reproduces the leading 1"
+  }
+ },
+ {
+  "id": "P01-R02",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "2",
+  "where": "section 2, eq (2)",
+  "statement_as_written": "1/2 (n+1) B_n = c_2 B_2 B_{n-2} + c_4 B_4 B_{n-4} + c_6 B_6 B_{n-6} + ..., the last term being c_{n/2-1} B_{n/2-1} B_{n/2+1} or 1/2 c_{n/2} (B_{n/2})^2 according as n/2 is odd or even (c_r = C(n,r)).",
+  "transcription_note": "Obtained from (x cot x)^2 and (1); OCR shows '£(n+1)B_n = c_2B_2B_{n-2} + c_4B_4B_{n-4} + ...'; read as 1/2(n+1)B_n; confirmed exactly.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Fraction identity for every even n <= 400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 4..400 even",
+   "detail": "1/2 (n+1) B_n = c_2 B_2 B_{n-2} + c_4 B_4 B_{n-4} + ..., last term c_{n/2-1}B_{n/2-1}B_{n/2+1} or 1/2 c_{n/2} B_{n/2}^2; failures: []"
+  }
+ },
+ {
+  "id": "P01-R03",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "2",
+  "where": "section 2, eq (3) (reconstructed)",
+  "statement_as_written": "A similar result can be obtained by equating the coefficients of x^n in the identity d tan x/dx = 1 + tan^2 x.",
+  "transcription_note": "Only the sentence survives in the OCR; the explicit recurrence (n-1)(2^n-1)B_n = sum_{i=1}^{n/2-1} C(n,2i)(2^{2i}-1)(2^{n-2i}-1)B_{2i}B_{n-2i} is derived here from that identity and confirmed exactly.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact recurrence from tan' = 1 + tan^2 written in Ramanujan's B's, n <= 400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 4..400 even",
+   "detail": "(n-1)(2^n-1)B_n = sum_{i=1}^{n/2-1} c_{2i}(2^{2i}-1)(2^{n-2i}-1)B_{2i}B_{n-2i} (coefficients of x^n in d tan x/dx = 1 + tan^2 x); failures: []"
+  }
+ },
+ {
+  "id": "P01-R04",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "2",
+  "where": "section 2, eq (4)",
+  "statement_as_written": "[a third recurrence with n/2 terms; text lost]  'In (2), (3) and (4) there are n/2 terms'",
+  "transcription_note": "The display (4) is missing from the OCR (only its number is referred to in section 3).",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "none",
+  "reason_if_not_full": "display lost in the OCR scan; no reconstruction was guessed",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not testable",
+   "detail": "display lost in the OCR scan; nothing was guessed"
+  }
+ },
+ {
+  "id": "P01-R05",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "3",
+  "where": "section 3, eq (5)",
+  "statement_as_written": "[a recurrence with n/4 terms; text lost]  'while in (5) and (8) there are n/4 or (n-2)/4 terms'",
+  "transcription_note": "Display (5) missing from the OCR; the quarter-term recurrence that survives is (8), entry P01-R08.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "none",
+  "reason_if_not_full": "display lost in the OCR scan",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not testable",
+   "detail": "display lost in the OCR scan; nothing was guessed"
+  }
+ },
+ {
+  "id": "P01-R06",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "2",
+  "where": "section 3, eq (6)",
+  "statement_as_written": "-1/2 x (cot x/2 + coth x/2) = 2(B_0 + B_4 x^4/4! + B_8 x^8/8! + ...) = -x (x/1! - x^5/(2^2 5!) + x^9/(2^4 9!) - ...)/(x^2/2! - x^6/(2^2 6!) + x^10/(2^4 10!) - ...)",
+  "transcription_note": "Numerator/denominator series read from the OCR fragments 'x^2/2! - x^6/(2^2.6!) + x^10/(2^4.10!)'; the numerator series derived from cos y sinh y + sin y cosh y; confirmed through x^169.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact power-series identity 2E(x)D(x) = -x N(x), coefficients compared as Fractions.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "power series through x^169 (B_0..B_168)",
+   "detail": "2(B_0 + B_4 x^4/4! + B_8 x^8/8! + ...) = -x (x/1! - x^5/(2^2 5!) + x^9/(2^4 9!) - ...)/(x^2/2! - x^6/(2^2 6!) + x^10/(2^4 10!) - ...)"
+  }
+ },
+ {
+  "id": "P01-R07",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "2",
+  "where": "section 3, eq (7)",
+  "statement_as_written": "-1/2 x (cot x/2 - coth x/2) = 2(B_2 x^2/2! + B_6 x^6/6! + B_10 x^10/10! + ...) = x (x^3/(2.3!) - x^7/(2^3 7!) + x^11/(2^5 11!) - ...)/(x^2/2! - x^6/(2^2 6!) + x^10/(2^4 10!) - ...)",
+  "transcription_note": "OCR '2.3! 2^3.7! + 2^5.11!' over '2! 2^2.6! 2^4.10!'; confirmed through x^169.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact power-series identity.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "power series through x^169",
+   "detail": "-1/2 x(cot x/2 - coth x/2) = 2(B_2 x^2/2! + B_6 x^6/6! + ...) = x (x^3/(2 3!) - x^7/(2^3 7!) + x^11/(2^5 11!) - ...)/(x^2/2! - x^6/(2^2 6!) + ...)"
+  }
+ },
+ {
+  "id": "P01-R08",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "3",
+  "where": "section 3, eq (8)",
+  "statement_as_written": "Proceeding as in section 1 we have, if n is an even integer greater than 2, [a recurrence with about n/4 terms] according as n or n - 2 is a multiple of 4.",
+  "transcription_note": "OCR of this display is heavily garbled; the left side is lost ('+ + or ... = 0'). Reconstructed by equating coefficients in (6) and (7): C(n+2,2)B_n - C(n+2,6)B_{n-4}/2^2 + C(n+2,10)B_{n-8}/2^4 - ... = (-1)^{n/4+1} n/2^{n/2+1} (4|n) or (-1)^{(n-2)/4}(n+2)/2^{n/2+1} (4|n-2). Confirmed exactly n <= 400.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact recurrence, even n <= 400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 4..400 even",
+   "detail": "c_2 B_n - c_6 B_{n-4}/2^2 + c_10 B_{n-8}/2^4 - ... (c_r = C(n+2,r)) = (-1)^{n/4+1} n/2^{n/2+1} if 4|n, = (-1)^{(n-2)/4}(n+2)/2^{n/2+1} if 4|(n-2): about n/4 terms; failures []"
+  }
+ },
+ {
+  "id": "P01-R09",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "3",
+  "where": "section 4, eq (9)",
+  "statement_as_written": "4 sin x sin xw sin xw^2 = -(sin 2x + sin 2xw + sin 2xw^2) (w a cube root of unity); hence -1/2 x(cot x/2 + w cot xw/2 + w^2 cot xw^2/2) = 3(B_0 + B_6 x^6/6! + B_12 x^12/12! + ...) = -x(x^2/2! - x^8/8! + ...)/(x^3/3! - x^9/9! + x^15/15! - ...)",
+  "transcription_note": "OCR of this display is heavily garbled; only the denominators '3! 9! + 15!' survive; the generating identity is derived from the product formula and confirmed through x^199.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact power-series identity (the cube-root-of-unity sums reduce to series in x^6).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3,
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "through x^199",
+   "detail": "3(B_0 + B_6 x^6/6! + B_12 x^12/12! + ...) = -x(x^2/2! - x^8/8! + x^14/14! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)   [= -1/2 x(cot x/2 + w cot xw/2 + w^2 cot xw^2/2)]"
+  }
+ },
+ {
+  "id": "P01-R10",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "3",
+  "where": "section 4, eq (10)",
+  "statement_as_written": "[the w-twisted companion] 3(B_2 x^2/2! + B_8 x^8/8! + B_14 x^14/14! + ...) = x(x^4/4! - x^10/10! + x^16/16! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)",
+  "transcription_note": "OCR '4! _ 10! + 16! - ... over 3! 9! + 15!'; normalisation (factor 3, no extra constant) fixed by the leading term and confirmed through x^199.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact power-series identity.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3,
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "through x^199",
+   "detail": "3(B_2 x^2/2! + B_8 x^8/8! + B_14 x^14/14! + ...) = x(x^4/4! - x^10/10! + x^16/16! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)"
+  }
+ },
+ {
+  "id": "P01-R11",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "3",
+  "where": "section 4, eq (11)",
+  "statement_as_written": "-x(cot x/2 + cot xw/2 + cot xw^2/2) = 6(B_4 x^4/4! + B_10 x^10/10! + ...) = x(x^6/6! - x^12/12! + x^18/18! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)",
+  "transcription_note": "OCR '6! 12! + 18! / 3! 9! + 15!'; confirmed through x^199.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact power-series identity.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R11",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3,
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "through x^199",
+   "detail": "6(B_4 x^4/4! + B_10 x^10/10! + ...) = -x(cot x/2 + cot xw/2 + cot xw^2/2)= x(x^6/6! - x^12/12! + x^18/18! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)"
+  }
+ },
+ {
+  "id": "P01-R12",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "4",
+  "where": "section 4, eq (12)",
+  "statement_as_written": "c_3 B_{n-3} - c_9 B_{n-9} + c_15 B_{n-15} - ... = 0, the last term being n/3 (-1)^{(n-3)/6}, n/3 (-1)^{(n+1)/6} or n/6 (-1)^{(n-1)/6} (n odd; c_r = C(n,r)).",
+  "transcription_note": "OCR 'c_3 B_{n-3} - c_9 B_{n-9} + c_15 B_{n-15} - ... = 0, the last term being 1/3 n(-1)^..., 1/3 n(-1)^{(n+1)/6} or 1/6 n(-1)^...'; the three cases n = 3, 5, 1 (mod 6) reconstructed by equating coefficients in (9)-(11); with n = 3 mod 6 the sum includes the B_0 = -1 term. Confirmed for odd n = 3..401.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact recurrence for every odd n <= 401.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 3..401 odd",
+   "detail": "c_3 B_{n-3} - c_9 B_{n-9} + c_15 B_{n-15} - ... = 0, the last term being n/3 (-1)^{(n-3)/6}, n/3 (-1)^{(n+1)/6} or n/6 (-1)^{(n-1)/6} (n = 3, 5, 1 mod 6; B_0 = -1 is in the sum when 6|(n-3)); failures []"
+  }
+ },
+ {
+  "id": "P01-R13",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "4",
+  "where": "section 4-5, use of (12)",
+  "statement_as_written": "From (12) the B's can be calculated very quickly ... The number of terms is one-third of that in (4) ... substituting 3, 5, 7, 9, ... for n in succession in (12).",
+  "transcription_note": "",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "solve (12) for B_{n-3} successively starting from B_0 = -1; reproduces B_2..B_200 exactly.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R13",
+   "sequence": "P01-R01_denominator_B2n"
+  },
+  "moduli_in_statement": [
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "B_2..B_200 solved from (12) alone",
+   "detail": "solving (12) for B_{n-3} reproduces every B_n (one-third of the terms of (4))"
+  }
+ },
+ {
+  "id": "P01-R14",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "4",
+  "where": "section 4, eq (13)",
+  "statement_as_written": "if n > 2 and n - 2 is a multiple of 6, 1/3 (n+2) B_n = c_6 B_{n-6} B_6 + c_12 B_{n-12} B_12 + c_18 B_{n-18} B_18 + ...",
+  "transcription_note": "OCR 'i (n + 2) B n = c a B„- s B s + ...'; read 1/3(n+2)B_n = sum c_{6k} B_{n-6k} B_{6k}; derived from (10)/x differentiated with (9); confirmed exactly.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact quadratic recurrence for n = 8, 14, ..., 398.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R14",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 8, 14, ..., 398 (n > 2, 6 | n-2)",
+   "detail": "1/3 (n+2) B_n = c_6 B_{n-6} B_6 + c_12 B_{n-12} B_12 + c_18 B_{n-18} B_18 + ...; failures []"
+  }
+ },
+ {
+  "id": "P01-R15",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 5, table of values",
+  "statement_as_written": "B_2 = 1/6; B_4 = 1/30; B_6 = 1/42; B_8 = 1/30; B_10 = 5/66; B_12 = 691/2730; B_14 = 7/6; B_16 = 3617/510; B_18 = 43867/798; B_20 = 174611/330; B_22 = 854513/138; B_24 = 236364091/2730; B_26 = 8553103/6; B_28 = 23749461029/870; B_30 = 8615841276005/14322; B_32 = 7709321041217/510; B_34 = 2577687858367/6; B_36 = 26315271553053477373/1919190; B_38 = 2929993913841559/6; B_40 = 261082718496449122051/13530.",
+  "transcription_note": "OCR digits misread in places (e.g. '236304091', '174011', '834513'); the printed values were read with the help of the exact values, and every value used here equals the exact B_n.",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact comparison of 20 printed fractions.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R15",
+   "sequence": "P01-R01_numerator_B2n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "B_2..B_40 as printed in section 5 (OCR-read; see transcription note)",
+   "detail": "all 20 printed values equal the exact B_n; mismatches []"
+  }
+ },
+ {
+  "id": "P01-R16",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 6, eq (14)",
+  "statement_as_written": "It will be observed that, if n is even but not equal to zero, (i) B_n is a fraction and the numerator of B_n/n in its lowest terms is a prime number.",
+  "transcription_note": "Numerator 1 (n = 2,4,6,8,10,14) is counted as allowed.",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "primality (Miller-Rabin, deterministic below 3.3e24, a composite verdict is always a proof) of the numerator of B_n/n, n <= 200.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R16",
+   "sequence": "P01-R16_numerator_B2n_over_2n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "n = 2..200 even (numerator 1 counted as allowed: n = [2, 4, 6, 8, 10, 14])",
+   "detail": "composite numerators of B_n/n at n (smallest factor found or None): [(20, 283), (22, 131), (24, 103), (28, 9349), (30, 1721), (32, 37), (40, None), (44, 59), (46, None), (48, 653), (50, None), (52, 577), (54, None), (56, None), (58, 67), (60, 2003), (62, 157), (64, None), (66, 839), (68, 37), (70, None), (72, None), (76, None), (78, None), (80, 631), (82, 4003), (84, 233), (86, 541), (88, 307), (90, 587), (92, 587), (94, 467), (96, None), (98, 2857), (100, 263), (102, 59), (104, 37), (106, 3967), (108, None), (110, 157)] ; first: B_20/20 = 174611/6600, 174611 = 283 x 617"
+  }
+ },
+ {
+  "id": "P01-R17",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 6, eq (15)",
+  "statement_as_written": "(ii) the denominator of B_n contains each of the factors 2 and 3 once and only once.",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "2 || D_n and 3 || D_n for every even n <= 1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R17",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2,
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..1000 even",
+   "detail": "denominator divisible by 2 and 3 exactly once; failures []"
+  }
+ },
+ {
+  "id": "P01-R18",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 6, eq (16)",
+  "statement_as_written": "(iii) 2^n (2^n - 1) B_n/n is an integer and consequently 2(2^n - 1) B_n is an odd integer.",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "integrality and oddness checked exactly, n <= 1000 (these are the tangent and Genocchi numbers).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R18",
+   "sequence": "P01-R18_tangent_2^m(2^m-1)B_m/m_m=2n+2"
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..1000 even",
+   "detail": "2^n(2^n-1)B_n/n integer and 2(2^n-1)B_n odd integer; failures []"
+  }
+ },
+ {
+  "id": "P01-R19",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 6, eq (17)",
+  "statement_as_written": "From (16) it can easily be shewn that the denominator of 2(2^n - 1)B_n/n in its lowest terms is the greatest power of 2 which divides n; and consequently, if n is not a multiple of 4, then 4(2^n - 1)B_n/n is an odd integer.",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact denominator and parity, n <= 1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R19",
+   "sequence": "P01-R18_genocchi_2(2^m-1)B_m_m=2n+2"
+  },
+  "moduli_in_statement": [
+   2,
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..1000 even",
+   "detail": "denominator of 2(2^n-1)B_n/n is the highest power of 2 dividing n; 4(2^n-1)B_n/n odd integer when 4 does not divide n; failures []"
+  }
+ },
+ {
+  "id": "P01-R20",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 6, eq (18), divisibility part",
+  "statement_as_written": "It follows from (14) that the numerator of B_n in its lowest terms is divisible by the greatest measure of n prime to the denominator, and the quotient is a prime number.  [divisibility part]",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "g | numerator(B_n) where g is the largest divisor of n coprime to the denominator, n <= 1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..1000 even",
+   "detail": "the numerator of B_n is divisible by the greatest divisor of n prime to the denominator; failures []"
+  }
+ },
+ {
+  "id": "P01-R21",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 6, eq (18), prime-quotient part",
+  "statement_as_written": "... and the quotient is a prime number.",
+  "transcription_note": "The quotient equals the numerator of B_n/n, so this part stands or falls with (14).",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "primality of numerator(B_n)/g for n <= 200.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R21",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "n = 2..200 even (quotient 1 allowed)",
+   "detail": "quotient composite at n = [20, 22, 24, 28, 30, 32, 40, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 116, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 196, 198, 200] (same n as (14): the quotient is the numerator of B_n/n)"
+  }
+ },
+ {
+  "id": "P01-R22",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "5",
+  "where": "section 6, examples (a), (b), (c)",
+  "statement_as_written": "(a) 2 and 3 are the only prime factors of 12, 24 and 36, and they are found in the denominators of B_12, B_24 and B_36 and their numerators are prime numbers. (b) 11 is not found in the denominator of B_22, and hence its numerator is divisible by 11; similarly the numerators of B_26, B_34, B_38 are divisible by 13, 17, 19, respectively and the quotients in all cases are prime numbers. (c) 5 is found in the denominator of B_? and not in that of B_?, and consequently the numerator of B_? is divisible by 5 while that of B_? is a prime number.",
+  "transcription_note": "Subscripts in (c) are illegible; both natural readings (B_10/B_20 and B_30/B_40) are tested. In (a)-(b) the subscripts are read as 12, 24, 36 / 22, 26, 34, 38 (consistent with 11, 13, 17, 19).",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact divisibility and primality of the named numerators.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R22",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11,
+   13,
+   17,
+   19,
+   5
+  ],
+  "check_result": {
+   "holds": false,
+   "tested": "examples (a), (b) exact; (c) both readings reported",
+   "detail": {
+    "a_B12_B24_B36_numerators_prime": [
+     true,
+     false,
+     true
+    ],
+    "a_only_2_3_in_12_24_36_and_in_denominators": true,
+    "b": {
+     "B22": {
+      "p_not_in_den": true,
+      "p_divides_num": true,
+      "quotient_prime": false,
+      "quotient": 77683
+     },
+     "B26": {
+      "p_not_in_den": true,
+      "p_divides_num": true,
+      "quotient_prime": true,
+      "quotient": 657931
+     },
+     "B34": {
+      "p_not_in_den": true,
+      "p_divides_num": true,
+      "quotient_prime": true,
+      "quotient": 151628697551
+     },
+     "B38": {
+      "p_not_in_den": true,
+      "p_divides_num": true,
+      "quotient_prime": true,
+      "quotient": 154210205991661
+     }
+    },
+    "c_reading_B10_B20": {
+     "5|den B20": true,
+     "5 not in den B10": true,
+     "5|num B10": true,
+     "num B20 prime": false
+    },
+    "c_reading_B30_B40": {
+     "5|den B40": true,
+     "5 not in den B30": true,
+     "5|num B30": true,
+     "num B40 prime": false,
+     "num B40 small factor": null
+    }
+   }
+  }
+ },
+ {
+  "id": "P01-R23",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "6",
+  "where": "section 7, observations",
+  "statement_as_written": "All the denominators are divisible by 6; those of B_4, B_8, B_12, ... by 5; those of B_6, B_12, B_18, ... by 7; those of B_10, B_20, B_30, ... by 11; but those of B_8, B_16, B_24, ... are not divisible by 9; and those of B_14, B_42, ... are not divisible by 15.",
+  "transcription_note": "The last list is garbled ('B u , B *,...'); read as B_14, B_42, ... (14 times odd). The reading 'all multiples of 14' would fail at B_28 (denominator 870 = 2.3.5.29), which the check also reports.",
+  "kind": "congruence",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact divisibility of the denominators of B_2..B_400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R23",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   6,
+   5,
+   7,
+   11,
+   9,
+   15
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "denominators of B_2..B_400",
+   "detail": {
+    "all divisible by 6": true,
+    "B_4,B_8,B_12,... by 5": true,
+    "B_6,B_12,B_18,... by 7": true,
+    "B_10,B_20,B_30,... by 11": true,
+    "B_8,B_16,B_24,... not by 9": true,
+    "B_14,B_42,B_70,... (14 x odd) not by 15": true,
+    "B_28 IS divisible by 15 (so the list cannot be all multiples of 14)": true
+   }
+  }
+ },
+ {
+  "id": "P01-R24",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "6",
+  "where": "section 7, eq (19)",
+  "statement_as_written": "the denominator of B_n is the continued product of prime numbers which are the next numbers (in the natural order) to the factors of n (including unity and the number itself). Example: the denominator of B_24 is 2.3.5.7.13 = 2730.",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "denominator = product of primes p with (p-1) | n, n <= 1000; and the worked example.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R24",
+   "sequence": "P01-R24_vonstaudt_denominator_m=2n+2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..1000 even; example n = 24",
+   "detail": "denominator of B_n = product of primes p with p-1 | n (the 'next numbers' to the divisors of n that are prime); B_24: divisors 1,2,3,4,6,8,12,24 -> 2,3,5,7,13 -> 2730; failures []"
+  }
+ },
+ {
+  "id": "P01-R25",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "6",
+  "where": "section 8, eq (20)",
+  "statement_as_written": "the fractional part of B_n = (-1)^{n/2} (the sum of the reciprocals of the prime factors of the denominator of B_n) - (-1)^{...}. Thus the fractional part of B_20 = 1/2 + 1/3 + 1/5 + 1/11 - 1 = 41/330 ...",
+  "transcription_note": "The final sign/exponent is garbled. Tested as: B_n - (-1)^{n/2} sum 1/p is an integer (holds); the literal one-unit reading (-1)^{n/2}(sum 1/p - 1) is NOT always the fractional part (fails first at n = 18, where sum 1/p > 1 for n = 2 mod 4) -- reported in the detail.",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact congruence mod 1 for n <= 1000, plus the B_20 and B_40 examples.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R25",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..1000 even",
+   "detail": {
+    "congruence B_n == (-1)^{n/2} sum 1/p (mod 1)": "holds",
+    "example frac(B_20) = 1/2+1/3+1/5+1/11-1 = 41/330": true,
+    "example frac(B_40) = 1/2+1/3+1/5+1/11+1/41-1": true,
+    "literal reading 'fractional part = (-1)^{n/2}(sum 1/p) - (-1)^{n/2}' fails (sum 1/p outside the needed range) at n": [
+     18,
+     30,
+     54,
+     66,
+     90,
+     126,
+     138,
+     150,
+     162,
+     198,
+     210,
+     234,
+     270,
+     306,
+     330,
+     342,
+     378,
+     390,
+     414,
+     450,
+     462,
+     486,
+     510,
+     522,
+     546,
+     558,
+     570,
+     594,
+     630,
+     666
+    ],
+    "count of literal exceptions": 47
+   }
+  }
+ },
+ {
+  "id": "P01-R26",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "6",
+  "where": "section 9, eq (21) and example",
+  "statement_as_written": "if G be the G.C.M. and L the L.C.M. of the denominators of B_m and B_n, then L/G is the denominator of B_m - (-1)^{(m-n)/2} B_n, and hence, if the denominators of B_m and B_n are equal, then B_m - (-1)^{(m-n)/2} B_n is an integer. Example: B_14 - B_2 ... are integers, while the denominator of B_4 + B_2 is 5.",
+  "transcription_note": "Example subscripts partly garbled; B_14 - B_2 and B_4 + B_2 read from context and confirmed.",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact denominators for all pairs m != n <= 120.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R26",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all pairs m != n in 2..120",
+   "detail": {
+    "L/G is the denominator of B_m - (-1)^{(m-n)/2} B_n": "holds",
+    "examples": {
+     "B14 - B2 integer": true,
+     "denominator of B4 + B2 is 5": true
+    }
+   }
+  }
+ },
+ {
+  "id": "P01-R27",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "7",
+  "where": "section 9, eq (22)",
+  "statement_as_written": "(1) if n is a multiple of 4, then the numerator of B_n - 1/30 in its lowest terms is divisible by 20; but if n is not a multiple of 4 then that of B_n/n - 1/12 in its lowest terms is divisible by 5.",
+  "transcription_note": "OCR of this display is heavily garbled; the constants are lost ('B_n - ^', '-f - ^'). Reconstructed by exhaustive search: among a/30 only 1/30 works for the first part; for the second no constant c makes B_n + c work, but B_n/n - 1/12 does (Kummer). The reconstruction is consistent with his use in sections 10 and 15.",
+  "kind": "congruence",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact divisibility for every even n <= 1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R27",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   20,
+   5,
+   30,
+   12
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..1000 even",
+   "detail": "4|n: numerator of B_n - 1/30 divisible by 20; otherwise numerator of B_n/n - 1/12 divisible by 5 (constants reconstructed, see note); failures []"
+  }
+ },
+ {
+  "id": "P01-R28",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "7",
+  "where": "section 9, eq (23)",
+  "statement_as_written": "(2) if n is any integer, then 2(2^{?}-1)B/?, 2(2^{?}-1)B/?, 2(2^{?}-1)B/? are integers of the form 30p + 1.",
+  "transcription_note": "OCR of this display is heavily garbled; the three expressions are illegible. A search over 2(2^m-1)B_m/(m/2^v) found: m = 4n+2 -> 2(2^m-1)B_m/(2n+1) and m = 8n+4 -> 2(2^m-1)B_m/(2n+1) are integers = 1 mod 30 (and v2(m) = 6 also gives 1); 8|m with v2 = 3,4,5 gives 17, 19, 23 mod 30. The third printed expression is not identified.",
+  "kind": "congruence",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact integers mod 30 for m <= 1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R28",
+   "sequence": "P01-R28_2(2^m-1)B_m/(2n+1)_m=4n+2"
+  },
+  "moduli_in_statement": [
+   30
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "m = 2..1000 even",
+   "detail": {
+    "2(2^m-1)B_m/(m/2) for m = 4n+2 and 2(2^m-1)B_m/(m/4) for m = 8n+4 are integers == 1 mod 30": "holds",
+    "same normalised integer for 8 | m has residues mod 30 (so the form does not extend)": {
+     "3": [
+      17
+     ],
+     "4": [
+      19
+     ],
+     "5": [
+      23
+     ],
+     "6": [
+      1
+     ],
+     "7": [
+      17
+     ],
+     "8": [
+      19
+     ],
+     "9": [
+      23
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "P01-R29",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "7",
+  "where": "section 10, worked example",
+  "statement_as_written": "Suppose we know that B_22 lies between 6084 and 6244 ... The fractional part of B_22 = 17/138 by (20), also B_22 is divisible by 11 by (18). And by (22) [B_22/22 - 1/12] must be divisible by 5. To satisfy these conditions B_22 must be either 6137 17/138 or 6192 17/138. But according to (18) the numerator of B_22 should be a prime number after it is divided by 11; and consequently B_22 must be equal to 6192 17/138, since the numerator of 6137 17/138 is divisible not only by 11 but also by 7 and 17.",
+  "transcription_note": "Subscript read as 22 from the values (854513/138 = 6192 17/138).",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "enumerate every candidate in (6084, 6244) with the fractional part (20), divisibility by 11 (18) and (22); factor the candidates exactly.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R29",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11,
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "the section-10 reconstruction of B_22 from 6084 < B_22 < 6244",
+   "detail": {
+    "fractional part by (20)": "17/138",
+    "candidates passing (18)+(22)": [
+     6137,
+     6192
+    ],
+    "quotient/11 prime": {
+     "6137": false,
+     "6192": false
+    },
+    "factorisation of numerator of 6137 17/138": {
+     "7": 1,
+     "11": 1,
+     "17": 1,
+     "647": 1
+    },
+    "factorisation of numerator of 6192 17/138 (the true B_22)": {
+     "11": 1,
+     "131": 1,
+     "593": 1
+    },
+    "B_22": "854513/138",
+    "note": "his conclusion is right and his stated reason (7 and 17 divide the other candidate) is true; but the premise from (18) that numerator/11 is prime fails for the true value as well (77683 = 131 x 593)"
+   }
+  }
+ },
+ {
+  "id": "P01-R30",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "7",
+  "where": "section 11, eq (24)",
+  "statement_as_written": "B_n = 2 n!/(2 pi)^n (1 + 1/2^n + 1/3^n + ...) = 2 n!/(2 pi)^n . 1/((1 - 2^-n)(1 - 3^-n)(1 - 5^-n) ...)  (Edwards, Ch. v, Ex. 29)",
+  "transcription_note": "OCR of this display is heavily garbled; read from the standard form he cites; confirmed by certified enclosures.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of 2 n! zeta(n)/(2 pi)^n (Machin bracket for pi, partial sum + exact tail for zeta) contains the exact B_n, n <= 60.",
+  "reason_if_not_full": "pi^n and zeta(n) are irrational; only certified rational bounds can be compared",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R30",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..60, pi by Machin (exact bracket), zeta(n) partial sum to 40 + exact tail bounds",
+   "detail": "B_n lies in the certified interval for 2 n! zeta(n)/(2 pi)^n = 2n!/(2pi)^n prod 1/(1-p^-n); failures []"
+  }
+ },
+ {
+  "id": "P01-R31",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "7",
+  "where": "section 11, eq (25)",
+  "statement_as_written": "B_n/(2n) = int_0^inf x^{n-1}/(e^{2 pi x} - 1) dx, for int x^{n-1}(e^{-2pi x} + e^{-4 pi x} + ...) dx ...",
+  "transcription_note": "OCR of this display is heavily garbled; integrand partly lost; reconstructed from 'x^{n-1}(e^{-2pi x} + e^{-4 pi x} + ...)dx' and confirmed.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "termwise Gamma integrals give (n-1)! zeta(n)/(2pi)^n exactly; certified enclosure contains B_n/(2n).",
+  "reason_if_not_full": "the integral value is transcendental; rational core = zeta(n) relation (24)",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R31",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..40 even; termwise integration gives (n-1)! zeta(n)/(2pi)^n, enclosed",
+   "detail": "B_n/(2n) inside the certified enclosure of the integral; failures []"
+  }
+ },
+ {
+  "id": "P01-R32",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "7",
+  "where": "section 11, eq (26)",
+  "statement_as_written": "In a similar manner int_0^inf x^{n-1}/(e^{2pi x} + 1) dx = (1 - 2^{1-n}) B_n/(2n) and int_0^inf x^{n-1} log(1 - e^{-2 pi x}) dx = - pi B_{n+1}/(n(n+1)) (n odd).",
+  "transcription_note": "OCR of this display is heavily garbled; right-hand sides lost; reconstructed (eta-function and zeta(n+1) forms) and confirmed by certified enclosures.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "alternating-series bracket of eta(n) and zeta(n+1) enclosures with Machin pi.",
+  "reason_if_not_full": "transcendental integrals; certified bounds only",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R32",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..40 (e^{2pi x}+1 form) and n = 1..39 odd (log form), certified",
+   "detail": "int x^{n-1}/(e^{2pi x}+1) = (1-2^{1-n}) B_n/(2n) and int x^{n-1} log(1-e^{-2pi x}) = -pi B_{n+1}/(n(n+1)) inside certified enclosures; failures []"
+  }
+ },
+ {
+  "id": "P01-R33",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "8",
+  "where": "section 11, eq (27)",
+  "statement_as_written": "log n! = (n + 1/2) log n - n + 1/2 log 2 pi + B_2/(1.2 n) - B_4/(3.4 n^3) + ... + (-1)^{p-1} B_{2p}/((2p-1) 2p n^{2p-1}) + (-1)^p theta B_{2p+2}/((2p+1)(2p+2) n^{2p+1}), where 0 < theta < 1 (Carr's Synopsis); the remainder also given as an integral of log(1 - e^{-2 pi x}).",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosures of log n!, log n and log 2pi; theta enclosed and shown inside (0,1) for n <= 12, p <= 5.",
+  "reason_if_not_full": "logarithms are irrational",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R33",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 1..12, p = 1..5 (log n!, log n, log 2pi enclosed exactly)",
+   "detail": {
+    "remainder = (-1)^p theta B_{2p+2}/((2p+1)(2p+2)n^{2p+1}) with 0<theta<1": "holds",
+    "sample theta enclosures": [
+     {
+      "n": 1,
+      "p": 1,
+      "theta": "[0.81787195..., 0.81787195...]"
+     },
+     {
+      "n": 1,
+      "p": 5,
+      "theta": "[0.27861528..., 0.27861528...]"
+     },
+     {
+      "n": 5,
+      "p": 1,
+      "theta": "[0.98889645..., 0.98889645...]"
+     },
+     {
+      "n": 5,
+      "p": 5,
+      "theta": "[0.88630479..., 0.88630479...]"
+     },
+     {
+      "n": 12,
+      "p": 1,
+      "theta": "[0.99802610..., 0.99802610...]"
+     },
+     {
+      "n": 12,
+      "p": 5,
+      "theta": "[0.97749825..., 0.97749825...]"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "P01-R34",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "8",
+  "where": "section 12, eq (28)-(29) and the integrality step",
+  "statement_as_written": "... B_2/x^3 - B_4/x^5 + B_6/x^7 - ... + [1/(6(x^3-x)) ...] + 1/(5(x^5 - x)) + 1/(7(x^7 - x)) + 1/(11(x^11 - x)) + ..., where 5, 7, 11, ... are prime numbers, can be expanded in ascending powers of 1/x with integral coefficients. Therefore B_2 - ..., B_4 - ..., B_6 - ..., which are the coefficients of 1/x^3, 1/x^5, 1/x^7, ..., are integers.",
+  "transcription_note": "OCR of this display is heavily garbled; the first fraction (combining the primes 2 and 3) is read as 5/(6(x^3 - x)); signs fixed by the requirement that the coefficients are integers; confirmed exactly.",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the coefficient of 1/x^{2k+1}: (-1)^{k+1}B_{2k} + 5/6 + sum_{p>=5, (p-1)|2k} 1/p is an integer, k <= 300.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R34",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   7,
+   11,
+   13
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients of 1/x^3 ... 1/x^601",
+   "detail": "B_2/x^3 - B_4/x^5 + B_6/x^7 - ... + 5/(6(x^3-x)) + sum_{p>=5} 1/(p(x^p-x)) has integral coefficients (B_2 + 1/2 + 1/3, -B_4 + 1/2 + 1/3 + 1/5, B_6 + 1/2 + 1/3 + 1/7, ... are integers); failures []"
+  }
+ },
+ {
+  "id": "P01-R35",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "9",
+  "where": "section 12, eq (29)",
+  "statement_as_written": "d^2 log Gamma(n+1)/dn^2 = 1/(n+1)^2 + 1/(n+2)^2 + 1/(n+3)^2 + ... = 1/n - 1/(2n^2) + B_2/n^3 - B_4/n^5 + ... + (-1)^p theta B_{2p+2}/n^{2p+3}, 0 < theta < 1 (with an integral for the remainder).",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the tail sum equals pi^2/6 - H2(n) exactly; theta enclosed in (0,1) for n <= 30, p <= 6.",
+  "reason_if_not_full": "pi^2 enters",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R35",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 1..30, p = 0..6; sum 1/(n+k)^2 = pi^2/6 - H2(n) enclosed",
+   "detail": "1/(n+1)^2 + 1/(n+2)^2 + ... = 1/n - 1/(2n^2) + B_2/n^3 - B_4/n^5 + ... with remainder (-1)^p theta B_{2p+2}/n^{2p+3}, 0<theta<1; failures []"
+  }
+ },
+ {
+  "id": "P01-R36",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "9",
+  "where": "section 12, eq (30)",
+  "statement_as_written": "1/(n+1)^2 - 1/(n+2)^2 + 1/(n+3)^2 - ... = 1/(2n^2) + (2^2-1)B_2/n^3 - (2^4-1)B_4/n^5 + ...  [signs as reconstructed], 0 < theta < 1; twice the left side has integral coefficients -> second part of (16).",
+  "transcription_note": "OCR of this display is heavily garbled; signs reconstructed: the expansion is 1/(2n^2) - (2^2-1)B_2/n^3 + (2^4-1)B_4/n^5 - ...; confirmed (enveloping).",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "for even n the alternating sum = pi^2/12 - H2(n) + H2(n/2)/2 exactly; theta enclosed; integrality of 2(2^{2k}-1)B_{2k}.",
+  "reason_if_not_full": "pi^2 enters",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R36",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..40 even, p = 0..5 (exact: alt sum = pi^2/12 - H2(n) + H2(n/2)/2)",
+   "detail": "1/(n+1)^2 - 1/(n+2)^2 + ... = 1/(2n^2) - (2^2-1)B_2/n^3 + (2^4-1)B_4/n^5 - ... enveloping (0<theta<1); twice its coefficients 2(2^{2k}-1)B_{2k} are integers; failures []"
+  }
+ },
+ {
+  "id": "P01-R37",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "10",
+  "where": "section 12, eq (31)",
+  "statement_as_written": "d log Gamma(n+1)/dn = log n + 1/(2n) - B_2/(2n^2) + B_4/(4n^4) - B_6/(6n^6) + ... + (-1)^p theta B_{2p}/(2p n^{2p}), 0 < theta < 1.",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "checked on differences psi(2n+1) - psi(n+1) = H_{2n} - H_n (Euler's constant cancels) with certified log 2.",
+  "reason_if_not_full": "log n and Euler's constant are irrational",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R37",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "differences psi(2n+1)-psi(n+1) = H_{2n}-H_n, n = 2..15, p = 1..4 (Euler's constant cancels)",
+   "detail": "d/dn log n! = log n + 1/(2n) - B_2/(2n^2) + B_4/(4n^4) - ... with |remainder| < next term, checked on differences; failures []"
+  }
+ },
+ {
+  "id": "P01-R38",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "10",
+  "where": "section 12, eq (32)",
+  "statement_as_written": "1/(n+1) - 1/(n+2) + 1/(n+3) - ... = 1/(2n) - (2^2-1)B_2/(2n^2) + (2^4-1)B_4/(4n^4) - ... + (-1)^p theta ..., 0 < theta < 1; if [the related series] can be expanded with integral coefficients the first part of (16) follows.",
+  "transcription_note": "OCR of this display is heavily garbled; form reconstructed from (31) by the same halving as (30); confirmed (enveloping).",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "for even n the alternating sum = log 2 + H_{n/2}/2 - (1 + 1/3 + ... + 1/(n-1)) exactly; theta enclosed in (0,1).",
+  "reason_if_not_full": "log 2 enters",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R38",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 2..40 even, p = 0..5 (exact: alt sum = log 2 + H_{n/2}/2 - (1 + 1/3 + ... + 1/(n-1)))",
+   "detail": "1/(n+1) - 1/(n+2) + ... = 1/(2n) - (2^2-1)B_2/(2n^2) + (2^4-1)B_4/(4n^4) - ... enveloping; failures []"
+  }
+ },
+ {
+  "id": "P01-R39",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "10",
+  "where": "section 13, eq (33)",
+  "statement_as_written": "log10 B_n = (n + 1/2) log10 n - 1.2324743503 n + 0.700120, the true value being greater by about 0.0362/n when n is great. [log B_n = (n+1/2) log n - n(1 + log 2pi) + 1/2 log 8pi nearly; multiplying by log10 e or .4342944819]",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "constants certified (log10(2 pi e), 1/2 log10(8 pi), log10 e); n x (log10 B_n - formula) enclosed in (0.0355, 0.0370) for n = 20..400.",
+  "reason_if_not_full": "logarithms; certified enclosures only",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R39",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "constants certified; n = 20, 40, ..., 400",
+   "detail": {
+    "1.2324743503 = log10(2 pi e) to 10 places": true,
+    "0.700120 = 1/2 log10(8 pi) to 6 places": true,
+    ".4342944819 = log10 e": true,
+    "n x (log10 B_n - formula) inside (0.0355, 0.0370) i.e. about 0.0362/n": "holds",
+    "samples": [
+     {
+      "n": 20,
+      "n*(true - formula)": "[0.036195..., 0.036195...]"
+     },
+     {
+      "n": 100,
+      "n*(true - formula)": "[0.036184..., 0.036184...]"
+     },
+     {
+      "n": 400,
+      "n*(true - formula)": "[0.036169..., 0.036169...]"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "P01-R40",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "10",
+  "where": "section 14, eq (34)",
+  "statement_as_written": "Changing n to n - 2 in (24) and taking the ratio: B_n/B_{n-2} = n(n-1)/(4 pi^2) . (1 - 2^{2-n})(1 - 3^{2-n})(1 - 5^{2-n}).../((1 - 2^{-n})(1 - 3^{-n})...), we see that B_n/B_{n-2} approaches n(n-1)/(4pi^2) very rapidly.",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified: the correction factor zeta(n)/zeta(n-2) lies in (1 - 2^{2-n}, 1), n = 8..100.",
+  "reason_if_not_full": "pi^2 enters",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R40",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 8..100 even, certified",
+   "detail": "B_n/B_{n-2} = n(n-1)/(4 pi^2) prod (1-p^{2-n})/(1-p^{-n}); the correction factor lies in (1 - 2^{2-n}, 1), so the ratio approaches n(n-1)/(4pi^2) very rapidly; failures []"
+  }
+ },
+ {
+  "id": "P01-R41",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "11",
+  "where": "section 14, eq (35) [table]",
+  "statement_as_written": "From the value of pi ... the integral part of any B can be found from the previous B: and from the integral part the exact value can at once be written by help of (20) as follows: [table of formulas, lost].",
+  "transcription_note": "The table (35) is missing from the OCR; the METHOD is implemented: B_n from B_{n-2}, a certified pi and the Euler-factor bound, then the exact fraction from (20).",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact reconstruction algorithm: certified interval for B_n from B_{n-2}; the unique integer I with I + frac(20) inside it; equals the true B_n for n = 4..120.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R41",
+   "sequence": "P01-R41_integral_part_B2n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 4..120 even (each B_n rebuilt from B_{n-2}, certified pi, and (20))",
+   "detail": "the integral part comes out unique from the ratio and the exact value follows from the fractional part (20); failures []"
+  }
+ },
+ {
+  "id": "P01-R42",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "11",
+  "where": "section 14, value of pi",
+  "statement_as_written": "From the value of pi, viz. 3.14159 26535 89793 23846 26433 83279 50288 41971 69399 ...",
+  "transcription_note": "",
+  "kind": "table",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "Machin bracket shows floor(pi 10^45) = 3141592653589793238462643383279502884197169399.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R42",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "45 printed decimals vs Machin bracket",
+   "detail": "pi = 3.14159 26535 89793 23846 26433 83279 50288 41971 69399... confirmed"
+  }
+ },
+ {
+  "id": "P01-R43",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "11",
+  "where": "section 15, example B_444",
+  "statement_as_written": "As an example let us take B_444 = N/D. The fractional part of B_444 is [1/2+1/3+1/5+1/7+1/13+1/149+1/223 - 1] by (20). The numerator of B_444 is divisible by 37 and the quotient is a prime number by (18). log10 B_444 = 630.2433 nearly by (33). Therefore the integral part of B_444 contains 631 digits, the first 4 digits being 1751. log10 N = 630.2433 + log10 90709710 = 638.2010 nearly; N contains 639 digits, the first four being 1588. ... the integral part of B_444 ends with 4 and also the figure next to the last is even. Hence N ends with 57 and also the third figure from the last is even.",
+  "transcription_note": "Subscript read as 444 from log10 B = 630.24 and D = 90709710 = 2.3.5.7.13.149.223 (both confirmed).",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "B_444 computed exactly by integer tangent numbers; every digit/denominator claim checked; the 'quotient prime' clause tested separately (it is false: 4457 divides numerator/37).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R43",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   37,
+   20
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "B_444 computed exactly (integer tangent numbers); every digit claim of section 15 checked",
+   "detail": {
+    "all digit/denominator claims": true,
+    "denominator": 90709710,
+    "primes": [
+     2,
+     3,
+     5,
+     7,
+     13,
+     149,
+     223
+    ],
+    "denominator == 90709710": true,
+    "fraction part == 1/2+1/3+1/5+1/7+1/13+1/149+1/223-1": true,
+    "37 | numerator": true,
+    "numerator/37 prime (his (18))": false,
+    "small factor of numerator/37 (<=10^5)": 4457,
+    "log10 B_444 enclosure": "[630.243320..., 630.243320...]",
+    "630.2433 inside to 4 places": true,
+    "digits of integral part": 631,
+    "first 4 of integral part": "1751",
+    "digits of N": 639,
+    "first 4 of N": "1588",
+    "integral part ends with 4": true,
+    "tens digit even": true,
+    "N ends with 57": true,
+    "third from last of N even": true,
+    "(22): numerator of B_444 - 1/30 divisible by 20": true
+   }
+  }
+ },
+ {
+  "id": "P01-R44",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "12",
+  "where": "section 16, eq (36)",
+  "statement_as_written": "Instead of starting with cot x ... we may start with tan x or cosec x and get other similar results. Thus: (i) [constant] B_n(2^n - 1) = c_6 B_{n-6}(2^{n-6} - 1) - c_12 B_{n-12}(2^{n-12} - 1) + ... + [one of three last terms]",
+  "transcription_note": "OCR of this display is heavily garbled; constants lost. Reconstructed from tan x + w tan xw + w^2 tan xw^2: 4/3 (2^n-1)B_n = c_6(2^{n-6}-1)B_{n-6} - c_12(2^{n-12}-1)B_{n-12} + ... + {-n/3, +n/3, +n/6}(-1)^[n/6] for n = 0, 2, 4 (mod 6); the constants were solved from two n and confirmed for all n <= 400.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact recurrence, even n = 6..400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R44",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 6..400 even",
+   "detail": "4/3 (2^n-1) B_n = c_6 (2^{n-6}-1) B_{n-6} - c_12 (2^{n-12}-1) B_{n-12} + ... + {-n/3, n/3, n/6} (-1)^[n/6] for n = 0, 2, 4 mod 6 (reconstructed from tan x + w tan xw + w^2 tan xw^2); failures []"
+  }
+ },
+ {
+  "id": "P01-R45",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "12",
+  "where": "section 16, eq (37)",
+  "statement_as_written": "(ii) [cosec analogue] ... (-1)^{...} or (-1)^{(n+1)/6} or (-1)^{(n+3)/6} ...",
+  "transcription_note": "Display almost entirely lost; a search for a cosec analogue of the (36) shape with (2^{n-1}-1)B_n found no simple constants, so nothing is asserted.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "none",
+  "reason_if_not_full": "display lost; reconstruction not identified",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R45",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not testable",
+   "detail": "display lost in the OCR scan; nothing was guessed"
+  }
+ },
+ {
+  "id": "P01-R46",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "12",
+  "where": "section 17, five-interval product",
+  "statement_as_written": "The p interval formulae can be got by taking the pth roots of unity or of i according as p is odd or even. Let alpha be a fifth root of unity ... phi(x) = x^5/5! - x^15/15! + x^25/25! - ...; then it can easily be shewn that [16 sin x sin x alpha ... sin x alpha^4] = phi(2x) - phi{2x(alpha + alpha^4)} - phi{2x(alpha^2 + alpha^3)} = phi(2x) + phi{x(1 + sqrt5)} + phi{x(1 - sqrt5)}.",
+  "transcription_note": "OCR of this display is heavily garbled; the left side is lost; the product of the five sines is found to equal (5/16) x [right side], checked exactly in Q(5th root of unity) through x^55.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact power series with coefficients in the cyclotomic field; right side has coefficients 2^m(1 + u_m)/m! (Lucas u_m).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R46",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   10
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "power series in Q(5th root of unity) through x^55",
+   "detail": "prod_{j=0}^{4} sin(x a^j) = 5/16 x [phi(2x) + phi(x(1+sqrt5)) + phi(x(1-sqrt5))], phi(y) = y^5/5! - y^15/15! + ..., the bracket having coefficients 2^m(1+u_m)/m!, u_m Lucas"
+  }
+ },
+ {
+  "id": "P01-R47",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "12",
+  "where": "section 17, five-interval formula for B_0, B_10, B_20, ...",
+  "statement_as_written": "Taking logarithms and differentiating both sides, we have 5(B_0 + B_10 x^10/10! + B_20 x^20/20! + ...)[(1 + u_5) x^5/5! - (1 + u_15) x^15/15! + ...] = -x[(1 + u_5) x^4/4! - (1 + u_15) x^14/14! + ...], u_n = ((1+sqrt5)/2)^n + ((1-sqrt5)/2)^n.",
+  "transcription_note": "OCR of this display is heavily garbled; OCR shows '(1 + u_5) ... (1 + u_15)'; the identity is reconstructed and confirmed through x^159.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact power-series identity with integer Lucas numbers.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R47",
+   "sequence": "P01-R48_lucas_u_n"
+  },
+  "moduli_in_statement": [
+   5,
+   10
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "through x^159 (B_0, B_10, ..., B_150)",
+   "detail": "5(B_0 + B_10 x^10/10! + B_20 x^20/20! + ...) {(1+u_5)x^5/5! - (1+u_15)x^15/15! + ...} = -x {(1+u_5)x^4/4! - (1+u_15)x^14/14! + ...}, u_n = ((1+sqrt5)/2)^n + ((1-sqrt5)/2)^n"
+  }
+ },
+ {
+  "id": "P01-R48",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "12",
+  "where": "section 17, Lucas identity",
+  "statement_as_written": "... so that u_l u_m = u_{l+m} + (-1)^l u_{m-l}.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact integers, 0 <= l <= m <= 200.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R48",
+   "sequence": "P01-R48_lucas_u_n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "0 <= l <= m <= 200",
+   "detail": "u_l u_m = u_{l+m} + (-1)^l u_{m-l}; failures []"
+  }
+ },
+ {
+  "id": "P01-R49",
+  "paper": "P01",
+  "paper_title": "Some properties of Bernoulli's numbers",
+  "joint_with_hardy": false,
+  "page_1927": "13-14",
+  "where": "section 17, formulae (i)-(iv) of p. 14",
+  "statement_as_written": "(ii) 4{B_? x/11! + ...} ..., (iii) 4 sqrt2 {B ...}, (iv) 4 sqrt2 {B ...} ... [p interval formulae for further p; page 13 blank in the OCR, page 14 fragments only]",
+  "transcription_note": "Page 13 is empty in the OCR and page 14 is fragmentary; not reconstructed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "none",
+  "reason_if_not_full": "text lost in the OCR scan",
+  "algorithm": {
+   "module": "algorithms/P01.py",
+   "check": "P01-R49",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not testable",
+   "detail": "display lost in the OCR scan; nothing was guessed"
+  }
+ }
+]

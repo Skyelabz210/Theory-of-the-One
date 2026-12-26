@@ -1,0 +1,100 @@
+[
+ {
+  "id": "P05-R01",
+  "paper": "P05",
+  "paper_title": "Squaring the circle",
+  "joint_with_hardy": false,
+  "page_1927": "22",
+  "where": "construction",
+  "statement_as_written": "Let PQR be a circle with centre O, of which a diameter is PR. Bisect PO at H and let T be the point of trisection of OR nearer R. Draw TQ perpendicular to PR and place the chord RS = TQ. Join PS, and draw OM and TN parallel to RS. Place a chord PK = PM, and draw the tangent PL = MN. Join RL, RK and KL. Cut off RC = RH. Draw CD parallel to KL, meeting RL at D. Then the square on RD will be equal to the circle PQR approximately. [RS^2 = 5/36 d^2, PS^2 = 31/36 d^2, PK^2 = 31/144 d^2, PL^2 = 31/324 d^2, RK^2 = 113/144 d^2, RL^2 = 355/324 d^2, RD = (d/2) sqrt(355/113)]",
+  "transcription_note": "The OCR keeps only the first paragraph and the note; the closing sentences and the squared lengths are lost. They are reconstructed from the construction itself ('Bisect PO at if' read as H, 'R0 = RH' as RC = RH) and every squared length is derived exactly.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every squared length is an exact rational multiple of d^2 (Pythagoras, similar triangles); RD^2 = (355/113)(d/2)^2 exactly.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P05.py",
+   "check": "P05-R01",
+   "sequence": "P05-R01_squared_lengths_numerators_RS_PS_PM_MN_RK_RL_RD_over_d2"
+  },
+  "moduli_in_statement": [
+   3,
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact rational squared lengths with d = 1",
+   "detail": {
+    "TQ^2": "5/36 d^2",
+    "RS^2": "5/36 d^2",
+    "PS^2": "31/36 d^2",
+    "PM^2": "31/144 d^2",
+    "MN^2": "31/324 d^2",
+    "RK^2": "113/144 d^2",
+    "RL^2": "355/324 d^2",
+    "RC^2": "9/16 d^2",
+    "RD^2": "355/452 d^2",
+    "RD^2 = (355/113) r^2": true
+   }
+  }
+ },
+ {
+  "id": "P05-R02",
+  "paper": "P05",
+  "paper_title": "Squaring the circle",
+  "joint_with_hardy": false,
+  "page_1927": "22",
+  "where": "the approximation",
+  "statement_as_written": "[the square on RD = (355/113) r^2, i.e. pi is replaced by 355/113]",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Machin bracket: 355/113 - pi lies in (2.66e-7, 2.67e-7).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P05.py",
+   "check": "P05-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Machin bracket",
+   "detail": {
+    "355/113 - pi": "[0.000000266764..., 0.000000266764...]",
+    "355/113 exceeds pi by between 2.66e-7 and 2.67e-7": true
+   }
+  }
+ },
+ {
+  "id": "P05-R03",
+  "paper": "P05",
+  "paper_title": "Squaring the circle",
+  "joint_with_hardy": false,
+  "page_1927": "22",
+  "where": "Note",
+  "statement_as_written": "Note. - If the area of the circle be 140,000 square miles, then RD is greater than the true length by about an inch.",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified interval: RD - sqrt(140000) miles = 1.0065... inches (integer square-root enclosures, Machin pi).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P05.py",
+   "check": "P05-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified interval (miles -> inches: 63360)",
+   "detail": {
+    "RD - true side, inches": "[1.006530..., 1.006530...]",
+    "about an inch": true
+   }
+  }
+ }
+]

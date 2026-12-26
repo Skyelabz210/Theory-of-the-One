@@ -1,0 +1,50 @@
+[
+ {
+  "id": "P22-R01",
+  "holds": true,
+  "tested": "45 integer pairs, as Laurent polynomials in e^{in/2}",
+  "detail": "for |n| < pi each pole contributes pi(-1)^j e^{inj}; the sum is (2cos n/2)^(a+b-2) e^{in(b-a)/2}/Gamma(a+b-1) exactly; for |n| > pi every term vanishes"
+ },
+ {
+  "id": "P22-R02",
+  "holds": true,
+  "tested": "r = 0..19 (Laurent polynomials in z = e^{-in})",
+  "detail": "the residue sum equals e^{-ina}(1 - e^{-in})^r/r! = e^{-in(a + r/2)}(2i sin n/2)^r/r! exactly"
+ },
+ {
+  "id": "P22-R04",
+  "holds": true,
+  "tested": "x, y in {1,4,9}x{1,4,25}, M < 6 (Laurent polynomials in e^{in/2})",
+  "detail": "termwise (1.2) turns the double series into the series of J_{a+b} at sqrt(x^2+y^2+2xy cos n), exactly"
+ },
+ {
+  "id": "P22-R05",
+  "holds": true,
+  "tested": "92 integer and half-integer pairs (a, b), a+b in 2..10",
+  "detail": "exact residue evaluation of the trig x rational integrand equals 2^(a+b-2)/Gamma(a+b-1)"
+ },
+ {
+  "id": "P22-R06",
+  "holds": true,
+  "tested": "k = 0..8",
+  "detail": "exact residue sum: (-1)^k pi 2^(2k-1)/(2k)!"
+ },
+ {
+  "id": "P22-R07",
+  "holds": true,
+  "tested": "coefficients of t^{a+b+2M}, M < 14, all a, b (Gamma factor common)",
+  "detail": "termwise use of (1.21) and the binomial sum sum 1/(m1! m2!) = 2^M/M! give exactly the series of J_{a+b}(2t)"
+ },
+ {
+  "id": "P22-R08",
+  "holds": true,
+  "tested": "r = 0..19 (Laurent polynomials in z = e^{-in})",
+  "detail": "the residue sum equals e^{-ina}(1 - e^{-in})^r/r! = e^{-in(a + r/2)}(2i sin n/2)^r/r! exactly"
+ },
+ {
+  "id": "P22-R09",
+  "holds": true,
+  "tested": "756 same-type and 375 mixed-type parameter quadruples",
+  "detail": "exact: every value equals Gamma(a+b+c+d-3)/(Gamma(a+b-1)Gamma(b+c-1)Gamma(c+d-1)Gamma(d+a-1))"
+ }
+]

@@ -1,0 +1,1773 @@
+[
+ {
+  "id": "QNS-Q260",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "322",
+  "where": "Question 260 (JIMS III, 43)",
+  "statement_as_written": "Shew, without using calculus, that log 2 = 1/2 + 1/(2^3-2) + 1/(4^3-4) + 1/(6^3-6) + ... ad inf.",
+  "transcription_note": "OCR '^log2 = l+p=-j + p^ + i ^-+ ad inf.' read as 1/2 + 1/(2^3-2) + 1/(4^3-4) + ...; confirmed: the series sums to log 2 (certified).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "1/2 + sum_{n<=N} 1/((2n)^3-2n) equals H_2N - H_N + 1/(2(2N+1)) exactly (telescoping, no calculus); certified log 2 enclosure shows the partial sums increase to log 2.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q260",
+   "sequence": "q260_seq"
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "telescoping identity N<=400; certified log2 enclosure",
+   "detail": "1/2+sum_{n<=N} 1/((2n)^3-2n) == H_2N - H_N + 1/(2(2N+1)) exactly for N<=400; S_400 < log2 < S_400 + 1/(8*400^2) with log2 in 693147180559945309417232121458e-30"
+  }
+ },
+ {
+  "id": "QNS-Q261a",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "322",
+  "where": "Question 261 (a) (JIMS III, 43)",
+  "statement_as_written": "(1 + 1/1^3)(1 + 1/2^3)(1 + 1/3^3)... = (1/pi) cosh(1/2 pi sqrt3).",
+  "transcription_note": "OCR '(1+1/1^3)(1+1/2^3)(1+1/3^3)... = (1/pi) cosh(1/2 pi sqrt3)' partly garbled; reconstruction confirmed numerically to 7 digits by certified bounds.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Partial products are exact rationals; the transcendental value cosh(pi sqrt3/2)/pi is enclosed with certified pi, sqrt3, exp bounds and lies inside the certified enclosure of the infinite product.",
+  "reason_if_not_full": "the right side is transcendental: only certified enclosure, not exact equality",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q261a",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "N=3000 partial product with certified tail factor",
+   "detail": "claim cosh(pi*sqrt3/2)/pi in 242818979209887032873e-20 ; LHS in [P_N, P_N(1+1/N^2)] with P_N=242818965724440016328e-20"
+  }
+ },
+ {
+  "id": "QNS-Q261b",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "322",
+  "where": "Question 261 (b)",
+  "statement_as_written": "(1 - 1/2^3)(1 - 1/3^3)(1 - 1/4^3)... = (1/(3 pi)) cosh(1/2 pi sqrt3).",
+  "transcription_note": "OCR garbled; read from the surviving '(1-...)(1-...)... = ...cosh(1/2 pi sqrt3)' and the stated relation (b) = (a)/3.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Same certified-enclosure method as (a).",
+  "reason_if_not_full": "transcendental right side",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q261b",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "N=3000 partial product with certified tail factor",
+   "detail": "claim cosh(pi*sqrt3/2)/(3pi) in 80939659736629010957e-20 ; LHS in [P_N(1-1/N^2), P_N], P_N=80939664231778266186e-20"
+  }
+ },
+ {
+  "id": "QNS-Q261c",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "322",
+  "where": "Question 261, last clause",
+  "statement_as_written": "Prove from first principles that (b) = 1/3 (a).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "prod_{n=2}^N (1-1/n^3) / prod_{n=1}^N (1+1/n^3) = (N^2+N+1)/(3N(N+1)) exactly (telescoping because (n+1)^2-(n+1)+1 = n^2+n+1); the limit is 1/3.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q261c",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "N=2..300 exact",
+   "detail": "prod_{2..N}(1-1/n^3) / prod_{1..N}(1+1/n^3) == (N^2+N+1)/(3N(N+1)) -> 1/3 (telescoping: (n+1)^2-(n+1)+1 = n^2+n+1)"
+  }
+ },
+ {
+  "id": "QNS-Q283",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "322",
+  "where": "Question 283 (JIMS III, 89 and IV, 106)",
+  "statement_as_written": "Shew that it is possible to solve x+y+z=a, px+qy+rz=b, p^2x+q^2y+r^2z=c, p^3x+q^3y+r^3z=d, p^4x+q^4y+r^4z=e, p^5x+q^5y+r^5z=f, where x,y,z,p,q,r are the unknowns. Solve the above when a=2, b=3, c=4, d=8, e=12 and f=32.",
+  "transcription_note": "Numbers read from OCR 'a=2, b=3, c=4, d=8, e=12, and f=32'. With f=32 the cubic for p,q,r is 3t^3-4t^2-16t+20=0 (irrational roots); with f=28 every unknown is rational (p,q,r=-2,1,2; x,y,z=-1/12,4/3,3/4), so the printed 32 may be an OCR misreading of 28 - not decided here.",
+  "kind": "recurrence",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "s_k = x p^k + y q^k + z r^k satisfies s_{k+3} = e1 s_{k+2} - e2 s_{k+1} + e3 s_k; the three equations k=0,1,2 give e1,e2,e3 exactly (Fractions), p,q,r are the roots of t^3-e1t^2+e2t-e3, and x,y,z follow from the Vandermonde system. Checked on 200 random exact instances.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q283",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "200 random exact instances + OCR instance",
+   "detail": "method (Hankel recurrence for the elementary symmetric functions of p,q,r, then Vandermonde for x,y,z) recovers 200 random exact instances; OCR data a..f=2,3,4,8,12,32 gives 3t^3-4t^2-16t+20=0 (three real irrational roots, rational roots []); with f=28 instead: e=(1,-4,-4) -> p,q,r = -2,1,2, x,y,z = -1/12,4/3,3/4"
+  }
+ },
+ {
+  "id": "QNS-Q284",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "322-323",
+  "where": "Question 284 (JIMS III, 89); solution by Ramanujan, IV, 183",
+  "statement_as_written": "Solve x^5 - 6 = 5(x^2-y)(xy-1), y^5 - 9 = 5(y^2-x)(xy-1). [His solution: x = a+b+c, y = ab+bc+ca with abc=1; then a^5+b^5+c^5=6, (ab)^5+(bc)^5+(ca)^5=9, so a^5, b^5, c^5 are the roots of t^3-6t^2+9t-1=0, i.e. 4cos^2 20, 4cos^2 40, 4cos^2 80; x = (2cos20)^(2/5)+(2cos40)^(2/5)+(2cos80)^(2/5), y = (1/2 sec20)^(2/5)+... ; the other values use an imaginary fifth root of unity rho.]",
+  "transcription_note": "The equations themselves are lost in the OCR ('SolTC 1 >-'); reconstructed from his solution lines '(a+b+c)^5 - 6 = 5{(a+b+c)^2-(ab+bc+ca)}{(a+b+c)(ab+bc+ca)-abc}' and the analogous line with 9 (OCR shows ^6 for ^5). Confirmed symbolically.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Integer polynomial identities in Z[a,b,c]: x^5 - sum a^5 = 5(x^2-y)(xy-abc) and y^5 - sum (ab)^5 = 5(y^2-abc x)(abc xy - (abc)^2); and t^3-6t^2+9t-1 becomes u^3-3u+1 under t=2+u (u=2cos40, 2cos80, 2cos160 by the triple-angle identity).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q284",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic in Z[alpha,beta,gamma]",
+   "detail": "x^5 - sum alpha^5 == 5(x^2-y)(xy-e3) and y^5 - sum (alpha beta)^5 == 5(y^2-e3 x)(e3 xy - e3^2) as integer polynomials; with e3=1 the system means sum alpha^5=6, sum (alpha beta)^5=9, so alpha^5.. are roots of t^3-6t^2+9t-1, which under t=2+u is u^3-3u+1 (roots 2cos40,2cos80,2cos160, giving 4cos^2 20, 4cos^2 40, 4cos^2 80)"
+  }
+ },
+ {
+  "id": "QNS-Q289i",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "323",
+  "where": "Question 289 (i) (JIMS III, 90); solution by Ramanujan, IV, 226",
+  "statement_as_written": "Find the value of sqrt[1+2sqrt{1+3sqrt(1+...)}]. [Solution: n(n+2) = n sqrt{1+(n+1)(n+3)}; so n(n+2) = n sqrt[1+(n+1)sqrt{1+(n+2)sqrt(1+...)}]; n=1 gives 3.]",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "(n(n+2))^2 = n^2(1+(n+1)(n+3)) checked as integers for n<=20000 (both sides positive), which is his functional equation f(n) = n sqrt(1+f(n+1)).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q289i",
+   "sequence": "q289_seq"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n=1..20000",
+   "detail": "n(n+2) = n*sqrt(1+(n+1)(n+3)) exactly (squares compared, both sides positive); iterating f(n)=n sqrt(1+f(n+1)), n=1 gives sqrt(1+2sqrt(1+3sqrt(1+...)))=3"
+  }
+ },
+ {
+  "id": "QNS-Q289ii",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "323",
+  "where": "Question 289 (ii)",
+  "statement_as_written": "Find the value of sqrt[6+2sqrt{7+3sqrt(8+...)}]. [Solution: n(n+3) = n sqrt{n+5+(n+1)(n+4)}; n=1 gives 4.]",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "(n(n+3))^2 = n^2(n+5+(n+1)(n+4)) as integers for n<=20000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q289ii",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n=1..20000",
+   "detail": "n(n+3) = n*sqrt(n+5+(n+1)(n+4)) exactly; n=1 gives sqrt(6+2sqrt(7+3sqrt(8+...)))=4"
+  }
+ },
+ {
+  "id": "QNS-Q294",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "323-324",
+  "where": "Question 294 (JIMS III, 128), with his solution",
+  "statement_as_written": "Shew that [if x is a positive integer] 1/2 e^x = 1 + x/1! + x^2/2! + ... + x^(x-1)/(x-1)! + theta x^x/x!, where theta lies between 1/2 and 1/3. [Solution: theta -> 1/3 as x -> infinity and theta = 1/2 at x = 0; 'though the limits are known ... it is difficult to prove that y lies between 1/2 and 1/3'.]",
+  "transcription_note": "Displayed formula lost in OCR; the statement is the classical one his solution text describes ('theta lies between 1/2 and 1/3', limits 1/2 and 1/3, 'helps to express e^x between rational limits').",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "theta_n = (e^n/2 - sum_{k<n} n^k/k!) n!/n^n with e^n enclosed by integer Taylor sums and an explicit tail bound; decides 1/3 < theta_n < 1/2 exactly for each n.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q294",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n=1..150 (positive integers), certified e^n bounds",
+   "detail": "1/3 < theta_n < 1/2 for every n<=150; theta_1 in 359140914229e-12, theta_150 in 333530738225e-12; failures: None"
+  }
+ },
+ {
+  "id": "QNS-Q294b",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "324",
+  "where": "Question 294, his remark on the expansion of y (=theta) in powers of 1/x",
+  "statement_as_written": "theta = 1/3 + 4/(135x) - 8/(2835x^2) - ... (expansion in ascending powers of x^-1).",
+  "transcription_note": "The expansion itself is lost in OCR ('The expansion of y in ascending powers of x^-1 (which can be found from the above ...'); coefficients 4/135 and -8/2835 supplied from knowledge of this result and confirmed by certified computation.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Certified theta_n for n=40..150 shows n^2(theta_n - 1/3 - 4/(135n)) = -8/2835 + O(1/n) (residual below 1/(300n)).",
+  "reason_if_not_full": "asymptotic series: only checked numerically with certified bounds over a finite range",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q294b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n=40..150 step 10",
+   "detail": "n^2(theta_n - 1/3 - 4/(135n)) = -8/2835 + O(1/n): |residual| < 1/(300n); n*residual: [(40, '-1864e-6'), (50, '-1867e-6'), (60, '-1870e-6'), (70, '-1871e-6'), (80, '-1873e-6'), (90, '-1874e-6'), (100, '-1875e-6'), (110, '-1875e-6'), (120, '-1876e-6'), (130, '-1876e-6'), (140, '-1877e-6'), (150, '-1877e-6')]"
+  }
+ },
+ {
+  "id": "QNS-Q295",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "324-325",
+  "where": "Question 295 (JIMS III, 128)",
+  "statement_as_written": "If alpha beta = pi^2, shew that [formula lost]. (Cross-reference: 'Some definite integrals', Messenger 44, eq. (12).)",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost in OCR; the referenced result is an integral transformation (alpha <-> beta) with no exact-integer core identified",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost in OCR; the referenced result is an integral transformation (alpha <-> beta) with no exact-integer core identified"
+  }
+ },
+ {
+  "id": "QNS-Q308i",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "325",
+  "where": "Question 308 (i) (JIMS III, 168)",
+  "statement_as_written": "(i) int_0^{pi/2} ... cot theta log sin theta d theta ... = ... (log 2)^2 [garbled].",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network). Fragment: 'j J 0 cot0\\ogsin8d0~ J(log2) 2'.",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "limits and integrand not recoverable from the OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: limits and integrand not recoverable from the OCR"
+  }
+ },
+ {
+  "id": "QNS-Q308ii",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "325",
+  "where": "Question 308 (ii)",
+  "statement_as_written": "int_0^1 tan^-1 x/(1+x) dx = (pi/8) log 2.",
+  "transcription_note": "OCR '(ii) J I tai ^d;c= ~ log2' read as the classical int_0^1 arctan x/(1+x) dx = (pi/8) log 2.",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "The substitution x=(1-t)/(1+t) is checked as exact rational-function identities: (x+t)/(1-xt)=1 (so arctan x = pi/4 - arctan t) and dx/(1+x) = -dt/(1+t); hence I = (pi/4)log2 - I.",
+  "reason_if_not_full": "pi and log 2 remain symbols; the exact core is the involution identity",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q308ii",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic rational identities",
+   "detail": "x=(1-t)/(1+t): (x+t)/(1-xt)=1 so atan x = pi/4 - atan t, and dx/(1+x) = -dt/(1+t); hence I = (pi/4)log2 - I, I=(pi/8)log2 (log 2 = int_0^1 dt/(1+t))"
+  }
+ },
+ {
+  "id": "QNS-Q327",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "325",
+  "where": "Question 327 (JIMS III, 209)",
+  "statement_as_written": "Shew that Euler's constant, namely [the limit of] 1 + 1/2 + 1/3 + ... + 1/n - log n when n is infinite, is equal to log 2 - 2 sum_{n>=1} n { 1/(k^3-k) summed over the multiples k of 3 in the nth group }, the first term in the nth group being 1/[{1/2(3^n+3)}^3 - 1/2(3^n+3)]. (Cross-reference: 'A series for Euler's constant', Messenger 46.)",
+  "transcription_note": "Only the group description survived ('the first term in the nth group being {1/2(3^n+3)}^3 - 1/2(3^n+3)'). The full series was reconstructed by deriving H_{(3^(n+1)-1)/2} - H_{(3^n-1)/2} = 1 + sum 2/((3m)^3-3m) and confirmed: its certified value matches gamma to 8 digits. The overall form (log 2 minus the grouped series) is a reconstruction.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Exact finite identity H_{M_N} = N + sum_{n<N}(N-n) sum_{m in G_n} 2/(27m^3-3m), M_n=(3^n-1)/2, for N<=7; certified enclosure of the series (9 groups + tail bound) meets the Euler-Maclaurin enclosure of gamma.",
+  "reason_if_not_full": "gamma and log 2 are not rational; the exact core is the finite telescoping identity",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q327",
+   "sequence": "q327_seq"
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "finite identity N<=7 exact; series vs gamma certified",
+   "detail": "series in 577215651350365|577215668773295e-15 ; gamma (Euler-Maclaurin, m=1000) in 577215664901532e-15"
+  }
+ },
+ {
+  "id": "QNS-Qp325",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "325",
+  "where": "Question on p. 325 between Q327 and Q353 (heading lost in OCR)",
+  "statement_as_written": "1/(1 + e^{-2pi}/(1 + e^{-4pi}/(1 + ...))) = ( sqrt((5+sqrt5)/2) - (sqrt5+1)/2 ) e^{2pi/5}.",
+  "transcription_note": "The heading (question number) is missing in the OCR; the line 'Shew that (i) yz rrTT!T-=WS( s +' ,6 )!^W 5+1 )]'* T' is read as the Rogers-Ramanujan continued fraction value at q=e^{-2pi}; confirmed to 30 digits by certified enclosures. Any further part (ii) is unreadable.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "The continued fraction 1/(1+q/(1+q^2/...)) equals prod (1-q^{5n-1})(1-q^{5n-4})/((1-q^{5n-2})(1-q^{5n-3})) as exact integer series to q^500; the value at q=e^{-2pi} is enclosed between two convergents with certified e^{-2pi}, and matches the algebraic-times-e^{2pi/5} right side.",
+  "reason_if_not_full": "the right side is e^{2pi/5} times an algebraic number: only certified enclosure",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "qp325",
+   "sequence": "qp325_seq"
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to q^500 exact; value certified",
+   "detail": "continued fraction 1/(1+q/(1+q^2/...)) == prod (1-q^(5n-1))(1-q^(5n-4))/((1-q^(5n-2))(1-q^(5n-3))) to q^500: True; at q=e^(-2pi): LHS 998136044598509332150024459047e-30, RHS 998136044598509332150024459047e-30"
+  }
+ },
+ {
+  "id": "QNS-Q353",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "325-326",
+  "where": "Question 353 (JIMS IV, 46)",
+  "statement_as_written": "If n is any positive odd integer, shew that [formula lost], and hence prove that pi/? = (cosh .. + cos ..)^-1 + 1/3 (cosh .. + cos ..)^-1 + 1/5 (cosh .. + cos ..)^-1 + ... for all odd values of n.",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost in OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost in OCR"
+  }
+ },
+ {
+  "id": "QNS-Q358",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "326",
+  "where": "Question 358 (JIMS IV, 78)",
+  "statement_as_written": "If n is a multiple of 4, excluding zero, shew that 1^(n-1) sech(1/2 pi) - 3^(n-1) sech(3/2 pi) + 5^(n-1) sech(5/2 pi) - ... = 0.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Expanding sech gives 2 sum_{N odd} chi_4(N) sigma_{n-1}(N) e^{-N pi/2} (exact integer coefficients exposed as a sequence for n=4); certified enclosures of the sum contain 0 with width < 10^-30 for n=4,8,12,16 and exclude 0 for n=2,6,10.",
+  "reason_if_not_full": "the vanishing is a value of a q-series at e^{-pi/2}: certified enclosure, not exact",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q358",
+   "sequence": "q358_seq"
+  },
+  "moduli_in_statement": [
+   4,
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n in {4,8,12,16} certified enclosures contain 0; controls n=2,6,10 exclude 0",
+   "detail": "n=4: |S|<10^-30; n=8: |S|<10^-30; n=12: |S|<10^-30; n=16: |S|<10^-30; n=2: S=348300982421e-12; n=6: S=-2028174582200e-12; n=10: S=248013468847906e-12"
+  }
+ },
+ {
+  "id": "QNS-Q359",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "326",
+  "where": "Question 359 (JIMS IV, 78)",
+  "statement_as_written": "If sin(x+y) = 2 sin(1/2(x-y)) and sin(y+z) = 2 sin(1/2(y-z)), prove that (sin x cos z)^(1/4) + (cos x sin z)^(1/4) = 2^(1/4)(sin 2y)^(1/12); and verify the result when sin 2x = (sqrt5-2)^3(4+sqrt15)^2, sin 2y = sqrt5-2, sin 2z = (sqrt5-2)^3(4-sqrt15)^2.",
+  "transcription_note": "OCR '(Isin.c cos zn + (-) cos x sin zp = (sin %) T 'h'; the exponents were found by exact-precision search over three generic solutions (x=1, 1.5, 0.7 rad) of the two conditions: the left side equals 2^(1/4)(sin 2y)^(1/12). The surviving OCR right side '(sin ..)' fits this, but the printed arrangement of the factor 2^(1/4) is not readable. The branch x > 45 degrees is the one satisfying the first condition with his values.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "At his verification values all quantities are nested square roots of algebraic numbers: certified enclosures show both conditions hold (enclosures contain 0) and both sides of the result agree to 25 digits.",
+  "reason_if_not_full": "checked by certified enclosure at the stated special values only",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q359",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   15
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures (about 30 digits) at his verification values",
+   "detail": "sin(x+y)-2sin((x-y)/2) in -1|0e-25 ; sin(y+z)-2sin((y-z)/2) in -1|0e-25 ; LHS 10544126044878458033616708e-25 ; 2^(1/4)(sin2y)^(1/12) 10544126044878458033616708e-25"
+  }
+ },
+ {
+  "id": "QNS-Q386",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "326",
+  "where": "Question 386 (JIMS IV, 120)",
+  "statement_as_written": "Shew that int_0^inf dx/((1+x^2)(1+r^2x^2)(1+r^4x^2)(1+r^6x^2)...) = pi/(2(1+r+r^3+r^6+r^10+...)), where the indices in the denominator are the sums of the natural numbers.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Finite partial fractions give integral/(pi/2) = sum_k (-1)^k r^{k^2}/((r^2;r^2)_k (r^2;r^2)_{M-k}) (checked exactly at rational r); as M -> infinity this is Euler's series = (r;r^2)_inf/(r^2;r^2)_inf, and Gauss's identity (r;r^2)_inf sum r^{n(n+1)/2} = (r^2;r^2)_inf is checked to r^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q386",
+   "sequence": "q386_seq"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to r^1000 exact; partial fractions M<=6 at r=1/2,2/3,3/7",
+   "detail": "(r;r^2)_inf * sum r^{n(n+1)/2} == (r^2;r^2)_inf; sum (-1)^k r^{k^2}/(r^2;r^2)_k == (r;r^2)_inf; finite integral/(pi/2) == sum_k (-1)^k r^{k^2}/((r^2;r^2)_k (r^2;r^2)_{M-k}) exactly; so the integral is (pi/2)(r;r^2)_inf/(r^2;r^2)_inf = pi/(2 sum r^{n(n+1)/2})"
+  }
+ },
+ {
+  "id": "QNS-Q387",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "326",
+  "where": "Question 387 (JIMS IV, 120)",
+  "statement_as_written": "Shew that 1/(e^{2pi}-1) + 2/(e^{4pi}-1) + 3/(e^{6pi}-1) + ... = 1/24 - 1/(8pi).",
+  "transcription_note": "OCR 'Shew that + lsirz\\ + -24' only; reconstructed as the classical sum n/(e^{2pi n}-1) = 1/24 - 1/(8pi) (the surviving '1/(8pi)' and '24' fit). Reconstruction uncertain; the identity itself is confirmed to 30 digits.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Lambert series sum n q^n/(1-q^n) = sum sigma(N) q^N (sequence exposed); certified enclosure at q=e^{-2pi} matches 1/24 - 1/(8pi).",
+  "reason_if_not_full": "transcendental value",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q387",
+   "sequence": "q387_seq"
+  },
+  "moduli_in_statement": [
+   24
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "certified, 29 terms + tail",
+   "detail": "LHS 1877930893692832724445725823e-30 ; 1/24-1/(8pi) 1877930893692832724445725823e-30"
+  }
+ },
+ {
+  "id": "QNS-Q427",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "326",
+  "where": "Question 427 (JIMS IV, 238)",
+  "statement_as_written": "Express (Ax^2+Bxy+Cy^2)(Ap^2+Bpq+Cq^2) in the form Au^2+Buv+Cv^2; and hence shew that, if (2x^2+3xy+5y^2)(2p^2+3pq+5q^2) = 2u^2+3uv+5v^2, then one set of the values of u and v is u = 5/2 (x+y)(p+q) - 2xp, v = 2qy - (x+y)(p+q).",
+  "transcription_note": "The coefficient of (x+y)(p+q) in u is unreadable in OCR ('u^i(x+y)(p+q)-2xp'); an exact search over rational coefficients gives 5/2 as the only value that works with the printed v. The general A,B,C expression is not printed in the surviving text.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Integer polynomial identity in Z[x,y,p,q] (multiplied through by 4).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q427",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic in Z[x,y,p,q]",
+   "detail": "4(2x^2+3xy+5y^2)(2p^2+3pq+5q^2) == 2U^2+3U(2v)+5(2v)^2 with U=2u: u=(5/2)(x+y)(p+q)-2xp, v=2qy-(x+y)(p+q) (coefficient 5/2 read from exact search; OCR digit unreadable)"
+  }
+ },
+ {
+  "id": "QNS-Q441",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "326",
+  "where": "Question 441 (JIMS V, 39)",
+  "statement_as_written": "Shew that (6a^2-4ab+4b^2)^3 = (3a^2+5ab-5b^2)^3 + (4a^2-4ab+6b^2)^3 + (5a^2-5ab-3b^2)^3, and find other quadratic expressions satisfying similar relations.",
+  "transcription_note": "OCR '(3a^2+5ab-66^2)' read as -5b^2 (confirmed by the identity). The second clause asks for more examples; it is an open request, not a checkable statement.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Degree-6 integer polynomial identity in Z[a,b].",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q441",
+   "sequence": "q441_seq"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic in Z[a,b]",
+   "detail": "integer polynomial identity of degree 6 holds coefficientwise"
+  }
+ },
+ {
+  "id": "QNS-Q463",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327",
+  "where": "Question 463 (JIMS V, 120)",
+  "statement_as_written": "If [phi(n) defined by a definite integral, formula lost], then ... Find phi(n), and hence shew that phi(0) = ?, phi(1/2 ..) = ?, phi(pi) = ..., phi(2pi) = ..., phi(infinity) = 0. (Cross-reference: 'Some definite integrals connected with Gauss's sums'.)",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost in OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost in OCR"
+  }
+ },
+ {
+  "id": "QNS-Q464",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327",
+  "where": "Question 464 (JIMS V, 120)",
+  "statement_as_written": "2^n - 7 is a perfect square for the values 3, 4, 5, 7, 15 of n. Find other values.",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact perfect-square test (isqrt(m)^2 == m) of 2^n - 7 for n <= 6000: only 3,4,5,7,15 (x = 1,3,5,11,181). Indicator sequence exposed.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q464",
+   "sequence": "q464_seq"
+  },
+  "moduli_in_statement": [
+   7,
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n=1..6000 exact",
+   "detail": "n with 2^n-7 a perfect square: [3, 4, 5, 7, 15] (x = [1, 3, 5, 11, 181])"
+  }
+ },
+ {
+  "id": "QNS-Q469",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327",
+  "where": "Question 469 (JIMS V, 159)",
+  "statement_as_written": "The number 1 + n! is a perfect square for the values 4, 5, 7 of n. Find other values.",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact perfect-square test of n!+1 for n <= 1200: only 4, 5, 7.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q469",
+   "sequence": "q469_seq"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n=1..1200 exact",
+   "detail": "n with n!+1 a perfect square: [4, 5, 7] (x = 5, 11, 71)"
+  }
+ },
+ {
+  "id": "QNS-Q489",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327",
+  "where": "Question 489 (JIMS V, 200)",
+  "statement_as_written": "Shew that (1+e^{-pi sqrt5})(1+e^{-3pi sqrt5})(1+e^{-5pi sqrt5})... = 2^(1/4) ((1+sqrt5)/2)^(1/4) e^{-pi sqrt5/24}.",
+  "transcription_note": "OCR '(1 pe-v5)(1+e^..)(1 L+-y( ?f 2 e -*vVSS' only; reconstructed as the class-invariant evaluation G_5 = ((1+sqrt5)/2)^(1/4) (cross-reference to 'Modular equations and approximations to pi'). Confirmed to 40 digits.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Certified enclosure of the product (12 factors + tail bound) agrees with the right side to 40 digits; the q-expansion prod(1+q^(2k-1)) (partitions into distinct odd parts) is exposed as the integer sequence.",
+  "reason_if_not_full": "transcendental value",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q489",
+   "sequence": "q489_seq"
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "LHS 10008895330115493637266963593661870010328e-40 ; RHS 10008895330115493637266963593661870010328e-40"
+  }
+ },
+ {
+  "id": "QNS-Q507",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327-328",
+  "where": "Question 507 (JIMS V, 240; printed '607' in the OCR); solution by Ramanujan, VI, 74-77",
+  "statement_as_written": "Solve completely x^2 = y + a, y^2 = z + a, z^2 = x + a. [Solution: x satisfies the degree-8 equation (1), which is (x^2-x-a) times the sextic (3) x^6+x^5+x^4(1-3a)+x^3(1-2a)+x^2(1-3a+3a^2)+x(1-2a+a^2)+(1-a+2a^2-a^3) = 0; with u = -1/2{1+sqrt(4a-7)}, v = -1/2{1-sqrt(4a-7)} the sextic splits into two cubics (4).]",
+  "transcription_note": "Question number printed as 607 in the OCR; the JIMS reference (v, 240) and the run of numbers place it as 507. The cubics in his (4)/(5) are checked in the form x^3 - u x^2 + 1/2(u^2-u-3a) x - 1/6(u^3-2u^2-7au-u-3a); the OCR shows the halves of (5) as 1/4 and 1/8, which do not reproduce the sextic - an OCR misreading.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Polynomial identities in x for 25 values of d=sqrt(4a-7) (more than the degree in d), so they hold identically.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q507",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d=0..24 (a=(d^2+7)/4), polynomial identities in x of degrees 8 and 6",
+   "detail": "degree-8 equation == (x^2-x-a) * sextic, and sextic == product of the two cubics x^3+(1+-d)x^2/2-(2a+1-+d)x/2+(a-2-+a d)/2 with d=sqrt(4a-7) (his (4) with u,v=-(1+-d)/2); 25 values of d exceed the degree in d, so the identity holds identically"
+  }
+ },
+ {
+  "id": "QNS-Q507a",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327-328",
+  "where": "Question 507 (a)",
+  "statement_as_written": "sqrt[8 - sqrt{8 + sqrt(8 - ...)}] = 1 + 2 sqrt3 sin 20 degrees.",
+  "transcription_note": "OCR prints '1 + 3 sqrt3 sin 20'; his solution lines read 1 + 2 sqrt3 sin 20, which is what holds.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "In Q[t]/(t^3-9t+9) (t = 2sqrt3 sin20, conjugates found exactly): X=1+t, W=1+sigma^2(t), V=-(1+sigma(t)) satisfy X^2=8-W, W^2=8+V, V^2=8-X exactly; certified enclosures show X,W,V > 0, so X = sqrt(8-sqrt(8+sqrt(8-X))).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q507a",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[t]/(t^3-9t+9) + certified identification",
+   "detail": "X=1+2sqrt3 sin20=218479253090409537270e-20, W=1+2sqrt3 sin40=322668159690567746581e-20, V=2sqrt3 sin80-1=241147412780977283851e-20; X^2=8-W, W^2=8+V, V^2=8-X exactly, so X = sqrt(8-sqrt(8+sqrt(8-X))) (all values positive); f(t1) encl -1|0e-20"
+  }
+ },
+ {
+  "id": "QNS-Q507b",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327-329",
+  "where": "Question 507 (b)",
+  "statement_as_written": "sqrt[11 - 2 sqrt{11 + 2 sqrt(11 - ...)}] = 1 + 4 sin 10 degrees.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "In Q[t]/(t^3-12t+8) (t = 4 sin10): X^2=11-2W, W^2=11+2V, V^2=11-2X exactly with X=1+4sin10, W=1+4sin50, V=4sin70-1, all positive.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q507b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[t]/(t^3-12t+8) + certified identification",
+   "detail": "X=1+4sin10=169459271066772139540e-20, W=1+4sin50=406417777247591214080e-20, V=4sin70-1=275877048314363353621e-20; X^2=11-2W, W^2=11+2V, V^2=11-2X exactly; f(t1) encl -1|0e-20"
+  }
+ },
+ {
+  "id": "QNS-Q507c",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "327-329",
+  "where": "Question 507 (c)",
+  "statement_as_written": "sqrt[23 - 2 sqrt{23 + 2 sqrt(23 + 2 sqrt(23 - ...))}] = 1 + 4 sqrt3 sin 20 degrees.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "In Q[t]/(t^3-36t+72) (t = 4sqrt3 sin20): X^2=23-2V, V^2=23+2W, W^2=23+2X exactly with X=1+4sqrt3 sin20, W=1+4sqrt3 sin40, V=4sqrt3 sin80-1, all positive.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q507c",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q[t]/(t^3-36t+72) + certified identification",
+   "detail": "X=1+4sqrt3 sin20=336958506180819074540e-20, W=1+4sqrt3 sin40=545336319381135493162e-20, V=4sqrt3 sin80-1=582294825561954567702e-20; X^2=23-2V, V^2=23+2W, W^2=23+2X exactly, so X = sqrt(23-2sqrt(23+2sqrt(23+2X))); f(t1) encl -1|0e-20"
+  }
+ },
+ {
+  "id": "QNS-Q524i",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 524 (i) (JIMS VI, 39)",
+  "statement_as_written": "Shew that cbrt(cos 2pi/7) + cbrt(cos 4pi/7) + cbrt(cos 8pi/7) = cbrt{1/2(5 - 3 cbrt7)}.",
+  "transcription_note": "OCR garbled; standard reading, confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "With u = sum of the cube roots, v = sum of their pairwise products, m = uv: integer polynomial identities give u^3 = 3m-2 and v^3 = 3m/2-5/4 from the symmetric functions of the cosines (from x^3+x^2-2x-1, checked against 1+z+...+z^6); the cubic for m has negative discriminant and its real root is (3-cbrt7)/2 exactly in Q(cbrt7), so u^3 = (5-3cbrt7)/2.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q524i",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   7
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic + exact in Q(cbrt7)",
+   "detail": "cosines have e1=-1/2,e2=-1/2,e3=1/8 (from x^3+x^2-2x-1 for 2cos(2k pi/7), checked against 1+z+..+z^6); m=uv satisfies ['-5/2', '27/4', '-9/2', '1'] (disc -1323/64<0, unique real root) and m=(3-cbrt7)/2 is that root; u^3 = 3m-2 = (5-3cbrt7)/2"
+  }
+ },
+ {
+  "id": "QNS-Q524ii",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 524 (ii)",
+  "statement_as_written": "Shew that cbrt(cos 2pi/9) + cbrt(cos 4pi/9) + cbrt(cos 8pi/9) = cbrt{1/2(3 cbrt9 - 6)}.",
+  "transcription_note": "OCR garbled; standard reading, confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Same method with x^3-3x+1: m = (cbrt9-3)/2 in Q(cbrt3), u^3 = 3m+3/2 = (3cbrt9-6)/2.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q524ii",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   9
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic + exact in Q(cbrt3)",
+   "detail": "cosines of 2pi/9,4pi/9,8pi/9: e1=0,e2=-3/4,e3=-1/8 (x^3-3x+1, checked against z^6+z^3+1); m=uv satisfies ['9/4', '27/4', '9/2', '1'] (disc -2187/64), m=(cbrt9-3)/2, u^3=3m+3/2=(3cbrt9-6)/2"
+  }
+ },
+ {
+  "id": "QNS-Q525i",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 525 (i) (JIMS VI, 39)",
+  "statement_as_written": "Shew how to find the square roots of surds of the form cbrtA + cbrtB, and hence prove that sqrt(cbrt5 - cbrt4) = 1/3 (cbrt2 + cbrt20 - cbrt25).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "(cbrt2+cbrt20-cbrt25)^2 = 9(cbrt5-cbrt4) exactly in Q(cbrt2,cbrt5); both sides positive by certified enclosure.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q525i",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q(cbrt2,cbrt5)",
+   "detail": "(cbrt2+cbrt20-cbrt25)^2 == 9(cbrt5-cbrt4); both sides positive (35010697609230455692e-20)"
+  }
+ },
+ {
+  "id": "QNS-Q525ii",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 525 (ii)",
+  "statement_as_written": "sqrt(cbrt28 - cbrt27) = 1/3 (cbrt98 - cbrt28 - 1).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "(cbrt98-cbrt28-1)^2 = 9(cbrt28-3) exactly in Q(cbrt2,cbrt7); signs certified.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q525ii",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q(cbrt2,cbrt7)",
+   "detail": "(cbrt98-cbrt28-1)^2 == 9(cbrt28-3); both sides positive (19128244006092801675e-20)"
+  }
+ },
+ {
+  "id": "QNS-Q526",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 526 (JIMS VI, 39)",
+  "statement_as_written": "If n is positive shew that 1/n > 1/(n+1) + 1/(n+2)^2 + 3/(n+3)^3 + 4^2/(n+4)^4 + 5^3/(n+5)^5 + ...; and find approximately the difference when n is great.",
+  "transcription_note": "OCR first line garbled ('n ? ,1 +1 + (a + 2)S + 4 + 3)\" + (it + 4)* + (\" + S')*'...'). A first reading, sum 1/(n+k)^k, was REJECTED by computation (its difference at n=1000 is about 2e-9, not 10^-440). The reading with numerators k^(k-2) gives differences that behave like 2e^-n/n^2, i.e. about 1.0e-440 at n=1000, matching his second clause; adopted as the reconstruction.",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Certified enclosures of D(n) = 1/n - sum k^(k-2)/(n+k)^k for n=1..8 (2000 terms bracketed as integers, tail bracketed by e^-n/k^2 <= term <= e^-n e^{n^2/2K}/k^2): D(n) > 0 and n^2 e^n D(n) increases toward 2.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q526",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n=1..8 certified (2000 terms, bracketed tail)",
+   "detail": "D(n)=1/n - sum k^(k-2)/(n+k)^k > 0, and n^2 e^n D(n) increases toward 2 from below: [(1, '62726|62727e-5'), (2, '93345|93346e-5'), (3, '112219|112220e-5'), (4, '125193|125197e-5'), (5, '134721|134730e-5'), (6, '142039|142056e-5'), (7, '147846|147878e-5'), (8, '152571|152624e-5')]"
+  }
+ },
+ {
+  "id": "QNS-Q526b",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 526, second clause",
+  "statement_as_written": "Hence shew that 1/1001 + 1/1002^2 + 3/1003^3 + 4^2/1004^4 + 5^3/1005^5 + ... is less than 1/1000 by approximately 10^-440.",
+  "transcription_note": "See Q526. The approximate difference he asks for is not in the OCR; the trend 2e^-n/n^2 used here is from the certified values in Q526 (and the generating-function argument via the tree function), not from his text.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Certified magnitude 2e^-1000/1000^2 = 1.015e-440.",
+  "reason_if_not_full": "direct certified summation at n=1000 would need the tail to e^-1000/K precision (K ~ 10^10 terms); only the consistency of the size is checked",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q526b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified magnitude of 2 e^-1000/1000^2",
+   "detail": "2e^-1000/10^6 = 1015191e-6 x 10^-440 (direct summation at n=1000 is out of reach: the tail decays like e^-n/K)"
+  }
+ },
+ {
+  "id": "QNS-Q541",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 541 (JIMS VI, 79)",
+  "statement_as_written": "Prove that 1 + 1/(1.3) + 1/(1.3.5) + 1/(1.3.5.7) + ... + 1/(1+ 1/(1+ 2/(1+ 3/(1+ 4/(1+ ...))))) = sqrt(1/2 pi e).",
+  "transcription_note": "OCR '1+ i.3 + 1.3.D'' only; the classical statement is supplied and confirmed to 12 digits.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Series enclosed with a geometric tail bound, continued fraction enclosed between its 600th and 601st convergents (exact Fractions), and (S+CF)^2 meets the certified enclosure of pi e/2.",
+  "reason_if_not_full": "transcendental value",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q541",
+   "sequence": "q541_seq"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified; continued fraction bracketed by convergents 600/601",
+   "detail": "(S+CF)^2 in 4269867111336e-12 ; pi e/2 in 4269867111336e-12 (CF width 0e-12)"
+  }
+ },
+ {
+  "id": "QNS-Q546a",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 546 (a) (JIMS VI, 80)",
+  "statement_as_written": "(a) [series with terms (1/1)(..) + 1/2(..) + 1/3(..) + ...] = log(2+sqrt3)?",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network). Fragment: '<*> (r i) + *G - i) + K Q~?}+ - l0S( 2W3)'.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "series not recoverable",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: series not recoverable"
+  }
+ },
+ {
+  "id": "QNS-Q546b",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 546 (b)",
+  "statement_as_written": "(b) 1 - ... + ... - ... = 1/2 {log(1+sqrt2)}^2.",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network). Fragment: '(h) i-|+|^-- -K-i{iog(i+VW'.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "series not recoverable",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: series not recoverable"
+  }
+ },
+ {
+  "id": "QNS-Q571",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "329",
+  "where": "Question 571 (JIMS VI, 160)",
+  "statement_as_written": "If 1/2 pi a = log tan{1/4 pi(1+b)} ... [rest lost]. (Cross-reference: 'On the integral int_0^x tan^-1 t/t dt', eq. (17).)",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost in OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost in OCR"
+  }
+ },
+ {
+  "id": "QNS-Q584",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "330",
+  "where": "Question 584 (JIMS VI, 199)",
+  "statement_as_written": "If u = x/(1 + x^5/(1 + x^10/(1 + x^15/(1 + ...)))) and v = x^(1/5)/(1 + x/(1 + x^2/(1 + x^3/(1 + ...)))), shew that v^5 = u (1 - 2u + 4u^2 - 3u^3 + u^4)/(1 + 3u + 4u^2 + 2u^3 + u^4).",
+  "transcription_note": "The OCR has only the heading 'Question 584 (vi, 19!'; the whole statement is lost. Reconstructed from knowledge of Ramanujan's Rogers-Ramanujan continued-fraction relation; the direction (v^5 in terms of u) is forced by the leading powers. Confirmed exactly to x^400.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "With C(x) = 1/(1+x/(1+x^2/...)) as an integer power series: C(x)^5 (1+3u+4u^2+2u^3+u^4) = C(x^5)(1-2u+4u^2-3u^3+u^4), u = x C(x^5), exact to x^400.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q584",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "power series in x to x^400 exact",
+   "detail": "C(x)^5 (1+3u+4u^2+2u^3+u^4) == C(x^5)(1-2u+4u^2-3u^3+u^4) with u = x C(x^5), C the Rogers-Ramanujan continued fraction"
+  }
+ },
+ {
+  "id": "QNS-Q605",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "330",
+  "where": "Question 605 (JIMS VI-VII)",
+  "statement_as_written": "[statement lost]",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network). Only the heading (and for 606 the words 'Shew that') survives.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "statement lost in OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: statement lost in OCR"
+  }
+ },
+ {
+  "id": "QNS-Q606",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "330",
+  "where": "Question 606 (JIMS VI-VII)",
+  "statement_as_written": "[statement lost]",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network). Only the heading (and for 606 the words 'Shew that') survives.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "statement lost in OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: statement lost in OCR"
+  }
+ },
+ {
+  "id": "QNS-Q629",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "330",
+  "where": "Question 629 (JIMS VI-VII)",
+  "statement_as_written": "[statement lost]",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network). Only the heading (and for 606 the words 'Shew that') survives.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "statement lost in OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: statement lost in OCR"
+  }
+ },
+ {
+  "id": "QNS-Q642",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "330",
+  "where": "Question 642 (JIMS VII, 80)",
+  "statement_as_written": "Shew that (i) int (1 + ...)... = ... [garbled].",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network). Fragment: '(i ) J.( 1+HK ... + 2lr l_) 2 ^ = i ^'.",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost"
+  }
+ },
+ {
+  "id": "QNS-Q661",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "331",
+  "where": "Question 661 (JIMS VII, 119)",
+  "statement_as_written": "Solve in integers x^3 + y^3 + z^3 = u^6, and deduce the following: 6^3 - 5^3 - 3^3 = 2^6, 12^3 - 10^3 + 1^3 = 3^6, 174^3 + 133^3 - 45^3 = 14^6, [and, printed lower on the page:] 8^3 + 6^3 + 1^3 = 3^6, 46^3 - 37^3 - 3^3 = 6^6, 1188^3 - 509^3 - 3^3 = 34^6.",
+  "transcription_note": "The equation to be solved is lost in OCR; x^3+y^3+z^3=u^6 is read from the deductions. The last three identities stand detached lower on the OCR page (after Question 682); attached here because they have the same shape - placement uncertain. OCR exponents (e.g. '2<<', '3Bj', '14 e') read as 6.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact integer arithmetic on all six identities.",
+  "reason_if_not_full": "the general integer solution he asks for is not in the surviving text",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q661",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "6 integer instances",
+   "detail": "6^3-5^3-3^3=2^6, 12^3-10^3+1^3=3^6, 174^3+133^3-45^3=14^6, 8^3+6^3+1^3=3^6, 46^3-37^3-3^3=6^6, 1188^3-509^3-3^3=34^6 all exact"
+  }
+ },
+ {
+  "id": "QNS-Q662",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "331",
+  "where": "Question 662 (JIMS VII, 119-120)",
+  "statement_as_written": "Let AB be a diameter and BC a chord of a circle ABC. Bisect the minor arc BC at [..] ... with A and B as centres and AM and BN as radii, cutting each other at S and S', and cutting the given circle again at M' and N' ... Shew that the eight points P, Q, R, S, S', R', Q', P' are concyclic, and that the circle through them is orthogonal to the given circle ABC.",
+  "transcription_note": "Part of the construction (how L, M, N are obtained) is lost in the OCR.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "construction incomplete in OCR; a coordinate check would need the missing steps",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: construction incomplete in OCR; a coordinate check would need the missing steps"
+  }
+ },
+ {
+  "id": "QNS-Q666",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "331",
+  "where": "Question 666 (JIMS VII, 120)",
+  "statement_as_written": "Solve in positive rational numbers x^y = y^x. For example x = 4, y = 2; x = 3 3/8, y = 2 1/4.",
+  "transcription_note": "The equation is lost in OCR; x^y = y^x is read from the examples (4,2) and (27/8, 9/4).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "x^y = y^x tested exactly through prime exponents (v_p(x) y = v_p(y) x for every p); the family x=(1+1/n)^(n+1), y=(1+1/n)^n checked for n<=40; exhaustive search with numerators and denominators <= 400 finds only (4,2), (27/8,9/4), (256/81,64/27).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q666",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "family n<=40 exact; exhaustive search numerator,denominator<=400",
+   "detail": "every solution x>y>1 in the box: [('256/81', '64/27'), ('27/8', '9/4'), ('4', '2')], all of the form ((1+1/n)^(n+1),(1+1/n)^n)"
+  }
+ },
+ {
+  "id": "QNS-Q681",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "331",
+  "where": "Question 681 (JIMS VII, 160)",
+  "statement_as_written": "Solve in integers x^3 + y^3 + z^3 = 1, and deduce the following: 6^3 + 8^3 = 9^3 - 1, 9^3 + 10^3 = 12^3 + 1, 135^3 + 138^3 = 172^3 - 1, 791^3 + 812^3 = 1010^3 - 1, 11161^3 + 11468^3 = 14258^3 + 1, 65601^3 + 67402^3 = 83802^3 + 1.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact integer arithmetic on all six identities; indicator sequence of n with n^3 +- 1 a sum of two positive cubes exposed.",
+  "reason_if_not_full": "the parametric solution itself is not in the surviving text",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q681",
+   "sequence": "q681_seq"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "6 integer instances",
+   "detail": "each a^3+b^3 = c^3 +- 1 holds exactly (so a^3+b^3+(-c)^3 = +-1)"
+  }
+ },
+ {
+  "id": "QNS-Q682",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "331",
+  "where": "Question 682 (JIMS VII, 160)",
+  "statement_as_written": "Shew how to find the cube roots of surds of the form A + cbrt B; and deduce that cbrt(cbrt2 - 1) = cbrt(1/9) - cbrt(2/9) + cbrt(4/9).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "(1 - cbrt2 + cbrt4)^3 / 9 = cbrt2 - 1 exactly in Q(cbrt2); signs certified.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q682",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q(cbrt2)",
+   "detail": "(1-cbrt2+cbrt4)^3/9 == cbrt2 - 1, both sides positive"
+  }
+ },
+ {
+  "id": "QNS-Q699",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "331",
+  "where": "Question 699 (JIMS VII, 199)",
+  "statement_as_written": "Shew that the roots of the equations (i) [..] - 1 = 0, (ii) x^? + x^? - x^? - x^? - x + 1 = 0 can be expressed in terms of radicals.",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "the equations are lost in OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: the equations are lost in OCR"
+  }
+ },
+ {
+  "id": "QNS-Q700",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "331",
+  "where": "Question 700 (JIMS VII, 199)",
+  "statement_as_written": "[Sum to n terms of a series beginning] (a+b+1)(..) + .. + (a+b+5).. + ... to n terms.",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost"
+  }
+ },
+ {
+  "id": "QNS-LOST-p332",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "332",
+  "where": "printed page 332 (between Question 700 and Question 753)",
+  "statement_as_written": "[page text missing]",
+  "transcription_note": "The OCR has only the running head 'Questions and Solutions' for this page (and a second bare head before Q753). The questions printed there (between Q700 and Q753) are not in the source text; with the 50 questions present, this page is where the remaining questions of the 58 should be.",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "page missing from the OCR",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: page missing from the OCR"
+  }
+ },
+ {
+  "id": "QNS-Q753",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "333",
+  "where": "Question 753 (JIMS VIII, 80)",
+  "statement_as_written": "If [formula lost], where [x] denotes the greatest integer in x, shew that [formula lost].",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost; only the definition of [x] survives",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost; only the definition of [x] survives"
+  }
+ },
+ {
+  "id": "QNS-Q754",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "333",
+  "where": "Question 754 (JIMS VIII, 80)",
+  "statement_as_written": "Shew that Gamma(1+x) = sqrt(pi) (x/e)^x (8x^3 + 4x^2 + x + theta_x/30)^(1/6), where theta_x lies between 3/10 and 1 for all positive values of x.",
+  "transcription_note": "OCR 'Shew that wl T (1 +*)\"(M+'to*+*+r/*, where xi lies between T ( )i; and P G for all positive values of x' read as his gamma-function approximation (remarks by Neville cited). Bounds 3/10 and 1 from knowledge of the result.",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "For x = n = 1..60: theta_n = 30[(n!)^6 e^{6n}/(pi^3 n^{6n}) - 8n^3 - 4n^2 - n] with certified e^{6n} and pi^3; 3/10 < theta_n < 1 decided exactly for each n.",
+  "reason_if_not_full": "only integer x checked (Gamma at non-integers is not an exact rational object)",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q754",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n=1..60 (positive integers; x=n), certified",
+   "detail": "3/10 < theta_n < 1; theta_n: [(1, '33592874e-8'), (2, '51176232e-8'), (5, '75623203e-8'), (10, '87000636e-8'), (30, '95496901e-8'), (60, '97728164e-8')]"
+  }
+ },
+ {
+  "id": "QNS-Q755",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "333",
+  "where": "Question 755 (JIMS VIII, 80)",
+  "statement_as_written": "[Ellipse construction giving the perimeter p in terms of an angle theta] ... trace the changes in theta when e varies from 0 to 1. In particular, shew that theta = 30 degrees when [e = 0] and about 30 degrees 44 1/2' when e is about 0.9589.",
+  "transcription_note": "The defining relation ('Then, if [..] = p') is lost in OCR.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "defining formula lost",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: defining formula lost"
+  }
+ },
+ {
+  "id": "QNS-Q768",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "333",
+  "where": "Question 768 (JIMS VIII, 119)",
+  "statement_as_written": "If phi(x) = (x^2+2)/(x^3+x+1) [?], shew that (i) [sum of phi at powers of x] = (log x)^-1 + (1-x)^-1 for all positive values of x; and that (ii) [..] = [..] for all negative values of x. [Solution, with correction, by Sanjana and Durairajan.]",
+  "transcription_note": "Definition of phi read from 'Kr) = (a ! + 2)/(.rS+.r+l)', uncertain; the sums are lost.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost"
+  }
+ },
+ {
+  "id": "QNS-Q769",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "333",
+  "where": "Question 769 (JIMS VIII, 120)",
+  "statement_as_written": "[log 2/(2 log 2 log 4?) + ... = ..] (garbled).",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost"
+  }
+ },
+ {
+  "id": "QNS-Q770i",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "333",
+  "where": "Question 770 (i) (JIMS VIII, 120)",
+  "statement_as_written": "If d_n denote the number of divisors of n (d_1=1, d_2=2, d_3=2, ...), shew that (i) d_1 - 1/3 d_3 + 1/5 d_5 - 1/7 d_7 + 1/9 d_9 - ... = pi^2/16.",
+  "transcription_note": "Right side lost in OCR; pi^2/16 = L(1,chi_4)^2 supplied and confirmed (certified, with an explicit error bound).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "chi_4(n) d(n) = sum_{ab=n} chi_4(a) chi_4(b) (Dirichlet convolution, n<=3000); hyperbola identity for the partial sum S_N exact at N=1600; |S_N - pi^2/16| <= 2/sqrt N + 1/N certified.",
+  "reason_if_not_full": "pi^2/16 is transcendental; conditional convergence checked with an explicit bound",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q770i",
+   "sequence": "q770_seq"
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "Dirichlet identity n<=3000; hyperbola identity N=1600 exact; certified error bound",
+   "detail": "S_1600 = 6117245463e-10, pi^2/16 = 6168502750e-10, |S_N - pi^2/16| <= 2/sqrt N + 1/N holds"
+  }
+ },
+ {
+  "id": "QNS-Q770ii",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "333",
+  "where": "Question 770 (ii)",
+  "statement_as_written": "(ii) d_1 - 1/2 d_2 + 1/3 d_3 - 1/4 d_4 + 1/5 d_5 - ... = [lost, the OCR shows '1' and '= log 2' nearby].",
+  "transcription_note": "Read literally as sum (-1)^(n-1) d(n)/n this series has a pole at s=1 (its Dirichlet series is zeta(s)^2 (2(1-2^-s)^2 - 1)) and diverges, so the OCR reading or the right side is wrong; not reconstructable.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "statement not recoverable",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: statement not recoverable"
+  }
+ },
+ {
+  "id": "QNS-Q785",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "334",
+  "where": "Question 785 (JIMS VIII, 159-160)",
+  "statement_as_written": "Shew that [3{(a^3+b^3)^(1/3) - a}{(a^3+b^3)^(1/3) - b}]^(1/3) = (a+b)^(2/3) - (a^2-ab+b^2)^(1/3).",
+  "transcription_note": "Exponents garbled in OCR; reconstructed from the identity 3s(c-a)(c-b) = (s-c)^3 (s=a+b, c^3=a^3+b^3), confirmed symbolically.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "(s-c)^3 = 3s(c-a)(c-b) in Z[a,b,c]/(c^3-a^3-b^3), and (a^2-ab+b^2)s = c^3; taking real cube roots gives the result.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q785",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic in Z[a,b,c]/(c^3-a^3-b^3)",
+   "detail": "3(c-a)(c-b) = (s-c)^3/s with s=a+b, so its cube root is (s-c)/s^(1/3) = s^(2/3) - (c^3/s)^(1/3) = (a+b)^(2/3)-(a^2-ab+b^2)^(1/3) (real roots; s>c>0 for a,b>0)"
+  }
+ },
+ {
+  "id": "QNS-Q785b",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "334",
+  "where": "Question 785, the analogue",
+  "statement_as_written": "This is analogous to [2{(a^2+b^2)^(1/2) - a}{(a^2+b^2)^(1/2) - b}]^(1/2) = a + b - (a^2+b^2)^(1/2).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "2(c-a)(c-b) = (a+b-c)^2 in Z[a,b,c]/(c^2-a^2-b^2).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q785b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "symbolic in Z[a,b,c]/(c^2-a^2-b^2)",
+   "detail": "2(c-a)(c-b) == (a+b-c)^2 with c^2 = a^2+b^2 (a+b-c > 0)"
+  }
+ },
+ {
+  "id": "QNS-Q1049",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "334",
+  "where": "Question 1049 (JIMS XI, 120)",
+  "statement_as_written": "Shew that (i) int sin nx dx / (...) = ... [garbled].",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "formula lost",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: formula lost"
+  }
+ },
+ {
+  "id": "QNS-Q1070",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "334",
+  "where": "Question 1070 (JIMS XI, 160)",
+  "statement_as_written": "[statement lost; solutions by Chowla, Mitra, Venkataraya Sastri cited]",
+  "transcription_note": "OCR of the 1927 scan lost the displayed formula; only the words shown survive. The scan itself could not be reached from here (archive.org refused by this environment's network).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "statement lost",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no exact-integer check: statement lost"
+  }
+ },
+ {
+  "id": "QNS-Q1076i",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "334",
+  "where": "Question 1076 (i) (JIMS XI, 199)",
+  "statement_as_written": "Shew that (i) (7 cbrt20 - 19)^(1/6) = cbrt(5/3) - cbrt(2/3).",
+  "transcription_note": "OCR '(i) - (7^20-19)J=4/|-^l' read as the classical denesting; confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "((cbrt5 - cbrt2)/cbrt3)^6 = 7cbrt20 - 19 exactly in Q(cbrt2, cbrt5); both sides positive.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q1076i",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q(cbrt2,cbrt5)",
+   "detail": "((cbrt5-cbrt2)/cbrt3)^6 == 7cbrt20-19, both positive"
+  }
+ },
+ {
+  "id": "QNS-Q1076ii",
+  "paper": "QNS",
+  "paper_title": "Questions and solutions (questions proposed by Ramanujan in the Journal of the Indian Mathematical Society)",
+  "joint_with_hardy": false,
+  "page_1927": "334",
+  "where": "Question 1076 (ii)",
+  "statement_as_written": "(ii) ((3 + 2 5^(1/4))/(3 - 2 5^(1/4)))^(1/4) = (5^(1/4) + 1)/(5^(1/4) - 1).",
+  "transcription_note": "OCR shows only '(ii) ='; supplied from knowledge of the result and confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "(w+1)^4 (3-2w) = (w-1)^4 (3+2w) exactly with w^4 = 5; 3-2w > 0 certified.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/QNS.py",
+   "check": "q1076ii",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q(5^(1/4))",
+   "detail": "(w+1)^4(3-2w) == (w-1)^4(3+2w) with w^4=5; 3-2w>0 so both fourth roots are real positive"
+  }
+ }
+]

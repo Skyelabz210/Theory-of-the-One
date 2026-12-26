@@ -1,0 +1,475 @@
+[
+ {
+  "id": "P25-R01",
+  "holds": true,
+  "tested": "all n=5m+4 < 20000",
+  "detail": {
+   "first_failure": null,
+   "count": 4000
+  }
+ },
+ {
+  "id": "P25-R02",
+  "holds": true,
+  "tested": "all n=7m+5 < 20000",
+  "detail": {
+   "modulus": 7,
+   "first_failure": null,
+   "count": 2857
+  }
+ },
+ {
+  "id": "P25-R03",
+  "holds": true,
+  "tested": "all n=11m+6 < 20000",
+  "detail": {
+   "modulus": 11,
+   "first_failure": null,
+   "count": 1818
+  }
+ },
+ {
+  "id": "P25-R04",
+  "holds": true,
+  "tested": "all n=25m+24 < 20000",
+  "detail": {
+   "modulus": 25,
+   "first_failure": null,
+   "count": 800
+  }
+ },
+ {
+  "id": "P25-R05",
+  "holds": true,
+  "tested": "all n=35m+19 < 20000",
+  "detail": {
+   "modulus": 35,
+   "first_failure": null,
+   "count": 571
+  }
+ },
+ {
+  "id": "P25-R06",
+  "holds": true,
+  "tested": "all n=49m+47 < 20000",
+  "detail": {
+   "modulus": 49,
+   "first_failure": null,
+   "count": 408
+  }
+ },
+ {
+  "id": "P25-R07",
+  "holds": true,
+  "tested": "all n=55m+39 < 20000",
+  "detail": {
+   "modulus": 55,
+   "first_failure": null,
+   "count": 363
+  }
+ },
+ {
+  "id": "P25-R08",
+  "holds": true,
+  "tested": "all n=77m+61 < 20000",
+  "detail": {
+   "modulus": 77,
+   "first_failure": null,
+   "count": 259
+  }
+ },
+ {
+  "id": "P25-R09",
+  "holds": true,
+  "tested": "all n=121m+116 < 20000",
+  "detail": {
+   "modulus": 121,
+   "first_failure": null,
+   "count": 165
+  }
+ },
+ {
+  "id": "P25-R10",
+  "holds": true,
+  "tested": "all n=125m+99 < 20000",
+  "detail": {
+   "modulus": 125,
+   "first_failure": null,
+   "count": 160
+  }
+ },
+ {
+  "id": "P25-R10b",
+  "holds": true,
+  "tested": "every printed value in (1)-(10)",
+  "detail": {
+   "failures": [],
+   "values": {
+    "5": {
+     "4": 5,
+     "9": 30,
+     "14": 135,
+     "19": 490
+    },
+    "7": {
+     "5": 7,
+     "12": 77,
+     "19": 490,
+     "26": 2436
+    },
+    "11": {
+     "6": 11,
+     "17": 297,
+     "28": 3718,
+     "39": 31185
+    },
+    "25": {
+     "24": 1575,
+     "49": 173525,
+     "74": 7089500,
+     "99": 169229875
+    },
+    "35": {
+     "19": 490,
+     "54": 386155,
+     "89": 49995925,
+     "124": 2841940500
+    },
+    "49": {
+     "47": 124754,
+     "96": 118114304,
+     "145": 24908858009,
+     "194": 2366022741845
+    },
+    "55": {
+     "39": 31185,
+     "94": 92669720,
+     "149": 37027355200
+    },
+    "77": {
+     "61": 1121505,
+     "138": 12292341831
+    },
+    "121": {
+     "116": 1188908248
+    },
+    "125": {
+     "99": 169229875
+    }
+   }
+  }
+ },
+ {
+  "id": "P25-R11",
+  "holds": false,
+  "tested": "every delta=5^a7^b11^c <= 19999, all terms lambda+k*delta < 20000",
+  "detail": {
+   "first_failing_delta": {
+    "delta": 343,
+    "a": 0,
+    "b": 3,
+    "c": 0,
+    "lam": 243,
+    "terms_tested": 58,
+    "failures": 26,
+    "first_failing_n": 243,
+    "v7_of_p(first_fail)": 2,
+    "p(first_fail) mod delta": 245,
+    "p(first_fail)": 133978259344888
+   },
+   "n_delta_tested": 46,
+   "n_delta_failing": 8,
+   "n_delta_holding": 38,
+   "every_failing_delta_has_b_ge_3": true,
+   "failing_deltas": [
+    [
+     343,
+     0,
+     3,
+     0,
+     243
+    ],
+    [
+     1715,
+     1,
+     3,
+     0,
+     2644
+    ],
+    [
+     2401,
+     0,
+     4,
+     0,
+     2301
+    ],
+    [
+     3773,
+     0,
+     3,
+     1,
+     2987
+    ],
+    [
+     8575,
+     2,
+     3,
+     0,
+     6074
+    ],
+    [
+     12005,
+     1,
+     4,
+     0,
+     9504
+    ],
+    [
+     16807,
+     0,
+     5,
+     0,
+     11905
+    ],
+    [
+     18865,
+     1,
+     3,
+     1,
+     18079
+    ]
+   ],
+   "holding_deltas": [
+    5,
+    7,
+    11,
+    25,
+    35,
+    49,
+    55,
+    77,
+    121,
+    125,
+    175,
+    245,
+    275,
+    385,
+    539,
+    605,
+    625,
+    847,
+    875,
+    1225,
+    1331,
+    1375,
+    1925,
+    2695,
+    3025,
+    3125,
+    4235,
+    4375,
+    5929,
+    6125,
+    6655,
+    6875,
+    9317,
+    9625,
+    13475,
+    14641,
+    15125,
+    15625
+   ],
+   "note": "his evidence was MacMahon's table n<=200; the first lambda for 7^3 is 243 > 200"
+  }
+ },
+ {
+  "id": "P25-R11b",
+  "holds": true,
+  "tested": "7-adic valuations of p on the 7^b progressions, n < NP",
+  "detail": {
+   "per_b": {
+    "7^1": {
+     "lam": 5,
+     "terms": 2857,
+     "min_v7": 1,
+     "conjectured_v7": 1,
+     "floor((b+2)/2)": 1
+    },
+    "7^2": {
+     "lam": 47,
+     "terms": 408,
+     "min_v7": 2,
+     "conjectured_v7": 2,
+     "floor((b+2)/2)": 2
+    },
+    "7^3": {
+     "lam": 243,
+     "terms": 58,
+     "min_v7": 2,
+     "conjectured_v7": 3,
+     "floor((b+2)/2)": 2
+    },
+    "7^4": {
+     "lam": 2301,
+     "terms": 8,
+     "min_v7": 3,
+     "conjectured_v7": 4,
+     "floor((b+2)/2)": 3
+    }
+   },
+   "holds_means": "min valuation >= floor((b+2)/2) for every b (measured, not his statement)"
+  }
+ },
+ {
+  "id": "P25-R12",
+  "holds": true,
+  "tested": "exact to x^5999",
+  "detail": {
+   "identity": true,
+   "jacobi_cube": true,
+   "x^{5n}_coeffs_not_div_5": []
+  }
+ },
+ {
+  "id": "P25-R13",
+  "holds": true,
+  "tested": "all residues mod 5 (and mod 10 for the halving)",
+  "detail": {
+   "squares_mod5": [
+    0,
+    1,
+    4
+   ],
+   "twice_squares_mod5": [
+    0,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "id": "P25-R14",
+  "holds": true,
+  "tested": "exact to x^3999",
+  "detail": {
+   "mod5_fail": [],
+   "mod7_fail": []
+  }
+ },
+ {
+  "id": "P25-R15",
+  "holds": true,
+  "tested": "x^{5n}, 5n < 6000",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P25-R16",
+  "holds": true,
+  "tested": "exact to x^5999",
+  "detail": {
+   "identity": true,
+   "x^{7n}_not_div_49": [],
+   "residue_step": true
+  }
+ },
+ {
+  "id": "P25-R17",
+  "holds": true,
+  "tested": "x^{7n}, 7n < 6000",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P25-R18",
+  "holds": true,
+  "tested": "all n=35m+19 < 20000",
+  "detail": {
+   "modulus": 35,
+   "first_failure": null,
+   "count": 571
+  }
+ },
+ {
+  "id": "P25-R19",
+  "holds": true,
+  "tested": "exact to y^4999",
+  "detail": {
+   "identity": true
+  }
+ },
+ {
+  "id": "P25-R20",
+  "holds": true,
+  "tested": "exact polynomial identity",
+  "detail": {
+   "product": {
+    "(0, -5)": 1,
+    "(5, 0)": -11,
+    "(10, 5)": -1
+   }
+  }
+ },
+ {
+  "id": "P25-R21",
+  "holds": true,
+  "tested": "exact to x^2999",
+  "detail": {
+   "(15)": true,
+   "(16)": true,
+   "(17)": true
+  }
+ },
+ {
+  "id": "P25-R22",
+  "holds": true,
+  "tested": "exact to x^2999",
+  "detail": {
+   "identity": true
+  }
+ },
+ {
+  "id": "P25-R23",
+  "holds": true,
+  "tested": "x^{5m}, 5m < 3000; p(25m+24), n < 20000",
+  "detail": {
+   "x5m_not_div_5": [],
+   "split_identity": true,
+   "p_fail": null
+  }
+ },
+ {
+  "id": "P25-R24",
+  "holds": true,
+  "tested": "exact to x^2999; p(49m+47), n < 20000",
+  "detail": {
+   "x7m_not_div_7": [],
+   "mod7_reduction_to_jacobi_cube": true,
+   "p_fail": null
+  }
+ },
+ {
+  "id": "P25-R25",
+  "holds": true,
+  "tested": "n < 20000",
+  "detail": {
+   "(3)": {
+    "modulus": 11,
+    "first_failure": null,
+    "count": 1818
+   },
+   "(7)": {
+    "modulus": 55,
+    "first_failure": null,
+    "count": 363
+   },
+   "(8)": {
+    "modulus": 77,
+    "first_failure": null,
+    "count": 259
+   }
+  }
+ }
+]

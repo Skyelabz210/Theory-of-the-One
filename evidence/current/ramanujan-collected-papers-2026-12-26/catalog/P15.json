@@ -1,0 +1,3764 @@
+[
+ {
+  "id": "P15-R01",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "79",
+  "where": "section 1 (Dirichlet)",
+  "statement_as_written": "d(1)+d(2)+...+d(N) = N log N + (2 gamma - 1) N + O(sqrt N)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "D(N) = sum_{k<=N}[N/k] and the hyperbola identity D(N) = 2 sum_{k<=sqrt N}[N/k] - [sqrt N]^2 (the exact source of the O(sqrt N)) checked against the sieve sum",
+  "reason_if_not_full": "gamma and log N are transcendental; the O-term is asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r01",
+   "sequence": "P15-R01"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N <= 200000 (direct sum of d(n) from sieve; hyperbola formula; sum [N/k] for N<=3000)",
+   "detail": {
+    "mismatches": []
+   }
+  }
+ },
+ {
+  "id": "P15-R02",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "79",
+  "where": "section 1 (Voronoi, Landau, Hardy)",
+  "statement_as_written": "the error term may be replaced by O(N^(1/3+eps)), or O(N^(1/3) log N); error O(N^(1/4)) 'is certainly false' (Hardy); Hardy's formula d(1)+...+d(N-1)+(1/2)d(N) - N log N - (2 gamma-1)N - 1/4 = sum of Bessel-function terms",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "results of others quoted for context; Bessel-series identity and error orders are analytic statements with no finite integer form",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R03",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "80",
+  "where": "section 1",
+  "statement_as_written": "d(N) < 2 sqrt N",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "d(N)^2 < 4N, exact for n <= 10^6 and for every HCN <= 10^18 (HCN dominance covers every N <= 10^18)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r03",
+   "sequence": "P15-R03"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 10^6 (sieve) and every HCN <= 10^18; since every N lies between consecutive HCN H <= N < H' with d(N) <= d(H), the HCN check covers all N <= 10^18",
+   "detail": {
+    "violations": [],
+    "form": "d(N)^2 < 4N"
+   }
+  }
+ },
+ {
+  "id": "P15-R04",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "80",
+  "where": "section 1 (Wigert)",
+  "statement_as_written": "d(N) < 2^((1+eps) log N/log log N) for all large N; d(N) > 2^((1-eps) log N/log log N) for infinitely many N; hence d(N) < N^delta for every delta > 0 and large N",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "d(N) < N^delta reduced to d(N)^k < N (delta = 1/k): the complete exceptional set below 10^18 is located exactly via HCN dominance for k = 2, 3",
+  "reason_if_not_full": "eps-statements are asymptotic; for k >= 4 the exceptions extend beyond the computed range",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d(N) < N^delta for all large N: exact search over all N <= 10^18 via HCN dominance, delta = 1/2, 1/3",
+   "detail": {
+    "delta=1/2": {
+     "every N in (B, 10^18] has d(N)^2 < N; B": 1296
+    },
+    "delta=1/3": {
+     "every N in (B, 10^18] has d(N)^3 < N; B": 28991029248
+    },
+    "delta=1/4": "largest HCN <= 10^18 with d^4 >= N is 897612484786617600 (the finite set of exceptions extends past 10^18)"
+   }
+  }
+ },
+ {
+  "id": "P15-R05",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "81",
+  "where": "section 2, eq (3)",
+  "statement_as_written": "N = p1^a1 p2^a2 ... pn^an: d(N) <= {(1/n) log(p1 p2 ... pn N)}^n / (log p1 log p2 ... log pn)",
+  "transcription_note": "inequality sign lost in OCR; it is AM-GM applied to (1+a_m) log p_m",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "homogeneous of degree 0 in logarithms: decided with exact log2 brackets 2^k <= p^D < 2^(k+1) and Fraction interval arithmetic",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "300 random N = p1^a1...pn^an (n<=5, p<=173, a<=40), certified exact brackets of log2",
+   "detail": {
+    "failures": [],
+    "largest D used": 16384,
+    "note": "equality iff n = 1"
+   }
+  }
+ },
+ {
+  "id": "P15-R06",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "82",
+  "where": "section 2, examples (11),(12),(13)",
+  "statement_as_written": "If N = 2^72 7^25 then by (3) d(N) < 1898.00000685..., and d(N) = 1898; N = 2^568 3^358: d(N) < 204271.000000372..., actually 204271; N = 2^64 3^40 5^27: d(N) < 74620.00412..., actually 74620",
+  "transcription_note": "exponents unreadable in OCR ('2' 3 .7 !S', '2\u201c 8 .3 s58'); reconstructed from d(N) = 1898 = 73*26, 204271 = 569*359, 74620 = 65*41*28 with (1+a_m) log p_m nearly equal; confirmed: the bound of (3) reproduces every printed digit",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact d(N) and certified atanh-series brackets of the bound compared with his printed digits",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r06",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2,
+   3,
+   5,
+   7
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact d(N); bound of (3) bracketed by atanh series (K=60) and compared with the printed digits (printed values are truncated decimals)",
+   "detail": [
+    {
+     "N": "2^72*7^25",
+     "d(N)": 1898,
+     "printed d": 1898,
+     "bound in printed digit range": true
+    },
+    {
+     "N": "2^568*3^358",
+     "d(N)": 204271,
+     "printed d": 204271,
+     "bound in printed digit range": true
+    },
+    {
+     "N": "2^64*3^40*5^27",
+     "d(N)": 74620,
+     "printed d": 74620,
+     "bound in printed digit range": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R07",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "82",
+  "where": "section 2, eqs (4)-(10)",
+  "statement_as_written": "by Dirichlet's theorem the indices can be chosen so that d(N) = {1 - O(...)} {(1/n) log(p1...pn N)}^n/(log p1...log pn): the bound (3) is attainable to within a factor 1 + o(1)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "two-prime case: bound - d(N) = (u log2 - v log3)^2/(4 log2 log3) exactly (u = 1+a2, v = 1+a3); continued-fraction convergents of log3/log2 (digits by exact power comparison) drive the gap to 0",
+  "reason_if_not_full": "the general O-term is asymptotic; the exact gap identity and its decrease along convergents are checked",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "continued fraction of log3/log2 by exact power comparison; gaps (exact identity, brackets with D=2^21)",
+   "detail": {
+    "cf digits": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     1,
+     5,
+     2
+    ],
+    "rows": [
+     {
+      "u/v": "3/2",
+      "N": "2^2*3^1",
+      "d(N)": 6,
+      "gap bracket": [
+       "31747756041/6970740310016",
+       "1984257025/435671138304"
+      ]
+     },
+     {
+      "u/v": "8/5",
+      "N": "2^7*3^4",
+      "d(N)": 40,
+      "gap bracket": [
+       "1553857561/1742685077504",
+       "24863297761/27882952851456"
+      ]
+     },
+     {
+      "u/v": "19/12",
+      "N": "2^18*3^11",
+      "d(N)": 228,
+      "gap bracket": [
+       "105042001/1742685077504",
+       "6568969/108917784576"
+      ]
+     },
+     {
+      "u/v": "65/41",
+      "N": "2^64*3^40",
+      "d(N)": 2665,
+      "gap bracket": [
+       "75047569/1742685077504",
+       "1203604249/27882952851456"
+      ]
+     },
+     {
+      "u/v": "84/53",
+      "N": "2^83*3^52",
+      "d(N)": 4452,
+      "gap bracket": [
+       "39727809/27882961240064",
+       "2524921/1742684553216"
+      ]
+     },
+     {
+      "u/v": "485/306",
+      "N": "2^484*3^305",
+      "d(N)": 148410,
+      "gap bracket": [
+       "128881/435671269376",
+       "2524921/6970738212864"
+      ]
+     },
+     {
+      "u/v": "1054/665",
+      "N": "2^1053*3^664",
+      "d(N)": 700910,
+      "gap bracket": [
+       "0",
+       "2601/193631617024"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R08",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "83",
+  "where": "section 3, eqs (14),(15)",
+  "statement_as_written": "if N has n distinct prime factors, d(N) <= {(1/n) log(2.3.5...p.N)}^n/(log2 log3 ... log p), p the n-th prime, and the indices can be chosen to approach this",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "(14) certified for every HCN <= 10^18 (the attainability (15) is asymptotic, see R07)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(14) for every HCN 2 <= N <= 10^18 (first n primes), certified",
+   "detail": {
+    "failures": []
+   }
+  }
+ },
+ {
+  "id": "P15-R09",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "83",
+  "where": "section 4, eq (16)",
+  "statement_as_written": "int_2^x pi(t) phi'(t) dt = pi(x) phi(x) - {phi(2) + phi(3) + phi(5) + ... + phi(p)}",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Abel summation as a formal identity in the symbols phi(p), phi(x) for every integer x <= 2000 (so for every phi), plus phi = t^2, t^3 evaluated exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "formal identity for every integer x in [2,2000]; phi=t^2,t^3 exact for x<=500",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R10",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "83",
+  "where": "section 4, eqs (17),(18)",
+  "statement_as_written": "pi(x) log x - theta(x) = int_2^x pi(t)/t dt;  pi(x) log log x - log varpi(x) = int_2^x pi(t)/(t log t) dt, varpi(x) = log2.log3...log p",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "(17) exponentiated to the exact rational identity x^pi(x)/prod p = prod (p_{k+1}/p_k)^k (x/p_m)^m; (18) is the phi = log log case of the formal identity (16)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "integer x in [2,399], exact rational identity",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R11",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "84",
+  "where": "section 4, eqs (19)-(22)",
+  "statement_as_written": "estimates of varpi(x): pi(x) log(...) - log varpi(x) = O(x/(log x)^2) etc., leading to (22)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text; the displays (19)-(22) are not recoverable from this OCR",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "O-estimates of a product of transcendental logarithms; displays not legible",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R12",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "85",
+  "where": "section 5, eq (23)",
+  "statement_as_written": "N' = 2^a 3^b 5^c ... with the indices of N rearranged in descending order: d(N) = d(N') and theta(p) <= log N' <= log N",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "2.3.5...p_n <= N' <= N and d(N') = d(N) for every N <= 300000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every N <= 300000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R13",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "85",
+  "where": "section 5, eqs (24)-(28)",
+  "statement_as_written": "d(N) < 2^{log N/log log N + O(log N/(log log N)^2)} for all N (elementary)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "normalised error (log2 d(N) - log N/loglog N)(loglog N)^2/log N on HCN, as outward integer brackets from atanh-series logs",
+  "reason_if_not_full": "an O-term cannot be falsified on a finite range; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (an O-term cannot be falsified on a finite range): normalised error term of (28) on HCN 10^6 <= N <= 10^18, given as integer brackets (thousandths, outward)",
+   "detail": [
+    {
+     "N": 1081080,
+     "E_lo_num/den": [
+      1355,
+      1000
+     ],
+     "E_hi_num/den": [
+      1356,
+      1000
+     ]
+    },
+    {
+     "N": 1441440,
+     "E_lo_num/den": [
+      1399,
+      1000
+     ],
+     "E_hi_num/den": [
+      1400,
+      1000
+     ]
+    },
+    {
+     "N": 2162160,
+     "E_lo_num/den": [
+      1417,
+      1000
+     ],
+     "E_hi_num/den": [
+      1418,
+      1000
+     ]
+    },
+    {
+     "N": 2882880,
+     "E_lo_num/den": [
+      1412,
+      1000
+     ],
+     "E_hi_num/den": [
+      1413,
+      1000
+     ]
+    },
+    {
+     "N": 3603600,
+     "E_lo_num/den": [
+      1430,
+      1000
+     ],
+     "E_hi_num/den": [
+      1431,
+      1000
+     ]
+    },
+    {
+     "N": 4324320,
+     "E_lo_num/den": [
+      1450,
+      1000
+     ],
+     "E_hi_num/den": [
+      1451,
+      1000
+     ]
+    },
+    {
+     "N": 6486480,
+     "E_lo_num/den": [
+      1423,
+      1000
+     ],
+     "E_hi_num/den": [
+      1424,
+      1000
+     ]
+    },
+    {
+     "N": 7207200,
+     "E_lo_num/den": [
+      1462,
+      1000
+     ],
+     "E_hi_num/den": [
+      1463,
+      1000
+     ]
+    },
+    {
+     "N": 8648640,
+     "E_lo_num/den": [
+      1462,
+      1000
+     ],
+     "E_hi_num/den": [
+      1463,
+      1000
+     ]
+    },
+    {
+     "N": 10810800,
+     "E_lo_num/den": [
+      1479,
+      1000
+     ],
+     "E_hi_num/den": [
+      1480,
+      1000
+     ]
+    },
+    {
+     "N": 14414400,
+     "E_lo_num/den": [
+      1474,
+      1000
+     ],
+     "E_hi_num/den": [
+      1475,
+      1000
+     ]
+    },
+    {
+     "N": 17297280,
+     "E_lo_num/den": [
+      1460,
+      1000
+     ],
+     "E_hi_num/den": [
+      1461,
+      1000
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R14",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "85",
+  "where": "section 5, footnote",
+  "statement_as_written": "results 'if we assume nothing about pi(x)' and 'if we assume pi(x) = ...': further bounds of d(N) in terms of log N and loglog N",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text; footnote formulas illegible",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible asymptotic footnote",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R15",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "86",
+  "where": "section 5 (end)",
+  "statement_as_written": "N = 2.3.5.7...p gives d(N) = 2^pi(p) = 2^{log N/log log N + O(...)}: the order (28) is attained for an infinity of N",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "d(2.3.5...p) = 2^pi(p) exactly for 200 primes",
+  "reason_if_not_full": "the O-form of the exponent is asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r15",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 2*3*5*...*p for the first 200 primes p",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R16",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "79",
+  "where": "section 1 and section 39",
+  "statement_as_written": "assuming known results on primes: d(N) < 2^{Li(log N) + O(log N e^{-a sqrt(loglog N)})} for all N and > for infinitely many N",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "depends on the prime number theorem with error term; Li is transcendental",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R17",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "86",
+  "where": "section 6",
+  "statement_as_written": "N is highly composite if d(N') < d(N) for all N' < N",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "brute-force records of d(n), n <= 10^6, equal the generated HCN list",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "brute-force divisor counts for n <= 10^6 versus the generated list",
+   "detail": {
+    "count <= 10^6": 38
+   }
+  }
+ },
+ {
+  "id": "P15-R18",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "86",
+  "where": "section 6, eq (29)",
+  "statement_as_written": "if N is highly composite and d(N') > d(N), N' > N, there is an HCN M with N < M <= N'; if N, N' are consecutive HCN then d(M) <= d(N) for N < M < N'",
+  "transcription_note": "relation sign in (29) read as strict '>' (the '>=' reading fails at N=2, N'=3)",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "brute force over all HCN < 10^6 and their successors",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every HCN N < 10^6 with its successor; (29) read with strict d(N') > d(N) (with >= the statement fails at N=2, N'=3)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R19",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "86",
+  "where": "section 6, eq (30)",
+  "statement_as_written": "d(N) < d(2N)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "n <= 500000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r19",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n <= 500000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R20",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "86",
+  "where": "section 6, eq (31)",
+  "statement_as_written": "there is at least one HCN N with x < N <= 2x, if x >= 1",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "equivalent to H_{k+1} <= 2 H_k for consecutive HCN; all pairs <= 10^18",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all consecutive HCN pairs <= 10^18 (x in [H_k, H_{k+1}) has an HCN in (x, 2x] iff H_{k+1} <= 2H_k)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R21",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "87",
+  "where": "section 7, table (pp. 87-88)",
+  "statement_as_written": "table of consecutive HCN N with d(N) and dd(N), up to d(N) = 10080; rows surviving in OCR: dd=56, d=8640=2^6.3^3.5, N=3373164194400=2^5.3^4.5^2.7^2.11.13.17.19.23; dd=33, d=9216=2^10.3^2, N=4497552259200=2^7.3^3.5^2.7^2.11...23; dd=72, d=10080=2^5.3^2.5.7, N=6746328388800=2^6.3^4.5^2.7^2.11...23",
+  "transcription_note": "the table body on p. 87 is absent from the OCR; only the last three rows (p. 88) survive and their exponents are partly garbled ('2\u201c', '7 s'); exponents reconstructed and confirmed by exact factorisation; the asterisks marking SHCN are lost",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "each surviving row: N factorisation, HCN membership, d(N), dd(N); they are exactly the last three HCN with d <= 10080",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r21",
+   "sequence": "P15-R21 (HCN), P15-R21_d, P15-R21_dd"
+  },
+  "moduli_in_statement": [
+   2,
+   3,
+   5,
+   7,
+   11,
+   13,
+   17,
+   19,
+   23
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "the three rows that survive in the OCR (p. 88); they must be the last three HCN with d <= 10080",
+   "detail": {
+    "rows": [
+     {
+      "N": 3373164194400,
+      "HCN": true,
+      "d": 8640,
+      "dd": 56,
+      "row ok": true
+     },
+     {
+      "N": 4497552259200,
+      "HCN": true,
+      "d": 9216,
+      "dd": 33,
+      "row ok": true
+     },
+     {
+      "N": 6746328388800,
+      "HCN": true,
+      "d": 10080,
+      "dd": 72,
+      "row ok": true
+     }
+    ],
+    "last three HCN <= 6746328388800": [
+     3373164194400,
+     4497552259200,
+     6746328388800
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R22",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "78",
+  "where": "contents section 7 / section 7",
+  "statement_as_written": "'A table of the first 102 highly composite numbers'",
+  "transcription_note": "the count 102 is from the contents line and the table heading",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact count of HCN up to 6746328388800 (the last tabulated N)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r22",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "count of HCN N with 2 <= N <= 6746328388800 (d(N) <= 10080) against the heading 'A table of the first 102 highly composite numbers'",
+   "detail": {
+    "HCN in [1, 6746328388800]": 104,
+    "HCN in [2, 6746328388800]": 103,
+    "note": "the table body (p. 87) is missing from the OCR, so which entry is absent cannot be read here"
+   }
+  }
+ },
+ {
+  "id": "P15-R23",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "88",
+  "where": "section 8, eq (32)",
+  "statement_as_written": "N highly composite must be of the form 2^a2 3^a3 5^a5 ... p1^ap1 with a2 >= a3 >= a5 >= ... >= ap1 >= 1",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every brute-force HCN <= 10^6 checked independently; the swap lemma behind it (R12) checked for N <= 300000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r23",
+   "sequence": "P15-R23_omega, P15-R23_exps"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every HCN <= 10^6 found by brute force (independent of the generator); the generator for larger N relies on the swap lemma d(2^a 3^b..)=d(N), checked in R12",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R24",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "89",
+  "where": "section 8, eq (34)",
+  "statement_as_written": "a_{p1} <= 2 for all values of p1 (using P1 < p1^2)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "P1 < p1^2 for primes < 10^6; a_{p1} <= 2 on every HCN <= 10^18; (1+a) > 2(a-1) iff a < 3",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r24",
+   "sequence": "P15-R24_p1"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "P1 < p1^2 for all primes p1 < 10^6; a_{p1} <= 2 for every HCN <= 10^18; (1+a) > 2(a-1) <=> a < 3",
+   "detail": {
+    "bad primes": [],
+    "bad HCN": []
+   }
+  }
+ },
+ {
+  "id": "P15-R25",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "89",
+  "where": "section 8, eqs (35),(36)",
+  "statement_as_written": "if p1 >= 5 then (p1'')^3 > P1 and a_{p1''} <= 4",
+  "transcription_note": "garbled '(piy>Pr' read as (p1'')^3 > P1 from the d-ratio 2(a-2)/(a+1) in (35); confirmed: (1+a) > 2(a-2) iff a < 5",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "primes 5 <= p1 < 10^6 and every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r25",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "(p1'')^3 > P1 for 5 <= p1 < 10^6; a_{p1''} <= 4 for every HCN with p1 >= 5",
+   "detail": {
+    "bad primes": [],
+    "bad HCN": []
+   }
+  }
+ },
+ {
+  "id": "P15-R26",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "90",
+  "where": "section 8, eqs (37),(38)",
+  "statement_as_written": "it is easy to verify that if 5 <= p1 <= 19 then p1 p1' > P1 p1''; hence a_{p1} = 1",
+  "transcription_note": "inequality reconstructed from N' = N P1 p1''/(p1 p1') and (1+1/a)(1+1/a') > 2(1 + 1/(1+a'')) >= 12/5",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "p1 p1' > P1 p1'' for p1 = 5..19 (and the first failures 23, 37, 47 beyond his range); 9/4 < 12/5; a_{p1} = 1 on every HCN with 5 <= p1 <= 19",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r26",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   19
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "p1 p1' > P1 p1'' for p1 in {5,...,19}; 9/4 < 12/5; a_{p1} = 1 for every HCN with 5 <= p1 <= 19",
+   "detail": {
+    "p1 where it holds (<=19)": [
+     5,
+     7,
+     11,
+     13,
+     17,
+     19
+    ],
+    "first p1 where it fails (not claimed)": [
+     23,
+     37,
+     47
+    ],
+    "bad HCN": []
+   }
+  }
+ },
+ {
+  "id": "P15-R27",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "90",
+  "where": "section 8, eqs (39),(40)",
+  "statement_as_written": "if p1 >= 11 then P1 P1' < p1 p1' p1''; hence a_{p1} = 1",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "primes 11 <= p1 < 10^6 (the claim for all p1 is asymptotic beyond); 27/8 < 4; every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r27",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "P1 P1' < p1 p1' p1'' for primes 11 <= p1 < 10^6; 27/8 < 4; a_{p1} = 1 for every HCN with p1 >= 11",
+   "detail": {
+    "bad primes": [],
+    "bad HCN": []
+   }
+  }
+ },
+ {
+  "id": "P15-R28",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "91",
+  "where": "section 8, eqs (41)-(43)",
+  "statement_as_written": "a_{p1} = 1 for all highly composite N save 4 and 36; 2^a 3^2 (a > 3) is not HCN (N' = 2^(a-1).3.5)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every HCN <= 10^18 (exceptions found: exactly 4 and 36); 15 < 18 and 3(1+a) > 4a iff a < 3",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r28",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   36,
+   2,
+   3,
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "all HCN <= 10^18; N'=2^(a-1)*3*5 < 2^a*3^2 (15 < 18) and 3(1+a) > 4a <=> a < 3",
+   "detail": {
+    "exceptions": [
+     4,
+     36
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R29",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "89",
+  "where": "section 8, footnote (Bertrand)",
+  "statement_as_written": "there is a prime p with x < p <= 2x; it follows that P1 < p1^2; there is always a prime x < p < 3x; log P1 = log p1 + O(1)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P1 <= 2 p1 for primes < 10^6; a prime in (x, 3x) for integers x < 333333",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r29",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "P1 <= 2 p1 for all primes p1 < 10^6 (so P1 < p1^2 for p1 > 2 and log P1 - log p1 <= log 2); a prime in (x, 3x) for all integers 1 <= x < 333333",
+   "detail": {
+    "bad": [],
+    "bad 3x": []
+   }
+  }
+ },
+ {
+  "id": "P15-R30",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "91",
+  "where": "section 9, eqs (44)-(49)",
+  "statement_as_written": "N = (2.3.5...p1)(2.3.5...p2)(2.3.5...p3)... with p1 >= p2 >= p3 >= ..., the number of rows being a2; r cannot exceed a2",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "second standard form rebuilt for every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r30",
+   "sequence": "P15-R30_rows"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every HCN 2 <= N <= 10^18: N = prod_{r=1}^{a2} (2*3*...*p_r), p1 >= p2 >= ..., a2 rows",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R31",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "91",
+  "where": "section 10, eq (50)",
+  "statement_as_written": "(1 + a_lam)(1 + a_nu) > a_nu (1 + a_lam + [log nu/log lam]) for all lam, nu (from N' = N lam^[log nu/log lam]/nu)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every HCN; N' built and d(N') < d(N) confirmed directly; [log nu/log lam] as the largest k with lam^k <= nu",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r31",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(50) on every HCN <= 10^18, all primes lam != nu up to two primes past p1; N' built and d(N') < d(N) confirmed directly",
+   "detail": {
+    "N' tested": 11792,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R32",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "92",
+  "where": "section 10, eqs (51),(52)",
+  "statement_as_written": "(1+a_lam)(1+a_mu) > (2+a_mu)(a_lam - [log mu/log lam]); hence 1 + a_lam < (2 + a_mu)[log(lam mu)/log lam]",
+  "transcription_note": "N' read as N mu/lam^(1+[log mu/log lam]) (OCR exponent garbled); confirmed: it reproduces (51) exactly",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every HCN, N' built directly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r32",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(51),(52) on every HCN <= 10^18 with N' = N mu / lam^(1+[log mu/log lam]) built directly",
+   "detail": {
+    "N' tested": 7949,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R33",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "92",
+  "where": "section 10, eqs (53),(54)",
+  "statement_as_written": "a_nu [log nu/log lam] < 1 + a_lam < (2 + a_mu)[log(lam mu)/log lam]; with nu = p1, mu = P1: [log p1/log lam] <= a_lam <= 2[log(lam P1)/log lam] - 2; e.g. p1=3: 1<=a2<=4; p1=5: 2<=a2<=4; p1=7: 2<=a2<=6; p1=11: 3<=a2<=6",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "all triples on every HCN; his four examples reproduced exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r33",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3,
+   5,
+   7,
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "(53) for all lam, mu, nu and (54) for all lam <= p1 on every HCN <= 10^18; his four examples for lam = 2",
+   "detail": {
+    "examples (lower, upper) for a2": {
+     "3": [
+      1,
+      4
+     ],
+     "5": [
+      2,
+      4
+     ],
+     "7": [
+      2,
+      6
+     ],
+     "11": [
+      3,
+      6
+     ]
+    },
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R34",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "92",
+  "where": "section 10, eq (55)",
+  "statement_as_written": "if lam <= p1: a_lam log lam = O(log p1), a_lam log lam != o(log p1)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact power form behind it: p1 < lam^(1+a_lam) and lam^a_lam <= P1^2 on every HCN",
+  "reason_if_not_full": "the O / o statements are asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r34",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact power form of (55) from (54): p1 < lam^(1+a_lam) and lam^a_lam <= P1^2, every HCN",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R35",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "92",
+  "where": "section 11, eq (56)",
+  "statement_as_written": "(1+a_lam)(1+a_mu) > {1+a_lam+[sqrt((1+a_lam+a_mu) log mu/log lam)]} x {a_mu - [sqrt((1+a_lam+a_mu) log lam/log mu)]}",
+  "transcription_note": "N' = N lam^[...] / mu^(1+[...]); confirmed by building N'",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "integer square-root floors computed exactly as the largest e with lam^(e^2) <= mu^c; N' built, d(N') < d(N) on every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r35",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(56) floor form on every HCN <= 10^18: N' = N lam^e1 / mu^(1+e2) with e1, e2 the exact integer square-root floors (lam^(e^2) <= mu^c)",
+   "detail": {
+    "N' tested": 1707,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R36",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "93",
+  "where": "section 11, eqs (57)-(59)",
+  "statement_as_written": "|a_lam log lam - a_mu log mu| < 2 sqrt{(1 + a_lam + a_mu) log lam log mu} for all lam, mu",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "squared form, certified with exact log2 brackets, all prime pairs up to P1, every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r36",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(59) squared: (a_l log l - a_m log m)^2 < 4(1+a_l+a_m) log l log m, every HCN, all prime pairs up to P1, certified log2 brackets",
+   "detail": {
+    "pairs": 11792,
+    "largest D": 1024,
+    "bad": [],
+    "undecided": []
+   }
+  }
+ },
+ {
+  "id": "P15-R37",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "93",
+  "where": "section 11, eqs (60),(61)",
+  "statement_as_written": "a_lam log lam - a_mu log mu = O sqrt{log p1 log(lam mu)}; if log lam = o(log p1) then a2 log 2 ~ a3 log 3 ~ a5 log 5 ~ ... ~ a_lam log lam",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "ratios a_lam log lam/(a_2 log 2) as exact brackets on the largest HCN",
+  "reason_if_not_full": "asymptotic; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r37",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (asymptotic ~ relation): ratios a_lam log lam / (a_2 log 2) on the six largest HCN <= 10^18, as exact brackets",
+   "detail": [
+    {
+     "N": 299204161595539200,
+     "a_3 log 3 / (a2 log 2)": [
+      "4869/8192",
+      "1246467/2097152"
+     ],
+     "a_5 log 5 / (a2 log 2)": [
+      "608679/1048576",
+      "76085/131072"
+     ],
+     "a_7 log 7 / (a2 log 2)": [
+      "735931/1048576",
+      "183983/262144"
+     ]
+    },
+    {
+     "N": 374005201994424000,
+     "a_3 log 3 / (a2 log 2)": [
+      "1623/2048",
+      "415489/524288"
+     ],
+     "a_5 log 5 / (a2 log 2)": [
+      "608679/524288",
+      "76085/65536"
+     ],
+     "a_7 log 7 / (a2 log 2)": [
+      "735931/786432",
+      "183983/196608"
+     ]
+    },
+    {
+     "N": 448806242393308800,
+     "a_3 log 3 / (a2 log 2)": [
+      "1623/1792",
+      "415489/458752"
+     ],
+     "a_5 log 5 / (a2 log 2)": [
+      "608679/917504",
+      "76085/114688"
+     ],
+     "a_7 log 7 / (a2 log 2)": [
+      "105133/131072",
+      "183983/229376"
+     ]
+    },
+    {
+     "N": 673209363589963200,
+     "a_3 log 3 / (a2 log 2)": [
+      "2705/2048",
+      "2077445/1572864"
+     ],
+     "a_5 log 5 / (a2 log 2)": [
+      "202893/262144",
+      "76085/98304"
+     ],
+     "a_7 log 7 / (a2 log 2)": [
+      "735931/786432",
+      "183983/196608"
+     ]
+    },
+    {
+     "N": 748010403988848000,
+     "a_3 log 3 / (a2 log 2)": [
+      "4869/7168",
+      "1246467/1835008"
+     ],
+     "a_5 log 5 / (a2 log 2)": [
+      "1826037/1835008",
+      "228255/229376"
+     ],
+     "a_7 log 7 / (a2 log 2)": [
+      "105133/131072",
+      "183983/229376"
+     ]
+    },
+    {
+     "N": 897612484786617600,
+     "a_3 log 3 / (a2 log 2)": [
+      "1623/2048",
+      "415489/524288"
+     ],
+     "a_5 log 5 / (a2 log 2)": [
+      "608679/1048576",
+      "76085/131072"
+     ],
+     "a_7 log 7 / (a2 log 2)": [
+      "735931/1048576",
+      "183983/262144"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R38",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "93",
+  "where": "section 12, eq (62)",
+  "statement_as_written": "if x, y, m, n are not negative and |x - y| < 2 sqrt(mx + ny + mn), then |sqrt(x+n) - sqrt(y+m)| < sqrt(m+n) and |sqrt(x+n) - sqrt(m+n)| < sqrt(y+m)",
+  "transcription_note": "OCR garbled; reconstructed so that (59) => (63),(64); confirmed by the polynomial identities",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "4XY-(X+Y-S)^2 = 4XS-(X+S-Y)^2 = 4(mx+ny+mn)-(x-y)^2 symbolically, plus 3000 exact rational instances",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r38",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "polynomial identities 4XY-(X+Y-S)^2 = 4XS-(X+S-Y)^2 = 4(mx+ny+mn)-(x-y)^2 (X=x+n, Y=y+m, S=m+n) checked symbolically, plus 3000 random rational instances",
+   "detail": {
+    "identities": true,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R39",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "93",
+  "where": "section 12, eqs (63),(64)",
+  "statement_as_written": "|sqrt{(1+a_lam) log lam} - sqrt{(1+a_mu) log mu}| < sqrt{log(lam mu)}; |sqrt{(1+a_lam) log lam} - sqrt{log(lam mu)}| < sqrt{(1+a_mu) log mu}",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "sqrt-free squared forms, certified, every HCN, all prime pairs",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r39",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(63),(64) (hence (65), mu=2) on every HCN, all prime pairs up to P1, sqrt-free squared forms, certified",
+   "detail": {
+    "pairs": 11792,
+    "D": 1024,
+    "bad63": [],
+    "bad64": [],
+    "undecided": []
+   }
+  }
+ },
+ {
+  "id": "P15-R40",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "93",
+  "where": "section 12, eqs (66),(67),(67')",
+  "statement_as_written": "(1+a_lam) log lam < (sqrt{(1+a_nu) log nu} + sqrt{log(lam nu)})^2; for lam <= mu: a_lam log lam + log mu < (sqrt{(1+a_nu) log nu} + sqrt{log(mu nu)})^2; similarly a_lam log lam + log mu > (sqrt{(1+a_nu) log nu} - sqrt{log(mu nu)})^2 with the condition lam >= mu",
+  "transcription_note": "conditions as printed ('with the condition that A < p' / 'A^p'); '(67')' read with lam >= mu",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "certified on every HCN with p1 <= 23, all prime triples up to P1",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r40",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "(66), (67) [lam <= mu] and (67') [lam >= mu, as printed] on every HCN with p1 <= 23, all prime triples up to P1, certified log2 brackets; (67') read for ALL lam as printed",
+   "detail": {
+    "66": {
+     "tested": 6164,
+     "failures": 0
+    },
+    "67": {
+     "tested": 29041,
+     "failures": 0
+    },
+    "67'": {
+     "tested": 29041,
+     "failures": 86
+    },
+    "67' with lam <= mu": {
+     "tested": 29041,
+     "failures": 0
+    },
+    "(67') failures with lam <= p1 (a_lam >= 1)": 0,
+    "(67') failures: all have a_lam = 0 (lam = P1); first ones (N, lam, mu, nu)": [
+     [
+      10080,
+      11,
+      2,
+      2
+     ],
+     [
+      20160,
+      11,
+      2,
+      2
+     ],
+     [
+      45360,
+      11,
+      2,
+      3
+     ],
+     [
+      50400,
+      11,
+      2,
+      2
+     ],
+     [
+      110880,
+      13,
+      2,
+      2
+     ],
+     [
+      221760,
+      13,
+      2,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R41",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "94",
+  "where": "section 13, eq (68)",
+  "statement_as_written": "N' = N 2^[log lam/(pi(mu) log 2)] 3^[...] ... mu^[log lam/(pi(mu) log mu)] / lam with pi(mu) log mu < log lam <= log p1: (1 + 1/a_lam) prod (1+a_q)/(1+a_q+[log lam/(pi(mu) log q)]) > 1",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "floors as the largest k with q^(k pi(mu)) <= lam; N' built, d(N') < d(N), every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r41",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(68) on every HCN: N' = N * prod_{q<=mu} q^[log lam/(pi(mu) log q)] / lam for mu^pi(mu) < lam <= p1, built directly",
+   "detail": {
+    "N' tested": 1653,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R42",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "94",
+  "where": "section 13, eq (69)",
+  "statement_as_written": "consequence of (68) and (67): a lower bound for sqrt{(1+a2) log 2} in terms of log lam/pi(mu)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text; (69) not recoverable",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "its exact integer source (68) is checked",
+  "reason_if_not_full": "display illegible",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(exact core shared with P15-R41) (68) on every HCN: N' = N * prod_{q<=mu} q^[log lam/(pi(mu) log q)] / lam for mu^pi(mu) < lam <= p1, built directly",
+   "detail": {
+    "N' tested": 1653,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R43",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "94",
+  "where": "section 14, eqs (70)-(72)",
+  "statement_as_written": "N' = N lam / 2^(1+[log lam/(pi(mu) log 2)]) ... mu^(1+[log lam/(pi(mu) log mu)]), mu <= p1, lam > mu; then a bound like (69) from above",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "floor form: (1+a_lam) prod(1+a_q) > (2+a_lam) prod(a_q - k_q) with N' built, every HCN, lam < 2750",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r43",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(70) floor form on every HCN: N' = N lam / prod_{q<=mu} q^(1+[log lam/(pi(mu) log q)]), mu <= p1, lam > mu (primes < 2750), built directly",
+   "detail": {
+    "N' tested": 278008,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R44",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "95",
+  "where": "section 15, eqs (73)-(76)",
+  "statement_as_written": "sqrt{(1+a2) log 2} bounded above and below with lam = p1, P1, choosing mu for the best inequality",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact integer sources (68),(70) checked",
+  "reason_if_not_full": "displays illegible",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(exact core shared with P15-R43) (70) floor form on every HCN: N' = N lam / prod_{q<=mu} q^(1+[log lam/(pi(mu) log q)]), mu <= p1, lam > mu (primes < 2750), built directly",
+   "detail": {
+    "N' tested": 278008,
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R45",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "96",
+  "where": "section 15, eq (77)",
+  "statement_as_written": "[log p1/log 2] <= a2 <= 2[log 2P1/log 2] - 2  ((54) with lam = 2)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r45",
+   "sequence": "P15-R45_a2"
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "(77) [log p1/log 2] <= a2 <= 2[log 2P1/log 2] - 2 on every HCN <= 10^18",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R46",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "96",
+  "where": "section 15, eqs (65),(78)",
+  "statement_as_written": "sqrt{(1+a2) log 2} - sqrt{log 2 lam} < sqrt{(1+a_lam) log lam} < sqrt{(1+a2) log 2} + sqrt{log 2 lam}",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "mu = 2 in (63), certified, every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r46",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "(65)/(78): mu = 2 in (63), every HCN, every prime lam up to P1",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R47",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "96",
+  "where": "sections 16, eqs (79)-(86)",
+  "statement_as_written": "a2 log 2 = log p1/log 2 + O sqrt(log p1 loglog p1); a_lam log lam = log p1/log 2 + O{sqrt(log p1 log lam) + sqrt(log p1 loglog p1)}; if log lam = o(log p1): a2 log 2 ~ a3 log 3 ~ ... ~ log p1/log 2",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "a_lam log lam/(log p1/log 2) as brackets on the largest HCN",
+  "reason_if_not_full": "asymptotic; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r47",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (asymptotic): (84)-(86) ratios on the five largest HCN <= 10^18 (outward brackets)",
+   "detail": [
+    {
+     "N": 374005201994424000,
+     "p1": 37,
+     "a_2 log 2 / (log p1/log 2)": "7983/10000..7984/10000",
+     "a_3 log 3 / (log p1/log 2)": "6326/10000..6327/10000",
+     "a_5 log 5 / (log p1/log 2)": "9268/10000..9269/10000"
+    },
+    {
+     "N": 448806242393308800,
+     "p1": 37,
+     "a_2 log 2 / (log p1/log 2)": "9313/10000..9314/10000",
+     "a_3 log 3 / (log p1/log 2)": "8435/10000..8436/10000",
+     "a_5 log 5 / (log p1/log 2)": "6178/10000..6179/10000"
+    },
+    {
+     "N": 673209363589963200,
+     "p1": 37,
+     "a_2 log 2 / (log p1/log 2)": "7983/10000..7984/10000",
+     "a_3 log 3 / (log p1/log 2)": "10544/10000..10545/10000",
+     "a_5 log 5 / (log p1/log 2)": "6178/10000..6179/10000"
+    },
+    {
+     "N": 748010403988848000,
+     "p1": 37,
+     "a_2 log 2 / (log p1/log 2)": "9313/10000..9314/10000",
+     "a_3 log 3 / (log p1/log 2)": "6326/10000..6327/10000",
+     "a_5 log 5 / (log p1/log 2)": "9268/10000..9269/10000"
+    },
+    {
+     "N": 897612484786617600,
+     "p1": 37,
+     "a_2 log 2 / (log p1/log 2)": "10644/10000..10645/10000",
+     "a_3 log 3 / (log p1/log 2)": "8435/10000..8436/10000",
+     "a_5 log 5 / (log p1/log 2)": "6178/10000..6179/10000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R48",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "98",
+  "where": "section 17, eqs (87)-(89)",
+  "statement_as_written": "inequalities (88),(89) for a_lam in terms of (2^(log lam/log p1) - 1)^-1 in the five ranges I-V of lam",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "their range-I consequence is tabulated in P15-R49",
+  "reason_if_not_full": "O-terms; displays illegible; no exact core beyond the tabulation in P15-R49",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R49",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "99",
+  "where": "section 18, eqs (90)-(101), Range I",
+  "statement_as_written": "with A = [(2^(log lam/log p1) - 1)^-1]: a_lam = A (or A-1 <= a_lam <= A + o(1)); throughout range I a_lam is known with an error never exceeding 1",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "A certified exactly (largest a with log lam <= log p1 log2((a+1)/a), exact log2 brackets); a_lam - A tabulated on every HCN",
+  "reason_if_not_full": "the range and the o(1) are asymptotic; the finite proxy (lam^2 <= p1) is ours",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r49",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "finite proxy of an asymptotic statement: a_lam versus A = [(2^(log lam/log p1)-1)^-1] (A certified by exact log2 brackets) for every HCN and lam < p1; 'error never exceeding 1' tested on lam^2 <= p1 (range I lies inside small lam)",
+   "detail": {
+    "distribution of a_lam - A": {
+     "-2": 6,
+     "-1": 74,
+     "0": 806,
+     "1": 133,
+     "2": 25,
+     "3": 4
+    },
+    "|a-A|>1 with lam^2<=p1": [
+     [
+      240,
+      2,
+      4,
+      2
+     ],
+     [
+      720,
+      2,
+      4,
+      2
+     ],
+     [
+      10080,
+      2,
+      5,
+      3
+     ],
+     [
+      20160,
+      2,
+      6,
+      3
+     ],
+     [
+      50400,
+      2,
+      5,
+      3
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R50",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "100",
+  "where": "section 18, example",
+  "statement_as_written": "(2^(log lam/log p1) - 1)^-1 = (2^(1/8) - 1)^-1 + o(1) = 11.048... + o(1); A = 11, hence a_lam = 11",
+  "transcription_note": "exponent read as 1/8 ('(2 \u201e s _ !)'), confirmed: (2^(1/8)-1)^-1 = 11.048...",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "2*11048^8 <= 12048^8 and 2*11049^8 > 12049^8 (exact)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r50",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact: 11.048 <= (2^(1/8)-1)^-1 < 11.049 via 2*11048^8 <= 12048^8 and 2*11049^8 > 12049^8; integer part 11",
+   "detail": {
+    "A": 11
+   }
+  }
+ },
+ {
+  "id": "P15-R51",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "100",
+  "where": "section 19, eqs (102)-(110')",
+  "statement_as_written": "range I rewritten: a_lam = [w] or [w+1] when e > 0, [w] or [w-1] when e < 0",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the A-versus-a_lam tabulation of P15-R49",
+  "reason_if_not_full": "asymptotic; no separate finite statement",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R52",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "101",
+  "where": "sections 20-23, eqs (111)-(117), Ranges II-V",
+  "statement_as_written": "a_lam = (2^(log lam/log p1)-1)^-1 + O(...) (II); a_lam log lam = log p1/log 2 + o(...) (III-V), with examples",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "O-estimates in ranges defined by asymptotic conditions; HCN within reach (p1 <= 47) do not reach them",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R53",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "102",
+  "where": "section 24, eqs (118)-(123)",
+  "statement_as_written": "if lam^2 (log lam)^3 < (1/2) log p1 then a_{lam'} > a_lam (lam' the prime before lam); so a2 > a3 > a5 > ... > a_lam: near the beginning the indices strictly decrease",
+  "transcription_note": "constant read as 1/2 ('J', as elsewhere in this OCR)",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the explicit condition certified on every HCN <= 10^18",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r53",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(122)-(123) condition lam^2 (log lam)^3 < (1/2) log p1 certified with ln brackets on every HCN <= 10^18: never met for lam >= 3 in range, so the strict-decrease claim is vacuous here",
+   "detail": {
+    "HCN where some lam >= 3 meets lam^2 (log lam)^3 < (1/2) log p1": [],
+    "threshold for lam = 3": "log p1 > 18 (log 3)^3, i.e. p1 > e^23.86",
+    "largest prime up to which exponents strictly decrease (last 5 HCN)": [
+     [
+      374005201994424000,
+      3
+     ],
+     [
+      448806242393308800,
+      5
+     ],
+     [
+      673209363589963200,
+      5
+     ],
+     [
+      748010403988848000,
+      3
+     ],
+     [
+      897612484786617600,
+      5
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R54",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "103",
+  "where": "sections 25-26, eqs (124)-(143)",
+  "statement_as_written": "r cannot exceed a2 = O(log p1); if r = o sqrt(log p1) then p1 > p2 > ... > p_r: near the end the indices run ...5...4...3...2...1",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "strict initial run of p1 > p2 > ... and the exponents present, on the largest HCN",
+  "reason_if_not_full": "asymptotic; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r54",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (asymptotic in r = o(sqrt log p1)): (140)-(141) on the 8 largest HCN",
+   "detail": [
+    {
+     "N": 149602080797769600,
+     "p1 > p2 > ... > p_m strictly, m": 4,
+     "exponents present": [
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "N": 224403121196654400,
+     "p1 > p2 > ... > p_m strictly, m": 3,
+     "exponents present": [
+      1,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "N": 299204161595539200,
+     "p1 > p2 > ... > p_m strictly, m": 4,
+     "exponents present": [
+      1,
+      2,
+      3,
+      8
+     ]
+    },
+    {
+     "N": 374005201994424000,
+     "p1 > p2 > ... > p_m strictly, m": 4,
+     "exponents present": [
+      1,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "N": 448806242393308800,
+     "p1 > p2 > ... > p_m strictly, m": 3,
+     "exponents present": [
+      1,
+      2,
+      4,
+      7
+     ]
+    },
+    {
+     "N": 673209363589963200,
+     "p1 > p2 > ... > p_m strictly, m": 3,
+     "exponents present": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "N": 748010403988848000,
+     "p1 > p2 > ... > p_m strictly, m": 4,
+     "exponents present": [
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "N": 897612484786617600,
+     "p1 > p2 > ... > p_m strictly, m": 3,
+     "exponents present": [
+      1,
+      2,
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R55",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "105",
+  "where": "section 27, eqs (144)-(152)",
+  "statement_as_written": "if r = o(log p1): log p_r/log(1 + 1/r) ~ log p1/log 2 (147); with error terms (149),(152)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "ratios as brackets on the largest HCN",
+  "reason_if_not_full": "asymptotic; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r55",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (asymptotic (146)-(147)); outward thousandths brackets",
+   "detail": [
+    {
+     "N": 448806242393308800,
+     "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+     "log p_3 / log(1+1/3) / (log p1/log 2)": "733/1000..734/1000",
+     "log p_4 / log(1+1/4) / (log p1/log 2)": "945/1000..946/1000"
+    },
+    {
+     "N": 673209363589963200,
+     "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+     "log p_3 / log(1+1/3) / (log p1/log 2)": "733/1000..734/1000",
+     "log p_4 / log(1+1/4) / (log p1/log 2)": "945/1000..946/1000"
+    },
+    {
+     "N": 748010403988848000,
+     "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+     "log p_3 / log(1+1/3) / (log p1/log 2)": "1073/1000..1074/1000",
+     "log p_4 / log(1+1/4) / (log p1/log 2)": "596/1000..597/1000"
+    },
+    {
+     "N": 897612484786617600,
+     "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+     "log p_3 / log(1+1/3) / (log p1/log 2)": "733/1000..734/1000",
+     "log p_4 / log(1+1/4) / (log p1/log 2)": "945/1000..946/1000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R56",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "107",
+  "where": "section 27, eq (153)",
+  "statement_as_written": "p1 = O(log N), p1 != o(log N), log p1 = loglog N + O(1)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact part 2.3.5...p1 <= N; log p1 - loglog N bracketed",
+  "reason_if_not_full": "the O(1) is asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r56",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(153): exact part theta(p1) <= log N (primorial <= N); the O(1) itself is finite data",
+   "detail": [
+    {
+     "N": 299204161595539200,
+     "p1": 37,
+     "theta(p1) <= log N": true,
+     "log p1 - loglog N in": "-84/1000..-83/1000"
+    },
+    {
+     "N": 374005201994424000,
+     "p1": 37,
+     "theta(p1) <= log N": true,
+     "log p1 - loglog N in": "-90/1000..-89/1000"
+    },
+    {
+     "N": 448806242393308800,
+     "p1": 37,
+     "theta(p1) <= log N": true,
+     "log p1 - loglog N in": "-94/1000..-93/1000"
+    },
+    {
+     "N": 673209363589963200,
+     "p1": 37,
+     "theta(p1) <= log N": true,
+     "log p1 - loglog N in": "-104/1000..-103/1000"
+    },
+    {
+     "N": 748010403988848000,
+     "p1": 37,
+     "theta(p1) <= log N": true,
+     "log p1 - loglog N in": "-107/1000..-106/1000"
+    },
+    {
+     "N": 897612484786617600,
+     "p1": 37,
+     "theta(p1) <= log N": true,
+     "log p1 - loglog N in": "-111/1000..-110/1000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R57",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "107",
+  "where": "section 28, eqs (154)-(163)",
+  "statement_as_written": "if N is HCN the next HCN is N + O(N (loglog N)^... / ...): the ratio of two consecutive highly composite numbers tends to unity",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios H_{k+1}/H_k for every HCN <= 10^18",
+  "reason_if_not_full": "the limit is asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r57",
+   "sequence": "P15-R57_ratio_num, P15-R57_ratio_den"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ratios H_{k+1}/H_k for all HCN <= 10^18 (<= 2 everywhere; the limit 1 is asymptotic)",
+   "detail": {
+    "last 6 ratios": [
+     "4/3",
+     "5/4",
+     "6/5",
+     "3/2",
+     "10/9",
+     "6/5"
+    ],
+    "ratios > 3/2 among the last 40": []
+   }
+  }
+ },
+ {
+  "id": "P15-R58",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "108",
+  "where": "section 29, eq (164)",
+  "statement_as_written": "d(N) = 2^{pi(p1)-pi(p2)} 3^{pi(p2)-pi(p3)} 4^{pi(p3)-pi(p4)} ... (1 + a2)^{pi(p_a2)}",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r58",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(164) d(N) = 2^(pi(p1)-pi(p2)) 3^(pi(p2)-pi(p3)) ... (1+a2)^pi(p_a2), every HCN",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R59",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "108",
+  "where": "section 29, eq (165)",
+  "statement_as_written": "d(N) = 2^alpha2 3^alpha3 5^alpha5 ... varpi^alpha_varpi, varpi the largest prime not exceeding 1 + a2",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r59",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(165): every prime factor of d(N) is <= 1 + a2, every HCN",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R60",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "108",
+  "where": "section 29, eqs (166),(167)",
+  "statement_as_written": "alpha2 = pi(p1) + O(p2); for given primes the equation d(N) = p1^b1 ... is impossible for N HCN when the indices are large; d(N) = k.2^m impossible for m beyond a limit depending on k",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "alpha2, pi(p1), pi(p2) on the largest HCN; the k.2^m cases are tested in R63-R65",
+  "reason_if_not_full": "asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r60",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only for (166)-(167)",
+   "detail": [
+    {
+     "N": 299204161595539200,
+     "alpha_2 (power of 2 in d)": 10,
+     "pi(p1)": 12,
+     "pi(p2)": 4
+    },
+    {
+     "N": 374005201994424000,
+     "alpha_2 (power of 2 in d)": 12,
+     "pi(p1)": 12,
+     "pi(p2)": 4
+    },
+    {
+     "N": 448806242393308800,
+     "alpha_2 (power of 2 in d)": 11,
+     "pi(p1)": 12,
+     "pi(p2)": 4
+    },
+    {
+     "N": 673209363589963200,
+     "alpha_2 (power of 2 in d)": 9,
+     "pi(p1)": 12,
+     "pi(p2)": 4
+    },
+    {
+     "N": 748010403988848000,
+     "alpha_2 (power of 2 in d)": 15,
+     "pi(p1)": 12,
+     "pi(p2)": 4
+    },
+    {
+     "N": 897612484786617600,
+     "alpha_2 (power of 2 in d)": 8,
+     "pi(p1)": 12,
+     "pi(p2)": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R61",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "109",
+  "where": "section 29, eqs (168)-(173)",
+  "statement_as_written": "orders of varpi, a2 and log d(N) for HCN; log d(N) = a2 log 2 + ... (172),(173)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "asymptotic with illegible displays",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R62",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "110",
+  "where": "section 30, eqs (174)-(181)",
+  "statement_as_written": "for HCN N: dd(N) = (log N)^{...}: the order of dd(N)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "dd(N) of the largest HCN",
+  "reason_if_not_full": "asymptotic; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r62",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only for (181): dd(N) of the largest HCN",
+   "detail": [
+    {
+     "N": 374005201994424000,
+     "d": 86016,
+     "dd": 52
+    },
+    {
+     "N": 448806242393308800,
+     "d": 92160,
+     "dd": 72
+    },
+    {
+     "N": 673209363589963200,
+     "d": 96768,
+     "dd": 80
+    },
+    {
+     "N": 748010403988848000,
+     "d": 98304,
+     "dd": 32
+    },
+    {
+     "N": 897612484786617600,
+     "d": 103680,
+     "dd": 90
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R63",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "111",
+  "where": "section 31",
+  "statement_as_written": "as far as the table is constructed 7.2^5, 7.2^6, ..., 9, 9.2, 9.2^2, ..., 9.2^m occur as values of d(N); numbers of the form 5.2^m have begun to disappear in the table itself",
+  "transcription_note": "exponents partly garbled",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "values d(HCN) for d <= 10080 decomposed as k.2^m",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r63",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   7,
+   9
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "d(N) of the computed HCN with d <= 10080 (the table range): exponents m with k*2^m a value of d(N)",
+   "detail": {
+    "7*2^m": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "9*2^m": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "5*2^m": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "m with 5*2^m <= 10080 but not a d(HCN) ('begun to disappear')": [
+     0,
+     9,
+     10
+    ],
+    "2^m": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R64",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "111",
+  "where": "section 31",
+  "statement_as_written": "the powers of 2 disappear at any rate from 2^18 onwards; the least number having 2^18 divisors is 2^7.3^3.5^3.7.11.13...41.43, while the smaller number 2^8.3^4.5^3.7^2.11.13...41 has 135.2^11 divisors",
+  "transcription_note": "exponents garbled in OCR ('2\\3''.5 3', '2 s .3 J'); reconstructed and confirmed by exact search",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact least-number search; smaller number's divisor count; m = 18..69 each beaten; complete HCN list <= 10^34 has no d = 2^m with m >= 18",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r64",
+   "sequence": "P15-R64_hcn_big, P15-R64_d_hcn_big"
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "least number with 2^18 divisors (exact search) = 2^7 3^3 5^3 7 11 ... 43; the smaller 2^8 3^4 5^3 7^2 11 ... 41 has 135*2^11 divisors; for 18 <= m < 70 the least number with 2^m divisors is beaten by a smaller number (explicit search, or by the complete HCN list <= 10^34), so is not HCN",
+   "detail": {
+    "m with no improvement found": [],
+    "m with d(HCN)=2^m (all HCN <= 10^34)": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R65",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "111",
+  "where": "section 31",
+  "statement_as_written": "the numbers of the form 7.2^m disappear at least from 7.2^13 onwards; the least number having 7.2^13 divisors is 2^6.3^3.5^3.7.11.13...31.37, while the smaller 2^9.3^4.5^2.7^2.11.13...31 has 225.2^8 divisors",
+  "transcription_note": "exponents garbled ('2\u00b0.3 2 ..5 s', '2\u00bb.3 J'); reconstructed and confirmed by exact search",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact search for m = 13 and beating of the least number for m = 13..21; no HCN <= 10^34 has d = 7.2^m, m >= 13",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r65",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2,
+   7
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "least number with 7*2^13 divisors (exact search) equals 2^6 3^3 5^3 7 11 ... 37 (OCR exponents reconstructed); 2^9 3^4 5^2 7^2 11 ... 31 is smaller with 225*2^8 divisors; for 13 <= m < 22 the least number with 7*2^m divisors is beaten (explicit search, or by the complete HCN list <= 10^34)",
+   "detail": {
+    "least": 53429314570632000,
+    "m with no improvement": [],
+    "m with d(HCN)=7*2^m (all HCN <= 10^34)": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R66",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "111",
+  "where": "section 32, eqs (182),(183)",
+  "statement_as_written": "N is superior highly composite if for some eps > 0: d(N)/N^eps >= d(N')/N'^eps for N' < N and d(N)/N^eps > d(N')/N'^eps for N' > N; all SHCN are highly composite",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "for eps = 1/x, x = 2..6: d(M)^x S <= d(S)^x M over every Hardy-Ramanujan M <= 10^18 (covers all M), equality only at S",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r66",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "SHCN for x = 2..6 (eps = 1/x): d(M)^x S <= d(S)^x M for every Hardy-Ramanujan M <= 10^18 (which covers every M <= 10^18), equality only at M = S; S in the HCN list",
+   "detail": [
+    {
+     "x": 2,
+     "S": 12,
+     "violations": [],
+     "equality only at": [
+      12
+     ],
+     "S is HCN": true
+    },
+    {
+     "x": 3,
+     "S": 2520,
+     "violations": [],
+     "equality only at": [
+      2520
+     ],
+     "S is HCN": true
+    },
+    {
+     "x": 4,
+     "S": 21621600,
+     "violations": [],
+     "equality only at": [
+      21621600
+     ],
+     "S is HCN": true
+    },
+    {
+     "x": 5,
+     "S": 6064949221531200,
+     "violations": [],
+     "equality only at": [
+      6064949221531200
+     ],
+     "S is HCN": true
+    },
+    {
+     "x": 6,
+     "S": 780296143507862696557498656000,
+     "violations": [],
+     "equality only at": [],
+     "S is HCN": "beyond list"
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R67",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "112",
+  "where": "section 33, eqs (184)-(192)",
+  "statement_as_written": "with eps = 1/x: p1 is the largest prime not exceeding 2^x; a_lam = [(lam^(1/x) - 1)^-1]",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "rational x = u/v: p1^v <= 2^u < P1^v and the bounds (189),(190) as integer power comparisons",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r67",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "rational x = u/v (v <= 6, 1 <= x <= 7, 73 values): p1 <= 2^x < P1 and the two-sided bounds (189),(190) giving a_lam = [(lam^(1/x)-1)^-1], all exact power comparisons",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R68",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "113",
+  "where": "section 34, eqs (193)-(197)",
+  "statement_as_written": "p_r is the largest prime not exceeding (1 + 1/r)^x; N = e^{theta(2^x) + theta((3/2)^x) + theta((4/3)^x) + ...}; d(N) = 2^{pi(2^x)} (3/2)^{pi((3/2)^x)} (4/3)^{pi((4/3)^x)} ...; to every x >= 1 corresponds one N",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "rational grid of x: exact floors of (1+1/r)^x, products of primorials, exact Fraction d(N)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r68",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "rational grid x: p_r is the largest prime <= (1+1/r)^x; N = prod_r primorial((1+1/r)^x); d(N) = prod_r ((r+1)/r)^pi((1+1/r)^x) - all exact",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R69",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "113",
+  "where": "section 35, eqs (198)-(200)",
+  "statement_as_written": "d(N)/N^{1/x} <= 2^{pi(2^x)} (3/2)^{pi((3/2)^x)} ... / e^{(1/x)(theta(2^x)+...)}; d(N) <= sqrt(3N), d(N) <= 8 (3N/35)^{1/3}, d(N) <= 96 (3N/50050)^{1/4} for all N, with equality for N = 2^2.3, 2^3.3^2.5.7, 2^5.3^3.5^2.7.11.13",
+  "transcription_note": "equality-case exponents garbled ('2 5 .3', '2 s . 3*. 3 J'); reconstructed, confirmed by exact equality",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "integer powers: d(N)^x S <= d(S)^x N (x = 1..6); d^2 <= 3N, 35 d^3 <= 1536 N, 50050 d^4 <= 3.96^4 N over all N <= 10^18 (via Hardy-Ramanujan numbers)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r69",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3,
+   35,
+   50050
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "(198) for x = 1..6 and (200) over every Hardy-Ramanujan M <= 10^18 (covers all N <= 10^18); equality at N = 2^2 3, 2^3 3^2 5 7, 2^5 3^3 5^2 7 11 13 (OCR exponents reconstructed)",
+   "detail": {
+    "(198)": [
+     {
+      "x": 1,
+      "S": 2,
+      "d(S)": 2,
+      "violations": 0
+     },
+     {
+      "x": 2,
+      "S": 12,
+      "d(S)": 6,
+      "violations": 0
+     },
+     {
+      "x": 3,
+      "S": 2520,
+      "d(S)": 48,
+      "violations": 0
+     },
+     {
+      "x": 4,
+      "S": 21621600,
+      "d(S)": 576,
+      "violations": 0
+     },
+     {
+      "x": 5,
+      "S": 6064949221531200,
+      "d(S)": 40320,
+      "violations": 0
+     },
+     {
+      "x": 6,
+      "S": 780296143507862696557498656000,
+      "d(S)": 13271040,
+      "violations": 0
+     }
+    ],
+    "(200) violations": [
+     [],
+     [],
+     []
+    ],
+    "equality cases": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R70",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "114",
+  "where": "section 36, eqs (201),(202)",
+  "statement_as_written": "if M > N are SHCN, M is a multiple of N; consecutive SHCN differ by a prime factor: N = pi1 pi2 ... pin when x_n <= x < x_{n+1}, the x's being the values log p/log(1+1/r) in increasing order",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "first 40 SHCN rebuilt from rational x between critical values; ratios prime; all <= 10^18 are HCN",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r70",
+   "sequence": "P15-R70, P15-R70_d"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N_n = pi_1...pi_n equals the SHCN of a rational x strictly between x_n and x_{n+1} (n < 40); consecutive ratios prime; every N_n <= 10^18 is in the HCN list",
+   "detail": {
+    "bad": [],
+    "SHCN <= 10^18": 23,
+    "not HCN": []
+   }
+  }
+ },
+ {
+  "id": "P15-R71",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "114",
+  "where": "section 37, eqs (203)-(205)",
+  "statement_as_written": "the number of SHCN not exceeding e^{theta(2^x)+theta((3/2)^x)+...} is pi(2^x) + pi((3/2)^x) + ...; the number of the primes pi1..pin equal to a given prime w is [(w^(1/x) - 1)^-1]",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "rational x grid, exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r71",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(204): number of SHCN up to x equals sum_r pi((1+1/r)^x); (205): multiplicity of a prime w among pi_1..pi_n is [(w^(1/x)-1)^-1]; rational grid x in [1,7]",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R72",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "114",
+  "where": "section 37",
+  "statement_as_written": "the greatest of pi1..pin is the largest prime not greater than 2^x and is asymptotically equivalent to the n-th prime",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "greatest pi versus n-th prime for n <= 50",
+  "reason_if_not_full": "asymptotic equivalence; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r72",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (asymptotic equivalence)",
+   "detail": [
+    {
+     "n": 10,
+     "greatest pi": 13,
+     "n-th prime": 29
+    },
+    {
+     "n": 20,
+     "greatest pi": 29,
+     "n-th prime": 71
+    },
+    {
+     "n": 30,
+     "greatest pi": 59,
+     "n-th prime": 113
+    },
+    {
+     "n": 40,
+     "greatest pi": 89,
+     "n-th prime": 173
+    },
+    {
+     "n": 50,
+     "greatest pi": 127,
+     "n-th prime": 229
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R73",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "115",
+  "where": "section 37, table (pp. 115-117)",
+  "statement_as_written": "values of pi_n and x_n for the first 50 values of n, till x reaches very nearly 7: pi1=2 (x=1), pi2=3, pi3=2, pi4=5 (2.3219...), ..., pi46=7 (log 7/log(4/3) = 6.7641...), ..., pi49=17 (6.9875...), pi50=127 (6.9886...)",
+  "transcription_note": "transcribed the legible pi_n and x_n (see TABLE37 in the module); OCR-garbled digits listed separately (x10 '3,004', x13 '3-0693', x22 '5 1808', x37 '6,037', x50 '5-9886')",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "critical values sorted with certified ln brackets; pi_n and 4-place decimals compared",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r73",
+   "sequence": "P15-R73_pi, P15-R73_r"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "all 50 critical values x = log pi / log(1+1/r) <= 7 sorted with certified ln brackets (K=40); every legible pi_n and x_n of his table compared; his decimals followed by '...' are truncations",
+   "detail": {
+    "pi or x mismatches": [],
+    "printed x that is a rounding, not a truncation": [
+     [
+      46,
+      "6.7641",
+      "log 7/log(4/3)"
+     ]
+    ],
+    "x_50 < 7 < x_51": true,
+    "sequence pi_1..pi_50": [
+     2,
+     3,
+     2,
+     5,
+     2,
+     3,
+     7,
+     2,
+     11,
+     13,
+     2,
+     3,
+     5,
+     17,
+     19,
+     2,
+     23,
+     7,
+     29,
+     3,
+     31,
+     2,
+     37,
+     41,
+     43,
+     47,
+     5,
+     53,
+     59,
+     2,
+     11,
+     61,
+     3,
+     67,
+     71,
+     73,
+     79,
+     13,
+     83,
+     89,
+     2,
+     97,
+     101,
+     103,
+     107,
+     7,
+     109,
+     113,
+     17,
+     127
+    ],
+    "OCR-garbled decimals, true value matches the OCR string?": {
+     "22": false,
+     "13": false,
+     "10": false,
+     "37": false,
+     "50": false
+    }
+   }
+  }
+ },
+ {
+  "id": "P15-R74",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "117",
+  "where": "section 38, eqs (206)-(210)",
+  "statement_as_written": "log d(N) <= F(x) for all N and x; F has a unique minimum; d(N) <= D(N) with equality for SHCN: D(N) is the maximum order of d(N)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "its exact integer content at integer x is (198), checked in R69",
+  "reason_if_not_full": "F involves transcendental functions of x",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(exact core shared with P15-R69) (198) for x = 1..6 and (200) over every Hardy-Ramanujan M <= 10^18 (covers all N <= 10^18); equality at N = 2^2 3, 2^3 3^2 5 7, 2^5 3^3 5^2 7 11 13 (OCR exponents reconstructed)",
+   "detail": {
+    "(198)": [
+     {
+      "x": 1,
+      "S": 2,
+      "d(S)": 2,
+      "violations": 0
+     },
+     {
+      "x": 2,
+      "S": 12,
+      "d(S)": 6,
+      "violations": 0
+     },
+     {
+      "x": 3,
+      "S": 2520,
+      "d(S)": 48,
+      "violations": 0
+     },
+     {
+      "x": 4,
+      "S": 21621600,
+      "d(S)": 576,
+      "violations": 0
+     },
+     {
+      "x": 5,
+      "S": 6064949221531200,
+      "d(S)": 40320,
+      "violations": 0
+     },
+     {
+      "x": 6,
+      "S": 780296143507862696557498656000,
+      "d(S)": 13271040,
+      "violations": 0
+     }
+    ],
+    "(200) violations": [
+     [],
+     [],
+     []
+    ],
+    "equality cases": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R75",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "118",
+  "where": "section 39, eqs (211)-(214)",
+  "statement_as_written": "assuming pi(x) = Li(x) + O(x e^{-a sqrt log x}): d(N) <= 2^{Li(log N) + O(...)}",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "conditional on the prime number theorem with error term",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R76",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "119",
+  "where": "sections 40-41, eqs (215)-(226)",
+  "statement_as_written": "on the Riemann hypothesis: pi(x) = Li(x) + (1/2)Li(sqrt x) - 2 sum Li(x^rho) + ...; sum 1/rho = 1 + (1/2)(gamma - log 4 pi) (225); sum 1/(rho(1-rho)) = 2 + gamma - log 4 pi (226)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "sums over the zeta zeros; no finite integer form",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R77",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "120",
+  "where": "section 41, eq (228)",
+  "statement_as_written": "log 4 pi - gamma = 1.954, 4 + gamma - log 4 pi = 2.046, approx.",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified brackets of gamma (H_n with the 1/(12n^2) bound), pi (Machin) and ln (atanh series)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r77",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified brackets: gamma via H_n - ln n - 1/(2n) (n=300) with the 1/(12n^2) bound, pi via Machin, ln via atanh series; printed 'approx.' values compared as rounded decimals (1.954 is not a truncation: the value is 1.95380...)",
+   "detail": {
+    "log 4pi - gamma in": [
+     "1953808e-6",
+     "1953810e-6"
+    ],
+    "printed": [
+     "1.954",
+     "2.046"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R78",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "121",
+  "where": "sections 42-43, eqs (229)-(236)",
+  "statement_as_written": "on the Riemann hypothesis: log D(N) = log 2 Li(log N) + log(3/2) Li((log N)^{log(3/2)/log 2}) + ... : the maximum order of d(N) (236)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "conditional on the Riemann hypothesis; Li-values are transcendental",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P15-R79",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "122",
+  "where": "section 44, eqs (237),(238)",
+  "statement_as_written": "the number of SHCN not exceeding N is Li(log N) + Li((log N)^{log(3/2)/log 2}) + ... - R(log N) + ...; N' = O(N log N) for consecutive SHCN",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact counts of SHCN below 10^3 .. 10^18",
+  "reason_if_not_full": "asymptotic; data only",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r79",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (asymptotic (238)): exact counts of SHCN",
+   "detail": [
+    {
+     "N up to": "10^3",
+     "number of SHCN": 6
+    },
+    {
+     "N up to": "10^6",
+     "number of SHCN": 10
+    },
+    {
+     "N up to": "10^9",
+     "number of SHCN": 14
+    },
+    {
+     "N up to": "10^12",
+     "number of SHCN": 17
+    },
+    {
+     "N up to": "10^15",
+     "number of SHCN": 20
+    },
+    {
+     "N up to": "10^18",
+     "number of SHCN": 23
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R80",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "122",
+  "where": "section 45, eqs (239),(240)",
+  "statement_as_written": "if S is SHCN and log mn = o(loglog S) then the next HCN after S is S + O(...)",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact consecutive-HCN ratios (R57)",
+  "reason_if_not_full": "asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(exact core shared with P15-R57) exact ratios H_{k+1}/H_k for all HCN <= 10^18 (<= 2 everywhere; the limit 1 is asymptotic)",
+   "detail": {
+    "last 6 ratios": [
+     "4/3",
+     "5/4",
+     "6/5",
+     "3/2",
+     "10/9",
+     "6/5"
+    ],
+    "ratios > 3/2 among the last 40": []
+   }
+  }
+ },
+ {
+  "id": "P15-R81",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "123",
+  "where": "section 45, eq (241)",
+  "statement_as_written": "d(N) <= (N/S)^{1/x} d(S) for all N except S and S' (consecutive SHCN); d(S) <= 2 d(S'); if N is HCN and S' < N < S then (1/2) d(S) < d(N) < d(S), d(S') < d(N) < 2 d(S')",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "consecutive SHCN <= 10^18 and every HCN between them",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r81",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "consecutive SHCN S' < S <= 10^18: d(S) <= 2 d(S'); every HCN N strictly between has d(S)/2 < d(N) < d(S) and d(S') < d(N) < 2 d(S')",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R82",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "123",
+  "where": "section 45",
+  "statement_as_written": "N = (2.3.5...p1)(2.3.5...p2), p1 the largest prime <= 2^x, p2 the largest prime <= (3/2)^x: d(N) attains the order (236) and N is not highly composite",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "non-HCN status checked for x = 2, 9/4, ..., while N <= 10^18",
+  "reason_if_not_full": "the order statement is asymptotic; small x give SHCN",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r82",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = (2.3.5...p1)(2.3.5...p2), p1 <= 2^x, p2 <= (3/2)^x, x = 2, 2.25, ..., for N <= 10^18: not HCN once x >= 4 (for small x the third factor is empty and N coincides with an SHCN)",
+   "detail": [
+    {
+     "x": "2",
+     "N": 12,
+     "HCN": true
+    },
+    {
+     "x": "9/4",
+     "N": 12,
+     "HCN": true
+    },
+    {
+     "x": "5/2",
+     "N": 60,
+     "HCN": true
+    },
+    {
+     "x": "11/4",
+     "N": 180,
+     "HCN": true
+    },
+    {
+     "x": "3",
+     "N": 1260,
+     "HCN": true
+    },
+    {
+     "x": "13/4",
+     "N": 1260,
+     "HCN": true
+    },
+    {
+     "x": "7/2",
+     "N": 13860,
+     "HCN": false
+    },
+    {
+     "x": "15/4",
+     "N": 180180,
+     "HCN": false
+    },
+    {
+     "x": "4",
+     "N": 900900,
+     "HCN": false
+    },
+    {
+     "x": "17/4",
+     "N": 290990700,
+     "HCN": false
+    },
+    {
+     "x": "9/2",
+     "N": 290990700,
+     "HCN": false
+    },
+    {
+     "x": "19/4",
+     "N": 6692786100,
+     "HCN": false
+    },
+    {
+     "x": "5",
+     "N": 42117702927300,
+     "HCN": false
+    },
+    {
+     "x": "21/4",
+     "N": 1558355008310100,
+     "HCN": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R83",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "123",
+  "where": "section 46, eqs (242)-(244')",
+  "statement_as_written": "for N of the form e^{c1 theta(x1) + c2 theta(x2) + ...}: d(N) = (1+c1)^{pi(x1)-pi(x2)} (1+c1+c2)^{pi(x2)-pi(x3)} ...; superior numbers of the class and their form",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "(242') exact for 400 random instances",
+  "reason_if_not_full": "(243)-(244') maximisation statements asymptotic / transcendental",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r83",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(242'): d(N) for N = prod (2.3...x_i)^c_i, 400 random instances, exact",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R84",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "124",
+  "where": "section 47, eqs (245)-(248)",
+  "statement_as_written": "N = 2.3.5...p: log N = theta(p), d(N) = 2^pi(p); if d(N) is a power of 2 the indices are 1, 3, 7, 15, 31, ...; then N = e^{theta(x) + 2 theta(x^(1/2)) + 4 theta(x^(1/4)) + ...}, d(N) = 2^{pi(x)+pi(x^(1/2))+...}",
+  "transcription_note": "(246) illegible; reconstructed with weights 2^k (forced by indices 2^k - 1), confirmed exactly",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "power-of-2 criterion for n <= 200000; (246)-(247) for integer x < 400",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r84",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d(N) a power of 2 iff every index is 2^k-1 (n <= 200000); (246)-(247) N = prod_k (2.3...x^(1/2^k)) has d(N) = 2^(sum pi(x^(1/2^k))) (integer x < 400)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R85",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "125",
+  "where": "section 47, eq (249)",
+  "statement_as_written": "the least number having 2^n divisors is 2.3.4.5.7.9.11.13.16.17.19.23.25.29 ... to n factors (primes, squares, fourth powers, ... in order of magnitude)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exhaustive least-number search for n <= 16",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r85",
+   "sequence": "P15-R85, P15-R85_fd"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "least number with 2^n divisors by exhaustive search equals the product of the first n of 2,3,4,5,7,9,11,13,16,17,... (primes, squares, fourth powers, ...), n <= 16",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R86",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "125",
+  "where": "section 48, eqs (250)-(253)",
+  "statement_as_written": "maximum order of d(N) when the indices are never less than n; 'If n >= 3 it is easy to verify that ...' and (252) reduces to (253)",
+  "transcription_note": "the 'easy verification' is illegible; reconstructed as n log((n+2)/(n+1))/log(n+1) < 1/2 (the second term's exponent below the RH error 1/2); confirmed: it holds exactly for n >= 3 and fails for n = 1, 2",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "(n+2)^(2n) < (n+1)^(2n+1) for 3 <= n <= 3000 exactly",
+  "reason_if_not_full": "(252),(253) themselves are RH-conditional asymptotics",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r86",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "reconstructed easy verification behind 'if n >= 3' in (252)->(253): n log((n+2)/(n+1)) / log(n+1) < 1/2, i.e. (n+2)^(2n) < (n+1)^(2n+1), exact for n <= 3000",
+   "detail": {
+    "fails for n": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ {
+  "id": "P15-R87",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "126",
+  "where": "section 49, eqs (254)-(256)",
+  "statement_as_written": "maximum order of d(N) when N is a perfect n-th power",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the exact core d(M^n) = prod(1 + n a_p)",
+  "reason_if_not_full": "asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r87",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact core d(M^n) = prod (1 + n a_p) behind (254)-(255), 300 random cases",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R88",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "126",
+  "where": "section 50, eqs (257)-(259)",
+  "statement_as_written": "l(N) = 2^[log N/log 2] 3^[log N/log 3] ... p^[log N/log p]; l(N) = e^{theta(N) + theta(N^(1/2)) + ...}; d{l(N)} = 2^pi(N) (3/2)^pi(N^(1/2)) (4/3)^pi(N^(1/3)) ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "N <= 1500 exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r88",
+   "sequence": "P15-R88, P15-R88_d"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N <= 1500: lcm(1..N) = prod p^[log N/log p] = prod_k (2.3...N^(1/k)), d(lcm) = prod ((k+1)/k)^pi(N^(1/k))",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R89",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "126",
+  "where": "section 50, eqs (260)-(262)",
+  "statement_as_written": "if N = l(M): d(N) = 2^{Li(log N) + ...}; l(N) = e^{N + O(...)}; d{l(N)} = 2^{Li(N) + O(...)}",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "d(l(N)) computed exactly (R88)",
+  "reason_if_not_full": "asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(exact core shared with P15-R88) N <= 1500: lcm(1..N) = prod p^[log N/log p] = prod_k (2.3...N^(1/k)), d(lcm) = prod ((k+1)/k)^pi(N^(1/k))",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R90",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "127",
+  "where": "section 51, eqs (263)-(265)",
+  "statement_as_written": "N! = 2^a2 3^a3 ... p^ap; primes in (N/2, N] appear once, in (N/3, N/2] twice, ..., up to those in (N/[sqrt N], N/([sqrt N]-1)] appearing [sqrt N]-1 times (strictly speaking only when N >= 4); d(N!) accordingly",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Legendre indices and the block structure for 4 <= N <= 1500",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r90",
+   "sequence": "P15-R90"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "4 <= N <= 1500: Legendre indices; primes in (N/(k+1), N/k] appear exactly k times for k <= [sqrt N]-1; d(N!) split as in (264)-(265)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R91",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "127",
+  "where": "section 51, eqs (266),(267)",
+  "statement_as_written": "d(N!) = C^{Li(N) + O(N/(log N)^2)}, C = (1+1)^1 (1+1/2)^(1/2) (1+1/3)^(1/3) ...; for N = M!: d(N) = C^{log N/(loglog N)^2 + ...}",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "d(N!) exactly (sequence P15-R90)",
+  "reason_if_not_full": "asymptotic with transcendental C",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(exact core shared with P15-R90) 4 <= N <= 1500: Legendre indices; primes in (N/(k+1), N/k] appear exactly k times for k <= [sqrt N]-1; d(N!) split as in (264)-(265)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R92",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "128",
+  "where": "section 52, eq (268)",
+  "statement_as_written": "taking N = 2^(2-1) 3^(3-1) ... p^(p-1): dd(n) > ... for an infinity of n",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact: d(N) = 2.3.5...p and dd(N) = 2^pi(p)",
+  "reason_if_not_full": "the lower-bound order is asymptotic",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": "r92",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 2^1 3^2 5^4 ... p^(p-1): d(N) = 2.3.5...p and dd(N) = 2^pi(p), first 12 primes",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P15-R93",
+  "paper": "P15",
+  "paper_title": "Highly composite numbers",
+  "joint_with_hardy": false,
+  "page_1927": "128",
+  "where": "section 52, eq (269)",
+  "statement_as_written": "a further special N gives ddd(n) > (log n)^{c logloglog n} for an infinity of n",
+  "transcription_note": "OCR of the displayed formula is garbled; read from the surrounding text",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "construction illegible; asymptotic order statement",
+  "algorithm": {
+   "module": "algorithms/P15.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ }
+]

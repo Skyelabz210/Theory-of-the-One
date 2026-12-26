@@ -1,0 +1,2775 @@
+[
+ {
+  "id": "P20-R01",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "169",
+  "where": "section 1",
+  "statement_as_written": "there are only 55 sets of values of a, b, c, d for which all positive integers can be expressed as ax^2+by^2+cz^2+du^2",
+  "transcription_note": "His list in section 2 is the full set of d in the seven ranges (2.411)-(2.471); the OCR table is garbled but the ranges are legible.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000 for each of his 55 forms (bitsets) and exact representation counts to n=2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "55 forms, every n <= 50000",
+   "detail": "forms with an exception: [((1, 2, 5, 5), 15, 1)] (form, first exception, number of exceptions <= bound); all other 54 forms represent every n <= 50000"
+  }
+ },
+ {
+  "id": "P20-R02",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "169",
+  "where": "section 2, (2.1)-(2.2)",
+  "statement_as_written": "we may suppose a <= b <= c <= d; if a > 1 then 1 cannot be expressed, so a = 1",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "1 is not represented when a >= 2",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "values 2..8",
+   "detail": "(2.2): 1 is an exception; violations []"
+  }
+ },
+ {
+  "id": "P20-R03",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "169",
+  "where": "section 2, (2.3)",
+  "statement_as_written": "if b > 2, then 2 is an exception; so b <= 2",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "2 not represented by x^2 + b(y^2+z^2+u^2)-type forms with b >= 3",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "values 3..9",
+   "detail": "(2.3): 2 is an exception; violations []"
+  }
+ },
+ {
+  "id": "P20-R04",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "169",
+  "where": "section 2, (2.31)",
+  "statement_as_written": "x^2+y^2+cz^2+du^2: if c > 3, then 3 is an exception; so 1 <= c <= 3",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "3 not represented when c >= 4",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "values 4..11",
+   "detail": "(2.31): 3 is an exception; violations []"
+  }
+ },
+ {
+  "id": "P20-R05",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "169",
+  "where": "section 2, (2.32)",
+  "statement_as_written": "x^2+2y^2+cz^2+du^2: if c > 5, then 5 is an exception; so 2 <= c <= 5",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "5 not represented when c >= 6",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "values 6..13",
+   "detail": "(2.32): 5 is an exception; violations []"
+  }
+ },
+ {
+  "id": "P20-R06",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "169",
+  "where": "section 2, (2.41)-(2.411)",
+  "statement_as_written": "1x^2+1y^2+1z^2+du^2: if d > 7, 7 is an exception",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "7 is not represented for d = 8..66",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d = 8..66",
+   "detail": "(2.41)-(2.411): if d > 7 then 7 is an exception of (1, 1, 1) + d u^2: violations []"
+  }
+ },
+ {
+  "id": "P20-R07",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, (2.42)-(2.421)",
+  "statement_as_written": "1x^2+1y^2+2z^2+du^2: if d > 14, 14 is an exception",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "14 is not represented for d = 15..73",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d = 15..73",
+   "detail": "(2.42)-(2.421): if d > 14 then 14 is an exception of (1, 1, 2) + d u^2: violations []"
+  }
+ },
+ {
+  "id": "P20-R08",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, (2.43)-(2.431)",
+  "statement_as_written": "1x^2+1y^2+3z^2+du^2: if d > 6, 6 is an exception",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "6 is not represented for d = 7..65",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d = 7..65",
+   "detail": "(2.43)-(2.431): if d > 6 then 6 is an exception of (1, 1, 3) + d u^2: violations []"
+  }
+ },
+ {
+  "id": "P20-R09",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, (2.44)-(2.441)",
+  "statement_as_written": "1x^2+2y^2+2z^2+du^2: if d > 7, 7 is an exception",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "7 is not represented for d = 8..66",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d = 8..66",
+   "detail": "(2.44)-(2.441): if d > 7 then 7 is an exception of (1, 2, 2) + d u^2: violations []"
+  }
+ },
+ {
+  "id": "P20-R10",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, (2.45)-(2.451)",
+  "statement_as_written": "1x^2+2y^2+3z^2+du^2: if d > 10, 10 is an exception",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "10 is not represented for d = 11..69",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d = 11..69",
+   "detail": "(2.45)-(2.451): if d > 10 then 10 is an exception of (1, 2, 3) + d u^2: violations []"
+  }
+ },
+ {
+  "id": "P20-R11",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, (2.46)-(2.461)",
+  "statement_as_written": "1x^2+2y^2+4z^2+du^2: if d > 14, 14 is an exception",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "14 is not represented for d = 15..73",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d = 15..73",
+   "detail": "(2.46)-(2.461): if d > 14 then 14 is an exception of (1, 2, 4) + d u^2: violations []"
+  }
+ },
+ {
+  "id": "P20-R12",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, (2.47)-(2.471)",
+  "statement_as_written": "1x^2+2y^2+5z^2+du^2: if d > 10, 10 is an exception",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "10 is not represented for d = 11..69",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "d = 11..69",
+   "detail": "(2.47)-(2.471): if d > 10 then 10 is an exception of (1, 2, 5) + d u^2: violations []"
+  }
+ },
+ {
+  "id": "P20-R13",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+1z^2+1u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R13",
+   "sequence": "P20-r1_1_1_1"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 8"
+  }
+ },
+ {
+  "id": "P20-R14",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+1z^2+2u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R14",
+   "sequence": "P20-r1_1_1_2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 6"
+  }
+ },
+ {
+  "id": "P20-R15",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+1z^2+3u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R15",
+   "sequence": "P20-r1_1_1_3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 6"
+  }
+ },
+ {
+  "id": "P20-R16",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+1z^2+4u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R16",
+   "sequence": "P20-r1_1_1_4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 6"
+  }
+ },
+ {
+  "id": "P20-R17",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+1z^2+5u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R17",
+   "sequence": "P20-r1_1_1_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 6"
+  }
+ },
+ {
+  "id": "P20-R18",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+1z^2+6u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R18",
+   "sequence": "P20-r1_1_1_6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 6"
+  }
+ },
+ {
+  "id": "P20-R19",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+1z^2+7u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R19",
+   "sequence": "P20-r1_1_1_7"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R20",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+2u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R20",
+   "sequence": "P20-r1_1_2_2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R21",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+3u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R21",
+   "sequence": "P20-r1_1_2_3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R22",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+4u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R22",
+   "sequence": "P20-r1_1_2_4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R23",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+5u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R23",
+   "sequence": "P20-r1_1_2_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R24",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+6u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R24",
+   "sequence": "P20-r1_1_2_6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R25",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+7u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R25",
+   "sequence": "P20-r1_1_2_7"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R26",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+8u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R26",
+   "sequence": "P20-r1_1_2_8"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R27",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+9u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R27",
+   "sequence": "P20-r1_1_2_9"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R28",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+10u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R28",
+   "sequence": "P20-r1_1_2_10"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R29",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+11u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R29",
+   "sequence": "P20-r1_1_2_11"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R30",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+12u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R30",
+   "sequence": "P20-r1_1_2_12"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R31",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+13u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R31",
+   "sequence": "P20-r1_1_2_13"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R32",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+2z^2+14u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R32",
+   "sequence": "P20-r1_1_2_14"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R33",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+3z^2+3u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R33",
+   "sequence": "P20-r1_1_3_3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 4"
+  }
+ },
+ {
+  "id": "P20-R34",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+3z^2+4u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R34",
+   "sequence": "P20-r1_1_3_4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R35",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+3z^2+5u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R35",
+   "sequence": "P20-r1_1_3_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R36",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+1y^2+3z^2+6u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R36",
+   "sequence": "P20-r1_1_3_6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R37",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+2z^2+2u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R37",
+   "sequence": "P20-r1_2_2_2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R38",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+2z^2+3u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R38",
+   "sequence": "P20-r1_2_2_3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R39",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+2z^2+4u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R39",
+   "sequence": "P20-r1_2_2_4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R40",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+2z^2+5u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R40",
+   "sequence": "P20-r1_2_2_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R41",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+2z^2+6u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R41",
+   "sequence": "P20-r1_2_2_6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R42",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+2z^2+7u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R42",
+   "sequence": "P20-r1_2_2_7"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R43",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+3u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R43",
+   "sequence": "P20-r1_2_3_3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R44",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+4u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R44",
+   "sequence": "P20-r1_2_3_4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R45",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+5u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R45",
+   "sequence": "P20-r1_2_3_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R46",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+6u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R46",
+   "sequence": "P20-r1_2_3_6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R47",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+7u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R47",
+   "sequence": "P20-r1_2_3_7"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R48",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+8u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R48",
+   "sequence": "P20-r1_2_3_8"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R49",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+9u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R49",
+   "sequence": "P20-r1_2_3_9"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R50",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+3z^2+10u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R50",
+   "sequence": "P20-r1_2_3_10"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R51",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+4u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R51",
+   "sequence": "P20-r1_2_4_4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R52",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+5u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R52",
+   "sequence": "P20-r1_2_4_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R53",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+6u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R53",
+   "sequence": "P20-r1_2_4_6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R54",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+7u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R54",
+   "sequence": "P20-r1_2_4_7"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R55",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+8u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R55",
+   "sequence": "P20-r1_2_4_8"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R56",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+9u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R56",
+   "sequence": "P20-r1_2_4_9"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R57",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+10u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R57",
+   "sequence": "P20-r1_2_4_10"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R58",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+11u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R58",
+   "sequence": "P20-r1_2_4_11"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R59",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+12u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R59",
+   "sequence": "P20-r1_2_4_12"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R60",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+13u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R60",
+   "sequence": "P20-r1_2_4_13"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R61",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+4z^2+14u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R61",
+   "sequence": "P20-r1_2_4_14"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R62",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+5z^2+5u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R62",
+   "sequence": "P20-r1_2_5_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "NOT universal: exceptions <= 50000: [15] (first exception 15); representation counts r(n) for n<=2000: min over n>=1 is 0"
+  }
+ },
+ {
+  "id": "P20-R63",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+5z^2+6u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R63",
+   "sequence": "P20-r1_2_5_6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R64",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+5z^2+7u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R64",
+   "sequence": "P20-r1_2_5_7"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R65",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+5z^2+8u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R65",
+   "sequence": "P20-r1_2_5_8"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R66",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+5z^2+9u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R66",
+   "sequence": "P20-r1_2_5_9"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R67",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "170",
+  "where": "section 2, list of 55 forms",
+  "statement_as_written": "all positive integers are expressible as 1x^2+2y^2+5z^2+10u^2",
+  "transcription_note": "Form read from the legible ranges (2.411)-(2.471); the OCR table itself is garbled.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact representability of every n <= 50000; exact counts r(n), n <= 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R67",
+   "sequence": "P20-r1_2_5_10"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 50000 (bitset), counts to n=2000",
+   "detail": "all 1..50000 represented; representation counts r(n) for n<=2000: min over n>=1 is 2"
+  }
+ },
+ {
+  "id": "P20-R68",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 2",
+  "statement_as_written": "of these 55 forms, the 12 forms 1,1,1,2; 1,1,2,2; 1,2,2,2; 1,1,1,4; 1,1,2,4; 1,2,2,4; 1,2,4,4; 1,1,2,8; 1,2,4,8; 1,1,3,3; 1,2,3,6; 1,2,5,10 have been already considered by Liouville and Pepin",
+  "transcription_note": "'1, 1, 2, S' read as 1,1,2,8.",
+  "kind": "table",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "membership in the list and universality to the bound",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R68",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n <= 50000",
+   "detail": "the 12 forms are among the 55: True; each represents every n <= bound: True"
+  }
+ },
+ {
+  "id": "P20-R69",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 3, (3.1)/(3.11)",
+  "statement_as_written": "the necessary and sufficient condition that a number cannot be expressed as 1x^2+1y^2+1z^2 is that it is of the form 4^l(8m+7)",
+  "transcription_note": "Cauchy's theorem, cited by him; (3.11) form 4^l(8m+7).",
+  "kind": "theorem",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000 compared with the arithmetic description",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R69",
+   "sequence": "P20-r1_1_1"
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(3.1)/(3.11) x^2-form (1, 1, 1): non-represented numbers == 4^l(8m+7): True; first non-represented [7, 15, 23, 28, 31, 39, 47, 55]; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R70",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 3, (3.2)/(3.21)",
+  "statement_as_written": "the necessary and sufficient condition that a number cannot be expressed as 1x^2+1y^2+2z^2 is that it is of the form 4^l(16m+14)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000 compared with the arithmetic description",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R70",
+   "sequence": "P20-r1_1_2"
+  },
+  "moduli_in_statement": [
+   4,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(3.2)/(3.21) x^2-form (1, 1, 2): non-represented numbers == 4^l(16m+14): True; first non-represented [14, 30, 46, 56, 62, 78, 94, 110]; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R71",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 3, (3.3)/(3.31)",
+  "statement_as_written": "the necessary and sufficient condition that a number cannot be expressed as 1x^2+1y^2+3z^2 is that it is of the form 9^l(9m+6)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000 compared with the arithmetic description",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R71",
+   "sequence": "P20-r1_1_3"
+  },
+  "moduli_in_statement": [
+   9
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(3.3)/(3.31) x^2-form (1, 1, 3): non-represented numbers == 9^l(9m+6): True; first non-represented [6, 15, 24, 33, 42, 51, 54, 60]; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R72",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 3, (3.4)/(3.41)",
+  "statement_as_written": "the necessary and sufficient condition that a number cannot be expressed as 1x^2+2y^2+2z^2 is that it is of the form 4^l(8m+7)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000 compared with the arithmetic description",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R72",
+   "sequence": "P20-r1_2_2"
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(3.4)/(3.41) x^2-form (1, 2, 2): non-represented numbers == 4^l(8m+7): True; first non-represented [7, 15, 23, 28, 31, 39, 47, 55]; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R73",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 3, (3.5)/(3.51)",
+  "statement_as_written": "the necessary and sufficient condition that a number cannot be expressed as 1x^2+2y^2+3z^2 is that it is of the form 4^l(16m+10)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000 compared with the arithmetic description",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R73",
+   "sequence": "P20-r1_2_3"
+  },
+  "moduli_in_statement": [
+   4,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(3.5)/(3.51) x^2-form (1, 2, 3): non-represented numbers == 4^l(16m+10): True; first non-represented [10, 26, 40, 42, 58, 74, 90, 104]; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R74",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 3, (3.6)/(3.61)",
+  "statement_as_written": "the necessary and sufficient condition that a number cannot be expressed as 1x^2+2y^2+4z^2 is that it is of the form 4^l(16m+14)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000 compared with the arithmetic description",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R74",
+   "sequence": "P20-r1_2_4"
+  },
+  "moduli_in_statement": [
+   4,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(3.6)/(3.61) x^2-form (1, 2, 4): non-represented numbers == 4^l(16m+14): True; first non-represented [14, 30, 46, 56, 62, 78, 94, 110]; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R75",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171",
+  "where": "section 3, (3.7)/(3.71)",
+  "statement_as_written": "the necessary and sufficient condition that a number cannot be expressed as 1x^2+2y^2+5z^2 is that it is of the form 25^l(25m+10) or 25^l(25m+15)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000 compared with the arithmetic description",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R75",
+   "sequence": "P20-r1_2_5"
+  },
+  "moduli_in_statement": [
+   25
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(3.7)/(3.71) x^2-form (1, 2, 5): non-represented numbers == 25^l(25m+10) or 25^l(25m+15): True; first non-represented [10, 15, 35, 40, 60, 65, 85, 90]; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R76",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "171-172",
+  "where": "section 3, footnote",
+  "statement_as_written": "the numbers which are not of the form x^2+2y^2+10z^2 are those of the four classes 25^l(8m+7), 25^l(25m+5), 25^l(25m+15), 25^l(25m+20); some of the first class belong also to the next three",
+  "transcription_note": "The third of his four classes is OCR '25*(26,1+16)' and is not resolved: the exact non-represented set is the union of the other three classes; the reading 25^l(25m+15) is refuted (40 is represented). He remarks that some numbers of the first class lie in the others, consistent with overlap.",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R76",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8,
+   25
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "x^2+2y^2+10z^2: non-represented set == 25^l(8m+7) u 25^l(25m+5) u 25^l(25m+20) (the three legible classes): True; his fourth class is illegible ('25^l(26m+16)'); read as 25^l(25m+15) it would wrongly add [40, 65, 90, 115, 140] (e.g. 40 = 10*2^2 is represented), so that reading is refuted and the three legible classes alone give the exact set"
+  }
+ },
+ {
+  "id": "P20-R77",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172",
+  "where": "section 3, footnote",
+  "statement_as_written": "the even numbers which are not of the form x^2+y^2+10z^2 are 4^l(16m+6), while the odd numbers that are not of that form, viz. 3, 7, 21, 31, 33, 43, 67, 79, 87, 133, 217, 219, 223, 263, 307, 391, ... do not seem to obey any simple law",
+  "transcription_note": "The OCR list has 263; the exact list has 253 at that place (263 is represented, 253 is not) - an OCR digit misreading.",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact even and odd exception sets <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R77",
+   "sequence": "P20-exceptions x^2+y^2+10z^2 (odd)"
+  },
+  "moduli_in_statement": [
+   4,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "even non-represented == 4^l(16m+6): True; odd non-represented <= 391: [3, 7, 21, 31, 33, 43, 67, 79, 87, 133, 217, 219, 223, 253, 307, 391]; the OCR list reads 263 where the exact list has 253 (263 = 10*3^2 + 173 = 10*9 + 13^2 + 2^2 is represented; 253 is not) - OCR misreading; further odd exceptions <= 20000: [679, 2719]"
+  }
+ },
+ {
+  "id": "P20-R78",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172",
+  "where": "section 3, footnote (further ternary forms)",
+  "statement_as_written": "the numbers not of the form 1x^2+1y^2+4z^2 are 4^l(8m+7) or 8m+3",
+  "transcription_note": "Listed after the footnote text; form/class pairing read from the OCR column order; confirmed.",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R78",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(1, 1, 4): non-represented == 4^l(8m+7) or 8m+3: True; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R79",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172",
+  "where": "section 3, footnote (further ternary forms)",
+  "statement_as_written": "the numbers not of the form 1x^2+1y^2+5z^2 are 4^l(8m+3)",
+  "transcription_note": "Listed after the footnote text; form/class pairing read from the OCR column order; confirmed.",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R79",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(1, 1, 5): non-represented == 4^l(8m+3): True; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R80",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172",
+  "where": "section 3, footnote (further ternary forms)",
+  "statement_as_written": "the numbers not of the form 1x^2+1y^2+6z^2 are 9^l(9m+3)",
+  "transcription_note": "Listed after the footnote text; form/class pairing read from the OCR column order; confirmed.",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R80",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   9
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(1, 1, 6): non-represented == 9^l(9m+3): True; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R81",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172",
+  "where": "section 3, footnote (further ternary forms)",
+  "statement_as_written": "the numbers not of the form 1x^2+1y^2+8z^2 are 4^l(16m+14), 16m+6 or 4m+3",
+  "transcription_note": "Listed after the footnote text; form/class pairing read from the OCR column order; confirmed.",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R81",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(1, 1, 8): non-represented == 4^l(16m+14), 16m+6 or 4m+3: True; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R82",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172",
+  "where": "section 3, footnote (further ternary forms)",
+  "statement_as_written": "the numbers not of the form 1x^2+2y^2+6z^2 are 4^l(8m+5)",
+  "transcription_note": "Listed after the footnote text; form/class pairing read from the OCR column order; confirmed.",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R82",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(1, 2, 6): non-represented == 4^l(8m+5): True; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R83",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172",
+  "where": "section 3, footnote (further ternary forms)",
+  "statement_as_written": "the numbers not of the form 1x^2+2y^2+8z^2 are 4^l(8m+7) or 8m+5",
+  "transcription_note": "Listed after the footnote text; form/class pairing read from the OCR column order; confirmed.",
+  "kind": "theorem",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact non-represented set <= 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R83",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "every n <= 20000",
+   "detail": "(1, 2, 8): non-represented == 4^l(8m+7) or 8m+5: True; extra []; absent []"
+  }
+ },
+ {
+  "id": "P20-R84",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "172-173",
+  "where": "section 4, (4.1)",
+  "statement_as_written": "any N can be expressed as x^2+y^2+z^2+du^2, 1 <= d <= 7: for N = 4^l(8m+7) take u = 2^l (d = 1, 2, 4, 5, 6); d = 3: u = 2^l if m = 0, else u = 2^(l+1); d = 7: u = 2^l if m = 0, 1, 2, else u = 2^(l+1)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text; confirmed by the exact check.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the explicit u leaves N - du^2 a sum of three squares, checked for every N = 4^l(8m+7) <= 200000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R84",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 4^l(8m+7) <= 200000, d = 1..7",
+   "detail": "section 4 constructions (u = 2^l, or 2^(l+1) for d=3 with m>=1 and d=7 with m>=3) leave N - d u^2 a sum of three squares; failures []"
+  }
+ },
+ {
+  "id": "P20-R85",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "173",
+  "where": "section 5, (5.1)",
+  "statement_as_written": "m(x^2+y^2+z^2) + nu^2 represents all integers with finitely many exceptions only if m is 1 or 2 (if m > 2 choose nu with nu^2 != nu (mod m) for all u; then m mu + nu is never represented)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "existence of the residue nu and the infinite exceptional progression, m = 3..12",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R85",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m = 3..12, n = 1..39, N <= 3000",
+   "detail": "(5.1) m > 2: a residue nu with n u^2 != nu (mod m) for all u exists, and every m mu + nu is an exception; failures []"
+  }
+ },
+ {
+  "id": "P20-R86",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "173",
+  "where": "section 5, (5.21)-(5.22)",
+  "statement_as_written": "x^2+y^2+z^2+nu^2 represents all integers save a finite number (in fact all from 4n onwards) when n is 1, 4, 9, 17, 25, 36, 68, 100 or of the forms 4k+2, 4k+3, 8k+5, 16k+12, 32k+20; for the remaining n there is an infinity of exceptions",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets for n = 1..160 up to N = 40000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R86",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 1..160, every N <= 40000",
+   "detail": "(5.21)-(5.22): x^2+y^2+z^2+n u^2 has only finitely many exceptions (all < 4n) exactly for n in {1,4,9,17,25,36,68,100} or n = 4k+2, 4k+3, 8k+5, 16k+12, 32k+20; for every other n exceptions >= 4n occur; failures []"
+  }
+ },
+ {
+  "id": "P20-R87",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "173-174",
+  "where": "section 6, (6.1)",
+  "statement_as_written": "n = 0 (mod 8): an infinity of exceptions (N = 8m+7)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every 8m+7 <= bound is an exception",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R87",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 8,16,...,160, N <= 40000",
+   "detail": "(6.1) n = 0 (mod 8): every 8m+7 is an exception (infinitely many); failures []"
+  }
+ },
+ {
+  "id": "P20-R88",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "174",
+  "where": "section 6, (6.2)",
+  "statement_as_written": "n = 2 (mod 4): the only exceptions are the numbers 4^l(8m+7) not exceeding n",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R88",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n in 2..158 (40 values), every N <= 40000",
+   "detail": "(6.2): exact exception set equals his description; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R89",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "174",
+  "where": "section 6, (6.3)",
+  "statement_as_written": "n = 5 (mod 8): the only exceptions are 4^l(8m+7) not exceeding n and 4(8m+7) lying between n and 4n",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R89",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n in 5..157 (20 values), every N <= 40000",
+   "detail": "(6.3): exact exception set equals his description; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R90",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "174-175",
+  "where": "section 6, (6.4)",
+  "statement_as_written": "n = 3 (mod 4): exceptions are 4^l(8m+7) less than n and n + 4^k(8v+7) between n and 4n, k = 1 if n = 8k+3 and k > 1 if n = 8k+7",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R90",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n in 3..159 (40 values), every N <= 40000",
+   "detail": "(6.4): exact exception set equals his description; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R91",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "175",
+  "where": "section 6, (6.5)(i)",
+  "statement_as_written": "n = 1 (mod 8), n >= 33: an infinity of exceptions (N = 7.4^l)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "7.4^l is an exception for every l with 7.4^l <= bound",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R91",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 33, 41, ..., 153, N <= 40000",
+   "detail": "(6.5)(i) n = 1 (mod 8), n >= 33: every 7.4^l is an exception (infinitely many); failures []"
+  }
+ },
+ {
+  "id": "P20-R92",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "175",
+  "where": "section 6, (6.5)(ii)",
+  "statement_as_written": "n = 1, 9, 17, 25: the only exceptions are 8m+7 not exceeding n (none for n=1; 7 for n=9; 7, 15 for n=17; 7, 15, 23 for n=25)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception lists",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R92",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "N <= 40000",
+   "detail": "(6.5)(ii) exceptions: n=1: [], n=9: [7], n=17: [7, 15], n=25: [7, 15, 23] (his: none; 7; 7,15; 7,15,23)"
+  }
+ },
+ {
+  "id": "P20-R93",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "175",
+  "where": "section 6, (6.6)(i)",
+  "statement_as_written": "n = 4 (mod 32), n >= 132: an infinity of exceptions",
+  "transcription_note": "He gives only 'arguments similar to (6.5)'; the family 7.4^l is the analogue; confirmed.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the family 7.4^l (analogue of (6.5)(i)) is exceptional, N <= 200000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R93",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   32
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 132, 164, ..., 388, N <= 200000",
+   "detail": "(6.6)(i) n = 4 (mod 32), n >= 132: every 7.4^l is an exception (infinitely many); failures []"
+  }
+ },
+ {
+  "id": "P20-R94",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "175",
+  "where": "section 6, (6.6)(ii)",
+  "statement_as_written": "n = 4, 36, 68, 100: the only exceptions are 4^l(8m+7) not exceeding n",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception lists",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R94",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "N <= 40000",
+   "detail": "(6.6)(ii) n = 4, 36, 68, 100: exceptions exactly 4^l(8m+7) <= n: True"
+  }
+ },
+ {
+  "id": "P20-R95",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "176",
+  "where": "section 6, (6.7)",
+  "statement_as_written": "n = 20 (mod 32): exceptions are 4^l(8m+7) not exceeding n and 4^2(8m+7) between n and 4n",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R95",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8,
+   32
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n in 20..372 (12 values), every N <= 40000",
+   "detail": "(6.7): exact exception set equals his description; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R96",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "176",
+  "where": "section 6, (6.8)",
+  "statement_as_written": "n = 12 (mod 16): exceptions are 4^l(8m+7) less than n and n + 4^k(8v+7) between n and 4n, k = 2 if n = 4(8k+3), k > 2 if n = 4(8k+7)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R96",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n in 12..396 (25 values), every N <= 40000",
+   "detail": "(6.8): exact exception set equals his description; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R97",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "176",
+  "where": "section 7, (7.1)",
+  "statement_as_written": "2(x^2+y^2+z^2) + nu^2: n must be odd (otherwise odd numbers are not represented)",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "no odd N represented for even n",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R97",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "even n < 60, N <= 2000",
+   "detail": "(7.1) n must be odd: for even n no odd N is represented by 2(x^2+y^2+z^2)+n u^2; failures []"
+  }
+ },
+ {
+  "id": "P20-R98",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "176",
+  "where": "section 7, (7.1)",
+  "statement_as_written": "for odd n all integers save a finite number are represented by 2(x^2+y^2+z^2)+nu^2",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "largest exception < 25n for odd n < 120",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R98",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd n < 120, N <= 30n+500",
+   "detail": "(7.1) only finitely many exceptions, all < 25n; failures []"
+  }
+ },
+ {
+  "id": "P20-R99",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "176",
+  "where": "section 7, (i)-(iv)",
+  "statement_as_written": "the exceptions are (i) odd numbers less than n, (ii) 4^l(16m+14) less than 4n, (iii) n + 4^l(16m+14) between n and 9n, (iv) cn + 4^k(16v+14) between 9n and 25n, c = 1 if n = 1 (mod 4), c = 9 if n = 3 (mod 4), k = 2 if n^2 = 9 (mod 16), k > 2 if n^2 = 1 (mod 16)",
+  "transcription_note": "The OCR of the k-condition in (iv) reads 'k = 2 if n = 1 (mod 16), k > 2 if n = 9 (mod 16)' (garbled). Sections (8.1)-(8.3) give k > 2 for n = 1, 7 (mod 8) and k = 2 for n = 3, 5 (mod 8), i.e. the condition is on n^2 (mod 16); the exact check confirms the n^2 reading.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets for odd n < 160",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R99",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "odd n in 1..159 (80 values), every N <= 25n+200",
+   "detail": "(7.1)(i)-(iv): exact exception set equals (i)-(iv) [reading of (iv): kappa = 2 iff n^2 = 9 mod 16]; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R100",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "177",
+  "where": "section 8, (8.1)",
+  "statement_as_written": "n = 1 (mod 8): the only numbers greater than 9n not represented are n + 4^l(8v+7)... i.e. n + 4^k(16v+14), k > 2, between 9n and 25n",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R100",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "odd n in 1..193 (25 values), every N <= 25n+200",
+   "detail": "(8.1): exact exception set equals (i)-(iv) [reading of (iv): kappa = 2 iff n^2 = 9 mod 16]; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R101",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "177-178",
+  "where": "section 8, (8.2)",
+  "statement_as_written": "n = 5 (mod 8): the only numbers greater than 9n not represented are n + 4^2(16v+14) between 9n and 25n",
+  "transcription_note": "'n + 4 3 (16/r + 14)' read as n + 4^2(16m+14); confirmed.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R101",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "odd n in 5..197 (25 values), every N <= 25n+200",
+   "detail": "(8.2): exact exception set equals (i)-(iv) [reading of (iv): kappa = 2 iff n^2 = 9 mod 16]; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R102",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "178",
+  "where": "section 8, (8.3)",
+  "statement_as_written": "n = 3 (mod 4): the only numbers greater than 9n not represented are 9n + 4^k(16v+14) between 9n and 25n, k = 2 if n = 8k+3, k > 2 if n = 8k+7",
+  "transcription_note": "",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact exception sets",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R102",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4,
+   8,
+   16
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "odd n in 3..199 (50 values), every N <= 25n+200",
+   "detail": "(8.3): exact exception set equals (i)-(iv) [reading of (iv): kappa = 2 iff n^2 = 9 mod 16]; mismatches (n, extra, missing): []"
+  }
+ },
+ {
+  "id": "P20-R103",
+  "paper": "P20",
+  "paper_title": "On the expression of a number in the form ax^2+by^2+cz^2+du^2",
+  "joint_with_hardy": false,
+  "page_1927": "176",
+  "where": "section 7, reading check",
+  "statement_as_written": "(iv) taken literally as printed in the OCR ('k = 2 if n = 1 (mod 16), k > 2 if n = 9 (mod 16)')",
+  "transcription_note": "Diagnostic entry: shows the literal OCR reading of the k-condition does not match, while the n^2 (mod 16) reading (previous entries) does.",
+  "kind": "theorem",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the same exact exception sets compared with the literal OCR reading",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P20.py",
+   "check": "P20-R103",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   16
+  ],
+  "check_result": {
+   "holds": false,
+   "tested": "odd n in 1..159 (80 values), every N <= 25n+200",
+   "detail": "(iv) literal OCR reading: exact exception set equals (i)-(iv) [reading of (iv): literal OCR 'n = 1 / 9 (mod 16)']; mismatches (n, extra, missing): [(13, [237], []), (17, [], [241]), (19, [395], []), (21, [245, 501], [])]"
+  }
+ }
+]

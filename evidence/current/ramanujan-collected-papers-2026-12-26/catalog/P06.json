@@ -1,0 +1,1800 @@
+[
+ {
+  "id": "P06-R01",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "23",
+  "where": "section 1, eqs (1),(2)",
+  "statement_as_written": "(1+e^{-pi sqrt n})(1+e^{-3pi sqrt n})(1+e^{-5pi sqrt n})... = 2^{1/4} e^{-pi sqrt n/24} G_n ; (1-e^{-pi sqrt n})(1-e^{-3pi sqrt n})... = 2^{1/4} e^{-pi sqrt n/24} g_n",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "the integer q-series prod(1+q^(2k-1)) and prod(1-q^(2k-1)) whose values at q=e^{-pi sqrt n} define G_n, g_n; coefficients checked against brute-force partition counts (distinct odd parts)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R01",
+   "sequence": "P06-R01 (and P06-R01-minus)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q^0..q^79",
+   "detail": "coefficients of prod(1+q^(2k-1)) equal brute-force counts of partitions into distinct odd parts"
+  }
+ },
+ {
+  "id": "P06-R02",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "23",
+  "where": "section 1, eqs (3),(4)",
+  "statement_as_written": "(1+q)(1+q^3)(1+q^5)... = 2^{1/6} q^{1/24} (kk')^{-1/12} ; (1-q)(1-q^3)(1-q^5)... = 2^{1/6} q^{1/24} k^{-1/12} k'^{1/6}",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "24th powers as integer q-series: chi(q)^24 k^2 k'^2 = 16q and chi(-q)^24 k^2 = 16 q k'^4 with k^2 = 16q prod((1+q^2n)/(1+q^(2n-1)))^8, k'^2 = prod((1-q^(2n-1))/(1+q^(2n-1)))^8; Jacobi k^2+k'^2=1 also checked",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to q^159",
+   "detail": "Jacobi k^2+k'^2=1: True; (3)^24 chi(q)^24 (kk')^2=16q: True; (4)^24 chi(-q)^24 k^2=16q k'^4: True"
+  }
+ },
+ {
+  "id": "P06-R03",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "23",
+  "where": "section 1, eqs (5),(7)",
+  "statement_as_written": "g_{4n} = 2^{1/4} g_n G_n ; (g_n G_n)^8 (G_n^8 - g_n^8) = 1/4",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "(5) <=> chi(q)chi(-q) = chi(-q^2); (7) <=> (chi(q)chi(-q))^8 (chi(q)^8 - chi(-q)^8) = 16 q, as exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to q^159",
+   "detail": "(5): True ; (7): True"
+  }
+ },
+ {
+  "id": "P06-R04",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "23",
+  "where": "section 1, eq (6)",
+  "statement_as_written": "G_n = G_{1/n} ; 1/g_n = g_{4/n}",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosures (Machin pi, Taylor exp with remainder, product tails bounded) of 64 G^24 = q^-1 chi(q)^24 at n and 1/n; and (g_n g_{4/n})^24 = 1",
+  "reason_if_not_full": "a modular transformation (q -> e^{-pi/sqrt n}) is not a coefficient identity; checked by certified rational enclosures to ~67 digits at sample n, not proved",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures, n in {3,5,7} and {2,6,10}",
+   "detail": "G_3 vs G_1/3: 68 digits; G_5 vs G_1/5: 67 digits; G_7 vs G_1/7: 67 digits; g_2 g_4/2: 71 digits; g_6 g_4/6: 71 digits; g_10 g_4/10: 70 digits"
+  }
+ },
+ {
+  "id": "P06-R05",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "23",
+  "where": "section 2, eq (8)",
+  "statement_as_written": "(u/v)^3 + (v/u)^3 = 2(u^2 v^2 - 1/(u^2 v^2)), where 2^{1/4} q^{1/24} u = (1+q)(1+q^3)(1+q^5)... and 2^{1/4} q^{5/24} v = (1+q^5)(1+q^15)(1+q^25)...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "cleared of fractional powers: q chi(q)^6 + chi(q^5)^6 - chi(q)^5 chi(q^5)^5 + 4 q chi(q) chi(q^5) = 0 as an exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to q^159",
+   "detail": "q chi(q)^6 + chi(q^5)^6 - chi(q)^5 chi(q^5)^5 + 4q chi(q)chi(q^5) == 0"
+  }
+ },
+ {
+  "id": "P06-R06",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "24",
+  "where": "section 2, (8) with q -> -q",
+  "statement_as_written": "by changing q to -q: (v/u)^3 - (u/v)^3 = 2(u^2v^2 + 1/(u^2v^2)), with 2^{1/4}q^{1/24}u = (1-q)(1-q^3)..., 2^{1/4}q^{5/24}v = (1-q^5)(1-q^15)...",
+  "transcription_note": "OCR of the transformed equation is lost; the form here is derived from (8) by q -> -q and confirmed by the exact q-series check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "-q chi(-q)^6 + chi(-q^5)^6 - chi(-q)^5chi(-q^5)^5 - 4q chi(-q)chi(-q^5) = 0 exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to q^159",
+   "detail": "-q chi(-q)^6 + chi(-q^5)^6 - chi(-q)^5chi(-q^5)^5 - 4q chi(-q)chi(-q^5) == 0, i.e. (v/u)^3-(u/v)^3 = 2(u^2v^2+1/(u^2v^2)) for u,v built on prod(1-q^(2k-1))"
+  }
+ },
+ {
+  "id": "P06-R07",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "24",
+  "where": "section 2",
+  "statement_as_written": "putting q = e^{-pi/sqrt5} in (8), u = G_{1/5}, v = G_5, u = v: hence G_5 = ((1+sqrt5)/2)^{1/4}",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "x = G_5^4 satisfies x^2 - x - 1 = 0 exactly in Q(sqrt5); plus certified agreement of 64 G_5^24 with 64((1+sqrt5)/2)^6",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q(sqrt5) + certified enclosure",
+   "detail": "x^2-x-1=0 exact: True; 64G_5^24 vs 64((1+sqrt5)/2)^6 agree to 68 digits"
+  }
+ },
+ {
+  "id": "P06-R08",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "24",
+  "where": "section 2",
+  "statement_as_written": "putting q = e^{-pi sqrt(2/5)}, u = g_{2/5}, v = g_10, u = 1/v: hence g_10 = sqrt((1+sqrt5)/2)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "v^6 - v^-6 = 4 with v^6 = ((1+sqrt5)/2)^3 = 2+sqrt5 exactly in Q(sqrt5); certified agreement with the product",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in Q(sqrt5) + certified enclosure",
+   "detail": "((1+sqrt5)/2)^3 = 2+sqrt5, (2+sqrt5)-(sqrt5-2)=4 exact: True; 64g_10^24 vs claim agree to 67 digits"
+  }
+ },
+ {
+  "id": "P06-R09",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "24",
+  "where": "section 3, eqs (10),(11)",
+  "statement_as_written": "pi sqrt n = 24 log(2^{1/4} G_n) = 24 log(2^{1/4} g_n) approximately, the error being nearly -e^{-pi sqrt n} (in the 24th-power scale); equivalently e^{pi sqrt n/24} = 2^{1/4}G_n = 2^{1/4}g_n",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact integer sequence m*[q^m] log chi(q) = sum_{d|m, d odd} (-1)^{m/d+1} d (leading term q); certified at n=37: error of pi = (24/sqrt37) log(2^{1/4}G_37) equals 24e^{-pi sqrt37}/sqrt37 to 6 digits",
+  "reason_if_not_full": "an approximation to a transcendental number; the integer core is the log-series and a certified error check",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R09",
+   "sequence": "P06-R09"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "series identity to q^38; certified at n=37",
+   "detail": "m*[q^m]log chi integer seq verified: True; n=37 error/(24 e^{-pi sqrt37}/sqrt37) in [0.999999,0.999999]"
+  }
+ },
+ {
+  "id": "P06-R10",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "25",
+  "where": "section 3, eq (12) and example n=18",
+  "statement_as_written": "the second of (10) gives e^{pi sqrt18/4} = 10 sqrt2 + 8 sqrt3; but using (12), (g^12 + g^-12) form, we get the simpler e^{pi sqrt18/4} = 2^2 . 7",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt18/4} = 27.99881...; both 10r2+8r3 = 27.99854 and 28 are within relative 10^-4; implied g_18^6 = 5+2 sqrt6 certified to 65 digits",
+  "reason_if_not_full": "approximations (no equality to test); checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures (claims are approximations; criterion relative error < 10^-4)",
+   "detail": "e^{pi sqrt18/4}=27.9988154414 ; |10r2+8r3 - it| < 10^-3 ; |28 - it| < 10^-2 ; g_18^6 = 5+2r6 agrees to 65 digits"
+  }
+ },
+ {
+  "id": "P06-R11",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "25-26",
+  "where": "section 5, eqs (13),(14)",
+  "statement_as_written": "64 g_n^24 = e^{pi sqrt n} - 24 + 276 e^{-pi sqrt n} - ...; if X = a g_n^-24 - b g_n^-48 + ... then e^{pi sqrt n} = (64a+24) - (4096b+276)e^{-pi sqrt n} + ... ; similarly with G_n: e^{pi sqrt n} = (64a-24) - (4096b+276)e^{-pi sqrt n} + ...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "integer q-series q^-1 chi(-q)^24 = q^-1 - 24 + 276q - 2048q^2 ... and q^-1 chi(q)^24 = q^-1 + 24 + 276q + ...; coefficient 4372 = 4096+276 of 64(g^24+g^-24)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R11",
+   "sequence": "P06-R11 (g) and P06-R11-G (G)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series",
+   "detail": "64g^24 = q^-1 - 24 + 276q - ..., 64G^24 = q^-1 + 24 + 276q + ..., 64(g^24+g^-24): coefficient of q = 4372"
+  }
+ },
+ {
+  "id": "P06-R12",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "26",
+  "where": "section 5",
+  "statement_as_written": "g_22^2 = 1+sqrt2; 64(g^24+g^-24) = e^{pi sqrt22} - 24 + 4372 e^{-pi sqrt22} + ... = 64{(1+sqrt2)^12+(1-sqrt2)^12}; hence e^{pi sqrt22} = 2508951.9982...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer 64((1+r2)^12+(1-r2)^12) = 2508928, + 24 = 2508952; certified enclosure puts e^{pi sqrt22} in [2508951.9982, 2508951.9983)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact integer + certified enclosure",
+   "detail": "64(g^24+g^-24) = 64((1+r2)^12+(1-r2)^12) = 2508928 ; plus 24 = 2508952 ; e^{pi r22} = 2508951.99825742 (= that integer - 4372 e^{-pi r22} + ...)"
+  }
+ },
+ {
+  "id": "P06-R13",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "26",
+  "where": "section 5",
+  "statement_as_written": "G_37^4 = 6+sqrt37 ... 64(G^24+G^-24) = 64{(6+sqrt37)^6+(6-sqrt37)^6}; hence e^{pi sqrt37} = 199148647.999978...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer 64((6+r37)^6+(6-r37)^6) = 199148672, - 24 = 199148648; certified e^{pi sqrt37} in [199148647.999978, ...979)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact integer + certified enclosure",
+   "detail": "64((6+r37)^6+(6-r37)^6) = 199148672 ; minus 24 = 199148648 ; e^{pi r37} = 199148647.999978046"
+  }
+ },
+ {
+  "id": "P06-R14",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "26",
+  "where": "section 5",
+  "statement_as_written": "similarly from g_58^2 = (5+sqrt29)/2 we obtain e^{pi sqrt58} = 24591257751.9999998...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer 64(((5+r29)/2)^12+((5-r29)/2)^12) = 24591257728, +24 = 24591257752; certified e^{pi sqrt58} in [24591257751.9999998, ...9999999)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R14",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact integer + certified enclosure",
+   "detail": "64(((5+r29)/2)^12+((5-r29)/2)^12) = 24591257728 ; plus 24 = 24591257752 ; e^{pi r58} = 24591257751.9999998222"
+  }
+ },
+ {
+  "id": "P06-R15",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "26-27",
+  "where": "section 6 (values equivalent to Weber's)",
+  "statement_as_written": "G_5^4 = (1+sqrt5)/2 (?), G_13^4 = (3+sqrt13)/2, g_190^2 = (2+sqrt5)(3+sqrt10), G_37^4 = 6+sqrt37, g_22^2 = 1+sqrt2, g_58^2 = (5+sqrt29)/2, ...",
+  "transcription_note": "Exponents (4 for G_5, G_13, G_37; 2 for g_22, g_58, g_190) reconstructed; g_190 index inferred from the Table II formula pi = (12/sqrt190) log{(2r2+r10)(3+r10)}; all confirmed numerically.",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of 64 G_n^24 (or 64 g_n^24) from the defining product vs the claimed algebraic number raised to the matching power: agreement to 44-68 digits",
+  "reason_if_not_full": "class-invariant equalities are checked to many certified digits, not proved algebraically; several other entries of the section 6 list are OCR-unreadable (see P06-R64)",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R15",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures of the defining products",
+   "detail": "G_5^4 = (1+r5)/2: 68 digits; G_13^4 = (3+r13)/2: 66 digits; G_37^4 = 6+r37: 63 digits; g_22^2 = 1+r2: 65 digits; g_58^2 = (5+r29)/2: 61 digits; g_190^2 = (2+r5)(3+r10): 44 digits"
+  }
+ },
+ {
+  "id": "P06-R16",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt18/8} = 2 sqrt7 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R16",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r18/8} = 2r7 : relative error < 10^-4 ; as pi = (8/sqrt18) log(value): |error| < 10^-4"
+  }
+ },
+ {
+  "id": "P06-R17",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt22/12} = 2 + sqrt2 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r22/12} = 2+r2 : relative error < 10^-6 ; as pi = (12/sqrt22) log(value): |error| < 10^-5"
+  }
+ },
+ {
+  "id": "P06-R18",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt30/4} = 20 sqrt3 + 16 sqrt6 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r30/4} = 20r3+16r6 : relative error < 10^-6 ; as pi = (4/sqrt30) log(value): |error| < 10^-6"
+  }
+ },
+ {
+  "id": "P06-R19",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt34/4} = 12(4 + sqrt17) (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R19",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r34/4} = 12(4+r17) : relative error < 10^-6 ; as pi = (4/sqrt34) log(value): |error| < 10^-6"
+  }
+ },
+ {
+  "id": "P06-R20",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt42/4} = 84 + 32 sqrt6 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r42/4} = 84+32r6 : relative error < 10^-7 ; as pi = (4/sqrt42) log(value): |error| < 10^-7"
+  }
+ },
+ {
+  "id": "P06-R21",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt46/2} = 144(147 + 104 sqrt2) (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R21",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r46/2} = 144(147+104r2) : relative error < 10^-7 ; as pi = (2/sqrt46) log(value): |error| < 10^-8"
+  }
+ },
+ {
+  "id": "P06-R22",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt58/12} = (5 + sqrt29)/sqrt2 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R22",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r58/12} = (5+r29)/r2 : relative error < 10^-10 ; as pi = (12/sqrt58) log(value): |error| < 10^-9"
+  }
+ },
+ {
+  "id": "P06-R23",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt70/4} = 60 sqrt35 + 96 sqrt14 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R23",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r70/4} = 60r35+96r14 : relative error < 10^-10 ; as pi = (4/sqrt70) log(value): |error| < 10^-10"
+  }
+ },
+ {
+  "id": "P06-R24",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt78/4} = 300 sqrt3 + 208 sqrt6 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R24",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r78/4} = 300r3+208r6 : relative error < 10^-10 ; as pi = (4/sqrt78) log(value): |error| < 10^-10"
+  }
+ },
+ {
+  "id": "P06-R25",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt102/4} = 800 sqrt3 + 196 sqrt51 (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check. OCR reads '190 sqrt51'; only 196 sqrt51 fits (190 gives no integer n).",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R25",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r102/4} = 800r3+196r51 : relative error < 10^-12 ; as pi = (4/sqrt102) log(value): |error| < 10^-12"
+  }
+ },
+ {
+  "id": "P06-R26",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt130/4} = 12(323 + 40 sqrt65) (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R26",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r130/4} = 12(323+40r65) : relative error < 10^-14 ; as pi = (4/sqrt130) log(value): |error| < 10^-14"
+  }
+ },
+ {
+  "id": "P06-R27",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II",
+  "statement_as_written": "e^{pi sqrt190/12} = (2 sqrt2 + sqrt10)(3 + sqrt10) (approximately)",
+  "transcription_note": "Index n and divisor k are not legible in the OCR; recovered by solving n = (k log V/pi)^2 with certified arithmetic (n came out within 10^-4 of an integer) and confirmed by the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of e^{pi sqrt n/k} vs the surd (relative error bound) and the induced pi = (k/sqrt n) log(surd)",
+  "reason_if_not_full": "approximation to a transcendental; checked with certified rational bounds",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R27",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "e^{pi r190/12} = (2r2+r10)(3+r10) : relative error < 10^-18 ; as pi = (12/sqrt190) log(value): |error| < 10^-18"
+  }
+ },
+ {
+  "id": "P06-R28",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II (last formulae)",
+  "statement_as_written": "pi = (24/sqrt142) log{sqrt((10+11 sqrt2)/4) + sqrt((10+7 sqrt2)/4)} ; 'The last five formulae are correct to 15, 16, 18, 22, and 31 places of decimals respectively' (this one: 15)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check. Assignment of the claimed number of places to this formula made by matching the certified accuracy; the 16-place formula is not legible (P06-R65).",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified rational enclosure of the right side vs certified pi (Machin with remainder); |approx - pi| < 10^-places",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R28",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure of pi (Machin + remainder)",
+   "detail": "pi = (24/r142) log{sqrt((10+11r2)/4)+sqrt((10+7r2)/4)} : |approx-pi| < 10^-15 (digit-for-digit agreement 15 places); claimed 15 places"
+  }
+ },
+ {
+  "id": "P06-R29",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II (last formulae)",
+  "statement_as_written": "pi = (12/sqrt190) log{(2 sqrt2 + sqrt10)(3 + sqrt10)} ; 'The last five formulae are correct to 15, 16, 18, 22, and 31 places of decimals respectively' (this one: 18)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check. Assignment of the claimed number of places to this formula made by matching the certified accuracy; the 16-place formula is not legible (P06-R65).",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified rational enclosure of the right side vs certified pi (Machin with remainder); |approx - pi| < 10^-places",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R29",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure of pi (Machin + remainder)",
+   "detail": "pi = (12/r190) log{(2r2+r10)(3+r10)} : |approx-pi| < 10^-18 (digit-for-digit agreement 18 places); claimed 18 places"
+  }
+ },
+ {
+  "id": "P06-R30",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II (last formulae)",
+  "statement_as_written": "pi = (12/sqrt310) log[(1/4)(3+sqrt5)(2+sqrt2){(5+2sqrt10)+sqrt(61+20sqrt10)}] ; 'The last five formulae are correct to 15, 16, 18, 22, and 31 places of decimals respectively' (this one: 22)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check. Assignment of the claimed number of places to this formula made by matching the certified accuracy; the 16-place formula is not legible (P06-R65).",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified rational enclosure of the right side vs certified pi (Machin with remainder); |approx - pi| < 10^-places",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R30",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure of pi (Machin + remainder)",
+   "detail": "pi = (12/r310) log[(1/4)(3+r5)(2+r2){(5+2r10)+sqrt(61+20r10)}] : |approx-pi| < 10^-23 (digit-for-digit agreement 23 places); claimed 22 places"
+  }
+ },
+ {
+  "id": "P06-R31",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II (last formulae)",
+  "statement_as_written": "pi = (4/sqrt522) log[((5+sqrt29)/sqrt2)^3 (5 sqrt29 + 11 sqrt6) {sqrt((9+3sqrt6)/4) + sqrt((5+3sqrt6)/4)}^6] ; 'The last five formulae are correct to 15, 16, 18, 22, and 31 places of decimals respectively' (this one: 31)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check. Assignment of the claimed number of places to this formula made by matching the certified accuracy; the 16-place formula is not legible (P06-R65).",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified rational enclosure of the right side vs certified pi (Machin with remainder); |approx - pi| < 10^-places",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R31",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure of pi (Machin + remainder)",
+   "detail": "pi = (4/r522) log[((5+r29)/r2)^3 (5r29+11r6) {sqrt((9+3r6)/4)+sqrt((5+3r6)/4)}^6] : |approx-pi| < 10^-31 (digit-for-digit agreement 30 places); claimed 31 places"
+  }
+ },
+ {
+  "id": "P06-R32",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "33-34",
+  "where": "section 10, Table III",
+  "statement_as_written": "f(n) defined by n P(q^{2n}) - P(q^2) = (2K/pi)(2L/pi) f(n) with P(q) = 1 - 24 sum k q^k/(1-q^k): f(2) = k'+l, f(3) = 1+kl+k'l', f(5) = (3+kl+k'l') sqrt{(1+kl+k'l')/2}, f(7) = 3(1+kl+k'l'), f(11) = 2{2(1+kl+k'l') + sqrt(kl) + sqrt(k'l') - sqrt(kk'll')}, f(19) = 6{(1+kl+k'l') + sqrt(kl) + sqrt(k'l') - sqrt(kk'll')}",
+  "transcription_note": "The defining line and the constant factors are OCR-garbled; the definition and the factors 1, 3, 2, 6 were fixed by exact q-series fitting and then verified to q^119. f(15), f(17), f(23), f(31), f(35) see P06-R68.",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact integer theta-series identities (q = t^4): n P(q^2n) - P(q^2) against theta products for each listed n (f(5) checked in squared form)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R32",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series identities to q^119",
+   "detail": "f(2)=k'+l: True; f(3)=1+kl+k'l': True; f(5)=(3+kl+k'l')sqrt((1+kl+k'l')/2): True; f(7)=3(1+kl+k'l'): True; f(11)=2{2(1+kl+k'l')+sqrt(kl)+sqrt(k'l')-sqrt(kk'll')}: True; f(19)=6{(1+kl+k'l')+sqrt(kl)+sqrt(k'l')-sqrt(kk'll')}: True"
+  }
+ },
+ {
+  "id": "P06-R33",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "34",
+  "where": "section 11, (24) with n = 7",
+  "statement_as_written": "putting n = 7 in (24) we get (19/16) sqrt7 = 3.14180...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check. OCR '3.14180'; the value is 3.141829..., so the printed digits are read as 3.1418...",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified enclosure of the surd; printed decimal digits checked exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R33",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "n=7: (19/16) sqrt7 = 3.14182968188920... printed 3.1418... ; agrees with pi to 3 places"
+  }
+ },
+ {
+  "id": "P06-R34",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "34",
+  "where": "section 11, (24) with n = 9",
+  "statement_as_written": "putting n = 9 in (24) we get (7/3)(1 + sqrt3/5) = 3.14162...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified enclosure of the surd; printed decimal digits checked exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R34",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "n=9: (7/3)(1+sqrt3/5) = 3.14162371019880... printed 3.14162... ; agrees with pi to 3 places"
+  }
+ },
+ {
+  "id": "P06-R35",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "34",
+  "where": "section 11, (24) with n = 16",
+  "statement_as_written": "putting n = 16 in (24) we get (99/80)(7/(7 - 3 sqrt2)) = 3.14159274...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check. OCR '31413a374' read as 3.14159274",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified enclosure of the surd; printed decimal digits checked exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R35",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "n=16: (99/80)(7/(7-3sqrt2)) = 3.14159274039260... printed 3.14159274... ; agrees with pi to 6 places"
+  }
+ },
+ {
+  "id": "P06-R36",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "34-35",
+  "where": "section 11, (24) with n = 25",
+  "statement_as_written": "putting n = 25 in (24) we get (63/25)(17 + 15 sqrt5)/(7 + 15 sqrt5) = 3.14159265380...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check. the n=25 value stands on printed page 35, which is missing from the OCR; recorded from knowledge of the paper and confirmed by certified computation",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified enclosure of the surd; printed decimal digits checked exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R36",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure",
+   "detail": "n=25: (63/25)(17+15sqrt5)/(7+15sqrt5) = 3.14159265380568... printed 3.14159265380... ; agrees with pi to 9 places"
+  }
+ },
+ {
+  "id": "P06-R37",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "35 (missing from OCR)",
+  "where": "section 12, construction (1)",
+  "statement_as_written": "geometrical construction giving pi ~ 355/113",
+  "transcription_note": "Printed page 35 is absent from the OCR text; this entry records the construction from knowledge of the paper. Only the arithmetic core (355/113) is checked.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "355/113 vs certified pi: agrees to 6 places",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R37",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified pi",
+   "detail": "355/113 = 3.1415929203 agrees with pi to 6 places"
+  }
+ },
+ {
+  "id": "P06-R38",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36",
+  "where": "section 12, construction (2)",
+  "statement_as_written": "AB diameter, O centre; bisect arc ACB at C, trisect AO at T; join BC and cut off CM, MN equal to AT; join AM, AN, cut off AP = AM; PQ parallel to MN meets AM at Q; join OQ, TR parallel to OQ meets AQ at R; AS perpendicular to AO and equal to AR; join OS. Then the mean proportional between OS and OB will be very nearly equal to a sixth of the circumference, the error being less than a twelfth of an inch when the diameter is 8000 miles long.",
+  "transcription_note": "'equal to AT' in 'cut off CM and MN equal to AT' is cut off in the OCR; restored, and the reading AT = AO/3 is the one that reproduces (2143/22)^{1/4} (AT = 2AO/3 gives 3.427).",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "the construction carried out exactly (coordinates with certified square roots, r = 1, AT = AO/3): mean proportional = (pi*/3) r with pi* = (9^2+19^2/22)^{1/4} (71 digits); error for diameter 8000 miles = 8000*63360*(pi - pi*)/6 inch compared with 1/12",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R38",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "exact construction with certified square roots",
+   "detail": "construction gives pi ~ (9^2+19^2/22)^(1/4) (agreement 71 digits); error of the mean proportional for diameter 8000 miles = 0.085083 inch (claim: less than 1/12 = 0.083333 inch): False"
+  }
+ },
+ {
+  "id": "P06-R39",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (28)",
+  "statement_as_written": "4/pi = 1 + (7/4)(1/2)^3 + (13/4^2)(1.3/2.4)^3 + ... = sum (6k+1)((1/2)_k/k!)^3/4^k",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R39",
+   "sequence": "P06-series-F2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "4/pi = sum (6k+1) ((1/2)_k/k!)^3 / 4^k : (sum)*pi and constant agree to 72 digits; sum = 1.27323954473516268615"
+  }
+ },
+ {
+  "id": "P06-R40",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (29)",
+  "statement_as_written": "16/pi = 5 + (47/64)(1/2)^3 + (89/64^2)(1.3/2.4)^3 + (131/64^3)(1.3.5/2.4.6)^3 + ...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R40",
+   "sequence": "P06-series-F2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "16/pi = sum (42k+5) ((1/2)_k/k!)^3 / 64^k : (sum)*pi and constant agree to 72 digits; sum = 5.09295817894065074460"
+  }
+ },
+ {
+  "id": "P06-R41",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (30)",
+  "statement_as_written": "32/pi = (5 sqrt5 - 1) + ((47 sqrt5 + 29)/64)(1/2)^3((sqrt5-1)/2)^8 + ((89 sqrt5 + 59)/64^2)(1.3/2.4)^3((sqrt5-1)/2)^16 + ... ; here 5sqrt5-1, 47sqrt5+29, 89sqrt5+59 are in arithmetical progression",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R41",
+   "sequence": "P06-series-F2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "32/pi = sum ((42r5+30)k + 5r5-1) ((1/2)_k/k!)^3 ((r5-1)/2)^(8k) / 64^k : (sum)*pi and constant agree to 70 digits; sum = 10.18591635788130148920"
+  }
+ },
+ {
+  "id": "P06-R42",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (31)",
+  "statement_as_written": "27/(4pi) = 2 + 17 (1/2)(1/3)(2/3)(2/27) + 32 (1.3/2.4)(1.4/3.6)(2.5/3.6)(2/27)^2 + ...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R42",
+   "sequence": "P06-series-F3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "27/(4pi) = sum (15k+2) (1/2)_k(1/3)_k(2/3)_k/k!^3 (2/27)^k : (sum)*pi and constant agree to 72 digits; sum = 2.14859173174058703287"
+  }
+ },
+ {
+  "id": "P06-R43",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (32)",
+  "statement_as_written": "15 sqrt3/(2pi) = 4 + 37 (1/2)(1/3)(2/3)(4/125) + 70 (1.3/2.4)(1.4/3.6)(2.5/3.6)(4/125)^2 + ...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R43",
+   "sequence": "P06-series-F3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "15r3/(2pi) = sum (33k+4) (1/2)_k(1/3)_k(2/3)_k/k!^3 (4/125)^k : (sum)*pi and constant agree to 71 digits; sum = 4.13496671566344037133"
+  }
+ },
+ {
+  "id": "P06-R44",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (33)",
+  "statement_as_written": "5 sqrt5/(2 pi sqrt3) = 1 + 12 (1/2)(1/6)(5/6)(4/125) + 23 (1.3/2.4)(1.7/6.12)(5.11/6.12)(4/125)^2 + ...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R44",
+   "sequence": "P06-series-F6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "5r5/(2pi r3) = sum (11k+1) (1/2)_k(1/6)_k(5/6)_k/k!^3 (4/125)^k : (sum)*pi and constant agree to 71 digits; sum = 1.02734074010249967594"
+  }
+ },
+ {
+  "id": "P06-R45",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (34)",
+  "statement_as_written": "85 sqrt85/(18 pi sqrt3) = 8 + 141 (1/2)(1/6)(5/6)(4/85)^3 + 274 (1.3/2.4)(1.7/6.12)(5.11/6.12)(4/85)^6 + ...",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R45",
+   "sequence": "P06-series-F6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "85r85/(18pi r3) = sum (133k+8) (1/2)_k(1/6)_k(5/6)_k/k!^3 (4/85)^(3k) : (sum)*pi and constant agree to 71 digits; sum = 8.00102050489200719177"
+  }
+ },
+ {
+  "id": "P06-R46",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "4/pi = 3/2 - 23/2^3 (1/2)(1/4)(3/4)... : sum (-1)^k (20k+3) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 2^(2k+1)",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R46",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "4/pi = sum (-1)^k (20k+3) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 2^(2k+1) : (sum)*pi and constant agree to 72 digits; sum = 1.27323954473516268615"
+  }
+ },
+ {
+  "id": "P06-R47",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "2 sqrt3/pi = 1 + 9/9 (1/2)(1/4)(3/4)... : sum (8k+1) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 9^k",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R47",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "2r3/pi = sum (8k+1) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 9^k : (sum)*pi and constant agree to 71 digits; sum = 1.10265779084358409902"
+  }
+ },
+ {
+  "id": "P06-R48",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "1/(2 pi sqrt2) = 1/9 + 11/9^3 (1/2)(1/4)(3/4) + ... : sum (10k+1) (...)/9^(2k+1)",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R48",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "1/(2pi r2) = sum (10k+1) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 9^(2k+1) : (sum)*pi and constant agree to 72 digits; sum = 0.11253953951963825869"
+  }
+ },
+ {
+  "id": "P06-R49",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "1/(3 pi sqrt3) = 3/49 + 43/49^3 (1/2)(1/4)(3/4) + 83/49^5 (...) + ... : sum (40k+3)(...)/49^(2k+1)",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R49",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "1/(3pi r3) = sum (40k+3) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 49^(2k+1) : (sum)*pi and constant agree to 73 digits; sum = 0.06125876615797689439"
+  }
+ },
+ {
+  "id": "P06-R50",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "2/(pi sqrt11) = 19/99 + 299/99^3 (1/2)(1/4)(3/4) + ... : sum (280k+19)(...)/99^(2k+1)",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R50",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "2/(pi r11) = sum (280k+19) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 99^(2k+1) : (sum)*pi and constant agree to 72 digits; sum = 0.19194808355133925871"
+  }
+ },
+ {
+  "id": "P06-R51",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "4/(pi sqrt3) normalisation: sum (-1)^k (28k+3)(...)/(3^k 4^(k+1))",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R51",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "4/(pi r3) = sum (-1)^k (28k+3) (1/2)_k(1/4)_k(3/4)_k/k!^3 / (3^k 4^(k+1)) : (sum)*pi and constant agree to 72 digits; sum = 0.73510519389572273268"
+  }
+ },
+ {
+  "id": "P06-R52",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "4/pi = 23/18 - 283/18^3 (1/2)(1/4)(3/4) + ... : sum (-1)^k (260k+23)(...)/18^(2k+1)",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R52",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "4/pi = sum (-1)^k (260k+23) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 18^(2k+1) : (sum)*pi and constant agree to 72 digits; sum = 1.27323954473516268615"
+  }
+ },
+ {
+  "id": "P06-R53",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "4/(pi sqrt5) = 41/72 - 685/(5.72^3)(1/2)(1/4)(3/4) + ... : sum (-1)^k (644k+41)(...)/(5^k 72^(2k+1))",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R53",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "4/(pi r5) = sum (-1)^k (644k+41) (1/2)_k(1/4)_k(3/4)_k/k!^3 / (5^k 72^(2k+1)) : (sum)*pi and constant agree to 72 digits; sum = 0.56941003473374164678"
+  }
+ },
+ {
+  "id": "P06-R54",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (35)-(43)",
+  "statement_as_written": "4/pi = 1123/882 - 22583/882^3 (1/2)(1.3/4.4)... + 44043/882^5 (...) - ... : sum (-1)^k (21460k+1123)(...)/882^(2k+1)",
+  "transcription_note": "This series' printed form and its equation number among (35)-(43) are not legible in the OCR (pages 37-38 are fragmentary; only the 1123/22583/44043 and 3/43/83 progressions are readable). The numerator progression and argument are reconstructed from knowledge of the paper; the constant on the left was not assumed but identified by certified computation (the simplest rational in the enclosure of (sum*pi)^2) and then confirmed to ~72 digits. The left-side normalisation shown is the one confirmed.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R54",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "4/pi = sum (-1)^k (21460k+1123) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 882^(2k+1) : (sum)*pi and constant agree to 72 digits; sum = 1.27323954473516268615"
+  }
+ },
+ {
+  "id": "P06-R55",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14, series (44)",
+  "statement_as_written": "2 sqrt2/9801 * sum: 1/(2 pi sqrt2) = 1103/99^2 + 27493/99^6 (1/2)(1.3/4.4) + 53883/99^10 (...) + ... = sum (26390k+1103)(1/2)_k(1/4)_k(3/4)_k/k!^3 / 99^(4k+2)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of the series (all coefficients exact Fractions; explicit geometric tail bound using 0 <= coefficient <= 1) times certified pi, compared with the algebraic constant: agreement to 70+ digits; the coefficient families are exact integer sequences (P06-R57)",
+  "reason_if_not_full": "a series for 1/pi is a transcendental identity; certified agreement to ~70 digits, not a proof",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R55",
+   "sequence": "P06-series-F4"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified: 70 (or 160 when |z|>1/10) terms + explicit tail bound; pi by Machin",
+   "detail": "1/(2pi r2) = sum (26390k+1103) (1/2)_k(1/4)_k(3/4)_k/k!^3 / 99^(4k+2) : (sum)*pi and constant agree to 72 digits; sum = 0.11253953951963825869"
+  }
+ },
+ {
+  "id": "P06-R56",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "38",
+  "where": "section 14, after (44)",
+  "statement_as_written": "The last series (44) is extremely rapidly convergent. Thus, taking only the first term, we see that 1/(2 pi sqrt2) ~ 1103/99^2, i.e. pi ~ 9801/(2206 sqrt2)",
+  "transcription_note": "The rest of this sentence is lost in the OCR; only the first-term approximation is checked (no claimed number of places is legible).",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified: 9801/(2206 sqrt2) = 3.1415927300... agrees with pi to 6 places, |error| < 10^-7",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R56",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified pi",
+   "detail": "9801/(2206 sqrt2) = 3.141592730013 ; agrees with pi to 6 places (|error| < 10^-7)"
+  }
+ },
+ {
+  "id": "P06-R57",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "36-38",
+  "where": "section 13-14 (coefficient families)",
+  "statement_as_written": "(1/2)_n^3/n!^3, (1/2)_n(1/3)_n(2/3)_n/n!^3, (1/2)_n(1/6)_n(5/6)_n/n!^3, (1/2)_n(1/4)_n(3/4)_n/n!^3 -- the term coefficients of the series (28)-(44) ('the theories of q_1, q_2, q_3')",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "integer sequences: 64^n((1/2)_n/n!)^3 = C(2n,n)^3, 108^n(...) = C(2n,n)(3n)!/n!^3, 256^n(...) = (4n)!/n!^4, 1728^n(...) = (6n)!/((3n)! n!^3), checked exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R57",
+   "sequence": "P06-series-F2/F3/F4/F6"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 60",
+   "detail": "hypergeometric coefficient families equal C(2n,n)^3/64^n, C(2n,n)(3n)!/(n!^3 108^n), (4n)!/(n!^4 256^n), (6n)!/((3n)! n!^3 1728^n)"
+  }
+ },
+ {
+  "id": "P06-R58",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "38",
+  "where": "section 15, eq (45)",
+  "statement_as_written": "p = 2 pi a {1 - (1/2)^2 k^2/1 - (1.3/2.4)^2 k^4/3 - (1.3.5/2.4.6)^2 k^6/5 - ...} (perimeter of an ellipse, semi-axes a, b, eccentricity k)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact rational power series in k^2 (b = a sqrt(1-k^2) expanded exactly) compared coefficient by coefficient with pi(a+b) sum C(1/2,n)^2 lambda^{2n}, lambda = (a-b)/(a+b)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R58",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact series in k^2 to k^28",
+   "detail": "(45) coefficients equal pi(a+b) sum C(1/2,n)^2 lambda^(2n) coefficient by coefficient"
+  }
+ },
+ {
+  "id": "P06-R59",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "39",
+  "where": "section 16, eq (49)",
+  "statement_as_written": "p = pi[3(a+b) - sqrt{(a+3b)(3a+b)} + e], where e is about a k^12/1048576 (obtained empirically)",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact series in y = lambda^2: true minus approximate = y^3/512 + ...; with lambda ~ k^2/4 and a+b ~ 2a the leading error is pi a k^12/1048576 exactly as stated",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R59",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact series",
+   "detail": "first differing term y^3 coefficient 1/512 ; leading error = pi a k^12 * 1/1048576 (claim: e ~ a k^12/1048576 inside pi[...])"
+  }
+ },
+ {
+  "id": "P06-R60",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "39",
+  "where": "section 16, eq (50)",
+  "statement_as_written": "p = pi{(a+b) + 3(a-b)^2/(10(a+b) + sqrt(a^2+14ab+b^2))} + e, where e is about 3 a k^20/68719476736",
+  "transcription_note": "OCR of this formula is garbled; reconstructed from the surrounding text and knowledge of the paper; reconstruction confirmed by the exact computation in the check.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact series: true minus approximate = (3/131072) y^5 + ...; leading error = 3 pi a k^20/2^36 (the paper's 'e' carries the pi factor in this form)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": "P06-R60",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact series",
+   "detail": "first differing term y^5 coefficient 3/131072 ; leading error = pi a k^20 * 3/68719476736 (claim: e ~ 3a k^20/68719476736)"
+  }
+ },
+ {
+  "id": "P06-R61",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "25",
+  "where": "section 4 (a)-(c)",
+  "statement_as_written": "the approximation by g_{4n} is preferable to that by G_n: (a) more accurate (error factor e^{-pi sqrt(4n)} vs e^{-pi sqrt n}, e.g. G_65 vs g_260); (b) g_4n is often simpler in form; (c) g_4n often involves quadratic surds only when G_n is a root of a cubic, quintic or septic",
+  "transcription_note": "OCR garbled",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "qualitative remarks; the specific example values are OCR-unreadable",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "qualitative remarks; the specific example values are OCR-unreadable"
+  }
+ },
+ {
+  "id": "P06-R62",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31-33",
+  "where": "sections 8-9, eqs (15)-(22)",
+  "statement_as_written": "1/pi expressed through R: (1-R) ... sqrt n /pi ~ ... with R expressible in radicals for rational n; error about 8 pi e^{-pi sqrt n}(pi sqrt n - 3)",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "the general formula and R are OCR-garbled and are analytic (no fixed exact core without the specific R values)",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "the general formula and R are OCR-garbled and are analytic (no fixed exact core without the specific R values)"
+  }
+ },
+ {
+  "id": "P06-R63",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "33",
+  "where": "section 9, eqs (23)-(24)",
+  "statement_as_written": "closer approximation using R' (from the Eisenstein series 1 + 240 sum k^3 q^k/(1-q^k)), error about 24 pi (10 pi sqrt n - 31)... e^{-3 pi sqrt n}",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "general analytic statement; OCR-garbled; specific outputs are checked in P06-R33..R36",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "general analytic statement; OCR-garbled; specific outputs are checked in P06-R33..R36"
+  }
+ },
+ {
+  "id": "P06-R64",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "27-30",
+  "where": "section 6, Table I (remaining entries)",
+  "statement_as_written": "about forty further closed forms for G_n, g_n (n up to several hundred), e.g. g_? = sqrt((3 sqrt3 + sqrt23)(78 sqrt2 + 23 sqrt29)...), G_? involving 6817 + 321 sqrt451, ...",
+  "transcription_note": "OCR garbled",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "OCR of Table I is too garbled to recover indices and exponents reliably; not reconstructed (each could be checked with the same certified class-invariant routine used in P06-R15 once transcribed from a clean scan)",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR of Table I is too garbled to recover indices and exponents reliably; not reconstructed (each could be checked with the same certified class-invariant routine used in P06-R15 once transcribed from a clean scan)"
+  }
+ },
+ {
+  "id": "P06-R65",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "31",
+  "where": "section 7, Table II (illegible entries)",
+  "statement_as_written": "one further Table II entry of the form '(1 + sqrt? + sqrt(2(...)))/...' and the formula among 'the last five' that is correct to 16 places",
+  "transcription_note": "OCR garbled",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible in the OCR",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "illegible in the OCR"
+  }
+ },
+ {
+  "id": "P06-R66",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "24",
+  "where": "section 2",
+  "statement_as_written": "'Similarly it can be shewn that ...' (further invariants from (8))",
+  "transcription_note": "OCR lost",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "the formulas are lost in the OCR",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "the formulas are lost in the OCR"
+  }
+ },
+ {
+  "id": "P06-R67",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "39",
+  "where": "section 15, eqs (46)-(48)",
+  "statement_as_written": "p = 4aE-type form (46); (47) the perimeter in terms of K and q-series after eliminating dK/dk; K expressible by Gamma functions for q = e^{-pi sqrt n}, e^{-pi sqrt n/2}, e^{-pi sqrt n/3}; example (48) with k = sin(...)",
+  "transcription_note": "OCR garbled",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic, OCR-garbled",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "analytic, OCR-garbled"
+  }
+ },
+ {
+  "id": "P06-R68",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "33-34",
+  "where": "section 10, Table III (remaining)",
+  "statement_as_written": "f(15), f(17), f(23), f(31), f(35) (with fractional powers such as (kk'll')^{1/4}, (4kk'll')^{1/6}); f(1) from k = k' = 1/sqrt2; sums for n = 9, 25, 49 and n = 21, 33, 57, 93 by combining entries",
+  "transcription_note": "OCR garbled",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "method of P06-R32 (exact theta-series identities)",
+  "reason_if_not_full": "the OCR forms are too garbled to pin down signs and powers; the same exact theta-series test used in P06-R32 applies once transcribed",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "the OCR forms are too garbled to pin down signs and powers; the same exact theta-series test used in P06-R32 applies once transcribed"
+  }
+ },
+ {
+  "id": "P06-R69",
+  "paper": "P06",
+  "paper_title": "Modular equations and approximations to pi",
+  "joint_with_hardy": false,
+  "page_1927": "37",
+  "where": "section 14",
+  "statement_as_written": "theories in which q is replaced by q_r = exp(-pi csc(pi/r) F_r(1-k^2)/F_r(k^2)), F_r(x) = 2F1(1/r, (r-1)/r; 1; x), r = 3, 4, 6",
+  "transcription_note": "OCR garbled",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "partial",
+  "exact_core": "hypergeometric coefficients as integer sequences (P06-R57)",
+  "reason_if_not_full": "analytic definitions; their coefficient families are checked in P06-R57",
+  "algorithm": {
+   "module": "algorithms/P06.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "analytic definitions; their coefficient families are checked in P06-R57"
+  }
+ }
+]

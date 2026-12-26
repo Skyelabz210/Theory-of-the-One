@@ -1,0 +1,14 @@
+[
+ {
+  "id": "P16-R05",
+  "holds": true,
+  "tested": "exact Bernoulli coefficients; certified exp sums (60 terms + tail bound)",
+  "detail": "coefficients 1/24, -1/1008, 1/6336, -1/17280 exact; sum_k k^{4m+1}/(e^{2pi k}-1) vs B_{4m+2}/(8m+4) (m=0: 1/24 - 1/(8pi), so the series in (20) carries the 1/(8pi) term): m=0: 64 digits; m=1: 64 digits; m=2: 64 digits; m=3: 64 digits; m=4: 64 digits"
+ },
+ {
+  "id": "P16-R06",
+  "holds": true,
+  "tested": "exact rationals m = 5..60",
+  "detail": "|c_{m+1}/c_m| increasing, reaching 147.827 at m = 59 (terms ~ (4m)!/((2m)!(2pi)^{4m}) n^{2m} -> divergence for all n != 0)"
+ }
+]

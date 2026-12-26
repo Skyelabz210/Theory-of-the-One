@@ -1,0 +1,1325 @@
+[
+ {
+  "id": "P30-R01",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "232-233",
+  "where": "(1.11)-(1.13), (1.51)-(1.53)",
+  "statement_as_written": "P = 1 - 24(x/(1-x) + 2x^2/(1-x^2) + 3x^3/(1-x^3) + ...), Q = 1 + 240(1^3x/(1-x) + 2^3x^2/(1-x^2) + ...), R = 1 - 504(1^5x/(1-x) + 2^5x^2/(1-x^2) + ...); Phi_{r,s}(x) = sum_m sum_n m^r n^s x^{mn} = sum n^r sigma_{s-r}(n) x^n; Phi_{0,s}(x) = 1^s x/(1-x) + 2^s x^2/(1-x^2) + ...; P = 1 - 24 Phi_{0,1}, Q = 1 + 240 Phi_{0,3}, R = 1 - 504 Phi_{0,5}",
+  "transcription_note": "(1.11)-(1.13) badly garbled on p. 232; restored from (1.53)",
+  "kind": "definition",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "double sum vs divisor sums vs Lambert series, exact through x^199",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^199",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P30-R02",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "232",
+  "where": "(1.2), (1.3)",
+  "statement_as_written": "f(x) = (1-x)(1-x^2)(1-x^3)...; then it is well known that f(x) = 1 - x - x^2 + x^5 + x^7 - ... = 1 + sum (-1)^n (x^{n(3n-1)/2} + x^{n(3n+1)/2})",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "pentagonal series vs the multiplied-out product, exact through x^2999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^2999",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P30-R03",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "232",
+  "where": "(1.4)",
+  "statement_as_written": "Q^3 - R^2 = 1728 x (f(x))^24",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r03",
+   "sequence": "P30-1.4 coeffs x f^24 (tau)"
+  },
+  "moduli_in_statement": [
+   1728
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P30-R04",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.61)",
+  "statement_as_written": "Q^2 = 1 + 480 Phi_{0,7}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "Q^2 = 1 + 480 Phi_{0,7}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R05",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.62)",
+  "statement_as_written": "QR = 1 - 264 Phi_{0,9}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "QR = 1 - 264 Phi_{0,9}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R06",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.63)",
+  "statement_as_written": "441Q^3 + 250R^2 = 691 + 65520 Phi_{0,11}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "441Q^3 + 250R^2 = 691 + 65520 Phi_{0,11}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R07",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.71)",
+  "statement_as_written": "Q - P^2 = 288 Phi_{1,2}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "Q - P^2 = 288 Phi_{1,2}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R08",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.72)",
+  "statement_as_written": "PQ - R = 720 Phi_{1,4}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "PQ - R = 720 Phi_{1,4}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R09",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.73)",
+  "statement_as_written": "Q^2 - PR = 1008 Phi_{1,6}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "Q^2 - PR = 1008 Phi_{1,6}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R10",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.74)",
+  "statement_as_written": "Q(PQ - R) = 720 Phi_{1,8}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "Q(PQ - R) = 720 Phi_{1,8}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R11",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.81)",
+  "statement_as_written": "3PQ - 2R - P^3 = 1728 Phi_{2,3}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "3PQ - 2R - P^3 = 1728 Phi_{2,3}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R12",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.82)",
+  "statement_as_written": "P^2Q - 2PR + Q^2 = 1728 Phi_{2,5}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "P^2Q - 2PR + Q^2 = 1728 Phi_{2,5}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R13",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.83)",
+  "statement_as_written": "2PQ^2 - P^2R - QR = 1728 Phi_{2,7}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "2PQ^2 - P^2R - QR = 1728 Phi_{2,7}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R14",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.91)",
+  "statement_as_written": "6P^2Q - 8PR + 3Q^2 - P^4 = 6912 Phi_{3,4}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "6P^2Q - 8PR + 3Q^2 - P^4 = 6912 Phi_{3,4}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R15",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.92)",
+  "statement_as_written": "P^3Q - 3P^2R + 3PQ^2 - QR = 3456 Phi_{3,6}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "P^3Q - 3P^2R + 3PQ^2 - QR = 3456 Phi_{3,6}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R16",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, (1.93)",
+  "statement_as_written": "15PQ^2 - 20P^2R + 10P^3Q - 4QR - P^5 = 20736 Phi_{4,5}(x)",
+  "transcription_note": "'In particular' list after the (bracketed) polynomial statement; footnote refers to No. 18 Tables I-III",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "P, Q, R, Phi_{r,s} as exact divisor-sum series; both sides compared coefficient by coefficient through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "fn",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "identity": "15PQ^2 - 20P^2R + 10P^3Q - 4QR - P^5 = 20736 Phi_{4,5}",
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P30-R17",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, polynomial statement before (1.61)",
+  "statement_as_written": "[it may be deduced from the theory of the elliptic modular functions, and has been shewn by the author in a direct and elementary manner, that,] when r + s is odd, and r < s, Phi_{r,s}(x) is expressible as a polynomial in P, Q, and R, in the form Phi_{r,s}(x) = sum K_{l,m,n} P^l Q^m R^n, where l - 1 <= Min(r, s), 2l + 4m + 6n = r + s + 1",
+  "transcription_note": "Hardy's bracketed insertion (editor's reconstruction inside the 1921 paper), quoted because the result belongs to Ramanujan's argument; 'l \u2014 1 & Min (r, s)' read as l - 1 <= min(r,s)",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "for every (r,s), r<s, r+s odd, r+s+1 <= 20: exact Fraction linear solve for the K's over the admissible monomials, then verification through x^159 (literal homogeneous form)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "all (r,s), r<s, r+s odd, r+s+1 <= 20; exact through x^159",
+   "detail": {
+    "per_pair": {
+     "(0,3)": false,
+     "(1,2)": true,
+     "(0,5)": false,
+     "(1,4)": true,
+     "(2,3)": true,
+     "(0,7)": false,
+     "(1,6)": true,
+     "(2,5)": true,
+     "(3,4)": true,
+     "(0,9)": false,
+     "(1,8)": true,
+     "(2,7)": true,
+     "(3,6)": true,
+     "(4,5)": true,
+     "(0,11)": false,
+     "(1,10)": true,
+     "(2,9)": true,
+     "(3,8)": true,
+     "(4,7)": true,
+     "(5,6)": true,
+     "(0,13)": false,
+     "(1,12)": true,
+     "(2,11)": true,
+     "(3,10)": true,
+     "(4,9)": true,
+     "(5,8)": true,
+     "(6,7)": true,
+     "(0,15)": false,
+     "(1,14)": true,
+     "(2,13)": true,
+     "(3,12)": true,
+     "(4,11)": true,
+     "(5,10)": true,
+     "(6,9)": true,
+     "(7,8)": true,
+     "(0,17)": false,
+     "(1,16)": true,
+     "(2,15)": true,
+     "(3,14)": true,
+     "(4,13)": true,
+     "(5,12)": true,
+     "(6,11)": true,
+     "(7,10)": true,
+     "(8,9)": true,
+     "(0,19)": false,
+     "(1,18)": true,
+     "(2,17)": true,
+     "(3,16)": true,
+     "(4,15)": true,
+     "(5,14)": true,
+     "(6,13)": true,
+     "(7,12)": true,
+     "(8,11)": true,
+     "(9,10)": true
+    },
+    "failing_pairs": [
+     "(0,3)",
+     "(0,5)",
+     "(0,7)",
+     "(0,9)",
+     "(0,11)",
+     "(0,13)",
+     "(0,15)",
+     "(0,17)",
+     "(0,19)"
+    ],
+    "diagnosis": "every failure has r = 0: Phi_{0,s} is not homogeneous (e.g. Phi_{0,3} = (Q-1)/240)"
+   }
+  }
+ },
+ {
+  "id": "P30-R18",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "section 1, polynomial statement (r = 0 with constant term)",
+  "statement_as_written": "(same statement, read for r = 0 the way the tables write it, e.g. Q = 1 + 240 Phi_{0,3}: a constant term admitted)",
+  "transcription_note": "Hardy's bracketed insertion (editor's reconstruction inside the 1921 paper), quoted because the result belongs to Ramanujan's argument",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "same exact solve with the monomial 1 added when r = 0",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r04b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all (r,s), r<s, r+s odd, r+s+1 <= 20; exact through x^159",
+   "detail": {
+    "per_pair": {
+     "(0,3)": true,
+     "(1,2)": true,
+     "(0,5)": true,
+     "(1,4)": true,
+     "(2,3)": true,
+     "(0,7)": true,
+     "(1,6)": true,
+     "(2,5)": true,
+     "(3,4)": true,
+     "(0,9)": true,
+     "(1,8)": true,
+     "(2,7)": true,
+     "(3,6)": true,
+     "(4,5)": true,
+     "(0,11)": true,
+     "(1,10)": true,
+     "(2,9)": true,
+     "(3,8)": true,
+     "(4,7)": true,
+     "(5,6)": true,
+     "(0,13)": true,
+     "(1,12)": true,
+     "(2,11)": true,
+     "(3,10)": true,
+     "(4,9)": true,
+     "(5,8)": true,
+     "(6,7)": true,
+     "(0,15)": true,
+     "(1,14)": true,
+     "(2,13)": true,
+     "(3,12)": true,
+     "(4,11)": true,
+     "(5,10)": true,
+     "(6,9)": true,
+     "(7,8)": true,
+     "(0,17)": true,
+     "(1,16)": true,
+     "(2,15)": true,
+     "(3,14)": true,
+     "(4,13)": true,
+     "(5,12)": true,
+     "(6,11)": true,
+     "(7,10)": true,
+     "(8,9)": true,
+     "(0,19)": true,
+     "(1,18)": true,
+     "(2,17)": true,
+     "(3,16)": true,
+     "(4,15)": true,
+     "(5,14)": true,
+     "(6,13)": true,
+     "(7,12)": true,
+     "(8,11)": true,
+     "(9,10)": true
+    }
+   }
+  }
+ },
+ {
+  "id": "P30-R19",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "233",
+  "where": "footnote to (1.61)-(1.93)",
+  "statement_as_written": "the last formula of Table I [No. 18]: 7709321041217 + 32640 Phi_{0,31}(x) = 764412173217 Q^8 + 5323905468000 Q^5 R^2 + 1621003400000 Q^2 R^4",
+  "transcription_note": "in Hardy's footnote, quoting Ramanujan's own Table I; OCR '764 412 173 -217(J 8' read as 764412173217 Q^8 (the constants then sum to 7709321041217 exactly)",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact through x^199",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^199",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P30-R20",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "234",
+  "where": "section 2 (before and including (2.1), (2.2))",
+  "statement_as_written": "We denote generally by J an integral power-series in x whose coefficients are integers. Q = 1 + 5J. Also n^5 - n = 0 (mod 5), and so R = P + 5J. Hence Q^3 - R^2 = Q(1+5J)^2 - (P+5J)^2 = Q - P^2 + 5J. (2.1) 1728x(f(x))^24 = 288 sum n sigma_1(n) x^n + 5J. Also (1-x)^25 = 1 - x^25 + 5J, (f(x))^25 = f(x^25) + 5J, (2.2) (f(x))^24 = f(x^25)/f(x) + 5J",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "each statement coefficientwise mod 5 through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r06",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   25
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficientwise mod 5 through x^499",
+   "detail": {
+    "Q=1": true,
+    "R=P": true,
+    "Q3-R2=Q-P2": true,
+    "2.1": true,
+    "(1-x)^25": true,
+    "f^25=f(x^25)": true,
+    "2.2": true
+   }
+  }
+ },
+ {
+  "id": "P30-R21",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "234",
+  "where": "(2.3)",
+  "statement_as_written": "1728x f(x^25)(1 + p(1)x + p(2)x^2 + ...) = 1728x f(x^25)/f(x) = 1728x(f(x))^24 + 5J = 288 sum n sigma_1(n) x^n + 5J. Multiplying by 2, rejecting multiples of 5, and replacing f(x^25) by its expansion: x(1 - x^25 - x^50 + x^125 + ...)(1 + p(1)x + p(2)x^2 + ...) = sum n sigma_1(n) x^n + 5J",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "mod 5 coefficientwise through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   25
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 5 through x^499",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P30-R22",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "234",
+  "where": "(2.4)",
+  "statement_as_written": "p(n-1) - p(n-26) - p(n-51) + p(n-126) + p(n-176) - p(n-301) - ... = n sigma_1(n) (mod 5), the numbers 1, 26, 51, ... being the numbers of the forms 25n(3n-1)/2 + 1, 25n(3n+1)/2 + 1, or, what is the same thing, of the forms (5n-1)(15n-2)/2, (5n+1)(15n+2)/2",
+  "transcription_note": "OCR '(fJ -1)' etc.; forms reconstructed and checked to coincide exactly",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "for 1 <= n < 4000 the signed sum of p over the offsets vs n sigma_1(n) mod 5; offset set compared with both printed forms",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r08",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   25
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n < 4000",
+   "detail": {
+    "first_offsets": [
+     [
+      1,
+      1
+     ],
+     [
+      26,
+      -1
+     ],
+     [
+      51,
+      -1
+     ],
+     [
+      126,
+      1
+     ],
+     [
+      176,
+      1
+     ],
+     [
+      301,
+      -1
+     ],
+     [
+      376,
+      -1
+     ]
+    ],
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P30-R23",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "234",
+  "where": "(2.5)",
+  "statement_as_written": "In particular it follows from (2.3) that p(5m - 1) = 0 (mod 5)",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "p(5m-1) mod 5, 5m-1 < 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "5m-1 < 20000",
+   "detail": {
+    "fail": null
+   }
+  }
+ },
+ {
+  "id": "P30-R24",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "235",
+  "where": "section 3, (3.1), (3.2)",
+  "statement_as_written": "R = 1 + 7J. Also n^7 - n = 0 (mod 7), so Q^2 = P + 7J. Hence (Q^3 - R^2)^2 = (PQ - 1 + 7J)^2 = P^2Q^2 - 2PQ + 1 + 7J = P^3 - 2PQ + R + 7J. But, from (1.72) and (1.81), P^3 - 2PQ + R = 144 sum (5n sigma_3(n) - 12n^2 sigma_1(n)) x^n = sum (n^2 sigma_1(n) - n sigma_3(n)) x^n + 7J. (3.1) (Q^3 - R^2)^2 = sum (n^2 sigma_1(n) - n sigma_3(n)) x^n + 7J. (3.2) (f(x))^48 = f(x^49)/f(x) + 7J",
+  "transcription_note": "'144 S (on cr 3 (n) -12\u00bbV, (b))' read as 144 sum (5n sigma_3 - 12 n^2 sigma_1); confirmed as an EXACT identity",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "each statement mod 7 through x^499 (the 144-identity exactly)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r10",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   7,
+   49
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 7 through x^499",
+   "detail": {
+    "R=1": true,
+    "Q2=P": true,
+    "(Q3-R2)^2=P^3-2PQ+R": true,
+    "exact 144(...)": true,
+    "3.1": true,
+    "3.2": true
+   }
+  }
+ },
+ {
+  "id": "P30-R25",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "235",
+  "where": "(3.3)",
+  "statement_as_written": "x^2 f(x^49)/f(x) = x^2(f(x))^48 + 7J = 1728^2 x^2(f(x))^48 + 7J = (Q^3 - R^2)^2 + 7J = sum (n^2 sigma_1(n) - n sigma_3(n)) x^n + 7J",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "mod 7 through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r11",
+   "sequence": "P30-3.3 coeffs x^2 f(x^49)/f(x)"
+  },
+  "moduli_in_statement": [
+   7,
+   49
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 7 through x^499",
+   "detail": {
+    "1728^2 x^2 f^48 == (Q^3-R^2)^2 exactly": true
+   }
+  }
+ },
+ {
+  "id": "P30-R26",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "235",
+  "where": "(3.4)",
+  "statement_as_written": "p(n-2) - p(n-51) - p(n-100) + p(n-247) + p(n-345) - p(n-590) - ... = n^2 sigma_1(n) - n sigma_3(n) (mod 7), the numbers 2, 51, 100, ... being those of the forms (7n-1)(21n-4)/2, (7n+1)(21n+4)/2",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "1 <= n < 4000 exact, offsets vs printed forms",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r12",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   7,
+   49
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n < 4000",
+   "detail": {
+    "first_offsets": [
+     [
+      2,
+      1
+     ],
+     [
+      51,
+      -1
+     ],
+     [
+      100,
+      -1
+     ],
+     [
+      247,
+      1
+     ],
+     [
+      345,
+      1
+     ],
+     [
+      590,
+      -1
+     ],
+     [
+      737,
+      -1
+     ]
+    ],
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P30-R27",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "235",
+  "where": "(3.5)",
+  "statement_as_written": "p(7m - 2) = 0 (mod 7)",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "p(7m-2) mod 7, < 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r13",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   7
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "7m-2 < 20000",
+   "detail": {
+    "fail": null
+   }
+  }
+ },
+ {
+  "id": "P30-R28",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "235-236",
+  "where": "(4.1), (4.2)",
+  "statement_as_written": "(4.1) QR = 1 + 11J. Also n^11 - n = 0 (mod 11), and so (4.2) Q^3 - 3R^2 = 441Q^3 + 250R^2 + 11J = 691 + 65520(1^11 x/(1-x) + 2^11 x^2/(1-x^2) + ...) + 11J = -2 + 48(x/(1-x) + 2x^2/(1-x^2) + ...) + 11J = -2P + 11J",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "each equality mod 11 through x^499",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r14",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 11 through x^499",
+   "detail": {
+    "4.1": true,
+    "Q3-3R2=441Q3+250R2": true,
+    "=-2+48Phi01": true,
+    "=-2P": true
+   }
+  }
+ },
+ {
+  "id": "P30-R29",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "236",
+  "where": "(4.3) and Hardy's bracket",
+  "statement_as_written": "(4.3) (Q^3 - R^2)^5 = (Q^3 - 3R^2)^5 - Q(Q^3 - 3R^2)^3 - R(Q^3 - 3R^2)^2 + 6QR + 11J = P^5 - 3P^3Q - 4P^2R + 6QR + 11J. [For (Q^3-3R^2)^5 - Q(Q^3-3R^2)^3 - R(Q^3-3R^2)^2 + 6QR = (Q^3-3R^2)^5 - Q^3R^2(Q^3-3R^2)^3 - Q^3R^4(Q^3-3R^2)^2 + 6Q^6R^6 + 11J = Q^15 - 16Q^12R^2 + 98Q^9R^4 - 285Q^6R^6 + 423Q^3R^8 - 243R^10 + 11J = (Q^3-R^2)^5 + 11J]",
+  "transcription_note": "Hardy's bracketed insertion (editor's reconstruction inside the 1921 paper), quoted because the result belongs to Ramanujan's argument for the bracket; OCR '1QQ^12' read as 16Q^12 (confirmed by exact expansion)",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "series mod 11 through x^299 and the exact polynomial expansion in a = Q^3, b = R^2",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r15",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 11 through x^299; exact polynomial algebra",
+   "detail": {
+    "(Q3-R2)^5 = bracket (mod 11)": true,
+    "= P^5-3P^3Q-4P^2R+6QR (mod 11)": true,
+    "Hardy expansion exact": true,
+    "Hardy expansion = (a-b)^5 mod 11": true
+   }
+  }
+ },
+ {
+  "id": "P30-R30",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "236",
+  "where": "(4.4), (4.5)",
+  "statement_as_written": "[if we multiply (1.74), (1.83), (1.92), (1.93) by -1, 3, -4, -1 and add, we obtain, on rejecting multiples of 11,] P^5 - 3P^3Q - 4P^2R + 6QR = -5Phi_{1,8} + 3Phi_{2,7} + 3Phi_{3,6} - Phi_{4,5} + 11J; (4.4) (Q^3 - R^2)^5 = -sum (5n sigma_7(n) - 3n^2 sigma_5(n) - 3n^3 sigma_3(n) + n^4 sigma_1(n)) x^n + 11J; (4.5) (f(x))^120 = f(x^121)/f(x) + 11J",
+  "transcription_note": "Hardy's bracketed insertion (editor's reconstruction inside the 1921 paper), quoted because the result belongs to Ramanujan's argument for the combination step",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "mod 11 through x^299",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r16",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11,
+   121
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 11 through x^299",
+   "detail": {
+    "bracket": true,
+    "4.4": true,
+    "4.5": true
+   }
+  }
+ },
+ {
+  "id": "P30-R31",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "236",
+  "where": "from (4.4) and (4.5)",
+  "statement_as_written": "x^5 f(x^121)/f(x) = x^5(f(x))^120 + 11J = 1728^5 x^5(f(x))^120 + 11J = (Q^3 - R^2)^5 + 11J = -sum (5n sigma_7(n) - 3n^2 sigma_5(n) - 3n^3 sigma_3(n) + n^4 sigma_1(n)) x^n + 11J",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "mod 11 through x^299",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r17",
+   "sequence": "P30-4.5 coeffs x^5 f(x^121)/f(x)"
+  },
+  "moduli_in_statement": [
+   11,
+   121
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 11 through x^299",
+   "detail": {
+    "1728^5 x^5 f^120 == (Q^3-R^2)^5 exactly": true
+   }
+  }
+ },
+ {
+  "id": "P30-R32",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "236-237",
+  "where": "(4.6)",
+  "statement_as_written": "p(n-5) - p(n-126) - p(n-247) + p(n-610) + p(n-852) - p(n-1457) - ... = -n^4 sigma_1(n) + 3n^3 sigma_3(n) + 3n^2 sigma_5(n) - 5n sigma_7(n) (mod 11), 5, 126, 247, ... being the numbers of the forms (11n-2)(33n-5)/2, (11n+2)(33n+5)/2",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "1 <= n < 4000 exact; offsets vs printed forms",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r18",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n < 4000",
+   "detail": {
+    "first_offsets": [
+     [
+      5,
+      1
+     ],
+     [
+      126,
+      -1
+     ],
+     [
+      247,
+      -1
+     ],
+     [
+      610,
+      1
+     ],
+     [
+      852,
+      1
+     ],
+     [
+      1457,
+      -1
+     ],
+     [
+      1820,
+      -1
+     ]
+    ],
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P30-R33",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "237",
+  "where": "(4.7)",
+  "statement_as_written": "p(11m - 5) = 0 (mod 11)",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "p(11m-5) mod 11, < 20000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r19",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "11m-5 < 20000",
+   "detail": {
+    "fail": null
+   }
+  }
+ },
+ {
+  "id": "P30-R34",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "237",
+  "where": "(5.11)-(5.13)",
+  "statement_as_written": "Let us write theta for the operation x d/dx. Then theta P = (P^2 - Q)/12, theta Q = (PQ - R)/3, theta R = (PR - Q^2)/2",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact through x^499 (cleared of denominators)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^499",
+   "detail": {
+    "5.11": true,
+    "5.12": true,
+    "5.13": true
+   }
+  }
+ },
+ {
+  "id": "P30-R35",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "237",
+  "where": "section 5, after (5.13)",
+  "statement_as_written": "From these equations we deduce [by straightforward calculation] 864 theta^4 P = P^5 - 10P^3Q - 15PQ^2 + 20P^2R + 4QR, 72 theta^3 Q = 5P^3Q + 15PQ^2 - 15P^2R - 5QR, 24 theta^2 R = -14PQ^2 + 7P^2R + 7QR",
+  "transcription_note": "operator powers not legible ('864SHP', '72 =', '24\u2014'); weight 10 fixes theta^4 P, theta^3 Q, theta^2 R; confirmed exactly",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact through x^299",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r21",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^299",
+   "detail": {
+    "864 theta^4 P": true,
+    "72 theta^3 Q": true,
+    "24 theta^2 R": true,
+    "reading": "OCR shows '864 theta^? P'; weight forces theta^4 P, theta^3 Q, theta^2 R; confirmed exactly"
+   }
+  }
+ },
+ {
+  "id": "P30-R36",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "237-238",
+  "where": "(5.2), (5.3), (5.4)",
+  "statement_as_written": "The left-hand side of each of these equations is of the form x dJ/dx. Multiplying by 1, 8, and 2, adding, and rejecting multiples of 11, we find (5.2) P^5 - 3P^3Q + 2P^2R = x dJ/dx + 11J. We have also, by (5.11), 6P^2R - 6QR = 72xR dP/dx. But, differentiating (4.2), and using (4.1), we obtain 72xR dP/dx = 36xR(-3Q^2 dQ/dx + 6R dR/dx) + 11J = -108xQ dQ/dx + 216xR^2 dR/dx + 11J, (5.3) 6P^2R - 6QR = x dJ/dx + 11J. From (5.2) and (5.3) we deduce P^5 - 3P^3Q - 4P^2R + 6QR = x dJ/dx + 11J, and from (4.3)] (5.4) (Q^3 - R^2)^5 = x dJ/dx + 11J",
+  "transcription_note": "Hardy's bracketed insertion (editor's reconstruction inside the 1921 paper), quoted because the result belongs to Ramanujan's argument (Hardy says the manuscript omits the proof of (5.4))",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "'= x dJ/dx + 11J' is decided exactly: a series has that form iff 11 | a_n whenever 11 | n; every step checked mod 11 through x^399",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r22",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "mod 11 through x^399 (x dJ/dx + 11J  <=>  11 | a_n whenever 11 | n)",
+   "detail": {
+    "1,8,2 combination = (5.2) LHS mod 11": true,
+    "5.2": true,
+    "6P2R-6QR = 72 R theta P (exact)": true,
+    "72R thetaP = 36R(-3Q^2 thetaQ + 6R thetaR) mod 11": true,
+    "= -108 Q thetaQ + 216 R^2 thetaR mod 11": true,
+    "5.3": true,
+    "(5.2)-(5.3)": true,
+    "5.4": true
+   }
+  }
+ },
+ {
+  "id": "P30-R37",
+  "paper": "P30",
+  "paper_title": "Congruence properties of partitions (Math. Zeitschrift 9, 1921)",
+  "joint_with_hardy": false,
+  "page_1927": "238",
+  "where": "section 5, final step",
+  "statement_as_written": "Finally, from (4.5) and (5.4), x^5 f(x^121)/f(x) = x^5(f(x))^120 + 11J = (Q^3 - R^2)^5 + 11J = x dJ/dx + 11J. As the coefficient of x^{11m} on the right-hand side is a multiple of 11, (4.7) follows immediately",
+  "transcription_note": "",
+  "kind": "congruence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "x^{11m} coefficients of x^5 f(x^121)/f(x) mod 11, 11m < 6000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P30.py",
+   "check": "r23",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11,
+   121
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "x^{11m} coefficients, 11m < 6000",
+   "detail": {}
+  }
+ }
+]

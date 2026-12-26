@@ -1,0 +1,236 @@
+[
+ {
+  "id": "P22-R01",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "typical formula (1)",
+  "statement_as_written": "int_{-inf}^{inf} e^{inx} dx/(Gamma(a+x)Gamma(b-x)) = (2cos n/2)^{a+b-2} e^{in(b-a)/2}/Gamma(a+b-1) (or 0); the zero value if |n| >= pi; convergence R(a+b) > 1.",
+  "transcription_note": "OCR garbled; formula (1) is read from the fragments together with its full statement in P27 (1.2).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "integer a, b: exact residue evaluation as Laurent polynomials in e^{in/2}",
+  "reason_if_not_full": "general complex parameters; the integrand is elementary only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "45 integer pairs, as Laurent polynomials in e^{in/2}",
+   "detail": "for |n| < pi each pole contributes pi(-1)^j e^{inj}; the sum is (2cos n/2)^(a+b-2) e^{in(b-a)/2}/Gamma(a+b-1) exactly; for |n| > pi every term vanishes"
+  }
+ },
+ {
+  "id": "P22-R02",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "typical formula (2)",
+  "statement_as_written": "int Gamma(a+x) e^{inx} dx/Gamma(b+x) = (value with (2 sin n/2)^{b-a-1}) or 0, n = 2k pi + N (0 <= N < 2pi); a complex: zero if n and I(a) have the same sign, positive sign if n > 0 and I(a) < 0, negative if n < 0 and I(a) > 0; convergence R(a-b) < 0.",
+  "transcription_note": "OCR garbled; right side illegible; it is P27 (4.1).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "b - a = r + 1 integer: residue sum exactly e^{-ina}(1 - e^{-in})^r/r!",
+  "reason_if_not_full": "non-integer b - a not elementary",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 0..19 (Laurent polynomials in z = e^{-in})",
+   "detail": "the residue sum equals e^{-ina}(1 - e^{-in})^r/r! = e^{-in(a + r/2)}(2i sin n/2)^r/r! exactly"
+  }
+ },
+ {
+  "id": "P22-R03",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "typical formula (3)",
+  "statement_as_written": "int Gamma(a+x)Gamma(b-x) e^{inx} dx = ..., n = (2k-1)pi + N (0 <= N < 2pi); a, b complex; e_n(xi) = 0, 1 or -1 according as (i) pi - n and I(xi) have the same sign, (ii) n >= pi and I(xi) < 0, (iii) n >= pi and I(xi) > 0; convergence R(a+b) < 1.",
+  "transcription_note": "OCR garbled; right side illegible; it is P27 (4.2).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "Gamma at complex non-real arguments; no exact reduction",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "Gamma at complex non-real arguments; no exact reduction"
+  }
+ },
+ {
+  "id": "P22-R04",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "'a formula of a different character, deduced from (1)'",
+  "statement_as_written": "int J_{a+x}(lambda) J_{b-x}(mu) e^{inx} dx = e^{in(b-a)/2} (...)^{(a+b)/2} J_{a+b}{sqrt(2 Omega cos n/2 ...)} (or 0), the zero value if |n| > pi; convergence R(a+b) > -1.",
+  "transcription_note": "OCR garbled; the argument of J_{a+b} is only partly legible; checked in the equivalent form J_{a+b}(sqrt(x^2+y^2+2xy cos n)) of P27 (5.4).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "termwise (1) and the exact Laurent identity behind the law-of-cosines argument",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x, y in {1,4,9}x{1,4,25}, M < 6 (Laurent polynomials in e^{in/2})",
+   "detail": "termwise (1.2) turns the double series into the series of J_{a+b} at sqrt(x^2+y^2+2xy cos n), exactly"
+  }
+ },
+ {
+  "id": "P22-R05",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "special case",
+  "statement_as_written": "int_{-inf}^{inf} dx/(Gamma(a+x)Gamma(b-x)) = 2^{a+b-2}/Gamma(a+b-1).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation for integer and half-integer pairs",
+  "reason_if_not_full": "general complex parameters; the integrand is elementary only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "92 integer and half-integer pairs (a, b), a+b in 2..10",
+   "detail": "exact residue evaluation of the trig x rational integrand equals 2^(a+b-2)/Gamma(a+b-1)"
+  }
+ },
+ {
+  "id": "P22-R06",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "special case",
+  "statement_as_written": "int_0^inf sin(pi x) dx/(x(x^2-1^2)(x^2-2^2)...(x^2-k^2)) = (-1)^k pi 2^{2k-1}/(2k)!.",
+  "transcription_note": "OCR garbled; '(-1)^k 2^{2k-1}/(2k)!' legible; the factor pi and the integrand are reconstructed (a = b = k+1 in the previous formula).",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact residue sum of sin(pi x) times the rational function",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R06",
+   "sequence": "P22-R06"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "k = 0..8",
+   "detail": "exact residue sum: (-1)^k pi 2^(2k-1)/(2k)!"
+  }
+ },
+ {
+  "id": "P22-R07",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "special case",
+  "statement_as_written": "int_{-inf}^{inf} J_{a+x}(lambda) J_{b-x}(lambda) dx = J_{a+b}(2 lambda).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "termwise use of the Gamma formula and sum 1/(m1! m2!) = 2^M/M!: exact coefficient identity",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients of t^{a+b+2M}, M < 14, all a, b (Gamma factor common)",
+   "detail": "termwise use of (1.21) and the binomial sum sum 1/(m1! m2!) = 2^M/M! give exactly the series of J_{a+b}(2t)"
+  }
+ },
+ {
+  "id": "P22-R08",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "200",
+  "where": "special case",
+  "statement_as_written": "int Gamma(a+x) e^{inx} dx/Gamma(b+x) = (2pi i ...)(2 sin n/2)^{b-a-1} e^{...}/Gamma(b-a) (or 0).",
+  "transcription_note": "OCR garbled; partly legible; equivalent to P27 (4.12) when b - a is an integer.",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "residue sum exactly e^{-ina}(1-e^{-in})^r/r! = e^{-in(a+r/2)}(2i sin n/2)^r/r!, r = b-a-1",
+  "reason_if_not_full": "non-integer b - a",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 0..19 (Laurent polynomials in z = e^{-in})",
+   "detail": "the residue sum equals e^{-ina}(1 - e^{-in})^r/r! = e^{-in(a + r/2)}(2i sin n/2)^r/r! exactly"
+  }
+ },
+ {
+  "id": "P22-R09",
+  "paper": "P22",
+  "paper_title": "Some definite integrals (Proc. London Math. Soc. (2) 17, 1918, Records for 17 Jan. 1918)",
+  "joint_with_hardy": false,
+  "page_1927": "201",
+  "where": "'may also be mentioned'",
+  "statement_as_written": "int_{-inf}^{inf} dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)) = Gamma(a+b+c+d-3)/(Gamma(a+b-1)Gamma(b+c-1)Gamma(c+d-1)Gamma(d+a-1)); it holds in general if R(a+b+c+d) > 3.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation on 1100+ lattice quadruples",
+  "reason_if_not_full": "general complex parameters; the integrand is elementary only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P22.py",
+   "check": "P22-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "756 same-type and 375 mixed-type parameter quadruples",
+   "detail": "exact: every value equals Gamma(a+b+c+d-3)/(Gamma(a+b-1)Gamma(b+c-1)Gamma(c+d-1)Gamma(d+a-1))"
+  }
+ }
+]

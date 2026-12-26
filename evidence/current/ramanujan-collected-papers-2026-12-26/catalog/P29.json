@@ -1,0 +1,151 @@
+[
+ {
+  "id": "P29-R01",
+  "paper": "P29",
+  "paper_title": "Algebraic relations between certain infinite products",
+  "joint_with_hardy": false,
+  "page_1927": "231",
+  "where": "para 1 (Rogers)",
+  "statement_as_written": "G(x) = 1 + x/(1-x) + x^4/((1-x)(1-x^2)) + x^9/((1-x)(1-x^2)(1-x^3)) + ... = 1/((1-x)(1-x^4)(1-x^6)(1-x^9)...)",
+  "transcription_note": "garbled; standard reading confirmed exactly",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "sum side vs product side through x^3999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P29.py",
+   "check": "r01",
+   "sequence": "P29-R01-G coeffs"
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^3999",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P29-R02",
+  "paper": "P29",
+  "paper_title": "Algebraic relations between certain infinite products",
+  "joint_with_hardy": false,
+  "page_1927": "231",
+  "where": "para 1 (Rogers)",
+  "statement_as_written": "H(x) = 1 + x^2/(1-x) + x^6/((1-x)(1-x^2)) + x^12/((1-x)(1-x^2)(1-x^3)) + ... = 1/((1-x^2)(1-x^3)(1-x^7)(1-x^8)...)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "sum side vs product side through x^3999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P29.py",
+   "check": "r02",
+   "sequence": "P29-R02-H coeffs"
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^3999",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P29-R03",
+  "paper": "P29",
+  "paper_title": "Algebraic relations between certain infinite products",
+  "joint_with_hardy": false,
+  "page_1927": "231",
+  "where": "para 2",
+  "statement_as_written": "I have now found an algebraic relation between G(x) and H(x), viz.: H(x){G(x)}^11 - x^2 G(x){H(x)}^11 = 1 + 11x{G(x)H(x)}^6",
+  "transcription_note": "OCR 'H (x) {G (a)} 11 \u2014 x-G (x) {H{x)Y \u20141 + 11*10 (x) H (*)}' read with exponents 11, 11, 6; confirmed exactly",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series comparison through x^699",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P29.py",
+   "check": "r03",
+   "sequence": "P29-R03-coeffs {G H}^6"
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^699",
+   "detail": {
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P29-R04",
+  "paper": "P29",
+  "paper_title": "Algebraic relations between certain infinite products",
+  "joint_with_hardy": false,
+  "page_1927": "231",
+  "where": "para 3",
+  "statement_as_written": "Another noteworthy formula is H(x)G(x^11) - x^2 G(x)H(x^11) = 1",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series comparison through x^5999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P29.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   11
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^5999",
+   "detail": {
+    "first_difference": []
+   }
+  }
+ },
+ {
+  "id": "P29-R05",
+  "paper": "P29",
+  "paper_title": "Algebraic relations between certain infinite products",
+  "joint_with_hardy": false,
+  "page_1927": "231",
+  "where": "para 3",
+  "statement_as_written": "Each of these formulas is the simplest of a large class",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "probe of the same shape H(x)G(x^m) - x^k G(x)H(x^m) = 1 for m < 40, k < 12 (exact); records which (m, k) hold",
+  "reason_if_not_full": "the 'large class' is not specified, so only a probe of one natural family is possible",
+  "algorithm": {
+   "module": "algorithms/P29.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m < 40, k < 12, through x^599 (probe, not his statement)",
+   "detail": {
+    "pairs_(m,k)_with_identity": [
+     [
+      11,
+      2
+     ]
+    ]
+   }
+  }
+ }
+]
