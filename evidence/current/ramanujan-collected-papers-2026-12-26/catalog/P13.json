@@ -1,0 +1,496 @@
+[
+ {
+  "id": "P13-R01",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "68",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "zeta(s,1) = zeta(s), zeta(s,1/2) = (2^s - 1) zeta(s)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "exact at s = 0, -1, ..., -39 via zeta(-m,x) = -B_{m+1}(x)/(m+1)",
+  "reason_if_not_full": "checked exactly only at non-positive integers s",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 0,-1,...,-39 exact",
+   "detail": "zeta(-m,1/2) = (2^-m - 1) zeta(-m) with zeta(-m,x) = -B_{m+1}(x)/(m+1)"
+  }
+ },
+ {
+  "id": "P13-R02",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "68",
+  "where": "section 1, eq (2)",
+  "statement_as_written": "zeta(s,x) - zeta(s,x+1) = x^{-s}",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "exact polynomial identity B_{m+1}(x+1) - B_{m+1}(x) = (m+1) x^m for s = -m",
+  "reason_if_not_full": "general s is analytic continuation",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 0..-29, enough points to fix the polynomials",
+   "detail": "zeta(-m,x) - zeta(-m,x+1) = x^m exactly"
+  }
+ },
+ {
+  "id": "P13-R03",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "68",
+  "where": "section 1, eq (3)",
+  "statement_as_written": "1^s + 2^s + ... + n^s = zeta(-s) - zeta(-s, n+1); 1^s + 3^s + ... + (2n-1)^s = (1 - 2^s) zeta(-s) - 2^s zeta(-s, n + 1/2), n a positive integer",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact integer power sums vs Bernoulli-polynomial values for s = 0..15, n = 1..24",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 0..15, n = 1..24, exact integers",
+   "detail": "power sums of all and of odd integers"
+  }
+ },
+ {
+  "id": "P13-R04",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "68",
+  "where": "section 1, eq (4)",
+  "statement_as_written": "lim_{x->inf} {zeta(s,x) - [x^{1-s}/(s-1) + x^{-s}/2 + B_2 s x^{-s-1}/2! - B_4 s(s+1)(s+2) x^{-s-3}/4! + ... to n terms]} = 0 for -(2n-1) < s < 1 (B_2 = 1/6, B_4 = 1/30, B_6 = 1/42, ...)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "at s = -m the expansion terminates and equals -B_{m+1}(x)/(m+1) exactly (checked m = 0..19); its exact rational coefficients are reused in R05, R06, R19",
+  "reason_if_not_full": "asymptotic for general s",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 0..-19 (expansion terminates) at several x",
+   "detail": "lim {zeta(s,x) - (x^{1-s}/(1-s)... n terms)} = 0 is exact equality for s = -m"
+  }
+ },
+ {
+  "id": "P13-R05",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "68-69",
+  "where": "section 1, eq (5)",
+  "statement_as_written": "6 zeta(-1/2, x) + (4x - 3) sqrt x + Phi(3, x) = 0, where Phi(s,x) = sum_{n>=0} {sqrt(x+n+1) - sqrt(x+n)}^s",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "psi(x) - psi(x+1) = 0 as an identity in the exact ring Q[x](sqrt x, sqrt(x+1)) [(sqrt(x+1)-sqrt x)^3 = (4x+1)sqrt(x+1) - (4x+3)sqrt x]; psi -> 0 shown by exact cancellation of the x^{3/2}, x^{1/2}, x^{-1/2} coefficients",
+  "reason_if_not_full": "the step psi periodic and -> 0 implies psi = 0 is analytic; exact parts verified",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R05",
+   "sequence": "P13-R05"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring Q[x](sqrt x, sqrt(x+1)) + exact asymptotic coefficients",
+   "detail": "psi(x)-psi(x+1)=0 identically: True; (sqrt(x+1)-sqrt x)^3 = (4x+1)sqrt(x+1) - (4x+3)sqrt x: True; x^{3/2}, x^{1/2}, x^{-1/2} coefficients of psi vanish: True"
+  }
+ },
+ {
+  "id": "P13-R06",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 1, eq (6)",
+  "statement_as_written": "40 zeta(-3/2, x) + (16x^2 - 20x + 5) sqrt x + Phi(5, x) = 0",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "same method as R05 for s = 5",
+  "reason_if_not_full": "as R05",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring + exact asymptotic coefficients",
+   "detail": "psi(x)-psi(x+1)=0 identically: True; x^{5/2},x^{3/2},x^{1/2} coefficients vanish: True"
+  }
+ },
+ {
+  "id": "P13-R07",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 2, eq (7)",
+  "statement_as_written": "zeta(1-s) = 2 (2pi)^{-s} Gamma(s) zeta(s) cos(pi s/2)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "rational parts at s = 2m with Euler's zeta(2m): RHS = -B_{2m}/(2m) = zeta(1-2m) exactly",
+  "reason_if_not_full": "functional equation is analytic",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 2,4,...,58 (pi powers cancel exactly)",
+   "detail": "rational parts of the functional equation at even integers"
+  }
+ },
+ {
+  "id": "P13-R08",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 2, eq (8)",
+  "statement_as_written": "sqrt1 + sqrt2 + ... + sqrt n = (2/3) n^{3/2} + (1/2) sqrt n + zeta(-1/2) + (1/6) Phi(3, n)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "F(n+1) - F(n) = 0 as an exact ring identity; constant fixed by (5)",
+  "reason_if_not_full": "the value zeta(-1/2) is transcendental",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring identity (all n)",
+   "detail": "F(n+1)-F(n) = 0 identically; (12) is the same identity scaled by sqrt d with x = n + a/d"
+  }
+ },
+ {
+  "id": "P13-R09",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 2, eq (9)",
+  "statement_as_written": "sqrt1 + sqrt3 + ... + sqrt(2n-1) = (1/3)(2n-1)^{3/2} + (1/2) sqrt(2n-1) + (1 - sqrt2) zeta(-1/2) + (sqrt2/6) Phi(3, n - 1/2)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "step identity = sqrt2 x that of (8) (y = n - 1/2); coefficient sqrt2(2^{-1/2} - 1) = 1 - sqrt2 exact in Q(sqrt2)",
+  "reason_if_not_full": "as R08",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact",
+   "detail": "step identity = sqrt2 x (8)'s; zeta(-1/2) coefficient sqrt2(2^{-1/2}-1) = 1 - sqrt2 exactly"
+  }
+ },
+ {
+  "id": "P13-R10",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 2, eq (10)",
+  "statement_as_written": "1 sqrt1 + 2 sqrt2 + ... + n sqrt n = (2/5) n^{5/2} + (1/2) n^{3/2} + (1/8) sqrt n + zeta(-3/2) + (1/40) Phi(5, n)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ring step identity",
+  "reason_if_not_full": "as R08",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring identity (all n)",
+   "detail": "step identity of (10) vanishes; (13) is the same scaled by d^{3/2}"
+  }
+ },
+ {
+  "id": "P13-R11",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 2, eq (11)",
+  "statement_as_written": "1 sqrt1 + 3 sqrt3 + ... + (2n-1)sqrt(2n-1) = (1/5)(2n-1)^{5/2} + (1/2)(2n-1)^{3/2} + (1/4) sqrt(2n-1) + (1 - 2 sqrt2) zeta(-3/2) + (sqrt2/20) Phi(5, n - 1/2)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "step identity = 2^{3/2} x that of (10)",
+  "reason_if_not_full": "as R08",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact",
+   "detail": "step identity = 2^{3/2} x (10)'s; zeta(-3/2) coefficient 1 - 2sqrt2; Phi(5,n-1/2) coefficient sqrt2/20"
+  }
+ },
+ {
+  "id": "P13-R12",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 2, eqs (12),(13)",
+  "statement_as_written": "sqrt(a+d) + ... + sqrt(a+nd) = C + (2/(3d))(a+nd)^{3/2} + (1/2)sqrt(a+nd) + (sqrt d/6) Phi(3, n + a/d); (a+d)^{3/2} + ... + (a+nd)^{3/2} = C' + (2/(5d))(a+nd)^{5/2} + (1/2)(a+nd)^{3/2} + (d/8) sqrt(a+nd) + (d^{3/2}/40) Phi(5, n + a/d), C and C' independent of n",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "with x = n + a/d these are (8) and (10) scaled by sqrt d and d^{3/2}; the same exact ring step identities",
+  "reason_if_not_full": "constants C, C' analytic",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring identity (all n)",
+   "detail": "F(n+1)-F(n) = 0 identically; (12) is the same identity scaled by sqrt d with x = n + a/d"
+  }
+ },
+ {
+  "id": "P13-R13",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "69",
+  "where": "section 2, eq (14)",
+  "statement_as_written": "Phi(3, 0) = (3/(2pi)) zeta(3/2); Phi(5, 0) = (15/(2pi^2)) zeta(5/2)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "Phi(s,0) = 1 + Phi(s,1) with (5),(6) at x = 1 gives -6 zeta(-1/2), -40 zeta(-3/2); functional-equation coefficients computed symbolically (rational * 2^{a/2} * pi^{b/2}): 3/(2pi), 15/(2pi^2)",
+  "reason_if_not_full": "zeta(3/2), zeta(5/2) transcendental",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact symbolic coefficients",
+   "detail": "Phi(3,0) = 3/2 * pi^-1 zeta(3/2) ; Phi(5,0) = 15/2 * pi^-2 zeta(5/2)"
+  }
+ },
+ {
+  "id": "P13-R14",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "70",
+  "where": "section 3, eqs (15),(16)",
+  "statement_as_written": "for odd s > 1: Phi(s,x) + (1/2){sqrt x + sqrt(x-1)}^s + (1/2){sqrt x - sqrt(x-1)}^s + s 2^{s-2} zeta(1 - s/2, x) + s(s-4)(s-5)/3! 2^{s-6} zeta(3 - s/2, x) + s(s-6)(s-7)(s-8)(s-9)/5! 2^{s-10} zeta(5 - s/2, x) + ... to [(s+1)/4] terms = 0; proved by induction using (16): {sqrt x + sqrt(x+1)}^s + {sqrt x - sqrt(x+1)}^s = (2 sqrt x)^s + s (2 sqrt x)^{s-2} + s(s-3)/2! (2 sqrt x)^{s-4} + s(s-4)(s-5)/3! (2 sqrt x)^{s-6} + ... to [1 + s/2] terms, true for all positive integral s",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check. The sign/term count were derived from the exact per-step identity.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "(16) is an exact ring identity (checked s = 1..24); (15)'s per-step identity 2u^s = sum(-1)^j c_j (2 sqrt(x+n))^{s-2j} - sum c_j (2 sqrt(x+n-1))^{s-2j} (c_j = s/(s-j) C(s-j,j)) checked for odd s <= 23; printed coefficient pattern of the zeta terms verified for s <= 59; reduces to (5),(6)",
+  "reason_if_not_full": "summation over n uses zeta-function continuation",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R14",
+   "sequence": "P13-R15"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring identities s<=24; coefficient pattern s<=59",
+   "detail": "(16): True ; (15) per-step identity: True ; printed coefficient pattern: True ; reduces to (5),(6): True"
+  }
+ },
+ {
+  "id": "P13-R15",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "70",
+  "where": "section 3, eq (16)",
+  "statement_as_written": "(16) as quoted in R14 (the binomial-type expansion of {sqrt x + sqrt(x+1)}^s + {sqrt x - sqrt(x+1)}^s)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact ring identity for s = 1..24",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R14",
+   "sequence": "P13-R15"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring identities s<=24; coefficient pattern s<=59",
+   "detail": "(16): True ; (15) per-step identity: True ; printed coefficient pattern: True ; reduces to (5),(6): True"
+  }
+ },
+ {
+  "id": "P13-R16",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "70",
+  "where": "section 3, eq (17)",
+  "statement_as_written": "if s is a positive even integer: s 2^{s-2}{zeta(1 - s/2) - zeta(1 - s/2, x)} + s(s-4)(s-5)/3! 2^{s-6}{zeta(3 - s/2) - zeta(3 - s/2, x)} + s(s-6)(s-7)(s-8)(s-9)/5! 2^{s-10}{zeta(5-s/2) - zeta(5-s/2, x)} + ... to [(s+2)/4] terms = (1/2){sqrt x + sqrt(x-1)}^s + (1/2){sqrt x - sqrt(x-1)}^s - 1",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check. Leading factor read as s 2^{s-2} (no 1/2), as the exact check requires.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "for integer x = m the zeta differences are finite power sums sum_{k=1}^{m-1} k^{s/2-j}; the identity becomes an exact integer identity, checked for even s <= 30 and m = 1..29 (435 cases); term count [(s+2)/4] confirmed",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R16",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "435 exact integer cases (s even <= 30, x = 1..29)",
+   "detail": "(17) holds exactly at integer x; number of terms = [(s+2)/4]: True"
+  }
+ },
+ {
+  "id": "P13-R17",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "70",
+  "where": "section 3, eq (18)",
+  "statement_as_written": "putting x = 1 in (15), for odd s > 1: Phi(s,0) expressed by zeta(s/2), zeta(s/2 - 2), zeta(s/2 - 4), ...: -(...)cos(...)(1.3.5...(s-2) pi zeta(s/2) - 3.5.7...(s-4)(...)(s-5) pi^3 zeta(s/2-2) + 5.7.9...(s-6)(...)(s-7)(...)(s-9) pi^5 zeta(s/2-4) - ... to [(s+1)/4] terms)",
+  "transcription_note": "Printed coefficients of (18) largely illegible; the exact derived coefficients are given instead.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "derived exactly: Phi(s,0) = -sum_{j odd} c_j 2^{s-2j} zeta(j - s/2) and, through (7), each term = rational * pi^{-k} * zeta(s/2-j+1); closed forms of the coefficients (factors (s-5)/6 and (s-7)(s-9)/40 relative to 3.5...(s-4) and 5.7...(s-6)) checked for odd s <= 59; consistent with (14)",
+  "reason_if_not_full": "zeta(s/2 - 2i) values transcendental; the small numeric factors in the printed (18) are OCR-illegible, so the derived ones are reported",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd s = 3..59, exact symbolic coefficients",
+   "detail": "Phi(s,0) = -(s/2)(+-1) pi^{-(s+1)/2} {1.3...(s-2) pi zeta(s/2) - 3.5...(s-4)(s-5)/6 pi^3 zeta(s/2-2) + 5.7...(s-6)(s-7)(s-9)/40 pi^5 zeta(s/2-4) - ...} as derived; consistent with (14) at s = 3, 5"
+  }
+ },
+ {
+  "id": "P13-R18",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "71",
+  "where": "section 4, eq (19)",
+  "statement_as_written": "Psi(s,x) = sum_{n>=0} {sqrt(x+n+1) - sqrt(x+n)}^s / sqrt{(x+n)(x+n+1)}; for positive odd s: Psi(s,x) - [{sqrt x + sqrt(x-1)}^s - {sqrt x - sqrt(x-1)}^s]/(2 sqrt{x(x-1)}) = (s-2) 2^{s-2} zeta(2 - s/2, x) + (s-4)(s-5)(s-6)/3! 2^{s-6} zeta(4 - s/2, x) + (s-6)(s-7)(s-8)(s-9)(s-10)/5! 2^{s-10} zeta(6 - s/2, x) + ... to [(s+1)/4] terms",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check. Definition of Psi and the coefficient (s-2)2^{s-2} of the first term are reconstructed; the visible factors (s-4)(s-5)(s-6) and (s-6)...(s-10) agree.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "derived exactly from u^s/(ab) = u^{s-1}(1/b - 1/a) with u^{s-1} = T(z) - S(z) sqrt z sqrt(z+1); the zeta coefficients C(s-2j,2j-1) 2^{s-4j+2} and the algebraic part are verified for odd s <= 31",
+  "reason_if_not_full": "summation uses zeta continuation",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd s = 3..31, exact",
+   "detail": "zeta-coefficient pattern C(s-2j,2j-1)2^{s-4j+2} (= (s-2)2^{s-2}, (s-4)(s-5)(s-6)2^{s-6}/3!, (s-6)...(s-10)2^{s-10}/5!) and algebraic part {(sqrt x+sqrt(x-1))^s-(sqrt x-sqrt(x-1))^s}/(2sqrt(x(x-1))) confirmed"
+  }
+ },
+ {
+  "id": "P13-R19",
+  "paper": "P13",
+  "paper_title": "Summation of a certain series",
+  "joint_with_hardy": false,
+  "page_1927": "71",
+  "where": "section 4, eq (20)",
+  "statement_as_written": "Psi(3,x) = 4 sqrt x - 1/sqrt x + 2 zeta(1/2, x); Psi(5,x) = 16 x sqrt x - 12 sqrt x + 1/sqrt x + 24 zeta(-1/2, x)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text (the paper's own derivations) and confirmed by the exact check. The 1/sqrt x terms (OCR-illegible) are fixed by the exact difference identity.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "difference identities exact in the ring; Psi -> 0 shown by exact cancellation of all Hurwitz-expansion coefficients above x^{-s/2} (also for s = 7, 9)",
+  "reason_if_not_full": "zeta continuation",
+  "algorithm": {
+   "module": "algorithms/P13.py",
+   "check": "P13-R19",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact ring + exact asymptotic coefficients (s = 3,5,7,9)",
+   "detail": "Psi(3,x) form: True ; Psi(5,x) form: True ; closed forms tend to 0 (all coefficients above x^{-s/2} vanish): True"
+  }
+ }
+]

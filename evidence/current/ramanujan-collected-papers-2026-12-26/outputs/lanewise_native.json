@@ -1,0 +1,68 @@
+{
+ "p(n) Euler recurrence [P25,P28,P30,P36]": {
+  "name": "p(n) Euler recurrence [P25,P28,P30,P36]",
+  "N": 900,
+  "trays": 16,
+  "star_rung_digits": 144,
+  "bound": "p(n) <= 2^n",
+  "reads": 11700,
+  "agree": 11700,
+  "seconds": 0
+ },
+ "tau(n) = [q^n] q prod(1-q^k)^24 [P18,P28,P30]": {
+  "name": "tau(n) = [q^n] q prod(1-q^k)^24 [P18,P28,P30]",
+  "N": 700,
+  "trays": 16,
+  "star_rung_digits": 574,
+  "bound": "|tau(n)| <= (n+1)^12 16^n (Deligne-based, loose)",
+  "reads": 7000,
+  "agree": 7000,
+  "seconds": 2
+ },
+ "sigma_11(n) [P30 691 congruence partner]": {
+  "name": "sigma_11(n) [P30 691 congruence partner]",
+  "N": 700,
+  "trays": 16,
+  "star_rung_digits": 18,
+  "bound": "sigma_11(n) <= n^12",
+  "reads": 3500,
+  "agree": 3500,
+  "seconds": 0
+ },
+ "Rogers-Ramanujan G(q) sum side [P26,P29]": {
+  "name": "Rogers-Ramanujan G(q) sum side [P26,P29]",
+  "N": 400,
+  "trays": 16,
+  "star_rung_digits": 72,
+  "bound": "coeff <= p(n) <= 2^n",
+  "reads": 2800,
+  "agree": 2800,
+  "seconds": 1
+ },
+ "third-order mock theta f(q) [APP2, 1920 letter]": {
+  "name": "third-order mock theta f(q) [APP2, 1920 letter]",
+  "N": 400,
+  "trays": 16,
+  "star_rung_digits": 287,
+  "bound": "|coeff| <= 16^n",
+  "reads": 3600,
+  "agree": 3600,
+  "seconds": 2
+ },
+ "his congruences read from trays": {
+  "p(5n+4)=0 mod 5": true,
+  "p(7n+5)=0 mod 7": true,
+  "p(11n+6)=0 mod 11": true,
+  "p(25n+24)=0 mod 25": true,
+  "p(49n+47)=0 mod 49": true,
+  "p(121n+116)=0 mod 121": true,
+  "p(125n+99)=0 mod 125": true,
+  "p(343n+243)=0 mod 343 (his 7^3 case; expected to fail)": false,
+  "tau(n)=sigma_11(n) mod 691": true,
+  "tau(23n+nu)=0 mod 23, nu non-residue": true
+ },
+ "c_30030 lane separability": {
+  "addresses": 30030,
+  "disagreements": 0
+ }
+}

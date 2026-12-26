@@ -1,0 +1,1106 @@
+[
+ {
+  "id": "P18-R001",
+  "holds": true,
+  "tested": "s = 1..13 odd",
+  "detail": "sigma_s(0) = zeta(-s)/2 = -B_(s+1)/(2(s+1)): -1/24, 1/240, -1/504, 1/480, -1/264, 691/65520, -1/24 (the constants of P, Q, R and Table I): True"
+ },
+ {
+  "id": "P18-R002",
+  "holds": true,
+  "tested": "two pairs, n < 30",
+  "detail": "(1) Sigma_{r,s}(n) = sigma_r(0)sigma_s(n) + ... + sigma_r(n)sigma_s(0), symmetric in r,s"
+ },
+ {
+  "id": "P18-R003",
+  "holds": null,
+  "tested": "9 odd pairs with error term, n < 200",
+  "detail": "(2): |E_{r,s}(n)|^3 / n^(2(r+s+1)) (exact) - consistent with O(n^(2/3(r+s+1))): [((1, 9), 'first half max 46656/41242421375, second half max in [2^-54, 2^-53), decreasing: True'), ((3, 7), 'first half max 3375/21116119744, second half max in [2^-57, 2^-56), decreasing: True'), ((5, 5), 'first half max 27/329939371, second half max in [2^-58, 2^-57), decreasing: True'), ((1, 13), 'first half max in [2^-13, 2^-12), second half max in [2^-62, 2^-61), decreasing: True'), ((3, 11), 'first half max 1157625/378560688904, second half max in [2^-68, 2^-67), decreasing: True'), ((5, 9), 'first half max 9261/47320086113, second half max in [2^-72, 2^-71), decreasing: True'), ((7, 7), 'first half max 3375/47320086113, second half max in [2^-73, 2^-72), decreasing: True'), ((3, 13), 'first half max in [2^-15, 2^-14), second half max in [2^-70, 2^-69), decreasing: True'), ((1, 17), 'first half max in [2^1, 2^2), second half max in [2^-61, 2^-60), decreasing: True')]"
+ },
+ {
+  "id": "P18-R004",
+  "holds": true,
+  "tested": "n < 300 for the nine pairs; all other odd pairs with r+s <= 26, n < 40",
+  "detail": "(2) has no error term exactly for (1,1),(1,3),(1,5),(1,7),(1,11),(3,3),(3,5),(3,9),(5,7): failures []; other odd pairs with E identically 0: [] (none expected)"
+ },
+ {
+  "id": "P18-R005",
+  "holds": true,
+  "tested": "r+s in {10,14,16,18,20,24}, n < 300",
+  "detail": "{10: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 14: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 16: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 18: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 20: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 24: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True'}"
+ },
+ {
+  "id": "P18-R006",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(5): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+ },
+ {
+  "id": "P18-R007",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(6): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+ },
+ {
+  "id": "P18-R008",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(91) E_{r,s}(n) != o(n^((r+s)/2)): exact maxima of (E/E(1))^2/n^(r+s) grow: [(10, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)'), (14, 'max (E/E(1))^2/n^(r+s) = in [2^10, 2^11)'), (16, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)')] (not finitely provable)"
+ },
+ {
+  "id": "P18-R009",
+  "holds": null,
+  "tested": "odd r,s",
+  "detail": "(8) Sigma_{r,s}(n) ~ A sigma_{r+s+1}(n): exact relative errors [((1, 1), 'rel. error at n=30: 4/49 ; at n=299: 46/10205 ; decreased: True'), ((1, 9), 'rel. error at n=30: in [2^-4, 2^-3) ; at n=299: in [2^-7, 2^-6) ; decreased: True'), ((3, 7), 'rel. error at n=30: in [2^-27, 2^-26) ; at n=299: in [2^-45, 2^-44) ; decreased: True'), ((5, 5), 'rel. error at n=30: in [2^-26, 2^-25) ; at n=299: in [2^-44, 2^-43) ; decreased: True'), ((3, 11), 'rel. error at n=30: in [2^-33, 2^-32) ; at n=299: in [2^-57, 2^-56) ; decreased: True')]; asymptotic claim, not finitely provable; the conjecture for non-integer r,s involves irrational zeta values and is not checked"
+ },
+ {
+  "id": "P18-R010",
+  "holds": null,
+  "tested": "odd r,s",
+  "detail": "(8) Sigma_{r,s}(n) ~ A sigma_{r+s+1}(n): exact relative errors [((1, 1), 'rel. error at n=30: 4/49 ; at n=299: 46/10205 ; decreased: True'), ((1, 9), 'rel. error at n=30: in [2^-4, 2^-3) ; at n=299: in [2^-7, 2^-6) ; decreased: True'), ((3, 7), 'rel. error at n=30: in [2^-27, 2^-26) ; at n=299: in [2^-45, 2^-44) ; decreased: True'), ((5, 5), 'rel. error at n=30: in [2^-26, 2^-25) ; at n=299: in [2^-44, 2^-43) ; decreased: True'), ((3, 11), 'rel. error at n=30: in [2^-33, 2^-32) ; at n=299: in [2^-57, 2^-56) ; decreased: True')]; asymptotic claim, not finitely provable; the conjecture for non-integer r,s involves irrational zeta values and is not checked"
+ },
+ {
+  "id": "P18-R011",
+  "holds": true,
+  "tested": "r = 0..4, n < 300",
+  "detail": "(9) sigma_r(1)+...+sigma_r(n) = u_n + u_[n/2] + u_[n/3] + ..., u_t = 1^r+...+t^r; bad []"
+ },
+ {
+  "id": "P18-R012",
+  "holds": true,
+  "tested": "r = 2..4, n < 400 (certified zeta(r+1) enclosure)",
+  "detail": "(10) sigma_r(1)+...+sigma_r(n) = zeta(r+1) n^(r+1)/(r+1) + O(n^r): explicit |error| <= 2(r+1)/r n^r holds on the range; bad []"
+ },
+ {
+  "id": "P18-R013",
+  "holds": null,
+  "tested": "(r,s) in {(1,1),(3,1),(1,2),(2,2)}, n < 300",
+  "detail": "(11) error/n^(r+s) with certified zeta(r+1) enclosure, max: [((1, 1), 'in [2^-2, 2^-1)'), ((3, 1), 'in [2^-5, 2^-4)'), ((1, 2), 'in [2^-3, 2^-2)'), ((2, 2), 'in [2^-6, 2^-5)')] (bounded on range; O-claim not finitely provable)"
+ },
+ {
+  "id": "P18-R014",
+  "holds": true,
+  "tested": "s = 2..5, n < 500 (certified zeta lower bound)",
+  "detail": "sigma_s(n) >= n^s and sigma_s(n) < n^s zeta(s); bad []"
+ },
+ {
+  "id": "P18-R015",
+  "holds": true,
+  "tested": "k in {3,5,9,11}",
+  "detail": "n^-k sigma_k(n) lies in [1, zeta(k)): equals 1 + p^-k at a prime p, and at n = lcm(1..30) exceeds sum_{m<=30} m^-k (so comes as near zeta(k) as we please): True"
+ },
+ {
+  "id": "P18-R016",
+  "holds": true,
+  "tested": "odd r,s <= 11",
+  "detail": "zeta(r+1) < zeta(r+1)zeta(s+1)/zeta(r+s+2) < zeta(r+1)zeta(s+1)zeta(r+s+1)/zeta(r+s+2): termwise comparison of the Dirichlet series (exact)"
+ },
+ {
+  "id": "P18-R017",
+  "holds": true,
+  "tested": "theta^(2m), m = 0..6; x^1..x^39",
+  "detail": "(17) (1/4 cot(t/2) + sum x^n/(1-x^n) sin nt)^2 = (1/4 cot(t/2))^2 + sum x^n/(1-x^n)^2 cos nt + 1/2 sum n x^n/(1-x^n)(1 - cos nt), compared coefficientwise in t and x with exact Fractions; bad m: []"
+ },
+ {
+  "id": "P18-R018",
+  "holds": true,
+  "tested": "n = 1..29, polynomial identity in cos t (Chebyshev)",
+  "detail": "cot^2(t/2)(1 - cos nt) = (2n-1) + 4(n-1)cos t + 4(n-2)cos 2t + ... + 4cos(n-1)t + cos nt; bad []"
+ },
+ {
+  "id": "P18-R019",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "equation body lost in the OCR"
+ },
+ {
+  "id": "P18-R020",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "equation body lost in the OCR"
+ },
+ {
+  "id": "P18-R021",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "equation body lost in the OCR"
+ },
+ {
+  "id": "P18-R022",
+  "holds": true,
+  "tested": "even n = 4..28, coefficients x^0..x^59 (constant term included)",
+  "detail": "(22) reconstructed: (n+3)(n-4) S_(n+1) = 12 sum_{a odd, 3<=a<=n-3} a(n-a) C(n,a) S_a S_(n-a), S_r = sigma_r(0) + Phi_{0,r}; bad []"
+ },
+ {
+  "id": "P18-R023",
+  "holds": true,
+  "tested": "r <= 3, s <= 7, x^0..x^79",
+  "detail": "(23)-(24) Phi_{r,s} = sum m^r n^s x^(mn) = Phi_{s,r}; Phi_{0,s} = sum n^s x^n/(1-x^n), Phi_{1,s} = sum n^s x^n/(1-x^n)^2"
+ },
+ {
+  "id": "P18-R024",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "(25) P = -24 S_1 = 1 - 24 sum, Q = 240 S_3 = 1 + 240 sum, R = -504 S_5 = 1 - 504 sum"
+ },
+ {
+  "id": "P18-R025",
+  "holds": true,
+  "tested": "x = q^2, q-series to q^119",
+  "detail": "footnote to (25) and (60): Q(q^2) = (2K/pi)^4 (1 - k^2 + k^4) = phi^8(1 - k^2k'^2): True; R(q^2) = (2K/pi)^6 (1+k^2)(1-2k^2)(1-k^2/2) = phi^12 (k'^2-k^2)(1 + k^2k'^2/2): True; (k^2 + k'^2 = 1: True); third line of (60) read as Q^3 - R^2 = (27/4) phi^24 (kk')^4: True"
+ },
+ {
+  "id": "P18-R026",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 1 -24 Phi_{0,1}(x) = 1P exactly: True; constant = sum of coefficients and const/coeff = zeta(-1)/2: True"
+ },
+ {
+  "id": "P18-R027",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 1 +240 Phi_{0,3}(x) = 1Q exactly: True; constant = sum of coefficients and const/coeff = zeta(-3)/2: True"
+ },
+ {
+  "id": "P18-R028",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 1 -504 Phi_{0,5}(x) = 1R exactly: True; constant = sum of coefficients and const/coeff = zeta(-5)/2: True"
+ },
+ {
+  "id": "P18-R029",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 1 +480 Phi_{0,7}(x) = 1Q^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-7)/2: True"
+ },
+ {
+  "id": "P18-R030",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 1 -264 Phi_{0,9}(x) = 1QR exactly: True; constant = sum of coefficients and const/coeff = zeta(-9)/2: True"
+ },
+ {
+  "id": "P18-R031",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 691 +65520 Phi_{0,11}(x) = 441Q^3 + 250R^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-11)/2: True"
+ },
+ {
+  "id": "P18-R032",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 1 -24 Phi_{0,13}(x) = 1Q^2R exactly: True; constant = sum of coefficients and const/coeff = zeta(-13)/2: True"
+ },
+ {
+  "id": "P18-R033",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 3617 +16320 Phi_{0,15}(x) = 1617Q^4 + 2000QR^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-15)/2: True"
+ },
+ {
+  "id": "P18-R034",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 43867 -28728 Phi_{0,17}(x) = 38367Q^3R + 5500R^3 exactly: True; constant = sum of coefficients and const/coeff = zeta(-17)/2: True"
+ },
+ {
+  "id": "P18-R035",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 174611 +13200 Phi_{0,19}(x) = 53361Q^5 + 121250Q^2R^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-19)/2: True"
+ },
+ {
+  "id": "P18-R036",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 77683 -552 Phi_{0,21}(x) = 57183Q^4R + 20500QR^3 exactly: True; constant = sum of coefficients and const/coeff = zeta(-21)/2: True"
+ },
+ {
+  "id": "P18-R037",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 236364091 +131040 Phi_{0,23}(x) = 49679091Q^6 + 176400000Q^3R^2 + 10285000R^4 exactly: True; constant = sum of coefficients and const/coeff = zeta(-23)/2: True"
+ },
+ {
+  "id": "P18-R038",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 657931 -24 Phi_{0,25}(x) = 392931Q^5R + 265000Q^2R^3 exactly: True; constant = sum of coefficients and const/coeff = zeta(-25)/2: True"
+ },
+ {
+  "id": "P18-R039",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 3392780147 +6960 Phi_{0,27}(x) = 489693897Q^7 + 2507636250Q^4R^2 + 395450000QR^4 exactly: True; constant = sum of coefficients and const/coeff = zeta(-27)/2: True"
+ },
+ {
+  "id": "P18-R040",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 1723168255201 -171864 Phi_{0,29}(x) = 815806500201Q^6R + 881340705000Q^3R^3 + 26021050000R^5 exactly: True; constant = sum of coefficients and const/coeff = zeta(-29)/2: True"
+ },
+ {
+  "id": "P18-R041",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table I: 7709321041217 +32640 Phi_{0,31}(x) = 764412173217Q^8 + 5323905468000Q^5R^2 + 1621003400000Q^2R^4 exactly: True; constant = sum of coefficients and const/coeff = zeta(-31)/2: True"
+ },
+ {
+  "id": "P18-R042",
+  "holds": true,
+  "tested": "odd s = 3..43, x^0..x^149",
+  "detail": "(26)/(33) zeta(-s)/2 + Phi_{0,s}(x) = sum K_{m,n} Q^m R^n with 4m+6n = s+1 (exact solve and verification of all coefficients); failures []"
+ },
+ {
+  "id": "P18-R043",
+  "holds": true,
+  "tested": "even n = 2..28, x^0..x^59",
+  "detail": "(28) (n+3)/(2(n+1)) S_(n+1) - Phi_{1,n}(x) = nC1 S_1 S_(n-1) + nC3 S_3 S_(n-3) + ... + nC(n-1) S_(n-1) S_1; bad []"
+ },
+ {
+  "id": "P18-R044",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 288 Phi_{1,2}(x) = -1P^2 + 1Q: True"
+ },
+ {
+  "id": "P18-R045",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 720 Phi_{1,4}(x) = 1PQ - 1R: True"
+ },
+ {
+  "id": "P18-R046",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 1008 Phi_{1,6}(x) = -1PR + 1Q^2: True"
+ },
+ {
+  "id": "P18-R047",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 720 Phi_{1,8}(x) = 1PQ^2 - 1QR: True"
+ },
+ {
+  "id": "P18-R048",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 1584 Phi_{1,10}(x) = -5PQR + 3Q^3 + 2R^2: True"
+ },
+ {
+  "id": "P18-R049",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 65520 Phi_{1,12}(x) = 441PQ^3 + 250PR^2 - 691Q^2R: True"
+ },
+ {
+  "id": "P18-R050",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 144 Phi_{1,14}(x) = -7PQ^2R + 3Q^4 + 4QR^2: True"
+ },
+ {
+  "id": "P18-R051",
+  "holds": true,
+  "tested": "even s = 2..28",
+  "detail": "(29) Phi_{1,s} = sum K P^l Q^m R^n, l <= 2, 2l+4m+6n = s+2 (exact solve + verification); failures []"
+ },
+ {
+  "id": "P18-R052",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "(30) x dP/dx = (P^2-Q)/12, x dQ/dx = (PQ-R)/3, x dR/dx = (PR-Q^2)/2: True True True"
+ },
+ {
+  "id": "P18-R053",
+  "holds": true,
+  "tested": "r <= 4, s <= 13",
+  "detail": "(31) Phi_{r,s} = (x d/dx)^r Phi_{0,s-r}; bad []"
+ },
+ {
+  "id": "P18-R054",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 1728 Phi_{2,3}(x) = -1P^3 + 3PQ - 2R: True (P-degree 3 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R055",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 1728 Phi_{2,5}(x) = 1P^2Q - 2PR + 1Q^2: True (P-degree 2 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R056",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 1728 Phi_{2,7}(x) = -1P^2R + 2PQ^2 - 1QR: True (P-degree 2 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R057",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 8640 Phi_{2,9}(x) = 9P^2Q^2 - 18PQR + 5Q^3 + 4R^2: True (P-degree 2 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R058",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 1728 Phi_{2,11}(x) = -5P^2QR + 6PQ^3 + 4PR^2 - 5Q^2R: True (P-degree 2 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R059",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 6912 Phi_{3,4}(x) = -1P^4 + 6P^2Q - 8PR + 3Q^2: True (P-degree 4 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R060",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 3456 Phi_{3,6}(x) = 1P^3Q - 3P^2R + 3PQ^2 - 1QR: True (P-degree 3 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R061",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 5184 Phi_{3,8}(x) = -2P^3R + 6P^2Q^2 - 6PQR + 1Q^3 + 1R^2: True (P-degree 3 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R062",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 20736 Phi_{4,5}(x) = -1P^5 + 10P^3Q - 20P^2R + 15PQ^2 - 4QR: True (P-degree 5 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R063",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table III: 41472 Phi_{4,7}(x) = 7P^4Q - 28P^3R + 42P^2Q^2 - 28PQR + 3Q^3 + 4R^2: True (P-degree 4 <= min(r,s)+1)"
+ },
+ {
+  "id": "P18-R064",
+  "holds": true,
+  "tested": "r = 2..4, s < 16, r+s odd",
+  "detail": "(32) Phi_{r,s} = sum K P^l Q^m R^n, l <= min(r,s)+1, 2l+4m+6n = r+s+1; failures []"
+ },
+ {
+  "id": "P18-R065",
+  "holds": true,
+  "tested": "odd s = 3..43, x^0..x^149",
+  "detail": "(26)/(33) zeta(-s)/2 + Phi_{0,s}(x) = sum K_{m,n} Q^m R^n with 4m+6n = s+1 (exact solve and verification of all coefficients); failures []"
+ },
+ {
+  "id": "P18-R066",
+  "holds": true,
+  "tested": "m, n <= 3",
+  "detail": "(34) x d/dx (Q^m R^n) = (m/3 + n/2) P Q^m R^n - (m/3) Q^(m-1) R^(n+1) - (n/2) Q^(m+2) R^(n-1) (on the q-series); bad []"
+ },
+ {
+  "id": "P18-R067",
+  "holds": true,
+  "tested": "odd s = 3..29",
+  "detail": "(35) Phi_{1,s+1} = (s+1)/12 P {zeta(-s)/2 + Phi_{0,s}} + sum K Q^m R^n, 4m+6n = s+3; failures []"
+ },
+ {
+  "id": "P18-R068",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "Table II: 288 Phi_{1,2}(x) = -1P^2 + 1Q: True"
+ },
+ {
+  "id": "P18-R069",
+  "holds": true,
+  "tested": "odd r <= s, r+s <= 30, x^0..x^99",
+  "detail": "(37)-(38) F_{r,s}(x) = sum K Q^m R^n, 4m+6n = r+s+2; failures []"
+ },
+ {
+  "id": "P18-R070",
+  "holds": true,
+  "tested": "s = 2, 4, ..., 22",
+  "detail": "(39) (2pi)^-s Gamma(s) zeta(s) cos(pi s/2) = zeta(1-s)/2 at even s: the pi-powers cancel and the rational parts agree exactly"
+ },
+ {
+  "id": "P18-R071",
+  "holds": true,
+  "tested": "odd r <= s, r+s <= 60",
+  "detail": "(40) F_{r,s}(0) = 0, i.e. zeta(-r)zeta(-s)/4 = A_{r,s} zeta(-r-s-1)/2 exactly; failures []"
+ },
+ {
+  "id": "P18-R072",
+  "holds": true,
+  "tested": "odd pairs, 10 <= r+s <= 32",
+  "detail": "(41) F_{r,s} = (Q^3 - R^2) sum K Q^m R^n, 4m+6n = r+s-10 (F = 0 when r+s = 12); failures []"
+ },
+ {
+  "id": "P18-R073",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "(42) x d/dx log(Q^3 - R^2) = P: True"
+ },
+ {
+  "id": "P18-R074",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "(43) P = x d/dx log[x{(1-x)(1-x^2)...}^24]: True"
+ },
+ {
+  "id": "P18-R075",
+  "holds": true,
+  "tested": "x^0..x^149",
+  "detail": "(44) Q^3 - R^2 = 1728 x {(1-x)(1-x^2)...}^24: True"
+ },
+ {
+  "id": "P18-R076",
+  "holds": true,
+  "tested": "x^0..x^599; (46) to x^149",
+  "detail": "(45) {(1-x)(1-x^2)...}^3 = 1 - 3x + 5x^3 - 7x^6 + 9x^10 - ...: True; (46) Q^3-R^2 = 1728x(1-3x+5x^3-...)^8: True"
+ },
+ {
+  "id": "P18-R077",
+  "holds": true,
+  "tested": "all Jacobi exponents < 200000",
+  "detail": "the coefficient of x^(nu-1) in 1 - 3x + 5x^3 - ... is numerically less than sqrt(8 nu): (2k+1)^2 = 8nu - 7 < 8nu; bad []"
+ },
+ {
+  "id": "P18-R078",
+  "holds": true,
+  "tested": "x^0..x^399",
+  "detail": "(47) x(1+x+x^3+x^6+...)^8 = 1^3x/(1-x^2) + 2^3x^2/(1-x^4) + 3^3x^3/(1-x^6) + ...: True; coefficient of x^nu positive and < nu^3 zeta(3): True"
+ },
+ {
+  "id": "P18-R079",
+  "holds": true,
+  "tested": "nu < 2000",
+  "detail": "(48) his bound: |coefficient of x^nu in (Q^3-R^2)/1728| = |tau(nu)| <= (8nu)^4 [x^nu] x psi(x)^8 <= 4096 nu^4 sigma_3(nu) < 8192 nu^7, so Q^3 - R^2 = sum O(nu^7) x^nu; violations [] []"
+ },
+ {
+  "id": "P18-R080",
+  "holds": true,
+  "tested": "x^1..x^149",
+  "detail": "(49) P(Q^3-R^2) = sum 1728 nu tau(nu) x^nu exactly (hence O(nu^8) from (48)): True"
+ },
+ {
+  "id": "P18-R081",
+  "holds": null,
+  "tested": "nu < 200",
+  "detail": "(50)-(52) (Q^3-R^2)Q^mR^n = sum O(nu^(4m+6n+6)) x^nu: exact coefficient/power ratios [('Q^1R^0', '|c|/nu^10 max halves: 1728, in [2^-6, 2^-5)'), ('Q^0R^1', '|c|/nu^12 max halves: 1728, in [2^-12, 2^-11)'), ('Q^2R^0', '|c|/nu^14 max halves: 1728, in [2^-19, 2^-18)'), ('Q^1R^1', '|c|/nu^16 max halves: 1728, in [2^-26, 2^-25)'), ('Q^3R^0', '|c|/nu^18 max halves: 1728, in [2^-33, 2^-32)'), ('Q^2R^1', '|c|/nu^20 max halves: 1728, in [2^-40, 2^-39)')] (bounded; O-claim not finitely provable)"
+ },
+ {
+  "id": "P18-R082",
+  "holds": null,
+  "tested": "nu < 200",
+  "detail": "(50)-(52) (Q^3-R^2)Q^mR^n = sum O(nu^(4m+6n+6)) x^nu: exact coefficient/power ratios [('Q^1R^0', '|c|/nu^10 max halves: 1728, in [2^-6, 2^-5)'), ('Q^0R^1', '|c|/nu^12 max halves: 1728, in [2^-12, 2^-11)'), ('Q^2R^0', '|c|/nu^14 max halves: 1728, in [2^-19, 2^-18)'), ('Q^1R^1', '|c|/nu^16 max halves: 1728, in [2^-26, 2^-25)'), ('Q^3R^0', '|c|/nu^18 max halves: 1728, in [2^-33, 2^-32)'), ('Q^2R^1', '|c|/nu^20 max halves: 1728, in [2^-40, 2^-39)')] (bounded; O-claim not finitely provable)"
+ },
+ {
+  "id": "P18-R083",
+  "holds": null,
+  "tested": "nu < 200",
+  "detail": "(50)-(52) (Q^3-R^2)Q^mR^n = sum O(nu^(4m+6n+6)) x^nu: exact coefficient/power ratios [('Q^1R^0', '|c|/nu^10 max halves: 1728, in [2^-6, 2^-5)'), ('Q^0R^1', '|c|/nu^12 max halves: 1728, in [2^-12, 2^-11)'), ('Q^2R^0', '|c|/nu^14 max halves: 1728, in [2^-19, 2^-18)'), ('Q^1R^1', '|c|/nu^16 max halves: 1728, in [2^-26, 2^-25)'), ('Q^3R^0', '|c|/nu^18 max halves: 1728, in [2^-33, 2^-32)'), ('Q^2R^1', '|c|/nu^20 max halves: 1728, in [2^-40, 2^-39)')] (bounded; O-claim not finitely provable)"
+ },
+ {
+  "id": "P18-R084",
+  "holds": true,
+  "tested": "n < 300 for the nine pairs; all other odd pairs with r+s <= 26, n < 40",
+  "detail": "(2) has no error term exactly for (1,1),(1,3),(1,5),(1,7),(1,11),(3,3),(3,5),(3,9),(5,7): failures []; other odd pairs with E identically 0: [] (none expected)"
+ },
+ {
+  "id": "P18-R085",
+  "holds": true,
+  "tested": "n < 400; bound n < 2000",
+  "detail": "(54) F_{r,s} = E(1) sum tau(n) x^n for r+s = 10 (exact; bad []), so O(nu^7) by the certified (48) bound: True"
+ },
+ {
+  "id": "P18-R086",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(55) F_{r,s} = sum O(nu^(r+s-1)) x^nu for r+s >= 14: [(14, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-40, 2^-39)'), (16, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-47, 2^-46)'), (18, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-54, 2^-53)'), (20, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-62, 2^-61)'), (24, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-76, 2^-75)')]"
+ },
+ {
+  "id": "P18-R087",
+  "holds": true,
+  "tested": "odd pairs r+s <= 30",
+  "detail": "(56)/(82): E_{r,s}(n) = coefficient of x^n in F_{r,s}; constants A_{r,s}, B_{r,s} rational; E_{r,s}(0) = 0: True"
+ },
+ {
+  "id": "P18-R088",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(55) F_{r,s} = sum O(nu^(r+s-1)) x^nu for r+s >= 14: [(14, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-40, 2^-39)'), (16, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-47, 2^-46)'), (18, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-54, 2^-53)'), (20, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-62, 2^-61)'), (24, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-76, 2^-75)')]"
+ },
+ {
+  "id": "P18-R089",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{1,1}(n) = (5 sigma_3(n) -6 n sigma_1(n))/12 exactly; bad []"
+ },
+ {
+  "id": "P18-R090",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{1,3}(n) = (7 sigma_5(n) -10 n sigma_3(n))/80 exactly; bad []"
+ },
+ {
+  "id": "P18-R091",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{1,5}(n) = (10 sigma_7(n) -21 n sigma_5(n))/252 exactly; bad []"
+ },
+ {
+  "id": "P18-R092",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{1,7}(n) = (11 sigma_9(n) -30 n sigma_7(n))/480 exactly; bad []"
+ },
+ {
+  "id": "P18-R093",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{1,11}(n) = (691 sigma_13(n) -2730 n sigma_11(n))/65520 exactly; bad []"
+ },
+ {
+  "id": "P18-R094",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{3,3}(n) = (1 sigma_7(n) +0 n sigma_5(n))/120 exactly; bad []"
+ },
+ {
+  "id": "P18-R095",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{3,5}(n) = (11 sigma_9(n) +0 n sigma_7(n))/5040 exactly; bad []"
+ },
+ {
+  "id": "P18-R096",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{3,9}(n) = (1 sigma_13(n) +0 n sigma_11(n))/2640 exactly; bad []"
+ },
+ {
+  "id": "P18-R097",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "Table IV: Sigma_{5,7}(n) = (1 sigma_13(n) +0 n sigma_11(n))/10080 exactly; bad []"
+ },
+ {
+  "id": "P18-R098",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "(58) sigma_1(1)sigma_3(n) + sigma_1(3)sigma_3(n-1) + ... + sigma_1(2n+1)sigma_3(0) = sigma_5(2n+1)/240; bad []"
+ },
+ {
+  "id": "P18-R099",
+  "holds": true,
+  "tested": "x^0..x^299",
+  "detail": "(59) reconstructed: 1^5x/(1-x^2) + 3^5x^3/(1-x^6) + 5^5x^5/(1-x^10) + ... = (x/(1-x^2) + 3x^3/(1-x^6) + ...)(1 + 240(1^3x^2/(1-x^2) + 2^3x^4/(1-x^4) + ...)): True"
+ },
+ {
+  "id": "P18-R100",
+  "holds": true,
+  "tested": "x = q^2, q-series to q^119",
+  "detail": "footnote to (25) and (60): Q(q^2) = (2K/pi)^4 (1 - k^2 + k^4) = phi^8(1 - k^2k'^2): True; R(q^2) = (2K/pi)^6 (1+k^2)(1-2k^2)(1-k^2/2) = phi^12 (k'^2-k^2)(1 + k^2k'^2/2): True; (k^2 + k'^2 = 1: True); third line of (60) read as Q^3 - R^2 = (27/4) phi^24 (kk')^4: True"
+ },
+ {
+  "id": "P18-R101",
+  "holds": true,
+  "tested": "q-series to q^199",
+  "detail": "(61) 2^(1/6) f(q) = k^(1/12) k'^(1/3) phi(q), 2^(1/3) f(q^2) = (kk')^(1/6) phi(q), 2^(2/3) f(q^4) = k^(1/3) k'^(1/12) phi(q): their 12th powers as integer identities (prod(1-q^n)^12 = psi(q^2)^2 phi(-q)^8 phi(q)^2 etc.): True True True"
+ },
+ {
+  "id": "P18-R102",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "OCR illegible"
+ },
+ {
+  "id": "P18-R103",
+  "holds": true,
+  "tested": "q-series to q^399",
+  "detail": "(64) reconstructed: f^3(q) = q^(1/8) - 3q^(9/8) + 5q^(25/8) - ...: True; f^5(q^2)/f^2(-q) = q^(1/3) - 2q^(4/3) + 4q^(16/3) - 5q^(25/3) + ... (1,2,4,5,... the numbers prime to 3): True; f^5(q)/f^2(q^2) = q^(1/24) - 5q^(25/24) + 7q^(49/24) - 11q^(121/24) + ... (1,5,7,11,...): True"
+ },
+ {
+  "id": "P18-R104",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "OCR illegible; growth statement"
+ },
+ {
+  "id": "P18-R105",
+  "holds": true,
+  "tested": "q^0..q^499",
+  "detail": "(66) phi(q) + phi(-q) = 2 phi(q^4)"
+ },
+ {
+  "id": "P18-R106",
+  "holds": true,
+  "tested": "n < 600",
+  "detail": "(67) phi^6(q) = sum O(nu^2) q^nu: r_6(n) <= 40 n^2 (since r_6 <= 20 sigma_2 < 20 zeta(2) n^2); and (section 26) phi^2(q) = sum O(nu^eps) q^nu: r_2(n) <= 4 d(n): True"
+ },
+ {
+  "id": "P18-R107",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "OCR illegible"
+ },
+ {
+  "id": "P18-R108",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(69): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+ },
+ {
+  "id": "P18-R109",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(70)-(73): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+ },
+ {
+  "id": "P18-R110",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "modular transformation at complex tau"
+ },
+ {
+  "id": "P18-R111",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "modular transformation"
+ },
+ {
+  "id": "P18-R112",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "modular transformation"
+ },
+ {
+  "id": "P18-R113",
+  "holds": true,
+  "tested": "odd r <= s, r+s <= 60",
+  "detail": "(84) E_{r,s}(1) = sigma_r(0)+sigma_s(0) - B - A is 0 exactly for r+s in {2,4,6,8,12} and nonzero otherwise: True"
+ },
+ {
+  "id": "P18-R114",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "Diophantine-analytic proof steps"
+ },
+ {
+  "id": "P18-R115",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(91) E_{r,s}(n) != o(n^((r+s)/2)): exact maxima of (E/E(1))^2/n^(r+s) grow: [(10, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)'), (14, 'max (E/E(1))^2/n^(r+s) = in [2^10, 2^11)'), (16, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)')] (not finitely provable)"
+ },
+ {
+  "id": "P18-R116",
+  "holds": true,
+  "tested": "n < 400 (and recurrence to 2000)",
+  "detail": "(92) sum tau(n) x^n = x{(1-x)(1-x^2)...}^24; the recurrence (99) sequence equals the product: True"
+ },
+ {
+  "id": "P18-R117",
+  "holds": true,
+  "tested": "all odd pairs with r+s in {10,14,16,18,20,24}, x^0..x^149",
+  "detail": "(93) sum E_{r,s}(n) x^n = E_{r,s}(1) x prod(1-x^n)^24 x {1, Q, R, Q^2, QR, Q^2R}: failures []"
+ },
+ {
+  "id": "P18-R118",
+  "holds": true,
+  "tested": "all odd pairs with r+s in {10,14,16,18,20,24}, x^0..x^149",
+  "detail": "(93) sum E_{r,s}(n) x^n = E_{r,s}(1) x prod(1-x^n)^24 x {1, Q, R, Q^2, QR, Q^2R}: failures []"
+ },
+ {
+  "id": "P18-R119",
+  "holds": true,
+  "tested": "r+s = 10, n < 300",
+  "detail": "(94) E_{r,s}(n) = E_{r,s}(1) tau(n); failures []"
+ },
+ {
+  "id": "P18-R120",
+  "holds": true,
+  "tested": "r+s in {14,16,18,20,24}, n < 200",
+  "detail": "(95) sigma_{r+s-11}(0) E_{r,s}(n) = E_{r,s}(1){sigma(0)tau(n) + sigma(1)tau(n-1) + ... + sigma(n-1)tau(1)}; failures []"
+ },
+ {
+  "id": "P18-R121",
+  "holds": true,
+  "tested": "all pairs with equal r+s in the tau family, m, n < 60",
+  "detail": "(96) E_{r,s}(n)E_{r',s'}(1) = E_{r,s}(1)E_{r',s'}(n) and (97) E_{r,s}(m)E_{r',s'}(n) = E_{r,s}(n)E_{r',s'}(m); failures []"
+ },
+ {
+  "id": "P18-R122",
+  "holds": true,
+  "tested": "x^0..x^399",
+  "detail": "(98) sum n tau(n) x^n = P sum tau(n) x^n: True"
+ },
+ {
+  "id": "P18-R123",
+  "holds": true,
+  "tested": "n < 2000 (product comparison to 600)",
+  "detail": "(99) tau(n) = -24/(n-1) {sigma(1)tau(n-1) + sigma(2)tau(n-2) + ... + sigma(n-1)tau(1)} (exact division) reproduces x prod(1-x^n)^24: True"
+ },
+ {
+  "id": "P18-R124",
+  "holds": true,
+  "tested": "2 <= n < 2000",
+  "detail": "(100) (n-1)tau(n) - 3(n-10)tau(n-1) + 5(n-28)tau(n-3) - 7(n-55)tau(n-6) + ... = 0 (term r: (-1)^r(2r+1)(n-1-9r(r+1)/2) tau(n - r(r+1)/2)); bad []"
+ },
+ {
+  "id": "P18-R125",
+  "holds": true,
+  "tested": "the 16 values legible in the OCR (n = 10, 11, 13-19, 23, 24, 26-30)",
+  "detail": "Table V: legible values equal tau(n) exactly; mismatches []; tau(1..30) = [1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612, -370944, -577738, 401856, 1217160, 987136, -6905934, 2727432, 10661420, -7109760, -4219488, -12830688, 18643272, 21288960, -25499225, 13865712, -73279080, 24647168, 128406630, -29211840]"
+ },
+ {
+  "id": "P18-R126",
+  "holds": true,
+  "tested": "n < 2000",
+  "detail": "section 18: tau(n) = O(n^7): certified |tau(n)| < 8192 n^7 on the range: True; not o(n^5): 1882 values with tau(n)^2 > n^10 (evidence only)"
+ },
+ {
+  "id": "P18-R127",
+  "holds": true,
+  "tested": "n < 2000",
+  "detail": "(101) sum tau(n) n^-s = prod 1/(1 - tau(p)p^-s + p^(11-2s)) <=> tau multiplicative and tau(p^(k+1)) = tau(p)tau(p^k) - p^11 tau(p^(k-1)); failures []"
+ },
+ {
+  "id": "P18-R128",
+  "holds": true,
+  "tested": "prime powers < 2000",
+  "detail": "(102) n^(-11/2) tau(n) = prod sin(1+a)theta_p / sin theta_p, cos theta_p = tau(p)/(2p^(11/2)): exact Chebyshev form tau(p^a) = sum_j (-1)^j C(a-j,j) tau(p)^(a-2j) p^(11j); bad []"
+ },
+ {
+  "id": "P18-R129",
+  "holds": true,
+  "tested": "m, n < 45 coprime",
+  "detail": "(103) tau(nn') = tau(n)tau(n') for coprime n, n'; bad []"
+ },
+ {
+  "id": "P18-R130",
+  "holds": true,
+  "tested": "primes p < 2000",
+  "detail": "(104) |tau(p)| <= 2 p^(11/2), checked exactly as tau(p)^2 < 4 p^11 (strict); violations []"
+ },
+ {
+  "id": "P18-R131",
+  "holds": true,
+  "tested": "n < 2000",
+  "detail": "(105) |tau(n)| <= n^(11/2) d(n), checked as tau(n)^2 <= n^11 d(n)^2; violations []"
+ },
+ {
+  "id": "P18-R132",
+  "holds": null,
+  "tested": "n < 2000",
+  "detail": "(106) |tau(n)| > n^(11/2) for an infinity of n: exact examples n < 2000 with tau(n)^2 > n^11: 213 values, first [11, 17, 29, 32, 47, 61, 67, 79, 103, 125] (infinitude not finitely checkable)"
+ },
+ {
+  "id": "P18-R133",
+  "holds": true,
+  "tested": "n < 400",
+  "detail": "section 19: Glaisher's Omega(n) (sum Omega(n) x^n = f^12(x^2)) behaves exactly like tau: multiplicative with Omega(p^(k+1)) = Omega(p)Omega(p^k) - p^5 Omega(p^(k-1)): True; Omega(even) = 0: True; Omega(p)^2 <= 4p^5: True"
+ },
+ {
+  "id": "P18-R134",
+  "holds": true,
+  "tested": "n < 300",
+  "detail": "(108) for r+s = 10: sum E(n) n^-s = E(1) prod 1/(1 - 2c_p p^-s + p^(r+s+1-2s)), 2c_p E(1) = E(p), c_p^2 <= p^(r+s+1): True True"
+ },
+ {
+  "id": "P18-R135",
+  "holds": true,
+  "tested": "r+s in {10,14,16,18,20,24}, n < 300",
+  "detail": "{10: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 14: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 16: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 18: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 20: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 24: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True'}"
+ },
+ {
+  "id": "P18-R136",
+  "holds": true,
+  "tested": "r+s in {10,14,16,18,20,24}, n < 300",
+  "detail": "{10: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 14: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 16: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 18: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 20: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 24: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True'}"
+ },
+ {
+  "id": "P18-R137",
+  "holds": null,
+  "tested": "r+s in {10,...,24}, n < 300",
+  "detail": "lower-order evidence (exact integer comparisons; an Omega/not-o statement is not finitely checkable): {10: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 30 values, e.g. [11, 17, 29, 32]', 14: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 66 values, e.g. [2, 6, 7, 14]', 16: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 83 values, e.g. [2, 4, 5, 10]', 18: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 62 values, e.g. [3, 8, 9, 13]', 20: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 65 values, e.g. [3, 7, 11, 12]', 24: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 56 values, e.g. [5, 7, 17, 20]'}"
+ },
+ {
+  "id": "P18-R138",
+  "holds": null,
+  "tested": "n < 300",
+  "detail": "(111): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+ },
+ {
+  "id": "P18-R139",
+  "holds": true,
+  "tested": "x^0..x^2999",
+  "detail": "(112) x{(1-x^24)(1-x^48)...} = sum +-x^(n^2), n = 1, 5, 7, 11, ... prime to 6, sign chi12(n): True"
+ },
+ {
+  "id": "P18-R140",
+  "holds": true,
+  "tested": "x^0..x^2999",
+  "detail": "(112) x{(1-x^24)(1-x^48)...} = sum +-x^(n^2), n = 1, 5, 7, 11, ... prime to 6, sign chi12(n): True"
+ },
+ {
+  "id": "P18-R141",
+  "holds": true,
+  "tested": "x^0..x^2999",
+  "detail": "(113) x{(1-x^8)(1-x^16)...}^3 = x - 3x^9 + 5x^25 - 7x^49 + ...: True"
+ },
+ {
+  "id": "P18-R142",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(114) sum psi_1(n) n^-s = 1/((1+5^-2s)(1+7^-2s)(1-11^-2s)(1-13^-2s)...): multiplicative, psi_1(p^2k) = chi12(p)^k, odd powers 0: True"
+ },
+ {
+  "id": "P18-R143",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(115) sum psi_3(n) n^-s = 1/((1+3^(1-2s))(1-5^(1-2s))(1+7^(1-2s))(1+11^(1-2s))...): multiplicative, psi_3(p^2k) = (chi4(p) p)^k: True"
+ },
+ {
+  "id": "P18-R144",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(116) |psi_1(n)| <= 1 and |psi_3(n)| <= sqrt n (as psi_3(n)^2 <= n): True"
+ },
+ {
+  "id": "P18-R145",
+  "holds": true,
+  "tested": "families m^2 < 3000",
+  "detail": "(117) equality for an infinity of n: |psi_1(m^2)| = 1 for every m prime to 6 and |psi_3(m^2)| = m for every odd m (these families are infinite by (112)-(113)): True"
+ },
+ {
+  "id": "P18-R146",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(118)-(120) psi_2: n = (5^a 7^b 11^c 17^d ...)^2 13^e 37^f 61^g ... gives psi_2(n) = (-1)^(...) (1+a_13)(1+a_37)...; 0 otherwise. Exact rule confirmed: p = 5 (mod 12): psi_2(p^2k) = (-1)^k; p = 7, 11 (mod 12): +1; p = 1 (mod 12): (1+a) for p = u^2+(6v)^2, (-1)^a(1+a) for p = u^2+(6v-3)^2; bad []"
+ },
+ {
+  "id": "P18-R147",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(118)-(120) psi_2: n = (5^a 7^b 11^c 17^d ...)^2 13^e 37^f 61^g ... gives psi_2(n) = (-1)^(...) (1+a_13)(1+a_37)...; 0 otherwise. Exact rule confirmed: p = 5 (mod 12): psi_2(p^2k) = (-1)^k; p = 7, 11 (mod 12): +1; p = 1 (mod 12): (1+a) for p = u^2+(6v)^2, (-1)^a(1+a) for p = u^2+(6v-3)^2; bad []"
+ },
+ {
+  "id": "P18-R148",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(118)-(120) psi_2: n = (5^a 7^b 11^c 17^d ...)^2 13^e 37^f 61^g ... gives psi_2(n) = (-1)^(...) (1+a_13)(1+a_37)...; 0 otherwise. Exact rule confirmed: p = 5 (mod 12): psi_2(p^2k) = (-1)^k; p = 7, 11 (mod 12): +1; p = 1 (mod 12): (1+a) for p = u^2+(6v)^2, (-1)^a(1+a) for p = u^2+(6v-3)^2; bad []"
+ },
+ {
+  "id": "P18-R149",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(121) |psi_2(n)| <= d(n): True; (122) |psi_2(n)| >= 1 infinitely often (e.g. |psi_2(13^k)| = k+1): True"
+ },
+ {
+  "id": "P18-R150",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(123)-(124) psi_6 (x prod(1-x^4n)^6): Pi_1 = prod_{p=3 mod 4} 1/(1-p^(2-2s)), Pi_2 = prod_{p=1 mod 4} 1/(1 - 2c_p p^-s + p^(2-2s)), c_p = u^2-(2v)^2, p = u^2+(2v)^2; psi_6(n)/n = prod sin(1+a)theta_p/sin theta_p in exact Chebyshev form; bad []"
+ },
+ {
+  "id": "P18-R151",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(123)-(124) psi_6 (x prod(1-x^4n)^6): Pi_1 = prod_{p=3 mod 4} 1/(1-p^(2-2s)), Pi_2 = prod_{p=1 mod 4} 1/(1 - 2c_p p^-s + p^(2-2s)), c_p = u^2-(2v)^2, p = u^2+(2v)^2; psi_6(n)/n = prod sin(1+a)theta_p/sin theta_p in exact Chebyshev form; bad []"
+ },
+ {
+  "id": "P18-R152",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(125) |psi_6(n)| <= n d(n): True (and the proved |psi_6(n)| < 2n d(n): True); (126) |psi_6(n)| >= n infinitely often (psi_6(9^k) = 9^k): True"
+ },
+ {
+  "id": "P18-R153",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(127) psi_4 (x prod(1-x^6n)^4): n = (5^a 11^b 17^c ...)^2 7^d 13^e 19^f ... gives psi_4(n)/sqrt(n) = (-1)^(a+b+...) prod sin(1+a_p)theta_p/sin theta_p with 2 sqrt(p) cos theta_p = 2x, p = 3u^2 + x^2, x = 1 +- 3v = 1 (mod 3); 0 otherwise; bad []"
+ },
+ {
+  "id": "P18-R154",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": "(128) psi_8 (x prod(1-x^3n)^8): n = (2^a 5^b 11^c ...)^2 7^d 13^e ... gives psi_8(n)/n^(3/2) = (-1)^(...) prod sin 3(1+a_p)theta_p/sin 3theta_p (theta_p as in (127)); 0 otherwise; bad []"
+ },
+ {
+  "id": "P18-R155",
+  "holds": true,
+  "tested": "s = 1..4, n < 80",
+  "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+ },
+ {
+  "id": "P18-R156",
+  "holds": true,
+  "tested": "first values",
+  "detail": "Bernoulli 1/6, 1/30, 1/42, 1/30 and Euler 1, 1, 5, 61, 1385 as listed in section 24: True"
+ },
+ {
+  "id": "P18-R157",
+  "holds": true,
+  "tested": "s in {2,6,10,14}, n < 200",
+  "detail": "(135) s+2 a multiple of 4: (2^s - 1) B_s delta_2s(n) = 2s{sigma_(s-1)(n) - 2^s sigma_(s-1)(n/4)} exactly (with factor 2s; the OCR shows 's'); bad []"
+ },
+ {
+  "id": "P18-R158",
+  "holds": true,
+  "tested": "s = 1..4, n < 80",
+  "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+ },
+ {
+  "id": "P18-R159",
+  "holds": true,
+  "tested": "s = 1..4, n < 80",
+  "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+ },
+ {
+  "id": "P18-R160",
+  "holds": null,
+  "tested": "s = 5..9, 40 <= n < 80",
+  "detail": "(138)/(140) e_2s = o(delta_2s): exact max |e/delta| [(10, '12152/24018977'), (12, '522/1755397'), (14, '1024/17602325'), (16, '2522992/67954652777'), (18, 'in [2^-16, 2^-15)')] (decreasing evidence; asymptotic not finitely provable)"
+ },
+ {
+  "id": "P18-R161",
+  "holds": null,
+  "tested": "s = 3..8, n < 400",
+  "detail": "(139) H n^(s-1) < delta_2s(n) < K n^(s-1): exact extrema of delta_2s(n)/n^(s-1) [(3, 'min 512/49, max 129792/6241'), (4, 'min 14, max 229271/12000'), (5, 'min 1249280000/105459123, max 759893952216/55783203125'), (6, 'min in [2^2, 2^3), max 11751851056/1418090625'), (7, 'min 5437952/1318149, max in [2^2, 2^3)'), (8, 'min 127/68, max in [2^0, 2^1)')] (positive and bounded on the range)"
+ },
+ {
+  "id": "P18-R162",
+  "holds": null,
+  "tested": "s = 5..9, 40 <= n < 80",
+  "detail": "(138)/(140) e_2s = o(delta_2s): exact max |e/delta| [(10, '12152/24018977'), (12, '522/1755397'), (14, '1024/17602325'), (16, '2522992/67954652777'), (18, 'in [2^-16, 2^-15)')] (decreasing evidence; asymptotic not finitely provable)"
+ },
+ {
+  "id": "P18-R163",
+  "holds": null,
+  "tested": "s = 5..9, n < 80",
+  "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+ },
+ {
+  "id": "P18-R164",
+  "holds": true,
+  "tested": "2s = 10..24, q^0..q^59",
+  "detail": "e_2s is exactly a combination of the eta products f^a(-q) f^b(q^2) of Table VI for every 2s = 10..24: True"
+ },
+ {
+  "id": "P18-R165",
+  "holds": true,
+  "tested": "s = 1..4, n < 80",
+  "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+ },
+ {
+  "id": "P18-R166",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [16]): False. The exact identity is 5 f_10(q) = 32 f^-4(-q) f^14(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R167",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [8]): False. The exact identity is 1 f_12(q) = 16 f^0(-q) f^12(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R168",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [728]): False. The exact identity is 61 f_14(q) = 1456 f^4(-q) f^10(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R169",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [256]): False. The exact identity is 17 f_16(q) = 512 f^8(-q) f^8(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R170",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [24416, -286]): False. The exact identity is 1385 f_18(q) = 48832 f^12(-q) f^6(q^2) + -512 f^-12(-q) f^30(q^2): True; exact/printed coefficient ratios ['2', '256/143'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R171",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [616, -128]): False. The exact identity is 31 f_20(q) = 1232 f^16(-q) f^4(q^2) + -256 f^-8(-q) f^28(q^2): True; exact/printed coefficient ratios ['2', '2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R172",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [1103272, -821888]): False. The exact identity is 50521 f_22(q) = 2218832 f^20(-q) f^2(q^2) + -1889536 f^-4(-q) f^26(q^2): True; exact/printed coefficient ratios ['277354/137909', '14762/6421'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R173",
+  "holds": false,
+  "tested": "q^0..q^59",
+  "detail": "as printed (OCR coefficients [16576, -32768]): False. The exact identity is 691 f_24(q) = 33152 f^24(-q) f^0(q^2) + -65536 f^0(-q) f^24(q^2): True; exact/printed coefficient ratios ['2', '2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+ },
+ {
+  "id": "P18-R174",
+  "holds": true,
+  "tested": "n < 200",
+  "detail": "(148)/(163) (691/128) e_24(n) = 259(-1)^(n-1) tau(n) - 512 tau(n/2) exactly: True; with 691/64 (the normalisation of the OCR'd Table VI) it fails: True"
+ },
+ {
+  "id": "P18-R175",
+  "holds": null,
+  "tested": "no exact check",
+  "detail": "no exact formulation of 'definition by complex divisors' for tau"
+ },
+ {
+  "id": "P18-R176",
+  "holds": null,
+  "tested": "s = 5..9, n < 80",
+  "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+ },
+ {
+  "id": "P18-R177",
+  "holds": null,
+  "tested": "s = 5..9, n < 80",
+  "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+ },
+ {
+  "id": "P18-R178",
+  "holds": null,
+  "tested": "s = 5..9, n < 80",
+  "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+ },
+ {
+  "id": "P18-R179",
+  "holds": null,
+  "tested": "s = 5..9, n < 80",
+  "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+ },
+ {
+  "id": "P18-R180",
+  "holds": true,
+  "tested": "n < 600",
+  "detail": "(155)-(156) e_10(n)/e_10(1): Euler factor 1/(1+2^(2-s)) at 2, 1/(1-p^(4-2s)) for p = 3 (mod 4), 1/(1 - 2c_p p^-s + p^(4-2s)) for p = 1 (mod 4) with c_p = u^2 - (4v)^2, u^2 + (4v)^2 = p^2; closed form with sin 4(1+a)theta_p / sin 4theta_p (tan theta_p = v/u, u^2+v^2 = p); bad []"
+ },
+ {
+  "id": "P18-R181",
+  "holds": true,
+  "tested": "n < 600",
+  "detail": "(157) |e_10(n)| <= e_10(1) n^2 d(n): True; (158) |e_10(n)| >= e_10(1) n^2 infinitely often (n = 9^k): True"
+ },
+ {
+  "id": "P18-R182",
+  "holds": true,
+  "tested": "n < 600",
+  "detail": "(159) e_12(n)/e_12(1) = coefficient of f^12(q^2): Euler product prod_{p odd} 1/(1 - 2c_p p^-s + p^(5-2s)), c_p^2 <= p^5: True True; (160) |e_12(n)| <= e_12(1) n^(5/2) d(n): True; e_12(even) = 0: True"
+ },
+ {
+  "id": "P18-R183",
+  "holds": true,
+  "tested": "n < 600",
+  "detail": "(161) e_16(n)/e_16(1): factor (1+2^(4-s))/(1+2^(3-s)) at 2 (a(2^k) = -(-8)^k): True; prod_{p odd} 1/(1 - 2c_p p^-s + p^(7-2s)), c_p^2 <= p^7: True True; (162) |e_16(n)| <= e_16(1) n^(7/2) d(n): True"
+ },
+ {
+  "id": "P18-R184",
+  "holds": true,
+  "tested": "n < 200",
+  "detail": "(148)/(163) (691/128) e_24(n) = 259(-1)^(n-1) tau(n) - 512 tau(n/2) exactly: True; with 691/64 (the normalisation of the OCR'd Table VI) it fails: True"
+ }
+]

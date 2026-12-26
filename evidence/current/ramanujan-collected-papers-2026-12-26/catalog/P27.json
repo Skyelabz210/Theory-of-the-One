@@ -1,0 +1,1304 @@
+[
+ {
+  "id": "P27-R01",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "216",
+  "where": "section 1, eq (1.1)",
+  "statement_as_written": "It is well known that int_{-pi/2}^{pi/2} (cos t)^m e^{int} dt = pi Gamma(m+1)/(2^m Gamma(1+(m+n)/2) Gamma(1+(m-n)/2)) if R(m) > -1.",
+  "transcription_note": "OCR garbled; the display '(l-D = ^' is reconstructed as the classical formula; confirmed exactly for integer m, n.",
+  "kind": "integral",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "binomial expansion of cos^m t and int e^{ijt} over (-pi/2, pi/2) (= pi or 2 sin(j pi/2)/j): exact element of Q + Q pi compared with the Gamma value (half-integer Gammas give sqrt pi exactly)",
+  "reason_if_not_full": "exact for integer m and n; general complex m is analytic",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "120 (m, n) pairs, m <= 9",
+   "detail": "binomial expansion of cos^m gives exactly pi Gamma(m+1)/(2^m Gamma(1+(m-n)/2) Gamma(1+(m+n)/2)), half-integer Gamma included"
+  }
+ },
+ {
+  "id": "P27-R02",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "216",
+  "where": "section 1, eq (1.2)",
+  "statement_as_written": "If n is real (n != +-pi) and R(a+b) > 1, or n = +-pi and R(a+b) > 2: int_{-inf}^{inf} e^{inx} dx/(Gamma(a+x)Gamma(b-x)) = (2cos n/2)^{a+b-2} e^{in(b-a)/2}/Gamma(a+b-1) or 0, according as |n| < pi or |n| >= pi.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "integer a, b: 1/(Gamma(a+x)Gamma(b-x)) = (-1)^a sin(pi x)/(pi prod_{j=1-a}^{b-1}(j-x)); each pole gives pi(-1)^j e^{inj}; the sum is compared exactly as a Laurent polynomial in e^{in/2}",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "45 integer pairs, as Laurent polynomials in e^{in/2}",
+   "detail": "for |n| < pi each pole contributes pi(-1)^j e^{inj}; the sum is (2cos n/2)^(a+b-2) e^{in(b-a)/2}/Gamma(a+b-1) exactly; for |n| > pi every term vanishes"
+  }
+ },
+ {
+  "id": "P27-R03",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "216",
+  "where": "section 1, eq (1.21)",
+  "statement_as_written": "In particular int_{-inf}^{inf} dx/(Gamma(a+x)Gamma(b-x)) = 2^{a+b-2}/Gamma(a+b-1), if R(a+b) > 1.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation for integer and half-integer pairs",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "92 integer and half-integer pairs (a, b), a+b in 2..10",
+   "detail": "exact residue evaluation of the trig x rational integrand equals 2^(a+b-2)/Gamma(a+b-1)"
+  }
+ },
+ {
+  "id": "P27-R04",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "216",
+  "where": "section 1, eq (1.22)",
+  "statement_as_written": "int_0^inf dx/(Gamma(a+x)Gamma(a-x)) = 2^{2a-3}/Gamma(2a-1), if R(a) > 1/2.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact at a = 3/2, 2, ..., 15/2",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "a = 3/2, 2, ..., 15/2 (13 values)",
+   "detail": "exact"
+  }
+ },
+ {
+  "id": "P27-R05",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "216",
+  "where": "section 1, eq (1.23)",
+  "statement_as_written": "If a is an integer n + 1, (1.22) reduces to int_0^inf sin(pi x) dx/(x{1 - x^2/1^2}{1 - x^2/2^2}...{1 - x^2/n^2}) = pi 2^{2n-1}(n!)^2/(2n)!.",
+  "transcription_note": "OCR garbled; right side reconstructed from (1.22) with a = n+1 ('2 \"(2^').",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact residue sum of sin(pi x) times the rational function; the rational multiple 2^{2n-1}(n!)^2/(2n)! of pi",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R05",
+   "sequence": "P27-R05"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 0..8",
+   "detail": "exact residue sum"
+  }
+ },
+ {
+  "id": "P27-R06",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "216",
+  "where": "section 1, eq (1.24)",
+  "statement_as_written": "Since sin(m pi x)/sin(pi x) = 1 + 2cos 2pi x + 2cos 4 pi x + ... or 2cos pi x + 2cos 3 pi x + ..., according as m is odd or even: int_0^inf sin(m pi x) dx/(x{1-x^2/1^2}...{1-x^2/n^2}) = pi 2^{2n-1}(n!)^2/(2n)! or 0 according as m is odd or even (m, n positive integers).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact residue evaluation for n = 1..6, m = 1..8",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "48 (m, n) pairs",
+   "detail": "value K for m odd, 0 for m even, exactly"
+  }
+ },
+ {
+  "id": "P27-R07",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "216",
+  "where": "section 1, eq (1.25)",
+  "statement_as_written": "If l, m, n are positive integers, int_0^inf (sin m pi x)^{2l-1} dx/(x{1-x^2/1^2}...{1-x^2/n^2}) = (C(2l-2,l-1)/2^{2l-2}) pi 2^{2n-1}(n!)^2/(2n)! or 0, according as m is odd or even.",
+  "transcription_note": "OCR garbled; the integrand power and the factor are reconstructed (expanding sin^{2l-1} in multiple angles and applying (1.24)); confirmed exactly.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact residue evaluation for l <= 3, m <= 4, n <= 4",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R07",
+   "sequence": "P27-R07"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "48 (l, m, n) triples",
+   "detail": "odd powers of sin(m pi x): factor C(2l-2,l-1)/4^(l-1) for m odd, 0 for m even"
+  }
+ },
+ {
+  "id": "P27-R08",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "217",
+  "where": "section 1, eq (1.26)",
+  "statement_as_written": "'It follows that ...' (1.26): an integral over x{1 - ...}{1 - ...}... equal to a value or 0 according as m is odd or even.",
+  "transcription_note": "OCR garbled; the display (1.26) is illegible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible in the source",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible in the source"
+  }
+ },
+ {
+  "id": "P27-R09",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "217",
+  "where": "section 1, eq (1.27)",
+  "statement_as_written": "Similarly int_0^inf (sin 2m pi x)^{2l-1} dx/(x{1-x^2/1^2}...{1-x^2/n^2}) = 0 for all positive integral values of l, m and n.",
+  "transcription_note": "OCR garbled; '(sin rmrz)- 1' read as (sin 2m pi x)^{2l-1}; confirmed exactly.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact residue evaluation: every frequency is a multiple of 2pi",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "36 (l, m, n) triples",
+   "detail": "exactly 0 (every frequency is a multiple of 2pi > pi)"
+  }
+ },
+ {
+  "id": "P27-R10",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "217",
+  "where": "section 1, (1.3)(i)",
+  "statement_as_written": "(i) If R(a+b) > 1 and R(c+d) > 1, an identity between int (2cos pi z)^{c+d-2} e^{...}/(Gamma(a+z)Gamma(b-z)) dz over a finite range and Gamma(a+b-1)Gamma(c+d-1) int dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)).",
+  "transcription_note": "OCR garbled; the display is illegible; its consequence (7.1) is checked.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible in the source",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible in the source"
+  }
+ },
+ {
+  "id": "P27-R11",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "217",
+  "where": "section 1, eq (1.4)",
+  "statement_as_written": "(ii) If m, n are integers, one odd and one even, m > 0 and R(a+b) > 2: (a+b-2) int_xi^inf (cos pi x)^m e^{in pi x} dx/(Gamma(a+x)Gamma(b-x)) = int_xi^{xi+1} (cos pi x)^m e^{in pi x} dx/(Gamma(a-1+x)Gamma(b-x)), xi any real number.",
+  "transcription_note": "OCR garbled; limits and exponent reconstructed from his proof (the difference f(xi) has zero derivative and vanishes).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the telescoping identity 1/(Gamma(a-1+x)Gamma(b-x)) + 1/(Gamma(a+x)Gamma(b-1-x)) = (a+b-2)/(Gamma(a+x)Gamma(b-x)) and the sign (-1)^{m+n} = -1 under x -> x+1",
+  "reason_if_not_full": "integrals over a half line of a non-elementary integrand; only the algebraic heart is exact",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "27 rational points; m+n odd up to 10",
+   "detail": "the telescoping identity behind (1.4): (a+b-2) int_xi^inf F = int_xi^{xi+1} G (both sides' derivatives agree)"
+  }
+ },
+ {
+  "id": "P27-R12",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "217-218",
+  "where": "section 2, eqs (2.1), (2.2)",
+  "statement_as_written": "If f_r(xi) = int (x+e_1)...(x+e_r) F(x)/Gamma(xi +- x) dx then f_{r+1}(xi+1) = +-{f_r(xi) - (xi -+ e_{r+1}) f_r(xi+1)}; similarly, with Gamma(xi +- x) in the numerator, f_{r+1}(xi) = +-{f_r(xi+1) - (xi -+ e_{r+1}) f_r(xi)}.",
+  "transcription_note": "OCR garbled; signs of e_{r+1} reconstructed from the Gamma recurrence.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the integrand identities (x+e) = (xi+x) - (xi-e) and (xi-x) = -(x+e) + (xi+e), exact",
+  "reason_if_not_full": "general F",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "rational points",
+   "detail": "the one-step recurrences are exact linear identities in x"
+  }
+ },
+ {
+  "id": "P27-R13",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "218",
+  "where": "section 2, eq (2.3)",
+  "statement_as_written": "If P is a polynomial of degree r and N >= r: int P(x)F(x) dx/Gamma(xi +- x) = sum_{nu=0}^{N} (f(xi - nu)/nu!) (+-Delta)^nu P(...), f(xi) = int F(x)/Gamma(xi +- x) dx.",
+  "transcription_note": "OCR garbled; the argument of the differenced polynomial is unreadable; the exact forms Delta^nu P(1-xi) (+ case) and (-Delta)^nu P(xi-1-nu) (- case) are derived and confirmed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Newton's interpolation: P(x) = sum Delta^nu P(1-xi)(xi+x-1)...(xi+x-nu)/nu! and the mirror form, exact on random rational polynomials",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "40 random rational polynomials / points",
+   "detail": "P(x)/Gamma(xi+-x) and P(x)Gamma(xi+-x) expand exactly in shifted Gammas with Newton differences (the identities behind (2.3), (2.4))"
+  }
+ },
+ {
+  "id": "P27-R14",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "218",
+  "where": "section 2, eq (2.4)",
+  "statement_as_written": "Similarly, using P(x) = (1+Delta)^{...} P(...), if f(xi) = int Gamma(xi +- x) F(x) dx, then int Gamma(xi +- x) P(x) F(x) dx = sum_{nu=0}^N (f(xi + nu)/nu!) (+-Delta)^nu P{-+(xi + nu)}...",
+  "transcription_note": "OCR garbled; confirmed forms: Delta^nu P(-xi-nu) (+), (-Delta)^nu P(xi) (-).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "P(x) = sum Delta^nu P(-xi-nu)(xi+x)_nu/nu! and P(x) = sum (-Delta)^nu P(xi)(xi-x)_nu/nu!, exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R14",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "40 random rational polynomials / points",
+   "detail": "P(x)/Gamma(xi+-x) and P(x)Gamma(xi+-x) expand exactly in shifted Gammas with Newton differences (the identities behind (2.3), (2.4))"
+  }
+ },
+ {
+  "id": "P27-R15",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "218",
+  "where": "section 2, eq (2.5)",
+  "statement_as_written": "Applying (2.3) to (1.2): if n real except +-pi and R(a+b) > 1+r (or n = +-pi, R(a+b) > 2+r), N >= r = deg P: int P(x)e^{inx}dx/(Gamma(a+x)Gamma(b-x)) = sum_{nu=0}^N k_nu (2cos n/2)^{a+b-nu-2} e^{in(b-a)/2}/(nu! Gamma(a+b-nu-1)) or 0, according as |n| < pi or |n| > pi, k_nu being either e^{in nu/2} Delta^nu P(1-a) or e^{-in nu/2}(-Delta)^nu P(b-1-nu). It is immaterial which value of k_nu we take.",
+  "transcription_note": "OCR garbled; second form of k_nu reconstructed as e^{-in nu/2}(-Delta)^nu P(b-1-nu).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "integer a, b: exact residue evaluation vs both forms of k_nu, as Laurent polynomials in e^{in/2}",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R15",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "126 (a, b, P, k_nu choice) cases",
+   "detail": "both forms of k_nu give the same exact Laurent polynomial as the residue evaluation ('immaterial which value of k_nu we take')"
+  }
+ },
+ {
+  "id": "P27-R16",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "219",
+  "where": "section 2, eq (2.6)",
+  "statement_as_written": "If ... Gamma(xi_r + x) ..., where -p is a positive integer, then it is well known that Delta^nu P ... = (b-nu)...(b+...)/(...).",
+  "transcription_note": "OCR garbled; illegible.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible in the source",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible in the source"
+  }
+ },
+ {
+  "id": "P27-R17",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "219",
+  "where": "section 2, eqs (2.7)-(2.81)",
+  "statement_as_written": "(1.2) restated; hence, under the conditions of (2.5), int P(x) e^{inx} dx/(Gamma(a+x)Gamma(b-x)) = 0 when |n| > pi (2.8), and the boundary value at n = +-pi (2.81).",
+  "transcription_note": "OCR garbled; (2.71) and (2.81) only partly legible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation gives 0 for n = +-pi (R(a+b) > 2 + r), +-2pi, 3pi",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "100 cases n = +-pi, +-2pi, 3pi",
+   "detail": "exactly 0"
+  }
+ },
+ {
+  "id": "P27-R18",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "219-220",
+  "where": "section 3, eq (3.1)",
+  "statement_as_written": "If phi(z) = sum C_nu z^nu converges for |z| = 1, then int phi(e^{isx}) e^{inx} dx/(Gamma(a+x)Gamma(b-x)) = (1/Gamma(a+b-1)) sum C_nu (2cos((n+nu s)/2))^{a+b-2} e^{i(n+nu s)(b-a)/2}, the summation bounded by -(pi+n)/s < nu < (pi-n)/s, under conditions (i)-(iv).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "s = 2pi, n an even multiple of pi, phi a Laurent polynomial: exact residue evaluation keeps exactly the one admissible term",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "25 cases",
+   "detail": "only the term with |n + 2 pi mu| < pi survives, exactly as in (3.1)/(3.2)"
+  }
+ },
+ {
+  "id": "P27-R19",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "220",
+  "where": "section 3, eqs (3.11)-(3.14)",
+  "statement_as_written": "The integrals int dx/(x(p e^{imx} + q e^{-imx}) Gamma(a+x)Gamma(b-x)) (|p| != |q|), (3.12), (3.13), (3.14) can be evaluated at once; e.g. the value of (3.14) involves the Bessel function J_nu and {(q+p)/(q-p)}^{...}.",
+  "transcription_note": "OCR garbled; integrands of (3.12)-(3.14) illegible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible; values are Bessel / power expressions in transcendental parameters",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible; values are Bessel / power expressions in transcendental parameters"
+  }
+ },
+ {
+  "id": "P27-R20",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "221",
+  "where": "section 3, eq (3.2)",
+  "statement_as_written": "When s = 2pi: int phi(e^{2pi i x}) e^{inx} dx/(Gamma(a+x)Gamma(b-x)) = C_{-[(pi+n)/2pi]} {2cos(n/2 - pi[(pi+n)/2pi])}^{a+b-2} e^{...}/Gamma(a+b-1), under conditions (i)-(iv); ([x] the greatest integer not exceeding x). Note |2cos n/2| = 2cos(n/2 - pi[(pi+n)/2pi]).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "for every rational n/pi (not an odd integer) exactly one integer mu has |n/pi + 2 mu| < 1, namely mu = -[(1+n/pi)/2], and |n/pi - 2[(1+n/pi)/2]| <= 1 (cosine non-negative); exact integer arithmetic",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "475 rational values of n/pi",
+   "detail": "exactly one surviving term, at -[(pi+n)/2pi]; the cosine argument lies in [-pi/2, pi/2]"
+  }
+ },
+ {
+  "id": "P27-R21",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "221",
+  "where": "section 4, eq (4.1)",
+  "statement_as_written": "If a is not real, n real, and conditions (i)-(iv): int Gamma(a+x) e^{inx} dx/Gamma(b+x) = 0 or +-2pi i e^{...}(2 sin n/2)^{b-a-1}.../Gamma(b-a) (zero when n and I(a) have the same sign; plus when n >= 0, I(a) < 0; minus when n <= 0, I(a) > 0).",
+  "transcription_note": "OCR garbled; the right side is only partly legible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "b = a + r + 1 (r a non-negative integer): the integrand is rational and the residue sum is exactly e^{-ina}(1-e^{-in})^r/r! (see (4.12))",
+  "reason_if_not_full": "general b - a: not elementary",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R21",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 0..19 (Laurent polynomials in z = e^{-in})",
+   "detail": "the residue sum equals e^{-ina}(1 - e^{-in})^r/r! = e^{-in(a + r/2)}(2i sin n/2)^r/r! exactly"
+  }
+ },
+ {
+  "id": "P27-R22",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "222",
+  "where": "section 4, eq (4.11)",
+  "statement_as_written": "int Gamma(a+x)/Gamma(b+x) dx = 0 if a is not real and R(a-b) < -1.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "b - a = r + 1 integer: all poles in one half-plane and the residue sum sum (-1)^k/(k!(r-k)!) = 0 exactly",
+  "reason_if_not_full": "non-integer b - a not elementary",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R22",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 1..29",
+   "detail": "all poles on one side and the residue sum is 0 exactly"
+  }
+ },
+ {
+  "id": "P27-R23",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "222",
+  "where": "section 4, eq (4.12)",
+  "statement_as_written": "If a is not real, n real, and r a positive integer (or r = 0, n != 0): int Gamma(a+x) e^{inx} dx/Gamma(a+r+1+x) = 0 or +-2 pi i e^{-ina}(1 - e^{-in})^r/r!, values selected as in (4.1).",
+  "transcription_note": "OCR garbled; right side reconstructed by residues (OCR shows only the selection rule).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "residues at x = -a-k: e^{-ina} z^k (-1)^k/(k!(r-k)!), z = e^{-in}; their sum equals e^{-ina}(1-z)^r/r!, exact as Laurent polynomials",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R23",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 0..19 (Laurent polynomials in z = e^{-in})",
+   "detail": "the residue sum equals e^{-ina}(1 - e^{-in})^r/r! = e^{-in(a + r/2)}(2i sin n/2)^r/r! exactly"
+  }
+ },
+ {
+  "id": "P27-R24",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "222",
+  "where": "section 4, eq (4.2)",
+  "statement_as_written": "If a, b not real, n real and conditions (i)-(iii): int Gamma(a+x)Gamma(b-x) e^{inx} dx = 2 pi i e^{...}(2cos n/2)^{-a-b} Gamma(a+b) x (eta_n(b) exp{i pi (a+b)[(pi+n)/2pi]} - eta_n(-a) exp{-i pi (a+b)[(pi+n)/2pi]}), eta_n(xi) = 0, 1 or -1 by the signs of pi - n and I(xi).",
+  "transcription_note": "OCR garbled; ",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "Gamma at complex non-real arguments: no rational or integer reduction exists (the product is never trig x rational)",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "Gamma at complex non-real arguments: no rational or integer reduction exists (the product is never trig x rational)"
+  }
+ },
+ {
+  "id": "P27-R25",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "222",
+  "where": "section 4, eq (4.21)",
+  "statement_as_written": "If a, b not real and R(a+b) < 1: int Gamma(a+x)Gamma(b-x) dx = 0 or +-2^{1-a-b} pi i Gamma(a+b)? (zero when I(a), I(b) differ in sign; plus when both negative; minus when both positive).",
+  "transcription_note": "OCR garbled; '0 or + j7iT (a + ft)': the factor in front of Gamma(a+b) is not legible (contour rotation suggests 2pi i Gamma(a+b)/2^{a+b}).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "complex Gamma values; no exact reduction",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "complex Gamma values; no exact reduction"
+  }
+ },
+ {
+  "id": "P27-R26",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "222",
+  "where": "section 4, eq (4.3)",
+  "statement_as_written": "If n is zero or a multiple of 2pi, xi real, a not a real number <= -1/2 and R(b-a) > 1: an evaluation of int Gamma(a+x) e^{inx}.../Gamma(b+x) over [xi, ...].",
+  "transcription_note": "OCR garbled; illegible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible in the source",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible in the source"
+  }
+ },
+ {
+  "id": "P27-R27",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "223",
+  "where": "section 4, eq (4.4)",
+  "statement_as_written": "If n is an odd multiple of pi, a and xi as in (4.3), b not real and R(a+b) < 0: (a+b) int Gamma(a+x)Gamma(b-x)e^{inx}dx = int ... Gamma(a+x)Gamma(b+1-x) e^{inx} dx (proved like (1.4)).",
+  "transcription_note": "OCR garbled; ",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "complex Gamma; analogue of (1.4) whose algebraic heart (the telescoping identity) is checked under (1.4)",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "complex Gamma; analogue of (1.4) whose algebraic heart (the telescoping identity) is checked under (1.4)"
+  }
+ },
+ {
+  "id": "P27-R28",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "223-224",
+  "where": "section 5, eqs (5.1), (5.2), (5.21)",
+  "statement_as_written": "U_s(x) = u_0 x^s/Gamma(1+s) + u_1 x^{s+e}/Gamma(1+s+e) + ..., V_s, W_s similarly with w = u*v (Cauchy product). If |x/y| = 1 etc.: int U_{a+xi}(x) V_{b-xi}(y)(x/y)^xi dxi = 0 or W_{a+b}(x+y), according as |arg(x/y)| > pi or < pi; in particular int U_{a+xi}(x)V_{b-xi}(x) dxi = W_{a+b}(2x).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "with x = te^{i theta}, y = te^{-i theta} and e = 1 each coefficient of t^{a+b+m} reduces (by (1.2)) to w_m (2cos theta)^{a+b+m}, i.e. w_m (x+y)^{a+b+m}/Gamma; exact Laurent-polynomial check with random integer sequences u, v",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R28",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "random integer coefficient sequences, a+b = 0..4, m < 8",
+   "detail": "with x = te^{i theta}, y = te^{-i theta} each coefficient becomes w_m (2t cos theta)^{a+b+m}/Gamma = w_m (x+y)^{a+b+m}/Gamma exactly"
+  }
+ },
+ {
+  "id": "P27-R29",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "224",
+  "where": "section 5, eqs (5.3), (5.31)",
+  "statement_as_written": "G_s(p, x) = x^s/Gamma(s+1) - p x^{s+2}/(1! Gamma(s+2)) + p^2 x^{s+4}/(2! Gamma(s+3)) - ...; int G_{a+xi}(p,x) G_{b-xi}(q,y)(x/y)^xi dxi = 0 or G_{a+b}(p+q, x+y); in particular int G_{a+xi}(p,x)G_{b-xi}(q,x) dxi = G_{a+b}(p+q, 2x), which for p = -q reduces to (2x)^{a+b}/Gamma(a+b+1).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "coefficientwise binomial theorem sum (-p)^j(-q)^k/(j!k!) = (-(p+q))^M/M!, exact for rational p, q",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R29",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "9 (p, q) pairs, M < 10",
+   "detail": "coefficientwise binomial theorem; for p = -q only the M = 0 term (2x)^{a+b}/Gamma(a+b+1) survives"
+  }
+ },
+ {
+  "id": "P27-R30",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "224-225",
+  "where": "section 5, eqs (5.4), (5.41)",
+  "statement_as_written": "If n real, R(a+b) > 0 when n = +-pi and > -1 otherwise: int J_{a+xi}(x)J_{b-xi}(y) e^{in xi} dxi = e^{in(b-a)/2}{(...)}^{(a+b)/2} J_{a+b}{sqrt(x^2 + y^2 + 2xy cos n)} or 0 (|n| < pi or > pi); and the (x/y)^xi form (5.41).",
+  "transcription_note": "OCR garbled; the argument of J_{a+b} read as sqrt(x^2+y^2+2xy cos n) (derived).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "termwise (1.2) and the exact Laurent identity Z^M sum_{j+k=M} x^{2j} y^{2k} e^{in'(k-j)/2}/(j!k!) = (x^2+y^2+2xy cos n)^M/M!",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R30",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x, y in {1,4,9}x{1,4,25}, M < 6 (Laurent polynomials in e^{in/2})",
+   "detail": "termwise (1.2) turns the double series into the series of J_{a+b} at sqrt(x^2+y^2+2xy cos n), exactly"
+  }
+ },
+ {
+  "id": "P27-R31",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "225",
+  "where": "section 5, eqs (5.42), (5.43)",
+  "statement_as_written": "If R(a+b) > -1: int J_{a+xi}(x) J_{b-xi}(x) dxi = J_{a+b}(2x) (and the companion (5.43)).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "termwise (1.21) and sum 1/(m1! m2!) = 2^M/M!: exact coefficient identity with the series of J_{a+b}(2x)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R31",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients of t^{a+b+2M}, M < 14, all a, b (Gamma factor common)",
+   "detail": "termwise use of (1.21) and the binomial sum sum 1/(m1! m2!) = 2^M/M! give exactly the series of J_{a+b}(2t)"
+  }
+ },
+ {
+  "id": "P27-R32",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "225",
+  "where": "section 6, eqs (6.1), (6.11)",
+  "statement_as_written": "int e^{inx} dx/(Gamma(a+x)Gamma(b-x)Gamma(c+lx)Gamma(d-lx)) (6.1) equals, by (1.2), a finite integral (6.11) of products of (2cos)^{...} exponentials over the overlap of -pi < z < pi and the corresponding interval for the second pair; zero if the intervals do not overlap.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "its special cases (6.2), (7.1) are evaluated exactly by residues",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R32",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "756 same-type and 375 mixed-type parameter quadruples",
+   "detail": "exact: every value equals Gamma(a+b+c+d-3)/(Gamma(a+b-1)Gamma(b+c-1)Gamma(c+d-1)Gamma(d+a-1))"
+  }
+ },
+ {
+  "id": "P27-R33",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "226",
+  "where": "section 6, eq (6.2)",
+  "statement_as_written": "If |n| > pi(1+|l|) (with R(a+b+c+d) > 2), or |n| = pi(1+|l|) (with R(a+b+c+d) > 3): int e^{inx} dx/(Gamma(a+x)Gamma(b-x)Gamma(c+lx)Gamma(d-lx)) = 0.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation gives 0 for l = 1, 2 at and beyond the threshold",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R33",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "70 cases, l = 1, 2",
+   "detail": "exactly 0 beyond |n| = pi(1+|l|)"
+  }
+ },
+ {
+  "id": "P27-R34",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "226",
+  "where": "section 7, eq (7.1)",
+  "statement_as_written": "int_{-inf}^{inf} dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)) = Gamma(a+b+c+d-3)/(Gamma(a+b-1)Gamma(b+c-1)Gamma(c+d-1)Gamma(d+a-1)), provided (i) R(a+b+c+d) > 3 or (ii) 2(a-c), 2(b-d) odd integers and R(a+b+c+d) > 2.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation on all integer, all half-integer and mixed quadruples (several hundred cases), compared with the Gamma quotient (sqrt pi powers kept exactly)",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R34",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "756 same-type and 375 mixed-type parameter quadruples",
+   "detail": "exact: every value equals Gamma(a+b+c+d-3)/(Gamma(a+b-1)Gamma(b+c-1)Gamma(c+d-1)Gamma(d+a-1))"
+  }
+ },
+ {
+  "id": "P27-R35",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "226",
+  "where": "section 7, after (7.1)",
+  "statement_as_written": "The formula fails when a+b+c+d = 3 and 2(a-c), 2(b-d) are odd: the value is then sometimes 1/(2pi), sometimes -1/(2pi); one and only one of a+b-1, b+c-1, c+d-1, d+a-1 is an integer <= 0. If a+b-1 or b+c-1 is it, the value is +-1/(2pi) according as 2(b-d) = -+1 (mod 4); if c+d-1 or d+a-1 is it, +-1/(2pi) according as 2(b-d) = +-1 (mod 4).",
+  "transcription_note": "OCR garbled; the OCR shows the two groups and that their sign correspondences are opposite, but not which of +-/-+ goes with which; the assignment stated here is fixed by exact computation (and by hand for a = b = 1, c = d = 1/2: value +1/(2pi)).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact residue evaluation on every exceptional lattice quadruple in a box: value exactly +-1/(2pi), uniqueness of the non-positive integer, and the sign rule",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R35",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "270 exceptional quadruples (a+b+c+d = 3, 2(a-c), 2(b-d) odd)",
+   "detail": "value is exactly +-1/(2pi); exactly one of a+b-1, b+c-1, c+d-1, d+a-1 is an integer <= 0; the two groups {a+b-1, b+c-1} and {c+d-1, d+a-1} carry opposite sign correspondences with 2(b-d) mod 4, as he says (the OCR does not show which of +-/-+ goes with which group; the computed assignment is the one stated here)"
+  }
+ },
+ {
+  "id": "P27-R36",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "226",
+  "where": "section 7, eq (7.11)",
+  "statement_as_written": "int dx/{Gamma(a+x)Gamma(b-x)}^2 = Gamma(2a+2b-3)/{Gamma(a+b-1)}^4, provided R(a+b) > 3/2.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact on integer and half-integer pairs",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R36",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "45 pairs",
+   "detail": "exact"
+  }
+ },
+ {
+  "id": "P27-R37",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "226",
+  "where": "section 7, eq (7.12)",
+  "statement_as_written": "int_0^inf dx/(Gamma(a+x)Gamma(a-x)Gamma(b+x)Gamma(b-x)) = Gamma(2a+2b-3)/(2Gamma(2a-1)Gamma(2b-1){Gamma(a+b-1)}^2), provided (i) R(a+b) > 3/2 or (ii) 2(a-b) odd and R(a+b) > 1.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact for a, b in {1/2, ..., 9/2}",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R37",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "78 (a, b) with a, b in {1/2, 1, ..., 9/2}, 2(a+b) > 3",
+   "detail": "exact, same- and mixed-type pairs"
+  }
+ },
+ {
+  "id": "P27-R38",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "226",
+  "where": "section 7, after (7.12)",
+  "statement_as_written": "If 2(a+b) = 3 and 2(a-b) is an odd integer, the value of (7.12), when a >= 1, is +-1/(2pi) according as 2(a-b) = +-1 (mod 4), and when a < 1 it is +-1/(2pi) according as 2(a-b) = -+1 (mod 4).",
+  "transcription_note": "OCR garbled; magnitudes read '1/27t', '1/2tt' (= 1/2pi); signs unreadable, reconstructed as the pattern consistent with the computation.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact residue evaluation for all exceptional (a, b) with a in {-9/2, ..., 11/2}",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R38",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "21 exceptional (a, b)",
+   "detail": "sign rule as stated holds exactly (True); magnitude is 1/(4pi) on (0,inf), not the printed 1/(2pi): -9/2:1/4*pi^(-1), -4:-1/4*pi^(-1), -7/2:1/4*pi^(-1), -3:-1/4*pi^(-1), -5/2:1/4*pi^(-1), -2:-1/4*pi^(-1)"
+  }
+ },
+ {
+  "id": "P27-R39",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "227",
+  "where": "section 7, eq (7.13)",
+  "statement_as_written": "Putting a = b in (7.11) or (7.12): int_0^inf dx/{Gamma(a+x)Gamma(a-x)}^2 = Gamma(4a-3)/(2{Gamma(2a-1)}^4), if R(a) > 3/4.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact for a = 1, ..., 13/2",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R39",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "a = 1, 3/2, ..., 13/2",
+   "detail": "exact"
+  }
+ },
+ {
+  "id": "P27-R40",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "227",
+  "where": "section 7, eq (7.2)",
+  "statement_as_written": "Suppose l = 1, n = pi, a+d = b+c: int e^{i pi x} dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)) = e^{i pi (b-a)/2}/(2Gamma{(a+b)/2}Gamma{(c+d)/2}Gamma(a+d-1)), if a+d = b+c and R(a+b+c+d) > 2.",
+  "transcription_note": "OCR garbled; the integrand factor e^{i pi x} and the phase are reconstructed by carrying out (6.11) (the overlap integral is a Beta integral; duplication gives the printed denominator 2Gamma{(a+b)/2}Gamma{(c+d)/2}Gamma(a+d-1)).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation on 54+ integer quadruples with a+d = b+c, phase i^{b-a} included",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R40",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "123 integer quadruples",
+   "detail": "exact, including the phase i^(b-a)"
+  }
+ },
+ {
+  "id": "P27-R41",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "227",
+  "where": "section 7, eq (7.21)",
+  "statement_as_written": "In particular int e^{i pi x} dx/{Gamma(a+x)Gamma(b-x)}^2 = e^{i pi (b-a)/2}/(2Gamma(a+b-1)[Gamma{(a+b)/2}]^2), if R(a+b) > 1.",
+  "transcription_note": "OCR garbled; factor e^{i pi x} reconstructed as in (7.2).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact on integer pairs",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R41",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "26 integer pairs",
+   "detail": "exact"
+  }
+ },
+ {
+  "id": "P27-R42",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "227",
+  "where": "section 7, eq (7.22)",
+  "statement_as_written": "int_0^inf cos(pi x) dx/{Gamma(a+x)Gamma(a-x)}^2 = 1/(4Gamma(2a-1){Gamma(a)}^2), if R(a) > 1/2.",
+  "transcription_note": "OCR garbled; integrand factor cos(pi x) reconstructed; at a = 1 it is 1/4 by an elementary integral.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact for a = 1, ..., 13/2",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R42",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "a = 1, 3/2, ..., 13/2",
+   "detail": "exact"
+  }
+ },
+ {
+  "id": "P27-R43",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "227",
+  "where": "section 8, eq (8.1)",
+  "statement_as_written": "If phi(z) = sum c_{2nu} z^{2nu}, psi(z) = sum c_{2nu+1} z^{2nu+1} converge on |z| = 1: int phi(e^{i pi x}) dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)) = c_0 Gamma(a+b+c+d-3)/(Gamma(a+b-1)Gamma(b+c-1)Gamma(c+d-1)Gamma(d+a-1)), provided (i) R(a+b+c+d) > 3, or (ii) R > 2 with two side conditions on c_2, c_{-2}.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation with phi a trigonometric polynomial (case (i))",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R43",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "4 quadruples with a trigonometric polynomial phi",
+   "detail": "only c_0 contributes, exactly"
+  }
+ },
+ {
+  "id": "P27-R44",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "227-228",
+  "where": "section 8, eq (8.2)",
+  "statement_as_written": "int psi(e^{i pi x}) dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)) = (c_1 e^{i pi(b-a)/2} + c_{-1} e^{-i pi (b-a)/2})/(2Gamma{(a+b)/2}Gamma{(c+d)/2}Gamma(a+d-1)), provided a+d = b+c and R(a+b+c+d) > 2.",
+  "transcription_note": "OCR garbled; numerator reconstructed from (7.2) and its conjugate.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact residue evaluation with psi an odd trigonometric polynomial",
+  "reason_if_not_full": "his parameters are general complex numbers; the integrand is elementary (trig x rational) only on the integer / half-integer lattice, where it is evaluated exactly by residues",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R44",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "5 quadruples",
+   "detail": "only c_1 and c_-1 contribute, exactly"
+  }
+ },
+ {
+  "id": "P27-R45",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "228",
+  "where": "section 8, eqs (8.3)-(8.6)",
+  "statement_as_written": "The following integrals can be evaluated as a single term, with the help of (8.1), (8.2), whenever they are convergent: int Gamma(d+x) e^{inx} dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)) (n an odd multiple of pi, or an even multiple with a+1 = b+c+d); int Gamma(c+x)Gamma(d+-x) e^{inx}/(Gamma(a+x)Gamma(b+-x)) dx; int Gamma(b+x)Gamma(c-x)Gamma(d+x)e^{inx}/Gamma(a+x) dx; int Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)e^{inx} dx (with the stated conditions).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "a list of evaluable forms, values not given except (8.31), (8.41); complex Gamma arguments are required for convergence",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "a list of evaluable forms, values not given except (8.31), (8.41); complex Gamma arguments are required for convergence"
+  }
+ },
+ {
+  "id": "P27-R46",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "228",
+  "where": "section 8, eq (8.31)",
+  "statement_as_written": "If d is not real, a+1 = b+c+d and R(a+b+c-d) > 1: int Gamma(d+x) e^{+-...} dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)) = pi e^{+-i pi (d-c)/2}/(Gamma(a-d)Gamma{(a+b)/2}Gamma{(c-d+1)/2}), according as I(d) is positive or negative.",
+  "transcription_note": "OCR garbled; partly legible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "complex Gamma arguments are forced by the hypotheses; no lattice where the integrand becomes elementary",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "complex Gamma arguments are forced by the hypotheses; no lattice where the integrand becomes elementary"
+  }
+ },
+ {
+  "id": "P27-R47",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "228",
+  "where": "section 8, eq (8.41)",
+  "statement_as_written": "If c and d are not real and R(a+b-c-d) > 1: int Gamma(c+x)Gamma(d+x) dx/(Gamma(a+x)Gamma(b+x)) = 0 or +-2pi^2 i Gamma(a+b-c-d-1)/(sin pi(c-d) Gamma(a-c)Gamma(a-d)Gamma(b-c)Gamma(b-d)), the zero value when I(c), I(d) have the same sign, plus when I(c) > 0 > I(d), minus when I(c) < 0 < I(d).",
+  "transcription_note": "OCR garbled; the constant ('W') is reconstructed as 2pi^2 i by the residue computation.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "a = c+m, b = d+p (m, p positive integers): integrand rational; 2pi i times the residue sum equals the right side exactly after Gamma(m+d')Gamma(p-d') = (d')_m(1-d')_{p-1} pi/sin(pi d')",
+  "reason_if_not_full": "general a - c, b - d not elementary",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R47",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "100 (m, p, c-d) cases",
+   "detail": "residue sum = rational part of the right side; using Gamma(m+d')Gamma(p-d') = (d')_m (1-d')_{p-1} pi/sin(pi d') the constant is 2 pi^2 i (OCR shows the factor only as 'W')"
+  }
+ },
+ {
+  "id": "P27-R48",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "228-229",
+  "where": "section 9, eqs (9.1)-(9.3)",
+  "statement_as_written": "If 2(a-b) = c-d and R(a+b+c+d) > 3: int dx/(Gamma(a+x)Gamma(b-x)Gamma(c+2x)Gamma(d-2x)) = 2^{...}Gamma(...)/(sqrt(pi) Gamma{(a+b)/2} Gamma(c+d-1) Gamma(2a+d-2)); (9.11), (9.12) special cases; (9.2), (9.3) with sin pi(2x+a-b) and Gamma(c+-3x) when 2(a-b) = c-d+k (or 3(a-b) = c-d+k), k = +-1, +-2.",
+  "transcription_note": "OCR garbled; the right sides of (9.1)-(9.3) are only partly legible. Exact evaluation (engine) of the integrand as read shows that for integer parameters with 2(a-b) = c-d the value is generally rational + rational/pi (e.g. (1,1,2,2): 1/2 + 1/pi), so no single Gamma quotient can equal it under this reading: the OCR integrand or condition must differ.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "statement not recoverable from the OCR; the exact evaluator rules out the literal reading rather than confirming any form",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "statement not recoverable from the OCR; the exact evaluator rules out the literal reading rather than confirming any form"
+  }
+ },
+ {
+  "id": "P27-R49",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "229",
+  "where": "section 10, eq (10.1)",
+  "statement_as_written": "If n is an even multiple of pi and a+b+c+d = 4: {(a-1)(c-1) - (b-1)(d-1)} int_xi^inf e^{inx}dx/(Gamma(a+x)Gamma(b-x)Gamma(c+x)Gamma(d-x)) = int_xi^{xi+1} e^{inx} dx/(Gamma(a-1+x)Gamma(b-x)Gamma(c-1+x)Gamma(d-x)) for all real xi (proof as for (1.4)).",
+  "transcription_note": "OCR garbled; reconstructed by carrying his (1.4) argument to four Gammas; the condition a+b+c+d = 4 is exactly what removes the x-dependence.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "(a-1+x)(c-1+x) - (b-1-x)(d-1-x) = (a-1)(c-1) - (b-1)(d-1) exactly when a+b+c+d = 4",
+  "reason_if_not_full": "half-line integrals of a non-elementary integrand; only the algebraic heart is exact",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R49",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "rational parameters and points",
+   "detail": "the x-dependence cancels exactly when a+b+c+d = 4"
+  }
+ },
+ {
+  "id": "P27-R50",
+  "paper": "P27",
+  "paper_title": "A class of definite integrals (Quarterly J. Math. 48, 1920, 294-310)",
+  "joint_with_hardy": false,
+  "page_1927": "229",
+  "where": "section 10, eq (10.2)",
+  "statement_as_written": "int J_{a+xi}(x) J_{b-xi}(x) J_{c+xi}(x) J_{d-xi}(x) dxi = (x/2)^{a+b+c+d} sum_{nu>=0} (-x^2/4)^nu {Gamma(a+b+c+d+2nu+1)}^2/(Gamma(nu+1)Gamma(a+b+c+d+nu+1)Gamma(a+b+nu+1)Gamma(b+c+nu+1)Gamma(c+d+nu+1)Gamma(d+a+nu+1)), if R(a+b+c+d) > -1 or ...",
+  "transcription_note": "OCR garbled; the square on Gamma(a+b+c+d+2nu+1) and the factor (-x^2/4)^nu are confirmed by exact computation.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "termwise (7.1) gives, for each nu, a four-fold convolution sum; it equals his single Gamma quotient exactly for integer a..d >= 0",
+  "reason_if_not_full": "exact for integer parameters; general complex parameters analytic",
+  "algorithm": {
+   "module": "algorithms/P27.py",
+   "check": "P27-R50",
+   "sequence": "P27-R50"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "42 (parameters, nu) cases",
+   "detail": "the four-fold convolution sum collapses exactly to his single Gamma quotient"
+  }
+ }
+]

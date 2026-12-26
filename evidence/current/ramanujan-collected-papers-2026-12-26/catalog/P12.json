@@ -1,0 +1,613 @@
+[
+ {
+  "id": "P12-R01",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "59",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "If n is real and positive and |I(t)| is less than either n or 1: a transformation of int_0^inf cos(pi t x) e^{-pi i n x^2}/cosh(pi x) dx into (1/sqrt n) times a similar integral with n replaced by 1/n and t by t/n (with an exponential factor in t^2/n).",
+  "transcription_note": "OCR garbled; formula (1) is illegible ('lZU20-i\u00abi').",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible; transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible; transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)"
+  }
+ },
+ {
+  "id": "P12-R02",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "59",
+  "where": "section 1, eq (2)",
+  "statement_as_written": "When n = 1: int_0^inf cos(pi t x) sin(pi x^2) dx/cosh(pi x) = tan{pi(1 - t^2)/8} int_0^inf cos(pi t x) cos(pi x^2) dx/cosh(pi x).",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "cross-check with his own closed forms in P23 (int cos 2pi t x cos pi x^2/cosh pi x dx = (1 + sqrt2 sin pi t^2)/(2sqrt2 cosh pi t) and its sine companion): their quotient equals tan{pi(1-T^2)/8}, T = 2t, as an exact rational identity in tan v (u = pi t^2 = pi/4 - 2v)",
+  "reason_if_not_full": "the integrals themselves are transcendental; the exact content is the algebraic consistency of (2) with the finite evaluations",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": "P12-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "192 rational values of tan v",
+   "detail": "the quotient of the two closed forms equals tan{pi(1-T^2)/8} exactly, as (2) requires; at T = 0 it gives psi(1) = (sqrt2 - 1) phi(1), the n = 1 case of (3)"
+  }
+ },
+ {
+  "id": "P12-R03",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "59",
+  "where": "section 1, eq (3)",
+  "statement_as_written": "If t = 0 and phi(n) = int_0^inf cos(pi n x^2)/cosh(pi x) dx, psi(n) = int_0^inf sin(pi n x^2)/cosh(pi x) dx, then phi(n) = sqrt(1/n){(1/sqrt2) phi(1/n) + (1/sqrt2) psi(1/n)}, psi(n) = sqrt(1/n){(1/sqrt2) phi(1/n) - (1/sqrt2) psi(1/n)}.",
+  "transcription_note": "OCR garbled; the second relation is reconstructed by symmetry.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "for rational n the finite-term values are Gauss sums, and (3) reduces to the reciprocity of quadratic Gauss sums (Landsberg-Schaar), checked exactly in Z[zeta_8pq] with the sign certified",
+  "reason_if_not_full": "for irrational n no exact core",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": "P12-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "20 pairs 1 <= p <= 5, 1 <= q <= 4 in Z[zeta_8pq]",
+   "detail": "the reciprocity of quadratic Gauss sums holds exactly (square) with the correct sign (certified positive real part)"
+  }
+ },
+ {
+  "id": "P12-R04",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "59",
+  "where": "section 1, eqs (4)-(6)",
+  "statement_as_written": "Similarly, if |sqrt3 I(t)| is less than either 1 or n: the analogue of (1) for int_0^inf cos(pi t x) e^{-...n x^2}/(1 + 2cosh(2pi x/sqrt3)) dx (4); n = 1 (5); t = 0 with phi, psi defined by 1+2cosh(2pi x/sqrt3) (6), with phi(n), psi(n) expressed through phi(1/n), psi(1/n).",
+  "transcription_note": "OCR garbled; constants illegible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible; transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible; transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)"
+  }
+ },
+ {
+  "id": "P12-R07",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "60",
+  "where": "section 1, eqs (7)-(10')",
+  "statement_as_written": "In a similar manner int_0^inf sin(pi t x) e^{...x^2}/tanh(pi x) dx-type formula (7); n = 1 (8); lim_{t->0} (1/t) int sin(pi t x) .../tanh(pi x) dx = int ... (9); hence for phi(n) = int ..., psi(n) = int ... the relations (10), (10').",
+  "transcription_note": "OCR garbled; illegible in detail.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible; transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible; transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)"
+  }
+ },
+ {
+  "id": "P12-R10",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "60-61",
+  "where": "section 2, opening and eq (11)",
+  "statement_as_written": "The integral (1) may be expressed in finite terms for all rational values of n. If R(a) and t are positive, J(t) = int_0^inf cos 2tx dx/(cosh(pi x)(x^2 + a^2)) = (pi/(2a cos pi a)) e^{...} + 2 sum_{r>=0} (-1)^r e^{-(2r+1)t}/(a^2 - (2r+1)^2/4)-type expression (11), true also for complex t with R(t) > 0, |I(t)| <= pi a; J(t) can be expressed in finite terms for all rational a.",
+  "transcription_note": "OCR garbled; the general formula (11) is only partly legible; its two printed examples (12) are checked exactly.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "see the exact checks of the two examples (12)",
+  "reason_if_not_full": "general a: transcendental",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "general a: transcendental"
+  }
+ },
+ {
+  "id": "P12-R11",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "61",
+  "where": "section 2, eq (12), first example",
+  "statement_as_written": "2 int_0^inf cos 2tx dx/((1 + 4x^2) cosh(pi x)) = cosh t log(2cosh t) - t sinh t.",
+  "transcription_note": "OCR garbled; the left side is lost; reconstructed (a = 1/2 in (11)): y = 2J is the bounded even solution of y'' - y = -sech t with y(0) = log 2; confirmed exactly.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Taylor coefficients in t: moments via Euler numbers plus M_0 = (1/2) log 2; both sides as exact elements of Q + Q log 2",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": "P12-R11",
+   "sequence": "P12-R11"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Taylor coefficients t^0..t^22, exact in Q + Q log 2",
+   "detail": "moments through Euler numbers and int dx/((1+4x^2)cosh pi x) = (1/2) log 2 reproduce cosh t log(2cosh t) - t sinh t"
+  }
+ },
+ {
+  "id": "P12-R12",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "61",
+  "where": "section 2, eq (12), second example",
+  "statement_as_written": "int_0^inf cos 2tx dx/((1 + x^2) cosh(pi x)) = 2cosh t - (e^{2t} tan^{-1} e^{-t} + e^{-2t} tan^{-1} e^{t}).",
+  "transcription_note": "OCR garbled; '(e\u201c tan- 1 e' ( + tan\" 1 e\u00bb)': the exponents are read as e^{2t}, e^{-2t}; with e^{t}, e^{-t} the formula fails from t^2 on, with e^{+-2t} it holds exactly.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Taylor coefficients in t as exact elements of Q + Q pi (M_0 = 2 - pi/2), using tan^{-1} e^{+-t} = pi/4 +- tan^{-1} tanh(t/2)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": "P12-R12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Taylor coefficients t^0..t^22, exact in Q + Q pi",
+   "detail": "reproduces 2cosh t - (e^{2t} tan^-1 e^-t + e^{-2t} tan^-1 e^t) exactly (the OCR exponent read as 2t; with e^{+-t} it fails)"
+  }
+ },
+ {
+  "id": "P12-R13",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "61-62",
+  "where": "section 2, eqs (13)-(18)",
+  "statement_as_written": "Definitions of f(n) by a finite sum of exponentials exp{-(2r+1)t + ...(2r+1)^2 ...}; int_0^inf e^{-un} f(n) dn equals the corresponding Laplace transform of the integral (16), so int e^{-un}{F(n) - f(n)} dn = 0 (17); by the uniqueness theorem (a continuous phi with int e^{-un} phi(n) dn = 0 for an arithmetic progression of u vanishes) F(n) = f(n) (18).",
+  "transcription_note": "OCR garbled; ",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic argument (Laplace-transform uniqueness); no integer content",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "analytic argument (Laplace-transform uniqueness); no integer content"
+  }
+ },
+ {
+  "id": "P12-R13b",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "63",
+  "where": "section 2, eqs (19)-(26)",
+  "statement_as_written": "(page 63, equations (19)-(26): not present in the OCR text)",
+  "transcription_note": "printed page 63 is missing from the OCR file.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "source text missing",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "source text missing"
+  }
+ },
+ {
+  "id": "P12-R14",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "62",
+  "where": "section 3, eq (27) (i)-(iii)",
+  "statement_as_written": "If int_0^inf phi(x) cos(knx) dx = psi(n), then (i) sqrt(alpha){phi(0)/2 + phi(alpha) + phi(2alpha) + ...} = sqrt(beta){psi(0)/2 + psi(beta) + ...}, alpha beta = 2pi/k; (ii) alpha sqrt2 {phi(alpha) - phi(3alpha) - phi(5alpha) + phi(7alpha) + phi(9alpha) - ...} = ... psi(beta) - psi(3beta) - psi(5beta) + ..., alpha beta = pi/k; (iii) alpha sqrt3 {phi(alpha) - phi(5alpha) - phi(7alpha) + phi(11alpha) + phi(13alpha) - ...} = psi(beta) - psi(5beta) - ..., alpha beta = pi/(6k), 1, 5, 7, 11, 13, ... the odd numbers without multiples of 3.",
+  "transcription_note": "OCR garbled; normalising constants partly legible.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "the sign patterns are the real characters chi_8 and chi_12; their self-reciprocity under the cosine transform is the Gauss-sum identity sum chi(n) zeta_f^{nk} = chi(k) tau(chi), tau^2 = 8, 12, checked exactly in Q(zeta_8), Q(zeta_12)",
+  "reason_if_not_full": "Poisson summation for general phi is analytic",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": "P12-R14",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8,
+   12,
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "chi_8, chi_12, chi_{-4}, all k",
+   "detail": "Gauss sums tau(chi_8) = sqrt8, tau(chi_12) = sqrt12, tau(chi_-4) = 2i exactly, and sum chi(n) zeta^{nk} = chi(k) tau"
+  }
+ },
+ {
+  "id": "P12-R15",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "64",
+  "where": "section 3, eq (28)",
+  "statement_as_written": "There are corresponding results for psi(n) = int phi(x) sin(knx) dx, e.g. alpha{phi(alpha) - phi(3alpha) + phi(5alpha) - ...} = psi(beta) - psi(3beta) + psi(5beta) - ..., alpha beta = pi/(2k).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "sign pattern chi_{-4}: tau(chi_{-4}) = 2i and sum chi(n) zeta_4^{nk} = chi(k) tau exactly",
+  "reason_if_not_full": "analytic Poisson step",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": "P12-R15",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "chi_8, chi_12, chi_{-4}, all k",
+   "detail": "Gauss sums tau(chi_8) = sqrt8, tau(chi_12) = sqrt12, tau(chi_-4) = 2i exactly, and sum chi(n) zeta^{nk} = chi(k) tau"
+  }
+ },
+ {
+  "id": "P12-R16",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "64",
+  "where": "section 3, eq (29)",
+  "statement_as_written": "Thus from (23) and (27)(i): if F(alpha, beta) is defined by (29) then F(alpha, beta) = F(beta, alpha) = sqrt(2alpha){1/2 + e^{-pi alpha^2} + e^{-4pi alpha^2} + e^{-9 pi alpha^2} + ...}, provided alpha beta = 1.",
+  "transcription_note": "OCR garbled; ",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "theta-function transformation with transcendental arguments",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "theta-function transformation with transcendental arguments"
+  }
+ },
+ {
+  "id": "P12-R17",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "64",
+  "where": "section 4, eqs (30)-(32)",
+  "statement_as_written": "Starting with the sine integral: when R(a), R(t) > 0, int_0^inf sin(tx)/sinh(pi x) . x dx/(a^2 + x^2) can be expressed in finite terms for rational a (30), (31); int_0^inf sin(pi t x) e^{-pi i n x^2}/sinh(pi x) dx = (series in exp{-(...)/n}) (32), R(t) > 0, |I(t)| <= pi/2..., expressible in finite terms for rational n.",
+  "transcription_note": "OCR garbled; ",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)"
+  }
+ },
+ {
+  "id": "P12-R18",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "64",
+  "where": "section 4, eqs (33), (34)",
+  "statement_as_written": "Examples: int_0^inf (1 - cos ...) .../sinh(pi x) dx = ... (33); int_0^inf sin(2pi t x) sin ... dx/sinh(pi x) = sinh(pi t)/(2 sinh ...)-type (34).",
+  "transcription_note": "OCR garbled; both examples illegible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible"
+  }
+ },
+ {
+  "id": "P12-R19",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "64",
+  "where": "section 4, eq (35)",
+  "statement_as_written": "Applying (28) to (33) and (34), when alpha beta = 1/2(?): sums over r of cos{(2r+1)^2 pi alpha^2 ...}/sinh{(2r+1) pi alpha} reciprocal to the same with beta, = 1/2 + e^{-...} + ...; and the analogous sine sums.",
+  "transcription_note": "OCR garbled; ",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "theta-type reciprocity with transcendental arguments; illegible in detail",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "theta-type reciprocity with transcendental arguments; illegible in detail"
+  }
+ },
+ {
+  "id": "P12-R20",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "65",
+  "where": "section 4, eq (36)",
+  "statement_as_written": "By successive differentiation of (32): the integrals int_0^inf x^m sin/cos(pi n x^2) .../sinh(pi x) dx for rational n and positive integral m; e.g. int_0^inf x sin(pi x^2)/sinh(pi x) dx = 1/8, int_0^inf x ... /sinh(pi x) dx = ... 1/(8pi)..., ... 1/(16pi).",
+  "transcription_note": "OCR garbled; the three printed values are only partly legible (1/8, ...8pi, ...16pi).",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "oscillatory transcendental integrals; their rational values come from the contour argument, and no exact-integer algorithm reproduces them without that argument",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "oscillatory transcendental integrals; their rational values come from the contour argument, and no exact-integer algorithm reproduces them without that argument"
+  }
+ },
+ {
+  "id": "P12-R21",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "65",
+  "where": "section 4, end",
+  "statement_as_written": "Similar integrals with denominators prod cosh(pi a_r x) / prod sinh(pi b_r x) can be evaluated, if a_r and b_r are rational, by splitting the integrand into partial fractions.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "general remark",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "general remark"
+  }
+ },
+ {
+  "id": "P12-R22",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "65",
+  "where": "section 5, eqs (38)-(40)",
+  "statement_as_written": "Generalisation: if R(a), R(t) > 0, |I(t)| <= pi, -1 < R(theta) < 1: sin(pi theta) int_0^inf cos(tx) dx/((cosh pi x + cos pi theta)(x^2 + a^2))-type partial-fraction formula (38); hence int_0^inf cos(pi t x) e^{...n x^2}/(cosh pi x + cos pi theta) dx in finite terms when n and theta are rational (39); in particular theta = 1/3 gives the 1 + 2cosh(2pi x/sqrt3) case (40), the sums running over 1, 2, 4, 5, ..., the natural numbers without multiples of 3.",
+  "transcription_note": "OCR garbled; ",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)"
+  }
+ },
+ {
+  "id": "P12-R23",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "65-66",
+  "where": "section 5, eq (41)",
+  "statement_as_written": "As an example, when n = 1: int_0^inf cos(pi t x) cos(pi x^2)... dx/(1 + 2cosh(2pi x/sqrt3)) = (1 - 2 sin{(pi - 3pi t^2)/12})/(8cosh(pi t/sqrt3) - 4)-type, and the sine companion (-sqrt3 + 2cos{(pi - 3pi t^2)/12})/(8cosh(pi t/sqrt3) - 4).",
+  "transcription_note": "OCR garbled; the integrands and constants are only partly legible.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible in detail; transcendental",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "illegible in detail; transcendental"
+  }
+ },
+ {
+  "id": "P12-R24",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "66",
+  "where": "section 6, eqs (42), (43)",
+  "statement_as_written": "(32) with t changed to t + i/2 gives int_0^inf sin(pi t x) e^{-pi i n x^2}/tanh(pi x) dx-type formula (42); for n = 1 the two real integrals with tanh(pi x) in finite terms (43).",
+  "transcription_note": "OCR garbled; ",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)"
+  }
+ },
+ {
+  "id": "P12-R25",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "66",
+  "where": "section 6, eq (44)",
+  "statement_as_written": "As t -> 0 the left side of (42) divided by t tends to int_0^inf x e^{-pi i n x^2}/tanh(pi x) dx (44); the limit of the right side can be found when n is rational.",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "transcendental definite integral with a transcendental parameter; the only exact content is the Gauss-sum arithmetic of its finite-term values, catalogued under (45)"
+  }
+ },
+ {
+  "id": "P12-R27",
+  "paper": "P12",
+  "paper_title": "Some definite integrals connected with Gauss's sums (Messenger of Math. 44, 1915, 75-85)",
+  "joint_with_hardy": false,
+  "page_1927": "66",
+  "where": "section 6, eq (45)",
+  "statement_as_written": "Let n = a/b (a, b positive integers) and phi(n) = int_0^inf ... (the integrals of (10)); if a and b are both odd, phi(a/b), psi(a/b) are given by finite sums over r of terms exp{pi i r^2 a/b}-type (Gauss sums) (45); 'It can easily be seen that these satisfy the relation (10')'. Similar formulae when one of a, b is odd and the other even.",
+  "transcription_note": "OCR garbled; the finite sums are only partly legible; the relation (10') between phi(n) and phi(1/n) is the reciprocity of the Gauss sums appearing in them.",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "Landsberg-Schaar reciprocity (1/sqrt p) sum_{n<p} e^{2pi i n^2 q/p} = (e^{pi i/4}/sqrt(2q)) sum_{n<2q} e^{-pi i n^2 p/(2q)} verified exactly in Z[zeta_8pq]: squared form, reality and the exact square of X = G1 conj(zeta_8 G2), sign by certified enclosure; |G(n)|^2 sequence exposed",
+  "reason_if_not_full": "his explicit finite sums are not fully legible, so the check is of the reciprocity law they must satisfy",
+  "algorithm": {
+   "module": "algorithms/P12.py",
+   "check": "P12-R27",
+   "sequence": "P12-R27"
+  },
+  "moduli_in_statement": [
+   4,
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "20 pairs 1 <= p <= 5, 1 <= q <= 4 in Z[zeta_8pq]",
+   "detail": "the reciprocity of quadratic Gauss sums holds exactly (square) with the correct sign (certified positive real part)"
+  }
+ }
+]

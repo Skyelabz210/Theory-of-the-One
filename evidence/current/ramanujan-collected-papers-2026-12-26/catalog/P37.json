@@ -1,0 +1,957 @@
+[
+ {
+  "id": "P37-R01",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "310",
+  "where": "(1.1)-(1.4)",
+  "statement_as_written": "f_0(q) = (1-q^2)(1-q^4)(1-q^6)...; theta_3(0) = 1 + 2q + 2q^4 + 2q^9 + ...; 12 g_2 (omega/pi)^4 = 1 + 240(1^3 q^2/(1-q^2) + 2^3 q^4/(1-q^4) + ...); 216 g_3 (omega/pi)^6 = 1 - 504(1^5 q^2/(1-q^2) + 2^5 q^4/(1-q^4) + ...)",
+  "transcription_note": "Tannery-Molk notation q = e^{pi i tau}; series read from fragments",
+  "kind": "definition",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "the Lambert series equal 1 + 240 sum sigma_3(n) x^n, 1 - 504 sum sigma_5(n) x^n (x = q^2) exactly through x^399",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r01",
+   "sequence": "P37-R01-coeffs 1-504 sum sigma_5 x^n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^399",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P37-R02",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "311",
+  "where": "1",
+  "statement_as_written": "The simplest examples of such functions are the reciprocals of the functions (1.3) and (1.4). The coefficients in their expansions are integral, but possess otherwise no particular arithmetical interest",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "1/E_4 and 1/E_6 expanded exactly (constant term 1), through x^599",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r02",
+   "sequence": "P37-R02-coeffs 1/(1+240 sum sigma_3 x^n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^599",
+   "detail": {
+    "1/E4 first": [
+     1,
+     -240,
+     55440,
+     -12793920,
+     2952385680,
+     -681306078240
+    ],
+    "1/E6 first": [
+     1,
+     504,
+     270648,
+     144912096,
+     77599626552,
+     41553943041744
+    ]
+   }
+  }
+ },
+ {
+  "id": "P37-R03",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "310-311",
+  "where": "(1.5), (1.6)",
+  "statement_as_written": "p(n) = (1/(2 pi sqrt 2)) d/dn (e^{C lambda_n}/lambda_n) + ((-1)^n/(2 pi)) d/dn (e^{C lambda_n/2}/lambda_n) + ...; r_s(n) = (pi^{s/2}/Gamma(s/2)) n^{s/2-1}[1 - ... + 2 cos(1/2 n pi - 1/4 s pi) 2^{-s/2} + 2 cos(2/3 n pi - 1/3 s pi) 3^{-s/2} + ...]",
+  "transcription_note": "(1.6) partly garbled",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "definitions of the two analytic series (their integer cores: R04 here; No. 36)",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "CHECKS['P37-R03'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(1.5) the partition series and (1.6) the singular series for r_s(n): definitions of analytic series (integer cores in R04, P36)"
+   }
+  }
+ },
+ {
+  "id": "P37-R04",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "311",
+  "where": "1, after (1.6)",
+  "statement_as_written": "the sum of the series (1.6) is equal to r_s(n) if s is 4, 6, or 8, but not in any other case",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "s = 4, 6, 8: theta powers equal the divisor sums the series sums to (n < 400); s = 10: theta^10 is shown NOT to be any combination of the two Eisenstein divisor series of weight 5 (exact linear test)",
+  "reason_if_not_full": "only s = 10 is tested for 'not in any other case'; the closed forms of the series for s = 4, 6, 8 are from No. 21",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r14",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n < 400",
+   "detail": {
+    "s=4,6,8 exact": true,
+    "s=10 is Eisenstein-only": false
+   }
+  }
+ },
+ {
+  "id": "P37-R05",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "311",
+  "where": "1",
+  "statement_as_written": "six terms of the series give p(200) = 3972999029388, a number of 13 figures, with an error of .004 [OCR '0004']",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosures of the six- and eight-term sums at n = 200 (certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, AGM brackets, integer square roots); no floating point); nearest integers",
+  "reason_if_not_full": "terms transcendental (certified bounds)",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "certified",
+   "detail": {
+    "six_term_sum": [
+     "3972999029387.9321",
+     "3972999029387.9322"
+    ],
+    "error_6": [
+     "-0.0679",
+     "-0.0678"
+    ],
+    "eight_term_sum": [
+     "3972999029387.9756",
+     "3972999029387.9757"
+    ],
+    "error_8": [
+     "-0.0244",
+     "-0.0243"
+    ],
+    "nearest_integer_6": 3972999029388,
+    "nearest_integer_8": 3972999029388
+   }
+  }
+ },
+ {
+  "id": "P37-R06",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "312",
+  "where": "Theorem 1, (2.1)-(2.3)",
+  "statement_as_written": "if f(q) = phi(tau) is regular for q = 0, has no singularities save poles within the unit circle, and satisfies phi(tau) = (a + b tau)^{-n} phi(T), then f(q) = sum R, R a residue of f(x)/(q - x) at a pole; if |q| > 1 the sum is zero",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic (Mittag-Leffler/Poincare series)",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "CHECKS['P37-R06'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Theorem 1 (2.1)-(2.3): partial-fraction (Mittag-Leffler) expansion of a modular function with poles; analytic"
+   }
+  }
+ },
+ {
+  "id": "P37-R07",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "312-316",
+  "where": "sections 3-4, (4.1)-(4.3)",
+  "statement_as_written": "geometry of the modular triangles and the Farey contour H_m; the contour integral tends to zero",
+  "transcription_note": "OCR jumps from p. 312 to p. 314",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic; page 313 is missing from the OCR",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "CHECKS['P37-R07'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "3-4: fundamental polygon, Farey dissection, contour estimate (4.1)-(4.3) (page 313 missing from the OCR); analytic"
+   }
+  }
+ },
+ {
+  "id": "P37-R08",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "316",
+  "where": "Theorem 2, (5.1)-(5.3)",
+  "statement_as_written": "if phi(tau) has one simple pole alpha in P with residue A: f(q) = 2 pi i A sum (a + b alpha)^{-n-2} q^2/(q_ab^2 - q^2) ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "CHECKS['P37-R08'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Theorem 2 (5.3): Poincare series for one simple pole; analytic"
+   }
+  }
+ },
+ {
+  "id": "P37-R09",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "316-317",
+  "where": "6, values of p_n",
+  "statement_as_written": "f(q) = 1/(1 - 504(1^5 q^2/(1-q^2) + ...)) = sum p_n x^n, x = q^2; p_0 = 1, p_1 = 504, p_2 = 270648, p_3 = 144912096, p_4 = 77599626552, p_5 = 41553943041744, p_6 = 22251789971649504, p_7 = 11915647845248387520, p_8 = 6380729991419236488504, p_9 = 3416827666558895485479576, p_10 = 1829682703808504464920468048, p_11 = 979779820147442370107345764512, p_12 = 524663917940510191509934144603104; so that p_12 is a number of 33 figures",
+  "transcription_note": "",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact inverse of 1 - 504 sum sigma_5(n) x^n",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r03",
+   "sequence": "P37-R09-p_n coeffs of 1/(1-504 sum sigma_5 x^n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact",
+   "detail": {
+    "fail": [],
+    "digits_p12": 33
+   }
+  }
+ },
+ {
+  "id": "P37-R10",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "317",
+  "where": "6",
+  "statement_as_written": "By means of the formulae [g_2, g_3, e_1 - e_3 in terms of K, k] we find that 216 g_3 (omega/pi)^6 = (2K/pi)^6 (1 + k^2)(1 - 1/2 k^2)(1 - 2k^2). The poles correspond to K = k^2 = -1, 2, or 1/2",
+  "transcription_note": "quoted formulae garbled; the product is legible",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "with (2K/pi)^2 = theta_3^4 and k^2 = theta_2^4/theta_3^4: (theta_3^4 + theta_2^4)(theta_3^4 - theta_2^4/2)(theta_3^4 - 2theta_2^4) = 1 - 504 sum sigma_5(n) q^{2n}, exact (Fractions) through q^799",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r04",
+   "sequence": "P37-R10-coeffs theta_2^4 (in q)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through q^799",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P37-R11",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "317",
+  "where": "(6.2)",
+  "statement_as_written": "the values of tau making k^2 = -1, 2, or 1/2 are given by the general formula q = exp(pi i (c + d i)/(a + b i)) = exp(pi i (ac+bd)/(a^2+b^2) - pi/(a^2+b^2)); the value of alpha is i",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "the algebraic step (c + d i)/(a + b i) = ((ac + bd) + i)/(a^2 + b^2) whenever ad - bc = 1, exact for all |a|,|b|,|c|,|d| <= 12",
+  "reason_if_not_full": "that these tau are exactly the poles is analytic",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "|a|,|b|,|c|,|d| <= 12, exact",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P37-R12",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "318",
+  "where": "(6.3)",
+  "statement_as_written": "1008 Phi_{1,6} = Q^2 - PR ... Here R = 0, so that 1008 Phi_{1,6} = Q^2 = 1 + 480 Phi_{0,7}. Hence A = i/(pi C), 2 pi i A = -2/C, C = 1 + 480(1^7 e^{-2pi}/(1 - e^{-2pi}) + 2^7 e^{-4pi}/(1 - e^{-4pi}) + ...)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "series identities Q^2 - PR = 1008 Phi_{1,6}, Q^2 = 1 + 480 Phi_{0,7} exactly; certified R(e^{-2pi}) = 0 to 10^-150 and C = Q(e^{-2pi})^2",
+  "reason_if_not_full": "C is transcendental",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r06",
+   "sequence": "P37-R12-coeffs 1+480 sum sigma_7 x^n"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact series through x^299; certified values at tau = i",
+   "detail": {
+    "series": true,
+    "R(i)=0": true,
+    "C = Q(i)^2": true,
+    "C": [
+     "2.11924559",
+     "2.11924560"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P37-R13",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "318",
+  "where": "(6.4), (6.41)",
+  "statement_as_written": "Another expression for C is C = 144 varpi^8/pi^8, varpi = int_0^{pi/2} d theta/sqrt(1 - 1/2 sin^2 theta) = {Gamma(1/4)}^2/(4 sqrt pi)",
+  "transcription_note": "(6.4)/(6.41) garbled ('144\u00a93'); reconstructed; confirmed by certified comparison",
+  "kind": "integral",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "varpi = pi/(2 AGM(1, 1/sqrt 2)) (Gauss); AGM iterates bracket it; 144/(256 AGM^8) compared with the certified C to 10^-100",
+  "reason_if_not_full": "transcendental constants",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "144 varpi^8/pi^8": [
+     "2.1192455985",
+     "2.1192455986"
+    ],
+    "C": [
+     "2.1192455985",
+     "2.1192455986"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P37-R14",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "319",
+  "where": "Theorem 3, (6.5)",
+  "statement_as_written": "f(q) = -1/(1 - 504 sum) = sum p_n x^n = -(2/C)[1/(1 - (q/q_1)^2) + 1/(16(1 - (q/q_2)^2)) + sum {1/((a+bi)^8 (1 - (q/q_ab)^2)) + 1/((a-bi)^8 (1 - (q/qbar_ab)^2))}], pairs of coprime a, b with k = a^2 + b^2 >= 5; for |q| > 1 the sum is zero",
+  "transcription_note": "sign conventions as printed are partly garbled",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "identity of analytic functions; its coefficient form is R16-R17",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "CHECKS['P37-R14'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Theorem 3 (6.5) as an identity of functions (and sum = 0 for |q| > 1): analytic; its coefficient form (7.1) is R16-R17"
+   }
+  }
+ },
+ {
+  "id": "P37-R15",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "320",
+  "where": "7",
+  "statement_as_written": "lambda is the sum of two coprime squares, so that lambda = 2^{a_2} 5^{a_5} 13^{a_13} 17^{a_17} ..., where a_2 is 0 or 1 and 5, 13, 17, ... are the primes of the form 4k + 1",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact: lambda <= 5000 representable by coprime squares iff its factorization has that shape",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r08",
+   "sequence": "P37-R15-lambda = sums of two coprime squares (indicator)"
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "lambda <= 5000",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P37-R16",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "320",
+  "where": "7",
+  "statement_as_written": "the first few values of c_lambda(n) are c_1(n) = 1, c_2(n) = (-1)^n, c_5(n) = 2 cos(4/5 n pi + 8 arc tan 2), c_10(n) = 2 cos(3/5 n pi - 8 arc tan 2), c_13(n) = 2 cos(10/13 n pi + 8 arc tan 5)",
+  "transcription_note": "the n-pi coefficients are illegible ('|>', '*jw', '*\u00a7'); restored from Theorem 3 and confirmed exactly",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "e^{8 i arctan(b/a)} = (a + b i)^8/lambda^4: each printed form is an exact identity of Gaussian integers times roots of unity; c_1, c_2 certified",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   10,
+   13
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact Gaussian-integer identities; c_1, c_2 certified",
+   "detail": {
+    "5": {
+     "rep": [
+      1,
+      2
+     ],
+     "m=ac+bd": -23,
+     "same_angle": true,
+     "opposite_angle(cos even)": false
+    },
+    "10": {
+     "rep": [
+      1,
+      3
+     ],
+     "m=ac+bd": -57,
+     "same_angle": true,
+     "opposite_angle(cos even)": false
+    },
+    "13": {
+     "rep": [
+      2,
+      3
+     ],
+     "m=ac+bd": -44,
+     "same_angle": false,
+     "opposite_angle(cos even)": true
+    }
+   }
+  }
+ },
+ {
+  "id": "P37-R17",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "320",
+  "where": "(7.1) and table",
+  "statement_as_written": "(7.1) p_n = (2/C) sum c_lambda(n) lambda^{-4} e^{2 n pi/lambda}. Dividing ..., and taking n = 0, 1, 2, 3, 6, and 12, we find: (0) .944 + .059 [-.003] = 1.000; (1) 505.361 - 1.365 + .004 = 504.000; (2) 270616.406 + 31.585 + .009 = 270648.000; (3) 144912827.002 - 730.900 - .101 - .001 = 144912096.000; (6) 22251789962592450.237 + 9057051.688 + 2.081 - .006 = 22251789971649504.000; (12) 524663917940510190119197271938395.329 + 1390736872662028.140 + 2680.418 + .130 - .014 - .003 = 524663917940510191509934144603104.000",
+  "transcription_note": "(7.1) garbled; the third entry of column (0) is lost in the OCR (restored as -.003 because the printed column must sum to 1.000)",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "each term (2/C) c_lambda(n) lambda^-4 e^{2 n pi/lambda} enclosed (certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, AGM brackets, integer square roots); no floating point); printed columns summed exactly; certified nearest integer of the lambda <= 60 sum vs exact p_n",
+  "reason_if_not_full": "terms transcendental; integer claims fully certified",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "certified enclosures; exact decimal arithmetic",
+   "detail": {
+    "0": {
+     "printed_column_sums_exactly_to_p_n": true,
+     "printed_terms_agree_3dp": [
+      true,
+      true,
+      true
+     ],
+     "certified_terms": [
+      [
+       1,
+       [
+        "0.9437",
+        "0.9438"
+       ]
+      ],
+      [
+       2,
+       [
+        "0.0589",
+        "0.0590"
+       ]
+      ],
+      [
+       5,
+       [
+        "-0.0026",
+        "-0.0025"
+       ]
+      ],
+      [
+       10,
+       [
+        "-0.0002",
+        "-0.0001"
+       ]
+      ]
+     ],
+     "nearest_integer_of_series(lambda<=60)": 1,
+     "p_n": 1
+    },
+    "1": {
+     "printed_column_sums_exactly_to_p_n": true,
+     "printed_terms_agree_3dp": [
+      true,
+      true,
+      true
+     ],
+     "certified_terms": [
+      [
+       1,
+       [
+        "505.3606",
+        "505.3607"
+       ]
+      ],
+      [
+       2,
+       [
+        "-1.3650",
+        "-1.3649"
+       ]
+      ],
+      [
+       5,
+       [
+        "0.0038",
+        "0.0039"
+       ]
+      ],
+      [
+       10,
+       [
+        "0.0002",
+        "0.0003"
+       ]
+      ]
+     ],
+     "nearest_integer_of_series(lambda<=60)": 504,
+     "p_n": 504
+    },
+    "2": {
+     "printed_column_sums_exactly_to_p_n": true,
+     "printed_terms_agree_3dp": [
+      true,
+      true,
+      true
+     ],
+     "certified_terms": [
+      [
+       1,
+       [
+        "270616.4055",
+        "270616.4056"
+       ]
+      ],
+      [
+       2,
+       [
+        "31.5850",
+        "31.5851"
+       ]
+      ],
+      [
+       5,
+       [
+        "0.0093",
+        "0.0094"
+       ]
+      ],
+      [
+       10,
+       [
+        "0.0002",
+        "0.0003"
+       ]
+      ]
+     ],
+     "nearest_integer_of_series(lambda<=60)": 270648,
+     "p_n": 270648
+    },
+    "3": {
+     "printed_column_sums_exactly_to_p_n": true,
+     "printed_terms_agree_3dp": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "certified_terms": [
+      [
+       1,
+       [
+        "144912827.0018",
+        "144912827.0019"
+       ]
+      ],
+      [
+       2,
+       [
+        "-730.8998",
+        "-730.8997"
+       ]
+      ],
+      [
+       5,
+       [
+        "-0.1012",
+        "-0.1011"
+       ]
+      ],
+      [
+       10,
+       [
+        "-0.0013",
+        "-0.0012"
+       ]
+      ],
+      [
+       13,
+       [
+        "0.0002",
+        "0.0003"
+       ]
+      ]
+     ],
+     "nearest_integer_of_series(lambda<=60)": 144912096,
+     "p_n": 144912096
+    },
+    "6": {
+     "printed_column_sums_exactly_to_p_n": true,
+     "printed_terms_agree_3dp": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "certified_terms": [
+      [
+       1,
+       [
+        "22251789962592450.2368",
+        "22251789962592450.2369"
+       ]
+      ],
+      [
+       2,
+       [
+        "9057051.6876",
+        "9057051.6877"
+       ]
+      ],
+      [
+       5,
+       [
+        "2.0805",
+        "2.0806"
+       ]
+      ],
+      [
+       10,
+       [
+        "-0.0064",
+        "-0.0063"
+       ]
+      ],
+      [
+       13,
+       [
+        "0.0011",
+        "0.0012"
+       ]
+      ]
+     ],
+     "nearest_integer_of_series(lambda<=60)": 22251789971649504,
+     "p_n": 22251789971649504
+    },
+    "12": {
+     "printed_column_sums_exactly_to_p_n": true,
+     "printed_terms_agree_3dp": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+     ],
+     "certified_terms": [
+      [
+       1,
+       [
+        "524663917940510190119197271938395.3280",
+        "524663917940510190119197271938395.3281"
+       ]
+      ],
+      [
+       2,
+       [
+        "1390736872662028.1398",
+        "1390736872662028.1399"
+       ]
+      ],
+      [
+       5,
+       [
+        "2680.4182",
+        "2680.4183"
+       ]
+      ],
+      [
+       10,
+       [
+        "0.1300",
+        "0.1301"
+       ]
+      ],
+      [
+       13,
+       [
+        "-0.0144",
+        "-0.0143"
+       ]
+      ],
+      [
+       17,
+       [
+        "-0.0020",
+        "-0.0019"
+       ]
+      ],
+      [
+       25,
+       [
+        "0.0000",
+        "0.0001"
+       ]
+      ]
+     ],
+     "nearest_integer_of_series(lambda<=60)": 524663917940510191509934144603104,
+     "p_n": 524663917940510191509934144603104
+    }
+   }
+  }
+ },
+ {
+  "id": "P37-R18",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "320",
+  "where": "7",
+  "statement_as_written": "To five places we have 2/C = 0.94373, which is very nearly equal to 352/373 = 0.94370",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of 2/C; 352/373 to five places by exact rational arithmetic",
+  "reason_if_not_full": "C transcendental",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "2/C": [
+     "0.94373205",
+     "0.94373206"
+    ],
+    "352/373 to 5 places": "0.94370"
+   }
+  }
+ },
+ {
+  "id": "P37-R19",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "320",
+  "where": "7",
+  "statement_as_written": "An alternative expression for C is C = 96 x^4 K'... {(1 - x^2)(1 - x^6)...}..., by means of which C may be calculated with great accuracy",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "OCR unreadable ('96 .r*A'{ (1 - a - )(1 -r*1')",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "CHECKS['P37-R19'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "'An alternative expression for C = 96 ...' (OCR unreadable) for computing C to high accuracy"
+   }
+  }
+ },
+ {
+  "id": "P37-R20",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "321",
+  "where": "7",
+  "statement_as_written": "It is easy to see directly that p_n lies between the coefficients of x^n in the expansions of 1/((1 - 535x)(1 + 31x)) and (1 - 7.5x)/((1 - 535.5x)(1 + 24x)), and so that ((535)^{n+1} - (-31)^{n+1})/566 < p_n < (352(535.5)^n + 21(-24)^n)/373",
+  "transcription_note": "'and so that' formula restored by partial fractions (566 = 535 + 31; 352/373 and 21/373 from the second)",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact rational comparison for 0 <= n < 300; closed forms checked against the recurrences of the two rational functions",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "r12",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "0 <= n < 300, exact",
+   "detail": {
+    "fail": [],
+    "equality_at": [
+     0,
+     1,
+     2
+    ],
+    "closed_form_lower": true,
+    "closed_form_upper": true
+   }
+  }
+ },
+ {
+  "id": "P37-R21",
+  "paper": "P37",
+  "paper_title": "On the coefficients in the expansions of certain modular functions (with Hardy, Proc. Roy. Soc. A 1919)",
+  "joint_with_hardy": true,
+  "page_1927": "321",
+  "where": "7",
+  "statement_as_written": "The function Omega(x) = (2/C) sum c_lambda(x) lambda^-4 e^{2 pi x/lambda} is an integral function of x, whose maximum modulus is less than a constant multiple of e^{2 pi |x|}. It is equal to p_n, an integer, when x = n, a positive integer; and to zero when x = -n",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic properties of an entire function (the x = n values are R17)",
+  "algorithm": {
+   "module": "algorithms/P37.py",
+   "check": "CHECKS['P37-R21'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Omega(x) = (2/C) sum c_lambda(x) lambda^-4 e^{2 pi x/lambda}: integral function of order bounded by e^{2pi|x|}, = p_n at x = n, = 0 at x = -n; analytic"
+   }
+  }
+ }
+]

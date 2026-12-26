@@ -1,0 +1,529 @@
+[
+ {
+  "id": "P37-R01",
+  "holds": true,
+  "tested": "exact through x^399",
+  "detail": {}
+ },
+ {
+  "id": "P37-R02",
+  "holds": true,
+  "tested": "exact through x^599",
+  "detail": {
+   "1/E4 first": [
+    1,
+    -240,
+    55440,
+    -12793920,
+    2952385680,
+    -681306078240
+   ],
+   "1/E6 first": [
+    1,
+    504,
+    270648,
+    144912096,
+    77599626552,
+    41553943041744
+   ]
+  }
+ },
+ {
+  "id": "P37-R03",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(1.5) the partition series and (1.6) the singular series for r_s(n): definitions of analytic series (integer cores in R04, P36)"
+  }
+ },
+ {
+  "id": "P37-R04",
+  "holds": true,
+  "tested": "1 <= n < 400",
+  "detail": {
+   "s=4,6,8 exact": true,
+   "s=10 is Eisenstein-only": false
+  }
+ },
+ {
+  "id": "P37-R05",
+  "holds": false,
+  "tested": "certified",
+  "detail": {
+   "six_term_sum": [
+    "3972999029387.9321",
+    "3972999029387.9322"
+   ],
+   "error_6": [
+    "-0.0679",
+    "-0.0678"
+   ],
+   "eight_term_sum": [
+    "3972999029387.9756",
+    "3972999029387.9757"
+   ],
+   "error_8": [
+    "-0.0244",
+    "-0.0243"
+   ],
+   "nearest_integer_6": 3972999029388,
+   "nearest_integer_8": 3972999029388
+  }
+ },
+ {
+  "id": "P37-R06",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Theorem 1 (2.1)-(2.3): partial-fraction (Mittag-Leffler) expansion of a modular function with poles; analytic"
+  }
+ },
+ {
+  "id": "P37-R07",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "3-4: fundamental polygon, Farey dissection, contour estimate (4.1)-(4.3) (page 313 missing from the OCR); analytic"
+  }
+ },
+ {
+  "id": "P37-R08",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Theorem 2 (5.3): Poincare series for one simple pole; analytic"
+  }
+ },
+ {
+  "id": "P37-R09",
+  "holds": true,
+  "tested": "exact",
+  "detail": {
+   "fail": [],
+   "digits_p12": 33
+  }
+ },
+ {
+  "id": "P37-R10",
+  "holds": true,
+  "tested": "exact through q^799",
+  "detail": {}
+ },
+ {
+  "id": "P37-R11",
+  "holds": true,
+  "tested": "|a|,|b|,|c|,|d| <= 12, exact",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P37-R12",
+  "holds": true,
+  "tested": "exact series through x^299; certified values at tau = i",
+  "detail": {
+   "series": true,
+   "R(i)=0": true,
+   "C = Q(i)^2": true,
+   "C": [
+    "2.11924559",
+    "2.11924560"
+   ]
+  }
+ },
+ {
+  "id": "P37-R13",
+  "holds": true,
+  "tested": "certified",
+  "detail": {
+   "144 varpi^8/pi^8": [
+    "2.1192455985",
+    "2.1192455986"
+   ],
+   "C": [
+    "2.1192455985",
+    "2.1192455986"
+   ]
+  }
+ },
+ {
+  "id": "P37-R14",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Theorem 3 (6.5) as an identity of functions (and sum = 0 for |q| > 1): analytic; its coefficient form (7.1) is R16-R17"
+  }
+ },
+ {
+  "id": "P37-R15",
+  "holds": true,
+  "tested": "lambda <= 5000",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P37-R16",
+  "holds": true,
+  "tested": "exact Gaussian-integer identities; c_1, c_2 certified",
+  "detail": {
+   "5": {
+    "rep": [
+     1,
+     2
+    ],
+    "m=ac+bd": -23,
+    "same_angle": true,
+    "opposite_angle(cos even)": false
+   },
+   "10": {
+    "rep": [
+     1,
+     3
+    ],
+    "m=ac+bd": -57,
+    "same_angle": true,
+    "opposite_angle(cos even)": false
+   },
+   "13": {
+    "rep": [
+     2,
+     3
+    ],
+    "m=ac+bd": -44,
+    "same_angle": false,
+    "opposite_angle(cos even)": true
+   }
+  }
+ },
+ {
+  "id": "P37-R17",
+  "holds": false,
+  "tested": "certified enclosures; exact decimal arithmetic",
+  "detail": {
+   "0": {
+    "printed_column_sums_exactly_to_p_n": true,
+    "printed_terms_agree_3dp": [
+     true,
+     true,
+     true
+    ],
+    "certified_terms": [
+     [
+      1,
+      [
+       "0.9437",
+       "0.9438"
+      ]
+     ],
+     [
+      2,
+      [
+       "0.0589",
+       "0.0590"
+      ]
+     ],
+     [
+      5,
+      [
+       "-0.0026",
+       "-0.0025"
+      ]
+     ],
+     [
+      10,
+      [
+       "-0.0002",
+       "-0.0001"
+      ]
+     ]
+    ],
+    "nearest_integer_of_series(lambda<=60)": 1,
+    "p_n": 1
+   },
+   "1": {
+    "printed_column_sums_exactly_to_p_n": true,
+    "printed_terms_agree_3dp": [
+     true,
+     true,
+     true
+    ],
+    "certified_terms": [
+     [
+      1,
+      [
+       "505.3606",
+       "505.3607"
+      ]
+     ],
+     [
+      2,
+      [
+       "-1.3650",
+       "-1.3649"
+      ]
+     ],
+     [
+      5,
+      [
+       "0.0038",
+       "0.0039"
+      ]
+     ],
+     [
+      10,
+      [
+       "0.0002",
+       "0.0003"
+      ]
+     ]
+    ],
+    "nearest_integer_of_series(lambda<=60)": 504,
+    "p_n": 504
+   },
+   "2": {
+    "printed_column_sums_exactly_to_p_n": true,
+    "printed_terms_agree_3dp": [
+     true,
+     true,
+     true
+    ],
+    "certified_terms": [
+     [
+      1,
+      [
+       "270616.4055",
+       "270616.4056"
+      ]
+     ],
+     [
+      2,
+      [
+       "31.5850",
+       "31.5851"
+      ]
+     ],
+     [
+      5,
+      [
+       "0.0093",
+       "0.0094"
+      ]
+     ],
+     [
+      10,
+      [
+       "0.0002",
+       "0.0003"
+      ]
+     ]
+    ],
+    "nearest_integer_of_series(lambda<=60)": 270648,
+    "p_n": 270648
+   },
+   "3": {
+    "printed_column_sums_exactly_to_p_n": true,
+    "printed_terms_agree_3dp": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "certified_terms": [
+     [
+      1,
+      [
+       "144912827.0018",
+       "144912827.0019"
+      ]
+     ],
+     [
+      2,
+      [
+       "-730.8998",
+       "-730.8997"
+      ]
+     ],
+     [
+      5,
+      [
+       "-0.1012",
+       "-0.1011"
+      ]
+     ],
+     [
+      10,
+      [
+       "-0.0013",
+       "-0.0012"
+      ]
+     ],
+     [
+      13,
+      [
+       "0.0002",
+       "0.0003"
+      ]
+     ]
+    ],
+    "nearest_integer_of_series(lambda<=60)": 144912096,
+    "p_n": 144912096
+   },
+   "6": {
+    "printed_column_sums_exactly_to_p_n": true,
+    "printed_terms_agree_3dp": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "certified_terms": [
+     [
+      1,
+      [
+       "22251789962592450.2368",
+       "22251789962592450.2369"
+      ]
+     ],
+     [
+      2,
+      [
+       "9057051.6876",
+       "9057051.6877"
+      ]
+     ],
+     [
+      5,
+      [
+       "2.0805",
+       "2.0806"
+      ]
+     ],
+     [
+      10,
+      [
+       "-0.0064",
+       "-0.0063"
+      ]
+     ],
+     [
+      13,
+      [
+       "0.0011",
+       "0.0012"
+      ]
+     ]
+    ],
+    "nearest_integer_of_series(lambda<=60)": 22251789971649504,
+    "p_n": 22251789971649504
+   },
+   "12": {
+    "printed_column_sums_exactly_to_p_n": true,
+    "printed_terms_agree_3dp": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "certified_terms": [
+     [
+      1,
+      [
+       "524663917940510190119197271938395.3280",
+       "524663917940510190119197271938395.3281"
+      ]
+     ],
+     [
+      2,
+      [
+       "1390736872662028.1398",
+       "1390736872662028.1399"
+      ]
+     ],
+     [
+      5,
+      [
+       "2680.4182",
+       "2680.4183"
+      ]
+     ],
+     [
+      10,
+      [
+       "0.1300",
+       "0.1301"
+      ]
+     ],
+     [
+      13,
+      [
+       "-0.0144",
+       "-0.0143"
+      ]
+     ],
+     [
+      17,
+      [
+       "-0.0020",
+       "-0.0019"
+      ]
+     ],
+     [
+      25,
+      [
+       "0.0000",
+       "0.0001"
+      ]
+     ]
+    ],
+    "nearest_integer_of_series(lambda<=60)": 524663917940510191509934144603104,
+    "p_n": 524663917940510191509934144603104
+   }
+  }
+ },
+ {
+  "id": "P37-R18",
+  "holds": true,
+  "tested": "certified",
+  "detail": {
+   "2/C": [
+    "0.94373205",
+    "0.94373206"
+   ],
+   "352/373 to 5 places": "0.94370"
+  }
+ },
+ {
+  "id": "P37-R19",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "'An alternative expression for C = 96 ...' (OCR unreadable) for computing C to high accuracy"
+  }
+ },
+ {
+  "id": "P37-R20",
+  "holds": true,
+  "tested": "0 <= n < 300, exact",
+  "detail": {
+   "fail": [],
+   "equality_at": [
+    0,
+    1,
+    2
+   ],
+   "closed_form_lower": true,
+   "closed_form_upper": true
+  }
+ },
+ {
+  "id": "P37-R21",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Omega(x) = (2/C) sum c_lambda(x) lambda^-4 e^{2 pi x/lambda}: integral function of order bounded by e^{2pi|x|}, = p_n at x = n, = 0 at x = -n; analytic"
+  }
+ }
+]

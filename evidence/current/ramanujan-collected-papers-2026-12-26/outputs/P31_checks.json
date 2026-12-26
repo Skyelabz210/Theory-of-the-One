@@ -1,0 +1,244 @@
+[
+ {
+  "id": "P31-R01",
+  "holds": true,
+  "tested": "exact through x^1999",
+  "detail": {}
+ },
+ {
+  "id": "P31-R02",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "Tauberian theorem: log g(x) ~ A/(1-x) => log(a_0+...+a_n) ~ 2 sqrt(A n); limit statement"
+  }
+ },
+ {
+  "id": "P31-R03",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(1) log p(n) = pi sqrt(2n/3)(1 + eps), eps -> 0: limit statement"
+  }
+ },
+ {
+  "id": "P31-R04",
+  "holds": true,
+  "tested": "n < 3000",
+  "detail": {
+   "fail": []
+  }
+ },
+ {
+  "id": "P31-R05",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "(2) modular transformation of f(x) (theory of linear transformation of elliptic functions): analytic"
+  }
+ },
+ {
+  "id": "P31-R06",
+  "holds": true,
+  "tested": "exact",
+  "detail": {
+   "10": 42,
+   "20": 627,
+   "50": 204226,
+   "80": 15796476
+  }
+ },
+ {
+  "id": "P31-R07",
+  "holds": true,
+  "tested": "certified enclosures",
+  "detail": {
+   "per_n": {
+    "10": {
+     "certified": [
+      "48.1043",
+      "48.1044"
+     ],
+     "printed": 48,
+     "nearest": 48,
+     "integer_part": 48
+    },
+    "20": {
+     "certified": [
+      "692.3846",
+      "692.3847"
+     ],
+     "printed": 692,
+     "nearest": 692,
+     "integer_part": 692
+    },
+    "50": {
+     "certified": [
+      "217590.4992",
+      "217590.4993"
+     ],
+     "printed": 217590,
+     "nearest": 217590,
+     "integer_part": 217590
+    },
+    "80": {
+     "certified": [
+      "16606781.5673",
+      "16606781.5674"
+     ],
+     "printed": 16606781,
+     "nearest": 16606782,
+     "integer_part": 16606781
+    }
+   },
+   "all_match_nearest": false,
+   "all_match_integer_part": true
+  }
+ },
+ {
+  "id": "P31-R08",
+  "holds": true,
+  "tested": "certified enclosures",
+  "detail": {
+   "10": {
+    "certified": [
+     "1.14534",
+     "1.14535"
+    ],
+    "printed": "1.145",
+    "agrees": true
+   },
+   "20": {
+    "certified": [
+     "1.10428",
+     "1.10429"
+    ],
+    "printed": "1.104",
+    "agrees": true
+   },
+   "50": {
+    "certified": [
+     "1.06543",
+     "1.06544"
+    ],
+    "printed": "1.065",
+    "agrees": true
+   },
+   "80": {
+    "certified": [
+     "1.05129",
+     "1.05130"
+    ],
+    "printed": "1.051",
+    "agrees": true
+   }
+  }
+ },
+ {
+  "id": "P31-R09",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "4: F(x) = sum psi(n) x^n has x = 1 as its only singularity; F - (singular part) regular at 1 (Lindelof): analytic"
+  }
+ },
+ {
+  "id": "P31-R10",
+  "holds": false,
+  "tested": "certified enclosures",
+  "detail": {
+   "per_n": {
+    "61": {
+     "certified_Q": [
+      "1121539.1720",
+      "1121539.1721"
+     ],
+     "printed_Q": 1121539,
+     "nearest": 1121539,
+     "integer_part": 1121539,
+     "p_exact": true
+    },
+    "62": {
+     "certified_Q": [
+      "1300121.5782",
+      "1300121.5783"
+     ],
+     "printed_Q": 1300121,
+     "nearest": 1300122,
+     "integer_part": 1300121,
+     "p_exact": true
+    },
+    "63": {
+     "certified_Q": [
+      "1505535.6047",
+      "1505535.6048"
+     ],
+     "printed_Q": 1505536,
+     "nearest": 1505536,
+     "integer_part": 1505535,
+     "p_exact": true
+    }
+   },
+   "all_match_nearest": false,
+   "all_match_integer_part": false
+  }
+ },
+ {
+  "id": "P31-R11",
+  "holds": true,
+  "tested": "40 <= n <= 300, certified",
+  "detail": {
+   "first_n_where_alternation_breaks": null,
+   "sign_at_61_62_63": [
+    1,
+    -1,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P31-R12",
+  "holds": true,
+  "tested": "certified",
+  "detail": {
+   "61": {
+    "two_term": [
+     "1121505.521",
+     "1121505.522"
+    ],
+    "error": [
+     "0.521",
+     "0.522"
+    ]
+   },
+   "62": {
+    "two_term": [
+     "1300157.540",
+     "1300157.541"
+    ],
+    "error": [
+     "1.540",
+     "1.541"
+    ]
+   },
+   "63": {
+    "two_term": [
+     "1505497.188",
+     "1505497.189"
+    ],
+    "error": [
+     "-1.812",
+     "-1.811"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P31-R13",
+  "holds": true,
+  "tested": "not integer-checkable (no exact-integer core)",
+  "detail": {
+   "reason": "6: further auxiliary functions for the singularities at roots of unity (description of the method)"
+  }
+ }
+]

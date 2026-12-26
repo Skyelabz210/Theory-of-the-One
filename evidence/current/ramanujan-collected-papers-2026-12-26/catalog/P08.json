@@ -1,0 +1,345 @@
+[
+ {
+  "id": "P08-R01",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "44",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "If delta be a divisor of N, then there is a conjugate divisor delta' such that delta delta' = N. Thus the number of divisors from 1 to sqrt N is equal to the number of divisors from sqrt N to N.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact counts with d*d <= N and d*d >= N, N <= 20000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R01",
+   "sequence": "P08-R01_divisors_up_to_sqrt(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 1..20000",
+   "detail": "#divisors in [1, sqrt N] = #divisors in [sqrt N, N] (d d' = N); failures []"
+  }
+ },
+ {
+  "id": "P08-R02",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "44",
+  "where": "section 1, eq (2)",
+  "statement_as_written": "d(N) < 2 sqrt N, where d(N) denotes the number of divisors of N (including unity and the number itself). This is only a trivial result.",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "d(N)^2 < 4N exactly (no square root), N <= 100000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R02",
+   "sequence": "P08-R03_d(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 1..100000 (d(N)^2 < 4N, exact)",
+   "detail": "d(N) < 2 sqrt N; failures []"
+  }
+ },
+ {
+  "id": "P08-R03",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "44",
+  "where": "section 2, eq (3)",
+  "statement_as_written": "N = p_1^{a_1} p_2^{a_2} ... p_n^{a_n} ... d(N) = (1 + a_1)(1 + a_2)(1 + a_3)...(1 + a_n).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "sieve count vs product formula, N <= 20000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R03",
+   "sequence": "P08-R03_d(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 1..20000",
+   "detail": "d(p1^a1 ... pn^an) = (1+a1)...(1+an); failures []"
+  }
+ },
+ {
+  "id": "P08-R04",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "44",
+  "where": "section 2, eqs (4), (5)",
+  "statement_as_written": "(1/n){(1 + a_1) log p_1 + ... + (1 + a_n) log p_n} > {(1 + a_1)...(1 + a_n) log p_1 ... log p_n}^{1/n}, since the arithmetic mean of unequal positive numbers is greater than their geometric mean. Hence d(N) < {log(p_1 p_2 ... p_n N)}^n/(n^n log p_1 log p_2 ... log p_n) for all values of N whose prime divisors are p_1 ... p_n.",
+  "transcription_note": "The 1/n and n^n factors read from the AM-GM step; confirmed.",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified log enclosures; strict for n >= 2 distinct primes (N <= 3000); for prime powers (n = 1) the bound is attained exactly (AM = GM of one number), which the check reports.",
+  "reason_if_not_full": "logarithms",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 2..3000, certified logs",
+   "detail": {
+    "(5) d(N) < {log(p1 p2 ... pn N)}^n / (n^n log p1 ... log pn) for n >= 2 distinct primes": "holds",
+    "n = 1 (prime powers): the bound is attained with equality (AM = GM for a single number)": 466
+   }
+  }
+ },
+ {
+  "id": "P08-R05",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "44",
+  "where": "section 3, eqs (6), (7)",
+  "statement_as_written": "Let N' = 2^{a_1} 3^{a_2} 5^{a_3} ... p^{a_n} [exponents arranged so that a_1 >= a_2 >= ...], where p is the natural nth prime. Then it is evident that N' <= N and d(N') = d(N).",
+  "transcription_note": "Ordering of exponents implicit in the OCR; read as descending.",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integers, N <= 100000 (every 7th).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R05",
+   "sequence": "P08-R05_N'_smallest_with_same_prime_signature(n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 1, 8, 15, ... <= 100000",
+   "detail": "N' = 2^a1 3^a2 5^a3 ... (exponents sorted down) has N' <= N and d(N') = d(N); failures []"
+  }
+ },
+ {
+  "id": "P08-R06",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "45",
+  "where": "section 3, eqs (8), (9)",
+  "statement_as_written": "if p be the natural nth prime, then d(N) < {log(2.3.5...p.N)}^n/(n^n log 2 log 3 log 5 ... log p) for all values of N having n prime divisors.",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified logs, N <= 3000; equality only at N = 2^a (n = 1), reported.",
+  "reason_if_not_full": "logarithms",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "N = 2..3000, certified",
+   "detail": {
+    "(9) d(N) < {log(2.3.5...p.N)}^n/(n^n log 2 log 3 ... log p), p the n-th prime": "holds",
+    "equality only for N = 2^a (n = 1)": true,
+    "equality cases": [
+     2,
+     4,
+     8,
+     16,
+     32,
+     64,
+     128,
+     256,
+     512,
+     1024,
+     2048
+    ]
+   }
+  }
+ },
+ {
+  "id": "P08-R07",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "45",
+  "where": "section 4, eqs (10)-(14)",
+  "statement_as_written": "Any integer N can be written N = 2^{a_2} 3^{a_3} 5^{a_5} ... p^{a_p}. Now let 2 = x^k [eq (10)], where k is any positive number. Then d(N)/N^k = (1 + a_2)/2^{k a_2} . (1 + a_3)/3^{k a_3} ... (11). From (10), if q is any prime greater than x, then (1 + a_q)/q^{k a_q} <= 1 (12). ... d(N)/N^k < (1 + a_2)/2^{k a_2} ... (1 + a_p)/2^{k a_p} (13). But it is easy to shew that the maximum value of (1 + a) 2^{-ka} for variable a is 2^k/(e k log 2). Hence d(N)/N^k <= (2^k/(e k log 2))^{w(x)} (14), w(x) the number of primes not exceeding x.",
+  "transcription_note": "(10) garbled; read as x^k = 2 (the only reading that makes (12) follow).",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified: (1+a)2^{-ka} <= 2^k/(e k log 2) for k = 1/m and integer a <= 299; 2^a >= 1 + a exactly.",
+  "reason_if_not_full": "logarithms and e",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "k = 1/m, m in {2,3,4,5,7,10,20}, a = 0..299 (certified logs); 2^a >= 1+a",
+   "detail": "max over a of (1+a) 2^{-ka} is 2^k/(e k log 2); and for q > x (q^k > 2) each factor (1+a)/q^{ka} <= 1; failures []"
+  }
+ },
+ {
+  "id": "P08-R08",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "46",
+  "where": "section 4, eqs (15), (16)",
+  "statement_as_written": "But it is easy to verify that, if x >= 6.05, then 2^k < e(log 2)^2. From this and (15) it follows that, if x >= 6.05, then d(N) < 2^{log N/log x} (log x)^{w(x)} for all values of N.",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified for x in {6.05, 7, 8, 10, 13, 20, 30, 50, 100}, N <= 5000; threshold 6.05 verified and 6.04 shown to fail.",
+  "reason_if_not_full": "logarithms",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x in {6.05,7,8,10,13,20,30,50,100}, N = 1..5000, certified",
+   "detail": {
+    "(16) d(N) < 2^{log N/log x} (log x)^{w(x)}": "holds",
+    "x = 6.05 satisfies 2^k < e (log 2)^2": true,
+    "x = 6.04 does not (threshold sharp)": true
+   }
+  }
+ },
+ {
+  "id": "P08-R09",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "46",
+  "where": "section 5, definition of O",
+  "statement_as_written": "phi(x) = O{psi(x)} means that there is a positive constant K such that |phi(x)| < K |psi(x)| for all sufficiently large x. For example 5x = O(x); x sin x = O(x); sqrt x = O(x); log x = O(x); but x^2 != O(x); x log x != O(x).",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "none",
+  "reason_if_not_full": "definition and its illustrations",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "definition",
+   "detail": "O-notation definition and its examples; not a result to test"
+  }
+ },
+ {
+  "id": "P08-R10",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "46",
+  "where": "section 5, eq (17)",
+  "statement_as_written": "Hence it is obvious that w(x) = O(x).",
+  "transcription_note": "Read as w(x) = O(x) (consistent with his use in (19)).",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "w(x) <= x for x <= 2000 (exact prime counts).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x = 1..2000",
+   "detail": "w(x) = O(x): w(x) <= x (used in (19))"
+  }
+ },
+ {
+  "id": "P08-R11",
+  "paper": "P08",
+  "paper_title": "On the number of divisors of a number",
+  "joint_with_hardy": false,
+  "page_1927": "46",
+  "where": "section 5, eqs (18)-(20)",
+  "statement_as_written": "Now let us suppose that x = log N/(log log N)^2 in (16). Then log x = log log N + O(log log log N); log N/log x = log N/log log N + O(log N log log log N/(log log N)^2) (18); w(x) log log x = O(x log log x) = O(log N log log log N/(log log N)^2) (19). It follows that d(N) < 2^{log N/log log N + O(log N log log log N/(log log N)^2)} for all sufficiently large values of N (20).",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the exact core (16) at x = log N/(log log N)^2 is certified for primorial N (50-150 primes); the exponent ratio log2 d(N)/(log N/loglog N) is reported.",
+  "reason_if_not_full": "asymptotic with unspecified O-constant",
+  "algorithm": {
+   "module": "algorithms/P08.py",
+   "check": "P08-R11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "primorial N, certified",
+   "detail": {
+    "rows": [
+     {
+      "primes": 50,
+      "x": "[7.348..., 7.348...]",
+      "(16) holds": true,
+      "log2 d(N) / (log N/loglog N)": "[1.2722..., 1.2722...]"
+     },
+     {
+      "primes": 60,
+      "x": "[8.526..., 8.526...]",
+      "(16) holds": true,
+      "log2 d(N) / (log N/loglog N)": "[1.2606..., 1.2606...]"
+     },
+     {
+      "primes": 80,
+      "x": "[10.820..., 10.820...]",
+      "(16) holds": true,
+      "log2 d(N) / (log N/loglog N)": "[1.2431..., 1.2431...]"
+     },
+     {
+      "primes": 100,
+      "x": "[13.048..., 13.048...]",
+      "(16) holds": true,
+      "log2 d(N) / (log N/loglog N)": "[1.2309..., 1.2309...]"
+     },
+     {
+      "primes": 150,
+      "x": "[18.420..., 18.420...]",
+      "(16) holds": true,
+      "log2 d(N) / (log N/loglog N)": "[1.2108..., 1.2108...]"
+     }
+    ],
+    "note": "(20) d(N) < 2^{log N/loglog N + O(log N logloglog N/(loglog N)^2)} is asymptotic; its exact core (16) at x = log N/(loglog N)^2 holds"
+   }
+  }
+ }
+]

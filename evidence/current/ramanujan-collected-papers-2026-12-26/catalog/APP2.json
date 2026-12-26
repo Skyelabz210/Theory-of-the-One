@@ -1,0 +1,378 @@
+[
+ {
+  "id": "APP2-R01",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "353",
+  "where": "item I (letter from India)",
+  "statement_as_written": "I have found a function which exactly represents the number of prime numbers less than x, 'exactly' in the sense that the difference between the function and the actual number of primes is generally 0 or some small finite value even when x becomes infinite. [formula lost]",
+  "transcription_note": "The function itself is lost in the OCR (only 'Jirti' survives after the sentence). Not catalogued from the editors' notes.",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "the function is not in the source text",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no relation to check: the function is not in the source text"
+  }
+ },
+ {
+  "id": "APP2-R02",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. mock theta functions, the function f(q)",
+  "statement_as_written": "f(q) = 1 + q/(1+q)^2 + q^4/((1+q)^2(1+q^2)^2) + ... ; [as reported in the editors' bracket:] he asserts that when q tends to a 'rational point' along positive values (q = e^{-t}, t -> 0 with the sign of q as in the letter) f has an asymptotic formula of the same precision as for theta functions.",
+  "transcription_note": "The definition of f(q) is clear in the OCR. The asymptotic statement survives only inside the editors' bracketed paraphrase and its formula is lost; it is not used as his statement here beyond the definition.",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact integer coefficients of f(q) = sum q^{n^2}/(-q;q)_n^2 to q^1000 (sequence exposed; begins 1,1,-2,3,-3,3,-5,7,...).",
+  "reason_if_not_full": "the asymptotic claim attached to f is not checkable here (formula lost)",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": null,
+   "sequence": "SEQUENCES keys: APP2-R02"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no relation to check: the asymptotic claim attached to f is not checkable here (formula lost)"
+  }
+ },
+ {
+  "id": "APP2-R03",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. 'Mock theta-functions' list (third order)",
+  "statement_as_written": "phi(q) = 1 + q/(1+q^2) + q^4/((1+q^2)(1+q^4)) + ..., psi(q) = q/(1-q) + q^4/((1-q)(1-q^3)) + q^9/((1-q)(1-q^3)(1-q^5)) + ..., chi(q) = 1 + q/(1-q+q^2) + q^4/((1-q+q^2)(1-q^2+q^4)) + ...",
+  "transcription_note": "OCR shows the left sides and the start of the denominators; read as the standard third-order list.",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact integer coefficient lists to q^1000 (1-x+x^2 handled as (1+x^3)/(1+x)).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": null,
+   "sequence": "SEQUENCES keys: APP2-R03-phi,APP2-R03-psi,APP2-R03-chi"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no relation to check: definition (coefficients exposed in SEQUENCES)"
+  }
+ },
+ {
+  "id": "APP2-R04",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. third-order relation",
+  "statement_as_written": "2 phi(-q) - f(q) = f(q) + 4 psi(-q) = theta_4(0,q) prod_{n>=1} (1+q^n)^{-1}.",
+  "transcription_note": "This line is not visible in the OCR (a gap follows the chi definition); supplied as the companion of R05 from knowledge of the letter, and confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "All three series equal coefficientwise to q^1000 (theta_4 = sum (-1)^n q^{n^2}).",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^1000",
+   "detail": "first differences A/B: None, B/C: None; head [1, -3, 2, -1, 5, -5, 3, -5, 6, -10, 10, -8]"
+  }
+ },
+ {
+  "id": "APP2-R05",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. third-order relation",
+  "statement_as_written": "4 chi(q) - f(q) = 3 theta_4(0,q^3)^2 prod_{n>=1} (1-q^n)^{-1}.",
+  "transcription_note": "OCR '^ (?)-/(?) = 3^' (the 4 and the theta product are lost); reconstructed and confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Equal coefficientwise to q^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^1000",
+   "detail": "first difference: None; head [3, 3, 6, -3, 3, -3, 9, -3, 6, -6, 6, -12]"
+  }
+ },
+ {
+  "id": "APP2-R06",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. 'Mock theta-functions (of 5th order)', first list",
+  "statement_as_written": "f(q) = 1 + q/(1+q) + q^4/((1+q)(1+q^2)) + ..., phi(q) = 1 + q(1+q) + q^4(1+q)(1+q^3) + q^9(1+q)(1+q^3)(1+q^5) + ..., psi(q) = q + q^3(1+q) + q^6(1+q)(1+q^2) + q^10(1+q)(1+q^2)(1+q^3) + ..., chi(q) = 1 + q/(1-q^2) + q^2/((1-q^3)(1-q^4)) + q^3/((1-q^4)(1-q^5)(1-q^6)) + ..., F(q) = 1 + q^2/(1-q) + q^8/((1-q)(1-q^3)) + ...",
+  "transcription_note": "Read from the OCR; f's first term partly garbled. Called f0, phi0, psi0, chi0, F0 in the code (Watson's later labels).",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact integer coefficient lists to q^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": null,
+   "sequence": "SEQUENCES keys: APP2-R06-f0,APP2-R06-phi0,APP2-R06-psi0,APP2-R06-chi0,APP2-R06-F0"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no relation to check: definition (coefficients exposed in SEQUENCES)"
+  }
+ },
+ {
+  "id": "APP2-R07",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. fifth order, first list",
+  "statement_as_written": "phi(-q) + chi(q) = 2F(q).",
+  "transcription_note": "OCR '<#>(-2) + x(2)=2-P(2)'.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Equal coefficientwise to q^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^1000",
+   "detail": "first difference: None; head [2, 0, 2, 2, 2, 2, 2, 2, 4, 4, 4, 6]"
+  }
+ },
+ {
+  "id": "APP2-R08",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. fifth order, first list",
+  "statement_as_written": "f(-q) + 2F(q^2) - 2 = phi(-q^2) + psi(-q) = 2phi(-q^2) - f(q) = (1 - 2q + 2q^4 - 2q^9 + ...)/((1-q)(1-q^4)(1-q^6)(1-q^9)...).",
+  "transcription_note": "OCR shows the first two members and the denominator (1-q)(1-q^4)(1-q^6)(1-q^9)...; the member 2phi(-q^2) - f(q) and the numerator theta_4(0,q) = 1-2q+2q^4-... were reconstructed and confirmed (the numerator 1+q^2+q^6+q^12+... printed nearby belongs to R09). Denominator: n = +-1 (mod 5).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "All four series equal coefficientwise to q^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r08",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^1000",
+   "detail": "first differences A/B None, B/C None, C/D None; numerator theta4(0,q)=1-2q+2q^4-...; head [1, -1, -1, -1, 2, 0, 1, -1, 2, -1, 0, -1]"
+  }
+ },
+ {
+  "id": "APP2-R09",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "354",
+  "where": "Letter of 12 Jan 1920. fifth order, first list",
+  "statement_as_written": "psi(q) - F(q^2) + 1 = q (1 + q^2 + q^6 + q^12 + ...)/((1-q^8)(1-q^12)(1-q^28)(1-q^32)...).",
+  "transcription_note": "OCR '+ (q)-F(f) + l=q-' and denominator '(1-q^8)(1-q^12)(1-q^28)'; the argument of F (q^2) and the numerator were fixed by exact search: only F(q^2) with numerator 1+q^2+q^6+... matches. Denominator: n = +-8 (mod 20).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Equal coefficientwise to q^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   20
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^1000",
+   "detail": "first difference: None; head [0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 2]"
+  }
+ },
+ {
+  "id": "APP2-R10",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "355",
+  "where": "Letter of 12 Jan 1920. 'Mock theta-functions (of 5th order)', second list",
+  "statement_as_written": "f(q) = 1 + q^2/(1+q) + q^6/((1+q)(1+q^2)) + q^12/((1+q)(1+q^2)(1+q^3)) + ..., phi(q) = q + q^4(1+q) + q^9(1+q)(1+q^3) + ..., psi(q) = 1 + q(1+q) + q^3(1+q)(1+q^2) + q^6(1+q)(1+q^2)(1+q^3) + ..., chi(q) = 1/(1-q) + q/((1-q^2)(1-q^3)) + q^2/((1-q^3)(1-q^4)(1-q^5)) + ..., F(q) = 1/(1-q) + q^4/((1-q)(1-q^3)) + q^12/((1-q)(1-q^3)(1-q^5)) + ...",
+  "transcription_note": "OCR labels the third function 'f' where psi is meant; f's terms garbled ('^l+q + (l+q)(l+<?f ...'). Called f1, phi1, psi1, chi1, F1 in the code.",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "Exact integer coefficient lists to q^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": null,
+   "sequence": "SEQUENCES keys: APP2-R10-f1,APP2-R10-phi1,APP2-R10-psi1,APP2-R10-chi1,APP2-R10-F1"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no relation to check: definition (coefficients exposed in SEQUENCES)"
+  }
+ },
+ {
+  "id": "APP2-R11a",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "355",
+  "where": "Letter of 12 Jan 1920. second list: 'satisfy similar relations' (analogue of R07)",
+  "statement_as_written": "[similar relation] chi(q) - q^{-1} phi(-q) = 2F(q).",
+  "transcription_note": "He writes only that these functions 'satisfy similar relations'. The exact form was found by an exhaustive search over small integer combinations; it is the analogue of R07.",
+  "kind": "identity",
+  "his_status": "stated without proof (relation not written out)",
+  "integer_convertible": "full",
+  "exact_core": "Equal coefficientwise to q^999.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r11a",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^998",
+   "detail": "first difference: None; head [2, 2, 2, 2, 4, 4, 4, 6, 6, 6, 8, 8]"
+  }
+ },
+ {
+  "id": "APP2-R11b",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "355",
+  "where": "Letter of 12 Jan 1920. second list: analogue of R08",
+  "statement_as_written": "[similar relation] f(-q) - 2qF(q^2) = q^{-1}phi(-q^2) + psi(-q) = f(q) + 2q^{-1}phi(-q^2) = 2psi(-q) - f(q) = theta_4(0,q)/((1-q^2)(1-q^3)(1-q^7)(1-q^8)...).",
+  "transcription_note": "Form found by exact search (see R11a). Denominator: n = +-2 (mod 5).",
+  "kind": "identity",
+  "his_status": "stated without proof (relation not written out)",
+  "integer_convertible": "full",
+  "exact_core": "All five series equal coefficientwise to q^999.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r11b",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^998",
+   "detail": "first differences [None, None, None, None]; head [1, -2, 1, -1, 1, -1, 2, 0, 1, -3, 2, -2]"
+  }
+ },
+ {
+  "id": "APP2-R11c",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "355",
+  "where": "Letter of 12 Jan 1920. second list: analogue of R09",
+  "statement_as_written": "[similar relation] psi(q) - qF(q^2) = (1 + q^2 + q^6 + q^12 + ...)/((1-q^4)(1-q^16)(1-q^24)(1-q^36)...).",
+  "transcription_note": "Form found by exact search. Denominator: n = +-4 (mod 20).",
+  "kind": "identity",
+  "his_status": "stated without proof (relation not written out)",
+  "integer_convertible": "full",
+  "exact_core": "Equal coefficientwise to q^1000.",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": "r11c",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   20
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients q^0..q^1000",
+   "detail": "first difference: None; head [1, 0, 1, 0, 1, 0, 2, 0, 1, 0, 2, 0, 2, 0]"
+  }
+ },
+ {
+  "id": "APP2-R12",
+  "paper": "APP2",
+  "paper_title": "Appendix II: Further extracts from Ramanujan's letters to G. H. Hardy",
+  "joint_with_hardy": false,
+  "page_1927": "355",
+  "where": "Letter of 12 Jan 1920. 'Mock theta-functions (of 7th order)'",
+  "statement_as_written": "[heading only]",
+  "transcription_note": "The OCR stops at this heading; the seventh-order definitions are on the scanned page but not in the OCR text, so nothing is catalogued from them.",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "definitions not in the OCR",
+  "algorithm": {
+   "module": "algorithms/APP2.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   7
+  ],
+  "check_result": {
+   "holds": null,
+   "tested": "not run",
+   "detail": "no relation to check: definitions not in the OCR"
+  }
+ }
+]

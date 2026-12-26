@@ -1,0 +1,125 @@
+[
+ {
+  "id": "P08-R01",
+  "holds": true,
+  "tested": "N = 1..20000",
+  "detail": "#divisors in [1, sqrt N] = #divisors in [sqrt N, N] (d d' = N); failures []"
+ },
+ {
+  "id": "P08-R02",
+  "holds": true,
+  "tested": "N = 1..100000 (d(N)^2 < 4N, exact)",
+  "detail": "d(N) < 2 sqrt N; failures []"
+ },
+ {
+  "id": "P08-R03",
+  "holds": true,
+  "tested": "N = 1..20000",
+  "detail": "d(p1^a1 ... pn^an) = (1+a1)...(1+an); failures []"
+ },
+ {
+  "id": "P08-R04",
+  "holds": true,
+  "tested": "N = 2..3000, certified logs",
+  "detail": {
+   "(5) d(N) < {log(p1 p2 ... pn N)}^n / (n^n log p1 ... log pn) for n >= 2 distinct primes": "holds",
+   "n = 1 (prime powers): the bound is attained with equality (AM = GM for a single number)": 466
+  }
+ },
+ {
+  "id": "P08-R05",
+  "holds": true,
+  "tested": "N = 1, 8, 15, ... <= 100000",
+  "detail": "N' = 2^a1 3^a2 5^a3 ... (exponents sorted down) has N' <= N and d(N') = d(N); failures []"
+ },
+ {
+  "id": "P08-R06",
+  "holds": true,
+  "tested": "N = 2..3000, certified",
+  "detail": {
+   "(9) d(N) < {log(2.3.5...p.N)}^n/(n^n log 2 log 3 ... log p), p the n-th prime": "holds",
+   "equality only for N = 2^a (n = 1)": true,
+   "equality cases": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+   ]
+  }
+ },
+ {
+  "id": "P08-R07",
+  "holds": true,
+  "tested": "k = 1/m, m in {2,3,4,5,7,10,20}, a = 0..299 (certified logs); 2^a >= 1+a",
+  "detail": "max over a of (1+a) 2^{-ka} is 2^k/(e k log 2); and for q > x (q^k > 2) each factor (1+a)/q^{ka} <= 1; failures []"
+ },
+ {
+  "id": "P08-R08",
+  "holds": true,
+  "tested": "x in {6.05,7,8,10,13,20,30,50,100}, N = 1..5000, certified",
+  "detail": {
+   "(16) d(N) < 2^{log N/log x} (log x)^{w(x)}": "holds",
+   "x = 6.05 satisfies 2^k < e (log 2)^2": true,
+   "x = 6.04 does not (threshold sharp)": true
+  }
+ },
+ {
+  "id": "P08-R09",
+  "holds": true,
+  "tested": "definition",
+  "detail": "O-notation definition and its examples; not a result to test"
+ },
+ {
+  "id": "P08-R10",
+  "holds": true,
+  "tested": "x = 1..2000",
+  "detail": "w(x) = O(x): w(x) <= x (used in (19))"
+ },
+ {
+  "id": "P08-R11",
+  "holds": true,
+  "tested": "primorial N, certified",
+  "detail": {
+   "rows": [
+    {
+     "primes": 50,
+     "x": "[7.348..., 7.348...]",
+     "(16) holds": true,
+     "log2 d(N) / (log N/loglog N)": "[1.2722..., 1.2722...]"
+    },
+    {
+     "primes": 60,
+     "x": "[8.526..., 8.526...]",
+     "(16) holds": true,
+     "log2 d(N) / (log N/loglog N)": "[1.2606..., 1.2606...]"
+    },
+    {
+     "primes": 80,
+     "x": "[10.820..., 10.820...]",
+     "(16) holds": true,
+     "log2 d(N) / (log N/loglog N)": "[1.2431..., 1.2431...]"
+    },
+    {
+     "primes": 100,
+     "x": "[13.048..., 13.048...]",
+     "(16) holds": true,
+     "log2 d(N) / (log N/loglog N)": "[1.2309..., 1.2309...]"
+    },
+    {
+     "primes": 150,
+     "x": "[18.420..., 18.420...]",
+     "(16) holds": true,
+     "log2 d(N) / (log N/loglog N)": "[1.2108..., 1.2108...]"
+    }
+   ],
+   "note": "(20) d(N) < 2^{log N/loglog N + O(log N logloglog N/(loglog N)^2)} is asymptotic; its exact core (16) at x = log N/(loglog N)^2 holds"
+  }
+ }
+]

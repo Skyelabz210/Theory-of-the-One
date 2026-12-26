@@ -1,0 +1,1941 @@
+[
+ {
+  "id": "P36-R00",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "277",
+  "where": "1.1, footnote",
+  "statement_as_written": "the coefficient of x^n in 1/((1-x)(1-x^2)(1-x^3)) is p_3(n) = (n+3)^2/12 - 7/72 + (-1)^n/8 + (2/9) cos(2n pi/3); ... This function may also be expressed in the forms {(n+3)^2/12} ..., 1 + [n(n+6)/12], where [n] and {n} denote the greatest integer contained in n and the integer nearest to n",
+  "transcription_note": "footnote formula garbled ('^ ( \u00ab + 3)2_^ + ^(-_i)n + ^cos 2 -^'); restored and confirmed exactly; the second printed form ('(n+3)^2/12 + ... cos ... - (2/3 sin ...)^2') is unreadable and not checked",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "cos(2n pi/3) is 1 or -1/2, so every form is an exact rational; compared with the expanded product for n < 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r00",
+   "sequence": "P36-R00-p3(n) parts <= 3"
+  },
+  "moduli_in_statement": [
+   2,
+   3
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "0 <= n < 3000, exact rationals",
+   "detail": {
+    "fail": [],
+    "p3(0..10)": [
+     1,
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     10,
+     12,
+     14
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R01",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "279",
+  "where": "(1.31)",
+  "statement_as_written": "Euler's identity 1/((1-x)(1-x^2)(1-x^3)...) = 1 + x/(1-x)^2 + x^4/((1-x)^2(1-x^2)^2) + ...",
+  "transcription_note": "OCR keeps only the left side and '(1-x)' fragments; standard Durfee form confirmed exactly",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact through x^2999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r01",
+   "sequence": "P36-p(n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^2999",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P36-R02",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "277",
+  "where": "(1.21)",
+  "statement_as_written": "p(n) = (1/2 pi i) int_Gamma f(x)/x^{n+1} dx, Gamma enclosing the origin inside the unit circle",
+  "transcription_note": "",
+  "kind": "integral",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "the integral is coefficient extraction; the integer it represents, p(n), is the exposed sequence",
+  "reason_if_not_full": "contour integral itself is analytic",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R02'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "integral representation (1.21) of p(n); p(n) itself is exposed as a sequence"
+   }
+  }
+ },
+ {
+  "id": "P36-R03",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "286",
+  "where": "2.2, (2.21)",
+  "statement_as_written": "p_r(n) = p_{r-1}(n) + p_{r-1}(n-r) + p_{r-1}(n-2r) + ..., p_r(n) the number of partitions of n into parts not exceeding r",
+  "transcription_note": "",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "recurrence vs expanded products 1/((1-x)...(1-x^r)), r < 40, n < 600",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r < 40, n < 600",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P36-R04",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "286",
+  "where": "2.2, (2.22)",
+  "statement_as_written": "p_r(n) >= n^{r-1}/(r!(r-1)!) (proved by induction)",
+  "transcription_note": "(2.22) garbled; inequality restored from the induction step '... / (s+1)(s!)^2 ... {(s+1)!}^2'",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "p_r(n) * r! * (r-1)! >= n^{r-1} as integers, r <= 40, n < 800",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= r <= 40, 1 <= n < 800",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R05",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "286",
+  "where": "2.3, (2.31), (2.32)",
+  "statement_as_written": "if sum q_r(n) x^n = 1/((1-x)^2(1-x^2)^2...(1-x^r)^2): (2.31) q_r(n) = q_{r-1}(n) + 2q_{r-1}(n-r) + 3q_{r-1}(n-2r) + ...; (2.32) p(n) = q_1(n-1) + q_2(n-4) + q_3(n-9) + ...",
+  "transcription_note": "",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact, r <= 40, n < 1500",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r <= 40, n < 1500",
+   "detail": {
+    "2.31": true,
+    "2.32": true
+   }
+  }
+ },
+ {
+  "id": "P36-R06",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "287",
+  "where": "2.3, inequality",
+  "statement_as_written": "m(m-1) a^{m-2} b^2 <= (a+b)^m - 2a^m + (a-b)^m if m is a positive integer, and a, b, and a - b are positive, while if a - b <= 0, and m is odd, the term (a-b)^m may be omitted",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer comparison, 1 <= m <= 15, 1 <= a, b < 40",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= m <= 15, 1 <= a, b < 40 (also rational a via the same integers)",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R07",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "286-287",
+  "where": "2.3, (2.33)",
+  "statement_as_written": "q_r(n) <= (n + r^2)^{2r-1}/((2r-1)!(r!)^2)",
+  "transcription_note": "(2.33) garbled; restored from the induction ('a = n + s^2 - ks - k', '(n + s^2 + s + 1)^{2s+1}')",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "q_r(n) (2r-1)! (r!)^2 <= (n + r^2)^{2r-1} as integers, r <= 25, n < 800",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= r <= 25, 0 <= n < 800",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R08",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "287",
+  "where": "2.3, consequence of (2.32), (2.33)",
+  "statement_as_written": "p(n) = q_1(n-1) + q_2(n-4) + ... <= sum_{r <= sqrt n} n^{2r-1}/((2r-1)!(r!)^2)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rational comparison, n < 1500",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n < 1500",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R09",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "279, 285",
+  "where": "(1.32), (1.33), (2.11)",
+  "statement_as_written": "e^{A sqrt n} < p(n) < e^{B sqrt n}; more precisely H/n e^{2 sqrt n} < p(n) < K/n e^{2 sqrt(2n)} for n > 1",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "the constants A, B, H, K are not given; the explicit elementary bounds behind them are R04-R08",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R09'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(1.32)/(2.11): unspecified constants A, B, H, K; the explicit elementary bounds behind them are R04-R08"
+   }
+  }
+ },
+ {
+  "id": "P36-R10",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "279, 288",
+  "where": "(1.34)-(1.36), 3.1, (3.12)",
+  "statement_as_written": "log p(n) ~ C sqrt n, C = 2 pi/sqrt 6 = pi sqrt(2/3); p(n) = exp{C sqrt n (1 + epsilon)}",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "limit statement",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R10'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(1.34)-(1.36), (3.12): log p(n) ~ C sqrt n, a limit statement"
+   }
+  }
+ },
+ {
+  "id": "P36-R11",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "279",
+  "where": "1.3",
+  "statement_as_written": "if p^(s)(n) denotes the number of partitions of n into perfect s-th powers, then log p^(s)(n) ~ (s+1){s^{-s} [Gamma(1 + 1/s) zeta(1 + 1/s)]^s n}^{1/(s+1)}",
+  "transcription_note": "formula partly garbled",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "limit statement",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R11'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "log p^(s)(n) ~ (s+1)... : limit statement for partitions into s-th powers"
+   }
+  }
+ },
+ {
+  "id": "P36-R12",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "279-280",
+  "where": "1.3",
+  "statement_as_written": "n p(n) = sum sigma(nu) p(n - nu), where sigma(nu) is the sum of the divisors of nu",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact, 1 <= n < 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n < 3000",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R13",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "280",
+  "where": "(1.41)",
+  "statement_as_written": "p(n) ~ e^{C sqrt n}/(4 n sqrt 3)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "limit statement (its finite data claim is R14)",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R13'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(1.41) p(n) ~ e^{C sqrt n}/(4 n sqrt 3): a limit statement (finite data part is R14)"
+   }
+  }
+ },
+ {
+  "id": "P36-R14",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "280",
+  "where": "1.4, numerical remark",
+  "statement_as_written": "Numerical data furnished to us by Major MacMahon gave the following results [table lost in OCR] ... the progress of P/p towards its limit unity is not very rapid, and P - p is always positive and appears to tend rapidly to infinity",
+  "transcription_note": "the table itself is missing from the OCR",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "P(n) > p(n) certified for every 1 <= n <= 200 (the range of MacMahon's Table IV); P/p enclosed at sample n",
+  "reason_if_not_full": "'tends to infinity' is a limit claim",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n <= 200, certified enclosures",
+   "detail": {
+    "fail": [],
+    "P/p": {
+     "10": [
+      "1.1453",
+      "1.1454"
+     ],
+     "20": [
+      "1.1042",
+      "1.1043"
+     ],
+     "50": [
+      "1.0654",
+      "1.0655"
+     ],
+     "80": [
+      "1.0512",
+      "1.0513"
+     ],
+     "100": [
+      "1.0457",
+      "1.0458"
+     ],
+     "200": [
+      "1.0320",
+      "1.0321"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "P36-R15",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "280",
+  "where": "(1.42), (1.43)",
+  "statement_as_written": "f(x) = sqrt(log(1/x)/(2 pi)) exp{pi^2/(6 log(1/x)) - log(1/x)/24} f(x'), x' = exp{-4 pi^2/log(1/x)}",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic transformation formula",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R15'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(1.42)-(1.43): modular transformation of f(x), analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R16",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "281",
+  "where": "1.5",
+  "statement_as_written": "|f(x)| tends to infinity like exp{pi^2/(6(1-r))} at x = 1, like exp{pi^2/(6q^2(1-r))} at x = e^{2p pi i/q}, and at most like exp{o(1/(1-r))} at irrational points",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic growth statement",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R16'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "1.5: |f| growth near rational / irrational points of the circle, analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R17",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "281-282",
+  "where": "(1.51)-(1.54)",
+  "statement_as_written": "F(x) = sum psi(n) x^n, psi(n) = (1/(2 pi sqrt 2)) d/dn ((cosh C lambda_n - 1)/lambda_n), lambda_n = sqrt(n - 1/24); F is regular except at x = 1 and F(x) - chi(x) is regular at x = 1",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R17'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(1.52)-(1.54): auxiliary function F(x) and regularity of F - chi at x = 1, analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R18",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "282",
+  "where": "1.6, values of (1.55)",
+  "statement_as_written": "For n = 61, 62, 63 it gives 1121538.972, 1300121.359, 1505535.606, while the correct values are 1121505, 1300156, 1505499. The errors 33.972, -34.641, 36.606 are relatively very small, and alternate in sign",
+  "transcription_note": "(1.55) formula itself lost; it is the one-term formula (1/(2 pi sqrt 2)) d/dn(e^{C lambda_n}/lambda_n) of No. 31",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "one-term value enclosed (certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, integer square roots; 640-bit); no floating point) and compared with the printed decimals; printed errors checked by exact decimal arithmetic; p(n) exact",
+  "reason_if_not_full": "the term is transcendental (certified bounds only)",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "certified enclosures (640-bit)",
+   "detail": {
+    "per_n": {
+     "61": {
+      "certified": [
+       "1121539.1720",
+       "1121539.1721"
+      ],
+      "printed": "1121538.972",
+      "printed_agrees_to_3dp": false,
+      "p(n) exact": true,
+      "printed_error_arith_exact": true,
+      "certified_error": [
+       "34.1720",
+       "34.1721"
+      ]
+     },
+     "62": {
+      "certified": [
+       "1300121.5782",
+       "1300121.5783"
+      ],
+      "printed": "1300121.359",
+      "printed_agrees_to_3dp": false,
+      "p(n) exact": true,
+      "printed_error_arith_exact": true,
+      "certified_error": [
+       "-34.4218",
+       "-34.4217"
+      ]
+     },
+     "63": {
+      "certified": [
+       "1505535.6047",
+       "1505535.6048"
+      ],
+      "printed": "1505535.606",
+      "printed_agrees_to_3dp": false,
+      "p(n) exact": true,
+      "printed_error_arith_exact": true,
+      "certified_error": [
+       "36.6047",
+       "36.6048"
+      ]
+     }
+    },
+    "certified_errors_alternate": true
+   }
+  }
+ },
+ {
+  "id": "P36-R18b",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "282",
+  "where": "1.6",
+  "statement_as_written": "The errors ... are relatively very small, and alternate in sign",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified signs and sizes of the one-term errors at n = 61, 62, 63",
+  "reason_if_not_full": "certified bounds of a transcendental",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r10b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "errors": [
+     [
+      "34.172",
+      "34.173"
+     ],
+     [
+      "-34.422",
+      "-34.421"
+     ],
+     [
+      "36.604",
+      "36.605"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R19",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "282-283",
+  "where": "(1.61)",
+  "statement_as_written": "p(n) = (1/(2 pi sqrt 2)) d/dn (e^{C lambda_n}/lambda_n) + ((-1)^n/(2 pi)) d/dn (e^{C lambda_n/2}/lambda_n) + O(e^{D sqrt n}), D any number greater than C/3. It now becomes obvious why our earlier approximation gave errors alternately of excess and of defect",
+  "transcription_note": "formula partly garbled; restored (= phi_1 + A_2 phi_2)",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified: the second term carries the sign (-1)^n and reduces the error at n = 61, 62, 63",
+  "reason_if_not_full": "O-estimate",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified; |error| decreases and A_2(n) = (-1)^n",
+   "detail": {
+    "61": {
+     "two_term": [
+      "1121505.521",
+      "1121505.522"
+     ],
+     "error": [
+      "0.521",
+      "0.522"
+     ]
+    },
+    "62": {
+     "two_term": [
+      "1300157.540",
+      "1300157.541"
+     ],
+     "error": [
+      "1.540",
+      "1.541"
+     ]
+    },
+    "63": {
+     "two_term": [
+      "1505497.188",
+      "1505497.189"
+     ],
+     "error": [
+      "-1.812",
+      "-1.811"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "P36-R20",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "283",
+  "where": "1.6",
+  "statement_as_written": "The next two terms in the approximate formula are found to be [formula lost in the OCR] ... by taking a sufficient number of terms, we can find a formula in which the error is O(n^{-nu})",
+  "transcription_note": "displayed formula missing from the OCR",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "O-estimate; the two terms are A_3 phi_3 + A_4 phi_4 (their A's are R24, their values enter R26-R28)",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R20'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "1.6: 'the next two terms' (formula lost in the OCR; they are A_3 phi_3 + A_4 phi_4, used in R26-R28) and error O(n^-nu) for fixed nu"
+   }
+  }
+ },
+ {
+  "id": "P36-R21",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "284",
+  "where": "(1.721), (1.722)",
+  "statement_as_written": "omega_{p,q} is a 24q-th root of unity, defined when p is odd by (1.721) and when q is odd by (1.722) ... where p' is any positive integer such that 1 + pp' is divisible by q ... When both p and q are odd it is indifferent which formula is adopted",
+  "transcription_note": "omega_{p,q} read from (1.721) as (-q/p) exp[-{(2 - pq - p)/4 + (q - 1/q)(2p - p' + p^2 p')/12} pi i] (p odd) and (1.722) as (-p/q) exp[-{(q-1)/4 + (q - 1/q)(2p - p' + p^2 p')/12} pi i] (q odd); OCR drops the Jacobi symbol in (1.721) and writes 'pp'' for p^2 p'; reconstruction confirmed by reproducing every printed term at n = 100 and by agreement of the two formulas",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact rational exponents: 24q-th root of unity, both formulas agree, independent of p', for all q <= 60; agreement with exp(pi i s(p,q)) reported as a confirmation",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r12",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   24
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "all q <= 60, all p, four choices of p'",
+   "detail": {
+    "24q-th root": true,
+    "both formulas agree": true,
+    "independent of p'": true,
+    "equals exp(pi i s(p,q))": true
+   }
+  }
+ },
+ {
+  "id": "P36-R22",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "285",
+  "where": "(1.73) and following",
+  "statement_as_written": "A_q(n) = sum_p omega_{p,q} e^{-2 n p pi i/q} ... It should be observed that all the numbers A_q are real",
+  "transcription_note": "omega_{p,q} read from (1.721) as (-q/p) exp[-{(2 - pq - p)/4 + (q - 1/q)(2p - p' + p^2 p')/12} pi i] (p odd) and (1.722) as (-p/q) exp[-{(q-1)/4 + (q - 1/q)(2p - p' + p^2 p')/12} pi i] (q odd); OCR drops the Jacobi symbol in (1.721) and writes 'pp'' for p^2 p'; reconstruction confirmed by reproducing every printed term at n = 100 and by agreement of the two formulas",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "A_q(n) as an exact element of Z[zeta_{24q}] (reduction modulo the cyclotomic polynomial); equality with its conjugate, q <= 30, every n mod q",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q <= 30, every n mod q, exact cyclotomic arithmetic",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R23",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "307",
+  "where": "Table II, remark",
+  "statement_as_written": "It may be observed that A_5 = 0 (n = 1, 2 (mod 5)), A_7 = 0 (n = 1, 3, 4 (mod 7)), A_10 = 0 (n = 1, 2 (mod 5)), A_11 = 0 (n = 1, 2, 3, 5, 7 (mod 11)), A_13 = 0 (n = 2, 3, 5, 7, 9, 10 (mod 13)), A_14 = 0 (n = 1, 3, 4 (mod 7)), A_15 = 0 (n = 1, 2 (mod 5)), A_17 = 0 (n = 1, 3, 4, 6, 7, 9, 13, 14 (mod 17)); while A_1, A_2, A_3, A_4, A_6, A_8, A_9, A_12, A_16, A_18 never vanish",
+  "transcription_note": "two-column OCR heavily broken: assignment of the q's reconstructed from the vanishing pattern; 'A_15 = 0 (n = 1, 2 (mod 5))' read from '5=0(71=0 (mod 2))' (uncertain); the A_11 list is printed (OCR) as 1, 2, 3, 5, 7",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact zero test of A_q(n) in Z[zeta_{24q}] for every q <= 18 and every n mod q; prime-q rule (1-24n | q) = -1 cross-checked",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r14",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5,
+   7,
+   11,
+   13,
+   17
+  ],
+  "check_result": {
+   "holds": false,
+   "tested": "q <= 18, all n mod q, exact",
+   "detail": {
+    "5": {
+     "claimed_zero_residues_mod_q": [
+      1,
+      2
+     ],
+     "exact_zero_residues": [
+      1,
+      2
+     ]
+    },
+    "7": {
+     "claimed_zero_residues_mod_q": [
+      1,
+      3,
+      4
+     ],
+     "exact_zero_residues": [
+      1,
+      3,
+      4
+     ]
+    },
+    "10": {
+     "claimed_zero_residues_mod_q": [
+      1,
+      2,
+      6,
+      7
+     ],
+     "exact_zero_residues": [
+      1,
+      2,
+      6,
+      7
+     ]
+    },
+    "11": {
+     "claimed_zero_residues_mod_q": [
+      1,
+      2,
+      3,
+      5,
+      7
+     ],
+     "exact_zero_residues": [
+      1,
+      2,
+      3,
+      5,
+      8
+     ]
+    },
+    "13": {
+     "claimed_zero_residues_mod_q": [
+      2,
+      3,
+      5,
+      7,
+      9,
+      10
+     ],
+     "exact_zero_residues": [
+      2,
+      3,
+      5,
+      7,
+      9,
+      10
+     ]
+    },
+    "14": {
+     "claimed_zero_residues_mod_q": [
+      1,
+      3,
+      4,
+      8,
+      10,
+      11
+     ],
+     "exact_zero_residues": [
+      1,
+      3,
+      4,
+      8,
+      10,
+      11
+     ]
+    },
+    "15": {
+     "claimed_zero_residues_mod_q": [
+      1,
+      2,
+      6,
+      7,
+      11,
+      12
+     ],
+     "exact_zero_residues": [
+      1,
+      2,
+      6,
+      7,
+      11,
+      12
+     ]
+    },
+    "17": {
+     "claimed_zero_residues_mod_q": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      9,
+      13,
+      14
+     ],
+     "exact_zero_residues": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      9,
+      13,
+      14
+     ]
+    },
+    "1": {
+     "exact_zero_residues": []
+    },
+    "2": {
+     "exact_zero_residues": []
+    },
+    "3": {
+     "exact_zero_residues": []
+    },
+    "4": {
+     "exact_zero_residues": []
+    },
+    "6": {
+     "exact_zero_residues": []
+    },
+    "8": {
+     "exact_zero_residues": []
+    },
+    "9": {
+     "exact_zero_residues": []
+    },
+    "12": {
+     "exact_zero_residues": []
+    },
+    "16": {
+     "exact_zero_residues": []
+    },
+    "18": {
+     "exact_zero_residues": []
+    },
+    "mismatching_q": [
+     11
+    ],
+    "prime_q_rule_(1-24n|q)=-1": true
+   }
+  }
+ },
+ {
+  "id": "P36-R24",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "307",
+  "where": "Table II",
+  "statement_as_written": "A_1 = 1, A_2 = cos n pi, A_3 = 2 cos(2/3 n pi - 1/18 pi), A_4 = 2 cos(1/2 n pi - 1/8 pi), A_5 = 2 cos(2/5 n pi - 1/5 pi) + 2 cos(4/5 n pi), ... (to A_18)",
+  "transcription_note": "only A_3, A_4, A_5 (and the pattern of the rest) are legible; A_6..A_18 not checked against print",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact identity of each legible closed form with definition (1.73) in Z[zeta_{24q}], n mod 24",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r15",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n mod 24, exact cyclotomic identity",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P36-R25",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "306",
+  "where": "Table I",
+  "statement_as_written": "a short table of some values of omega_{p,q}, or rather of (log omega_{p,q})/(pi i) [fragments legible: '-7/18', '-29/32', '27/32']",
+  "transcription_note": "Table I is almost entirely lost in the OCR",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact (log omega)/(pi i) reduced to (-1,1] for q <= 18, and the legible fragments located",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r16",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q <= 18 computed exactly",
+   "detail": {
+    "fragments": {
+     "-7/18": {
+      "as_full_omega": [
+       "7/15",
+       "13/15"
+      ],
+      "as_exponential_factor_without_Jacobi_sign": [],
+      "with_sign_flipped_full": [
+       "2/15",
+       "8/15"
+      ],
+      "with_sign_flipped_exponential_factor": []
+     },
+     "-29/32": {
+      "as_full_omega": [
+       "1/16"
+      ],
+      "as_exponential_factor_without_Jacobi_sign": [
+       "1/16"
+      ],
+      "with_sign_flipped_full": [
+       "15/16"
+      ],
+      "with_sign_flipped_exponential_factor": [
+       "7/16"
+      ]
+     },
+     "27/32": {
+      "as_full_omega": [],
+      "as_exponential_factor_without_Jacobi_sign": [],
+      "with_sign_flipped_full": [],
+      "with_sign_flipped_exponential_factor": [
+       "3/16",
+       "11/16"
+      ]
+     }
+    },
+    "table_q15_q16": {
+     "1/15": "-89/90",
+     "2/15": "7/18",
+     "4/15": "19/90",
+     "7/15": "-7/18",
+     "8/15": "7/18",
+     "11/15": "-19/90",
+     "13/15": "-7/18",
+     "14/15": "89/90",
+     "1/16": "-29/32",
+     "3/16": "5/32",
+     "5/16": "-5/32",
+     "7/16": "-3/32",
+     "9/16": "3/32",
+     "11/16": "5/32",
+     "13/16": "-5/32",
+     "15/16": "29/32"
+    }
+   }
+  }
+ },
+ {
+  "id": "P36-R26",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "283-284",
+  "where": "1.7, n = 100",
+  "statement_as_written": "Taking n = 100, we found that the first six terms of our formula gave 190568944.783 + 348.872 - 2.598 + .685 + .318 - .064 = 190569291.996, while p(100) = 190569292; so that the error after six terms is only .004",
+  "transcription_note": "the term -2.598 is missing from the OCR column; restored because the printed column then sums exactly to the printed total, and confirmed by certified evaluation of A_3 phi_3",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "each term A_q(100) phi_q(100) enclosed (certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, integer square roots; 640-bit); no floating point); printed column summed in exact decimal arithmetic; certified nearest integer = p(100)",
+  "reason_if_not_full": "terms are transcendental; the integer claim (nearest integer) is fully certified",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r19",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures; exact decimal arithmetic",
+   "detail": {
+    "terms_certified": [
+     [
+      "190568944.7833",
+      "190568944.7834"
+     ],
+     [
+      "348.8715",
+      "348.8716"
+     ],
+     [
+      "-2.5981",
+      "-2.5980"
+     ],
+     [
+      "0.6854",
+      "0.6855"
+     ],
+     [
+      "0.3176",
+      "0.3177"
+     ],
+     [
+      "-0.0639",
+      "-0.0638"
+     ]
+    ],
+    "printed_terms_agree": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "printed_sum_exact": true,
+    "nearest_integer": 190569292,
+    "p(100)": 190569292,
+    "certified_error": [
+     "0.0039",
+     "0.0040"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R27",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "284",
+  "where": "1.7, n = 200",
+  "statement_as_written": "We then proceeded to calculate p(200), and found 3,972,998,993,180.896 + 36,282.978 [q = 3 term lost] + 5.147 + 1.424 + 0.071 + 0.000* + 0.043 = 3,972,999,029,388.004 (*This term vanishes identically), and Major MacMahon's subsequent calculations shewed that p(200) is, in fact, 3,972,999,029,388",
+  "transcription_note": "the q = 3 term is missing from the OCR; the first term reads '...993, 180-896' in the OCR (a '185' would match the certified value to all printed places)",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "each term enclosed (certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, integer square roots; 640-bit); no floating point); A_7(200) = 0 exactly in Z[zeta_168]; printed column in exact decimal arithmetic; certified nearest integer and certified error",
+  "reason_if_not_full": "terms are transcendental; the integer claim is checked separately in R27b",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "certified enclosures; exact decimal arithmetic",
+   "detail": {
+    "terms_certified": [
+     [
+      "3972998993185.8957",
+      "3972998993185.8958"
+     ],
+     [
+      "36282.9784",
+      "36282.9785"
+     ],
+     [
+      "-87.5840",
+      "-87.5839"
+     ],
+     [
+      "5.1465",
+      "5.1466"
+     ],
+     [
+      "1.4242",
+      "1.4243"
+     ],
+     [
+      "0.0710",
+      "0.0711"
+     ],
+     [
+      "-0.0001",
+      "0.0001"
+     ],
+     [
+      "0.0435",
+      "0.0436"
+     ]
+    ],
+    "printed_terms_agree": {
+     "1": false,
+     "2": true,
+     "4": true,
+     "5": true,
+     "6": true,
+     "7": true,
+     "8": false
+    },
+    "A_7(200)==0 exactly": true,
+    "nearest_integer": 3972999029388,
+    "p(200)": 3972999029388,
+    "certified_sum": [
+     "3972999029387.9756",
+     "3972999029387.9757"
+    ],
+    "certified_excess_over_p(200)": [
+     "-0.0244",
+     "-0.0243"
+    ],
+    "printed_excess": ".004",
+    "q3_term_implied_by_printed_total_(OCR first term)": "-16511/200",
+    "q3_term_implied_if_first_term_reads_...185.896": "-17511/200",
+    "q3_term_certified": [
+     "-87.5840",
+     "-87.5839"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R27b",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "284",
+  "where": "1.7, n = 200 (integer claim)",
+  "statement_as_written": "... p(200) is, in fact, 3,972,999,029,388 [= the integer nearest the eight-term sum]",
+  "transcription_note": "",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "certified enclosure of the eight-term sum lies strictly inside (p(200) - 1/2, p(200) + 1/2)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r20b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "sum": [
+     "3972999029387.9756",
+     "3972999029387.9757"
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R28",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "284-285, 301-302",
+  "where": "main theorem (1.74), (1.75); 6.21 (6.211)",
+  "statement_as_written": "p(n) = sum_{q < alpha sqrt n} A_q phi_q + O(n^{-1/4}), so that p(n) is, for all sufficiently large values of n, the integer nearest to sum A_q phi_q ... The question remains whether we can, by an appropriate choice of alpha, secure the truth of (6.211) for all values of n ... Our opinion is that this is possible",
+  "transcription_note": "his status: the large-n theorem is proved; the all-n version is his stated opinion",
+  "kind": "conjecture",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "alpha = 1, v = [sqrt n]: certified nearest integer of the v-term sum compared with exact p(n) for every 1 <= n <= 600",
+  "reason_if_not_full": "'sufficiently large n' / 'all n' are infinite claims; a finite all-n range is certified",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r21",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "alpha = 1, 1 <= n <= 600, certified",
+   "detail": {
+    "n_where_nearest_integer_differs": [],
+    "count_fail": 0,
+    "uncertified": [],
+    "note": "his theorem is for n >= n_0(alpha); this probes the conjectured all-n version at alpha = 1"
+   }
+  }
+ },
+ {
+  "id": "P36-R29",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "287-288",
+  "where": "3.1, (3.11); 3.2",
+  "statement_as_written": "If g(x) = sum a_n x^n is a power series with positive coefficients and log g(x) ~ A/(1-x) when x -> 1, then log s_n = log(a_0 + ... + a_n) ~ 2 sqrt(An); log g(x) ~ pi^2/(6(1-x)); 3.2 the functional equation shews more",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "Tauberian / limit statements",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R29'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "3.1 Tauberian theorem and (3.11) log g(x) ~ pi^2/(6(1-x)); 3.2 remarks - analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R30",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "289",
+  "where": "4.21, Lemma 4.21",
+  "statement_as_written": "If p/q, p'/q' are two successive terms of a Farey's series, then p'q - pq' = 1 (Hurwitz's proof: the first new term between them is (p+p')/(q+q'))",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "Farey series by the integer next-term rule, orders 1..149: determinant 1 and the mediant insertion exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "orders 1..149, integers only",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R31",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "289-290",
+  "where": "Lemma 4.22",
+  "statement_as_written": "the intervals j_{p,q} (from p/q - 1/(q(q+q'')) to p/q + 1/(q(q+q'))) exactly fill up the continuum (0,1), and the length of each of the parts into which j_{p,q} is divided by p/q is greater than 1/(2mq) and less than 1/(mq)",
+  "transcription_note": "the interval endpoints are garbled; standard reading confirmed exactly",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact Fractions, orders 2..149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "orders 2..149, exact rationals",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P36-R32",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "290-292",
+  "where": "Lemmas 4.31, 4.32 (4.321), (4.322)",
+  "statement_as_written": "transformation formula f(x) = omega_{p,q} sqrt(z/q)... exp(pi^2/(12 q z) - z/12 ...) f(x') near x = e^{2p pi i/q}",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R32'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Lemmas 4.31-4.32: linear transformation of f(x) (theta-function transformation), analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R33",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "292-295",
+  "where": "Lemmas 4.41-4.44",
+  "statement_as_written": "F_a(x) = sum psi_a(n) x^n is regular in the cut plane; F_a - chi_a regular in D; |F_a(x)| < K; |F_a(x) - chi_a(x)| < K a^2 near x = -1",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R33'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Lemmas 4.41-4.44: regularity and bounds for the auxiliary F_a(x), analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R34",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "295-301",
+  "where": "section 5, (5.11)-(5.41)",
+  "statement_as_written": "the O-estimates of the proof: sum of integrals = O(n^{-1/4}); replacement of cosh(C lambda_n/q) - 1 by e^{C lambda_n/q}/2",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic estimates with unspecified constants",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R34'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Section 5: the O-estimates (5.15)-(5.41) of the proof, analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R35",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "302",
+  "where": "6.22",
+  "statement_as_written": "We can prove nothing better than the absolutely trivial equation A_q = O(q)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "number of terms of A_q is phi(q) <= q (q < 200); certified |A_q(n)| <= phi(q) for q < 25, all n",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r22",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q < 200 count; certified |A_q| for q < 25",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P36-R36",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "302",
+  "where": "6.22",
+  "statement_as_written": "We have not proved either that the series sum A_q phi_q is convergent, or that, if it is convergent, it represents p(n)",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "open question; infinite series",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R36'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "6.22: convergence of sum A_q phi_q unknown (open question in the paper)"
+   }
+  }
+ },
+ {
+  "id": "P36-R37",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "302-303",
+  "where": "6.3",
+  "statement_as_written": "it is enough, when n is sufficiently large, to take a number of terms of order sqrt(n)/log n (probably also necessary)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "limit statement",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R37'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "6.3: a number of terms of order sqrt(n)/log n suffices: limit statement"
+   }
+  }
+ },
+ {
+  "id": "P36-R38",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "303",
+  "where": "6.4, (6.41), (6.42), Table III",
+  "statement_as_written": "MacMahon: if log_10 p(n) = sqrt(n+4) - a_n then a_n is approximately 2 within his table; log_10 p(n) = k{sqrt(n + 10) - a_n} with Table III; a further function equals .973 for n = 30000000000",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "empirical approximations whose constants are unreadable in the OCR ('J#' before the brace; Table III blank)",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R38'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(6.41)-(6.42) MacMahon's empirical log10 p(n) formulae and Table III: OCR unreadable; empirical approximations"
+   }
+  }
+ },
+ {
+  "id": "P36-R39",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "303",
+  "where": "7.1, (7.11)",
+  "statement_as_written": "the class of products F(x) = prod f(+-x^a)^... /f(+-x^b)^... with exponential infinities, to which the method applies in its full power",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "a description of a class",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R39'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "7.1 class (7.11) of eta-quotients to which the method applies: a description, no single statement"
+   }
+  }
+ },
+ {
+  "id": "P36-R40",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "304",
+  "where": "7.1",
+  "statement_as_written": "F(x) = f(x^2)/f(x) = (1+x)(1+x^2)(1+x^3)... = 1/((1-x)(1-x^3)(1-x^5)...), so that q(n) is the number of partitions of n into odd parts, or into unequal parts (Table V, by Darling, gives q(n) up to n = 100)",
+  "transcription_note": "Table V missing in the OCR; the sequence is exposed",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "both products expanded exactly through x^2999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r23",
+   "sequence": "P36-R40-q(n) unequal parts = odd parts"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^2999",
+   "detail": {
+    "q(1..20)": [
+     1,
+     1,
+     2,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10,
+     12,
+     15,
+     18,
+     22,
+     27,
+     32,
+     38,
+     46,
+     54,
+     64
+    ],
+    "q(100)": 444793
+   }
+  }
+ },
+ {
+  "id": "P36-R41",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "304",
+  "where": "7.1",
+  "statement_as_written": "q(n) = (1/sqrt 2) J_0[i pi sqrt{(n + 1/24)/3}]' ... + sqrt 2 cos(2/3 n pi - 1/9 pi) ... + ...; the error after [alpha sqrt n] terms is O(1)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "Bessel-function formula (garbled); analytic",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R41'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "7.1: Bessel-type formula for q(n) (odd / unequal parts) with bounded error: analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R42",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "304",
+  "where": "7.1",
+  "statement_as_written": "if F(x) = (1+x)(1+x^3)(1+x^5)..., q(n) the number of partitions into parts both odd and unequal: q(n) = ... J_0 ... + 2cos(...) ...; error bounded",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic (sequence exposed)",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R42'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "7.1: formula for partitions into parts both odd and unequal: analytic (sequence exposed)"
+   }
+  }
+ },
+ {
+  "id": "P36-R43",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "304",
+  "where": "7.1",
+  "statement_as_written": "If F(x) = 1/(1 - 2x + 2x^4 - 2x^9 + ...), the direct reciprocal of a simple theta-function, q(n) has no very simple arithmetical interpretation ... the error is O(n^{-1/4}) and the exact value can always be found from the formula",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "the coefficients q(n) exactly (integral), cross-checked against prod (1+x^n)/(1-x^n) through x^1999",
+  "reason_if_not_full": "the asymptotic formula itself is analytic",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r24",
+   "sequence": "P36-R43-coeffs 1/(1-2x+2x^4-...)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^1999",
+   "detail": {
+    "first": [
+     1,
+     2,
+     4,
+     8,
+     14,
+     24,
+     40,
+     64,
+     100,
+     154,
+     232,
+     344
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R44",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "304-305",
+  "where": "7.2, (7.21), (7.22)",
+  "statement_as_written": "if r_s(n) is the number of representations of n as the sum of s squares, F(x) = sum r_s(n) x^n = (1 + 2x + 2x^4 + ...)^s, then r_s(n) = (pi^{s/2}/Gamma(s/2)) n^{s/2-1} sum c_q ... (7.21) with the series (7.22) absolutely convergent for large s",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "r_s(n) as theta powers checked against direct enumeration (s <= 6, n < 60); sequences r_3..r_8 exposed",
+  "reason_if_not_full": "the singular series itself is transcendental",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r25",
+   "sequence": "P36-R44-r_4(n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s <= 6, n < 60",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P36-R45",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "305-306",
+  "where": "7.2, footnote",
+  "statement_as_written": "It has been proved by Ramanujan that the series gives an exact representation of r_s(n) when s = 4, 6, 8; and by Hardy that this is also true when s = 3, 5, 7",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "for s = 4, 6, 8: theta powers equal the divisor sums that the singular series sums to (r_4 = 8 sum_{4 not| d|n} d; r_6 = 16 sum chi(d)(n/d)^2 - 4 sum chi(d)d^2; r_8 = 16 sum (-1)^{n+d} d^3), n < 1500",
+  "reason_if_not_full": "the closed forms of the singular series for s = 4, 6, 8 are taken from No. 21; s = 3, 5, 7 not integer-checkable here",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r26",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "1 <= n < 1500",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P36-R46",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "305",
+  "where": "7.3",
+  "statement_as_written": "F(x) = sum p^2(n) x^n = 1/((1-x)(1-x^4)(1-x^9)...), so that p^2(n) is the number of partitions of n into squares ... log p^2(n) ~ 3 2^{-4/3} {pi^{1/2} zeta(3/2)}^{2/3} n^{1/3}",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "p^2(n) exactly (checked by an independent recursion for n < 300)",
+  "reason_if_not_full": "the asymptotic is a limit statement",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r27",
+   "sequence": "P36-R46-partitions into squares"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300 vs direct recursion",
+   "detail": {
+    "first": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     4,
+     4,
+     4,
+     5,
+     6,
+     6,
+     6,
+     8,
+     9,
+     10,
+     10
+    ]
+   }
+  }
+ },
+ {
+  "id": "P36-R47",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "305-306",
+  "where": "7.3",
+  "statement_as_written": "p^2(n) ~ 3^{-1/2} (4n)^{-7/6} ... formula for partitions into squares and the corresponding formula for p^(s)(n)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "CHECKS['P36-R47'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "7.3 asymptotic formula p^(s)(n) for partitions into s-th powers: analytic"
+   }
+  }
+ },
+ {
+  "id": "P36-R48",
+  "paper": "P36",
+  "paper_title": "Asymptotic formulae in combinatory analysis (with Hardy, Proc. LMS 1918)",
+  "joint_with_hardy": true,
+  "page_1927": "283-284 (Table IV lost)",
+  "where": "1.6-1.7 and Table IV",
+  "statement_as_written": "p(61) = 1121505, p(62) = 1300156, p(63) = 1505499, p(100) = 190569292, p(200) = 3972999029388 (MacMahon's Table IV of p(n) for n <= 200)",
+  "transcription_note": "Table IV itself is blank in the OCR",
+  "kind": "table",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact p(n)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P36.py",
+   "check": "r28",
+   "sequence": "P36-p(n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact",
+   "detail": {
+    "100": 190569292,
+    "200": 3972999029388,
+    "61": 1121505,
+    "62": 1300156,
+    "63": 1505499
+   }
+  }
+ }
+]

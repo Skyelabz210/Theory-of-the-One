@@ -1,0 +1,4808 @@
+[
+ {
+  "id": "P18-R001",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1",
+  "statement_as_written": "sigma_s(n) = sum of s-th powers of the divisors of n; sigma_s(0) = zeta(-s)/2",
+  "transcription_note": "OCR 'sigma_s(0) = i?(-s)' read as zeta(-s)/2; confirmed by the constants of Table I.",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "rational sigma_s(0) = -B_(s+1)/(2(s+1)) for odd s, matching the constants of P, Q, R and Table I",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R001",
+   "sequence": "P18-sigma_1,P18-sigma_3,P18-sigma_5,P18-sigma_7,P18-sigma_9,P18-sigma_11,P18-sigma_13"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 1..13 odd",
+   "detail": "sigma_s(0) = zeta(-s)/2 = -B_(s+1)/(2(s+1)): -1/24, 1/240, -1/504, 1/480, -1/264, 691/65520, -1/24 (the constants of P, Q, R and Table I): True"
+  }
+ },
+ {
+  "id": "P18-R002",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1, (1)",
+  "statement_as_written": "Sigma_{r,s}(n) = sigma_r(0)sigma_s(n) + sigma_r(1)sigma_s(n-1) + ... + sigma_r(n)sigma_s(0)",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "exact rational convolution",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R002",
+   "sequence": "P18-conv sigma1*sigma1"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "two pairs, n < 30",
+   "detail": "(1) Sigma_{r,s}(n) = sigma_r(0)sigma_s(n) + ... + sigma_r(n)sigma_s(0), symmetric in r,s"
+  }
+ },
+ {
+  "id": "P18-R003",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1, (2)",
+  "statement_as_written": "Sigma_{r,s}(n) = [Gamma(r+1)Gamma(s+1)zeta(r+1)zeta(s+1)/(Gamma(r+s+2)zeta(r+s+2))] sigma_{r+s+1}(n) + [(zeta(1-r)+zeta(1-s))/(r+s)] n sigma_{r+s-1}(n) + O{n^(2/3(r+s+1))}, r, s positive odd integers",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact E_{r,s}(n) = Sigma - A sigma - B n sigma with rational A, B; growth ratios computed exactly",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R003",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "9 odd pairs with error term, n < 200",
+   "detail": "(2): |E_{r,s}(n)|^3 / n^(2(r+s+1)) (exact) - consistent with O(n^(2/3(r+s+1))): [((1, 9), 'first half max 46656/41242421375, second half max in [2^-54, 2^-53), decreasing: True'), ((3, 7), 'first half max 3375/21116119744, second half max in [2^-57, 2^-56), decreasing: True'), ((5, 5), 'first half max 27/329939371, second half max in [2^-58, 2^-57), decreasing: True'), ((1, 13), 'first half max in [2^-13, 2^-12), second half max in [2^-62, 2^-61), decreasing: True'), ((3, 11), 'first half max 1157625/378560688904, second half max in [2^-68, 2^-67), decreasing: True'), ((5, 9), 'first half max 9261/47320086113, second half max in [2^-72, 2^-71), decreasing: True'), ((7, 7), 'first half max 3375/47320086113, second half max in [2^-73, 2^-72), decreasing: True'), ((3, 13), 'first half max in [2^-15, 2^-14), second half max in [2^-70, 2^-69), decreasing: True'), ((1, 17), 'first half max in [2^1, 2^2), second half max in [2^-61, 2^-60), decreasing: True')]"
+  }
+ },
+ {
+  "id": "P18-R004",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1",
+  "statement_as_written": "no error term in (2) in the nine cases (r,s) = (1,1),(1,3),(1,5),(1,7),(1,11),(3,3),(3,5),(3,9),(5,7); for other r, s other arithmetical functions are involved",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "E_{r,s}(n) = 0 exactly for n < 300 in the nine cases; nonzero for every other odd pair with r+s <= 26",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R004",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300 for the nine pairs; all other odd pairs with r+s <= 26, n < 40",
+   "detail": "(2) has no error term exactly for (1,1),(1,3),(1,5),(1,7),(1,11),(3,3),(3,5),(3,9),(5,7): failures []; other odd pairs with E identically 0: [] (none expected)"
+  }
+ },
+ {
+  "id": "P18-R005",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1, (3)-(4)",
+  "statement_as_written": "it appears probable that the error is O{n^(1/2(r+s+1+eps))} and not O{n^(1/2(r+s+1))}",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "partial",
+  "exact_core": "certified exact inequality |E(n)/E(1)| <= n^((r+s+1)/2) d(n) and the Hecke relations, for r+s in {10,14,16,18,20,24}",
+  "reason_if_not_full": "growth conjecture for all r, s; the exact Deligne-type inequality is checked where E is a single eigen-sequence",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R005",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r+s in {10,14,16,18,20,24}, n < 300",
+   "detail": "{10: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 14: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 16: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 18: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 20: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 24: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True'}"
+  }
+ },
+ {
+  "id": "P18-R006",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1, (5)",
+  "statement_as_written": "the error is O{n^(...)(r+s+1)} if r+s is of the form 6m (exponent illegible)",
+  "transcription_note": "Exponent illegible in the OCR.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the stronger certified inequality of (109)",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R006",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(5): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+  }
+ },
+ {
+  "id": "P18-R007",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1, (6)",
+  "statement_as_written": "the error is O{n^(...)(r+s+1)} if r+s is of the form 6m+4 (exponent illegible)",
+  "transcription_note": "Exponent illegible in the OCR.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "as (5)",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R007",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(6): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+  }
+ },
+ {
+  "id": "P18-R008",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "136",
+  "where": "section 1, (7)",
+  "statement_as_written": "the error is not of the form o{n^(1/2(r+s))}",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact maxima of (E/E(1))^2 / n^(r+s)",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R008",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(91) E_{r,s}(n) != o(n^((r+s)/2)): exact maxima of (E/E(1))^2/n^(r+s) grow: [(10, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)'), (14, 'max (E/E(1))^2/n^(r+s) = in [2^10, 2^11)'), (16, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)')] (not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R009",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "137",
+  "where": "section 1, (8)",
+  "statement_as_written": "if r and s are positive odd integers, Sigma_{r,s}(n) ~ [Gamma(r+1)Gamma(s+1)zeta(r+1)zeta(s+1)/(Gamma(r+s+2)zeta(r+s+2))] sigma_{r+s+1}(n); very likely true for all positive r and s",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact relative errors |Sigma/(A sigma) - 1|",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it; for non-odd r, s the constant involves irrational zeta values",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R009",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "odd r,s",
+   "detail": "(8) Sigma_{r,s}(n) ~ A sigma_{r+s+1}(n): exact relative errors [((1, 1), 'rel. error at n=30: 4/49 ; at n=299: 46/10205 ; decreased: True'), ((1, 9), 'rel. error at n=30: in [2^-4, 2^-3) ; at n=299: in [2^-7, 2^-6) ; decreased: True'), ((3, 7), 'rel. error at n=30: in [2^-27, 2^-26) ; at n=299: in [2^-45, 2^-44) ; decreased: True'), ((5, 5), 'rel. error at n=30: in [2^-26, 2^-25) ; at n=299: in [2^-44, 2^-43) ; decreased: True'), ((3, 11), 'rel. error at n=30: in [2^-33, 2^-32) ; at n=299: in [2^-57, 2^-56) ; decreased: True')]; asymptotic claim, not finitely provable; the conjecture for non-integer r,s involves irrational zeta values and is not checked"
+  }
+ },
+ {
+  "id": "P18-R010",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "137",
+  "where": "section 2",
+  "statement_as_written": "if Sigma_{r,s}(n)/sigma_{r+s+1}(n) tends to a limit, the limit must be Gamma(r+1)Gamma(s+1)zeta(r+1)zeta(s+1)/(Gamma(r+s+2)zeta(r+s+2)) (via sum sigma_r(n)x^n ~ Gamma(r+1)zeta(r+1)/(1-x)^(r+1) as x -> 1)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "as (8)",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R010",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "odd r,s",
+   "detail": "(8) Sigma_{r,s}(n) ~ A sigma_{r+s+1}(n): exact relative errors [((1, 1), 'rel. error at n=30: 4/49 ; at n=299: 46/10205 ; decreased: True'), ((1, 9), 'rel. error at n=30: in [2^-4, 2^-3) ; at n=299: in [2^-7, 2^-6) ; decreased: True'), ((3, 7), 'rel. error at n=30: in [2^-27, 2^-26) ; at n=299: in [2^-45, 2^-44) ; decreased: True'), ((5, 5), 'rel. error at n=30: in [2^-26, 2^-25) ; at n=299: in [2^-44, 2^-43) ; decreased: True'), ((3, 11), 'rel. error at n=30: in [2^-33, 2^-32) ; at n=299: in [2^-57, 2^-56) ; decreased: True')]; asymptotic claim, not finitely provable; the conjecture for non-integer r,s involves irrational zeta values and is not checked"
+  }
+ },
+ {
+  "id": "P18-R011",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "137",
+  "where": "section 3, (9)",
+  "statement_as_written": "sigma_r(1) + sigma_r(2) + ... + sigma_r(n) = u_n + u_[n/2] + u_[n/3] + ..., u_t = 1^r + 2^r + ... + t^r",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact integers",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R011",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 0..4, n < 300",
+   "detail": "(9) sigma_r(1)+...+sigma_r(n) = u_n + u_[n/2] + u_[n/3] + ..., u_t = 1^r+...+t^r; bad []"
+  }
+ },
+ {
+  "id": "P18-R012",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "137",
+  "where": "section 3, (10)",
+  "statement_as_written": "sigma_r(1) + ... + sigma_r(n) = zeta(r+1) n^(r+1)/(r+1) + O(n^r)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "explicit error bound 2(r+1)/r n^r with a certified rational enclosure of zeta(r+1), r = 2..4",
+  "reason_if_not_full": "O-statement with an irrational constant; an explicit certified bound is checked on a range",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R012",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 2..4, n < 400 (certified zeta(r+1) enclosure)",
+   "detail": "(10) sigma_r(1)+...+sigma_r(n) = zeta(r+1) n^(r+1)/(r+1) + O(n^r): explicit |error| <= 2(r+1)/r n^r holds on the range; bad []"
+  }
+ },
+ {
+  "id": "P18-R013",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "137",
+  "where": "section 3, (11)",
+  "statement_as_written": "sigma_r(1)(n-1)^s + sigma_r(2)(n-2)^s + ... + sigma_r(n-1)1^s = [Gamma(r+1)Gamma(s+1)/Gamma(r+s+2)] zeta(r+1) n^(r+s+1) + O(n^(r+s)), r > 0, s > 0",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact left side vs certified zeta enclosure",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R013",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "(r,s) in {(1,1),(3,1),(1,2),(2,2)}, n < 300",
+   "detail": "(11) error/n^(r+s) with certified zeta(r+1) enclosure, max: [((1, 1), 'in [2^-2, 2^-1)'), ((3, 1), 'in [2^-5, 2^-4)'), ((1, 2), 'in [2^-3, 2^-2)'), ((2, 2), 'in [2^-6, 2^-5)')] (bounded on range; O-claim not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R014",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "137",
+  "where": "section 3, (12)",
+  "statement_as_written": "sigma_s(n) >= n^s and sigma_s(n) < n^s(1^-s + 2^-s + ...) = n^s zeta(s); hence bounds for Sigma_{r,s}(n)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact inequalities with a certified lower bound for zeta(s)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R014",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 2..5, n < 500 (certified zeta lower bound)",
+   "detail": "sigma_s(n) >= n^s and sigma_s(n) < n^s zeta(s); bad []"
+  }
+ },
+ {
+  "id": "P18-R015",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "138",
+  "where": "section 3",
+  "statement_as_written": "n^-(r+s+1) sigma_{r+s+1}(n) oscillates between 1 and zeta(r+s+1), assuming values as near as we please to either; the limits of indetermination of Sigma_{r,s}(n)/n^(r+s+1) are A and A zeta(r+s+1)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact values 1 + p^-k at primes and the lower bound sum_{m<=30} m^-k at lcm(1..30)",
+  "reason_if_not_full": "limit statement",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R015",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "k in {3,5,9,11}",
+   "detail": "n^-k sigma_k(n) lies in [1, zeta(k)): equals 1 + p^-k at a prime p, and at n = lcm(1..30) exceeds sum_{m<=30} m^-k (so comes as near zeta(k) as we please): True"
+  }
+ },
+ {
+  "id": "P18-R016",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "138",
+  "where": "section 3",
+  "statement_as_written": "zeta(r+1) < zeta(r+1)zeta(s+1)/zeta(r+s+2) < zeta(r+1)zeta(s+1)zeta(r+s+1)/zeta(r+s+2)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "termwise comparison of the Dirichlet series",
+  "reason_if_not_full": "irrational quantities; the exact termwise comparison is what is checked",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R016",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd r,s <= 11",
+   "detail": "zeta(r+1) < zeta(r+1)zeta(s+1)/zeta(r+s+2) < zeta(r+1)zeta(s+1)zeta(r+s+1)/zeta(r+s+2): termwise comparison of the Dirichlet series (exact)"
+  }
+ },
+ {
+  "id": "P18-R017",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "138-139",
+  "where": "section 4, (17)",
+  "statement_as_written": "(1/4 cot 1/2 t + x/(1-x) sin t + x^2/(1-x^2) sin 2t + ...)^2 = (1/4 cot 1/2 t)^2 + x/(1-x)^2 cos t + x^2/(1-x^2)^2 cos 2t + ... + 1/2{x/(1-x)(1-cos t) + 2x^2/(1-x^2)(1-cos 2t) + ...}",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "coefficientwise in t (to t^12) and x (to x^39), exact Fractions",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R017",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "theta^(2m), m = 0..6; x^1..x^39",
+   "detail": "(17) (1/4 cot(t/2) + sum x^n/(1-x^n) sin nt)^2 = (1/4 cot(t/2))^2 + sum x^n/(1-x^n)^2 cos nt + 1/2 sum n x^n/(1-x^n)(1 - cos nt), compared coefficientwise in t and x with exact Fractions; bad m: []"
+  }
+ },
+ {
+  "id": "P18-R018",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "139",
+  "where": "section 4",
+  "statement_as_written": "cot^2 1/2 t (1 - cos nt) = (2n-1) + 4(n-1)cos t + 4(n-2)cos 2t + ... + 4cos(n-1)t + cos nt",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "polynomial identity in cos t via Chebyshev polynomials, n <= 29",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R018",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n = 1..29, polynomial identity in cos t (Chebyshev)",
+   "detail": "cot^2(t/2)(1 - cos nt) = (2n-1) + 4(n-1)cos t + 4(n-2)cos 2t + ... + 4cos(n-1)t + cos nt; bad []"
+  }
+ },
+ {
+  "id": "P18-R019",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "139",
+  "where": "section 4, (18)",
+  "statement_as_written": "a second squared trigonometric series identity (from the cot^2 equation)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "equation body illegible; not reconstructed",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R019",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "equation body lost in the OCR"
+  }
+ },
+ {
+  "id": "P18-R020",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "140",
+  "where": "section 4, (19)",
+  "statement_as_written": "an identity in which 1, 2, 4, 5, ... are the natural numbers without the multiples of 3",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "equation body illegible; not reconstructed",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R020",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "equation body lost in the OCR"
+  }
+ },
+ {
+  "id": "P18-R021",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "140",
+  "where": "section 4, (20)",
+  "statement_as_written": "an identity in which 1, 2, 3, 5, ... are the natural numbers without the multiples of 4",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "equation body illegible; not reconstructed",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R021",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "equation body lost in the OCR"
+  }
+ },
+ {
+  "id": "P18-R022",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "140",
+  "where": "section 5, (21)-(22)",
+  "statement_as_written": "equating coefficients of t^n in (21): a recurrence expressing S_(n+1) through products S_a S_(n-a) (n an even integer greater than 2), S_r = sigma_r(0) + 1^r x/(1-x) + 2^r x^2/(1-x^2) + ...",
+  "transcription_note": "OCR of (22) garbled ('(n-1)(n+5)/12(n+1)(n+2) ...'); the displayed form is an equivalent exact recurrence derived from the paper's identities, not a transcription.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the recurrence in the reconstructed form (n+3)(n-4)S_(n+1) = 12 sum a(n-a) C(n,a) S_a S_(n-a), compared exactly including the constant term",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R022",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "even n = 4..28, coefficients x^0..x^59 (constant term included)",
+   "detail": "(22) reconstructed: (n+3)(n-4) S_(n+1) = 12 sum_{a odd, 3<=a<=n-3} a(n-a) C(n,a) S_a S_(n-a), S_r = sigma_r(0) + Phi_{0,r}; bad []"
+  }
+ },
+ {
+  "id": "P18-R023",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "140",
+  "where": "section 5, (23)-(24)",
+  "statement_as_written": "Phi_{r,s}(x) = sum m^r n^s x^(mn), so that Phi_{r,s} = Phi_{s,r}; Phi_{0,s} = 1^s x/(1-x) + 2^s x^2/(1-x^2) + ...; Phi_{1,s} = 1^s x/(1-x)^2 + 2^s x^2/(1-x^2)^2 + ...",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "double sums vs divisor sums vs Lambert series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R023",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r <= 3, s <= 7, x^0..x^79",
+   "detail": "(23)-(24) Phi_{r,s} = sum m^r n^s x^(mn) = Phi_{s,r}; Phi_{0,s} = sum n^s x^n/(1-x^n), Phi_{1,s} = sum n^s x^n/(1-x^n)^2"
+  }
+ },
+ {
+  "id": "P18-R024",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "140",
+  "where": "section 5, (25)",
+  "statement_as_written": "P = -24 S_1 = 1 - 24(x/(1-x) + 2x^2/(1-x^2) + ...), Q = 240 S_3 = 1 + 240(1^3 x/(1-x) + ...), R = -504 S_5 = 1 - 504(1^5 x/(1-x) + ...)",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R024",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "(25) P = -24 S_1 = 1 - 24 sum, Q = 240 S_3 = 1 + 240 sum, R = -504 S_5 = 1 - 504 sum"
+  }
+ },
+ {
+  "id": "P18-R025",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "140",
+  "where": "section 5, footnote",
+  "statement_as_written": "if x = q^2, then Q = (2K/pi)^4 (1 - k^2 + k^4), R = (2K/pi)^6 (1 + k^2)(1 - 2k^2)(1 - k^2/2)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "with 2K/pi = phi(q)^2, k^2 phi^4 = 16q psi(q^2)^4, k'^2 phi^4 = phi(-q)^4 the identities become integer q-series identities",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R025",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x = q^2, q-series to q^119",
+   "detail": "footnote to (25) and (60): Q(q^2) = (2K/pi)^4 (1 - k^2 + k^4) = phi^8(1 - k^2k'^2): True; R(q^2) = (2K/pi)^6 (1+k^2)(1-2k^2)(1-k^2/2) = phi^12 (k'^2-k^2)(1 + k^2k'^2/2): True; (k^2 + k'^2 = 1: True); third line of (60) read as Q^3 - R^2 = (27/4) phi^24 (kk')^4: True"
+  }
+ },
+ {
+  "id": "P18-R026",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "1 - 24 Phi_{0,1}(x) = 1P",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R026",
+   "sequence": "P18-sigma_1"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 1 -24 Phi_{0,1}(x) = 1P exactly: True; constant = sum of coefficients and const/coeff = zeta(-1)/2: True"
+  }
+ },
+ {
+  "id": "P18-R027",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "1 + 240 Phi_{0,3}(x) = 1Q",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R027",
+   "sequence": "P18-sigma_3"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 1 +240 Phi_{0,3}(x) = 1Q exactly: True; constant = sum of coefficients and const/coeff = zeta(-3)/2: True"
+  }
+ },
+ {
+  "id": "P18-R028",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "1 - 504 Phi_{0,5}(x) = 1R",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R028",
+   "sequence": "P18-sigma_5"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 1 -504 Phi_{0,5}(x) = 1R exactly: True; constant = sum of coefficients and const/coeff = zeta(-5)/2: True"
+  }
+ },
+ {
+  "id": "P18-R029",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "1 + 480 Phi_{0,7}(x) = 1Q^2",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R029",
+   "sequence": "P18-sigma_7"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 1 +480 Phi_{0,7}(x) = 1Q^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-7)/2: True"
+  }
+ },
+ {
+  "id": "P18-R030",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "1 - 264 Phi_{0,9}(x) = 1QR",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R030",
+   "sequence": "P18-sigma_9"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 1 -264 Phi_{0,9}(x) = 1QR exactly: True; constant = sum of coefficients and const/coeff = zeta(-9)/2: True"
+  }
+ },
+ {
+  "id": "P18-R031",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "691 + 65520 Phi_{0,11}(x) = 441Q^3 + 250R^2",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R031",
+   "sequence": "P18-sigma_11"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 691 +65520 Phi_{0,11}(x) = 441Q^3 + 250R^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-11)/2: True"
+  }
+ },
+ {
+  "id": "P18-R032",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "1 - 24 Phi_{0,13}(x) = 1Q^2R",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R032",
+   "sequence": "P18-sigma_13"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 1 -24 Phi_{0,13}(x) = 1Q^2R exactly: True; constant = sum of coefficients and const/coeff = zeta(-13)/2: True"
+  }
+ },
+ {
+  "id": "P18-R033",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "3617 + 16320 Phi_{0,15}(x) = 1617Q^4 + 2000QR^2",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R033",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 3617 +16320 Phi_{0,15}(x) = 1617Q^4 + 2000QR^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-15)/2: True"
+  }
+ },
+ {
+  "id": "P18-R034",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "43867 - 28728 Phi_{0,17}(x) = 38367Q^3R + 5500R^3",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R034",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 43867 -28728 Phi_{0,17}(x) = 38367Q^3R + 5500R^3 exactly: True; constant = sum of coefficients and const/coeff = zeta(-17)/2: True"
+  }
+ },
+ {
+  "id": "P18-R035",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "174611 + 13200 Phi_{0,19}(x) = 53361Q^5 + 121250Q^2R^2",
+  "transcription_note": "Coefficient of Q^5 illegible; read as 53361 (= 174611 - 121250); confirmed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R035",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 174611 +13200 Phi_{0,19}(x) = 53361Q^5 + 121250Q^2R^2 exactly: True; constant = sum of coefficients and const/coeff = zeta(-19)/2: True"
+  }
+ },
+ {
+  "id": "P18-R036",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "77683 - 552 Phi_{0,21}(x) = 57183Q^4R + 20500QR^3",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R036",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 77683 -552 Phi_{0,21}(x) = 57183Q^4R + 20500QR^3 exactly: True; constant = sum of coefficients and const/coeff = zeta(-21)/2: True"
+  }
+ },
+ {
+  "id": "P18-R037",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "236364091 + 131040 Phi_{0,23}(x) = 49679091Q^6 + 176400000Q^3R^2 + 10285000R^4",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R037",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 236364091 +131040 Phi_{0,23}(x) = 49679091Q^6 + 176400000Q^3R^2 + 10285000R^4 exactly: True; constant = sum of coefficients and const/coeff = zeta(-23)/2: True"
+  }
+ },
+ {
+  "id": "P18-R038",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "657931 - 24 Phi_{0,25}(x) = 392931Q^5R + 265000Q^2R^3",
+  "transcription_note": "OCR prints 392031 for the coefficient of Q^5R; the exact value is 392931 (the constant 657931 = 392931 + 265000 and the exact solve both force it) - OCR digit misreading.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R038",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 657931 -24 Phi_{0,25}(x) = 392931Q^5R + 265000Q^2R^3 exactly: True; constant = sum of coefficients and const/coeff = zeta(-25)/2: True"
+  }
+ },
+ {
+  "id": "P18-R039",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "3392780147 + 6960 Phi_{0,27}(x) = 489693897Q^7 + 2507636250Q^4R^2 + 395450000QR^4",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R039",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 3392780147 +6960 Phi_{0,27}(x) = 489693897Q^7 + 2507636250Q^4R^2 + 395450000QR^4 exactly: True; constant = sum of coefficients and const/coeff = zeta(-27)/2: True"
+  }
+ },
+ {
+  "id": "P18-R040",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "1723168255201 - 171864 Phi_{0,29}(x) = 815806500201Q^6R + 881340705000Q^3R^3 + 26021050000R^5",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R040",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 1723168255201 -171864 Phi_{0,29}(x) = 815806500201Q^6R + 881340705000Q^3R^3 + 26021050000R^5 exactly: True; constant = sum of coefficients and const/coeff = zeta(-29)/2: True"
+  }
+ },
+ {
+  "id": "P18-R041",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, Table I",
+  "statement_as_written": "7709321041217 + 32640 Phi_{0,31}(x) = 764412173217Q^8 + 5323905468000Q^5R^2 + 1621003400000Q^2R^4",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series to x^149",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R041",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table I: 7709321041217 +32640 Phi_{0,31}(x) = 764412173217Q^8 + 5323905468000Q^5R^2 + 1621003400000Q^2R^4 exactly: True; constant = sum of coefficients and const/coeff = zeta(-31)/2: True"
+  }
+ },
+ {
+  "id": "P18-R042",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 5, (26)",
+  "statement_as_written": "zeta(-s)/2 + Phi_{0,s}(x) = sum K_{m,n} Q^m R^n, 4m + 6n = s + 1",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact linear solve and verification of all coefficients, odd s = 3..43",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R042",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd s = 3..43, x^0..x^149",
+   "detail": "(26)/(33) zeta(-s)/2 + Phi_{0,s}(x) = sum K_{m,n} Q^m R^n with 4m+6n = s+1 (exact solve and verification of all coefficients); failures []"
+  }
+ },
+ {
+  "id": "P18-R043",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "141",
+  "where": "section 6, (27)-(28)",
+  "statement_as_written": "(n+3)/(2(n+1)) S_(n+1) - Phi_{1,n}(x) = nC1 S_1 S_(n-1) + nC3 S_3 S_(n-3) + ... + nC(n-1) S_(n-1) S_1, n a positive even integer",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rational q-series including constant terms",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R043",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "even n = 2..28, x^0..x^59",
+   "detail": "(28) (n+3)/(2(n+1)) S_(n+1) - Phi_{1,n}(x) = nC1 S_1 S_(n-1) + nC3 S_3 S_(n-3) + ... + nC(n-1) S_(n-1) S_1; bad []"
+  }
+ },
+ {
+  "id": "P18-R044",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, Table II",
+  "statement_as_written": "288 Phi_{1,2}(x) = -1P^2 + 1Q",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R044",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 288 Phi_{1,2}(x) = -1P^2 + 1Q: True"
+  }
+ },
+ {
+  "id": "P18-R045",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, Table II",
+  "statement_as_written": "720 Phi_{1,4}(x) = 1PQ - 1R",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R045",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 720 Phi_{1,4}(x) = 1PQ - 1R: True"
+  }
+ },
+ {
+  "id": "P18-R046",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, Table II",
+  "statement_as_written": "1008 Phi_{1,6}(x) = -1PR + 1Q^2",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R046",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 1008 Phi_{1,6}(x) = -1PR + 1Q^2: True"
+  }
+ },
+ {
+  "id": "P18-R047",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, Table II",
+  "statement_as_written": "720 Phi_{1,8}(x) = 1PQ^2 - 1QR",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R047",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 720 Phi_{1,8}(x) = 1PQ^2 - 1QR: True"
+  }
+ },
+ {
+  "id": "P18-R048",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, Table II",
+  "statement_as_written": "1584 Phi_{1,10}(x) = -5PQR + 3Q^3 + 2R^2",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R048",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 1584 Phi_{1,10}(x) = -5PQR + 3Q^3 + 2R^2: True"
+  }
+ },
+ {
+  "id": "P18-R049",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, Table II",
+  "statement_as_written": "65520 Phi_{1,12}(x) = 441PQ^3 + 250PR^2 - 691Q^2R",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R049",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 65520 Phi_{1,12}(x) = 441PQ^3 + 250PR^2 - 691Q^2R: True"
+  }
+ },
+ {
+  "id": "P18-R050",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, Table II",
+  "statement_as_written": "144 Phi_{1,14}(x) = -7PQ^2R + 3Q^4 + 4QR^2",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R050",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 144 Phi_{1,14}(x) = -7PQ^2R + 3Q^4 + 4QR^2: True"
+  }
+ },
+ {
+  "id": "P18-R051",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 6, (29)",
+  "statement_as_written": "Phi_{1,s}(x) = sum K_{l,m,n} P^l Q^m R^n, l <= 2, 2l + 4m + 6n = s + 2",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact solve + verification",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R051",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "even s = 2..28",
+   "detail": "(29) Phi_{1,s} = sum K P^l Q^m R^n, l <= 2, 2l+4m+6n = s+2 (exact solve + verification); failures []"
+  }
+ },
+ {
+  "id": "P18-R052",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, (30)",
+  "statement_as_written": "x dP/dx = (P^2 - Q)/12, x dQ/dx = (PQ - R)/3, x dR/dx = (PR - Q^2)/2",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R052",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "(30) x dP/dx = (P^2-Q)/12, x dQ/dx = (PQ-R)/3, x dR/dx = (PR-Q^2)/2: True True True"
+  }
+ },
+ {
+  "id": "P18-R053",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, (31)",
+  "statement_as_written": "Phi_{r,s}(x) = (x d/dx)^r Phi_{0,s-r}(x) (r <= s), a polynomial in P, Q, R when s - r is odd",
+  "transcription_note": "OCR reads 'r + s is even'; the paper's own derivation (Phi_{0,s-r} a polynomial in Q and R) and every entry of Table III need r + s odd.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R053",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r <= 4, s <= 13",
+   "detail": "(31) Phi_{r,s} = (x d/dx)^r Phi_{0,s-r}; bad []"
+  }
+ },
+ {
+  "id": "P18-R054",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "1728 Phi_{2,3}(x) = -1P^3 + 3PQ - 2R",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R054",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 1728 Phi_{2,3}(x) = -1P^3 + 3PQ - 2R: True (P-degree 3 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R055",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "1728 Phi_{2,5}(x) = 1P^2Q - 2PR + 1Q^2",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R055",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 1728 Phi_{2,5}(x) = 1P^2Q - 2PR + 1Q^2: True (P-degree 2 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R056",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "1728 Phi_{2,7}(x) = -1P^2R + 2PQ^2 - 1QR",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R056",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 1728 Phi_{2,7}(x) = -1P^2R + 2PQ^2 - 1QR: True (P-degree 2 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R057",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "8640 Phi_{2,9}(x) = 9P^2Q^2 - 18PQR + 5Q^3 + 4R^2",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R057",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 8640 Phi_{2,9}(x) = 9P^2Q^2 - 18PQR + 5Q^3 + 4R^2: True (P-degree 2 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R058",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "1728 Phi_{2,11}(x) = -5P^2QR + 6PQ^3 + 4PR^2 - 5Q^2R",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R058",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 1728 Phi_{2,11}(x) = -5P^2QR + 6PQ^3 + 4PR^2 - 5Q^2R: True (P-degree 2 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R059",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "6912 Phi_{3,4}(x) = -1P^4 + 6P^2Q - 8PR + 3Q^2",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R059",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 6912 Phi_{3,4}(x) = -1P^4 + 6P^2Q - 8PR + 3Q^2: True (P-degree 4 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R060",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "3456 Phi_{3,6}(x) = 1P^3Q - 3P^2R + 3PQ^2 - 1QR",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R060",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 3456 Phi_{3,6}(x) = 1P^3Q - 3P^2R + 3PQ^2 - 1QR: True (P-degree 3 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R061",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "5184 Phi_{3,8}(x) = -2P^3R + 6P^2Q^2 - 6PQR + 1Q^3 + 1R^2",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R061",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 5184 Phi_{3,8}(x) = -2P^3R + 6P^2Q^2 - 6PQR + 1Q^3 + 1R^2: True (P-degree 3 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R062",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "20736 Phi_{4,5}(x) = -1P^5 + 10P^3Q - 20P^2R + 15PQ^2 - 4QR",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R062",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 20736 Phi_{4,5}(x) = -1P^5 + 10P^3Q - 20P^2R + 15PQ^2 - 4QR: True (P-degree 5 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R063",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "142",
+  "where": "section 7, Table III",
+  "statement_as_written": "41472 Phi_{4,7}(x) = 7P^4Q - 28P^3R + 42P^2Q^2 - 28PQR + 3Q^3 + 4R^2",
+  "transcription_note": "OCR partly garbled; the polynomial is derived exactly with (30) and agrees with every legible term.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "polynomial obtained by applying (30) exactly; verified against the integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R063",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table III: 41472 Phi_{4,7}(x) = 7P^4Q - 28P^3R + 42P^2Q^2 - 28PQR + 3Q^3 + 4R^2: True (P-degree 4 <= min(r,s)+1)"
+  }
+ },
+ {
+  "id": "P18-R064",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 7, (32)",
+  "statement_as_written": "Phi_{r,s}(x) = sum K P^l Q^m R^n, l not exceeding the smaller of r and s (plus one), 2l + 4m + 6n = r + s + 1 (r + s odd)",
+  "transcription_note": "OCR '... it exceed the smaller of r and s ... 2l + 4m + 6n =' partly lost; checked with l <= min(r,s)+1 and weight r+s+1 (Table III: Phi_{2,3} has P^3, weight 6).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact solve + verification",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R064",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r = 2..4, s < 16, r+s odd",
+   "detail": "(32) Phi_{r,s} = sum K P^l Q^m R^n, l <= min(r,s)+1, 2l+4m+6n = r+s+1; failures []"
+  }
+ },
+ {
+  "id": "P18-R065",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 8, (33)",
+  "statement_as_written": "zeta(-s)/2 + Phi_{0,s}(x) = sum K_{m,n} Q^m R^n, s odd > 1, 4m + 6n = s + 1",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "as (26)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R065",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd s = 3..43, x^0..x^149",
+   "detail": "(26)/(33) zeta(-s)/2 + Phi_{0,s}(x) = sum K_{m,n} Q^m R^n with 4m+6n = s+1 (exact solve and verification of all coefficients); failures []"
+  }
+ },
+ {
+  "id": "P18-R066",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 8, (34)",
+  "statement_as_written": "x d/dx (Q^m R^n) = (m/3 + n/2) P Q^m R^n - (m/3) Q^(m-1) R^(n+1) - (n/2) Q^(m+2) R^(n-1)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R066",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m, n <= 3",
+   "detail": "(34) x d/dx (Q^m R^n) = (m/3 + n/2) P Q^m R^n - (m/3) Q^(m-1) R^(n+1) - (n/2) Q^(m+2) R^(n-1) (on the q-series); bad []"
+  }
+ },
+ {
+  "id": "P18-R067",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 8, (35)",
+  "statement_as_written": "Phi_{1,s+1}(x) = (s+1)/12 P {zeta(-s)/2 + Phi_{0,s}(x)} + sum K Q^m R^n, 4m + 6n = s + 3, s odd > 1",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact solve for the K's and verification",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R067",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd s = 3..29",
+   "detail": "(35) Phi_{1,s+1} = (s+1)/12 P {zeta(-s)/2 + Phi_{0,s}} + sum K Q^m R^n, 4m+6n = s+3; failures []"
+  }
+ },
+ {
+  "id": "P18-R068",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 8, (36)",
+  "statement_as_written": "when s = 1: 288 Phi_{1,2}(x) = Q - P^2",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "as Table II.1",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R068",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "Table II: 288 Phi_{1,2}(x) = -1P^2 + 1Q: True"
+  }
+ },
+ {
+  "id": "P18-R069",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 9, (37)-(38)",
+  "statement_as_written": "F_{r,s}(x) = {zeta(-r)/2 + Phi_{0,r}}{zeta(-s)/2 + Phi_{0,s}} - [(zeta(1-r)+zeta(1-s))/(r+s)] Phi_{1,r+s} - A_{r,s}{zeta(-r-s-1)/2 + Phi_{0,r+s+1}} = sum K Q^m R^n, 4m + 6n = r + s + 2",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact solve + verification for all odd r <= s, r+s <= 30",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R069",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd r <= s, r+s <= 30, x^0..x^99",
+   "detail": "(37)-(38) F_{r,s}(x) = sum K Q^m R^n, 4m+6n = r+s+2; failures []"
+  }
+ },
+ {
+  "id": "P18-R070",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 9, (39)",
+  "statement_as_written": "(2 pi)^-s Gamma(s) zeta(s) cos(pi s/2) = zeta(1-s)/2",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "the rational content at even s (Bernoulli numbers), exact",
+  "reason_if_not_full": "functional equation of zeta; only its values at even integers have an exact rational core",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R070",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 2, 4, ..., 22",
+   "detail": "(39) (2pi)^-s Gamma(s) zeta(s) cos(pi s/2) = zeta(1-s)/2 at even s: the pi-powers cancel and the rational parts agree exactly"
+  }
+ },
+ {
+  "id": "P18-R071",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 9, (40)",
+  "statement_as_written": "F_{r,s}(0) = 0",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "zeta(-r)zeta(-s)/4 = A_{r,s} zeta(-r-s-1)/2 exactly for odd r, s",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R071",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd r <= s, r+s <= 60",
+   "detail": "(40) F_{r,s}(0) = 0, i.e. zeta(-r)zeta(-s)/4 = A_{r,s} zeta(-r-s-1)/2 exactly; failures []"
+  }
+ },
+ {
+  "id": "P18-R072",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "143",
+  "where": "section 9, (41)",
+  "statement_as_written": "Q^3 - R^2 is a factor: F_{r,s}(x) = (Q^3 - R^2) sum K Q^m R^n, 4m + 6n = r + s - 10",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact solve + verification",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R072",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd pairs, 10 <= r+s <= 32",
+   "detail": "(41) F_{r,s} = (Q^3 - R^2) sum K Q^m R^n, 4m+6n = r+s-10 (F = 0 when r+s = 12); failures []"
+  }
+ },
+ {
+  "id": "P18-R073",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (42)",
+  "statement_as_written": "x d/dx log(Q^3 - R^2) = P",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "x D' = P D exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R073",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "(42) x d/dx log(Q^3 - R^2) = P: True"
+  }
+ },
+ {
+  "id": "P18-R074",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (43)",
+  "statement_as_written": "P = x d/dx log[x{(1-x)(1-x^2)(1-x^3)...}^24]",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R074",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "(43) P = x d/dx log[x{(1-x)(1-x^2)...}^24]: True"
+  }
+ },
+ {
+  "id": "P18-R075",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (44)",
+  "statement_as_written": "Q^3 - R^2 = 1728 x {(1-x)(1-x^2)(1-x^3)...}^24",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R075",
+   "sequence": "P18-Q^3-R^2"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^149",
+   "detail": "(44) Q^3 - R^2 = 1728 x {(1-x)(1-x^2)...}^24: True"
+  }
+ },
+ {
+  "id": "P18-R076",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (45)-(46)",
+  "statement_as_written": "{(1-x)(1-x^2)(1-x^3)...}^3 = 1 - 3x + 5x^3 - 7x^6 + 9x^10 - ...; hence Q^3 - R^2 = 1728x(1 - 3x + 5x^3 - 7x^6 + ...)^8",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R076",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^599; (46) to x^149",
+   "detail": "(45) {(1-x)(1-x^2)...}^3 = 1 - 3x + 5x^3 - 7x^6 + 9x^10 - ...: True; (46) Q^3-R^2 = 1728x(1-3x+5x^3-...)^8: True"
+  }
+ },
+ {
+  "id": "P18-R077",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10",
+  "statement_as_written": "the coefficient of x^(nu-1) in 1 - 3x + 5x^3 - ... is numerically less than sqrt(8 nu)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "(2k+1)^2 = 8nu - 7 < 8nu exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R077",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all Jacobi exponents < 200000",
+   "detail": "the coefficient of x^(nu-1) in 1 - 3x + 5x^3 - ... is numerically less than sqrt(8 nu): (2k+1)^2 = 8nu - 7 < 8nu; bad []"
+  }
+ },
+ {
+  "id": "P18-R078",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (47)",
+  "statement_as_written": "x(1 + x + x^3 + x^6 + ...)^8 = 1^3 x/(1-x^2) + 2^3 x^2/(1-x^4) + 3^3 x^3/(1-x^6) + ...; the coefficient of x^nu is positive and less than nu^3 zeta(3)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series and exact inequality with certified zeta(3) lower bound",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R078",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^399",
+   "detail": "(47) x(1+x+x^3+x^6+...)^8 = 1^3x/(1-x^2) + 2^3x^2/(1-x^4) + 3^3x^3/(1-x^6) + ...: True; coefficient of x^nu positive and < nu^3 zeta(3): True"
+  }
+ },
+ {
+  "id": "P18-R079",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (48)",
+  "statement_as_written": "Q^3 - R^2 = sum O(nu^7) x^nu",
+  "transcription_note": "Exponent illegible ('fo 0(O = 0(,/)'); his argument gives nu^4 x nu^3 = nu^7, consistent with (54).",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "his explicit majorant |tau(nu)| <= 4096 nu^4 [x^nu] x psi^8 <= 4096 nu^4 sigma_3(nu) < 8192 nu^7, checked exactly for nu < 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R079",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "nu < 2000",
+   "detail": "(48) his bound: |coefficient of x^nu in (Q^3-R^2)/1728| = |tau(nu)| <= (8nu)^4 [x^nu] x psi(x)^8 <= 4096 nu^4 sigma_3(nu) < 8192 nu^7, so Q^3 - R^2 = sum O(nu^7) x^nu; violations [] []"
+  }
+ },
+ {
+  "id": "P18-R080",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (49)",
+  "statement_as_written": "P(Q^3 - R^2) = sum O(nu^8) x^nu",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact identity P(Q^3-R^2) = sum 1728 nu tau(nu) x^nu plus the (48) majorant",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R080",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^1..x^149",
+   "detail": "(49) P(Q^3-R^2) = sum 1728 nu tau(nu) x^nu exactly (hence O(nu^8) from (48)): True"
+  }
+ },
+ {
+  "id": "P18-R081",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (50)",
+  "statement_as_written": "Q(Q^3 - R^2) = sum O(nu^10) x^nu (via (P^2 - Q)(Q^3 - R^2) = sum O(nu^10) x^nu)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact coefficient ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R081",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "nu < 200",
+   "detail": "(50)-(52) (Q^3-R^2)Q^mR^n = sum O(nu^(4m+6n+6)) x^nu: exact coefficient/power ratios [('Q^1R^0', '|c|/nu^10 max halves: 1728, in [2^-6, 2^-5)'), ('Q^0R^1', '|c|/nu^12 max halves: 1728, in [2^-12, 2^-11)'), ('Q^2R^0', '|c|/nu^14 max halves: 1728, in [2^-19, 2^-18)'), ('Q^1R^1', '|c|/nu^16 max halves: 1728, in [2^-26, 2^-25)'), ('Q^3R^0', '|c|/nu^18 max halves: 1728, in [2^-33, 2^-32)'), ('Q^2R^1', '|c|/nu^20 max halves: 1728, in [2^-40, 2^-39)')] (bounded; O-claim not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R082",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "144",
+  "where": "section 10, (51)",
+  "statement_as_written": "R(Q^3 - R^2) = sum O(nu^12) x^nu",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact coefficient ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R082",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "nu < 200",
+   "detail": "(50)-(52) (Q^3-R^2)Q^mR^n = sum O(nu^(4m+6n+6)) x^nu: exact coefficient/power ratios [('Q^1R^0', '|c|/nu^10 max halves: 1728, in [2^-6, 2^-5)'), ('Q^0R^1', '|c|/nu^12 max halves: 1728, in [2^-12, 2^-11)'), ('Q^2R^0', '|c|/nu^14 max halves: 1728, in [2^-19, 2^-18)'), ('Q^1R^1', '|c|/nu^16 max halves: 1728, in [2^-26, 2^-25)'), ('Q^3R^0', '|c|/nu^18 max halves: 1728, in [2^-33, 2^-32)'), ('Q^2R^1', '|c|/nu^20 max halves: 1728, in [2^-40, 2^-39)')] (bounded; O-claim not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R083",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "145",
+  "where": "section 10, (52)",
+  "statement_as_written": "(Q^3 - R^2) Q^m R^n = sum O(nu^(4m+6n+6)) x^nu (m + n > 0)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact coefficient ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R083",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "nu < 200",
+   "detail": "(50)-(52) (Q^3-R^2)Q^mR^n = sum O(nu^(4m+6n+6)) x^nu: exact coefficient/power ratios [('Q^1R^0', '|c|/nu^10 max halves: 1728, in [2^-6, 2^-5)'), ('Q^0R^1', '|c|/nu^12 max halves: 1728, in [2^-12, 2^-11)'), ('Q^2R^0', '|c|/nu^14 max halves: 1728, in [2^-19, 2^-18)'), ('Q^1R^1', '|c|/nu^16 max halves: 1728, in [2^-26, 2^-25)'), ('Q^3R^0', '|c|/nu^18 max halves: 1728, in [2^-33, 2^-32)'), ('Q^2R^1', '|c|/nu^20 max halves: 1728, in [2^-40, 2^-39)')] (bounded; O-claim not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R084",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "145",
+  "where": "section 11, (53)",
+  "statement_as_written": "F_{r,s}(x) = 0 when r + s = 2, 4, 6, 8 or 12",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "as the nine-case check",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R084",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300 for the nine pairs; all other odd pairs with r+s <= 26, n < 40",
+   "detail": "(2) has no error term exactly for (1,1),(1,3),(1,5),(1,7),(1,11),(3,3),(3,5),(3,9),(5,7): failures []; other odd pairs with E identically 0: [] (none expected)"
+  }
+ },
+ {
+  "id": "P18-R085",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "145",
+  "where": "section 11, (54)",
+  "statement_as_written": "F_{r,s}(x) = sum O(nu^7) x^nu when r + s = 10",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "F = E(1) sum tau(n)x^n exactly and the certified (48) bound",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R085",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 400; bound n < 2000",
+   "detail": "(54) F_{r,s} = E(1) sum tau(n) x^n for r+s = 10 (exact; bad []), so O(nu^7) by the certified (48) bound: True"
+  }
+ },
+ {
+  "id": "P18-R086",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "145",
+  "where": "section 11, (55)",
+  "statement_as_written": "F_{r,s}(x) = sum O(nu^(r+s-1)) x^nu when r + s >= 14",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R086",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(55) F_{r,s} = sum O(nu^(r+s-1)) x^nu for r+s >= 14: [(14, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-40, 2^-39)'), (16, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-47, 2^-46)'), (18, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-54, 2^-53)'), (20, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-62, 2^-61)'), (24, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-76, 2^-75)')]"
+  }
+ },
+ {
+  "id": "P18-R087",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "145",
+  "where": "section 11, (56)",
+  "statement_as_written": "Sigma_{r,s}(n) = A_{r,s} sigma_{r+s+1}(n) + [(zeta(1-r)+zeta(1-s))/(r+s)] n sigma_{r+s-1}(n) + E_{r,s}(n), E_{r,s}(n) the coefficient of x^n in F_{r,s}",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "definition",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "rational constants and E(0) = 0",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R087",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd pairs r+s <= 30",
+   "detail": "(56)/(82): E_{r,s}(n) = coefficient of x^n in F_{r,s}; constants A_{r,s}, B_{r,s} rational; E_{r,s}(0) = 0: True"
+  }
+ },
+ {
+  "id": "P18-R088",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "145",
+  "where": "section 11, (57)",
+  "statement_as_written": "E_{r,s}(n) = 0 (r+s = 2,4,6,8,12); O(n^7) (r+s = 10); O(n^(r+s-1)) (r+s >= 14); since sigma_{r+s+1}(n) is of order n^(r+s+1), Sigma_{r,s}(n) ~ A sigma_{r+s+1}(n) in all cases",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact parts as (53), (54); growth parts as (55)",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R088",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(55) F_{r,s} = sum O(nu^(r+s-1)) x^nu for r+s >= 14: [(14, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-40, 2^-39)'), (16, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-47, 2^-46)'), (18, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-54, 2^-53)'), (20, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-62, 2^-61)'), (24, 'max |E/E(1)|/n^(r+s-1) halves 1, in [2^-76, 2^-75)')]"
+  }
+ },
+ {
+  "id": "P18-R089",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{1,1}(n) = (5 sigma_3(n) - 6 n sigma_1(n))/12",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R089",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{1,1}(n) = (5 sigma_3(n) -6 n sigma_1(n))/12 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R090",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{1,3}(n) = (7 sigma_5(n) - 10 n sigma_3(n))/80",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R090",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{1,3}(n) = (7 sigma_5(n) -10 n sigma_3(n))/80 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R091",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{1,5}(n) = (10 sigma_7(n) - 21 n sigma_5(n))/252",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R091",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{1,5}(n) = (10 sigma_7(n) -21 n sigma_5(n))/252 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R092",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{1,7}(n) = (11 sigma_9(n) - 30 n sigma_7(n))/480",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R092",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{1,7}(n) = (11 sigma_9(n) -30 n sigma_7(n))/480 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R093",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{1,11}(n) = (691 sigma_13(n) - 2730 n sigma_11(n))/65520",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R093",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{1,11}(n) = (691 sigma_13(n) -2730 n sigma_11(n))/65520 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R094",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{3,3}(n) = 1 sigma_7(n)/120",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R094",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{3,3}(n) = (1 sigma_7(n) +0 n sigma_5(n))/120 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R095",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{3,5}(n) = 11 sigma_9(n)/5040",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R095",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{3,5}(n) = (11 sigma_9(n) +0 n sigma_7(n))/5040 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R096",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{3,9}(n) = 1 sigma_13(n)/2640",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R096",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{3,9}(n) = (1 sigma_13(n) +0 n sigma_11(n))/2640 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R097",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 11, Table IV",
+  "statement_as_written": "Sigma_{5,7}(n) = 1 sigma_13(n)/10080",
+  "transcription_note": "Table IV is partly garbled in the OCR; entries written from the exact constants of (2) and agree with all legible fragments (e.g. 7sigma_5 - 10n sigma_3, 10 sigma_7 - 21 n sigma_5 over 252, 11 sigma_9/5040).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R097",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "Table IV: Sigma_{5,7}(n) = (1 sigma_13(n) +0 n sigma_11(n))/10080 exactly; bad []"
+  }
+ },
+ {
+  "id": "P18-R098",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 12, (58)",
+  "statement_as_written": "sigma_1(1)sigma_3(n) + sigma_1(3)sigma_3(n-1) + sigma_1(5)sigma_3(n-2) + ... + sigma_1(2n+1)sigma_3(0) = sigma_5(2n+1)/240",
+  "transcription_note": "OCR reads sigma_1 in the second factor and '<7 S (0)'; the second factor is sigma_3 (with sigma_3(0) = 1/240), confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact rationals, n < 300",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R098",
+   "sequence": "P18-sigma5(2n+1)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "(58) sigma_1(1)sigma_3(n) + sigma_1(3)sigma_3(n-1) + ... + sigma_1(2n+1)sigma_3(0) = sigma_5(2n+1)/240; bad []"
+  }
+ },
+ {
+  "id": "P18-R099",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 12, (59)",
+  "statement_as_written": "1^5 x/(1-x^2) + 3^5 x^3/(1-x^6) + 5^5 x^5/(1-x^10) + ... = (x/(1-x^2) + 3x^3/(1-x^6) + 5x^5/(1-x^10) + ...)(1 + 240(1^3 x^2/(1-x^2) + 2^3 x^4/(1-x^4) + ...)), provable by elliptic functions or elementary methods",
+  "transcription_note": "Reconstructed from (58) (OCR illegible); confirmed.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R099",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^299",
+   "detail": "(59) reconstructed: 1^5x/(1-x^2) + 3^5x^3/(1-x^6) + 5^5x^5/(1-x^10) + ... = (x/(1-x^2) + 3x^3/(1-x^6) + ...)(1 + 240(1^3x^2/(1-x^2) + 2^3x^4/(1-x^4) + ...)): True"
+  }
+ },
+ {
+  "id": "P18-R100",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "146",
+  "where": "section 13, (60)",
+  "statement_as_written": "Q = phi^8(q){1 - (kk')^2}, R = phi^12(q)(k'^2 - k^2){1 + 1/2(kk')^2}, Q^3 - R^2 = (27/4) phi^24(q)(kk')^4 (x = q^2), phi(q) = 1 + 2q + 2q^4 + ...",
+  "transcription_note": "Third line illegible; read as Q^3 - R^2 = (27/4)phi^24(kk')^4, confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "integer q-series identities in phi(q), phi(-q), psi(q^2)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R100",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x = q^2, q-series to q^119",
+   "detail": "footnote to (25) and (60): Q(q^2) = (2K/pi)^4 (1 - k^2 + k^4) = phi^8(1 - k^2k'^2): True; R(q^2) = (2K/pi)^6 (1+k^2)(1-2k^2)(1-k^2/2) = phi^12 (k'^2-k^2)(1 + k^2k'^2/2): True; (k^2 + k'^2 = 1: True); third line of (60) read as Q^3 - R^2 = (27/4) phi^24 (kk')^4: True"
+  }
+ },
+ {
+  "id": "P18-R101",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "147",
+  "where": "section 13, (61)",
+  "statement_as_written": "f(q) = q^(1/24)(1-q)(1-q^2)...: 2^(1/6) f(q) = k^(1/12) k'^(1/3) phi(q), 2^(1/3) f(q^2) = (kk')^(1/6) phi(q), 2^(2/3) f(q^4) = k^(1/3) k'^(1/12) phi(q)",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "12th powers as integer q-series identities",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R101",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to q^199",
+   "detail": "(61) 2^(1/6) f(q) = k^(1/12) k'^(1/3) phi(q), 2^(1/3) f(q^2) = (kk')^(1/6) phi(q), 2^(2/3) f(q^4) = k^(1/3) k'^(1/12) phi(q): their 12th powers as integer identities (prod(1-q^n)^12 = psi(q^2)^2 phi(-q)^8 phi(q)^2 etc.): True True True"
+  }
+ },
+ {
+  "id": "P18-R102",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "147",
+  "where": "section 13, (62)-(63)",
+  "statement_as_written": "F_{r,s}(q^2) expressed through phi(q), k, k' and powers of 2 when r+s = 4m+2 (not 2, 6) and r+s = 4m (not 4, 8, 12)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "equation bodies illegible; their content (F in terms of modular forms) is checked via (41)",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R102",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR illegible"
+  }
+ },
+ {
+  "id": "P18-R103",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "147",
+  "where": "section 13, (64)",
+  "statement_as_written": "f^3(q) = q^(1/8) - 3q^(9/8) + 5q^(25/8) - 7q^(49/8) + ...; f^5(q^2)/f^2(-q) = q^(1/3) - 2q^(4/3) + 4q^(16/3) - 5q^(25/3) + ... (1, 2, 4, 5, ... the natural numbers without multiples of 3); f^5(q)/f^2(q^2) = q^(1/24) - 5q^(25/24) + 7q^(49/24) - 11q^(121/24) + ... (1, 5, 7, 11, ... the odd numbers without multiples of 3)",
+  "transcription_note": "Second and third series reconstructed from the surviving descriptions and fragments ('-5q ... +7 ... -11'); the second must be f^5(q^2)/f^2(-q) (with f^2(q) the signs would be +,+,-,-); confirmed exactly.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series (second and third series reconstructed as f^5(q^2)/f^2(q) and f^5(q)/f^2(q^2))",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R103",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q-series to q^399",
+   "detail": "(64) reconstructed: f^3(q) = q^(1/8) - 3q^(9/8) + 5q^(25/8) - ...: True; f^5(q^2)/f^2(-q) = q^(1/3) - 2q^(4/3) + 4q^(16/3) - 5q^(25/3) + ... (1,2,4,5,... the numbers prime to 3): True; f^5(q)/f^2(q^2) = q^(1/24) - 5q^(25/24) + 7q^(49/24) - 11q^(121/24) + ... (1,5,7,11,...): True"
+  }
+ },
+ {
+  "id": "P18-R104",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "147-148",
+  "where": "section 13, (65)",
+  "statement_as_written": "n^(-...)(r+s+2) E_{r,s}(n) is not of higher order than the coefficient of q^(...)n in a product of f's and phi's",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "exponents illegible; growth statement",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R104",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR illegible; growth statement"
+  }
+ },
+ {
+  "id": "P18-R105",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "148",
+  "where": "section 13, (66)",
+  "statement_as_written": "phi(q) + phi(-q) = 2 phi(q^4)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R105",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "q^0..q^499",
+   "detail": "(66) phi(q) + phi(-q) = 2 phi(q^4)"
+  }
+ },
+ {
+  "id": "P18-R106",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "148",
+  "where": "section 13, (67)",
+  "statement_as_written": "phi^6(q) = sum O(nu^2) q^nu",
+  "transcription_note": "OCR '(67) ^(q) = 20(,\u2019) ?\u2019*'; read as phi^6(q) = sum O(nu^2) q^nu (as in section 27).",
+  "kind": "inequality",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "r_6(n) <= 40 n^2 exactly (explicit constant)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R106",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 600",
+   "detail": "(67) phi^6(q) = sum O(nu^2) q^nu: r_6(n) <= 40 n^2 (since r_6 <= 20 sigma_2 < 20 zeta(2) n^2); and (section 26) phi^2(q) = sum O(nu^eps) q^nu: r_2(n) <= 4 d(n): True"
+  }
+ },
+ {
+  "id": "P18-R107",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "148",
+  "where": "section 13, (68)",
+  "statement_as_written": "f^A(q) phi^B(q^?) phi^C(q^?) = sum O{nu^((A+B+C)/4 - 1 + ...)} q^nu when one of A, B exceeds 5",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "exponents illegible",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R107",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR illegible"
+  }
+ },
+ {
+  "id": "P18-R108",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "148",
+  "where": "section 13, (69)",
+  "statement_as_written": "E_{r,s}(n) = O{n^(r+s-1-...)} if r + s > 14 (agrees with E = O(n^7) for r + s = 10)",
+  "transcription_note": "Exponent illegible.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R108",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(69): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+  }
+ },
+ {
+  "id": "P18-R109",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "148",
+  "where": "section 13, (70)-(73)",
+  "statement_as_written": "in all cases E_{r,s}(n) = O{n^(2/3(r+s+1))}; for r+s of the form 6m and 6m+4 the sharper forms (5), (6)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R109",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(70)-(73): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+  }
+ },
+ {
+  "id": "P18-R110",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "148-149",
+  "where": "section 14, (74)-(76)",
+  "statement_as_written": "theta-function transformation: q' = e^(2pi i (c+d tau)/(a+b tau)), product formula for theta_1 and its logarithmic expansion",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "values at complex tau; the q-expansion content is checked in (30), (44)",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R110",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "modular transformation at complex tau"
+  }
+ },
+ {
+  "id": "P18-R111",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "149",
+  "where": "section 14, (77)-(80)",
+  "statement_as_written": "equating coefficients: (a + b tau)^(s+1){zeta(-s)/2 + Phi_{0,s}(q)} = zeta(-s)/2 + Phi_{0,s}(q'), s odd > 1; in particular the transformations of Q and R",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "transformation law at complex tau; its algebraic shadow (Phi_{0,s} polynomial in Q, R) is checked in (26)",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R111",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "modular transformation"
+  }
+ },
+ {
+  "id": "P18-R112",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "149",
+  "where": "section 14, (81)-(83)",
+  "statement_as_written": "(a + b tau)^(r+s+2) F_{r,s}(q) = F_{r,s}(q'); F_{r,s}(q) = sum E_{r,s}(n) q^n",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "transformation law; F = sum E q^n is checked in (56)",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R112",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "modular transformation"
+  }
+ },
+ {
+  "id": "P18-R113",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "150",
+  "where": "section 14, (84)",
+  "statement_as_written": "E_{r,s}(1) = (zeta(1-r)+zeta(1-s))/(r+s) ... != 0 if r + s is not 2, 4, 6, 8 or 12",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "E(1) = sigma_r(0) + sigma_s(0) - B - A exactly, zero exactly in the five excluded cases",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R113",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "odd r <= s, r+s <= 60",
+   "detail": "(84) E_{r,s}(1) = sigma_r(0)+sigma_s(0) - B - A is 0 exactly for r+s in {2,4,6,8,12} and nonzero otherwise: True"
+  }
+ },
+ {
+  "id": "P18-R114",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "150-151",
+  "where": "section 15, (85)-(90)",
+  "statement_as_written": "continued-fraction (Hardy-Littlewood) argument: |a + b tau| = 1/q'_(n+1), bounds (87)-(89), and |sum E_{r,s}(n) q^n| > K(1-t)^-(r+s+1)... for an infinity of t",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic proof machinery with irrational u",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R114",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "Diophantine-analytic proof steps"
+  }
+ },
+ {
+  "id": "P18-R115",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "151",
+  "where": "section 15, (91)",
+  "statement_as_written": "the error term in Sigma_{r,s}(n) is not of the form o{n^(1/2(r+s))}",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact maxima of (E/E(1))^2/n^(r+s)",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R115",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(91) E_{r,s}(n) != o(n^((r+s)/2)): exact maxima of (E/E(1))^2/n^(r+s) grow: [(10, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)'), (14, 'max (E/E(1))^2/n^(r+s) = in [2^10, 2^11)'), (16, 'max (E/E(1))^2/n^(r+s) = in [2^9, 2^10)')] (not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R116",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "151",
+  "where": "section 16, (92)",
+  "statement_as_written": "sum tau(n) x^n = x{(1-x)(1-x^2)(1-x^3)...}^24",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R116",
+   "sequence": "P18-tau"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 400 (and recurrence to 2000)",
+   "detail": "(92) sum tau(n) x^n = x{(1-x)(1-x^2)...}^24; the recurrence (99) sequence equals the product: True"
+  }
+ },
+ {
+  "id": "P18-R117",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "151-152",
+  "where": "section 16",
+  "statement_as_written": "E_{r,s} = 0 for r+s = 2,4,6,8,12; the simplest other arithmetical function is tau(n); these cases arise when r + s is 10, 14, 16, 18, 20 or 24, where 1728 sum E x^n/E(1) is (Q^3-R^2) times 1, Q, R, Q^2, QR, Q^2R",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R117",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all odd pairs with r+s in {10,14,16,18,20,24}, x^0..x^149",
+   "detail": "(93) sum E_{r,s}(n) x^n = E_{r,s}(1) x prod(1-x^n)^24 x {1, Q, R, Q^2, QR, Q^2R}: failures []"
+  }
+ },
+ {
+  "id": "P18-R118",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "152",
+  "where": "section 16, (93)",
+  "statement_as_written": "sum E_{r,s}(n) x^n = E_{r,s}(1) x prod(1-x^n)^24 {1, Q, R, Q^2, QR, Q^2R} for r+s = 10, 14, 16, 18, 20, 24",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "all odd pairs, exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R118",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all odd pairs with r+s in {10,14,16,18,20,24}, x^0..x^149",
+   "detail": "(93) sum E_{r,s}(n) x^n = E_{r,s}(1) x prod(1-x^n)^24 x {1, Q, R, Q^2, QR, Q^2R}: failures []"
+  }
+ },
+ {
+  "id": "P18-R119",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "152",
+  "where": "section 16, (94)",
+  "statement_as_written": "E_{r,s}(n) = E_{r,s}(1) tau(n) if r + s = 10",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R119",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r+s = 10, n < 300",
+   "detail": "(94) E_{r,s}(n) = E_{r,s}(1) tau(n); failures []"
+  }
+ },
+ {
+  "id": "P18-R120",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "152",
+  "where": "section 16, (95)",
+  "statement_as_written": "sigma_{r+s-11}(0) E_{r,s}(n) = E_{r,s}(1){sigma_{r+s-11}(0) tau(n) + sigma_{r+s-11}(1) tau(n-1) + ... + sigma_{r+s-11}(n-1) tau(1)} if r + s = 14, 16, 18, 20 or 24",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R120",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r+s in {14,16,18,20,24}, n < 200",
+   "detail": "(95) sigma_{r+s-11}(0) E_{r,s}(n) = E_{r,s}(1){sigma(0)tau(n) + sigma(1)tau(n-1) + ... + sigma(n-1)tau(1)}; failures []"
+  }
+ },
+ {
+  "id": "P18-R121",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "152",
+  "where": "section 16, (96)-(97)",
+  "statement_as_written": "if r + s = r' + s': E_{r,s}(n)E_{r',s'}(1) = E_{r,s}(1)E_{r',s'}(n), and in general E_{r,s}(m)E_{r',s'}(n) = E_{r,s}(n)E_{r',s'}(m)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R121",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "all pairs with equal r+s in the tau family, m, n < 60",
+   "detail": "(96) E_{r,s}(n)E_{r',s'}(1) = E_{r,s}(1)E_{r',s'}(n) and (97) E_{r,s}(m)E_{r',s'}(n) = E_{r,s}(n)E_{r',s'}(m); failures []"
+  }
+ },
+ {
+  "id": "P18-R122",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "152",
+  "where": "section 17, (98)",
+  "statement_as_written": "sum n tau(n) x^n = P sum tau(n) x^n",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R122",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^399",
+   "detail": "(98) sum n tau(n) x^n = P sum tau(n) x^n: True"
+  }
+ },
+ {
+  "id": "P18-R123",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "152",
+  "where": "section 17, (99)",
+  "statement_as_written": "tau(n) = -24/(n-1) {sigma_1(1) tau(n-1) + sigma_1(2) tau(n-2) + ... + sigma_1(n-1) tau(1)}",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "used to generate tau to n = 1999 (exact division asserted); equals the product",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R123",
+   "sequence": "P18-tau"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 2000 (product comparison to 600)",
+   "detail": "(99) tau(n) = -24/(n-1) {sigma(1)tau(n-1) + sigma(2)tau(n-2) + ... + sigma(n-1)tau(1)} (exact division) reproduces x prod(1-x^n)^24: True"
+  }
+ },
+ {
+  "id": "P18-R124",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "152",
+  "where": "section 17, (100)",
+  "statement_as_written": "(n-1)tau(n) - 3(n-10)tau(n-1) + 5(n-28)tau(n-3) - 7(n-55)tau(n-6) + ... to [1/2{1 + sqrt(8n-7)}] terms = 0; 0,1,3,6,... are r(r-1)/2 and 1,10,28,55,... are 1 + 9r(r-1)/2",
+  "transcription_note": "",
+  "kind": "recurrence",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact, n < 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R124",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "2 <= n < 2000",
+   "detail": "(100) (n-1)tau(n) - 3(n-10)tau(n-1) + 5(n-28)tau(n-3) - 7(n-55)tau(n-6) + ... = 0 (term r: (-1)^r(2r+1)(n-1-9r(r+1)/2) tau(n - r(r+1)/2)); bad []"
+  }
+ },
+ {
+  "id": "P18-R125",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "153",
+  "where": "section 17, Table V",
+  "statement_as_written": "values of tau(n), n = 1..30 (e.g. tau(10) = -115920, tau(11) = 534612, ..., tau(30) = -29211840)",
+  "transcription_note": "Entries for n = 1-9, 12, 20-22, 25 are lost in the OCR; the 16 legible ones are compared.",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the 16 legible entries compared exactly",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R125",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "the 16 values legible in the OCR (n = 10, 11, 13-19, 23, 24, 26-30)",
+   "detail": "Table V: legible values equal tau(n) exactly; mismatches []; tau(1..30) = [1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612, -370944, -577738, 401856, 1217160, 987136, -6905934, 2727432, 10661420, -7109760, -4219488, -12830688, 18643272, 21288960, -25499225, 13865712, -73279080, 24647168, 128406630, -29211840]"
+  }
+ },
+ {
+  "id": "P18-R126",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "153",
+  "where": "section 18",
+  "statement_as_written": "E_{r,s}(n) and therefore tau(n) is O(n^7) and not o(n^5) (proved); reason to suppose tau(n) = O(n^(11/2+eps)) and not o(n^(11/2))",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified |tau(n)| < 8192 n^7 on the range; evidence for the rest",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R126",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 2000",
+   "detail": "section 18: tau(n) = O(n^7): certified |tau(n)| < 8192 n^7 on the range: True; not o(n^5): 1882 values with tau(n)^2 > n^10 (evidence only)"
+  }
+ },
+ {
+  "id": "P18-R127",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "153",
+  "where": "section 18, (101)",
+  "statement_as_written": "sum tau(n)/n^s = 1/(1 - tau(2)2^-s + 2^(11-2s)) . 1/(1 - tau(3)3^-s + 3^(11-2s)) ... (it appears)",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "equivalent exact statements: tau multiplicative and tau(p^(k+1)) = tau(p)tau(p^k) - p^11 tau(p^(k-1)), n < 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R127",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 2000",
+   "detail": "(101) sum tau(n) n^-s = prod 1/(1 - tau(p)p^-s + p^(11-2s)) <=> tau multiplicative and tau(p^(k+1)) = tau(p)tau(p^k) - p^11 tau(p^(k-1)); failures []"
+  }
+ },
+ {
+  "id": "P18-R128",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "153",
+  "where": "section 18, (102)",
+  "statement_as_written": "if n = p_1^a_1 ... p_r^a_r then n^(-11/2) tau(n) = prod sin(1+a_i)theta_p / sin theta_p, cos theta_p = 1/2 p^(-11/2) tau(p)",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "exact Chebyshev (integer) form at prime powers + multiplicativity",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R128",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "prime powers < 2000",
+   "detail": "(102) n^(-11/2) tau(n) = prod sin(1+a)theta_p / sin theta_p, cos theta_p = tau(p)/(2p^(11/2)): exact Chebyshev form tau(p^a) = sum_j (-1)^j C(a-j,j) tau(p)^(a-2j) p^(11j); bad []"
+  }
+ },
+ {
+  "id": "P18-R129",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "153",
+  "where": "section 18, (103)",
+  "statement_as_written": "tau(nn') = tau(n) tau(n') if n and n' are prime to each other",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R129",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "m, n < 45 coprime",
+   "detail": "(103) tau(nn') = tau(n)tau(n') for coprime n, n'; bad []"
+  }
+ },
+ {
+  "id": "P18-R130",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "153",
+  "where": "section 18, (104)",
+  "statement_as_written": "{2 tau(p)}... |tau(p)| <= 2 p^(11/2), so that theta_p is real (appears highly probable)",
+  "transcription_note": "OCR '{2t(p)}\u00b2 \u00abp^{1!}'; read as |tau(p)| <= 2p^(11/2) (the condition for theta_p real).",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "tau(p)^2 < 4 p^11 exactly for p < 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R130",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "primes p < 2000",
+   "detail": "(104) |tau(p)| <= 2 p^(11/2), checked exactly as tau(p)^2 < 4 p^11 (strict); violations []"
+  }
+ },
+ {
+  "id": "P18-R131",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "153",
+  "where": "section 18, (105)",
+  "statement_as_written": "|tau(n)| <= n^(11/2) d(n)",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "tau(n)^2 <= n^11 d(n)^2 exactly for n < 2000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R131",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 2000",
+   "detail": "(105) |tau(n)| <= n^(11/2) d(n), checked as tau(n)^2 <= n^11 d(n)^2; violations []"
+  }
+ },
+ {
+  "id": "P18-R132",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "154",
+  "where": "section 18, (106)",
+  "statement_as_written": "|tau(n)| > n^(11/2) for an infinity of values of n",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "partial",
+  "exact_core": "exact examples with tau(n)^2 > n^11",
+  "reason_if_not_full": "infinitude not finitely checkable",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R132",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 2000",
+   "detail": "(106) |tau(n)| > n^(11/2) for an infinity of n: exact examples n < 2000 with tau(n)^2 > n^11: 213 values, first [11, 17, 29, 32, 47, 61, 67, 79, 103, 125] (infinitude not finitely checkable)"
+  }
+ },
+ {
+  "id": "P18-R133",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "154",
+  "where": "section 19, (107)",
+  "statement_as_written": "precisely similar questions arise for psi(n) defined by sum psi(n) x^n = f^a1(x^c1) f^a2(x^c2) ... f^ar(x^cr) under the stated conditions; Glaisher's chi(n), P(n), chi_4(n), Omega(n), Theta(n) are of this type, e.g. sum Omega(n) x^n = f^12(x^2)",
+  "transcription_note": "Only 'sum Omega(n) x^n = f^12(x^2)' is legible among Glaisher's examples.",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "for the one legible example Omega (f^12(x^2)): exact multiplicativity and Hecke relation of weight 6",
+  "reason_if_not_full": "the general class and the other four eta-product exponents are illegible in the OCR",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R133",
+   "sequence": "P18-Omega (f^12(x^2))"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 400",
+   "detail": "section 19: Glaisher's Omega(n) (sum Omega(n) x^n = f^12(x^2)) behaves exactly like tau: multiplicative with Omega(p^(k+1)) = Omega(p)Omega(p^k) - p^5 Omega(p^(k-1)): True; Omega(even) = 0: True; Omega(p)^2 <= 4p^5: True"
+  }
+ },
+ {
+  "id": "P18-R134",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "154",
+  "where": "section 20, (108)",
+  "statement_as_written": "sum E_{r,s}(n)/n^s = E_{r,s}(1) prod 1/(1 - 2c_p p^-s + p^(r+s+1-2s)), c_p <= p^((r+s+1)/2), 2c_p E_{r,s}(1) = E_{r,s}(p) (r+s = 10)",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "exact Hecke relations and c_p^2 <= p^11 for E/E(1) = tau",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R134",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 300",
+   "detail": "(108) for r+s = 10: sum E(n) n^-s = E(1) prod 1/(1 - 2c_p p^-s + p^(r+s+1-2s)), 2c_p E(1) = E(p), c_p^2 <= p^(r+s+1): True True"
+  }
+ },
+ {
+  "id": "P18-R135",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 20",
+  "statement_as_written": "it seems probable that (108) is true also when r + s is 14, 16, 18, 20 or 24",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "E/E(1) is multiplicative with the weight-(r+s+2) Hecke relation and c_p^2 <= p^(r+s+1), exactly, for every family",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R135",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r+s in {10,14,16,18,20,24}, n < 300",
+   "detail": "{10: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 14: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 16: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 18: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 20: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 24: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True'}"
+  }
+ },
+ {
+  "id": "P18-R136",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 20, (109)",
+  "statement_as_written": "|E_{r,s}(n)| <= |E_{r,s}(1)| n^((r+s+1)/2) d(n) for all values of n",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "(E/E(1))^2 <= n^(r+s+1) d(n)^2 exactly, r+s in {10,...,24}",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R136",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "r+s in {10,14,16,18,20,24}, n < 300",
+   "detail": "{10: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 14: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 16: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 18: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 20: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True', 24: 'Hecke/multiplicative: True; c_p^2 <= p^(r+s+1): True; |E(n)/E(1)| <= n^((r+s+1)/2) d(n): True'}"
+  }
+ },
+ {
+  "id": "P18-R137",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 20, (110)",
+  "statement_as_written": "|E_{r,s}(n)| > |E_{r,s}(1)| n^((r+s+1)/2) for an infinity of values of n",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "partial",
+  "exact_core": "exact examples",
+  "reason_if_not_full": "infinitude",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R137",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "r+s in {10,...,24}, n < 300",
+   "detail": "lower-order evidence (exact integer comparisons; an Omega/not-o statement is not finitely checkable): {10: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 30 values, e.g. [11, 17, 29, 32]', 14: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 66 values, e.g. [2, 6, 7, 14]', 16: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 83 values, e.g. [2, 4, 5, 10]', 18: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 62 values, e.g. [3, 8, 9, 13]', 20: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 65 values, e.g. [3, 7, 11, 12]', 24: 'n < 300 with |E(n)| > |E(1)| n^((r+s+1)/2): 56 values, e.g. [5, 7, 17, 20]'}"
+  }
+ },
+ {
+  "id": "P18-R138",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 20, (111)",
+  "statement_as_written": "E_{r,s}(n) = O{n^((r+s+1)/2 + eps)}, E_{r,s}(n) != o{n^((r+s+1)/2)}; very likely whenever r, s are positive odd integers",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "partial",
+  "exact_core": "implied by the exact (109) inequality where checked",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R138",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "n < 300",
+   "detail": "(111): exact ratios [(10, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)'), (14, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (16, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (18, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (20, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^2, 2^3), in [2^2, 2^3)'), (24, 'max (E/E(1))^2/n^(r+s+1) halves: in [2^1, 2^2), in [2^1, 2^2)')]; implied by the certified inequality of (109); O-claims not finitely provable"
+  }
+ },
+ {
+  "id": "P18-R139",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 21",
+  "statement_as_written": "psi_a(n): x{(1-x^(24/a))(1-x^(48/a))...}^a = sum psi_a(n) x^n, a a divisor of 24",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R139",
+   "sequence": "P18-psi_1,P18-psi_2,P18-psi_3,P18-psi_4,P18-psi_6,P18-psi_8,P18-psi_12"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^2999",
+   "detail": "(112) x{(1-x^24)(1-x^48)...} = sum +-x^(n^2), n = 1, 5, 7, 11, ... prime to 6, sign chi12(n): True"
+  }
+ },
+ {
+  "id": "P18-R140",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 21, (112)",
+  "statement_as_written": "sum psi_1(n) x^n = x - x^25 - x^49 + x^121 + ..., 1, 5, 7, 11, ... the odd numbers without multiples of 3",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R140",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   12,
+   24
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^2999",
+   "detail": "(112) x{(1-x^24)(1-x^48)...} = sum +-x^(n^2), n = 1, 5, 7, 11, ... prime to 6, sign chi12(n): True"
+  }
+ },
+ {
+  "id": "P18-R141",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 21, (113)",
+  "statement_as_written": "sum psi_3(n) x^n = x - 3x^9 + 5x^25 - 7x^49 + ...",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R141",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "x^0..x^2999",
+   "detail": "(113) x{(1-x^8)(1-x^16)...}^3 = x - 3x^9 + 5x^25 - 7x^49 + ...: True"
+  }
+ },
+ {
+  "id": "P18-R142",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 21, (114)",
+  "statement_as_written": "sum psi_1(n)/n^s = 1/((1+5^-2s)(1+7^-2s)(1-11^-2s)(1-13^-2s)...), primes > 3: those of the forms 12n+5 (and 12n+7) with plus sign, 12n+1 (and 12n+11) minus",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "multiplicativity and prime-power values",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R142",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   12
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(114) sum psi_1(n) n^-s = 1/((1+5^-2s)(1+7^-2s)(1-11^-2s)(1-13^-2s)...): multiplicative, psi_1(p^2k) = chi12(p)^k, odd powers 0: True"
+  }
+ },
+ {
+  "id": "P18-R143",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 21, (115)",
+  "statement_as_written": "sum psi_3(n)/n^s = 1/((1+3^(1-2s))(1-5^(1-2s))(1+7^(1-2s))(1+11^(1-2s))...), odd primes 4n-1 plus, 4n+1 minus",
+  "transcription_note": "Exponent 1-2s illegible in the OCR; forced by (113) and confirmed.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "multiplicativity and prime-power values",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R143",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(115) sum psi_3(n) n^-s = 1/((1+3^(1-2s))(1-5^(1-2s))(1+7^(1-2s))(1+11^(1-2s))...): multiplicative, psi_3(p^2k) = (chi4(p) p)^k: True"
+  }
+ },
+ {
+  "id": "P18-R144",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 21, (116)",
+  "statement_as_written": "|psi_1(n)| <= 1, |psi_3(n)| <= sqrt n for all n",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact (squares)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R144",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(116) |psi_1(n)| <= 1 and |psi_3(n)| <= sqrt n (as psi_3(n)^2 <= n): True"
+  }
+ },
+ {
+  "id": "P18-R145",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "155",
+  "where": "section 21, (117)",
+  "statement_as_written": "|psi_1(n)| = 1, |psi_3(n)| = sqrt n for an infinity of n",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "explicit infinite families checked",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R145",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "families m^2 < 3000",
+   "detail": "(117) equality for an infinity of n: |psi_1(m^2)| = 1 for every m prime to 6 and |psi_3(m^2)| = m for every odd m (these families are infinite by (112)-(113)): True"
+  }
+ },
+ {
+  "id": "P18-R146",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "156",
+  "where": "section 21, (118)",
+  "statement_as_written": "sum psi_2(n)/n^s = Pi_1 Pi_2, Pi_1 over primes 12n-1, 12n+-5 (plus sign for 12n+5) with p^-2s; Pi_2 over primes 12n+1, p = m^2+(6n-3)^2 plus sign, p = m^2+(6n)^2 minus sign (squared factors)",
+  "transcription_note": "OCR lists the Pi_1 primes as '12m-1 and 12n+5' but includes 7 among them; the exact rule is: all p = 5, 7, 11 (mod 12), with the plus sign for p = 5 (mod 12).",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact prime-power rule",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R146",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   12
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(118)-(120) psi_2: n = (5^a 7^b 11^c 17^d ...)^2 13^e 37^f 61^g ... gives psi_2(n) = (-1)^(...) (1+a_13)(1+a_37)...; 0 otherwise. Exact rule confirmed: p = 5 (mod 12): psi_2(p^2k) = (-1)^k; p = 7, 11 (mod 12): +1; p = 1 (mod 12): (1+a) for p = u^2+(6v)^2, (-1)^a(1+a) for p = u^2+(6v-3)^2; bad []"
+  }
+ },
+ {
+  "id": "P18-R147",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "156",
+  "where": "section 21, (119)",
+  "statement_as_written": "n = (5^a5 7^a7 11^a11 17^a17 ...)^2 13^a13 37^a37 61^a61 ... gives psi_2(n) = (-1)^(...) (1+a13)(1+a37)(1+a61)...",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R147",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(118)-(120) psi_2: n = (5^a 7^b 11^c 17^d ...)^2 13^e 37^f 61^g ... gives psi_2(n) = (-1)^(...) (1+a_13)(1+a_37)...; 0 otherwise. Exact rule confirmed: p = 5 (mod 12): psi_2(p^2k) = (-1)^k; p = 7, 11 (mod 12): +1; p = 1 (mod 12): (1+a) for p = u^2+(6v)^2, (-1)^a(1+a) for p = u^2+(6v-3)^2; bad []"
+  }
+ },
+ {
+  "id": "P18-R148",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "156",
+  "where": "section 21, (120)",
+  "statement_as_written": "otherwise psi_2(n) = 0",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R148",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(118)-(120) psi_2: n = (5^a 7^b 11^c 17^d ...)^2 13^e 37^f 61^g ... gives psi_2(n) = (-1)^(...) (1+a_13)(1+a_37)...; 0 otherwise. Exact rule confirmed: p = 5 (mod 12): psi_2(p^2k) = (-1)^k; p = 7, 11 (mod 12): +1; p = 1 (mod 12): (1+a) for p = u^2+(6v)^2, (-1)^a(1+a) for p = u^2+(6v-3)^2; bad []"
+  }
+ },
+ {
+  "id": "P18-R149",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "156",
+  "where": "section 21, (121)-(122)",
+  "statement_as_written": "|psi_2(n)| <= d(n) for all n and |psi_2(n)| >= 1 for an infinity of n; these results are easily proved to be actually true",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact bound and an explicit infinite family",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R149",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(121) |psi_2(n)| <= d(n): True; (122) |psi_2(n)| >= 1 infinitely often (e.g. |psi_2(13^k)| = k+1): True"
+  }
+ },
+ {
+  "id": "P18-R150",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "156",
+  "where": "section 22, (123)",
+  "statement_as_written": "a = 6: sum psi_6(n)/n^s = Pi_1 Pi_2, Pi_1 = 1/((1-3^(2-2s))(1-7^(2-2s))(1-11^(2-2s))...), primes 4m-1; Pi_2 = 1/((1-2c_5 5^-s + 5^(2-2s))(1-2c_13 13^-s+13^(2-2s))...), c_p = u^2-(2v)^2, p = u^2+(2v)^2",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact prime-power values",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R150",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(123)-(124) psi_6 (x prod(1-x^4n)^6): Pi_1 = prod_{p=3 mod 4} 1/(1-p^(2-2s)), Pi_2 = prod_{p=1 mod 4} 1/(1 - 2c_p p^-s + p^(2-2s)), c_p = u^2-(2v)^2, p = u^2+(2v)^2; psi_6(n)/n = prod sin(1+a)theta_p/sin theta_p in exact Chebyshev form; bad []"
+  }
+ },
+ {
+  "id": "P18-R151",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "157",
+  "where": "section 22, (124)",
+  "statement_as_written": "n = (3^a3 7^a7 11^a11 ...)^2 5^a5 13^a13 17^a17 ... gives psi_6(n)/n = prod sin(1+a_p)theta_p/sin theta_p, tan 1/2 theta_p = 2v/u; psi_6(n) = 0 otherwise",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact Chebyshev form",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R151",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(123)-(124) psi_6 (x prod(1-x^4n)^6): Pi_1 = prod_{p=3 mod 4} 1/(1-p^(2-2s)), Pi_2 = prod_{p=1 mod 4} 1/(1 - 2c_p p^-s + p^(2-2s)), c_p = u^2-(2v)^2, p = u^2+(2v)^2; psi_6(n)/n = prod sin(1+a)theta_p/sin theta_p in exact Chebyshev form; bad []"
+  }
+ },
+ {
+  "id": "P18-R152",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "157",
+  "where": "section 22, (125)-(126)",
+  "statement_as_written": "|psi_6(n)| <= n d(n) for all n and |psi_6(n)| >= n for an infinity of n; what can be proved is |psi_6(n)| < 2n d(n) and |psi_6(n)| > n infinitely often",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "exact bound and explicit family",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R152",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(125) |psi_6(n)| <= n d(n): True (and the proved |psi_6(n)| < 2n d(n): True); (126) |psi_6(n)| >= n infinitely often (psi_6(9^k) = 9^k): True"
+  }
+ },
+ {
+  "id": "P18-R153",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "157",
+  "where": "section 23, (127)",
+  "statement_as_written": "a = 4: n = (5^a5 11^a11 17^a17 ...)^2 7^a7 13^a13 19^a19 ... (primes 6m-1 squared, 6m+1) gives psi_4(n)/sqrt n = (-1)^(...) prod sin(1+a_p)theta_p/sin theta_p, p = 3u^2 + (1 +- 3v)^2; psi_4(n) = 0 otherwise",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact prime-power rule with 2 sqrt(p) cos theta_p = 2x, x = 1 (mod 3)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R153",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(127) psi_4 (x prod(1-x^6n)^4): n = (5^a 11^b 17^c ...)^2 7^d 13^e 19^f ... gives psi_4(n)/sqrt(n) = (-1)^(a+b+...) prod sin(1+a_p)theta_p/sin theta_p with 2 sqrt(p) cos theta_p = 2x, p = 3u^2 + x^2, x = 1 +- 3v = 1 (mod 3); 0 otherwise; bad []"
+  }
+ },
+ {
+  "id": "P18-R154",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "157",
+  "where": "section 23, (128)",
+  "statement_as_written": "a = 8: n = (2^a2 5^a5 11^a11 ...)^2 7^a7 13^a13 19^a19 ... gives psi_8(n)/n^(3/2) = (-1)^(...) prod sin 3(1+a_p)theta_p/sin 3theta_p; 0 otherwise",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact prime-power rule",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R154",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3,
+   6
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": "(128) psi_8 (x prod(1-x^3n)^8): n = (2^a 5^b 11^c ...)^2 7^d 13^e ... gives psi_8(n)/n^(3/2) = (-1)^(...) prod sin 3(1+a_p)theta_p/sin 3theta_p (theta_p as in (127)); 0 otherwise; bad []"
+  }
+ },
+ {
+  "id": "P18-R155",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "157",
+  "where": "section 24, (129)",
+  "statement_as_written": "phi^s(q) = 1 + sum r_s(n) q^n, phi(q) = 1 + 2q + 2q^4 + ..., r_s(n) the number of representations of n as a sum of s squares",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "integer q-series",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R155",
+   "sequence": "P18-r_2,P18-r_4,P18-r_6,P18-r_8,P18-r_10,P18-r_12,P18-r_14,P18-r_16,P18-r_18,P18-r_20,P18-r_22,P18-r_24"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 1..4, n < 80",
+   "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+  }
+ },
+ {
+  "id": "P18-R156",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "158",
+  "where": "section 24, (130)-(134)",
+  "statement_as_written": "delta_2s(n) defined by Lambert series with Bernoulli numbers (s even) and Euler numbers (s odd); Bernoulli 1/6, 1/30, 1/42, 1/30, ...; Euler 1, 1, 5, 61, 1385, ...",
+  "transcription_note": "The four Lambert-series formulas are largely illegible; delta_2s is implemented from the paper's own later formulas (P21 (11.1)-(11.4)) and confirmed by (137).",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "the listed numbers and the divisor-sum forms of delta_2s (rational constants)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R156",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "first values",
+   "detail": "Bernoulli 1/6, 1/30, 1/42, 1/30 and Euler 1, 1, 5, 61, 1385 as listed in section 24: True"
+  }
+ },
+ {
+  "id": "P18-R157",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "158",
+  "where": "section 24, (135)",
+  "statement_as_written": "when s + 2 is a multiple of 4: (2^s - 1) B_s delta_2s(n) = 2s{sigma_(s-1)(n) - 2^s sigma_(s-1)(n/4)} (sigma(x) = 0 if x is not an integer)",
+  "transcription_note": "OCR shows 's{...}'; the identity holds exactly with the factor 2s (with s it would fail by a factor 2).",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R157",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s in {2,6,10,14}, n < 200",
+   "detail": "(135) s+2 a multiple of 4: (2^s - 1) B_s delta_2s(n) = 2s{sigma_(s-1)(n) - 2^s sigma_(s-1)(n/4)} exactly (with factor 2s; the OCR shows 's'); bad []"
+  }
+ },
+ {
+  "id": "P18-R158",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "158",
+  "where": "section 24, (136)",
+  "statement_as_written": "r_2s(n) = delta_2s(n) + e_2s(n)",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "definition",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R158",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 1..4, n < 80",
+   "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+  }
+ },
+ {
+  "id": "P18-R159",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "158",
+  "where": "section 24, (137)",
+  "statement_as_written": "e_2s(n) = 0 if s = 1, 2, 3, 4",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact for n < 80",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R159",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 1..4, n < 80",
+   "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+  }
+ },
+ {
+  "id": "P18-R160",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "158",
+  "where": "section 24, (138)",
+  "statement_as_written": "e_2s(n) = O(n^(s-1-...)) for all positive integral s (exponent partly illegible)",
+  "transcription_note": "Exponent illegible.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios e/delta",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R160",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 5..9, 40 <= n < 80",
+   "detail": "(138)/(140) e_2s = o(delta_2s): exact max |e/delta| [(10, '12152/24018977'), (12, '522/1755397'), (14, '1024/17602325'), (16, '2522992/67954652777'), (18, 'in [2^-16, 2^-15)')] (decreasing evidence; asymptotic not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R161",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "158",
+  "where": "section 24, (139)",
+  "statement_as_written": "H n^(s-1) < delta_2s(n) < K n^(s-1) if s >= 3, H and K positive constants",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact extrema of delta/n^(s-1)",
+  "reason_if_not_full": "existence of constants; checked on a range only",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R161",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 3..8, n < 400",
+   "detail": "(139) H n^(s-1) < delta_2s(n) < K n^(s-1): exact extrema of delta_2s(n)/n^(s-1) [(3, 'min 512/49, max 129792/6241'), (4, 'min 14, max 229271/12000'), (5, 'min 1249280000/105459123, max 759893952216/55783203125'), (6, 'min in [2^2, 2^3), max 11751851056/1418090625'), (7, 'min 5437952/1318149, max in [2^2, 2^3)'), (8, 'min 127/68, max in [2^0, 2^1)')] (positive and bounded on the range)"
+  }
+ },
+ {
+  "id": "P18-R162",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "158",
+  "where": "section 24, (140)",
+  "statement_as_written": "r_2s(n) ~ delta_2s(n) for all positive integral values of s",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R162",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 5..9, 40 <= n < 80",
+   "detail": "(138)/(140) e_2s = o(delta_2s): exact max |e/delta| [(10, '12152/24018977'), (12, '522/1755397'), (14, '1024/17602325'), (16, '2522992/67954652777'), (18, 'in [2^-16, 2^-15)')] (decreasing evidence; asymptotic not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R163",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 24, (141)-(144)",
+  "statement_as_written": "probably e_2s(n) = O(n^((s-1)/2+eps)) and != o(n^((s-1)/2)) if s >= 5; proved: e_2s(n) = O(n^(s/2...)) if s >= 9 and e_2s(n) != o(n^((s-1)/2)) if s >= 5",
+  "transcription_note": "Exponents partly illegible.",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios e^2/n^(s-1)",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R163",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 5..9, n < 80",
+   "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R164",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, (145)-(147)",
+  "statement_as_written": "f_2s(q) = sum e_2s(n) q^n = sum{r_2s(n) - delta_2s(n)} q^n can be expressed by phi(q) and f(q) (elliptic functions)",
+  "transcription_note": "(146)-(147) bodies illegible; content checked through Table VI.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "e_2s is an exact combination of the eta products of Table VI",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R164",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "2s = 10..24, q^0..q^59",
+   "detail": "e_2s is exactly a combination of the eta products f^a(-q) f^b(q^2) of Table VI for every 2s = 10..24: True"
+  }
+ },
+ {
+  "id": "P18-R165",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.1",
+  "statement_as_written": "f_2(q) = 0, f_4(q) = 0, f_6(q) = 0, f_8(q) = 0",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R165",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "s = 1..4, n < 80",
+   "detail": "(137) e_2s(n) = 0 for s = 1, 2, 3, 4 (r_2s = delta_2s for 2, 4, 6, 8 squares); bad []"
+  }
+ },
+ {
+  "id": "P18-R166",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.2",
+  "statement_as_written": "5 f_10(q) = +16 f^-4(-q) f^14(q^2) (as printed: coefficients [16])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R166",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [16]): False. The exact identity is 5 f_10(q) = 32 f^-4(-q) f^14(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R167",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.2",
+  "statement_as_written": "1 f_12(q) = +8 f^0(-q) f^12(q^2) (as printed: coefficients [8])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R167",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [8]): False. The exact identity is 1 f_12(q) = 16 f^0(-q) f^12(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R168",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.3",
+  "statement_as_written": "61 f_14(q) = +728 f^4(-q) f^10(q^2) (as printed: coefficients [728])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R168",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [728]): False. The exact identity is 61 f_14(q) = 1456 f^4(-q) f^10(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R169",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.3",
+  "statement_as_written": "17 f_16(q) = +256 f^8(-q) f^8(q^2) (as printed: coefficients [256])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R169",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [256]): False. The exact identity is 17 f_16(q) = 512 f^8(-q) f^8(q^2): True; exact/printed coefficient ratios ['2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R170",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.4",
+  "statement_as_written": "1385 f_18(q) = +24416 f^12(-q) f^6(q^2) -286 f^-12(-q) f^30(q^2) (as printed: coefficients [24416, -286])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R170",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [24416, -286]): False. The exact identity is 1385 f_18(q) = 48832 f^12(-q) f^6(q^2) + -512 f^-12(-q) f^30(q^2): True; exact/printed coefficient ratios ['2', '256/143'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R171",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.5",
+  "statement_as_written": "31 f_20(q) = +616 f^16(-q) f^4(q^2) -128 f^-8(-q) f^28(q^2) (as printed: coefficients [616, -128])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R171",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [616, -128]): False. The exact identity is 31 f_20(q) = 1232 f^16(-q) f^4(q^2) + -256 f^-8(-q) f^28(q^2): True; exact/printed coefficient ratios ['2', '2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R172",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.6",
+  "statement_as_written": "50521 f_22(q) = +1103272 f^20(-q) f^2(q^2) -821888 f^-4(-q) f^26(q^2) (as printed: coefficients [1103272, -821888])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R172",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [1103272, -821888]): False. The exact identity is 50521 f_22(q) = 2218832 f^20(-q) f^2(q^2) + -1889536 f^-4(-q) f^26(q^2): True; exact/printed coefficient ratios ['277354/137909', '14762/6421'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R173",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, Table VI.7",
+  "statement_as_written": "691 f_24(q) = +16576 f^24(-q) f^0(q^2) -32768 f^0(-q) f^24(q^2) (as printed: coefficients [16576, -32768])",
+  "transcription_note": "Shape confirmed exactly. Every legible coefficient of the printed table is exactly 1/2 of the coefficient required by the definition (145) of f_2s(q) = sum e_2s(n)q^n; the eta products themselves are confirmed. Item 4's '286' reads as 256 (OCR 8/5); item 6's coefficients (1103272, 821888) do not match 1/2 of the exact values (1109416, 944768) and may be garbled.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact q-series to q^59 with Ramanujan's f(-q) (q-power taken sign-free)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R173",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "q^0..q^59",
+   "detail": "as printed (OCR coefficients [16576, -32768]): False. The exact identity is 691 f_24(q) = 33152 f^24(-q) f^0(q^2) + -65536 f^0(-q) f^24(q^2): True; exact/printed coefficient ratios ['2', '2'] (2 = a uniform factor 2 against the definition (145) of f_2s)"
+  }
+ },
+ {
+  "id": "P18-R174",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159",
+  "where": "section 25, (148)",
+  "statement_as_written": "it follows from the last formula of Table VI that (691/?) e_24(n) = 259(-1)^(n-1) tau(n) - 512 tau(n/2), tau(x) = 0 if x is not an integer",
+  "transcription_note": "Left constant illegible; the exact identity has 691/128 (with the halved Table VI it would read 691/64, which is false).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact with the constant 691/128",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R174",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 200",
+   "detail": "(148)/(163) (691/128) e_24(n) = 259(-1)^(n-1) tau(n) - 512 tau(n/2) exactly: True; with 691/64 (the normalisation of the OCR'd Table VI) it fails: True"
+  }
+ },
+ {
+  "id": "P18-R175",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "159-160",
+  "where": "section 25",
+  "statement_as_written": "results equivalent to 1-4 of Table VI given by Glaisher; his functions are coefficients of eta products; e_10, e_12, e_16 can be defined by complex divisors; very likely tau(n) is also capable of such a definition",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "qualitative; the 'complex divisor' (CM) description has no exact finite test for tau",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R175",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "no exact formulation of 'definition by complex divisors' for tau"
+  }
+ },
+ {
+  "id": "P18-R176",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "160",
+  "where": "section 26, (149)-(151)",
+  "statement_as_written": "f_2s(q) expressed as sum phi^a(q) ... with a + b + c = [s/?]; e_2s(n) = O(n^(...)) for all positive integral s",
+  "transcription_note": "Exponents illegible.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R176",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 5..9, n < 80",
+   "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R177",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "160",
+  "where": "section 27, (152)",
+  "statement_as_written": "for s >= 9 a slightly more precise result e_2s(n) = O(n^(...)), using phi^6(q) = sum O(nu^2) q^nu",
+  "transcription_note": "Exponent illegible.",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R177",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 5..9, n < 80",
+   "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R178",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "161",
+  "where": "section 27, (153)",
+  "statement_as_written": "the argument of sections 14-15 gives e_2s(n) != o(n^((s-1)/2))",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R178",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 5..9, n < 80",
+   "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R179",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "161",
+  "where": "section 28, (154)",
+  "statement_as_written": "there is reason to suppose e_2s(n) = O(n^((s-1)/2+eps)), e_2s(n) != o(n^((s-1)/2)) if s >= 5",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "partial",
+  "exact_core": "exact ratios",
+  "reason_if_not_full": "an O-, o- or Omega-statement about growth; no finite computation proves it",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R179",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "s = 5..9, n < 80",
+   "detail": "(141)-(144),(151)-(154): e_2s(n) of exact order n^((s-1)/2) (times divisor-type factors): [(10, 'max e^2/n^(s-1) halves 4786425856/46854025, 49575694336/346146025'), (12, 'max e^2/n^(s-1) halves 4311760896/6436343, 75964179456/115856201'), (14, 'max e^2/n^(s-1) halves 370403697664/594823321, in [2^9, 2^10)'), (16, 'max e^2/n^(s-1) halves in [2^10, 2^11), in [2^11, 2^12)'), (18, 'max e^2/n^(s-1) halves in [2^11, 2^12), in [2^10, 2^11)')] (not finitely provable)"
+  }
+ },
+ {
+  "id": "P18-R180",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "161",
+  "where": "section 28, (155)-(156)",
+  "statement_as_written": "sum e_10(n)/n^s = e_10(1) (1/(1+2^(2-s))) Pi_1 Pi_2, Pi_1 = prod_{p=3 mod 4} 1/(1-p^(4-2s)), Pi_2 = prod_{p=1 mod 4} 1/(1-2c_p p^-s + p^(4-2s)), c_p = u^2-(4v)^2, u^2+(4v)^2 = p^2; equivalently e_10(n)/(n^2 e_10(1)) = (-1)^a2 prod sin 4(1+a_p)theta_p/sin 4theta_p, tan theta_p = v/u",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "conjecture",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact prime-power values for e_10/e_10(1), n < 600",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R180",
+   "sequence": "P18-e10_norm"
+  },
+  "moduli_in_statement": [
+   4
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 600",
+   "detail": "(155)-(156) e_10(n)/e_10(1): Euler factor 1/(1+2^(2-s)) at 2, 1/(1-p^(4-2s)) for p = 3 (mod 4), 1/(1 - 2c_p p^-s + p^(4-2s)) for p = 1 (mod 4) with c_p = u^2 - (4v)^2, u^2 + (4v)^2 = p^2; closed form with sin 4(1+a)theta_p / sin 4theta_p (tan theta_p = v/u, u^2+v^2 = p); bad []"
+  }
+ },
+ {
+  "id": "P18-R181",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "161",
+  "where": "section 28, (157)-(158)",
+  "statement_as_written": "|e_10(n)| <= e_10(1) n^2 d(n) for all n and |e_10(n)| >= e_10(1) n^2 for an infinity of n",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "exact bound; explicit infinite family 9^k",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R181",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 600",
+   "detail": "(157) |e_10(n)| <= e_10(1) n^2 d(n): True; (158) |e_10(n)| >= e_10(1) n^2 infinitely often (n = 9^k): True"
+  }
+ },
+ {
+  "id": "P18-R182",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "162",
+  "where": "section 28, (159)-(160)",
+  "statement_as_written": "sum e_12(n)/n^s = e_12(1) prod_{p odd} 1/(1 - 2c_p p^-s + p^(5-2s)), c_p <= p^(5/2); |e_12(n)| <= e_12(1) n^(5/2) d(n), and > ... infinitely often",
+  "transcription_note": "OCR garbled; reconstructed from the surrounding text and the paper's own derivation; confirmed by the exact check.",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "exact Hecke relations, c_p^2 <= p^5, and the bound (squares)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R182",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 600",
+   "detail": "(159) e_12(n)/e_12(1) = coefficient of f^12(q^2): Euler product prod_{p odd} 1/(1 - 2c_p p^-s + p^(5-2s)), c_p^2 <= p^5: True True; (160) |e_12(n)| <= e_12(1) n^(5/2) d(n): True; e_12(even) = 0: True"
+  }
+ },
+ {
+  "id": "P18-R183",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "162",
+  "where": "section 28, (161)-(162)",
+  "statement_as_written": "sum e_16(n)/n^s = e_16(1) ((1+2^(4-s))/(1+2^(3-s))) prod_{p odd} 1/(1 - 2c_p p^-s + p^(7-2s)), c_p <= p^(7/2); |e_16(n)| <= e_16(1) n^(7/2) d(n)",
+  "transcription_note": "The factor at 2 is partly illegible ('1 + 2*-''); the exact values e_16(2^k)/e_16(1) = 8, -64, 512, ... = -(-8)^k give (1+2^(4-s))/(1+2^(3-s)).",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "exact",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R183",
+   "sequence": "P18-e16_norm"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 600",
+   "detail": "(161) e_16(n)/e_16(1): factor (1+2^(4-s))/(1+2^(3-s)) at 2 (a(2^k) = -(-8)^k): True; prod_{p odd} 1/(1 - 2c_p p^-s + p^(7-2s)), c_p^2 <= p^7: True True; (162) |e_16(n)| <= e_16(1) n^(7/2) d(n): True"
+  }
+ },
+ {
+  "id": "P18-R184",
+  "paper": "P18",
+  "paper_title": "On certain arithmetical functions",
+  "joint_with_hardy": false,
+  "page_1927": "162",
+  "where": "section 28, (163)-(164)",
+  "statement_as_written": "2s = 24: (691/?) e_24(n) = (-1)^(n-1) 259 tau(n) - 512 tau(n/2); reasons for |tau(n)| <= n^(11/2) d(n) and |tau(n)| > n^(11/2) infinitely often",
+  "transcription_note": "",
+  "kind": "conjecture",
+  "his_status": "conjectured",
+  "integer_convertible": "full",
+  "exact_core": "as (148) and (105)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P18.py",
+   "check": "P18-R184",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 200",
+   "detail": "(148)/(163) (691/128) e_24(n) = 259(-1)^(n-1) tau(n) - 512 tau(n/2) exactly: True; with 691/64 (the normalisation of the OCR'd Table VI) it fails: True"
+  }
+ }
+]

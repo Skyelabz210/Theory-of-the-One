@@ -1,0 +1,529 @@
+[
+ {
+  "id": "P07-R01",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 1, eq (1)",
+  "statement_as_written": "Let phi(x) = int_0^x (tan^{-1} t / t) dt.",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "definition only; its exact content is the coefficient list in (3)",
+  "reason_if_not_full": "a definition, not a result",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "a definition, not a result"
+  }
+ },
+ {
+  "id": "P07-R02",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 1, eq (2)",
+  "statement_as_written": "phi(x) + phi(-x) = 0.",
+  "transcription_note": "OCR '*(\u00ab) + *(-\u00ab)- 0' read as phi(x)+phi(-x)=0.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "the Maclaurin series of int_0^x arctan(t)/t dt has only odd powers (exact Fractions)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "power series of phi to x^79",
+   "detail": "every even-power coefficient of phi is 0, so phi(x)+phi(-x)=0"
+  }
+ },
+ {
+  "id": "P07-R03",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 1, eq (3)",
+  "statement_as_written": "phi(x) = x/1^2 - x^3/3^2 + x^5/5^2 - ..., provided |x| <= 1.",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "termwise integration of the arctan series compared coefficient by coefficient with sum (-1)^k x^(2k+1)/(2k+1)^2",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R03",
+   "sequence": "P07-R03"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients x^0..x^199",
+   "detail": "int_0^x (sum (-1)^k t^(2k)/(2k+1)) dt == sum (-1)^k x^(2k+1)/(2k+1)^2 exactly"
+  }
+ },
+ {
+  "id": "P07-R04",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 1, eq (4)",
+  "statement_as_written": "phi(x) - phi(1/x) = (1/2) pi log x, provided the real part of x is positive.",
+  "transcription_note": "OCR of this page is badly garbled; the display after 'Changing t into 1/t in (1), we obtain' is lost; reconstructed as the standard inversion formula, which is what the derivative argument he describes gives.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "d/dx of both sides: (arctan x + arctan 1/x)/x = (pi/2)/x; for rational x = p/q the exact core arctan(p/q)+arctan(q/p) = pi/2 is the Gaussian-integer identity (q+ip)(p+iq) = i(p^2+q^2)",
+  "reason_if_not_full": "the value pi/2 and the logarithm are transcendental; only the argument identity behind the derivative is exact",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "1521 rational points p/q, 1<=p,q<40",
+   "detail": "(q+ip)(p+iq) = i(p^2+q^2): args of x and 1/x sum to pi/2 exactly (derivative of (4))"
+  }
+ },
+ {
+  "id": "P07-R05",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 2, eq (5)",
+  "statement_as_written": "If 0 < x < pi/2, then sin 2x/1^2 + sin 6x/3^2 + sin 10x/5^2 + ... = phi(tan x) - x log(tan x).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "derivative of both sides: LHS' = 2 sum cos((4k+2)x)/(2k+1) = Re 2 artanh(e^{2ix}) with (1+e^{2ix})/(1-e^{2ix}) = i cot x (exact in Q(i) at rational points of the unit circle); RHS' = -log tan x after the exact cancellation 2/sin2x = 1/(sin x cos x)",
+  "reason_if_not_full": "Fourier series identity in a real variable; the exact parts are the algebraic identities behind the derivative",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "78 rational points on the unit circle",
+   "detail": "(1+e^{2ix})/(1-e^{2ix}) = i cot x exactly (so the derivative of the LHS is -log tan x) and the x-terms of d/dx RHS cancel; the Fourier step itself is analytic"
+  }
+ },
+ {
+  "id": "P07-R06",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 2, eq (6)",
+  "statement_as_written": "Putting x = pi/8 and pi/12 in (5): 1/1^2 + 1/3^2 - 1/5^2 - 1/7^2 + ... = sqrt2 phi(sqrt2 - 1) + (pi/(4 sqrt2)) log(1 + sqrt2); and the x = pi/12 case (weights 1/2, 1, 1/2, -1/2, -1, -1/2 on 1, 3, 5, 7, 9, 11, ...).",
+  "transcription_note": "OCR of this page is badly garbled; first display read as the x = pi/8 case; the pi/12 display is only partly legible and is the input to (7).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "sin((2k+1)pi/4) = chi_{-8}(2k+1)/sqrt2 and sin((2k+1)pi/6) = chi_{-4}(n)/2 (3 not dividing n), chi_{-4}(n/3) (3 | n), proved exactly in Q(zeta_8), Q(zeta_12); the pi/8 identity certified with exact rational enclosures to ~1e-30",
+  "reason_if_not_full": "values of transcendental functions at algebraic points; certified enclosure, not an exact equality proof",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R06",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   8,
+   12
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 145 (exact sines in Q(zeta_8), Q(zeta_12)); certified ~1e-30 value",
+   "detail": "1+1/3^2-1/5^2-1/7^2+... in [1.0647341710435033703928274, 1.0647341710435033703928274], sqrt2 phi(sqrt2-1)+(pi/(4 sqrt2))log(1+sqrt2) in [1.0647341710435033703928274, 1.0647341710435033703928274]"
+  }
+ },
+ {
+  "id": "P07-R07",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 2, eq (7)",
+  "statement_as_written": "2 phi(1) = 3 phi(2 - sqrt3) + (1/4) pi log(2 + sqrt3).",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the x = pi/12 weights sum to exactly (2/3) L(2, chi_{-4}) = (2/3) phi(1) by the Euler-factor arithmetic (1/2)(1+1/9)+1/9 = 2/3; the full equality certified by exact enclosures (phi(1) by an Euler transform with tail bound 2^-N, phi(2-sqrt3) by its alternating series, pi by Machin, log by artanh series)",
+  "reason_if_not_full": "relation among transcendental constants: the rational multipliers 2, 3, 1/4 are certified, not symbolically proved",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R07",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   3,
+   4,
+   12
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact Dirichlet-character arithmetic; certified enclosures (~1e-30)",
+   "detail": "weights of x=pi/12 give exactly (2/3) phi(1); 2phi(1)-3phi(2-sqrt3)-(pi/4)log(2+sqrt3) in [-0.00000000000000000000000000000000, 0.00000000000000000000000000000000]"
+  }
+ },
+ {
+  "id": "P07-R08",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 2, eq (8)",
+  "statement_as_written": "If -pi < x < pi, 2 phi(tan x/2) = x + x^3/18 + 7x^5/1800 + ... (= int_0^x t/sin t dt).",
+  "transcription_note": "OCR of this page is badly garbled; '24 > (tan 1) = * + g ^ + \u00a775 ?' read as 2 phi(tan x/2) = x + x^3/18 + 7x^5/1800 + ...; the range is garbled (radius of convergence of the series is pi). Confirmed exactly to x^39.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "compose the exact series of tan(x/2) into phi's series and compare with the integral of the exact series of t/sin t",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R08",
+   "sequence": "P07-R08"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "coefficients x^0..x^39",
+   "detail": "2 phi(tan x/2) = x + x^3/18 + 7x^5/1800 + ...; first odd coefficients ['1', '1/18', '7/1800', '31/105840']"
+  }
+ },
+ {
+  "id": "P07-R09",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 2, eq (9)",
+  "statement_as_written": "If 0 < x < pi/2, sin x cos x/1^2 + sin 2x cos^2 x/2^2 + sin 3x cos^3 x/3^2 + ... = phi(tan x) + (1/2)pi log cos x - x log sin x.",
+  "transcription_note": "OCR of this page is badly garbled; the series is reconstructed from 'sin a; ^ ^ + sin2z ^ ^ sin 3* ^' as sum sin(kx) cos^k x / k^2; confirmed by differentiation (both derivatives equal (x - pi/2) tan x - log sin x) and value 0 at x -> 0.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact Q(i) identity 1 - e^{ix} cos x = -i sin x e^{ix} (which sums the differentiated series) and 2/sin 2x - cot x = tan x, at rational points of the unit circle",
+  "reason_if_not_full": "identity of real-analytic functions with log terms; only its algebraic heart is exact",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "78 rational points",
+   "detail": "1 - e^{ix}cos x = -i sin x e^{ix} and 2/sin2x - cot x = tan x exactly: the derivative of both sides of (9) is (x - pi/2) tan x - log sin x"
+  }
+ },
+ {
+  "id": "P07-R10",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40",
+  "where": "section 2, eq (10)",
+  "statement_as_written": "(cos x + sin x)/1^2 + (1/2)(cos^3 x + sin^3 x)/3^2 + (1.3/(2.4))(cos^5 x + sin^5 x)/5^2 + ... = phi(tan x) + (1/2) pi log(2 cos x).",
+  "transcription_note": "OCR of this page is badly garbled; reconstructed as S(cos x)+S(sin x) with S(y) = int_0^y arcsin t/t dt; confirmed by differentiation and by the value S(1) = (pi/2) log 2 at x = 0.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "derivative identity: tan x + cot x = 2/sin 2x exactly at rational points",
+  "reason_if_not_full": "the constant (pi/2) log 2 and the arcsin series are transcendental",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "78 rational points",
+   "detail": "x-terms: tan x + cot x = 2/sin 2x exactly; pi-terms agree identically; the value at x=0, int_0^1 arcsin t/t dt = (pi/2) log 2, is not certified here"
+  }
+ },
+ {
+  "id": "P07-R11",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "40-41",
+  "where": "section 2, eq (11)",
+  "statement_as_written": "If -pi/2 < x < pi/2 and |(1-a) sin x| < 1, |(1 - 1/a) cos x| < 1, then sum_k [{(1-a) sin x}^k sin k(pi/2 - x) + {(1-1/a) cos x}^k sin kx]/k^2 = phi(tan x) - phi(a tan x) + x log a.",
+  "transcription_note": "OCR of this page is badly garbled; the left side is lost in the OCR; reconstructed from the two convergence conditions and confirmed exactly as a power series in a-1.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "at rational points (cos x, sin x) on the unit circle both sides are power series in eps = a - 1 with rational coefficients: LHS from exact Gaussian powers (cos x + i sin x)^k; RHS from D(0)=0, D'(a) = -arctan(eps sc/(1+eps s^2))/a; compared exactly to eps^13",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R11",
+   "sequence": "P07-R11"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "15 rational points x, power series in eps=a-1 to eps^13",
+   "detail": "sum [((1-a)sin x)^k sin k(pi/2-x) + ((1-1/a)cos x)^k sin kx]/k^2 == phi(tan x)-phi(a tan x)+x log a coefficientwise"
+  }
+ },
+ {
+  "id": "P07-R12",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "41",
+  "where": "section 3, eq (12)",
+  "statement_as_written": "If -1 < R(x) < 1, log(1 - x^2/1^2) - 3 log(1 - x^2/3^2) + 5 log(1 - x^2/5^2) - ... = (4/pi){phi(1) - phi(tan pi(1-x)/4)} + log tan pi(1-x)/4.",
+  "transcription_note": "OCR of this page is badly garbled; first term read as 1.log(1-x^2/1^2); coefficients (-1)^k(2k+1). Confirmed exactly as a power series in x.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "with y = pi x/4 both sides become (1/pi) times rational power series: LHS coefficients -beta(2m-1)/m with beta(2m-1) = |E_{2m-2}| pi^{2m-1}/(4^m (2m-2)!), RHS = -(8/pi) int_0^{tan y} arctan(t)/(1-t^2) dt; compared exactly to x^39",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R12",
+   "sequence": "P07-R12"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "power series in x to x^39 (pi kept as an indeterminate)",
+   "detail": "LHS coefficient of x^{2m} is -beta(2m-1)/m; after y = pi x/4 both sides are (1/pi)*(rational series) and agree exactly"
+  }
+ },
+ {
+  "id": "P07-R13",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "41",
+  "where": "section 3, eq (13)",
+  "statement_as_written": "Putting x = 2/3 in (12) and using (7): (1 - 2^2/3^2)(1 - 2^2/9^2)^{-3}(1 - 2^2/15^2)^5 ... = (2 - sqrt3)^{2/3} e^{a}, where a = (4/(3pi)) phi(1).",
+  "transcription_note": "OCR of this page is badly garbled; both sides lost; reconstructed by substituting x = 2/3 in (12) and (7); certified numerically.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "log of the product = -sum_m (4/9)^m beta(2m-1)/m with exact Euler-number beta values; certified enclosure equal to (4/(3pi))phi(1) + (2/3) log(2-sqrt3)",
+  "reason_if_not_full": "relation among transcendental constants; certified enclosure (~1e-30)",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures (~1e-30)",
+   "detail": "log prod (1-4/(9(2k+1)^2))^{(-1)^k(2k+1)} in [-0.4892240592421194322321849, -0.4892240592421194322321849] ; log[(2-sqrt3)^{2/3} e^{4phi(1)/(3pi)}] in [-0.4892240592421194322321849, -0.4892240592421194322321849]"
+  }
+ },
+ {
+  "id": "P07-R14",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "41",
+  "where": "section 3, eq (14)",
+  "statement_as_written": "Subtracting log(1-x) in (12) and letting x -> 1: (1 - 1/3^2)^{-3}(1 - 1/5^2)^5(1 - 1/7^2)^{-7} ... = (pi/8) e^{4 phi(1)/pi}.",
+  "transcription_note": "OCR of this page is badly garbled; right side reconstructed from the limit of (12) (log tan(pi(1-x)/4) - log(1-x) -> log(pi/4), extra log 2 from the first factor).",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "log of the product = -sum_m (beta(2m-1) - 1)/m (geometric convergence, exact Euler-number beta values); certified enclosure equal to log(pi/8) + 4 phi(1)/pi",
+  "reason_if_not_full": "relation among transcendental constants; certified enclosure",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R14",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures (~1e-30)",
+   "detail": "log prod_{k>=1} (1-1/(2k+1)^2)^{(-1)^k(2k+1)} in [0.2315319602928393664452688, 0.2315319602928393664452688] ; log(pi/8)+4phi(1)/pi in [0.2315319602928393664452688, 0.2315319602928393664452688]"
+  }
+ },
+ {
+  "id": "P07-R15",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "41",
+  "where": "section 3, eq (15)",
+  "statement_as_written": "If -1 < I(x) < 1, log(1 + x^2/1^2) - 3 log(1 + x^2/3^2) + 5 log(1 + x^2/5^2) - ... = (4/pi){phi(1) - phi(e^{pi x/2})} + 2x tan^{-1} e^{pi x/2}.",
+  "transcription_note": "OCR of this page is badly garbled; right side reconstructed ('=4 ft (1) ~ 0 - 2 * tan') and confirmed exactly as a power series.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "with y = pi x/2 both sides are (1/pi) times rational series: sum E_{2m-2} y^{2m}/(m(2m-2)!) = 4(y A(y) - int_0^y A), A(y) = arctan(tanh(y/2)); exact to x^39",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R15",
+   "sequence": "P07-R15"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "power series in x to x^39 (pi kept as an indeterminate)",
+   "detail": "sum (-1)^k(2k+1)log(1+x^2/(2k+1)^2) == (4/pi){phi(1)-phi(e^{pi x/2})} + 2x arctan e^{pi x/2} coefficientwise"
+  }
+ },
+ {
+  "id": "P07-R16",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "41",
+  "where": "section 3, eq (16)",
+  "statement_as_written": "If (1/2) pi x = log(2 + sqrt3), then (1 + x^2/1^2)(1 + x^2/3^2)^{-3}(1 + x^2/5^2)^5 ... = e^{a}, a as in (13).",
+  "transcription_note": "OCR of this page is badly garbled; reconstructed from (15), (4) and (7); a = 4 phi(1)/(3 pi), the same constant as in (13), as he says.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "certified enclosure of -sum (-x^2)^m beta(2m-1)/m at x = (2/pi)log(2+sqrt3) against 4phi(1)/(3pi)",
+  "reason_if_not_full": "transcendental parameter value; certified enclosure",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R16",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures (~1e-30)",
+   "detail": "x=(2/pi)log(2+sqrt3): sum (-1)^k(2k+1)log(1+x^2/(2k+1)^2) in [0.3887478720410917068511792, 0.3887478720410917068511792] ; 4phi(1)/(3pi) in [0.3887478720410917068511792, 0.3887478720410917068511792]"
+  }
+ },
+ {
+  "id": "P07-R17",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "41",
+  "where": "section 3, eq (17)",
+  "statement_as_written": "If -1 < R(beta) < 1, -1 < I(alpha) < 1, then prod_k {(1 - beta^2/(2k+1)^2)/(1 + alpha^2/(2k+1)^2)}^{(-1)^k(2k+1)} = e^{-pi alpha beta/2}, provided cosh(pi alpha/2) = sec(pi beta/2).",
+  "transcription_note": "OCR of this page is badly garbled; the display is lost; reconstructed from (12), (15), (4): under the condition tan(pi(1-beta)/4) = e^{-pi alpha/2} and gd(pi alpha/2) = pi beta/2.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "follows from the two exact power-series identities (12), (15) plus the Gudermannian relation; certified at beta = 1/2, alpha = (2/pi) log(1+sqrt2)",
+  "reason_if_not_full": "the coupling cosh(pi alpha/2) = sec(pi beta/2) is transcendental; certified enclosure",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures at beta=1/2, alpha=(2/pi)log(1+sqrt2)",
+   "detail": "log of the quotient of products in [-0.4406867935097715126163046, -0.4406867935097715126163046] ; -pi*alpha*beta/2 in [-0.4406867935097715126163046, -0.4406867935097715126163046]"
+  }
+ },
+ {
+  "id": "P07-R18",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "42",
+  "where": "section 4, eqs (18)-(25)",
+  "statement_as_written": "(section 4 and the start of section 5, equations (18)-(25): not present in the OCR text)",
+  "transcription_note": "printed page 42 is missing from the OCR; nothing of his statements there can be read from the source file.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "source text missing from the OCR file; not catalogued from memory or from later writers",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no check (no exact-integer core)",
+   "detail": "source text missing from the OCR file; not catalogued from memory or from later writers"
+  }
+ },
+ {
+  "id": "P07-R19",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "43",
+  "where": "section 5, eq (26)",
+  "statement_as_written": "Remembering pi/(4 cosh(pi x/2)) = 1/(1^2+x^2) - 3/(3^2+x^2) + 5/(5^2+x^2) - ...: if alpha, beta real and alpha beta = pi^2, then phi(1) + 2phi(e^{-alpha}) + 2phi(e^{-2alpha}) + 2phi(e^{-3alpha}) + ... = (pi/48)(2alpha + 3beta) - (pi/(4beta)){1/(1^2 cosh beta) + 1/(2^2 cosh 2beta) + ...}.",
+  "transcription_note": "OCR of this page is badly garbled; the right side is reconstructed by carrying out his partial-fraction step (cosh expansion -> coth series) exactly; the constants alpha pi/24 + beta pi/16 come from sum(-1)^k/(2k+1) = pi/4, sum (-1)^k/(2k+1)^3 = pi^3/32, zeta(2) = pi^2/6.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact rational multipliers 1/4, 1/32, 1/6 -> 1/24, 1/16; certified independent enclosures of beta(3), eta(2); (26) certified at (alpha, beta) = (2pi, pi/2)",
+  "reason_if_not_full": "transformation formula of a transcendental function; rational multipliers exact, identity certified numerically",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R19",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact rational multipliers; certified beta(3), eta(2); (26) certified at (alpha,beta)=(2pi,pi/2)",
+   "detail": "LHS-RHS of (26) at (2pi, pi/2) in [-0.0000000000000000000000000001, 0.0000000000000000000000000002]"
+  }
+ },
+ {
+  "id": "P07-R20",
+  "paper": "P07",
+  "paper_title": "On the integral int_0^x tan^{-1} t / t dt (J. Indian Math. Soc. 7, 1915, 93-96)",
+  "joint_with_hardy": false,
+  "page_1927": "43",
+  "where": "section 5, eq (27)",
+  "statement_as_written": "Putting alpha = beta = pi in (26): phi(1) = 5pi^2/48 - 2phi(e^{-pi}) - 2phi(e^{-2pi}) - ... - (1/2){1/(1^2(e^pi + e^{-pi})) + 1/(2^2(e^{2pi}+e^{-2pi})) + ...} = .9159655942, approximately.",
+  "transcription_note": "OCR prints '.9139655942'; the second digit 3 is a misread of 5 (phi(1) = 0.91596559417...).",
+  "kind": "table",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "certified enclosure of phi(1) (Euler transform, error < 2^-140) confirms the 10-decimal value .9159655942; (27) itself certified to ~1e-27",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P07.py",
+   "check": "P07-R20",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosure of phi(1) (Euler transform, ~1e-40) and of (27)",
+   "detail": "phi(1) in [0.9159655941772190150546035, 0.9159655941772190150546035]; printed .9159655942 = phi(1) to 10 decimals (OCR reads .9139655942: digit 3 is an OCR misread of 5) ; 5pi^2/48 - 2 sum phi(e^{-n pi}) - (1/2) sum 1/(n^2(e^{n pi}+e^{-n pi})) - phi(1) in [-0.0000000000000000000000000002, 0.0000000000000000000000000004]"
+  }
+ }
+]

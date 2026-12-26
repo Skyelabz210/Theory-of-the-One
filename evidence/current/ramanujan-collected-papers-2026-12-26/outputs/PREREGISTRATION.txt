@@ -1,0 +1,22 @@
+
+PREREGISTERED SIGNATURES (written before the run; Claude's harness design, built from Theory-of-the-One parts)
+Configuration: primary S6 = (2,3,5,7,11,13), M = 30030, unbroken. Sisters, all composite and phase-locked to lanes 2 and 11
+ (gcd with M contains 2*11): 1650=2*3*5^2*11, 1078=2*7^2*11, 242=2*11^2, 4862=2*11*13*17, 15202=2*11*691,
+ 9614=2*11*19*23, 792=2^3*3^2*11, 2750=2*5^3*11, 7546=2*7^3*11, 2662=2*11^3. The contract adds 30031 and 30029.
+Targets read by transduction: 2,3,5,7,11,13,4,8,9,24,25,49,121,125,343,1331,17,19,23,437,691,30030.
+SIG-L  progression congruence: a(L*n+c) = 0 (mod b) for every term in range, >= 20 terms, at least half of them nonzero
+       integers; b in {2,3,5,7,11,13,4,8,9,25,49,121,125,343,17,19,23,691}; L in {2..13,16,17,19,23,24,25,49,121}.
+       Dropped: b divides every a(n), n>=1 (global); a coarser L' | L with the same class already matched.
+       Control: the same scan on a fixed integer shuffle of the values; a hit present in the shuffle is an artifact.
+SIG-P  index period: smallest L <= N/3 (three full periods, from n=1) with a(n+L) = a(n) (mod b), b a primary lane;
+       tagged primary-readable when L | 30030, sister-needed otherwise.
+SIG-S  lane separability: exact values periodic with L | 30030, L with >= 2 lane primes, and a(n) a product (or sum)
+       of one function per lane of the index's primary address. Tested by lane-swap on every pair of indices.
+SIG-11 lane isolation: per lane p, category of p | a(n) over n>=1 in range: always / never / mixed. A lane is isolated
+       when the other five share one category and it has another. Reported for every lane; 11 flagged.
+SIG-STAR adjacency: count of n with |a(n)| > 1 and a(n) = +-1 (mod 30030), read from the shell reading. Flagged when
+       >= 3 hits and >= 10 x the 2/30030 rate.
+Kill criteria: any oracle disagreement of a CRAM reading = harness wrong (stop). Any SIG-L hit also present in the
+shuffle control is not reported as structure.
+
+sha256=e301a669b012683949aab2de32d860a8aeca65f08b65154fb441e902bea26410

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "P03-R01",
+  "holds": true,
+  "tested": "30 random systems (n = 1..6, integer y's, rational x's)",
+  "detail": "B(theta) = prod(1 - theta y_i) recovered from the 2n equations and x_i recovered by partial fractions; failures 0"
+ },
+ {
+  "id": "P03-R02",
+  "holds": true,
+  "tested": "all 10 equations verified exactly in Q(sqrt5)",
+  "detail": {
+   "expansion": "(2 + theta + 3 theta^2 + 2 theta^3 + theta^4)/(1 - theta - 5 theta^2 + theta^3 + 3 theta^4 - theta^5)",
+   "A,B as found": true,
+   "y values (p,q,r,s,t)": [
+    "-1 + 0 sqrt5",
+    "3/2 + 1/2 sqrt5",
+    "3/2 + -1/2 sqrt5",
+    "-1/2 + 1/2 sqrt5",
+    "-1/2 + -1/2 sqrt5"
+   ],
+   "x values (x,y,z,u,v)": [
+    "-3/5 + 0 sqrt5",
+    "9/5 + 1/10 sqrt5",
+    "9/5 + -1/10 sqrt5",
+    "-1/2 + -4/5 sqrt5",
+    "-1/2 + 4/5 sqrt5"
+   ],
+   "every equation holds": true
+  }
+ },
+ {
+  "id": "P03-R03",
+  "holds": true,
+  "tested": "k = 0..29",
+  "detail": "the moments of the solved system obey the linear recurrence read off B(theta) (integer sequence exposed)"
+ }
+]

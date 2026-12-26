@@ -1,0 +1,1250 @@
+[
+ {
+  "id": "P35-R01",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "262",
+  "where": "section 1.2",
+  "statement_as_written": "f(n) = number of different prime factors, F(n) = total number of prime factors; f(2^3 3^2 5) = 3, F(2^3 3^2 5) = 6",
+  "transcription_note": "exponents read from '/(2 3 3 2 5)'",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact f and F of 360",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r01",
+   "sequence": "P35-R01_f, P35-R01_F"
+  },
+  "moduli_in_statement": [
+   2,
+   3,
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "f(2^3 3^2 5) = 3, F(2^3 3^2 5) = 6 exactly",
+   "detail": {
+    "n": 360
+   }
+  }
+ },
+ {
+  "id": "P35-R02",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "262",
+  "where": "section 1.2 (1)",
+  "statement_as_written": "the minimum order is trivial: f(n) = F(n) = 1 when n is a prime",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "every prime <= 10^6",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "f(p) = F(p) = 1 for every prime p <= 10^6",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P35-R03",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "262",
+  "where": "section 1.2 (2)",
+  "statement_as_written": "maximum order of F(n): F(n) = log n/log 2 whenever n is of the form 2^m, and there is no phi(n) of slower increase",
+  "transcription_note": "display lost; read from the text",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "2^F(n) <= n with equality exactly at powers of 2, n <= 10^6",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r03",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "F(n) <= log n/log 2, i.e. 2^F(n) <= n, equality exactly for n = 2^m, n <= 10^6",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P35-R04",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "263",
+  "where": "section 1.2 (2)",
+  "statement_as_written": "taking n the product of the first k primes: (1 - e) log n/loglog n < f(n) < (1 + e) log n/loglog n (for all large n, resp. infinitely many n); the maximum order of f(n) is log n/loglog n",
+  "transcription_note": "inequality displays lost",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact: the least n with f(n) = k is 2.3...p_k (k <= 7); f loglog n/log n at primorials bracketed",
+  "reason_if_not_full": "asymptotic",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r04",
+   "sequence": "P35-R04"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact part: the least n with f(n) = k is 2.3.5...p_k (k <= 7, n <= 10^6); the order log n/loglog n is asymptotic (data: normalised f at primorials)",
+   "detail": {
+    "least n with f(n)=k": {
+     "0": 1,
+     "1": 2,
+     "2": 6,
+     "3": 30,
+     "4": 210,
+     "5": 2310,
+     "6": 30030,
+     "7": 510510
+    },
+    "primorial data": [
+     {
+      "n = p_k#": 30,
+      "f(n) loglog n / log n in": "1079/1000..1080/1000"
+     },
+     {
+      "n = p_k#": 210,
+      "f(n) loglog n / log n in": "1254/1000..1255/1000"
+     },
+     {
+      "n = p_k#": 2310,
+      "f(n) loglog n / log n in": "1321/1000..1322/1000"
+     },
+     {
+      "n = p_k#": 30030,
+      "f(n) loglog n / log n in": "1357/1000..1358/1000"
+     },
+     {
+      "n = p_k#": 510510,
+      "f(n) loglog n / log n in": "1371/1000..1372/1000"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "P35-R05",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "263",
+  "where": "section 1.2",
+  "statement_as_written": "the minimum order of d(n) is 2, while the maximum order lies between 2^((1 - e) log n/loglog n) and 2^((1 + e) log n/loglog n)",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "d(p) = 2; the maximum order is P15 (P15-R04, R13)",
+  "reason_if_not_full": "asymptotic",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "minimum order of d(n) is 2: d(p) = 2 (first 5000 primes); the maximum order is P15 (see P15-R04, R13)",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P35-R06",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "263",
+  "where": "section 1.2 (3), eqs (1.21),(1.22)",
+  "statement_as_written": "d(1) + d(2) + ... + d(n) ~ n log n; = n log n + (2 gamma - 1) n + O(n^(1/3) log n), one of the deepest results",
+  "transcription_note": "error exponent garbled ('0 (n* log n)'); read as Voronoi's n^(1/3) log n",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "exact D(n) and the hyperbola identity; D(10^6)/(10^6 log 10^6) bracketed",
+  "reason_if_not_full": "gamma, log transcendental",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r06",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact D(n) = sum d(k) against the hyperbola identity (n <= 2000 and every 997th n <= 10^5); data: D(10^6)/(10^6 log 10^6) bracketed",
+   "detail": {
+    "bad": [],
+    "D(10^6)": 13970034,
+    "ratio in": "10111/10^4..10112/10^4"
+   }
+  }
+ },
+ {
+  "id": "P35-R07",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "263",
+  "where": "section 1.2 (3), eqs (1.23),(1.24)",
+  "statement_as_written": "f(1) + ... + f(n) = n log log n + A n + O(n/log n); F(1) + ... + F(n) = n log log n + B n + O(n/log n), A and B constants",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact identities sum f(k) = sum_p [n/p], sum F(k) = sum_{p^a} [n/p^a]; finite values (sum - n loglog n)/n bracketed at 10^6",
+  "reason_if_not_full": "the constants and O-terms are asymptotic",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r07",
+   "sequence": "P35-R07_sum_f, P35-R07_sum_F"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact identities sum_{k<=n} f(k) = sum_{p<=n}[n/p], sum F(k) = sum_{p^a<=n}[n/p^a] for n <= 3000 and n = 10^4, 10^5, 10^6; data: (sum - n loglog n)/n at 10^6 (finite values of the constants A, B)",
+   "detail": {
+    "bad": [],
+    "(sum f - n loglog n)/n at 10^6": "2279/10^4..2280/10^4",
+    "(sum F - n loglog n)/n at 10^6": "10008/10^4..10009/10^4"
+   }
+  }
+ },
+ {
+  "id": "P35-R08",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "264",
+  "where": "section 1.2 (4), eqs (1.25)-(1.27)",
+  "statement_as_written": "N(x) ~ x: almost all numbers possess P; normal order: (1 - e) phi(n) < g(n) < (1 + e) phi(n) for almost all n; the same for a special class with Q(x)",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "definitions; nothing to check",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P35-R09",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "264",
+  "where": "section 1.2",
+  "statement_as_written": "thus, to take a trivial example, almost all numbers are composite",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "exact counts of composite n <= 10^k",
+  "reason_if_not_full": "a limit ('almost all' / normal order) statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data: fraction of composite n <= x (x = 10^2..10^6); the prime fraction decreases along these x",
+   "detail": {
+    "10^2": "74/100",
+    "10^3": "831/1000",
+    "10^4": "8770/10000",
+    "10^5": "90407/100000",
+    "10^6": "921501/1000000"
+   }
+  }
+ },
+ {
+  "id": "P35-R10",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "264",
+  "where": "section 2.1, eq (2.11)",
+  "statement_as_written": "the number Q(x) of quadratfrei numbers not exceeding x satisfies Q(x) ~ 6x/pi^2",
+  "transcription_note": "display lost; the classical relation",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "exact Q(x) = sum mu(d)[x/d^2]; Q(10^6) against a certified bracket of 6/pi^2",
+  "reason_if_not_full": "pi transcendental; asymptotic",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r10",
+   "sequence": "P35-R10"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact Q(x) = sum_{d <= sqrt x} mu(d) [x/d^2] for x <= 5000 and x = 10^5, 5*10^5, 10^6; data: Q(10^6) and the bracket of 6/pi^2",
+   "detail": {
+    "bad": [],
+    "Q(10^6)": 607926,
+    "6/pi^2 in": "607927/10^6..607928/10^6"
+   }
+  }
+ },
+ {
+  "id": "P35-R11",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "264",
+  "where": "section 2.1",
+  "statement_as_written": "pi_1(x) = pi(x), and sum pi_nu(x) = Q(x)",
+  "transcription_note": "",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact partition of the squarefree n <= x (n = 1 as nu = 0)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "sum_nu pi_nu(x) = Q(x) (pi_0 counting n = 1), x = 10..10^6",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P35-R12",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "265",
+  "where": "section 2.1, eq (2.12) (Landau)",
+  "statement_as_written": "pi_nu(x) ~ x (loglog x)^(nu-1) / ((nu-1)! log x) for every fixed nu",
+  "transcription_note": "display lost",
+  "kind": "asymptotic",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "exact squarefree pi_nu(10^6) and the normalised ratio",
+  "reason_if_not_full": "asymptotic for fixed nu",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r12",
+   "sequence": "P35-R12"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (asymptotic for fixed nu): squarefree pi_nu(10^6) and its normalised ratio",
+   "detail": {
+    "pi_nu": {
+     "0": 1,
+     "1": 78498,
+     "2": 209867,
+     "3": 206964,
+     "4": 92966,
+     "5": 18387,
+     "6": 1235,
+     "7": 8
+    },
+    "ratio": {
+     "1": "1084/1000..1085/1000",
+     "2": "1104/1000..1105/1000",
+     "3": "829/1000..830/1000",
+     "4": "425/1000..426/1000",
+     "5": "128/1000..129/1000",
+     "6": "16/1000..17/1000"
+    }
+   }
+  }
+ },
+ {
+  "id": "P35-R13",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "265",
+  "where": "section 2.2, Lemma A, eq (2.21)",
+  "statement_as_written": "there are absolute constants C and K such that pi_{nu+1}(x) < K x (loglog x + C)^nu / (nu! log x) for nu = 0, 1, 2, ..., x >= 2; true if C >= B + H (2.223)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "with C = 2 the smallest K the data force over a 414-point sample up to 10^6 (exact integer bound)",
+  "reason_if_not_full": "existence of absolute constants: no finite range can refute it",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r13",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Lemma A with C = 2 (= B + H for B = H = 1, see R14): the data force K <= 2 (exact integer bound) over x in a sample of 414 values up to 10^6, all nu; finite data (absolute constants)",
+   "detail": {
+    "K upper bound": 2,
+    "attained at (x, nu+1)": [
+     113,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "P35-R14",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "265",
+  "where": "section 2.2, eqs (2.221),(2.222)",
+  "statement_as_written": "sum_{p<=x} 1/p < loglog x + B;  sum_{p<=x} log p / p < H log x  (B, H constants, elementary)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "B = 1, H = 1 certified at every prime x <= 10^4 (exact Fraction sums, log brackets)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r14",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified at every prime x <= 10^4 with B = 1, H = 1 (exact Fraction sums, log brackets)",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P35-R15",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "266",
+  "where": "section 2.2, eqs (2.25),(2.26)",
+  "statement_as_written": "1/log(x/p) < 1/log x + 2 log p/(log x)^2 since log p < (1/2) log x; hence sum_{p<=sqrt x} 1/(p log(x/p)) < (loglog x + B)/log x + H/log x < (loglog x + C)/log x",
+  "transcription_note": "(2.26) partly garbled",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "(2.25) as the polynomial identity (1+2t)(1-t) - 1 = t(1-2t); (2.26) with B = H = 1 certified on the sample",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r15",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(2.25) as the polynomial identity (1+2t)(1-t) - 1 = t(1-2t) and exact rational grid; (2.26) with B = H = 1 certified on 414 sample x",
+   "detail": {
+    "bad (2.26)": []
+   }
+  }
+ },
+ {
+  "id": "P35-R16",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "266",
+  "where": "footnote to section 2.3",
+  "statement_as_written": "it may be well to observe explicitly that loglog 2 + C is positive",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "for C = 2: log 2 > 100/729 > e^(-2), exact rationals",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r16",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "loglog 2 + C > 0 for C = B + H = 2: log 2 > 100/729 > e^(-2) (exact rational bounds)",
+   "detail": {
+    "log 2 >": "94436626227853931350"
+   }
+  }
+ },
+ {
+  "id": "P35-R17",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "266",
+  "where": "section 2.3, Theorem A, eq (2.31)",
+  "statement_as_written": "if phi tends steadily to infinity, loglog x - phi sqrt(loglog x) < f(n) < loglog x + phi sqrt(loglog x) for almost all quadratfrei numbers n less than x",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact counts of squarefree n <= x inside the window (phi = 1, 2, 3; x = 10^3..10^6)",
+  "reason_if_not_full": "a limit ('almost all' / normal order) statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (Theorem A is a limit statement): squarefree n <= x with |f(n) - loglog x| < phi sqrt(loglog x)",
+   "detail": [
+    {
+     "phi": 1,
+     "inside / total, x = 10^3..10^6": [
+      "591/608",
+      "5629/6083",
+      "59863/60794",
+      "509797/607926"
+     ]
+    },
+    {
+     "phi": 2,
+     "inside / total, x = 10^3..10^6": [
+      "608/608",
+      "6083/6083",
+      "60774/60794",
+      "606683/607926"
+     ]
+    },
+    {
+     "phi": 3,
+     "inside / total, x = 10^3..10^6": [
+      "608/608",
+      "6083/6083",
+      "60794/60794",
+      "607926/607926"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R18",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "267",
+  "where": "section 2.3, eqs (2.35)-(2.374)",
+  "statement_as_written": "(1 + d) log(1 + d) - d > (1 + d)(d - (1/2)d^2) - d = (1/2) d^2 (1 - d) = eta, say, positive",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "exact polynomial identity and log(1+d) > d - d^2/2 certified at d = k/100",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r18",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(1+d)(d - d^2/2) - d = (1/2) d^2 (1 - d) exactly; log(1+d) > d - d^2/2 certified for d = 1/100..99/100",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P35-R19",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "268",
+  "where": "section 2.4, eq (2.41)",
+  "statement_as_written": "we may neglect numbers less than sqrt x; so (1/2) log x <= log n <= log x, loglog x - log 2 <= loglog n <= loglog x",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "n^2 >= x for sqrt x <= n <= x (exact), x < 3000",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r19",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(2.41): for sqrt x <= n <= x, n^2 >= x, i.e. (1/2) log x <= log n <= log x (hence loglog x - log 2 <= loglog n <= loglog x by monotonicity), x < 3000",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P35-R20",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "268",
+  "where": "section 2.4, Theorem A'",
+  "statement_as_written": "almost all quadratfrei numbers have between loglog n - phi sqrt(loglog n) and loglog n + phi sqrt(loglog n) prime factors",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "see the window counts of P35-R17",
+  "reason_if_not_full": "a limit ('almost all' / normal order) statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(shared with P35-R17) finite data only (Theorem A is a limit statement): squarefree n <= x with |f(n) - loglog x| < phi sqrt(loglog x)",
+   "detail": [
+    {
+     "phi": 1,
+     "inside / total, x = 10^3..10^6": [
+      "591/608",
+      "5629/6083",
+      "59863/60794",
+      "509797/607926"
+     ]
+    },
+    {
+     "phi": 2,
+     "inside / total, x = 10^3..10^6": [
+      "608/608",
+      "6083/6083",
+      "60774/60794",
+      "606683/607926"
+     ]
+    },
+    {
+     "phi": 3,
+     "inside / total, x = 10^3..10^6": [
+      "608/608",
+      "6083/6083",
+      "60794/60794",
+      "607926/607926"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R21",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "268",
+  "where": "section 2.4, Theorem A''",
+  "statement_as_written": "the normal order of the number of prime factors of a quadratfrei number is loglog n",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "see P35-R17",
+  "reason_if_not_full": "a limit ('almost all' / normal order) statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r17",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(shared with P35-R17) finite data only (Theorem A is a limit statement): squarefree n <= x with |f(n) - loglog x| < phi sqrt(loglog x)",
+   "detail": [
+    {
+     "phi": 1,
+     "inside / total, x = 10^3..10^6": [
+      "591/608",
+      "5629/6083",
+      "59863/60794",
+      "509797/607926"
+     ]
+    },
+    {
+     "phi": 2,
+     "inside / total, x = 10^3..10^6": [
+      "608/608",
+      "6083/6083",
+      "60774/60794",
+      "606683/607926"
+     ]
+    },
+    {
+     "phi": 3,
+     "inside / total, x = 10^3..10^6": [
+      "608/608",
+      "6083/6083",
+      "60794/60794",
+      "607926/607926"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R22",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "269",
+  "where": "section 3.1",
+  "statement_as_written": "varpi_nu(x) >= pi_nu(x); varpi_1(x) = pi(x) + pi(x^(1/2)) + pi(x^(1/3)) + ...",
+  "transcription_note": "the second display is garbled; read as the count of prime powers",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "exact counts, x = 10..10^6",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r22",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "varpi_nu(x) >= pi_nu(x); varpi_1(x) = pi(x) + pi(x^(1/2)) + pi(x^(1/3)) + ... (prime powers), x = 10..10^6",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P35-R23",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "269",
+  "where": "section 3.1, Lemma B, eqs (3.11),(3.12)",
+  "statement_as_written": "there are absolute constants D and L such that varpi_{nu+1}(x) < L x (loglog x + D)^nu / (nu! log x), true if D > B + H + I",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "with D = 5 (>= B + H + I for B = H = 1, I < 2.922) the smallest L the data force over the sample",
+  "reason_if_not_full": "absolute constants",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r23",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "Lemma B with D = B + H + I rounded up to the integer 5 (I in [2921.., 2922..]); the data force L <= 2 over the sample (finite data; absolute constants)",
+   "detail": {
+    "L upper bound": 2,
+    "attained at": [
+     32,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "P35-R24",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "269",
+  "where": "section 3.1, eq (3.13)",
+  "statement_as_written": "I = sum (s + 1)(2^-s + 3^-s + 5^-s + ...), s = 2, 3, ...",
+  "transcription_note": "",
+  "kind": "definition",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "closed form sum_p (3p - 2)/(p(p-1)^2) and an exact bracket of I",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r24",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(3.13) I = sum_p (3p-2)/(p(p-1)^2) (closed form of the inner series, checked against partial sums with an exact tail bound); I bracketed using primes <= 20000 plus tail 3/(P-1)",
+   "detail": {
+    "I in": "29213/10^4..29216/10^4"
+   }
+  }
+ },
+ {
+  "id": "P35-R25",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "270",
+  "where": "section 3.1, eqs (3.16)-(3.18)",
+  "statement_as_written": "if p^(s+1) <= x, sum 1/(p^s log(x/p^s)) < (s+1)(2^-s + 3^-s + 5^-s + ...)/log x, s >= 2",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "log(x/p^s) >= log x/(s+1) as the integer power inequality x^s >= p^(s(s+1))",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r25",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(3.17): for p^(s+1) <= x, log(x/p^s) >= log x/(s+1) (exact power form x^s >= p^(s(s+1))), so the sum is below (s+1)(2^-s + 3^-s + ...)/log x; sample x, s = 2..7",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P35-R26",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "270",
+  "where": "section 3.2, Theorems B, B', B''",
+  "statement_as_written": "loglog x - phi sqrt(loglog x) < f(n) < loglog x + phi sqrt(loglog x) for almost all n less than x; almost all numbers have between loglog n - phi sqrt(loglog n) and loglog n + phi sqrt(loglog n) different prime factors; the normal order of f(n) is loglog n",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact window counts for all n <= x",
+  "reason_if_not_full": "a limit ('almost all' / normal order) statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r26",
+   "sequence": "P35-R26"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (Theorems B, B', B''): n <= x with |f(n) - loglog x| < phi sqrt(loglog x)",
+   "detail": [
+    {
+     "phi": 1,
+     "inside / total, x = 10^3..10^6": [
+      "976/1000",
+      "9072/10000",
+      "98158/100000",
+      "876480/1000000"
+     ]
+    },
+    {
+     "phi": 2,
+     "inside / total, x = 10^3..10^6": [
+      "1000/1000",
+      "10000/10000",
+      "99975/100000",
+      "997707/1000000"
+     ]
+    },
+    {
+     "phi": 3,
+     "inside / total, x = 10^3..10^6": [
+      "1000/1000",
+      "10000/10000",
+      "100000/100000",
+      "1000000/1000000"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R27",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "271",
+  "where": "section 4.1",
+  "statement_as_written": "no inequality of the same form as Lemmas A, B can be true for Pi_nu(x): take x = 2^k + 1, n = 2^k, F(n) = log(x - 1)/log 2",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "for K in {1, 10, 10^3, 10^6} and C in {1, 2, 5, 10}: an explicit nu with K x (loglog x + C)^(nu-1)/((nu-1)! log x) < 1 <= Pi_nu(2^nu + 1), certified",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r27",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "explicit refutation of the naive Lemma-A form for F(n), for each listed K, C (certified brackets)",
+   "detail": [
+    {
+     "K": 1,
+     "C": 1,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 15
+    },
+    {
+     "K": 1,
+     "C": 2,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 22
+    },
+    {
+     "K": 1,
+     "C": 5,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 41
+    },
+    {
+     "K": 1,
+     "C": 10,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 70
+    },
+    {
+     "K": 10,
+     "C": 1,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 19
+    },
+    {
+     "K": 10,
+     "C": 2,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 25
+    },
+    {
+     "K": 10,
+     "C": 5,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 44
+    },
+    {
+     "K": 10,
+     "C": 10,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 73
+    },
+    {
+     "K": 1000,
+     "C": 1,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 24
+    },
+    {
+     "K": 1000,
+     "C": 2,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 31
+    },
+    {
+     "K": 1000,
+     "C": 5,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 49
+    },
+    {
+     "K": 1000,
+     "C": 10,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 78
+    },
+    {
+     "K": 1000000,
+     "C": 1,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 31
+    },
+    {
+     "K": 1000000,
+     "C": 2,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 38
+    },
+    {
+     "K": 1000000,
+     "C": 5,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 56
+    },
+    {
+     "K": 1000000,
+     "C": 10,
+     "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 85
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R28",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "271",
+  "where": "section 4.2, Lemma C, eqs (4.21)-(4.2532)",
+  "statement_as_written": "Pi_{nu+1}(x) < (K x/log x) {(loglog x + C)^nu/nu! + lam (loglog x + C)^(nu-1)/(nu-1)! + ... + lam^nu}; it suffices to take lam = [constant]; (s+1)(2^-s + 3^-s + 5^-s + ...) < 2 lam^2 if s = 2 and < lam^s if s > 2",
+  "transcription_note": "the value of lam is garbled ('T %', '(&)'); the certified prime-zeta bounds show the two printed inequalities hold for lam = 8/9 and 9/10 and fail for 7/8 and below (at s = 3), so lam = 8/9 is the reading consistent with the text (s = 3 is tight: 4 P(3) = 0.699.. against (8/9)^3 = 0.702..)",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "(4.2531),(4.2532) certified for candidate lam; Lemma C constant forced by data with lam = 8/9, C = 2",
+  "reason_if_not_full": "absolute constant in the lemma itself",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r28",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(4.2531)-(4.2532): (s+1)(2^-s + 3^-s + 5^-s + ...) < 2 lam^2 (s = 2) and < lam^s (s > 2), with certified prime-zeta brackets, for candidate lam; Lemma C with lam = 8/9, C = 2: constant forced by the data on x < 100 and the grid 10^3..10^6",
+   "detail": {
+    "lam satisfying both": [
+     "8/9",
+     "9/10"
+    ],
+    "first failure per lam": {
+     "2/3": "s=2",
+     "3/4": "s=2",
+     "4/5": "s=2",
+     "5/6": "s=3",
+     "6/7": "s=3",
+     "7/8": "s=3"
+    },
+    "Lemma C: K upper bound": 2,
+    "at": [
+     19,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "P35-R29",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "272",
+  "where": "section 4.3, eqs (4.31)-(4.364)",
+  "statement_as_written": "S = sum Pi_{nu+1}(x) = o(x) over nu beyond the window, split as S' + S'' with eta = (1 + d) log(...) - ... > 0",
+  "transcription_note": "displays (4.33)-(4.363) not recoverable",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "illegible tail estimates of a limit statement",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ },
+ {
+  "id": "P35-R30",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "274",
+  "where": "section 4.4, Theorems C, C', C''",
+  "statement_as_written": "the results of Theorems B, B', B'' remain true when F(n) is substituted for f(n); the normal order of the total number of prime factors is loglog n",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact window counts for F(n)",
+  "reason_if_not_full": "a limit ('almost all' / normal order) statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r30",
+   "sequence": "P35-R30"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (Theorems C, C', C''): n <= x with |F(n) - loglog x| < phi sqrt(loglog x)",
+   "detail": [
+    {
+     "phi": 1,
+     "inside / total, x = 10^3..10^6": [
+      "714/1000",
+      "6423/10000",
+      "77270/100000",
+      "658950/1000000"
+     ]
+    },
+    {
+     "phi": 2,
+     "inside / total, x = 10^3..10^6": [
+      "864/1000",
+      "9099/10000",
+      "88456/100000",
+      "861914/1000000"
+     ]
+    },
+    {
+     "phi": 3,
+     "inside / total, x = 10^3..10^6": [
+      "977/1000",
+      "9584/10000",
+      "97362/100000",
+      "966462/1000000"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R31",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "274",
+  "where": "section 5.1, eq (5.11)",
+  "statement_as_written": "2 <= 1 + a <= 2^a if a >= 1; hence 2^f(n) <= d(n) <= 2^F(n)",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "every n <= 10^6",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r31",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   2
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "(5.11): 2 <= 1 + a <= 2^a (a >= 1) and 2^f(n) <= d(n) <= 2^F(n), every n <= 10^6",
+   "detail": {
+    "bad": []
+   }
+  }
+ },
+ {
+  "id": "P35-R32",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "275",
+  "where": "section 5.1, Theorem D', eq (5.12)",
+  "statement_as_written": "2^(loglog n - phi sqrt(loglog n)) < d(n) < 2^(loglog n + phi sqrt(loglog n)) for almost all n",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "exact counts of n <= x with log2 d(n) in the window (log2 d bracketed by integer powers)",
+  "reason_if_not_full": "a limit ('almost all' / normal order) statement; finite data only",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r32",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "finite data only (Theorem D' is a limit statement); log2 d(n) bracketed by integer powers",
+   "detail": [
+    {
+     "phi": 1,
+     "n <= x with 2^(L - phi sqrt L) < d(n) < 2^(L + phi sqrt L), L = loglog x": [
+      "7970/10000",
+      "82969/100000",
+      "717052/1000000"
+     ]
+    },
+    {
+     "phi": 2,
+     "n <= x with 2^(L - phi sqrt L) < d(n) < 2^(L + phi sqrt L), L = loglog x": [
+      "9895/10000",
+      "97348/100000",
+      "976091/1000000"
+     ]
+    },
+    {
+     "phi": 3,
+     "n <= x with 2^(L - phi sqrt L) < d(n) < 2^(L + phi sqrt L), L = loglog x": [
+      "10000/10000",
+      "100000/100000",
+      "999867/1000000"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R33",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "275",
+  "where": "section 5.1",
+  "statement_as_written": "roughly, the normal order of d(n) is about 2^(loglog n) = (log n)^(log 2) = (log n)^(.69...)",
+  "transcription_note": "",
+  "kind": "approximation",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "the exponent identity and 0.69 < log 2 < 0.70 certified",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": "r33",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "(log n)^(log 2) = 2^(loglog n) (same exponent log 2 . loglog n); 0.69 < log 2 < 0.70 certified",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P35-R34",
+  "paper": "P35",
+  "paper_title": "The normal number of prime factors of a number n",
+  "joint_with_hardy": true,
+  "page_1927": "275",
+  "where": "section 5.1",
+  "statement_as_written": "the majority of numbers have about (log n)^(log 2) divisors; those with an abnormal number dominate the average order log n; the maximum order of the number of prime factors is not large enough to give a similar phenomenon",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "qualitative explanation, no stated quantity",
+  "algorithm": {
+   "module": "algorithms/P35.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": null
+ }
+]

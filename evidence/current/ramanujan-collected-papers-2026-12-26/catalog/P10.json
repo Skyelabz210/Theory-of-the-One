@@ -1,0 +1,262 @@
+[
+ {
+  "id": "P10-R01",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "50",
+  "where": "section 1, eqs (1)-(4)",
+  "statement_as_written": "phi(alpha,beta) = [1 + ((alpha+beta)/(1+alpha))^3][1 + ((alpha+beta)/(2+alpha))^3]... expressed by Gamma functions: (n+alpha)^3 + (alpha+beta)^3 = (n+2alpha+beta)(n^2+(alpha-beta)n+alpha^2+alpha beta+beta^2) gives phi(alpha,beta) = Gamma(1+alpha)^3 / {Gamma(1+2alpha+beta) Gamma(1-rho) Gamma(1-rho-bar)}",
+  "transcription_note": "The OCR of this paper is heavily garbled; the formula is reconstructed from the surrounding text and knowledge of the paper (phi(alpha,beta) = prod_{n>=1}[1 + ((alpha+beta)/(n+alpha))^3]); the reconstruction is confirmed by the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "the cubic factorisation is an exact polynomial identity (proved by a 4x4x4 exact grid); the Gamma-product step is analytic",
+  "reason_if_not_full": "Gamma-function representation is analytic; its numerical content is checked in P10-R02..R04",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": "P10-R01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "4x4x4 exact grid (proves the degree-3 identity)",
+   "detail": "factorisation behind the Gamma-product form of phi(alpha,beta)"
+  }
+ },
+ {
+  "id": "P10-R02",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "50",
+  "where": "section 1, eq (5)",
+  "statement_as_written": "phi(alpha,beta) phi(beta,alpha) = [Gamma(1+alpha)Gamma(1+beta)]^3 / [Gamma(1+alpha+2beta)Gamma(1+beta+2alpha)] * {cosh pi(alpha+beta)sqrt3 - cos pi(alpha-beta)} / {2 pi^2 (alpha^2+alpha beta+beta^2)}",
+  "transcription_note": "The OCR of this paper is heavily garbled; the formula is reconstructed from the surrounding text and knowledge of the paper (phi(alpha,beta) = prod_{n>=1}[1 + ((alpha+beta)/(n+alpha))^3]); the reconstruction is confirmed by the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "at integer alpha, beta the Gamma factor is the exact rational (a!b!)^3/((a+2b)!(b+2a)!); both sides enclosed with certified bounds (product to n = 6000 with an explicit tail bound, Machin pi, Taylor exp)",
+  "reason_if_not_full": "transcendental identity; certified agreement to ~1e-6 (limited by the product tail bound), not a proof",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": "P10-R02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures, integer (alpha,beta), product truncated at n=6000 with tail bound",
+   "detail": "(a,b)=(1,1): |rel diff| <= 0.000000222; (a,b)=(1,2): |rel diff| <= 0.000000749; (a,b)=(0,3): |rel diff| <= 0.000000749"
+  }
+ },
+ {
+  "id": "P10-R03",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "51",
+  "where": "section 2, eq (6)",
+  "statement_as_written": "alpha = beta in (5): phi(alpha,alpha) = {Gamma(1+alpha)}^3/Gamma(1+3alpha) * sinh(pi alpha sqrt3)/(pi alpha sqrt3)",
+  "transcription_note": "The OCR of this paper is heavily garbled; the formula is reconstructed from the surrounding text and knowledge of the paper (phi(alpha,beta) = prod_{n>=1}[1 + ((alpha+beta)/(n+alpha))^3]); the reconstruction is confirmed by the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "integer alpha: exact factorial ratio times certified sinh; product enclosed with tail bound",
+  "reason_if_not_full": "transcendental; certified agreement only",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": "P10-R03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures",
+   "detail": "a=1: |rel diff| <= 0.000000111; a=2: |rel diff| <= 0.000000888"
+  }
+ },
+ {
+  "id": "P10-R04",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "51",
+  "where": "section 2, eq (7)",
+  "statement_as_written": "beta = alpha+1 in (5): phi(alpha,alpha+1) = {Gamma(1+alpha)}^3 cosh(pi(alpha+1/2)sqrt3) / {pi Gamma(2+3alpha)}",
+  "transcription_note": "The OCR of this paper is heavily garbled; the formula is reconstructed from the surrounding text and knowledge of the paper (phi(alpha,beta) = prod_{n>=1}[1 + ((alpha+beta)/(n+alpha))^3]); the reconstruction is confirmed by the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "partial",
+  "exact_core": "derived exactly from (5) and the finite ratio (P10-R05): phi(a,a+1)/phi(a+1,a) = 1+((2a+1)/(1+a))^3 = (3a+2)(3a^2+3a+1)/(1+a)^3; certified numerical agreement at a = 0, 1, 2 (a=0 is prod(1+1/n^3) = cosh(pi sqrt3/2)/pi)",
+  "reason_if_not_full": "transcendental; certified agreement only",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": "P10-R04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures (a=0 is prod(1+1/n^3) = cosh(pi sqrt3/2)/pi)",
+   "detail": "a=0: |rel diff| <= 0.000000013; a=1: |rel diff| <= 0.000000374; a=2: |rel diff| <= 0.000001735"
+  }
+ },
+ {
+  "id": "P10-R05",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "50",
+  "where": "section 1, after (5)",
+  "statement_as_written": "if alpha - beta be any integer, then phi(alpha,beta)/phi(beta,alpha) can be expressed in finite terms; hence phi(alpha,beta) can be expressed in finite terms if alpha - beta is an integer",
+  "transcription_note": "The OCR of this paper is heavily garbled; the formula is reconstructed from the surrounding text and knowledge of the paper (phi(alpha,beta) = prod_{n>=1}[1 + ((alpha+beta)/(n+alpha))^3]); the reconstruction is confirmed by the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "with beta = alpha + m: the n-th factor of phi(beta,alpha) equals the (n+m)-th factor of phi(alpha,beta), so the ratio is the finite rational product prod_{n=1}^m [1 + ((2alpha+m)/(n+alpha))^3]; checked exactly (936 factor identities and a partial-product identity)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": "P10-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "936 exact factor identities + partial-product identity",
+   "detail": "phi(a,a+m)/phi(a+m,a) = prod_{n=1}^{m}[1+((2a+m)/(n+a))^3] (exact rational for rational a)"
+  }
+ },
+ {
+  "id": "P10-R06",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "50",
+  "where": "section 1",
+  "statement_as_written": "That is to say prod_{n>=0}[1 + (x/(a+nd))^3] can be expressed in finite terms if x - 2a be a multiple of d",
+  "transcription_note": "The OCR of this paper is heavily garbled; the formula is reconstructed from the surrounding text and knowledge of the paper (phi(alpha,beta) = prod_{n>=1}[1 + ((alpha+beta)/(n+alpha))^3]); the reconstruction is confirmed by the check.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "rescaling alpha = a/d, alpha+beta = x/d: alpha - beta = (2a - x)/d is an integer; reduces exactly to P10-R05",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": "P10-R05",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "936 exact factor identities + partial-product identity",
+   "detail": "phi(a,a+m)/phi(a+m,a) = prod_{n=1}^{m}[1+((2a+m)/(n+a))^3] (exact rational for rational a)"
+  }
+ },
+ {
+  "id": "P10-R07",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "52",
+  "where": "section 3, eq (9)",
+  "statement_as_written": "log Gamma(alpha) = (alpha - 1/2) log alpha - alpha + (1/2) log 2pi + 2 int_0^inf arctan(x/alpha)/(e^{2 pi x} - 1) dx (real part of alpha positive)",
+  "transcription_note": "The OCR of this paper is heavily garbled; the formula is reconstructed from the surrounding text and knowledge of the paper (phi(alpha,beta) = prod_{n>=1}[1 + ((alpha+beta)/(n+alpha))^3]); the reconstruction is confirmed by the check.",
+  "kind": "integral",
+  "his_status": "stated as known",
+  "integer_convertible": "partial",
+  "exact_core": "termwise expansion gives the Stirling coefficients B_{2k}/(2k(2k-1)); these exact rationals are checked to satisfy log Gamma(a+1) - log Gamma(a) = log a as a formal series in 1/a to order 26",
+  "reason_if_not_full": "the integral identity itself is analytic; only its asymptotic coefficient content is exact",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": "P10-R07",
+   "sequence": "P10-R07-num / P10-R07-den"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "formal series in 1/a to order 26",
+   "detail": "Stirling coefficients B_2k/(2k(2k-1)) from the Binet integral satisfy logG(a+1)-logG(a)=log a exactly"
+  }
+ },
+ {
+  "id": "P10-R08",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "51",
+  "where": "section 2, eq (8)",
+  "statement_as_written": "a product of the form [(1+(alpha/1)^3)(1+(alpha/2)^3)...][...] = Gamma(4alpha)/(...) * {(cosh pi alpha sqrt3 - cos pi alpha)/(2 pi^2 alpha^2)}^? (garbled)",
+  "transcription_note": "OCR garbled",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "OCR of (8) too garbled to reconstruct with confidence",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR of (8) too garbled to reconstruct with confidence"
+  }
+ },
+ {
+  "id": "P10-R09",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "52",
+  "where": "section 3, eqs (10)-(12)",
+  "statement_as_written": "from (9): an integral int_0^inf tan^{-1}(...)/(e^{2pi x}-1) dx expressed in finite terms when alpha is a positive integer; examples (11), (12) of the form (1/2)log 2pi - ... - (1/2) log(...)",
+  "transcription_note": "OCR garbled",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "OCR too garbled to recover the integrands; analytic",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR too garbled to recover the integrands; analytic"
+  }
+ },
+ {
+  "id": "P10-R10",
+  "paper": "P10",
+  "paper_title": "On the product prod (1 + (x/(a+nd))^3)",
+  "joint_with_hardy": false,
+  "page_1927": "52",
+  "where": "section 4, eqs (13)-(16)",
+  "statement_as_written": "series with terms of the form n/((2-n)^2+3n^2) ... and the corresponding integrals expressible in finite terms when n is an odd integer; example (16) involving cosech(pi sqrt3)",
+  "transcription_note": "OCR garbled",
+  "kind": "integral",
+  "his_status": "proved in the paper",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "OCR too garbled to reconstruct; analytic",
+  "algorithm": {
+   "module": "algorithms/P10.py",
+   "check": null,
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": null,
+   "tested": "no exact check",
+   "detail": "OCR too garbled to reconstruct; analytic"
+  }
+ }
+]

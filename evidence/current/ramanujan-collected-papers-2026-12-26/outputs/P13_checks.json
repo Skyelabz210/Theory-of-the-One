@@ -1,0 +1,104 @@
+[
+ {
+  "id": "P13-R01",
+  "holds": true,
+  "tested": "s = 0,-1,...,-39 exact",
+  "detail": "zeta(-m,1/2) = (2^-m - 1) zeta(-m) with zeta(-m,x) = -B_{m+1}(x)/(m+1)"
+ },
+ {
+  "id": "P13-R02",
+  "holds": true,
+  "tested": "s = 0..-29, enough points to fix the polynomials",
+  "detail": "zeta(-m,x) - zeta(-m,x+1) = x^m exactly"
+ },
+ {
+  "id": "P13-R03",
+  "holds": true,
+  "tested": "s = 0..15, n = 1..24, exact integers",
+  "detail": "power sums of all and of odd integers"
+ },
+ {
+  "id": "P13-R04",
+  "holds": true,
+  "tested": "s = 0..-19 (expansion terminates) at several x",
+  "detail": "lim {zeta(s,x) - (x^{1-s}/(1-s)... n terms)} = 0 is exact equality for s = -m"
+ },
+ {
+  "id": "P13-R05",
+  "holds": true,
+  "tested": "exact ring Q[x](sqrt x, sqrt(x+1)) + exact asymptotic coefficients",
+  "detail": "psi(x)-psi(x+1)=0 identically: True; (sqrt(x+1)-sqrt x)^3 = (4x+1)sqrt(x+1) - (4x+3)sqrt x: True; x^{3/2}, x^{1/2}, x^{-1/2} coefficients of psi vanish: True"
+ },
+ {
+  "id": "P13-R06",
+  "holds": true,
+  "tested": "exact ring + exact asymptotic coefficients",
+  "detail": "psi(x)-psi(x+1)=0 identically: True; x^{5/2},x^{3/2},x^{1/2} coefficients vanish: True"
+ },
+ {
+  "id": "P13-R07",
+  "holds": true,
+  "tested": "s = 2,4,...,58 (pi powers cancel exactly)",
+  "detail": "rational parts of the functional equation at even integers"
+ },
+ {
+  "id": "P13-R08",
+  "holds": true,
+  "tested": "exact ring identity (all n)",
+  "detail": "F(n+1)-F(n) = 0 identically; (12) is the same identity scaled by sqrt d with x = n + a/d"
+ },
+ {
+  "id": "P13-R09",
+  "holds": true,
+  "tested": "exact",
+  "detail": "step identity = sqrt2 x (8)'s; zeta(-1/2) coefficient sqrt2(2^{-1/2}-1) = 1 - sqrt2 exactly"
+ },
+ {
+  "id": "P13-R10",
+  "holds": true,
+  "tested": "exact ring identity (all n)",
+  "detail": "step identity of (10) vanishes; (13) is the same scaled by d^{3/2}"
+ },
+ {
+  "id": "P13-R11",
+  "holds": true,
+  "tested": "exact",
+  "detail": "step identity = 2^{3/2} x (10)'s; zeta(-3/2) coefficient 1 - 2sqrt2; Phi(5,n-1/2) coefficient sqrt2/20"
+ },
+ {
+  "id": "P13-R13",
+  "holds": true,
+  "tested": "exact symbolic coefficients",
+  "detail": "Phi(3,0) = 3/2 * pi^-1 zeta(3/2) ; Phi(5,0) = 15/2 * pi^-2 zeta(5/2)"
+ },
+ {
+  "id": "P13-R14",
+  "holds": true,
+  "tested": "exact ring identities s<=24; coefficient pattern s<=59",
+  "detail": "(16): True ; (15) per-step identity: True ; printed coefficient pattern: True ; reduces to (5),(6): True"
+ },
+ {
+  "id": "P13-R16",
+  "holds": true,
+  "tested": "435 exact integer cases (s even <= 30, x = 1..29)",
+  "detail": "(17) holds exactly at integer x; number of terms = [(s+2)/4]: True"
+ },
+ {
+  "id": "P13-R17",
+  "holds": true,
+  "tested": "odd s = 3..59, exact symbolic coefficients",
+  "detail": "Phi(s,0) = -(s/2)(+-1) pi^{-(s+1)/2} {1.3...(s-2) pi zeta(s/2) - 3.5...(s-4)(s-5)/6 pi^3 zeta(s/2-2) + 5.7...(s-6)(s-7)(s-9)/40 pi^5 zeta(s/2-4) - ...} as derived; consistent with (14) at s = 3, 5"
+ },
+ {
+  "id": "P13-R18",
+  "holds": true,
+  "tested": "odd s = 3..31, exact",
+  "detail": "zeta-coefficient pattern C(s-2j,2j-1)2^{s-4j+2} (= (s-2)2^{s-2}, (s-4)(s-5)(s-6)2^{s-6}/3!, (s-6)...(s-10)2^{s-10}/5!) and algebraic part {(sqrt x+sqrt(x-1))^s-(sqrt x-sqrt(x-1))^s}/(2sqrt(x(x-1))) confirmed"
+ },
+ {
+  "id": "P13-R19",
+  "holds": true,
+  "tested": "exact ring + exact asymptotic coefficients (s = 3,5,7,9)",
+  "detail": "Psi(3,x) form: True ; Psi(5,x) form: True ; closed forms tend to 0 (all coefficients above x^{-s/2} vanish): True"
+ }
+]

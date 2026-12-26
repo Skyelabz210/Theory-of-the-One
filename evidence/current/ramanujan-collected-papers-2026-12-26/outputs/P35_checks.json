@@ -1,0 +1,488 @@
+[
+ {
+  "id": "P35-R01",
+  "holds": true,
+  "tested": "f(2^3 3^2 5) = 3, F(2^3 3^2 5) = 6 exactly",
+  "detail": {
+   "n": 360
+  }
+ },
+ {
+  "id": "P35-R02",
+  "holds": true,
+  "tested": "f(p) = F(p) = 1 for every prime p <= 10^6",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P35-R03",
+  "holds": true,
+  "tested": "F(n) <= log n/log 2, i.e. 2^F(n) <= n, equality exactly for n = 2^m, n <= 10^6",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P35-R04",
+  "holds": true,
+  "tested": "exact part: the least n with f(n) = k is 2.3.5...p_k (k <= 7, n <= 10^6); the order log n/loglog n is asymptotic (data: normalised f at primorials)",
+  "detail": {
+   "least n with f(n)=k": {
+    "0": 1,
+    "1": 2,
+    "2": 6,
+    "3": 30,
+    "4": 210,
+    "5": 2310,
+    "6": 30030,
+    "7": 510510
+   },
+   "primorial data": [
+    {
+     "n = p_k#": 30,
+     "f(n) loglog n / log n in": "1079/1000..1080/1000"
+    },
+    {
+     "n = p_k#": 210,
+     "f(n) loglog n / log n in": "1254/1000..1255/1000"
+    },
+    {
+     "n = p_k#": 2310,
+     "f(n) loglog n / log n in": "1321/1000..1322/1000"
+    },
+    {
+     "n = p_k#": 30030,
+     "f(n) loglog n / log n in": "1357/1000..1358/1000"
+    },
+    {
+     "n = p_k#": 510510,
+     "f(n) loglog n / log n in": "1371/1000..1372/1000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "P35-R05",
+  "holds": true,
+  "tested": "minimum order of d(n) is 2: d(p) = 2 (first 5000 primes); the maximum order is P15 (see P15-R04, R13)",
+  "detail": {}
+ },
+ {
+  "id": "P35-R06",
+  "holds": true,
+  "tested": "exact D(n) = sum d(k) against the hyperbola identity (n <= 2000 and every 997th n <= 10^5); data: D(10^6)/(10^6 log 10^6) bracketed",
+  "detail": {
+   "bad": [],
+   "D(10^6)": 13970034,
+   "ratio in": "10111/10^4..10112/10^4"
+  }
+ },
+ {
+  "id": "P35-R07",
+  "holds": true,
+  "tested": "exact identities sum_{k<=n} f(k) = sum_{p<=n}[n/p], sum F(k) = sum_{p^a<=n}[n/p^a] for n <= 3000 and n = 10^4, 10^5, 10^6; data: (sum - n loglog n)/n at 10^6 (finite values of the constants A, B)",
+  "detail": {
+   "bad": [],
+   "(sum f - n loglog n)/n at 10^6": "2279/10^4..2280/10^4",
+   "(sum F - n loglog n)/n at 10^6": "10008/10^4..10009/10^4"
+  }
+ },
+ {
+  "id": "P35-R09",
+  "holds": true,
+  "tested": "finite data: fraction of composite n <= x (x = 10^2..10^6); the prime fraction decreases along these x",
+  "detail": {
+   "10^2": "74/100",
+   "10^3": "831/1000",
+   "10^4": "8770/10000",
+   "10^5": "90407/100000",
+   "10^6": "921501/1000000"
+  }
+ },
+ {
+  "id": "P35-R10",
+  "holds": true,
+  "tested": "exact Q(x) = sum_{d <= sqrt x} mu(d) [x/d^2] for x <= 5000 and x = 10^5, 5*10^5, 10^6; data: Q(10^6) and the bracket of 6/pi^2",
+  "detail": {
+   "bad": [],
+   "Q(10^6)": 607926,
+   "6/pi^2 in": "607927/10^6..607928/10^6"
+  }
+ },
+ {
+  "id": "P35-R11",
+  "holds": true,
+  "tested": "sum_nu pi_nu(x) = Q(x) (pi_0 counting n = 1), x = 10..10^6",
+  "detail": {}
+ },
+ {
+  "id": "P35-R12",
+  "holds": true,
+  "tested": "finite data only (asymptotic for fixed nu): squarefree pi_nu(10^6) and its normalised ratio",
+  "detail": {
+   "pi_nu": {
+    "0": 1,
+    "1": 78498,
+    "2": 209867,
+    "3": 206964,
+    "4": 92966,
+    "5": 18387,
+    "6": 1235,
+    "7": 8
+   },
+   "ratio": {
+    "1": "1084/1000..1085/1000",
+    "2": "1104/1000..1105/1000",
+    "3": "829/1000..830/1000",
+    "4": "425/1000..426/1000",
+    "5": "128/1000..129/1000",
+    "6": "16/1000..17/1000"
+   }
+  }
+ },
+ {
+  "id": "P35-R13",
+  "holds": true,
+  "tested": "Lemma A with C = 2 (= B + H for B = H = 1, see R14): the data force K <= 2 (exact integer bound) over x in a sample of 414 values up to 10^6, all nu; finite data (absolute constants)",
+  "detail": {
+   "K upper bound": 2,
+   "attained at (x, nu+1)": [
+    113,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P35-R14",
+  "holds": true,
+  "tested": "certified at every prime x <= 10^4 with B = 1, H = 1 (exact Fraction sums, log brackets)",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P35-R15",
+  "holds": true,
+  "tested": "(2.25) as the polynomial identity (1+2t)(1-t) - 1 = t(1-2t) and exact rational grid; (2.26) with B = H = 1 certified on 414 sample x",
+  "detail": {
+   "bad (2.26)": []
+  }
+ },
+ {
+  "id": "P35-R16",
+  "holds": true,
+  "tested": "loglog 2 + C > 0 for C = B + H = 2: log 2 > 100/729 > e^(-2) (exact rational bounds)",
+  "detail": {
+   "log 2 >": "94436626227853931350"
+  }
+ },
+ {
+  "id": "P35-R17",
+  "holds": true,
+  "tested": "finite data only (Theorem A is a limit statement): squarefree n <= x with |f(n) - loglog x| < phi sqrt(loglog x)",
+  "detail": [
+   {
+    "phi": 1,
+    "inside / total, x = 10^3..10^6": [
+     "591/608",
+     "5629/6083",
+     "59863/60794",
+     "509797/607926"
+    ]
+   },
+   {
+    "phi": 2,
+    "inside / total, x = 10^3..10^6": [
+     "608/608",
+     "6083/6083",
+     "60774/60794",
+     "606683/607926"
+    ]
+   },
+   {
+    "phi": 3,
+    "inside / total, x = 10^3..10^6": [
+     "608/608",
+     "6083/6083",
+     "60794/60794",
+     "607926/607926"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P35-R18",
+  "holds": true,
+  "tested": "(1+d)(d - d^2/2) - d = (1/2) d^2 (1 - d) exactly; log(1+d) > d - d^2/2 certified for d = 1/100..99/100",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P35-R19",
+  "holds": true,
+  "tested": "(2.41): for sqrt x <= n <= x, n^2 >= x, i.e. (1/2) log x <= log n <= log x (hence loglog x - log 2 <= loglog n <= loglog x by monotonicity), x < 3000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P35-R22",
+  "holds": true,
+  "tested": "varpi_nu(x) >= pi_nu(x); varpi_1(x) = pi(x) + pi(x^(1/2)) + pi(x^(1/3)) + ... (prime powers), x = 10..10^6",
+  "detail": {}
+ },
+ {
+  "id": "P35-R23",
+  "holds": true,
+  "tested": "Lemma B with D = B + H + I rounded up to the integer 5 (I in [2921.., 2922..]); the data force L <= 2 over the sample (finite data; absolute constants)",
+  "detail": {
+   "L upper bound": 2,
+   "attained at": [
+    32,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P35-R24",
+  "holds": true,
+  "tested": "(3.13) I = sum_p (3p-2)/(p(p-1)^2) (closed form of the inner series, checked against partial sums with an exact tail bound); I bracketed using primes <= 20000 plus tail 3/(P-1)",
+  "detail": {
+   "I in": "29213/10^4..29216/10^4"
+  }
+ },
+ {
+  "id": "P35-R25",
+  "holds": true,
+  "tested": "(3.17): for p^(s+1) <= x, log(x/p^s) >= log x/(s+1) (exact power form x^s >= p^(s(s+1))), so the sum is below (s+1)(2^-s + 3^-s + ...)/log x; sample x, s = 2..7",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P35-R26",
+  "holds": true,
+  "tested": "finite data only (Theorems B, B', B''): n <= x with |f(n) - loglog x| < phi sqrt(loglog x)",
+  "detail": [
+   {
+    "phi": 1,
+    "inside / total, x = 10^3..10^6": [
+     "976/1000",
+     "9072/10000",
+     "98158/100000",
+     "876480/1000000"
+    ]
+   },
+   {
+    "phi": 2,
+    "inside / total, x = 10^3..10^6": [
+     "1000/1000",
+     "10000/10000",
+     "99975/100000",
+     "997707/1000000"
+    ]
+   },
+   {
+    "phi": 3,
+    "inside / total, x = 10^3..10^6": [
+     "1000/1000",
+     "10000/10000",
+     "100000/100000",
+     "1000000/1000000"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P35-R27",
+  "holds": true,
+  "tested": "explicit refutation of the naive Lemma-A form for F(n), for each listed K, C (certified brackets)",
+  "detail": [
+   {
+    "K": 1,
+    "C": 1,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 15
+   },
+   {
+    "K": 1,
+    "C": 2,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 22
+   },
+   {
+    "K": 1,
+    "C": 5,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 41
+   },
+   {
+    "K": 1,
+    "C": 10,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 70
+   },
+   {
+    "K": 10,
+    "C": 1,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 19
+   },
+   {
+    "K": 10,
+    "C": 2,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 25
+   },
+   {
+    "K": 10,
+    "C": 5,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 44
+   },
+   {
+    "K": 10,
+    "C": 10,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 73
+   },
+   {
+    "K": 1000,
+    "C": 1,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 24
+   },
+   {
+    "K": 1000,
+    "C": 2,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 31
+   },
+   {
+    "K": 1000,
+    "C": 5,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 49
+   },
+   {
+    "K": 1000,
+    "C": 10,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 78
+   },
+   {
+    "K": 1000000,
+    "C": 1,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 31
+   },
+   {
+    "K": 1000000,
+    "C": 2,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 38
+   },
+   {
+    "K": 1000000,
+    "C": 5,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 56
+   },
+   {
+    "K": 1000000,
+    "C": 10,
+    "first nu with bound < 1 <= Pi_nu(2^nu + 1)": 85
+   }
+  ]
+ },
+ {
+  "id": "P35-R28",
+  "holds": true,
+  "tested": "(4.2531)-(4.2532): (s+1)(2^-s + 3^-s + 5^-s + ...) < 2 lam^2 (s = 2) and < lam^s (s > 2), with certified prime-zeta brackets, for candidate lam; Lemma C with lam = 8/9, C = 2: constant forced by the data on x < 100 and the grid 10^3..10^6",
+  "detail": {
+   "lam satisfying both": [
+    "8/9",
+    "9/10"
+   ],
+   "first failure per lam": {
+    "2/3": "s=2",
+    "3/4": "s=2",
+    "4/5": "s=2",
+    "5/6": "s=3",
+    "6/7": "s=3",
+    "7/8": "s=3"
+   },
+   "Lemma C: K upper bound": 2,
+   "at": [
+    19,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P35-R30",
+  "holds": true,
+  "tested": "finite data only (Theorems C, C', C''): n <= x with |F(n) - loglog x| < phi sqrt(loglog x)",
+  "detail": [
+   {
+    "phi": 1,
+    "inside / total, x = 10^3..10^6": [
+     "714/1000",
+     "6423/10000",
+     "77270/100000",
+     "658950/1000000"
+    ]
+   },
+   {
+    "phi": 2,
+    "inside / total, x = 10^3..10^6": [
+     "864/1000",
+     "9099/10000",
+     "88456/100000",
+     "861914/1000000"
+    ]
+   },
+   {
+    "phi": 3,
+    "inside / total, x = 10^3..10^6": [
+     "977/1000",
+     "9584/10000",
+     "97362/100000",
+     "966462/1000000"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P35-R31",
+  "holds": true,
+  "tested": "(5.11): 2 <= 1 + a <= 2^a (a >= 1) and 2^f(n) <= d(n) <= 2^F(n), every n <= 10^6",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P35-R32",
+  "holds": true,
+  "tested": "finite data only (Theorem D' is a limit statement); log2 d(n) bracketed by integer powers",
+  "detail": [
+   {
+    "phi": 1,
+    "n <= x with 2^(L - phi sqrt L) < d(n) < 2^(L + phi sqrt L), L = loglog x": [
+     "7970/10000",
+     "82969/100000",
+     "717052/1000000"
+    ]
+   },
+   {
+    "phi": 2,
+    "n <= x with 2^(L - phi sqrt L) < d(n) < 2^(L + phi sqrt L), L = loglog x": [
+     "9895/10000",
+     "97348/100000",
+     "976091/1000000"
+    ]
+   },
+   {
+    "phi": 3,
+    "n <= x with 2^(L - phi sqrt L) < d(n) < 2^(L + phi sqrt L), L = loglog x": [
+     "10000/10000",
+     "100000/100000",
+     "999867/1000000"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P35-R33",
+  "holds": true,
+  "tested": "(log n)^(log 2) = 2^(loglog n) (same exponent log 2 . loglog n); 0.69 < log 2 < 0.70 certified",
+  "detail": {}
+ }
+]

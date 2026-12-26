@@ -1,0 +1,307 @@
+[
+ {
+  "id": "P26-R01",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "214",
+  "where": "(1), (2)",
+  "statement_as_written": "G(x) = 1 - x^2q^2(1-xq^2)/(1-q) + x^4q^9(1-xq)(1-xq^4)/((1-q)(1-q^2)) - ... (general term (-1)^nu x^{2nu} q^{nu(5nu-1)/2}(1-xq)...(1-xq^{nu-1})(1-xq^{2nu})/((1-q)...(1-q^nu))) ... (1). If we write 1 - xq^{2nu} = 1 - q^nu + q^nu(1 - xq^nu), every term in (1) is split up into two parts. Associating the second part of each term with the first part of the succeeding term, we obtain G(x) = (1 - x^2q^2) - x^2q^3(1-x^2q^6)(1-xq)/(1-q) + ... (2)",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "G(x) from (1) and the regrouped series (2) as exact bivariate series in x, q through q^36 (all x-degrees)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r01",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in x and q through q^36",
+   "detail": {
+    "identity": true
+   }
+  }
+ },
+ {
+  "id": "P26-R02",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "214",
+  "where": "(3), (4)",
+  "statement_as_written": "Now consider H(x) = G(x)/(1-xq) - G(xq) ... (3). ... we obtain H(x) = xq(1-xq^2)G(xq^2) ... (4)",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "H from (3) vs xq(1-xq^2)G(xq^2), exact bivariate through q^36",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r02",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in x and q through q^36",
+   "detail": {
+    "identity": true
+   }
+  }
+ },
+ {
+  "id": "P26-R02b",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "214",
+  "where": "between (3) and (4)",
+  "statement_as_written": "Substituting for the first term from (2) and for the second term from (1), we obtain H(x) = xq - x^2q^3{(1-q) + xq^4(1-xq^2)}/(1-q) + x^4q^11(1-xq^2){(1-q^2) + xq^7(1-xq^3)}/((1-q)(1-q^2)) - ...",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "the intermediate regrouped series vs (3), exact bivariate",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r02b",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in x and q through q^36",
+   "detail": {
+    "identity": true
+   }
+  }
+ },
+ {
+  "id": "P26-R03",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "215",
+  "where": "(5)",
+  "statement_as_written": "If now we write K(x) = G(x)/((1-xq)G(xq)), we obtain, from (3) and (4), K(x) = 1 + xq/K(xq) ... (5)",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "cleared forms G(x) = (1-xq)G(xq) + xq(1-xq)(1-xq^2)G(xq^2) and G(x)G(xq) = (1-xq)G(xq)^2 + xq(1-xq)(1-xq^2)G(xq)G(xq^2), exact bivariate",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r03",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in x and q through q^36",
+   "detail": {
+    "functional_eq": true,
+    "K_form_cleared": true
+   }
+  }
+ },
+ {
+  "id": "P26-R04",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "215",
+  "where": "(6)-(7), the two series",
+  "statement_as_written": "G(1) = 1 - q^2 - q^3 + q^9 + q^11 - ... and (1-q)G(q) = 1 - q - q^4 + q^7 + q^13 - ...",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "G at x = 1 and x = q from definition (1) vs the theta series sum (-1)^n q^{n(5n-1)/2}, sum (-1)^n q^{n(5n+3)/2}, through q^1199",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r04",
+   "sequence": "P26-R04-G(1) theta coeffs"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through q^1199",
+   "detail": {
+    "G(1)": true,
+    "(1-q)G(q)": true
+   }
+  }
+ },
+ {
+  "id": "P26-R05",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "215",
+  "where": "(6), (7)",
+  "statement_as_written": "In particular we have 1/(1+) q/(1+) q^2/(1+) ... = (1-q)G(q)/G(1) ... (6), or = (1 - q - q^4 + q^7 + q^13 - ...)/(1 - q^2 - q^3 + q^9 + q^11 - ...) ... (7)",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "continued fraction via convergents A_k = A_{k-1} + q^k A_{k-2} vs the ratio of theta series, through q^399",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r05",
+   "sequence": "P26-R05-continued fraction coeffs"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through q^399",
+   "detail": {
+    "identity": true,
+    "first": [
+     1,
+     -1,
+     1,
+     0,
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     -1,
+     2,
+     -3
+    ]
+   }
+  }
+ },
+ {
+  "id": "P26-R06",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "215",
+  "where": "(8)",
+  "statement_as_written": "This equation may also be written in the form 1/(1+) q/(1+) q^2/(1+) ... = (1-q)(1-q^4)(1-q^6)(1-q^9)(1-q^11).../((1-q^2)(1-q^3)(1-q^7)(1-q^8)(1-q^12)...)",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "theta ratio vs product ratio through q^2999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r06",
+   "sequence": null
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through q^2999",
+   "detail": {
+    "identity": true
+   }
+  }
+ },
+ {
+  "id": "P26-R07",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "215",
+  "where": "(9)",
+  "statement_as_written": "If we write F(x) = G(x)/((1-xq)(1-xq^2)(1-xq^3)...), then (4) becomes F(x) = F(xq) + xqF(xq^2), from which it readily follows that F(x) = 1 + xq/(1-q) + x^2q^4/((1-q)(1-q^2)) + ...",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "G(x) = (xq;q)_inf * sum x^n q^{n^2}/(q;q)_n and the functional equation, exact bivariate",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact in x and q through q^36",
+   "detail": {
+    "G=(xq;q)F": true,
+    "F(x)=F(xq)+xqF(xq^2)": true
+   }
+  }
+ },
+ {
+  "id": "P26-R08",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "215",
+  "where": "(10)",
+  "statement_as_written": "1 + q/(1-q) + q^4/((1-q)(1-q^2)) + q^9/((1-q)(1-q^2)(1-q^3)) + ... = (1 - q^2 - q^3 + q^9 + q^11 - ...)/((1-q)(1-q^2)(1-q^3)...) = 1/((1-q)(1-q^4)(1-q^6)(1-q^9)(1-q^11)...)",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "all three members as exact q-series through q^2999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r08",
+   "sequence": "P26-R08-RR G coeffs (parts = +-1 mod 5)"
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through q^2999",
+   "detail": {
+    "sum=theta/(q;q)": true,
+    "=product": true
+   }
+  }
+ },
+ {
+  "id": "P26-R09",
+  "paper": "P26",
+  "paper_title": "Proof of certain identities in combinatory analysis",
+  "joint_with_hardy": false,
+  "page_1927": "215",
+  "where": "(11)",
+  "statement_as_written": "1 + q^2/(1-q) + q^6/((1-q)(1-q^2)) + ... = (1-q)G(q)/((1-q)(1-q^2)(1-q^3)...) = (1 - q - q^4 + q^7 + q^13 - ...)/((1-q)(1-q^2)...) = 1/((1-q^2)(1-q^3)(1-q^7)(1-q^8)(1-q^12)...)",
+  "transcription_note": "OCR of this paper is fragmentary; the formulas were reconstructed from the surviving pieces (e.g. '(1-xq)(1-xq^2)...(1-xq^{nu-1})', '1-xq^{2nu} = 1-q^nu+q^nu(1-xq^nu)', 'xq(1-xq^2)G(xq^2)') and confirmed by exact bivariate computation.",
+  "kind": "identity",
+  "his_status": "proved in the paper",
+  "integer_convertible": "full",
+  "exact_core": "all members as exact q-series through q^2999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P26.py",
+   "check": "r09",
+   "sequence": "P26-R09-RR H coeffs (parts = +-2 mod 5)"
+  },
+  "moduli_in_statement": [
+   5
+  ],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through q^2999",
+   "detail": {
+    "sum=theta/(q;q)": true,
+    "=product": true
+   }
+  }
+ }
+]

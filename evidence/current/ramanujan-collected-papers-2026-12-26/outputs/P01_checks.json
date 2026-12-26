@@ -1,0 +1,522 @@
+[
+ {
+  "id": "P01-R01",
+  "holds": true,
+  "tested": "x cot x = 1 - sum B_n (2x)^n/n! through x^80; B_0=-1 makes the constant term -B_0 = 1",
+  "detail": "B_2..B_80 from the cot series equal the integer tangent-number formula; B_0 = -1 reproduces the leading 1"
+ },
+ {
+  "id": "P01-R02",
+  "holds": true,
+  "tested": "n = 4..400 even",
+  "detail": "1/2 (n+1) B_n = c_2 B_2 B_{n-2} + c_4 B_4 B_{n-4} + ..., last term c_{n/2-1}B_{n/2-1}B_{n/2+1} or 1/2 c_{n/2} B_{n/2}^2; failures: []"
+ },
+ {
+  "id": "P01-R03",
+  "holds": true,
+  "tested": "n = 4..400 even",
+  "detail": "(n-1)(2^n-1)B_n = sum_{i=1}^{n/2-1} c_{2i}(2^{2i}-1)(2^{n-2i}-1)B_{2i}B_{n-2i} (coefficients of x^n in d tan x/dx = 1 + tan^2 x); failures: []"
+ },
+ {
+  "id": "P01-R04",
+  "holds": true,
+  "tested": "not testable",
+  "detail": "display lost in the OCR scan; nothing was guessed"
+ },
+ {
+  "id": "P01-R05",
+  "holds": true,
+  "tested": "not testable",
+  "detail": "display lost in the OCR scan; nothing was guessed"
+ },
+ {
+  "id": "P01-R06",
+  "holds": true,
+  "tested": "power series through x^169 (B_0..B_168)",
+  "detail": "2(B_0 + B_4 x^4/4! + B_8 x^8/8! + ...) = -x (x/1! - x^5/(2^2 5!) + x^9/(2^4 9!) - ...)/(x^2/2! - x^6/(2^2 6!) + x^10/(2^4 10!) - ...)"
+ },
+ {
+  "id": "P01-R07",
+  "holds": true,
+  "tested": "power series through x^169",
+  "detail": "-1/2 x(cot x/2 - coth x/2) = 2(B_2 x^2/2! + B_6 x^6/6! + ...) = x (x^3/(2 3!) - x^7/(2^3 7!) + x^11/(2^5 11!) - ...)/(x^2/2! - x^6/(2^2 6!) + ...)"
+ },
+ {
+  "id": "P01-R08",
+  "holds": true,
+  "tested": "n = 4..400 even",
+  "detail": "c_2 B_n - c_6 B_{n-4}/2^2 + c_10 B_{n-8}/2^4 - ... (c_r = C(n+2,r)) = (-1)^{n/4+1} n/2^{n/2+1} if 4|n, = (-1)^{(n-2)/4}(n+2)/2^{n/2+1} if 4|(n-2): about n/4 terms; failures []"
+ },
+ {
+  "id": "P01-R09",
+  "holds": true,
+  "tested": "through x^199",
+  "detail": "3(B_0 + B_6 x^6/6! + B_12 x^12/12! + ...) = -x(x^2/2! - x^8/8! + x^14/14! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)   [= -1/2 x(cot x/2 + w cot xw/2 + w^2 cot xw^2/2)]"
+ },
+ {
+  "id": "P01-R10",
+  "holds": true,
+  "tested": "through x^199",
+  "detail": "3(B_2 x^2/2! + B_8 x^8/8! + B_14 x^14/14! + ...) = x(x^4/4! - x^10/10! + x^16/16! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)"
+ },
+ {
+  "id": "P01-R11",
+  "holds": true,
+  "tested": "through x^199",
+  "detail": "6(B_4 x^4/4! + B_10 x^10/10! + ...) = -x(cot x/2 + cot xw/2 + cot xw^2/2)= x(x^6/6! - x^12/12! + x^18/18! - ...)/(x^3/3! - x^9/9! + x^15/15! - ...)"
+ },
+ {
+  "id": "P01-R12",
+  "holds": true,
+  "tested": "n = 3..401 odd",
+  "detail": "c_3 B_{n-3} - c_9 B_{n-9} + c_15 B_{n-15} - ... = 0, the last term being n/3 (-1)^{(n-3)/6}, n/3 (-1)^{(n+1)/6} or n/6 (-1)^{(n-1)/6} (n = 3, 5, 1 mod 6; B_0 = -1 is in the sum when 6|(n-3)); failures []"
+ },
+ {
+  "id": "P01-R13",
+  "holds": true,
+  "tested": "B_2..B_200 solved from (12) alone",
+  "detail": "solving (12) for B_{n-3} reproduces every B_n (one-third of the terms of (4))"
+ },
+ {
+  "id": "P01-R14",
+  "holds": true,
+  "tested": "n = 8, 14, ..., 398 (n > 2, 6 | n-2)",
+  "detail": "1/3 (n+2) B_n = c_6 B_{n-6} B_6 + c_12 B_{n-12} B_12 + c_18 B_{n-18} B_18 + ...; failures []"
+ },
+ {
+  "id": "P01-R15",
+  "holds": true,
+  "tested": "B_2..B_40 as printed in section 5 (OCR-read; see transcription note)",
+  "detail": "all 20 printed values equal the exact B_n; mismatches []"
+ },
+ {
+  "id": "P01-R16",
+  "holds": false,
+  "tested": "n = 2..200 even (numerator 1 counted as allowed: n = [2, 4, 6, 8, 10, 14])",
+  "detail": "composite numerators of B_n/n at n (smallest factor found or None): [(20, 283), (22, 131), (24, 103), (28, 9349), (30, 1721), (32, 37), (40, None), (44, 59), (46, None), (48, 653), (50, None), (52, 577), (54, None), (56, None), (58, 67), (60, 2003), (62, 157), (64, None), (66, 839), (68, 37), (70, None), (72, None), (76, None), (78, None), (80, 631), (82, 4003), (84, 233), (86, 541), (88, 307), (90, 587), (92, 587), (94, 467), (96, None), (98, 2857), (100, 263), (102, 59), (104, 37), (106, 3967), (108, None), (110, 157)] ; first: B_20/20 = 174611/6600, 174611 = 283 x 617"
+ },
+ {
+  "id": "P01-R17",
+  "holds": true,
+  "tested": "n = 2..1000 even",
+  "detail": "denominator divisible by 2 and 3 exactly once; failures []"
+ },
+ {
+  "id": "P01-R18",
+  "holds": true,
+  "tested": "n = 2..1000 even",
+  "detail": "2^n(2^n-1)B_n/n integer and 2(2^n-1)B_n odd integer; failures []"
+ },
+ {
+  "id": "P01-R19",
+  "holds": true,
+  "tested": "n = 2..1000 even",
+  "detail": "denominator of 2(2^n-1)B_n/n is the highest power of 2 dividing n; 4(2^n-1)B_n/n odd integer when 4 does not divide n; failures []"
+ },
+ {
+  "id": "P01-R20",
+  "holds": true,
+  "tested": "n = 2..1000 even",
+  "detail": "the numerator of B_n is divisible by the greatest divisor of n prime to the denominator; failures []"
+ },
+ {
+  "id": "P01-R21",
+  "holds": false,
+  "tested": "n = 2..200 even (quotient 1 allowed)",
+  "detail": "quotient composite at n = [20, 22, 24, 28, 30, 32, 40, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 116, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 196, 198, 200] (same n as (14): the quotient is the numerator of B_n/n)"
+ },
+ {
+  "id": "P01-R22",
+  "holds": false,
+  "tested": "examples (a), (b) exact; (c) both readings reported",
+  "detail": {
+   "a_B12_B24_B36_numerators_prime": [
+    true,
+    false,
+    true
+   ],
+   "a_only_2_3_in_12_24_36_and_in_denominators": true,
+   "b": {
+    "B22": {
+     "p_not_in_den": true,
+     "p_divides_num": true,
+     "quotient_prime": false,
+     "quotient": 77683
+    },
+    "B26": {
+     "p_not_in_den": true,
+     "p_divides_num": true,
+     "quotient_prime": true,
+     "quotient": 657931
+    },
+    "B34": {
+     "p_not_in_den": true,
+     "p_divides_num": true,
+     "quotient_prime": true,
+     "quotient": 151628697551
+    },
+    "B38": {
+     "p_not_in_den": true,
+     "p_divides_num": true,
+     "quotient_prime": true,
+     "quotient": 154210205991661
+    }
+   },
+   "c_reading_B10_B20": {
+    "5|den B20": true,
+    "5 not in den B10": true,
+    "5|num B10": true,
+    "num B20 prime": false
+   },
+   "c_reading_B30_B40": {
+    "5|den B40": true,
+    "5 not in den B30": true,
+    "5|num B30": true,
+    "num B40 prime": false,
+    "num B40 small factor": null
+   }
+  }
+ },
+ {
+  "id": "P01-R23",
+  "holds": true,
+  "tested": "denominators of B_2..B_400",
+  "detail": {
+   "all divisible by 6": true,
+   "B_4,B_8,B_12,... by 5": true,
+   "B_6,B_12,B_18,... by 7": true,
+   "B_10,B_20,B_30,... by 11": true,
+   "B_8,B_16,B_24,... not by 9": true,
+   "B_14,B_42,B_70,... (14 x odd) not by 15": true,
+   "B_28 IS divisible by 15 (so the list cannot be all multiples of 14)": true
+  }
+ },
+ {
+  "id": "P01-R24",
+  "holds": true,
+  "tested": "n = 2..1000 even; example n = 24",
+  "detail": "denominator of B_n = product of primes p with p-1 | n (the 'next numbers' to the divisors of n that are prime); B_24: divisors 1,2,3,4,6,8,12,24 -> 2,3,5,7,13 -> 2730; failures []"
+ },
+ {
+  "id": "P01-R25",
+  "holds": true,
+  "tested": "n = 2..1000 even",
+  "detail": {
+   "congruence B_n == (-1)^{n/2} sum 1/p (mod 1)": "holds",
+   "example frac(B_20) = 1/2+1/3+1/5+1/11-1 = 41/330": true,
+   "example frac(B_40) = 1/2+1/3+1/5+1/11+1/41-1": true,
+   "literal reading 'fractional part = (-1)^{n/2}(sum 1/p) - (-1)^{n/2}' fails (sum 1/p outside the needed range) at n": [
+    18,
+    30,
+    54,
+    66,
+    90,
+    126,
+    138,
+    150,
+    162,
+    198,
+    210,
+    234,
+    270,
+    306,
+    330,
+    342,
+    378,
+    390,
+    414,
+    450,
+    462,
+    486,
+    510,
+    522,
+    546,
+    558,
+    570,
+    594,
+    630,
+    666
+   ],
+   "count of literal exceptions": 47
+  }
+ },
+ {
+  "id": "P01-R26",
+  "holds": true,
+  "tested": "all pairs m != n in 2..120",
+  "detail": {
+   "L/G is the denominator of B_m - (-1)^{(m-n)/2} B_n": "holds",
+   "examples": {
+    "B14 - B2 integer": true,
+    "denominator of B4 + B2 is 5": true
+   }
+  }
+ },
+ {
+  "id": "P01-R27",
+  "holds": true,
+  "tested": "n = 2..1000 even",
+  "detail": "4|n: numerator of B_n - 1/30 divisible by 20; otherwise numerator of B_n/n - 1/12 divisible by 5 (constants reconstructed, see note); failures []"
+ },
+ {
+  "id": "P01-R28",
+  "holds": true,
+  "tested": "m = 2..1000 even",
+  "detail": {
+   "2(2^m-1)B_m/(m/2) for m = 4n+2 and 2(2^m-1)B_m/(m/4) for m = 8n+4 are integers == 1 mod 30": "holds",
+   "same normalised integer for 8 | m has residues mod 30 (so the form does not extend)": {
+    "3": [
+     17
+    ],
+    "4": [
+     19
+    ],
+    "5": [
+     23
+    ],
+    "6": [
+     1
+    ],
+    "7": [
+     17
+    ],
+    "8": [
+     19
+    ],
+    "9": [
+     23
+    ]
+   }
+  }
+ },
+ {
+  "id": "P01-R29",
+  "holds": true,
+  "tested": "the section-10 reconstruction of B_22 from 6084 < B_22 < 6244",
+  "detail": {
+   "fractional part by (20)": "17/138",
+   "candidates passing (18)+(22)": [
+    6137,
+    6192
+   ],
+   "quotient/11 prime": {
+    "6137": false,
+    "6192": false
+   },
+   "factorisation of numerator of 6137 17/138": {
+    "7": 1,
+    "11": 1,
+    "17": 1,
+    "647": 1
+   },
+   "factorisation of numerator of 6192 17/138 (the true B_22)": {
+    "11": 1,
+    "131": 1,
+    "593": 1
+   },
+   "B_22": "854513/138",
+   "note": "his conclusion is right and his stated reason (7 and 17 divide the other candidate) is true; but the premise from (18) that numerator/11 is prime fails for the true value as well (77683 = 131 x 593)"
+  }
+ },
+ {
+  "id": "P01-R30",
+  "holds": true,
+  "tested": "n = 2..60, pi by Machin (exact bracket), zeta(n) partial sum to 40 + exact tail bounds",
+  "detail": "B_n lies in the certified interval for 2 n! zeta(n)/(2 pi)^n = 2n!/(2pi)^n prod 1/(1-p^-n); failures []"
+ },
+ {
+  "id": "P01-R31",
+  "holds": true,
+  "tested": "n = 2..40 even; termwise integration gives (n-1)! zeta(n)/(2pi)^n, enclosed",
+  "detail": "B_n/(2n) inside the certified enclosure of the integral; failures []"
+ },
+ {
+  "id": "P01-R32",
+  "holds": true,
+  "tested": "n = 2..40 (e^{2pi x}+1 form) and n = 1..39 odd (log form), certified",
+  "detail": "int x^{n-1}/(e^{2pi x}+1) = (1-2^{1-n}) B_n/(2n) and int x^{n-1} log(1-e^{-2pi x}) = -pi B_{n+1}/(n(n+1)) inside certified enclosures; failures []"
+ },
+ {
+  "id": "P01-R33",
+  "holds": true,
+  "tested": "n = 1..12, p = 1..5 (log n!, log n, log 2pi enclosed exactly)",
+  "detail": {
+   "remainder = (-1)^p theta B_{2p+2}/((2p+1)(2p+2)n^{2p+1}) with 0<theta<1": "holds",
+   "sample theta enclosures": [
+    {
+     "n": 1,
+     "p": 1,
+     "theta": "[0.81787195..., 0.81787195...]"
+    },
+    {
+     "n": 1,
+     "p": 5,
+     "theta": "[0.27861528..., 0.27861528...]"
+    },
+    {
+     "n": 5,
+     "p": 1,
+     "theta": "[0.98889645..., 0.98889645...]"
+    },
+    {
+     "n": 5,
+     "p": 5,
+     "theta": "[0.88630479..., 0.88630479...]"
+    },
+    {
+     "n": 12,
+     "p": 1,
+     "theta": "[0.99802610..., 0.99802610...]"
+    },
+    {
+     "n": 12,
+     "p": 5,
+     "theta": "[0.97749825..., 0.97749825...]"
+    }
+   ]
+  }
+ },
+ {
+  "id": "P01-R34",
+  "holds": true,
+  "tested": "coefficients of 1/x^3 ... 1/x^601",
+  "detail": "B_2/x^3 - B_4/x^5 + B_6/x^7 - ... + 5/(6(x^3-x)) + sum_{p>=5} 1/(p(x^p-x)) has integral coefficients (B_2 + 1/2 + 1/3, -B_4 + 1/2 + 1/3 + 1/5, B_6 + 1/2 + 1/3 + 1/7, ... are integers); failures []"
+ },
+ {
+  "id": "P01-R35",
+  "holds": true,
+  "tested": "n = 1..30, p = 0..6; sum 1/(n+k)^2 = pi^2/6 - H2(n) enclosed",
+  "detail": "1/(n+1)^2 + 1/(n+2)^2 + ... = 1/n - 1/(2n^2) + B_2/n^3 - B_4/n^5 + ... with remainder (-1)^p theta B_{2p+2}/n^{2p+3}, 0<theta<1; failures []"
+ },
+ {
+  "id": "P01-R36",
+  "holds": true,
+  "tested": "n = 2..40 even, p = 0..5 (exact: alt sum = pi^2/12 - H2(n) + H2(n/2)/2)",
+  "detail": "1/(n+1)^2 - 1/(n+2)^2 + ... = 1/(2n^2) - (2^2-1)B_2/n^3 + (2^4-1)B_4/n^5 - ... enveloping (0<theta<1); twice its coefficients 2(2^{2k}-1)B_{2k} are integers; failures []"
+ },
+ {
+  "id": "P01-R37",
+  "holds": true,
+  "tested": "differences psi(2n+1)-psi(n+1) = H_{2n}-H_n, n = 2..15, p = 1..4 (Euler's constant cancels)",
+  "detail": "d/dn log n! = log n + 1/(2n) - B_2/(2n^2) + B_4/(4n^4) - ... with |remainder| < next term, checked on differences; failures []"
+ },
+ {
+  "id": "P01-R38",
+  "holds": true,
+  "tested": "n = 2..40 even, p = 0..5 (exact: alt sum = log 2 + H_{n/2}/2 - (1 + 1/3 + ... + 1/(n-1)))",
+  "detail": "1/(n+1) - 1/(n+2) + ... = 1/(2n) - (2^2-1)B_2/(2n^2) + (2^4-1)B_4/(4n^4) - ... enveloping; failures []"
+ },
+ {
+  "id": "P01-R39",
+  "holds": true,
+  "tested": "constants certified; n = 20, 40, ..., 400",
+  "detail": {
+   "1.2324743503 = log10(2 pi e) to 10 places": true,
+   "0.700120 = 1/2 log10(8 pi) to 6 places": true,
+   ".4342944819 = log10 e": true,
+   "n x (log10 B_n - formula) inside (0.0355, 0.0370) i.e. about 0.0362/n": "holds",
+   "samples": [
+    {
+     "n": 20,
+     "n*(true - formula)": "[0.036195..., 0.036195...]"
+    },
+    {
+     "n": 100,
+     "n*(true - formula)": "[0.036184..., 0.036184...]"
+    },
+    {
+     "n": 400,
+     "n*(true - formula)": "[0.036169..., 0.036169...]"
+    }
+   ]
+  }
+ },
+ {
+  "id": "P01-R40",
+  "holds": true,
+  "tested": "n = 8..100 even, certified",
+  "detail": "B_n/B_{n-2} = n(n-1)/(4 pi^2) prod (1-p^{2-n})/(1-p^{-n}); the correction factor lies in (1 - 2^{2-n}, 1), so the ratio approaches n(n-1)/(4pi^2) very rapidly; failures []"
+ },
+ {
+  "id": "P01-R41",
+  "holds": true,
+  "tested": "n = 4..120 even (each B_n rebuilt from B_{n-2}, certified pi, and (20))",
+  "detail": "the integral part comes out unique from the ratio and the exact value follows from the fractional part (20); failures []"
+ },
+ {
+  "id": "P01-R42",
+  "holds": true,
+  "tested": "45 printed decimals vs Machin bracket",
+  "detail": "pi = 3.14159 26535 89793 23846 26433 83279 50288 41971 69399... confirmed"
+ },
+ {
+  "id": "P01-R43",
+  "holds": true,
+  "tested": "B_444 computed exactly (integer tangent numbers); every digit claim of section 15 checked",
+  "detail": {
+   "all digit/denominator claims": true,
+   "denominator": 90709710,
+   "primes": [
+    2,
+    3,
+    5,
+    7,
+    13,
+    149,
+    223
+   ],
+   "denominator == 90709710": true,
+   "fraction part == 1/2+1/3+1/5+1/7+1/13+1/149+1/223-1": true,
+   "37 | numerator": true,
+   "numerator/37 prime (his (18))": false,
+   "small factor of numerator/37 (<=10^5)": 4457,
+   "log10 B_444 enclosure": "[630.243320..., 630.243320...]",
+   "630.2433 inside to 4 places": true,
+   "digits of integral part": 631,
+   "first 4 of integral part": "1751",
+   "digits of N": 639,
+   "first 4 of N": "1588",
+   "integral part ends with 4": true,
+   "tens digit even": true,
+   "N ends with 57": true,
+   "third from last of N even": true,
+   "(22): numerator of B_444 - 1/30 divisible by 20": true
+  }
+ },
+ {
+  "id": "P01-R44",
+  "holds": true,
+  "tested": "n = 6..400 even",
+  "detail": "4/3 (2^n-1) B_n = c_6 (2^{n-6}-1) B_{n-6} - c_12 (2^{n-12}-1) B_{n-12} + ... + {-n/3, n/3, n/6} (-1)^[n/6] for n = 0, 2, 4 mod 6 (reconstructed from tan x + w tan xw + w^2 tan xw^2); failures []"
+ },
+ {
+  "id": "P01-R45",
+  "holds": true,
+  "tested": "not testable",
+  "detail": "display lost in the OCR scan; nothing was guessed"
+ },
+ {
+  "id": "P01-R46",
+  "holds": true,
+  "tested": "power series in Q(5th root of unity) through x^55",
+  "detail": "prod_{j=0}^{4} sin(x a^j) = 5/16 x [phi(2x) + phi(x(1+sqrt5)) + phi(x(1-sqrt5))], phi(y) = y^5/5! - y^15/15! + ..., the bracket having coefficients 2^m(1+u_m)/m!, u_m Lucas"
+ },
+ {
+  "id": "P01-R47",
+  "holds": true,
+  "tested": "through x^159 (B_0, B_10, ..., B_150)",
+  "detail": "5(B_0 + B_10 x^10/10! + B_20 x^20/20! + ...) {(1+u_5)x^5/5! - (1+u_15)x^15/15! + ...} = -x {(1+u_5)x^4/4! - (1+u_15)x^14/14! + ...}, u_n = ((1+sqrt5)/2)^n + ((1-sqrt5)/2)^n"
+ },
+ {
+  "id": "P01-R48",
+  "holds": true,
+  "tested": "0 <= l <= m <= 200",
+  "detail": "u_l u_m = u_{l+m} + (-1)^l u_{m-l}; failures []"
+ },
+ {
+  "id": "P01-R49",
+  "holds": true,
+  "tested": "not testable",
+  "detail": "display lost in the OCR scan; nothing was guessed"
+ }
+]

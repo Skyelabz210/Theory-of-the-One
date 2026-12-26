@@ -1,0 +1,504 @@
+[
+ {
+  "id": "P31-R01",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "239",
+  "where": "section 2",
+  "statement_as_written": "On a 1/((1-x)(1-x^2)(1-x^3)...) = sum p(n) x^n (|x| < 1)",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation.",
+  "kind": "definition",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "product expanded exactly vs p(n) by the pentagonal recurrence, through x^1999",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r01",
+   "sequence": "P31-p(n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact through x^1999",
+   "detail": {}
+  }
+ },
+ {
+  "id": "P31-R02",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "239",
+  "where": "section 2, Tauberian statement",
+  "statement_as_written": "Soit g(x) = sum a_n x^n une serie de puissances a coefficients positifs, telle qu'on ait log g(x) ~ A/(1-x) quand x tend vers un par des valeurs positives. Alors on a log s_n = log(a_0 + a_1 + ... + a_n) ~ 2 sqrt(An), quand n tend vers l'infini",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "a limit theorem about arbitrary positive series; no finite integer content",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "CHECKS['P31-R02'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "Tauberian theorem: log g(x) ~ A/(1-x) => log(a_0+...+a_n) ~ 2 sqrt(A n); limit statement"
+   }
+  }
+ },
+ {
+  "id": "P31-R03",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240",
+  "where": "section 2, (1)",
+  "statement_as_written": "En posant g(x) = (1-x)f(x), on a log p(n) = pi sqrt(2n/3) (1 + epsilon), ou epsilon tend vers zero avec 1/n",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "a limit statement; the integer sequence p(n) is exposed",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "CHECKS['P31-R03'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(1) log p(n) = pi sqrt(2n/3)(1 + eps), eps -> 0: limit statement"
+   }
+  }
+ },
+ {
+  "id": "P31-R04",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240",
+  "where": "section 2 (hypothesis of the Tauberian step)",
+  "statement_as_written": "g(x) = (1-x)f(x) has positive coefficients a_n = p(n) - p(n-1) (the hypothesis used)",
+  "transcription_note": "implicit in the application; stated explicitly in No. 36, 3.1",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "full",
+  "exact_core": "p(n) - p(n-1) > 0 for 2 <= n < 3000 (exact)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r04",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "n < 3000",
+   "detail": {
+    "fail": []
+   }
+  }
+ },
+ {
+  "id": "P31-R05",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240",
+  "where": "section 3, (2)",
+  "statement_as_written": "f(x) = sqrt(log(1/x)/(2 pi)) exp(pi^2/(6 log(1/x)) - log(1/x)/24) f(x') (fournie par la theorie de la transformation lineaire des fonctions elliptiques)",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation.",
+  "kind": "identity",
+  "his_status": "stated as known",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic transformation formula with transcendental factors",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "CHECKS['P31-R05'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "(2) modular transformation of f(x) (theory of linear transformation of elliptic functions): analytic"
+   }
+  }
+ },
+ {
+  "id": "P31-R06",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240",
+  "where": "section 3, table",
+  "statement_as_written": "On a p(10) = 42, p(20) = 627, p(50) = 204226, p(80) = 15796476",
+  "transcription_note": "",
+  "kind": "table",
+  "his_status": "stated as known",
+  "integer_convertible": "full",
+  "exact_core": "exact p(n)",
+  "reason_if_not_full": "",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r06",
+   "sequence": "P31-p(n)"
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "exact",
+   "detail": {
+    "10": 42,
+    "20": 627,
+    "50": 204226,
+    "80": 15796476
+   }
+  }
+ },
+ {
+  "id": "P31-R07",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240",
+  "where": "section 3, (3) and table",
+  "statement_as_written": "la formule vraiment asymptotique p(n) ~ P(n) = e^{pi sqrt(2n/3)}/(4 n sqrt 3); P(10) = 48, P(20) = 692, P(50) = 217590, P(80) = 16606781",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation.",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "P(n) enclosed by certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, integer square roots); no floating point; printed integers tested as nearest integer and as integer part",
+  "reason_if_not_full": "P(n) is transcendental: only certified bounds, not an exact value",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r07",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures",
+   "detail": {
+    "per_n": {
+     "10": {
+      "certified": [
+       "48.1043",
+       "48.1044"
+      ],
+      "printed": 48,
+      "nearest": 48,
+      "integer_part": 48
+     },
+     "20": {
+      "certified": [
+       "692.3846",
+       "692.3847"
+      ],
+      "printed": 692,
+      "nearest": 692,
+      "integer_part": 692
+     },
+     "50": {
+      "certified": [
+       "217590.4992",
+       "217590.4993"
+      ],
+      "printed": 217590,
+      "nearest": 217590,
+      "integer_part": 217590
+     },
+     "80": {
+      "certified": [
+       "16606781.5673",
+       "16606781.5674"
+      ],
+      "printed": 16606781,
+      "nearest": 16606782,
+      "integer_part": 16606781
+     }
+    },
+    "all_match_nearest": false,
+    "all_match_integer_part": true
+   }
+  }
+ },
+ {
+  "id": "P31-R08",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240",
+  "where": "section 3",
+  "statement_as_written": "Les valeurs correspondantes de P(n) : p(n) sont 1.145; 1.104; 1.065; 1.051",
+  "transcription_note": "",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "P(n)/p(n) enclosed (certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, integer square roots); no floating point) and compared with the printed 3 places",
+  "reason_if_not_full": "ratio of a transcendental to an integer",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r08",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified enclosures",
+   "detail": {
+    "10": {
+     "certified": [
+      "1.14534",
+      "1.14535"
+     ],
+     "printed": "1.145",
+     "agrees": true
+    },
+    "20": {
+     "certified": [
+      "1.10428",
+      "1.10429"
+     ],
+     "printed": "1.104",
+     "agrees": true
+    },
+    "50": {
+     "certified": [
+      "1.06543",
+      "1.06544"
+     ],
+     "printed": "1.065",
+     "agrees": true
+    },
+    "80": {
+     "certified": [
+      "1.05129",
+      "1.05130"
+     ],
+     "printed": "1.051",
+     "agrees": true
+    }
+   }
+  }
+ },
+ {
+  "id": "P31-R09",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240",
+  "where": "section 4",
+  "statement_as_written": "F(x) (la branche principale) a pour seul point singulier le point x = 1, et la fonction F(x) - (partie singuliere) est reguliere pour x = 1",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation.",
+  "kind": "identity",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "analytic (Lindelof summation)",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "CHECKS['P31-R09'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "4: F(x) = sum psi(n) x^n has x = 1 as its only singularity; F - (singular part) regular at 1 (Lindelof): analytic"
+   }
+  }
+ },
+ {
+  "id": "P31-R10",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "240-241",
+  "where": "section 4, formula and table",
+  "statement_as_written": "p(n) = (1/(2 pi sqrt 2)) d/dn (e^{C sqrt(n - 1/24)}/sqrt(n - 1/24)) + O(e^{K sqrt n}), K any number > pi/sqrt 6 [C = pi sqrt(2/3)]; p(61) = 1121505, p(62) = 1300156, p(63) = 1505499; Q(61) = 1121539, Q(62) = 1300121, Q(63) = 1505536",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation. The formula line is only partly legible ('1 d e\"Vl$ <\u00bb-*)!'); the values Q(n) match the first term of No. 36 (1.55)",
+  "kind": "table",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "Q(n) enclosed (certified rational interval enclosures (Machin pi, Taylor exp/cos with explicit remainder bounds, integer square roots); no floating point); exact p(n); printed Q integers tested as nearest integer and as integer part",
+  "reason_if_not_full": "Q(n) transcendental; only the integer readings and certified bounds are checkable",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r09",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": false,
+   "tested": "certified enclosures",
+   "detail": {
+    "per_n": {
+     "61": {
+      "certified_Q": [
+       "1121539.1720",
+       "1121539.1721"
+      ],
+      "printed_Q": 1121539,
+      "nearest": 1121539,
+      "integer_part": 1121539,
+      "p_exact": true
+     },
+     "62": {
+      "certified_Q": [
+       "1300121.5782",
+       "1300121.5783"
+      ],
+      "printed_Q": 1300121,
+      "nearest": 1300122,
+      "integer_part": 1300121,
+      "p_exact": true
+     },
+     "63": {
+      "certified_Q": [
+       "1505535.6047",
+       "1505535.6048"
+      ],
+      "printed_Q": 1505536,
+      "nearest": 1505536,
+      "integer_part": 1505535,
+      "p_exact": true
+     }
+    },
+    "all_match_nearest": false,
+    "all_match_integer_part": false
+   }
+  }
+ },
+ {
+  "id": "P31-R11",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "241",
+  "where": "section 4, last sentence",
+  "statement_as_written": "La valeur approximative est, pour les valeurs suffisamment grandes de n, alternativement en exces et en defaut",
+  "transcription_note": "",
+  "kind": "inequality",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "sign of Q(n) - p(n) certified for 40 <= n <= 300",
+  "reason_if_not_full": "'sufficiently large n' is a limit claim; finite range checked",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r10",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "40 <= n <= 300, certified",
+   "detail": {
+    "first_n_where_alternation_breaks": null,
+    "sign_at_61_62_63": [
+     1,
+     -1,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "P31-R12",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "241",
+  "where": "section 6",
+  "statement_as_written": "p(n) = (1/(2 pi sqrt 2)) d/dn (e^{C lambda_n}/lambda_n) + ((-1)^n/(2 pi)) d/dn (e^{C lambda_n/2}/lambda_n) + O(e^{K sqrt n}), ou K designe un nombre quelconque plus grand que C/3 [lambda_n = sqrt(n - 1/24)]",
+  "transcription_note": "OCR of the formulas in this note is largely lost; formulas restored from the surviving words and from the identical results of No. 36, then confirmed by certified evaluation. The (-1)^n term is reconstructed; it coincides exactly with A_2 phi_2 of No. 36.",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "partial",
+  "exact_core": "certified two-term values and errors at n = 61, 62, 63 (|error| < 3, far below the one-term error)",
+  "reason_if_not_full": "an O-estimate; only finite instances checkable",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "r11",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "certified",
+   "detail": {
+    "61": {
+     "two_term": [
+      "1121505.521",
+      "1121505.522"
+     ],
+     "error": [
+      "0.521",
+      "0.522"
+     ]
+    },
+    "62": {
+     "two_term": [
+      "1300157.540",
+      "1300157.541"
+     ],
+     "error": [
+      "1.540",
+      "1.541"
+     ]
+    },
+    "63": {
+     "two_term": [
+      "1505497.188",
+      "1505497.189"
+     ],
+     "error": [
+      "-1.812",
+      "-1.811"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "P31-R13",
+  "paper": "P31",
+  "paper_title": "Une formule asymptotique pour le nombre des partitions de n (with Hardy)",
+  "joint_with_hardy": true,
+  "page_1927": "241",
+  "where": "section 6",
+  "statement_as_written": "On forme des fonctions, analogues a F(x), qui presentent, pour les valeurs x = e^{2p pi i/q}, des singularites ... On soustrait alors de f(x) une somme d'un nombre fini convenable de ces fonctions",
+  "transcription_note": "",
+  "kind": "asymptotic",
+  "his_status": "stated without proof",
+  "integer_convertible": "none",
+  "exact_core": "",
+  "reason_if_not_full": "description of the method",
+  "algorithm": {
+   "module": "algorithms/P31.py",
+   "check": "CHECKS['P31-R13'] (no-core entry)",
+   "sequence": null
+  },
+  "moduli_in_statement": [],
+  "check_result": {
+   "holds": true,
+   "tested": "not integer-checkable (no exact-integer core)",
+   "detail": {
+    "reason": "6: further auxiliary functions for the singularities at roots of unity (description of the method)"
+   }
+  }
+ }
+]

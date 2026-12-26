@@ -1,0 +1,1723 @@
+[
+ {
+  "id": "P15-R01",
+  "holds": true,
+  "tested": "N <= 200000 (direct sum of d(n) from sieve; hyperbola formula; sum [N/k] for N<=3000)",
+  "detail": {
+   "mismatches": []
+  }
+ },
+ {
+  "id": "P15-R03",
+  "holds": true,
+  "tested": "every n <= 10^6 (sieve) and every HCN <= 10^18; since every N lies between consecutive HCN H <= N < H' with d(N) <= d(H), the HCN check covers all N <= 10^18",
+  "detail": {
+   "violations": [],
+   "form": "d(N)^2 < 4N"
+  }
+ },
+ {
+  "id": "P15-R04",
+  "holds": true,
+  "tested": "d(N) < N^delta for all large N: exact search over all N <= 10^18 via HCN dominance, delta = 1/2, 1/3",
+  "detail": {
+   "delta=1/2": {
+    "every N in (B, 10^18] has d(N)^2 < N; B": 1296
+   },
+   "delta=1/3": {
+    "every N in (B, 10^18] has d(N)^3 < N; B": 28991029248
+   },
+   "delta=1/4": "largest HCN <= 10^18 with d^4 >= N is 897612484786617600 (the finite set of exceptions extends past 10^18)"
+  }
+ },
+ {
+  "id": "P15-R05",
+  "holds": true,
+  "tested": "300 random N = p1^a1...pn^an (n<=5, p<=173, a<=40), certified exact brackets of log2",
+  "detail": {
+   "failures": [],
+   "largest D used": 16384,
+   "note": "equality iff n = 1"
+  }
+ },
+ {
+  "id": "P15-R06",
+  "holds": true,
+  "tested": "exact d(N); bound of (3) bracketed by atanh series (K=60) and compared with the printed digits (printed values are truncated decimals)",
+  "detail": [
+   {
+    "N": "2^72*7^25",
+    "d(N)": 1898,
+    "printed d": 1898,
+    "bound in printed digit range": true
+   },
+   {
+    "N": "2^568*3^358",
+    "d(N)": 204271,
+    "printed d": 204271,
+    "bound in printed digit range": true
+   },
+   {
+    "N": "2^64*3^40*5^27",
+    "d(N)": 74620,
+    "printed d": 74620,
+    "bound in printed digit range": true
+   }
+  ]
+ },
+ {
+  "id": "P15-R07",
+  "holds": true,
+  "tested": "continued fraction of log3/log2 by exact power comparison; gaps (exact identity, brackets with D=2^21)",
+  "detail": {
+   "cf digits": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    1,
+    5,
+    2
+   ],
+   "rows": [
+    {
+     "u/v": "3/2",
+     "N": "2^2*3^1",
+     "d(N)": 6,
+     "gap bracket": [
+      "31747756041/6970740310016",
+      "1984257025/435671138304"
+     ]
+    },
+    {
+     "u/v": "8/5",
+     "N": "2^7*3^4",
+     "d(N)": 40,
+     "gap bracket": [
+      "1553857561/1742685077504",
+      "24863297761/27882952851456"
+     ]
+    },
+    {
+     "u/v": "19/12",
+     "N": "2^18*3^11",
+     "d(N)": 228,
+     "gap bracket": [
+      "105042001/1742685077504",
+      "6568969/108917784576"
+     ]
+    },
+    {
+     "u/v": "65/41",
+     "N": "2^64*3^40",
+     "d(N)": 2665,
+     "gap bracket": [
+      "75047569/1742685077504",
+      "1203604249/27882952851456"
+     ]
+    },
+    {
+     "u/v": "84/53",
+     "N": "2^83*3^52",
+     "d(N)": 4452,
+     "gap bracket": [
+      "39727809/27882961240064",
+      "2524921/1742684553216"
+     ]
+    },
+    {
+     "u/v": "485/306",
+     "N": "2^484*3^305",
+     "d(N)": 148410,
+     "gap bracket": [
+      "128881/435671269376",
+      "2524921/6970738212864"
+     ]
+    },
+    {
+     "u/v": "1054/665",
+     "N": "2^1053*3^664",
+     "d(N)": 700910,
+     "gap bracket": [
+      "0",
+      "2601/193631617024"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P15-R08",
+  "holds": true,
+  "tested": "(14) for every HCN 2 <= N <= 10^18 (first n primes), certified",
+  "detail": {
+   "failures": []
+  }
+ },
+ {
+  "id": "P15-R09",
+  "holds": true,
+  "tested": "formal identity for every integer x in [2,2000]; phi=t^2,t^3 exact for x<=500",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R10",
+  "holds": true,
+  "tested": "integer x in [2,399], exact rational identity",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R12",
+  "holds": true,
+  "tested": "every N <= 300000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R13",
+  "holds": true,
+  "tested": "finite data only (an O-term cannot be falsified on a finite range): normalised error term of (28) on HCN 10^6 <= N <= 10^18, given as integer brackets (thousandths, outward)",
+  "detail": [
+   {
+    "N": 1081080,
+    "E_lo_num/den": [
+     1355,
+     1000
+    ],
+    "E_hi_num/den": [
+     1356,
+     1000
+    ]
+   },
+   {
+    "N": 1441440,
+    "E_lo_num/den": [
+     1399,
+     1000
+    ],
+    "E_hi_num/den": [
+     1400,
+     1000
+    ]
+   },
+   {
+    "N": 2162160,
+    "E_lo_num/den": [
+     1417,
+     1000
+    ],
+    "E_hi_num/den": [
+     1418,
+     1000
+    ]
+   },
+   {
+    "N": 2882880,
+    "E_lo_num/den": [
+     1412,
+     1000
+    ],
+    "E_hi_num/den": [
+     1413,
+     1000
+    ]
+   },
+   {
+    "N": 3603600,
+    "E_lo_num/den": [
+     1430,
+     1000
+    ],
+    "E_hi_num/den": [
+     1431,
+     1000
+    ]
+   },
+   {
+    "N": 4324320,
+    "E_lo_num/den": [
+     1450,
+     1000
+    ],
+    "E_hi_num/den": [
+     1451,
+     1000
+    ]
+   },
+   {
+    "N": 6486480,
+    "E_lo_num/den": [
+     1423,
+     1000
+    ],
+    "E_hi_num/den": [
+     1424,
+     1000
+    ]
+   },
+   {
+    "N": 7207200,
+    "E_lo_num/den": [
+     1462,
+     1000
+    ],
+    "E_hi_num/den": [
+     1463,
+     1000
+    ]
+   },
+   {
+    "N": 8648640,
+    "E_lo_num/den": [
+     1462,
+     1000
+    ],
+    "E_hi_num/den": [
+     1463,
+     1000
+    ]
+   },
+   {
+    "N": 10810800,
+    "E_lo_num/den": [
+     1479,
+     1000
+    ],
+    "E_hi_num/den": [
+     1480,
+     1000
+    ]
+   },
+   {
+    "N": 14414400,
+    "E_lo_num/den": [
+     1474,
+     1000
+    ],
+    "E_hi_num/den": [
+     1475,
+     1000
+    ]
+   },
+   {
+    "N": 17297280,
+    "E_lo_num/den": [
+     1460,
+     1000
+    ],
+    "E_hi_num/den": [
+     1461,
+     1000
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P15-R15",
+  "holds": true,
+  "tested": "N = 2*3*5*...*p for the first 200 primes p",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R17",
+  "holds": true,
+  "tested": "brute-force divisor counts for n <= 10^6 versus the generated list",
+  "detail": {
+   "count <= 10^6": 38
+  }
+ },
+ {
+  "id": "P15-R18",
+  "holds": true,
+  "tested": "every HCN N < 10^6 with its successor; (29) read with strict d(N') > d(N) (with >= the statement fails at N=2, N'=3)",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R19",
+  "holds": true,
+  "tested": "n <= 500000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R20",
+  "holds": true,
+  "tested": "all consecutive HCN pairs <= 10^18 (x in [H_k, H_{k+1}) has an HCN in (x, 2x] iff H_{k+1} <= 2H_k)",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R21",
+  "holds": true,
+  "tested": "the three rows that survive in the OCR (p. 88); they must be the last three HCN with d <= 10080",
+  "detail": {
+   "rows": [
+    {
+     "N": 3373164194400,
+     "HCN": true,
+     "d": 8640,
+     "dd": 56,
+     "row ok": true
+    },
+    {
+     "N": 4497552259200,
+     "HCN": true,
+     "d": 9216,
+     "dd": 33,
+     "row ok": true
+    },
+    {
+     "N": 6746328388800,
+     "HCN": true,
+     "d": 10080,
+     "dd": 72,
+     "row ok": true
+    }
+   ],
+   "last three HCN <= 6746328388800": [
+    3373164194400,
+    4497552259200,
+    6746328388800
+   ]
+  }
+ },
+ {
+  "id": "P15-R22",
+  "holds": false,
+  "tested": "count of HCN N with 2 <= N <= 6746328388800 (d(N) <= 10080) against the heading 'A table of the first 102 highly composite numbers'",
+  "detail": {
+   "HCN in [1, 6746328388800]": 104,
+   "HCN in [2, 6746328388800]": 103,
+   "note": "the table body (p. 87) is missing from the OCR, so which entry is absent cannot be read here"
+  }
+ },
+ {
+  "id": "P15-R23",
+  "holds": true,
+  "tested": "every HCN <= 10^6 found by brute force (independent of the generator); the generator for larger N relies on the swap lemma d(2^a 3^b..)=d(N), checked in R12",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R24",
+  "holds": true,
+  "tested": "P1 < p1^2 for all primes p1 < 10^6; a_{p1} <= 2 for every HCN <= 10^18; (1+a) > 2(a-1) <=> a < 3",
+  "detail": {
+   "bad primes": [],
+   "bad HCN": []
+  }
+ },
+ {
+  "id": "P15-R25",
+  "holds": true,
+  "tested": "(p1'')^3 > P1 for 5 <= p1 < 10^6; a_{p1''} <= 4 for every HCN with p1 >= 5",
+  "detail": {
+   "bad primes": [],
+   "bad HCN": []
+  }
+ },
+ {
+  "id": "P15-R26",
+  "holds": true,
+  "tested": "p1 p1' > P1 p1'' for p1 in {5,...,19}; 9/4 < 12/5; a_{p1} = 1 for every HCN with 5 <= p1 <= 19",
+  "detail": {
+   "p1 where it holds (<=19)": [
+    5,
+    7,
+    11,
+    13,
+    17,
+    19
+   ],
+   "first p1 where it fails (not claimed)": [
+    23,
+    37,
+    47
+   ],
+   "bad HCN": []
+  }
+ },
+ {
+  "id": "P15-R27",
+  "holds": true,
+  "tested": "P1 P1' < p1 p1' p1'' for primes 11 <= p1 < 10^6; 27/8 < 4; a_{p1} = 1 for every HCN with p1 >= 11",
+  "detail": {
+   "bad primes": [],
+   "bad HCN": []
+  }
+ },
+ {
+  "id": "P15-R28",
+  "holds": true,
+  "tested": "all HCN <= 10^18; N'=2^(a-1)*3*5 < 2^a*3^2 (15 < 18) and 3(1+a) > 4a <=> a < 3",
+  "detail": {
+   "exceptions": [
+    4,
+    36
+   ]
+  }
+ },
+ {
+  "id": "P15-R29",
+  "holds": true,
+  "tested": "P1 <= 2 p1 for all primes p1 < 10^6 (so P1 < p1^2 for p1 > 2 and log P1 - log p1 <= log 2); a prime in (x, 3x) for all integers 1 <= x < 333333",
+  "detail": {
+   "bad": [],
+   "bad 3x": []
+  }
+ },
+ {
+  "id": "P15-R30",
+  "holds": true,
+  "tested": "every HCN 2 <= N <= 10^18: N = prod_{r=1}^{a2} (2*3*...*p_r), p1 >= p2 >= ..., a2 rows",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R31",
+  "holds": true,
+  "tested": "(50) on every HCN <= 10^18, all primes lam != nu up to two primes past p1; N' built and d(N') < d(N) confirmed directly",
+  "detail": {
+   "N' tested": 11792,
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R32",
+  "holds": true,
+  "tested": "(51),(52) on every HCN <= 10^18 with N' = N mu / lam^(1+[log mu/log lam]) built directly",
+  "detail": {
+   "N' tested": 7949,
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R33",
+  "holds": true,
+  "tested": "(53) for all lam, mu, nu and (54) for all lam <= p1 on every HCN <= 10^18; his four examples for lam = 2",
+  "detail": {
+   "examples (lower, upper) for a2": {
+    "3": [
+     1,
+     4
+    ],
+    "5": [
+     2,
+     4
+    ],
+    "7": [
+     2,
+     6
+    ],
+    "11": [
+     3,
+     6
+    ]
+   },
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R34",
+  "holds": true,
+  "tested": "exact power form of (55) from (54): p1 < lam^(1+a_lam) and lam^a_lam <= P1^2, every HCN",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R35",
+  "holds": true,
+  "tested": "(56) floor form on every HCN <= 10^18: N' = N lam^e1 / mu^(1+e2) with e1, e2 the exact integer square-root floors (lam^(e^2) <= mu^c)",
+  "detail": {
+   "N' tested": 1707,
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R36",
+  "holds": true,
+  "tested": "(59) squared: (a_l log l - a_m log m)^2 < 4(1+a_l+a_m) log l log m, every HCN, all prime pairs up to P1, certified log2 brackets",
+  "detail": {
+   "pairs": 11792,
+   "largest D": 1024,
+   "bad": [],
+   "undecided": []
+  }
+ },
+ {
+  "id": "P15-R37",
+  "holds": true,
+  "tested": "finite data only (asymptotic ~ relation): ratios a_lam log lam / (a_2 log 2) on the six largest HCN <= 10^18, as exact brackets",
+  "detail": [
+   {
+    "N": 299204161595539200,
+    "a_3 log 3 / (a2 log 2)": [
+     "4869/8192",
+     "1246467/2097152"
+    ],
+    "a_5 log 5 / (a2 log 2)": [
+     "608679/1048576",
+     "76085/131072"
+    ],
+    "a_7 log 7 / (a2 log 2)": [
+     "735931/1048576",
+     "183983/262144"
+    ]
+   },
+   {
+    "N": 374005201994424000,
+    "a_3 log 3 / (a2 log 2)": [
+     "1623/2048",
+     "415489/524288"
+    ],
+    "a_5 log 5 / (a2 log 2)": [
+     "608679/524288",
+     "76085/65536"
+    ],
+    "a_7 log 7 / (a2 log 2)": [
+     "735931/786432",
+     "183983/196608"
+    ]
+   },
+   {
+    "N": 448806242393308800,
+    "a_3 log 3 / (a2 log 2)": [
+     "1623/1792",
+     "415489/458752"
+    ],
+    "a_5 log 5 / (a2 log 2)": [
+     "608679/917504",
+     "76085/114688"
+    ],
+    "a_7 log 7 / (a2 log 2)": [
+     "105133/131072",
+     "183983/229376"
+    ]
+   },
+   {
+    "N": 673209363589963200,
+    "a_3 log 3 / (a2 log 2)": [
+     "2705/2048",
+     "2077445/1572864"
+    ],
+    "a_5 log 5 / (a2 log 2)": [
+     "202893/262144",
+     "76085/98304"
+    ],
+    "a_7 log 7 / (a2 log 2)": [
+     "735931/786432",
+     "183983/196608"
+    ]
+   },
+   {
+    "N": 748010403988848000,
+    "a_3 log 3 / (a2 log 2)": [
+     "4869/7168",
+     "1246467/1835008"
+    ],
+    "a_5 log 5 / (a2 log 2)": [
+     "1826037/1835008",
+     "228255/229376"
+    ],
+    "a_7 log 7 / (a2 log 2)": [
+     "105133/131072",
+     "183983/229376"
+    ]
+   },
+   {
+    "N": 897612484786617600,
+    "a_3 log 3 / (a2 log 2)": [
+     "1623/2048",
+     "415489/524288"
+    ],
+    "a_5 log 5 / (a2 log 2)": [
+     "608679/1048576",
+     "76085/131072"
+    ],
+    "a_7 log 7 / (a2 log 2)": [
+     "735931/1048576",
+     "183983/262144"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P15-R38",
+  "holds": true,
+  "tested": "polynomial identities 4XY-(X+Y-S)^2 = 4XS-(X+S-Y)^2 = 4(mx+ny+mn)-(x-y)^2 (X=x+n, Y=y+m, S=m+n) checked symbolically, plus 3000 random rational instances",
+  "detail": {
+   "identities": true,
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R39",
+  "holds": true,
+  "tested": "(63),(64) (hence (65), mu=2) on every HCN, all prime pairs up to P1, sqrt-free squared forms, certified",
+  "detail": {
+   "pairs": 11792,
+   "D": 1024,
+   "bad63": [],
+   "bad64": [],
+   "undecided": []
+  }
+ },
+ {
+  "id": "P15-R40",
+  "holds": false,
+  "tested": "(66), (67) [lam <= mu] and (67') [lam >= mu, as printed] on every HCN with p1 <= 23, all prime triples up to P1, certified log2 brackets; (67') read for ALL lam as printed",
+  "detail": {
+   "66": {
+    "tested": 6164,
+    "failures": 0
+   },
+   "67": {
+    "tested": 29041,
+    "failures": 0
+   },
+   "67'": {
+    "tested": 29041,
+    "failures": 86
+   },
+   "67' with lam <= mu": {
+    "tested": 29041,
+    "failures": 0
+   },
+   "(67') failures with lam <= p1 (a_lam >= 1)": 0,
+   "(67') failures: all have a_lam = 0 (lam = P1); first ones (N, lam, mu, nu)": [
+    [
+     10080,
+     11,
+     2,
+     2
+    ],
+    [
+     20160,
+     11,
+     2,
+     2
+    ],
+    [
+     45360,
+     11,
+     2,
+     3
+    ],
+    [
+     50400,
+     11,
+     2,
+     2
+    ],
+    [
+     110880,
+     13,
+     2,
+     2
+    ],
+    [
+     221760,
+     13,
+     2,
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "id": "P15-R41",
+  "holds": true,
+  "tested": "(68) on every HCN: N' = N * prod_{q<=mu} q^[log lam/(pi(mu) log q)] / lam for mu^pi(mu) < lam <= p1, built directly",
+  "detail": {
+   "N' tested": 1653,
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R43",
+  "holds": true,
+  "tested": "(70) floor form on every HCN: N' = N lam / prod_{q<=mu} q^(1+[log lam/(pi(mu) log q)]), mu <= p1, lam > mu (primes < 2750), built directly",
+  "detail": {
+   "N' tested": 278008,
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R45",
+  "holds": true,
+  "tested": "(77) [log p1/log 2] <= a2 <= 2[log 2P1/log 2] - 2 on every HCN <= 10^18",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R46",
+  "holds": true,
+  "tested": "(65)/(78): mu = 2 in (63), every HCN, every prime lam up to P1",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R47",
+  "holds": true,
+  "tested": "finite data only (asymptotic): (84)-(86) ratios on the five largest HCN <= 10^18 (outward brackets)",
+  "detail": [
+   {
+    "N": 374005201994424000,
+    "p1": 37,
+    "a_2 log 2 / (log p1/log 2)": "7983/10000..7984/10000",
+    "a_3 log 3 / (log p1/log 2)": "6326/10000..6327/10000",
+    "a_5 log 5 / (log p1/log 2)": "9268/10000..9269/10000"
+   },
+   {
+    "N": 448806242393308800,
+    "p1": 37,
+    "a_2 log 2 / (log p1/log 2)": "9313/10000..9314/10000",
+    "a_3 log 3 / (log p1/log 2)": "8435/10000..8436/10000",
+    "a_5 log 5 / (log p1/log 2)": "6178/10000..6179/10000"
+   },
+   {
+    "N": 673209363589963200,
+    "p1": 37,
+    "a_2 log 2 / (log p1/log 2)": "7983/10000..7984/10000",
+    "a_3 log 3 / (log p1/log 2)": "10544/10000..10545/10000",
+    "a_5 log 5 / (log p1/log 2)": "6178/10000..6179/10000"
+   },
+   {
+    "N": 748010403988848000,
+    "p1": 37,
+    "a_2 log 2 / (log p1/log 2)": "9313/10000..9314/10000",
+    "a_3 log 3 / (log p1/log 2)": "6326/10000..6327/10000",
+    "a_5 log 5 / (log p1/log 2)": "9268/10000..9269/10000"
+   },
+   {
+    "N": 897612484786617600,
+    "p1": 37,
+    "a_2 log 2 / (log p1/log 2)": "10644/10000..10645/10000",
+    "a_3 log 3 / (log p1/log 2)": "8435/10000..8436/10000",
+    "a_5 log 5 / (log p1/log 2)": "6178/10000..6179/10000"
+   }
+  ]
+ },
+ {
+  "id": "P15-R49",
+  "holds": false,
+  "tested": "finite proxy of an asymptotic statement: a_lam versus A = [(2^(log lam/log p1)-1)^-1] (A certified by exact log2 brackets) for every HCN and lam < p1; 'error never exceeding 1' tested on lam^2 <= p1 (range I lies inside small lam)",
+  "detail": {
+   "distribution of a_lam - A": {
+    "-2": 6,
+    "-1": 74,
+    "0": 806,
+    "1": 133,
+    "2": 25,
+    "3": 4
+   },
+   "|a-A|>1 with lam^2<=p1": [
+    [
+     240,
+     2,
+     4,
+     2
+    ],
+    [
+     720,
+     2,
+     4,
+     2
+    ],
+    [
+     10080,
+     2,
+     5,
+     3
+    ],
+    [
+     20160,
+     2,
+     6,
+     3
+    ],
+    [
+     50400,
+     2,
+     5,
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "P15-R50",
+  "holds": true,
+  "tested": "exact: 11.048 <= (2^(1/8)-1)^-1 < 11.049 via 2*11048^8 <= 12048^8 and 2*11049^8 > 12049^8; integer part 11",
+  "detail": {
+   "A": 11
+  }
+ },
+ {
+  "id": "P15-R53",
+  "holds": true,
+  "tested": "(122)-(123) condition lam^2 (log lam)^3 < (1/2) log p1 certified with ln brackets on every HCN <= 10^18: never met for lam >= 3 in range, so the strict-decrease claim is vacuous here",
+  "detail": {
+   "HCN where some lam >= 3 meets lam^2 (log lam)^3 < (1/2) log p1": [],
+   "threshold for lam = 3": "log p1 > 18 (log 3)^3, i.e. p1 > e^23.86",
+   "largest prime up to which exponents strictly decrease (last 5 HCN)": [
+    [
+     374005201994424000,
+     3
+    ],
+    [
+     448806242393308800,
+     5
+    ],
+    [
+     673209363589963200,
+     5
+    ],
+    [
+     748010403988848000,
+     3
+    ],
+    [
+     897612484786617600,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "id": "P15-R54",
+  "holds": true,
+  "tested": "finite data only (asymptotic in r = o(sqrt log p1)): (140)-(141) on the 8 largest HCN",
+  "detail": [
+   {
+    "N": 149602080797769600,
+    "p1 > p2 > ... > p_m strictly, m": 4,
+    "exponents present": [
+     1,
+     2,
+     3,
+     7
+    ]
+   },
+   {
+    "N": 224403121196654400,
+    "p1 > p2 > ... > p_m strictly, m": 3,
+    "exponents present": [
+     1,
+     2,
+     4,
+     6
+    ]
+   },
+   {
+    "N": 299204161595539200,
+    "p1 > p2 > ... > p_m strictly, m": 4,
+    "exponents present": [
+     1,
+     2,
+     3,
+     8
+    ]
+   },
+   {
+    "N": 374005201994424000,
+    "p1 > p2 > ... > p_m strictly, m": 4,
+    "exponents present": [
+     1,
+     2,
+     3,
+     6
+    ]
+   },
+   {
+    "N": 448806242393308800,
+    "p1 > p2 > ... > p_m strictly, m": 3,
+    "exponents present": [
+     1,
+     2,
+     4,
+     7
+    ]
+   },
+   {
+    "N": 673209363589963200,
+    "p1 > p2 > ... > p_m strictly, m": 3,
+    "exponents present": [
+     1,
+     2,
+     5,
+     6
+    ]
+   },
+   {
+    "N": 748010403988848000,
+    "p1 > p2 > ... > p_m strictly, m": 4,
+    "exponents present": [
+     1,
+     2,
+     3,
+     7
+    ]
+   },
+   {
+    "N": 897612484786617600,
+    "p1 > p2 > ... > p_m strictly, m": 3,
+    "exponents present": [
+     1,
+     2,
+     4,
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P15-R55",
+  "holds": true,
+  "tested": "finite data only (asymptotic (146)-(147)); outward thousandths brackets",
+  "detail": [
+   {
+    "N": 448806242393308800,
+    "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+    "log p_3 / log(1+1/3) / (log p1/log 2)": "733/1000..734/1000",
+    "log p_4 / log(1+1/4) / (log p1/log 2)": "945/1000..946/1000"
+   },
+   {
+    "N": 673209363589963200,
+    "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+    "log p_3 / log(1+1/3) / (log p1/log 2)": "733/1000..734/1000",
+    "log p_4 / log(1+1/4) / (log p1/log 2)": "945/1000..946/1000"
+   },
+   {
+    "N": 748010403988848000,
+    "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+    "log p_3 / log(1+1/3) / (log p1/log 2)": "1073/1000..1074/1000",
+    "log p_4 / log(1+1/4) / (log p1/log 2)": "596/1000..597/1000"
+   },
+   {
+    "N": 897612484786617600,
+    "log p_2 / log(1+1/2) / (log p1/log 2)": "921/1000..922/1000",
+    "log p_3 / log(1+1/3) / (log p1/log 2)": "733/1000..734/1000",
+    "log p_4 / log(1+1/4) / (log p1/log 2)": "945/1000..946/1000"
+   }
+  ]
+ },
+ {
+  "id": "P15-R56",
+  "holds": true,
+  "tested": "(153): exact part theta(p1) <= log N (primorial <= N); the O(1) itself is finite data",
+  "detail": [
+   {
+    "N": 299204161595539200,
+    "p1": 37,
+    "theta(p1) <= log N": true,
+    "log p1 - loglog N in": "-84/1000..-83/1000"
+   },
+   {
+    "N": 374005201994424000,
+    "p1": 37,
+    "theta(p1) <= log N": true,
+    "log p1 - loglog N in": "-90/1000..-89/1000"
+   },
+   {
+    "N": 448806242393308800,
+    "p1": 37,
+    "theta(p1) <= log N": true,
+    "log p1 - loglog N in": "-94/1000..-93/1000"
+   },
+   {
+    "N": 673209363589963200,
+    "p1": 37,
+    "theta(p1) <= log N": true,
+    "log p1 - loglog N in": "-104/1000..-103/1000"
+   },
+   {
+    "N": 748010403988848000,
+    "p1": 37,
+    "theta(p1) <= log N": true,
+    "log p1 - loglog N in": "-107/1000..-106/1000"
+   },
+   {
+    "N": 897612484786617600,
+    "p1": 37,
+    "theta(p1) <= log N": true,
+    "log p1 - loglog N in": "-111/1000..-110/1000"
+   }
+  ]
+ },
+ {
+  "id": "P15-R57",
+  "holds": true,
+  "tested": "exact ratios H_{k+1}/H_k for all HCN <= 10^18 (<= 2 everywhere; the limit 1 is asymptotic)",
+  "detail": {
+   "last 6 ratios": [
+    "4/3",
+    "5/4",
+    "6/5",
+    "3/2",
+    "10/9",
+    "6/5"
+   ],
+   "ratios > 3/2 among the last 40": []
+  }
+ },
+ {
+  "id": "P15-R58",
+  "holds": true,
+  "tested": "(164) d(N) = 2^(pi(p1)-pi(p2)) 3^(pi(p2)-pi(p3)) ... (1+a2)^pi(p_a2), every HCN",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R59",
+  "holds": true,
+  "tested": "(165): every prime factor of d(N) is <= 1 + a2, every HCN",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R60",
+  "holds": true,
+  "tested": "finite data only for (166)-(167)",
+  "detail": [
+   {
+    "N": 299204161595539200,
+    "alpha_2 (power of 2 in d)": 10,
+    "pi(p1)": 12,
+    "pi(p2)": 4
+   },
+   {
+    "N": 374005201994424000,
+    "alpha_2 (power of 2 in d)": 12,
+    "pi(p1)": 12,
+    "pi(p2)": 4
+   },
+   {
+    "N": 448806242393308800,
+    "alpha_2 (power of 2 in d)": 11,
+    "pi(p1)": 12,
+    "pi(p2)": 4
+   },
+   {
+    "N": 673209363589963200,
+    "alpha_2 (power of 2 in d)": 9,
+    "pi(p1)": 12,
+    "pi(p2)": 4
+   },
+   {
+    "N": 748010403988848000,
+    "alpha_2 (power of 2 in d)": 15,
+    "pi(p1)": 12,
+    "pi(p2)": 4
+   },
+   {
+    "N": 897612484786617600,
+    "alpha_2 (power of 2 in d)": 8,
+    "pi(p1)": 12,
+    "pi(p2)": 4
+   }
+  ]
+ },
+ {
+  "id": "P15-R62",
+  "holds": true,
+  "tested": "finite data only for (181): dd(N) of the largest HCN",
+  "detail": [
+   {
+    "N": 374005201994424000,
+    "d": 86016,
+    "dd": 52
+   },
+   {
+    "N": 448806242393308800,
+    "d": 92160,
+    "dd": 72
+   },
+   {
+    "N": 673209363589963200,
+    "d": 96768,
+    "dd": 80
+   },
+   {
+    "N": 748010403988848000,
+    "d": 98304,
+    "dd": 32
+   },
+   {
+    "N": 897612484786617600,
+    "d": 103680,
+    "dd": 90
+   }
+  ]
+ },
+ {
+  "id": "P15-R63",
+  "holds": true,
+  "tested": "d(N) of the computed HCN with d <= 10080 (the table range): exponents m with k*2^m a value of d(N)",
+  "detail": {
+   "7*2^m": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "9*2^m": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "5*2^m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "m with 5*2^m <= 10080 but not a d(HCN) ('begun to disappear')": [
+    0,
+    9,
+    10
+   ],
+   "2^m": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ {
+  "id": "P15-R64",
+  "holds": true,
+  "tested": "least number with 2^18 divisors (exact search) = 2^7 3^3 5^3 7 11 ... 43; the smaller 2^8 3^4 5^3 7^2 11 ... 41 has 135*2^11 divisors; for 18 <= m < 70 the least number with 2^m divisors is beaten by a smaller number (explicit search, or by the complete HCN list <= 10^34), so is not HCN",
+  "detail": {
+   "m with no improvement found": [],
+   "m with d(HCN)=2^m (all HCN <= 10^34)": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  }
+ },
+ {
+  "id": "P15-R65",
+  "holds": true,
+  "tested": "least number with 7*2^13 divisors (exact search) equals 2^6 3^3 5^3 7 11 ... 37 (OCR exponents reconstructed); 2^9 3^4 5^2 7^2 11 ... 31 is smaller with 225*2^8 divisors; for 13 <= m < 22 the least number with 7*2^m divisors is beaten (explicit search, or by the complete HCN list <= 10^34)",
+  "detail": {
+   "least": 53429314570632000,
+   "m with no improvement": [],
+   "m with d(HCN)=7*2^m (all HCN <= 10^34)": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "id": "P15-R66",
+  "holds": true,
+  "tested": "SHCN for x = 2..6 (eps = 1/x): d(M)^x S <= d(S)^x M for every Hardy-Ramanujan M <= 10^18 (which covers every M <= 10^18), equality only at M = S; S in the HCN list",
+  "detail": [
+   {
+    "x": 2,
+    "S": 12,
+    "violations": [],
+    "equality only at": [
+     12
+    ],
+    "S is HCN": true
+   },
+   {
+    "x": 3,
+    "S": 2520,
+    "violations": [],
+    "equality only at": [
+     2520
+    ],
+    "S is HCN": true
+   },
+   {
+    "x": 4,
+    "S": 21621600,
+    "violations": [],
+    "equality only at": [
+     21621600
+    ],
+    "S is HCN": true
+   },
+   {
+    "x": 5,
+    "S": 6064949221531200,
+    "violations": [],
+    "equality only at": [
+     6064949221531200
+    ],
+    "S is HCN": true
+   },
+   {
+    "x": 6,
+    "S": 780296143507862696557498656000,
+    "violations": [],
+    "equality only at": [],
+    "S is HCN": "beyond list"
+   }
+  ]
+ },
+ {
+  "id": "P15-R67",
+  "holds": true,
+  "tested": "rational x = u/v (v <= 6, 1 <= x <= 7, 73 values): p1 <= 2^x < P1 and the two-sided bounds (189),(190) giving a_lam = [(lam^(1/x)-1)^-1], all exact power comparisons",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R68",
+  "holds": true,
+  "tested": "rational grid x: p_r is the largest prime <= (1+1/r)^x; N = prod_r primorial((1+1/r)^x); d(N) = prod_r ((r+1)/r)^pi((1+1/r)^x) - all exact",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R69",
+  "holds": true,
+  "tested": "(198) for x = 1..6 and (200) over every Hardy-Ramanujan M <= 10^18 (covers all N <= 10^18); equality at N = 2^2 3, 2^3 3^2 5 7, 2^5 3^3 5^2 7 11 13 (OCR exponents reconstructed)",
+  "detail": {
+   "(198)": [
+    {
+     "x": 1,
+     "S": 2,
+     "d(S)": 2,
+     "violations": 0
+    },
+    {
+     "x": 2,
+     "S": 12,
+     "d(S)": 6,
+     "violations": 0
+    },
+    {
+     "x": 3,
+     "S": 2520,
+     "d(S)": 48,
+     "violations": 0
+    },
+    {
+     "x": 4,
+     "S": 21621600,
+     "d(S)": 576,
+     "violations": 0
+    },
+    {
+     "x": 5,
+     "S": 6064949221531200,
+     "d(S)": 40320,
+     "violations": 0
+    },
+    {
+     "x": 6,
+     "S": 780296143507862696557498656000,
+     "d(S)": 13271040,
+     "violations": 0
+    }
+   ],
+   "(200) violations": [
+    [],
+    [],
+    []
+   ],
+   "equality cases": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "id": "P15-R70",
+  "holds": true,
+  "tested": "N_n = pi_1...pi_n equals the SHCN of a rational x strictly between x_n and x_{n+1} (n < 40); consecutive ratios prime; every N_n <= 10^18 is in the HCN list",
+  "detail": {
+   "bad": [],
+   "SHCN <= 10^18": 23,
+   "not HCN": []
+  }
+ },
+ {
+  "id": "P15-R71",
+  "holds": true,
+  "tested": "(204): number of SHCN up to x equals sum_r pi((1+1/r)^x); (205): multiplicity of a prime w among pi_1..pi_n is [(w^(1/x)-1)^-1]; rational grid x in [1,7]",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R72",
+  "holds": true,
+  "tested": "finite data only (asymptotic equivalence)",
+  "detail": [
+   {
+    "n": 10,
+    "greatest pi": 13,
+    "n-th prime": 29
+   },
+   {
+    "n": 20,
+    "greatest pi": 29,
+    "n-th prime": 71
+   },
+   {
+    "n": 30,
+    "greatest pi": 59,
+    "n-th prime": 113
+   },
+   {
+    "n": 40,
+    "greatest pi": 89,
+    "n-th prime": 173
+   },
+   {
+    "n": 50,
+    "greatest pi": 127,
+    "n-th prime": 229
+   }
+  ]
+ },
+ {
+  "id": "P15-R73",
+  "holds": false,
+  "tested": "all 50 critical values x = log pi / log(1+1/r) <= 7 sorted with certified ln brackets (K=40); every legible pi_n and x_n of his table compared; his decimals followed by '...' are truncations",
+  "detail": {
+   "pi or x mismatches": [],
+   "printed x that is a rounding, not a truncation": [
+    [
+     46,
+     "6.7641",
+     "log 7/log(4/3)"
+    ]
+   ],
+   "x_50 < 7 < x_51": true,
+   "sequence pi_1..pi_50": [
+    2,
+    3,
+    2,
+    5,
+    2,
+    3,
+    7,
+    2,
+    11,
+    13,
+    2,
+    3,
+    5,
+    17,
+    19,
+    2,
+    23,
+    7,
+    29,
+    3,
+    31,
+    2,
+    37,
+    41,
+    43,
+    47,
+    5,
+    53,
+    59,
+    2,
+    11,
+    61,
+    3,
+    67,
+    71,
+    73,
+    79,
+    13,
+    83,
+    89,
+    2,
+    97,
+    101,
+    103,
+    107,
+    7,
+    109,
+    113,
+    17,
+    127
+   ],
+   "OCR-garbled decimals, true value matches the OCR string?": {
+    "22": false,
+    "13": false,
+    "10": false,
+    "37": false,
+    "50": false
+   }
+  }
+ },
+ {
+  "id": "P15-R77",
+  "holds": true,
+  "tested": "certified brackets: gamma via H_n - ln n - 1/(2n) (n=300) with the 1/(12n^2) bound, pi via Machin, ln via atanh series; printed 'approx.' values compared as rounded decimals (1.954 is not a truncation: the value is 1.95380...)",
+  "detail": {
+   "log 4pi - gamma in": [
+    "1953808e-6",
+    "1953810e-6"
+   ],
+   "printed": [
+    "1.954",
+    "2.046"
+   ]
+  }
+ },
+ {
+  "id": "P15-R79",
+  "holds": true,
+  "tested": "finite data only (asymptotic (238)): exact counts of SHCN",
+  "detail": [
+   {
+    "N up to": "10^3",
+    "number of SHCN": 6
+   },
+   {
+    "N up to": "10^6",
+    "number of SHCN": 10
+   },
+   {
+    "N up to": "10^9",
+    "number of SHCN": 14
+   },
+   {
+    "N up to": "10^12",
+    "number of SHCN": 17
+   },
+   {
+    "N up to": "10^15",
+    "number of SHCN": 20
+   },
+   {
+    "N up to": "10^18",
+    "number of SHCN": 23
+   }
+  ]
+ },
+ {
+  "id": "P15-R81",
+  "holds": true,
+  "tested": "consecutive SHCN S' < S <= 10^18: d(S) <= 2 d(S'); every HCN N strictly between has d(S)/2 < d(N) < d(S) and d(S') < d(N) < 2 d(S')",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R82",
+  "holds": true,
+  "tested": "N = (2.3.5...p1)(2.3.5...p2), p1 <= 2^x, p2 <= (3/2)^x, x = 2, 2.25, ..., for N <= 10^18: not HCN once x >= 4 (for small x the third factor is empty and N coincides with an SHCN)",
+  "detail": [
+   {
+    "x": "2",
+    "N": 12,
+    "HCN": true
+   },
+   {
+    "x": "9/4",
+    "N": 12,
+    "HCN": true
+   },
+   {
+    "x": "5/2",
+    "N": 60,
+    "HCN": true
+   },
+   {
+    "x": "11/4",
+    "N": 180,
+    "HCN": true
+   },
+   {
+    "x": "3",
+    "N": 1260,
+    "HCN": true
+   },
+   {
+    "x": "13/4",
+    "N": 1260,
+    "HCN": true
+   },
+   {
+    "x": "7/2",
+    "N": 13860,
+    "HCN": false
+   },
+   {
+    "x": "15/4",
+    "N": 180180,
+    "HCN": false
+   },
+   {
+    "x": "4",
+    "N": 900900,
+    "HCN": false
+   },
+   {
+    "x": "17/4",
+    "N": 290990700,
+    "HCN": false
+   },
+   {
+    "x": "9/2",
+    "N": 290990700,
+    "HCN": false
+   },
+   {
+    "x": "19/4",
+    "N": 6692786100,
+    "HCN": false
+   },
+   {
+    "x": "5",
+    "N": 42117702927300,
+    "HCN": false
+   },
+   {
+    "x": "21/4",
+    "N": 1558355008310100,
+    "HCN": false
+   }
+  ]
+ },
+ {
+  "id": "P15-R83",
+  "holds": true,
+  "tested": "(242'): d(N) for N = prod (2.3...x_i)^c_i, 400 random instances, exact",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R84",
+  "holds": true,
+  "tested": "d(N) a power of 2 iff every index is 2^k-1 (n <= 200000); (246)-(247) N = prod_k (2.3...x^(1/2^k)) has d(N) = 2^(sum pi(x^(1/2^k))) (integer x < 400)",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R85",
+  "holds": true,
+  "tested": "least number with 2^n divisors by exhaustive search equals the product of the first n of 2,3,4,5,7,9,11,13,16,17,... (primes, squares, fourth powers, ...), n <= 16",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R86",
+  "holds": true,
+  "tested": "reconstructed easy verification behind 'if n >= 3' in (252)->(253): n log((n+2)/(n+1)) / log(n+1) < 1/2, i.e. (n+2)^(2n) < (n+1)^(2n+1), exact for n <= 3000",
+  "detail": {
+   "fails for n": [
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "P15-R87",
+  "holds": true,
+  "tested": "exact core d(M^n) = prod (1 + n a_p) behind (254)-(255), 300 random cases",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R88",
+  "holds": true,
+  "tested": "N <= 1500: lcm(1..N) = prod p^[log N/log p] = prod_k (2.3...N^(1/k)), d(lcm) = prod ((k+1)/k)^pi(N^(1/k))",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R90",
+  "holds": true,
+  "tested": "4 <= N <= 1500: Legendre indices; primes in (N/(k+1), N/k] appear exactly k times for k <= [sqrt N]-1; d(N!) split as in (264)-(265)",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P15-R92",
+  "holds": true,
+  "tested": "N = 2^1 3^2 5^4 ... p^(p-1): d(N) = 2.3.5...p and dd(N) = 2^pi(p), first 12 primes",
+  "detail": {
+   "bad": []
+  }
+ }
+]

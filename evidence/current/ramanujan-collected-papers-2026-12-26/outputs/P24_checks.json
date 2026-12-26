@@ -1,0 +1,179 @@
+[
+ {
+  "id": "P24-R01",
+  "holds": true,
+  "tested": "every integer n <= 10^6 has a prime in (n, 2n] (equivalent to the statement for real x in [n, n+1))",
+  "detail": {
+   "bad": [],
+   "x < 162 verified directly": true
+  }
+ },
+ {
+  "id": "P24-R02",
+  "holds": true,
+  "tested": "(1) exponentiated: lcm(1..n) = prod_k (product of primes <= n^(1/k)), n <= 3000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R03",
+  "holds": true,
+  "tested": "(2) exponentiated: [x]! = prod_k lcm(1..[x/k]), n <= 800",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R04",
+  "holds": true,
+  "tested": "(3) exponentiated: lcm(1..n)/lcm(1..[sqrt n])^2 = prod_k P(n^(1/k))^((-1)^(k+1)), n <= 3000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R05",
+  "holds": true,
+  "tested": "(4) exponentiated: [x]!/[x/2]!^2 = prod_k lcm(1..[x/k])^((-1)^(k+1)), n <= 1200",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R06",
+  "holds": true,
+  "tested": "(5): psi(x) - 2 psi(sqrt x) <= theta(x) <= psi(x) as lcm(n) <= P(n) lcm([sqrt n])^2 and P(n) | lcm(n), n <= 6000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R07",
+  "holds": true,
+  "tested": "(6) exponentiated: lcm(n)/lcm(n/2) <= [x]!/[x/2]!^2 <= lcm(n) lcm(n/3)/lcm(n/2), n <= 4000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R08",
+  "holds": true,
+  "tested": "(7) at every integer x <= 800 with exact factorials and Machin brackets of pi for half-integer Gamma values; non-integral x rests on the monotonicity of Gamma (not re-checked)",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R09",
+  "holds": true,
+  "tested": "(8): log[x]! - 2 log[x/2]! < (3/4)x for x > 0: ([n]!/[n/2]!^2)^4 < e^(3n) with e > 2718/1000, every n <= 3000 (worst point of [n, n+1) is x = n)",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R10",
+  "holds": true,
+  "tested": "(9): log[x]! - 2 log[x/2]! > (2/3)x for x > 300: B^3 > e^(2(n+1)) with e < 2719/1000, n = 300..3000",
+  "detail": {
+   "bad": [],
+   "from which integer n the inequality holds through 400": 125
+  }
+ },
+ {
+  "id": "P24-R11",
+  "holds": true,
+  "tested": "(10): psi(x) - psi(x/2) < (3/4)x for x > 0: (lcm(n)/lcm(n/2))^4 < e^(3n), n <= 4000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R12",
+  "holds": true,
+  "tested": "(11): psi(x) - psi(x/2) + psi(x/3) > (2/3)x for x > 300, n = 300..4000 (worst point x -> n+1)",
+  "detail": {
+   "bad": [],
+   "largest n < 300 where it fails": 26
+  }
+ },
+ {
+  "id": "P24-R13",
+  "holds": true,
+  "tested": "(12): psi(x) < (3/2)x for x > 0: lcm(1..n)^2 < e^(3n), n <= 4000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R14",
+  "holds": true,
+  "tested": "(13): both steps exponentiated, n <= 4000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R15",
+  "holds": true,
+  "tested": "(14): theta(x) - theta(x/2) > x/6 - 3 sqrt x for x > 300: (P(n)/P(n/2))^6 > e^((n+1) - 18[sqrt(n+1)]), n = 300..6000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R16",
+  "holds": true,
+  "tested": "x/6 - 3 sqrt x > 0  <=>  x^2 > 324 x  <=>  x > 324 (zero at x = 324 exactly)",
+  "detail": {
+   "value at 324": 0
+  }
+ },
+ {
+  "id": "P24-R17",
+  "holds": true,
+  "tested": "(15): theta(2x) - theta(x) > 0 for x >= 162 (and all smaller x by direct verification), n <= 10^6",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R18",
+  "holds": true,
+  "tested": "(16): theta(x) - theta(x/2) <= (pi(x) - pi(x/2)) log x: P(n)/P(n/2) <= n^(pi(n)-pi(n/2)), n <= 6000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R19",
+  "holds": true,
+  "tested": "(17): pi(x) - pi(x/2) > (x/6 - 3 sqrt x)/log x for x > 300, as n^(6c) > e^((n+1) - 18[sqrt(n+1)]), n = 300..5000",
+  "detail": {
+   "bad": []
+  }
+ },
+ {
+  "id": "P24-R20",
+  "holds": true,
+  "tested": "(18) the thresholds 2, 11, 17, 29, 41 for pi(x) - pi(x/2) >= 1..5: exact counts for x <= 200000, the tail x > 200000 from (17) whose right side there exceeds 1000",
+  "detail": {
+   "first 12 thresholds": [
+    2,
+    11,
+    17,
+    29,
+    41,
+    47,
+    59,
+    67,
+    71,
+    97,
+    101,
+    107
+   ],
+   "tail certificate (RHS of (17) > 1000 at 200000)": true
+  }
+ }
+]
