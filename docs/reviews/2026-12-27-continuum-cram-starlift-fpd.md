@@ -117,12 +117,23 @@ The companion script is tools/check_continuum_lift_fpd.py. It loads the executab
 
 Independent exact probes performed for this note additionally checked 100,000 arbitrary signed 1–4096-bit FPD cases, 20,000 whole-primary FPD cases, 100,000 two-sided StarLift cases, and 100,000 LCM 2/11 recombination cases. All matched direct integer oracles. The generalized K-elimination probe covered 50,000 random positive anchor pairs and signed sources. These are exact arithmetic experiments, not a freshly compiled Lean build.
 
+## 10. A continuum-side 3-SAT observability fixture
+
+The new tools/check_continuum_3sat_observability.py is independent of NINE65 and exercises the target-fiber mechanism on a deterministic 10-variable, 22-clause 3-SAT formula:
+
+- 1,024 Boolean assignments, 107 satisfying assignments.
+- The primary square-index packet across 2, 3, 5 and 7 produces 94 fibers: 81 singleton rows plus 13 collision fibers containing 26 rows. No target variable is globally constant on every primary fiber.
+- A lazy linear shadow read L_11(x) = sum((i+1)*x_i) mod 11 is evaluated only for those 26 rows. It splits all 13 collision fibers, producing 107 distinct signatures and making all ten target variables observable within their fibers.
+- A cubic boundary observation mod 13 adds no further split on this fixture.
+
+This is an exact, source-enumerated observability result. The current probe enumerates all 2^10 candidate assignments; it is not yet a general SAT search algorithm or a runtime speedup claim. The next step is to wire the same source-bound residue queries into the solver's propagation/search path and measure which candidate branches can be eliminated before full assignment enumeration.
+
 ## 10. Deployment seams still to close
 
 1. Bind every sister read to the same source, event, operation and phase at the producer boundary.
 2. Replace the single-sister Config.covering() restriction with the LCM/gcd-compatible Recombinant resolver, preserving the no-Garner/no-mixed-radix compute path.
 3. Add the direct FPD observation provider at modulus |d|b (or |d|M for all primary lanes), with non-divisibility and stale-source rejection controls.
-4. Port the 3-SAT target-observability work into this continuum repository. The SAT layer must consume the same target-read contract and report exact unresolved fibers; NINE65 is not the destination implementation.
+4. Connect the new continuum-side 3-SAT observability fixture to a propagation/search path that can use the lazy 11-shadow query before enumerating all assignments. Preserve exact unresolved-fiber reporting; NINE65 is not the destination implementation.
 5. Keep analytic continuation, radial convergence rates/uniformity, and claims about zeta-zero locations as separate obligations. Exact residue addressing is not by itself a theorem about the zeros of ζ(s).
 
 The continuum path is therefore: coherent residue point → locally adaptive two-sided StarLift → gcd-reduced K-elimination and source-bound FPD → LCM-compatible Recombinant target views → Ramanujan/square-law and SAT consumers. The fixed primary is the floor; its derived observations supply the lift.
