@@ -1,0 +1,46 @@
+A1 self-gate on this file: PASS; source sha256: 85e4c64fcce02bf13aa180b6d01c068e609e9f7b45165a35f1484c956b5bcf7c
+module: 26197 bytes; sha256 7b4e6418fccc1c6f22b27fe600bc4b83d3a439a51c5bd36d48a126b84b2d1007; expected 7b4e6418fccc1c6f22b27fe600bc4b83d3a439a51c5bd36d48a126b84b2d1007; match: True
+static inspection: imports ['ast', 'math']; calls to open/eval/exec/compile/__import__ (name: lines) {'open': [616]}
+python: 3.13.18
+setup: primary S6 = (2, 3, 5, 7, 11, 13), M = 30030; sheet split 2730 x 11; adjacent anchor A = 30031
+  sister   260: d =  130, reduced a =    2, guards [2, 5, 13]
+  sister   365: d =    5, reduced a =   73, guards [5]
+  sister   584: d =    2, reduced a =  292, guards [2]
+  sister   819: d =  273, reduced a =    3, guards [3, 7, 13]
+  sister   242: d =   22, reduced a =   11, guards [2, 11]
+  sister 11960: d =  130, reduced a =   92, guards [2, 5, 13]
+  sister    36: d =    6, reduced a =    6, guards [2, 3]
+  sister   530: d =   10, reduced a =   53, guards [2, 5]
+  carried registers (coprime to M): [23, 37]; extension lanes: [17, 19]; guarded union: [2, 3, 5, 7, 11, 13]
+  R = 13051848227748; readable targets among (23, 37, 89, 178, 260, 11960): [23, 37, 260, 11960]
+  starting offsets: run_controls writes its own states, State.ingest(cfg, value, source tag, event) with [('12345', 'ctl', '0'), ('54321', 'foreign', '0'), ('x', 'ctl', '0'), ('x', 'ctl', '1')] and loops over range(start, stop, step) [('0', '200000', '97'), ('0', '30000', '7')]; the Dresden station rows were not supplied and are not used
+-- run_controls, carried registers 23 and 37 declared, extension lanes 17 and 19:
+  distinct_primary_tuples: 30030
+  T05_incompatible_pair: REJECTED
+  T08b_single_tray_step: REJECTED
+  O8_foreign_coprime_splice: REJECTED
+  T03f_off_by_one_defect: 2062/2062 REJECTED
+  oracle_tested_targets: [23, 37, 260, 11960]
+  oracle_skipped_unreadable: [89, 178]
+  mandatory controls with an entry in the report: ['T05', 'T08b', 'O8', 'T03f'] (4 of 4); without an entry: []
+  probe, +1 on the adjacent-anchor reading, State.admit on 2062 authentic states: {'gate 4 (T09)': 2062}
+-- run_controls, same sisters, no carried register, extension lanes 17 and 19:
+  distinct_primary_tuples: 30030
+  T05_incompatible_pair: REJECTED
+  T08b_single_tray_step: REJECTED
+  O8_foreign_coprime_splice: REJECTED
+  T03f_off_by_one_defect: 2062/2062 REJECTED
+  oracle_tested_targets: [23, 260, 11960]
+  oracle_skipped_unreadable: [37, 89, 178]
+  mandatory controls with an entry in the report: ['T05', 'T08b', 'O8', 'T03f'] (4 of 4); without an entry: []
+  probe, +1 on the adjacent-anchor reading, State.admit on 2062 authentic states: {'gate 4 (T09)': 2062}
+-- run_controls, same sisters, no carried register, no extension lanes:
+  distinct_primary_tuples: 30030
+  T05_incompatible_pair: REJECTED
+  T08b_single_tray_step: REJECTED
+  O8_foreign_coprime_splice: REJECTED
+  T03f_off_by_one_defect: 2062/2062 REJECTED
+  oracle_tested_targets: [23, 260, 11960]
+  oracle_skipped_unreadable: [37, 89, 178]
+  mandatory controls with an entry in the report: ['T05', 'T08b', 'O8', 'T03f'] (4 of 4); without an entry: []
+  probe, +1 on the adjacent-anchor reading, State.admit on 2062 authentic states: {'gate 4 (T03f)': 2062}

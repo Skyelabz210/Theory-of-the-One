@@ -30,7 +30,7 @@ roots = [
   "ShadowReconstruction", "ShadowPeriod", "GaussianEndpoint", "ShadowEndpoint", "ShadowEndpointValue24",
   "FORPsiRadial", "FOROrder24", "FORWatsonTerms", "FKTYReflection", "FOREvenRoot",
   "FORFiniteTransform", "FORWatsonBoundary", "FORWatsonQuotient", "FORWatsonCongruence",
-  "FORWatsonMultiplicity", "FORWatsonCharTwo", "FORWatsonCharThree",
+  "FORWatsonMultiplicity", "FORWatsonCharTwo", "FORWatsonCharThree", "ScheduleRadial",
 ]
 
 [[lean_lib]]
@@ -39,4 +39,7 @@ roots = ["CrankJacobiRectangle", "CrankQuintuple", "CrankComposeSeries", "CrankC
 
 [[lean_lib]]
 name = "PrimaryResidueTower"
-roots = ["SafeBasisCRT", "ResidueTopology", "ResidueCharacters", "ResidueParameters", "ResidueReadout"]
+roots = [
+  "SafeBasisCRT", "ResidueTopology", "ResidueCharacters", "ResidueParameters", "ResidueReadout",
+  "SisterSchedule", "ScheduleTower", "ScheduleCharacters", "SafeBasisPhase",
+]

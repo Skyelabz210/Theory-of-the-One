@@ -4,7 +4,7 @@
   "lean": "Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)",
   "lake": "Lake version 5.0.0-src+2fcce72 (Lean version 4.27.0-rc1)",
   "source_sha256": {
-    "AnalyticAudit.lean": "9f3fef1bb72ef1f2c2dcc9b5e7790b32aea29d5eeb9a1995804fda740ffc7834",
+    "AnalyticAudit.lean": "0bc5c3834ba0ea57e421c012b2d1eb444b82fc2d5298097af34ef000476ce72e",
     "BoundaryObservation34.lean": "73318ea3eb934774e0161e6110befe6ab3b8794ca33045eda40291c324d521c6",
     "BoundaryValues34.lean": "c66a4831ac0630cc459a6da9ae50c8583f360c6089e95d7015edb46bac269604",
     "CoefficientEvaluation.lean": "b2c60c60d2341f0477d6433cd1aae12627e5dcdad856d2ad232298f7572b410b",
@@ -61,13 +61,19 @@
     "ResidueReadout.lean": "bafd7a49b56069c05ad2b309b1cc04f4ff5fbefe98f72af26342ae90b07d38ac",
     "ResidueTopology.lean": "b6f2212cf2c831b30bc9ce7073b6264d6e8a43662c027c8de7d7a3a06e883be4",
     "SafeBasisCRT.lean": "4d5b4074e3c6d01797f2b1dc5fa422bdc404029610bb94b5056cc84e53795538",
+    "SafeBasisPhase.lean": "0f58ec5568d46f6a251bbd9296b9a470ba5007c9b3d76087c2b7e47023039723",
+    "ScheduleCharacters.lean": "46dd2958b49ef31ff4d988d1ad8a19c5d6651cd26e71dfdc5f7b6867b25ce891",
+    "ScheduleRadial.lean": "0d4929d26333f87a027f16f024218fc8848ae8be1174bf9f4b537947878e5f2f",
+    "ScheduleTower.lean": "ff9312c06e7859ad8589b5eb54d46efb766a4fde53aecc6258be77e5c6c249fa",
     "ShadowBounds.lean": "e2063b71dc32ab01aeab3aadcc2fa7b154b34a1cb80ba8c1e757a7ac8fe7ef3c",
     "ShadowConvergence.lean": "500423590e73923b515f81ed5ffd6bcfa239e2808656cdd01d5154993b2441cc",
+    "ShadowDirichlet.lean": "8371eb57c15f1b7f40a927d47a578ebefc83f784e3ac4b139755aa1d9fb0b210",
     "ShadowEndpoint.lean": "bda6fe117e17397a3d2698b1669ba58c69194d3d60809c92c6b428ae9ba38965",
     "ShadowEndpointValue24.lean": "81649f1cbb664eb4b5542a666697f2ac964acdfd51d28170951d5bca86a5b4ef",
     "ShadowGaussian.lean": "00a4d8bb9ad6366efaa31d669792dc0a10b83e2844da0111f2aa08ab9d7a28f3",
     "ShadowHecke.lean": "4f5c7c7a7685bba549db7252ba6356878dd1a481d9c77fcd97ea9a9f104ffbb5",
     "ShadowInfinite.lean": "98a7f31076c17d60fc21106093d8a68c0e985fbb5aabb21df953fa789e784ee1",
+    "ShadowMellin.lean": "ff6646f3d314924bbf402b335c9e8d38397856319a71eff75a1c4468c12a72e3",
     "ShadowMode.lean": "c68b98583c3da3c50d58adff4f40576ded271f4ecc925ae98c0a59e527b8fa3d",
     "ShadowOperator.lean": "a8ee50291285dd757fc465b2c5597c5f49ce684c731cca155ec8248996556081",
     "ShadowParity.lean": "3530a85c7a819cd8609523be4d2c76fd911a2384782133bd98fdda5d21cabb1c",
@@ -77,10 +83,11 @@
     "ShadowReadings.lean": "c44e42e87dbaec39d6e0538116ed7f0ff6dba5697683ba3d10a68acad202c2be",
     "ShadowReconstruction.lean": "1507fa4d744e60d6d8f12bec8b19af5959ef29164d38f411614014bc313462fb",
     "ShadowSectors.lean": "2737494692b2354190b7ff1607bc3210c4a8bf61bc241c6549291ba86404eede",
+    "SisterSchedule.lean": "3dda3224eab8b5be6b313cd8a9920956fc48825273978b225836f91d327a7999",
     "ThirdOrderRows.lean": "e4ab038de9d557b04d214e03034716ca66cb245bf5a5004a9c71f0100a93a339",
     "ThirdOrderTaylor.lean": "5aecf2287b8754df83ec5558f63b9de7b39aaa400affe08ce0ca2d2cc9f32466",
     "lake-manifest.json": "8d378ae8a3b5ddea4958ac94aed50eb575998f8e083c8d04aed4c52b0e5ce765",
-    "lakefile.toml": "1f87d8704e6837db7db3eae3239f6611f22cba5ce2cb3a06eb6ccb1296e8eafe",
+    "lakefile.toml": "7ef596769938c3f96b6ae03d05d79bfa64cff1a220dd7f93a55508a0e7fe4e54",
     "lean-toolchain": "194fcae7a59d3268baa175bd3e352dafab6954fe08a5b7caec13bedf36f80315",
     "verify_analytic.py": "bde7abd4e67bc96e97699f70d2df11e2ce6ac2e14fe050db5234896f19e501a3"
   },
@@ -91,6 +98,7 @@
     "CrankShadow11.lean": "7ab6c345ee8293b2a380617112a30a4ed475468e796a0815b40dfe5548dd0816",
     "ExactObservation.lean": "3e4f0dc07d9ecb189b4b3a7e490d07fad3a0f828e4ad773fa251876263a3f195",
     "FifthOrderSeries.lean": "ac57cdbece347b339a16a3c06d305a3ad52401893743b5791374f809d0667df4",
+    "HM02Coefficients.lean": "4563ebfb6512ebbe56ba8ff558adb08c225223aa4cc1ca7d8206712662c36ce4",
     "IntegerSpecialization.lean": "c7788921b59a7244e54d53cf1bda2013e3bacea98b9392b29c67b1fe91a3fa88",
     "MockTheta.lean": "1eb0029a97dcb10462c885add2fca207cd76113d960f73244cd9f4435e1c0699",
     "MockThetaFifthZero.lean": "abc149a565cc35150abc0e78de832effce02893a735c616c4ff98dd05494ef01",
@@ -388,6 +396,18 @@
     "FORWatsonCharThree": {
       "theorems": 23,
       "declarations": 24
+    },
+    "ScheduleRadial": {
+      "theorems": 31,
+      "declarations": 33
+    },
+    "ShadowDirichlet": {
+      "theorems": 31,
+      "declarations": 35
+    },
+    "ShadowMellin": {
+      "theorems": 39,
+      "declarations": 44
     }
   },
   "theorem_axioms": {
@@ -1143,6 +1163,307 @@
         "propext"
       ],
       "MockThetaAnalytic.xiHalf_project11_mockCompletion_eq_zero_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ShadowDirichlet": {
+      "MockThetaAnalytic.ShadowDirichlet.chi.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.chi_is_levelSix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.chi_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.coeff._proof_1": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.coeff.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.coeff_signed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.coeff_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.complement_hasSum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.degree_twist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.degree_zero": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.full_hasSum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.instFactPrimeOfNatNat_shadowDirichlet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.levelSix._proof_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.levelSix._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.levelSix._proof_3": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.levelSix._proof_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.signed_lane_zero": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.three_series": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.xi_from_weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.xi_zero_series": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.zeroCoeff.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.zero_hasSum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.zero_series": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowDirichlet.zero_series._simp_1_1": [],
+      "_private.ShadowDirichlet.0.MockThetaAnalytic.ShadowDirichlet.bound_chi": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowDirichlet.0.MockThetaAnalytic.ShadowDirichlet.selected_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowDirichlet.0.MockThetaAnalytic.ShadowDirichlet.selected_scaled._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowDirichlet.0.MockThetaAnalytic.ShadowDirichlet.selected_term": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowDirichlet.0.MockThetaAnalytic.ShadowDirichlet.square_inj": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowDirichlet.0.MockThetaAnalytic.ShadowDirichlet.square_term": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "legendreSym.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ShadowMellin": {
+      "MockThetaAnalytic.ShadowMellin.mode.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.normalized.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.rate._proof_1": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.ray.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.ray_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_convergent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin._simp_1_2": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin._simp_1_3": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin._simp_1_4": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin._simp_1_5": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin._simp_1_6": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin._simp_1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_hasMellin._simp_1_8": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.three_mellin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ShadowMellin.zero_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.coeff_off": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.coeff_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent._simp_1_1": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent._simp_1_2": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent._simp_1_3": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent._simp_1_4": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent._simp_1_5": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent._simp_1_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.convergent._simp_1_7": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.mass_summable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.nome_mode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer._simp_1_2": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer._simp_1_3": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer._simp_1_4": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer._simp_1_5": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer._simp_1_6": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer._simp_1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.normalized_transfer._simp_1_8": [
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.rate_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.root_mode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ShadowMellin.0.MockThetaAnalytic.ShadowMellin.transfer": [
         "Classical.choice",
         "Quot.sound",
         "propext"
@@ -8524,6 +8845,143 @@
         "propext"
       ],
       "_private.FORWatsonCharThree.0.MockThetaAnalytic.three_power_factorization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ScheduleRadial": {
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_address": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_eval\u2082": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.boundaryPolynomial_lane": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_fPackets_tendsto_boundary._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_iff_covers_even": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.cofinal_iff_covers_even._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.covered_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.covered_fPackets_tendsto_fkty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.map_boundaryValue": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.refinedStar_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_order34": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_tendsto_fkty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.safeBasis_refinedStar_tendsto_fkty._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_2": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_3": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_4": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_5": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_6": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stagePhase_root._simp_1_8": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot._proof_1": [
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_fPackets_tendsto_integer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_pow_primitive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_pow_primitive._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stageRoot_primitive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.ScheduleRadial.stage_fPackets_tendsto_boundary": [
         "Classical.choice",
         "Quot.sound",
         "propext"
