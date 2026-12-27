@@ -1,0 +1,19 @@
+Star tower of shell 36: lanes (36, 37, 1333)  capacity of rung 1 = 36*37 = 1332  rung 2 = 1332*1333 = 1775556
+
+order  k     exponents  top exponent max K0    max K1    past rung 1    star == line root value   Dec 13 record
+2      1     1          1 = 1^2      0         0         0              True         exact        matches
+4      2     4          4 = 2^2      0         0         0              True         exact        matches
+6      3     9          9 = 3^2      0         0         0              True         exact        matches
+8      4     16         16 = 4^2     0         0         0              True         exact        matches
+10     5     25         25 = 5^2     0         0         0              True         exact        matches
+12     6     36         36 = 6^2     1         0         0              True         exact        matches
+36     18    324        324 = 18^2   9         0         0              True         exact        -
+72     36    1296       1296 = 36^2  36        0         0              True         exact        -
+74     37    1369       1369 = 37^2  36        1         38             True         exact        -
+210    105   11025      11025 = 105^2 36        8         9694           True         exact        -
+
+Value at order 36 (the shell), in Z[x]/Phi_36, constant term first:
+    [0, -4, 4, -4, 4, -8, 0, -4, -4, 8, -4, 0]
+Value at order 72: 24 coefficients, sha256 9c7cef03050393e4 (full list in star_lift_ono_values.txt)
+Value at order 74: 36 coefficients, sha256 f86b2a65e2e74fc3 (full list in star_lift_ono_values.txt)
+Value at order 210: 48 coefficients, sha256 7c75862c147f0ccc (full list in star_lift_ono_values.txt)

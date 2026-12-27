@@ -1,0 +1,31 @@
+== Part A: skill formulas against kernel code
+S6, M = 30,030, A_ADJ = 30,031, split 2,730 x 11: match
+tower P_0 = M, A_t = P_t + 1, P_t+1 = P_t A_t: match; window after 3 rungs has 36 digits
+G2 exists in the kernel (skill section 2 omits it): gate 2 (A1): non-integer value 1.5
+G3 hook check (2 and 11): unreachable once full coverage passes (coverage set == S6 already contains 2 and 11)
+T03f: X mod a == (r_A + A_ADJ*(kappa mod a)) mod a, kappa = (g - r_A) mod M: 51672/51672
+general star K = (e*c*(g - A_reading)) mod A equals floor(X/M) for A = cM +- 1: 4985/4985
+sheet11 k = 6(s_11 - r_0) mod 11 equals the sheet floor(g/2730): 30030/30030
+PhaseLock22 j_11 = 6((S mod 11) - b_2) mod 11: 22/22 (formula holds; no PhaseLock22 in the v3.2 kernel)
+77/143 pullback: 11011 pairs, 1001 agree on lane 11
+SD-11 squares mod 11: [0, 1, 3, 4, 5, 9]
+op Q on lane 3: image size 2 of 3 (skill lists Q among bijective ops; it is 2-to-1 on units)
+op Q on lane 5: image size 3 of 5 (skill lists Q among bijective ops; it is 2-to-1 on units)
+op Q on lane 7: image size 4 of 7 (skill lists Q among bijective ops; it is 2-to-1 on units)
+op Q on lane 11: image size 6 of 11 (skill lists Q among bijective ops; it is 2-to-1 on units)
+op Q on lane 13: image size 7 of 13 (skill lists Q among bijective ops; it is 2-to-1 on units)
+v3.2 ingest of the signed source X = -1 (no tower): REFUSED: gate 4 (T09): extension lane 17 fault detected (expected 3, got 16) [also fired: T03f]
+order 34 (signed-window copy, rungs chosen from |X|): skill phase (r + 8 q_17) mod 34 == transduce(34) == X mod 34, and boundary_X == X: 6014/6014 (signed X, X past M*60061, |X| ~ 10^100)
+tropical wall D = -2K - b, b = D mod 2, K mod 11 = -(D+b)*6 mod 11: 2000/2000
+
+== Part B: the six pre-run checks
+(1) static gate on the kernel: PASS. Probes: {'float literal': 'rejected', 'Fermat pow(a, p - 2, p)': 'rejected', 'true division 1/2': 'admitted', 'def garner()': 'admitted', 'attribute lib.garner': 'admitted', 'X += step': 'admitted', 'stored K counter': 'admitted', 'prime-power lane': 'admitted', 'Fermat with literal exponent': 'admitted'}
+(2) run_controls full: {'distinct_primary_tuples': 30030, 'T05_incompatible_pair': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'T08b_single_tray_step': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'O8_foreign_coprime_splice': "REJECTED by O8 (all gates fired: ['O8', 'T03f', 'T09'])", 'T03f_off_by_one_defect': '2062/2062 REJECTED BY T03f', 'oracle_tested_targets': [4, 17, 34, 68, 12, 60061], 'oracle_skipped_unreadable': [23]}
+(2) run_controls carried=(): {'distinct_primary_tuples': 30030, 'T05_incompatible_pair': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'T08b_single_tray_step': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'O8_foreign_coprime_splice': "REJECTED by O8 (all gates fired: ['O8', 'T03f', 'T09'])", 'T03f_off_by_one_defect': '2062/2062 REJECTED BY T03f', 'oracle_tested_targets': [4, 17, 34, 68, 12], 'oracle_skipped_unreadable': [60061, 23]}
+(2) run_controls kernel Dresden config: {'distinct_primary_tuples': 30030, 'T05_incompatible_pair': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'T08b_single_tray_step': "REJECTED by T05 (all gates fired: ['T03f', 'T05'])", 'O8_foreign_coprime_splice': "REJECTED by O8 (all gates fired: ['O8', 'T03f', 'T09'])", 'T03f_off_by_one_defect': '2062/2062 REJECTED BY T03f', 'oracle_tested_targets': [4, 12, 23], 'oracle_skipped_unreadable': [17, 34, 68, 60061]}
+(3) step_add admitted; single-tray mutant fires ['O8', 'T03f', 'T05']
+(4) K_star == floor(X/M), sheet11 == floor(g/2730), boundary_X == X over every K in [0, 30030): 60060/60060
+(5) transduce == X mod b on readable targets (X >= 0 on v3.2, X < 0 on the signed copy): 52715/52715; unreadable: [(8, 'refused: gate 3 readability: sisters cannot resol'), (9, 'refused: gate 3 readability: sisters cannot resol'), (25, 'refused: gate 3 readability: sisters cannot resol'), (49, 'refused: gate 3 readability: sisters cannot resol'), (23, 'refused: gate 3 readability: sisters cannot resol')]; inconsistent sister fires ['T03f', 'T05']
+(6a) dispatcher ASMDX over B5: lane 11 runs D by 0 -> OpResult(Undefined(passthrough), val=0, op='D', lane=11); lane 2 parked -> OpResult(Ok, val=0, op='_', lane=2)
+(6b) heal_b8 single faults corrected: 345/345
+(6c) [X, v3.2 no tower boundary, v3.2 3 rungs (boundary, read 34), signed copy rungs from |X| (boundary, read 34)]: [(901830930, 'refused gate 4 (T09): extension lane 1', (True, True), (True, True)), (901843275, 'refused gate 4 (T09): extension lane 1', (True, True), (True, True)), ('~10^30', 'refused gate 4 (T09): extension lane 1', (True, True), (True, True)), ('~10^25', 'refused gate 4 (T09): extension lane 1', 'refused gate 4 (T09): extension lane 1', (True, True))]

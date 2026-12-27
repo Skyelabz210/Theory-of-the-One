@@ -1,0 +1,188 @@
+====================================================================================================
+nine65_v7 :: GarnerDigits
+  DEF crates/clockwork-core/src/garner.rs:153 [struct, pub] pub struct GarnerDigits {
+  USE src                      own-file 5 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: WindingCRT
+  DEF crates/exact_transcendentals/src/dyn_crt.rs:91 [struct, pub] pub struct WindingCRT {
+  USE src                      own-file 14 lines; other files 31 lines in 3 files
+        crates/exact_transcendentals/src/cram_fhe_bridge.rs:16,28,42,52,62
+        crates/exact_transcendentals/src/cram_harness.rs:37,121,123,129,131,137,140,142,183,188,...
+        crates/exact_transcendentals/src/recumbent.rs:17,23,27,40,42,60,77,79,152
+  USE src#cfg(test)            own-file 32 lines; other files 0 lines in 0 files
+  USE archived-copy            148 lines in 6 files (not listed)
+====================================================================================================
+nine65_v7 :: a_single_faulty_lane_moves_one_winding_while_garner_spreads_it
+  DEF crates/exact_transcendentals/src/cram_anchor.rs:832 [fn, cfg(test)] fn a_single_faulty_lane_moves_one_winding_while_garner_spreads_it() {
+====================================================================================================
+nine65_v7 :: cram_public_guardrail_manufactured_multiply_never_calls_garner
+  DEF crates/nine65/src/arithmetic/unified_rescale.rs:2282 [fn, cfg(test)] fn cram_public_guardrail_manufactured_multiply_never_calls_garner() {
+====================================================================================================
+nine65_v7 :: crt_garner
+  DEF crates/nine65/tests/arrow_emission_fhe_gate_matrix.rs:217 [fn] fn crt_garner(residues: &[u64], primes: &[u64]) -> Big {
+  USE tests/benches/examples   own-file 5 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: direct_crt_division_accounting_records_reads_without_mixed_radix_calls
+  DEF crates/exact_transcendentals/src/cram_ct.rs:3721 [fn, cfg(test)] fn direct_crt_division_accounting_records_reads_without_mixed_radix_calls() {
+====================================================================================================
+nine65_v7 :: garner
+  DEF crates/nine65/src/arithmetic/unified_rescale.rs:360 [fn, cfg(test)] fn garner(residues: &[u64], mods: &[u64]) -> Nine65Result<(u128, u128)> {
+  USE src                      own-file 0 lines; other files 3 lines in 2 files
+        crates/clockwork-core/src/lib.rs:40,50
+        security_proofs/src/k_elimination_attack.rs:255
+  USE src#cfg(test)            own-file 8 lines; other files 1 lines in 1 files
+        crates/exact_transcendentals/src/lane_projector.rs:227
+  USE tests/benches/examples   own-file 0 lines; other files 2 lines in 1 files
+        crates/nine65/tests/clockwork_cross_validation.rs:11,48
+  USE archived-copy            139 lines in 27 files (not listed)
+====================================================================================================
+nine65_v7 :: garner4_ntt
+  DEF crates/exact_transcendentals/src/composite_division.rs:230 [fn, pub] pub fn garner4_ntt(r: &[u128]) -> u128 {
+  USE src                      own-file 3 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: garner_2way
+  DEF crates/exact_transcendentals/src/k_elim.rs:708 [fn, cfg(test)] fn garner_2way() {
+====================================================================================================
+nine65_v7 :: garner_3way
+  DEF crates/exact_transcendentals/src/k_elim.rs:714 [fn, cfg(test)] fn garner_3way() {
+====================================================================================================
+nine65_v7 :: garner_5modulus_to_u128
+  DEF crates/exact_transcendentals/src/composite_division.rs:383 [fn] fn garner_5modulus_to_u128(ntt_residues: &[u128], lane4_residue: u128) -> u128 {
+  USE src                      own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: garner_call_count
+  DEF crates/exact_transcendentals/src/k_elim.rs:223 [fn, pub] pub(crate) fn garner_call_count() -> u64 {
+  USE src#cfg(test)            own-file 0 lines; other files 6 lines in 2 files
+        crates/exact_transcendentals/src/cram_machine.rs:898,909
+        crates/exact_transcendentals/src/transduction.rs:633,636,640,655
+  USE archived-copy            6 lines in 2 files (not listed)
+====================================================================================================
+nine65_v7 :: garner_ct_matches_standard
+  DEF crates/nine65/tests/clockwork_cross_validation.rs:92 [fn, cfg(test)] fn garner_ct_matches_standard() {
+====================================================================================================
+nine65_v7 :: garner_decompose
+  DEF crates/clockwork-core/src/garner.rs:217 [fn, pub] pub fn garner_decompose(residues: &[u64], moduli: &[u64]) -> GarnerDigits {
+  USE src#cfg(test)            own-file 2 lines; other files 0 lines in 0 files
+  USE tests/benches/examples   own-file 0 lines; other files 5 lines in 1 files
+        crates/nine65/tests/clockwork_cross_validation.rs:11,38,73,103,131
+  USE archived-copy            2 lines in 1 files (not listed)
+====================================================================================================
+nine65_v7 :: garner_decompose_ct
+  DEF crates/clockwork-core/src/garner.rs:273 [fn, pub] pub fn garner_decompose_ct(residues: &[u64], moduli: &[u64]) -> GarnerDigits {
+  USE src#cfg(test)            own-file 1 lines; other files 0 lines in 0 files
+  USE tests/benches/examples   own-file 0 lines; other files 2 lines in 1 files
+        crates/nine65/tests/clockwork_cross_validation.rs:11,104
+====================================================================================================
+nine65_v7 :: garner_decompose_ct_matches_standard
+  DEF crates/clockwork-core/src/garner.rs:402 [fn, cfg(test)] fn garner_decompose_ct_matches_standard() {
+====================================================================================================
+nine65_v7 :: garner_decompose_roundtrip_exhaustive
+  DEF crates/clockwork-core/src/garner.rs:383 [fn, cfg(test)] fn garner_decompose_roundtrip_exhaustive() {
+====================================================================================================
+nine65_v7 :: garner_extended_basis_keeps_small_value_after_modulus_exceeds_i128
+  DEF crates/exact_transcendentals/src/k_elim.rs:721 [fn, cfg(test)] fn garner_extended_basis_keeps_small_value_after_modulus_exceeds_i128() {
+====================================================================================================
+nine65_v7 :: garner_matches_crt_decode_multi_modulus
+  DEF crates/nine65/tests/clockwork_cross_validation.rs:61 [fn, cfg(test)] fn garner_matches_crt_decode_multi_modulus() {
+====================================================================================================
+nine65_v7 :: garner_matches_kelim_2_modulus
+  DEF crates/nine65/tests/clockwork_cross_validation.rs:17 [fn, cfg(test)] fn garner_matches_kelim_2_modulus() {
+====================================================================================================
+nine65_v7 :: garner_modulus_above_half_range_does_not_overflow
+  DEF crates/exact_transcendentals/src/k_elim.rs:755 [fn, cfg(test)] fn garner_modulus_above_half_range_does_not_overflow() {
+====================================================================================================
+nine65_v7 :: garner_partials
+  DEF crates/exact_transcendentals/src/cram_anchor.rs:913 [fn, cfg(test)] fn garner_partials(residues: &[(i128, i128)]) -> Vec<i128> {
+  USE src#cfg(test)            own-file 2 lines; other files 0 lines in 0 files
+  USE archived-copy            2 lines in 1 files (not listed)
+====================================================================================================
+nine65_v7 :: garner_reconstruct
+  DEF crates/math_utils/src/lib.rs:157 [fn, pub] pub fn garner_reconstruct(residues: &[u64], moduli: &[u64]) -> u128 {
+  DEF crates/exact_transcendentals/src/k_elim.rs:231 [fn, pub] pub fn garner_reconstruct(residues: &[(i128, i128)]) -> Option<i128> {
+  DEF crates/exact_transcendentals/src/lane_projector.rs:87 [fn, pub] pub fn garner_reconstruct(sig: &S8Signature) -> u32 {
+  DEF crates/qmnf-crtbigint/src/lib.rs:510 [fn, pub] pub fn garner_reconstruct(&self) -> u128 {
+  USE src                      own-file 3 lines; other files 4 lines in 2 files
+        crates/exact_transcendentals/src/chimera_page.rs:161,197
+        crates/exact_transcendentals/src/dyn_crt.rs:181,433
+  USE src#cfg(test)            own-file 15 lines; other files 4 lines in 3 files
+        crates/exact_transcendentals/src/cram_anchor.rs:905,906
+        crates/exact_transcendentals/src/cram_machine.rs:1413
+        crates/exact_transcendentals/src/transduction.rs:634
+  USE tests/benches/examples   own-file 0 lines; other files 7 lines in 2 files
+        crates/exact_transcendentals/tests/cram_gates.rs:50,425,435,445,779,780
+        crates/qmnf-crtbigint/tests/signed_regressions.rs:109
+  USE archived-copy            85 lines in 30 files (not listed)
+====================================================================================================
+nine65_v7 :: garner_reconstruct_signed
+  DEF crates/exact_transcendentals/src/lane_projector.rs:107 [fn, pub] pub fn garner_reconstruct_signed(sig: &S8Signature) -> i32 {
+  USE src                      own-file 1 lines; other files 0 lines in 0 files
+  USE src#cfg(test)            own-file 2 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: garner_reconstructs_arbitrary_in_range
+  DEF crates/exact_transcendentals/src/lane_projector.rs:221 [fn, cfg(test)] fn garner_reconstructs_arbitrary_in_range() {
+====================================================================================================
+nine65_v7 :: garner_reconstructs_max_minus_one
+  DEF crates/exact_transcendentals/src/lane_projector.rs:215 [fn, cfg(test)] fn garner_reconstructs_max_minus_one() {
+====================================================================================================
+nine65_v7 :: garner_reconstructs_one
+  DEF crates/exact_transcendentals/src/lane_projector.rs:209 [fn, cfg(test)] fn garner_reconstructs_one() {
+====================================================================================================
+nine65_v7 :: garner_reconstructs_zero
+  DEF crates/exact_transcendentals/src/lane_projector.rs:203 [fn, cfg(test)] fn garner_reconstructs_zero() {
+====================================================================================================
+nine65_v7 :: garner_rejects_non_coprime_lane_after_modulus_overflow
+  DEF crates/exact_transcendentals/src/k_elim.rs:739 [fn, cfg(test)] fn garner_rejects_non_coprime_lane_after_modulus_overflow() {
+====================================================================================================
+nine65_v7 :: garner_s8_roundtrip
+  DEF crates/exact_transcendentals/src/k_elim.rs:761 [fn, cfg(test)] fn garner_s8_roundtrip() {
+====================================================================================================
+nine65_v7 :: garner_wraps_around_s8_product
+  DEF crates/exact_transcendentals/src/lane_projector.rs:232 [fn, cfg(test)] fn garner_wraps_around_s8_product() {
+====================================================================================================
+nine65_v7 :: heterogeneous_projection_does_not_call_garner
+  DEF crates/exact_transcendentals/src/cram_machine.rs:897 [fn, cfg(test)] fn heterogeneous_projection_does_not_call_garner() {
+====================================================================================================
+nine65_v7 :: mixed_radix_cmp_digits
+  DEF crates/exact_transcendentals/src/composite_division.rs:170 [fn] fn mixed_radix_cmp_digits(a: &[u128; 6], b: &[u128; 6]) -> i32 {
+  USE src                      own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: mixed_radix_garner
+  DEF crates/exact_transcendentals/src/composite_division.rs:133 [fn, pub] pub fn mixed_radix_garner(&self) -> [u128; 6] {
+  USE src                      own-file 3 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: mixed_radix_half_v5
+  DEF crates/exact_transcendentals/src/composite_division.rs:200 [fn] fn mixed_radix_half_v5() -> [u128; 6] {
+  USE src                      own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: mixed_radix_sub_from_full
+  DEF crates/exact_transcendentals/src/composite_division.rs:206 [fn] fn mixed_radix_sub_from_full(a: &[u128; 6]) -> [u128; 6] {
+  USE src                      own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: mixed_radix_to_i128_positive
+  DEF crates/exact_transcendentals/src/composite_division.rs:182 [fn] fn mixed_radix_to_i128_positive(a: &[u128; 6]) -> i128 {
+  USE src                      own-file 2 lines; other files 0 lines in 0 files
+====================================================================================================
+nine65_v7 :: p2_anchored_read_is_garner_free
+  DEF crates/exact_transcendentals/tests/cram_gates.rs:422 [fn, cfg(test)] fn p2_anchored_read_is_garner_free() {
+====================================================================================================
+nine65_v7 :: p7_one_faulty_lane_is_contained_but_garner_spreads_it
+  DEF crates/exact_transcendentals/tests/cram_gates.rs:709 [fn, cfg(test)] fn p7_one_faulty_lane_is_contained_but_garner_spreads_it() {
+====================================================================================================
+nine65_v7 :: parallel_summation_matches_garner_oracle
+  DEF crates/nine65/src/arithmetic/unified_rescale.rs:2192 [fn, cfg(test)] fn parallel_summation_matches_garner_oracle() {
+====================================================================================================
+nine65_v7 :: test_garner_s6
+  DEF crates/math_utils/src/lib.rs:298 [fn, cfg(test)] fn test_garner_s6() {
+====================================================================================================
+nine65_v7 :: test_garner_small
+  DEF crates/math_utils/src/lib.rs:285 [fn, cfg(test)] fn test_garner_small() {
+====================================================================================================
+nine65_v7 :: transduction_does_not_call_garner_primitive
+  DEF crates/exact_transcendentals/src/transduction.rs:632 [fn, cfg(test)] fn transduction_does_not_call_garner_primitive() {
+====================================================================================================
+nine65_v7 :: try_garner_reconstruct
+  DEF crates/qmnf-crtbigint/src/lib.rs:502 [fn, pub] pub fn try_garner_reconstruct(&self) -> Result<u128, CrtError> {
+  USE src                      own-file 2 lines; other files 0 lines in 0 files
+  USE tests/benches/examples   own-file 0 lines; other files 3 lines in 1 files
+        crates/qmnf-crtbigint/tests/signed_regressions.rs:83,94,187
+  USE archived-copy            2 lines in 1 files (not listed)
