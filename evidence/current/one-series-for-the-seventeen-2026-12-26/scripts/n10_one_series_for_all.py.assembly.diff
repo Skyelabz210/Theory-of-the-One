@@ -1,0 +1,27 @@
+--- a/scripts/n10_one_series_for_all.py
++++ b/scripts/n10_one_series_for_all.py
+@@ -15,7 +15,9 @@
+ from fractions import Fraction as Fr
+ from math import gcd
+ 
+-sys.path.insert(0, '/home/claude/ram/work')
++import os as _os0
++# edited at assembly (27 Dec 2026): the folder of this file, where mt_fields.py sits (was the work machine's /home/claude/ram/work)
++sys.path.insert(0, _os0.path.dirname(_os0.path.abspath(__file__)))
+ from mt_fields import Field, show, at_root
+ 
+ LOG = []
+@@ -601,6 +603,13 @@
+ # ------------------------------------------------------------------ 8. the chart through the one series
+ say('')
+ say('8. THE CHART THROUGH THE ONE SERIES')
++# guard added at assembly (27 Dec 2026): section 8 needs the chart's two input files (arguments 1 and 2), which are not in this
++# repository; without them the run ends here, after sections 1 to 7, instead of stopping on the open() below.
++import os as _os
++if len(sys.argv) < 4 or not (_os.path.isfile(sys.argv[1]) and _os.path.isfile(sys.argv[2])):
++    say('   the chart inputs (arguments 1 and 2) are not available here: section 8 is not run. Sections 1 to 7 above are complete.')
++    say(f"   total time {time.time() - T0:.0f} s")
++    sys.exit(0)
+ spec = importlib.util.spec_from_file_location('n1', '/home/claude/ram/work/n1_natal_on_contract.py')
+ m1 = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(m1)
