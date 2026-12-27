@@ -1,0 +1,28 @@
+--- a/n11_laws_on_the_long_window.py
++++ b/n11_laws_on_the_long_window.py
+@@ -9,6 +9,7 @@
+        (3) the pair the register does not list: Q:F1 -> Q:F0 - (q;q), Q:chi1 -> Q:chi0 - 2(q;q), sign -eps5(l).
+ """
+ import sys
++from math import isqrt
+ import numpy as np
+ from fractions import Fraction as Fr
+ 
+@@ -115,7 +116,7 @@
+     return len(n), nz, fail
+ 
+ 
+-PRIMES = [p for p in range(5, 338) if all(p % d for d in range(2, int(p ** 0.5) + 1))]
++PRIMES = [p for p in range(5, 338) if all(p % d for d in range(2, isqrt(p) + 1))]
+ say(f"window q^{N}, lanes {PR[0]} and {PR[1]}, primes 5 to 337: {len(PRIMES)} primes")
+ say('')
+ say('1. THE LAWS THE REGISTER PREDICTS, WHOLE SERIES (control)')
+@@ -167,7 +168,7 @@
+             continue
+         def sqfree(x):
+             x = abs(x)
+-            return all(x % (p * p) for p in range(2, int(x ** 0.5) + 1))
++            return all(x % (p * p) for p in range(2, isqrt(x) + 1))
+         if d % 4 == 1 and sqfree(d):
+             out.append(d)
+         elif d % 4 == 0 and (d // 4) % 4 in (2, 3) and sqfree(d // 4):

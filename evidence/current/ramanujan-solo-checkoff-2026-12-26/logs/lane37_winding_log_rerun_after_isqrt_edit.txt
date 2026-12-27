@@ -1,0 +1,47 @@
+route a (tangent numbers): depth of lane 37 on B_w/w at w = 32 + 36K, K = 0..46: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1, 29: 1, 30: 1, 31: 1, 32: 1, 33: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1, 41: 1, 42: 1, 43: 1, 44: 2, 45: 1, 46: 1}
+windings with depth >= 2: [7, 44] | weights [284, 1616] | 0.5 s
+control, w = 30 + 36K: {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+route b (power sums below 37^2): depth at K = 0..36: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1, 29: 1, 30: 1, 31: 1, 32: 1, 33: 1, 34: 1, 35: 1, 36: 1} | 0.8 s
+the two routes agree at every K = 0..36: True
+level 1: (B_w/w)/37 on lane 37 at K = 0..36: [1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17]
+         every lap of 36 moves it by 21: True; read from K = 0, 1 alone: K = -1 x 21^-1 = 7 (mod 37)
+  j =  0  w =    284  depth 2  low digits of the sum [0, 0, 0, 0, 26, 15, 2, 11]  (0.0 s)
+  j =  1  w =   1616  depth 2  low digits of the sum [0, 0, 0, 0, 33, 21, 15, 31]  (0.0 s)
+  j =  2  w =   2948  depth 2  low digits of the sum [0, 0, 0, 0, 3, 23, 35, 23]  (0.1 s)
+  j =  3  w =   4280  depth 2  low digits of the sum [0, 0, 0, 0, 10, 19, 25, 25]  (0.1 s)
+  j =  4  w =   5612  depth 2  low digits of the sum [0, 0, 0, 0, 17, 10, 22, 36]  (0.2 s)
+  j =  5  w =   6944  depth 2  low digits of the sum [0, 0, 0, 0, 24, 33, 25, 19]  (0.3 s)
+  j =  6  w =   8276  depth 2  low digits of the sum [0, 0, 0, 0, 31, 14, 36, 11]  (0.4 s)
+  j =  7  w =   9608  depth 2  low digits of the sum [0, 0, 0, 0, 1, 28, 16, 13]  (0.4 s)
+  j =  8  w =  10940  depth 2  low digits of the sum [0, 0, 0, 0, 8, 36, 3, 24]  (0.4 s)
+  j =  9  w =  12272  depth 2  low digits of the sum [0, 0, 0, 0, 15, 2, 35, 6]  (0.5 s)
+  j = 10  w =  13604  depth 2  low digits of the sum [0, 0, 0, 0, 22, 0, 36, 35]  (0.7 s)
+  j = 11  w =  14936  depth 2  low digits of the sum [0, 0, 0, 0, 29, 30, 6, 0]  (0.8 s)
+  j = 12  w =  16268  depth 2  low digits of the sum [0, 0, 0, 0, 36, 18, 21, 10]  (0.9 s)
+  j = 13  w =  17600  depth 2  low digits of the sum [0, 0, 0, 0, 6, 2, 6, 30]  (1.0 s)
+  j = 14  w =  18932  depth 2  low digits of the sum [0, 0, 0, 0, 13, 17, 34, 21]  (1.1 s)
+  j = 15  w =  20264  depth 2  low digits of the sum [0, 0, 0, 0, 20, 27, 32, 22]  (1.1 s)
+  j = 16  w =  21596  depth 2  low digits of the sum [0, 0, 0, 0, 27, 32, 0, 33]  (1.3 s)
+  j = 17  w =  22928  depth 2  low digits of the sum [0, 0, 0, 0, 34, 32, 12, 15]  (1.5 s)
+  j = 18  w =  24260  depth 2  low digits of the sum [0, 0, 0, 0, 4, 28, 31, 6]  (1.5 s)
+  j = 19  w =  25592  depth 2  low digits of the sum [0, 0, 0, 0, 11, 18, 20, 7]  (1.6 s)
+  j = 20  w =  26924  depth 2  low digits of the sum [0, 0, 0, 0, 18, 3, 16, 17]  (1.6 s)
+  j = 21  w =  28256  depth 2  low digits of the sum [0, 0, 0, 0, 25, 20, 18, 36]  (1.7 s)
+  j = 22  w =  29588  depth 2  low digits of the sum [0, 0, 0, 0, 32, 32, 27, 27]  (2.2 s)
+  j = 23  w =  30920  depth 2  low digits of the sum [0, 0, 0, 0, 2, 3, 7, 28]  (2.1 s)
+  j = 24  w =  32252  depth 2  low digits of the sum [0, 0, 0, 0, 9, 5, 30, 0]  (2.2 s)
+  j = 25  w =  33584  depth 2  low digits of the sum [0, 0, 0, 0, 16, 2, 23, 19]  (2.6 s)
+  j = 26  w =  34916  depth 2  low digits of the sum [0, 0, 0, 0, 23, 31, 22, 10]  (2.9 s)
+  j = 27  w =  36248  depth 2  low digits of the sum [0, 0, 0, 0, 30, 18, 29, 10]  (3.0 s)
+  j = 28  w =  37580  depth 3  low digits of the sum [0, 0, 0, 0, 0, 1, 6, 20]  (3.2 s)
+  j = 29  w =  38912  depth 2  low digits of the sum [0, 0, 0, 0, 7, 15, 26, 1]  (3.5 s)
+  j = 30  w =  40244  depth 2  low digits of the sum [0, 0, 0, 0, 14, 24, 16, 29]  (3.8 s)
+  j = 31  w =  41576  depth 2  low digits of the sum [0, 0, 0, 0, 21, 28, 13, 29]  (3.3 s)
+  j = 32  w =  42908  depth 2  low digits of the sum [0, 0, 0, 0, 28, 27, 17, 1]  (3.9 s)
+  j = 33  w =  44240  depth 2  low digits of the sum [0, 0, 0, 0, 35, 21, 28, 19]  (4.0 s)
+  j = 34  w =  45572  depth 2  low digits of the sum [0, 0, 0, 0, 5, 11, 9, 10]  (3.9 s)
+  j = 35  w =  46904  depth 2  low digits of the sum [0, 0, 0, 0, 12, 32, 33, 9]  (3.8 s)
+  j = 36  w =  48236  depth 2  low digits of the sum [0, 0, 0, 0, 19, 11, 28, 18]  (3.9 s)
+level 2: (B_w/w)/37^2 on lane 37 at j = 0..36: [4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17, 1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20]
+         every lap of 1332 moves it by 21: True; read from j = 0, 1 alone: j = -4 x 21^-1 = 28 (mod 37)
+second digit: j with depth >= 3: [28] | weights [37580] | total 66.3 s

@@ -1,0 +1,2338 @@
+T3 PREREGISTRATION: the fitted "apart" rules for families A, B and G at the primes above 337, window q^4,000,000
+agent t3T3, 26 December 2026. Written and hashed BEFORE any array value at the positions of these primes was read.
+Arrays (read-only): ser_2147145001_4000000.bin and ser_2147024881_4000000.bin (sha256 in D1_generation_log.txt: 9d4989c8d0aad010fde54507efa6820de6696d180e75bb0608b34027538e93c0 and b60b2a8efe6bd7a46cb42d4ff3c93f672e65582d09ac0251e538fa4c0d05072d).
+Code that built this file: t3_lib.py, sha256 91774991e62a351ded0cad5256a32f1caeacc344b2aa159242029e4b9c6a0836.
+
+0. WORDS
+- Q:X is (q;q)_inf times X(q), stored as residues modulo the two lanes 2147145001 and 2147024881. A law (register Part I): Q:F(l^2 n + r) = sign * Q:G(n + t) on every n with l^2 n + r <= N; it holds when both lanes agree on every such n with the same sign.
+- Each series X is a constant (0, 1 or 2) + a piece c q^s g(q^a; q^m) + one infinite product with periodic exponents (record section 3.2). "The piece" below always means the piece WITH the constant of its form, times (q;q) (arrays rows 12 to 22 plus constant x row 0). "The product part" is Q:X minus that.
+- At a prime l and a family present there, the parts CLOSE APART when the same law (same r, t, sign) holds on the piece alone on every term of its window, in both lanes, for EVERY law of the family at l (it then holds on the product part too, because the sum obeys it). They close TOGETHER when the law fails on the piece for EVERY law of the family at l. MIXED = neither.
+- Family present at l: A iff (10/l) = -1 (laws f0,f1,psi0,psi1); B iff (5/l) = -1 (laws F0->F1, chi0->chi1); G iff (7/l) = -1 (three laws). Laws, r, t and signs exactly as register L1 and L5 to L8 (as coded in n11_laws_on_the_long_window.py, function predicted).
+
+1. THE RULES TESTED (the record one_series_for_the_seventeen.md, section 3.6 and the T3 row of section 4; found on the 1.4M window, primes 5 to 337)
+RULE A (corrected, found after the data): "the parts close apart unless l = x^2 + 2y^2 with 5 dividing neither x nor y". Recomputed here on q^1,400,000 before this file: agrees at 35 of 35 primes (apart 22 of 22, together 13 of 13). Same rule in classes of discriminant -200: together iff l is represented by 3x^2+2xy+17y^2 or 6x^2+4xy+9y^2 (the two statements agree at every A prime below 6000).
+RULE B (found after the data): "the parts close apart unless l = 7x^2 + 6xy + 12y^2 (discriminant -300); apart when l = 2 mod 3 or l = 3x^2 + 25y^2". Recomputed: 35 of 35 (apart 21 of 21, together 14 of 14); the two statements agree at every B prime below 6000.
+RULE G (Claude's reading, made from l <= 17 before the larger primes were run; passed 30 of 30 above 17): "apart when l = 3 mod 4", together when l = 1 mod 4. Recomputed: 34 of 34.
+(Claude's first reading for A, "apart when l = 5 or 7 mod 8", scored 26 of 32 above 17 and is not tested here; the corrected rule differs from it exactly at the primes l = 1 or 3 mod 8 whose x^2 + 2y^2 form has 5 dividing x or y: there it says APART.)
+
+2. TEST WINDOWS AND WHICH PRIMES
+- Window of a law at a prime l: n = 0, 1, ..., K-1 with K = floor((N - r)/l^2) + 1, N = 4000000, so the largest source position is l^2 (K-1) + r <= N; target positions n + t. (This is the register's K = floor(N/l^2) + 1 with the law's own r.)
+- Primes tested: every prime l > 337 at which some family is present and EVERY law of that family has K >= 1 (r <= N). A cell is one (prime, family).
+- Largest prime with a cell: A 4211, B 2503, G 2113. Beyond these a law has r > N and no term fits inside q^4,000,000 (family A: 9 l^2/40 > N; family B: 19 l^2/30 > N; family G: 25 l^2/28 > N).
+- Cells: 548 in all, 1753 laws. By family and tier (tier by the shortest window of the cell, K_min): A T1 21, T2 85, T3 157; B T1 18, T2 70, T3 66; G T1 20, T2 66, T3 45.
+  T1: K_min >= 12 (as long as the shortest window of the 1.4M fit, which had 12 terms); T2: 2 <= K_min <= 11; T3: K_min = 1 (the single term n = 0).
+- Predictions by family: A: apart 172, together 91; B: apart 107, together 47; G: apart 66, together 65.
+
+3. WHAT THE 1.4M WINDOW SAYS ABOUT HOW SOON THE TWO CLASSES SHOW (primes 5 to 337, read before this file)
+- Together primes, law by law (134 laws): first failing n is 0 at 107 laws and 1 at 27; none survives two terms. Apart primes (178 laws): the product part is nonzero at the source or the target on at least 6 terms in every law (fewest terms in any law 12).
+- So a window of two terms or more separates the classes at the 66 old primes, and one term does at about 80% of laws. That is why the tiers above are cut at K_min = 2 and at K_min = 1.
+
+4. SCORING (fixed here)
+S1. Control first: the whole series obeys every predicted law of the cell on every window term (register L2 to L8, out of sample at these primes). A cell where a whole-series law fails is CONTROL-FAIL: listed with its first failing n, not scored.
+S2. Verdict of a cell from the piece alone: APART (every law holds on every term, both lanes), TOGETHER (every law fails somewhere), MIXED (otherwise).
+S3. PASS iff the verdict equals the rule's prediction (strict). For T3 cells (one term) the weak form is used: a cell predicted apart passes iff no law fails; a cell predicted together passes iff at least one law fails.
+S4. Headline: strict PASS counts per family over T1 + T2, then T1 alone; T3 reported separately. Any MISS is analysed (step: why, refit as HYPOTHESIS_ACTIVE only after the verdicts are on file, then a hold-out test).
+S5. Secondary predictions (not part of PASS): (a) in every TOGETHER cell with K_min >= 2 every law first fails at n = 0 or n = 1; (b) the whole-series control passes in every cell; (c) the primes where Rule A differs from Claude's first reading (5 or 7 mod 8) are all APART.
+
+5. THE CELLS: l, family, prediction, basis, K_min, tier; then one line per law: source -> target, sign, r, t, K, last source position
+l=347 fam=B pred=apart tier=T1 Kmin=33 basis: l = 2 mod 3
+    F0->F1 sign=+ r=76259 t=0 K=33 last=3929347
+    chi0->chi1 sign=+ r=76259 t=0 K=33 last=3929347
+l=347 fam=G pred=apart tier=T1 Kmin=33 basis: l = 3 mod 4
+    G0->G1 sign=- r=107508 t=1 K=33 last=3960596
+    G1->G2 sign=+ r=38703 t=0 K=33 last=3891791
+    G2->G0 sign=- r=4300 t=0 K=34 last=3977797
+l=349 fam=A pred=apart tier=T1 Kmin=33 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=3045 t=0 K=33 last=3900677
+    f1->f1 sign=- r=27405 t=0 K=33 last=3925037
+    psi0->psi0 sign=- r=3045 t=0 K=33 last=3900677
+    psi1->psi1 sign=- r=27405 t=0 K=33 last=3925037
+l=349 fam=G pred=together tier=T1 Kmin=32 basis: l = 1 mod 4
+    G0->G0 sign=- r=4350 t=0 K=33 last=3901982
+    G1->G1 sign=- r=108751 t=1 K=32 last=3884582
+    G2->G2 sign=- r=39150 t=0 K=33 last=3936782
+l=353 fam=A pred=apart tier=T1 Kmin=32 basis: l = 15^2 + 2*8^2, 5 divides x
+    f0->f1 sign=- r=28037 t=0 K=32 last=3890916
+    f1->f0 sign=+ r=3115 t=0 K=33 last=3990603
+    psi0->psi1 sign=- r=28037 t=0 K=32 last=3890916
+    psi1->psi0 sign=+ r=3115 t=0 K=33 last=3990603
+l=353 fam=B pred=apart tier=T1 Kmin=32 basis: l = 2 mod 3
+    F0->F1 sign=- r=78919 t=0 K=32 last=3941798
+    chi0->chi1 sign=- r=78919 t=0 K=32 last=3941798
+l=353 fam=G pred=together tier=T1 Kmin=32 basis: l = 1 mod 4
+    G0->G1 sign=+ r=111258 t=1 K=32 last=3974137
+    G1->G2 sign=- r=40053 t=0 K=32 last=3902932
+    G2->G0 sign=+ r=4450 t=0 K=33 last=3991938
+l=359 fam=G pred=apart tier=T1 Kmin=31 basis: l = 3 mod 4
+    G0->G2 sign=- r=41426 t=0 K=31 last=3907856
+    G1->G0 sign=- r=4603 t=0 K=32 last=3999914
+    G2->G1 sign=+ r=115072 t=1 K=31 last=3981502
+l=367 fam=A pred=apart tier=T1 Kmin=30 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=30305 t=0 K=30 last=3936286
+    f1->f0 sign=- r=3367 t=0 K=30 last=3909348
+    psi0->psi1 sign=+ r=30305 t=0 K=30 last=3936286
+    psi1->psi0 sign=- r=3367 t=0 K=30 last=3909348
+l=367 fam=B pred=together tier=T1 Kmin=30 basis: l = 7*(-7)^2 + 6*(-7)*(4) + 12*(4)^2
+    F0->F1 sign=+ r=85303 t=0 K=30 last=3991284
+    chi0->chi1 sign=+ r=85303 t=0 K=30 last=3991284
+l=373 fam=B pred=together tier=T1 Kmin=29 basis: l = 7*(-5)^2 + 6*(-5)*(-3) + 12*(-3)^2
+    F0->F1 sign=- r=88115 t=0 K=29 last=3983727
+    chi0->chi1 sign=- r=88115 t=0 K=29 last=3983727
+l=379 fam=A pred=together tier=T1 Kmin=28 basis: l = 19^2 + 2*3^2, 5 divides neither x nor y
+    f0->f0 sign=- r=3591 t=0 K=28 last=3881898
+    f1->f1 sign=- r=32319 t=0 K=28 last=3910626
+    psi0->psi0 sign=- r=3591 t=0 K=28 last=3881898
+    psi1->psi1 sign=- r=32319 t=0 K=28 last=3910626
+l=379 fam=G pred=apart tier=T1 Kmin=27 basis: l = 3 mod 4
+    G0->G0 sign=+ r=5130 t=0 K=28 last=3883437
+    G1->G1 sign=+ r=128251 t=1 K=27 last=3862917
+    G2->G2 sign=+ r=46170 t=0 K=28 last=3924477
+l=383 fam=A pred=apart tier=T1 Kmin=28 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=33005 t=0 K=28 last=3993608
+    f1->f0 sign=+ r=3667 t=0 K=28 last=3964270
+    psi0->psi1 sign=- r=33005 t=0 K=28 last=3993608
+    psi1->psi0 sign=+ r=3667 t=0 K=28 last=3964270
+l=383 fam=B pred=apart tier=T1 Kmin=27 basis: l = 2 mod 3
+    F0->F1 sign=- r=92903 t=0 K=27 last=3906817
+    chi0->chi1 sign=- r=92903 t=0 K=27 last=3906817
+l=389 fam=A pred=apart tier=T1 Kmin=27 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=3783 t=0 K=27 last=3938129
+    f1->f1 sign=- r=34047 t=0 K=27 last=3968393
+    psi0->psi0 sign=- r=3783 t=0 K=27 last=3938129
+    psi1->psi1 sign=- r=34047 t=0 K=27 last=3968393
+l=397 fam=B pred=together tier=T1 Kmin=25 basis: l = 7*(-7)^2 + 6*(-7)*(-1) + 12*(-1)^2
+    F0->F1 sign=+ r=99819 t=0 K=25 last=3882435
+    chi0->chi1 sign=+ r=99819 t=0 K=25 last=3882435
+l=397 fam=G pred=together tier=T1 Kmin=25 basis: l = 1 mod 4
+    G0->G2 sign=+ r=50660 t=0 K=26 last=3990885
+    G1->G0 sign=+ r=5629 t=0 K=26 last=3945854
+    G2->G1 sign=- r=140722 t=1 K=25 last=3923338
+l=409 fam=G pred=together tier=T1 Kmin=24 basis: l = 1 mod 4
+    G0->G1 sign=+ r=149358 t=1 K=24 last=3996821
+    G1->G2 sign=- r=53769 t=0 K=24 last=3901232
+    G2->G0 sign=+ r=5974 t=0 K=24 last=3853437
+l=419 fam=A pred=together tier=T1 Kmin=23 basis: l = 9^2 + 2*13^2, 5 divides neither x nor y
+    f0->f0 sign=- r=4389 t=0 K=23 last=3866731
+    f1->f1 sign=- r=39501 t=0 K=23 last=3901843
+    psi0->psi0 sign=- r=4389 t=0 K=23 last=3866731
+    psi1->psi1 sign=- r=39501 t=0 K=23 last=3901843
+l=421 fam=A pred=apart tier=T1 Kmin=23 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=4431 t=0 K=23 last=3903733
+    f1->f1 sign=+ r=39879 t=0 K=23 last=3939181
+    psi0->psi0 sign=+ r=4431 t=0 K=23 last=3903733
+    psi1->psi1 sign=+ r=39879 t=0 K=23 last=3939181
+l=431 fam=G pred=apart tier=T1 Kmin=21 basis: l = 3 mod 4
+    G0->G1 sign=- r=165858 t=1 K=21 last=3881078
+    G1->G2 sign=+ r=59709 t=0 K=22 last=3960690
+    G2->G0 sign=- r=6634 t=0 K=22 last=3907615
+l=433 fam=A pred=together tier=T1 Kmin=22 basis: l = 19^2 + 2*6^2, 5 divides neither x nor y
+    f0->f1 sign=- r=42185 t=0 K=22 last=3979454
+    f1->f0 sign=+ r=4687 t=0 K=22 last=3941956
+    psi0->psi1 sign=- r=42185 t=0 K=22 last=3979454
+    psi1->psi0 sign=+ r=4687 t=0 K=22 last=3941956
+l=433 fam=B pred=together tier=T1 Kmin=21 basis: l = 7*(-7)^2 + 6*(-7)*(5) + 12*(5)^2
+    F0->F1 sign=- r=118743 t=0 K=21 last=3868523
+    chi0->chi1 sign=- r=118743 t=0 K=21 last=3868523
+l=433 fam=G pred=together tier=T1 Kmin=21 basis: l = 1 mod 4
+    G0->G0 sign=- r=6696 t=0 K=22 last=3943965
+    G1->G1 sign=- r=167401 t=1 K=21 last=3917181
+    G2->G2 sign=- r=60264 t=0 K=22 last=3997533
+l=443 fam=B pred=apart tier=T1 Kmin=20 basis: l = 2 mod 3
+    F0->F1 sign=- r=124291 t=0 K=20 last=3853022
+    chi0->chi1 sign=- r=124291 t=0 K=20 last=3853022
+l=443 fam=G pred=apart tier=T1 Kmin=20 basis: l = 3 mod 4
+    G0->G2 sign=- r=63080 t=0 K=21 last=3988060
+    G1->G0 sign=- r=7009 t=0 K=21 last=3931989
+    G2->G1 sign=+ r=175222 t=1 K=20 last=3903953
+l=457 fam=A pred=together tier=T1 Kmin=19 basis: l = 13^2 + 2*12^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=46991 t=0 K=19 last=3806273
+    f1->f0 sign=- r=5221 t=0 K=20 last=3973352
+    psi0->psi1 sign=+ r=46991 t=0 K=19 last=3806273
+    psi1->psi0 sign=- r=5221 t=0 K=20 last=3973352
+l=457 fam=B pred=apart tier=T1 Kmin=19 basis: l = 3*12^2 + 25*1^2
+    F0->F1 sign=+ r=132271 t=0 K=19 last=3891553
+    chi0->chi1 sign=+ r=132271 t=0 K=19 last=3891553
+l=461 fam=A pred=apart tier=T1 Kmin=19 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=5313 t=0 K=19 last=3830691
+    f1->f1 sign=+ r=47817 t=0 K=19 last=3873195
+    psi0->psi0 sign=+ r=5313 t=0 K=19 last=3830691
+    psi1->psi1 sign=+ r=47817 t=0 K=19 last=3873195
+l=461 fam=G pred=together tier=T1 Kmin=18 basis: l = 1 mod 4
+    G0->G0 sign=- r=7590 t=0 K=19 last=3832968
+    G1->G1 sign=- r=189751 t=1 K=18 last=3802608
+    G2->G2 sign=- r=68310 t=0 K=19 last=3893688
+l=463 fam=A pred=apart tier=T1 Kmin=19 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=48233 t=0 K=19 last=3906875
+    f1->f0 sign=+ r=5359 t=0 K=19 last=3864001
+    psi0->psi1 sign=- r=48233 t=0 K=19 last=3906875
+    psi1->psi0 sign=+ r=5359 t=0 K=19 last=3864001
+l=463 fam=B pred=apart tier=T1 Kmin=19 basis: l = 3*11^2 + 25*2^2
+    F0->F1 sign=- r=135767 t=0 K=19 last=3994409
+    chi0->chi1 sign=- r=135767 t=0 K=19 last=3994409
+l=463 fam=G pred=apart tier=T1 Kmin=18 basis: l = 3 mod 4
+    G0->G0 sign=+ r=7656 t=0 K=19 last=3866298
+    G1->G1 sign=+ r=191401 t=1 K=18 last=3835674
+    G2->G2 sign=+ r=68904 t=0 K=19 last=3927546
+l=467 fam=B pred=apart tier=T1 Kmin=18 basis: l = 2 mod 3
+    F0->F1 sign=+ r=138123 t=0 K=18 last=3845636
+    chi0->chi1 sign=+ r=138123 t=0 K=18 last=3845636
+l=487 fam=A pred=apart tier=T1 Kmin=17 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=53363 t=0 K=17 last=3848067
+    f1->f0 sign=- r=5929 t=0 K=17 last=3800633
+    psi0->psi1 sign=+ r=53363 t=0 K=17 last=3848067
+    psi1->psi0 sign=- r=5929 t=0 K=17 last=3800633
+l=487 fam=B pred=together tier=T1 Kmin=17 basis: l = 7*(-5)^2 + 6*(-5)*(-4) + 12*(-4)^2
+    F0->F1 sign=+ r=150207 t=0 K=17 last=3944911
+    chi0->chi1 sign=+ r=150207 t=0 K=17 last=3944911
+l=487 fam=G pred=apart tier=T1 Kmin=16 basis: l = 3 mod 4
+    G0->G1 sign=- r=211758 t=1 K=16 last=3769293
+    G1->G2 sign=+ r=76233 t=0 K=17 last=3870937
+    G2->G0 sign=- r=8470 t=0 K=17 last=3803174
+l=491 fam=A pred=apart tier=T1 Kmin=17 basis: l = 21^2 + 2*5^2, 5 divides y
+    f0->f0 sign=+ r=6027 t=0 K=17 last=3863323
+    f1->f1 sign=+ r=54243 t=0 K=17 last=3911539
+    psi0->psi0 sign=+ r=6027 t=0 K=17 last=3863323
+    psi1->psi1 sign=+ r=54243 t=0 K=17 last=3911539
+l=491 fam=G pred=apart tier=T1 Kmin=16 basis: l = 3 mod 4
+    G0->G0 sign=+ r=8610 t=0 K=17 last=3865906
+    G1->G1 sign=+ r=215251 t=1 K=16 last=3831466
+    G2->G2 sign=+ r=77490 t=0 K=17 last=3934786
+l=499 fam=A pred=apart tier=T1 Kmin=16 basis: l = 7^2 + 2*15^2, 5 divides y
+    f0->f0 sign=- r=6225 t=0 K=17 last=3990241
+    f1->f1 sign=- r=56025 t=0 K=16 last=3791040
+    psi0->psi0 sign=- r=6225 t=0 K=17 last=3990241
+    psi1->psi1 sign=- r=56025 t=0 K=16 last=3791040
+l=499 fam=G pred=apart tier=T1 Kmin=16 basis: l = 3 mod 4
+    G0->G2 sign=- r=80036 t=0 K=16 last=3815051
+    G1->G0 sign=- r=8893 t=0 K=17 last=3992909
+    G2->G1 sign=+ r=222322 t=1 K=16 last=3957337
+l=503 fam=A pred=apart tier=T1 Kmin=16 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=56927 t=0 K=16 last=3852062
+    f1->f0 sign=+ r=6325 t=0 K=16 last=3801460
+    psi0->psi1 sign=- r=56927 t=0 K=16 last=3852062
+    psi1->psi0 sign=+ r=6325 t=0 K=16 last=3801460
+l=503 fam=B pred=apart tier=T1 Kmin=16 basis: l = 2 mod 3
+    F0->F1 sign=- r=160239 t=0 K=16 last=3955374
+    chi0->chi1 sign=- r=160239 t=0 K=16 last=3955374
+l=509 fam=A pred=apart tier=T1 Kmin=16 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=6477 t=0 K=16 last=3892692
+    f1->f1 sign=- r=58293 t=0 K=16 last=3944508
+    psi0->psi0 sign=- r=6477 t=0 K=16 last=3892692
+    psi1->psi1 sign=- r=58293 t=0 K=16 last=3944508
+l=509 fam=G pred=together tier=T1 Kmin=15 basis: l = 1 mod 4
+    G0->G2 sign=+ r=83276 t=0 K=16 last=3969491
+    G1->G0 sign=+ r=9253 t=0 K=16 last=3895468
+    G2->G1 sign=- r=231322 t=1 K=15 last=3858456
+l=521 fam=G pred=together tier=T1 Kmin=14 basis: l = 1 mod 4
+    G0->G1 sign=+ r=242358 t=1 K=14 last=3771091
+    G1->G2 sign=- r=87249 t=0 K=15 last=3887423
+    G2->G0 sign=+ r=9694 t=0 K=15 last=3809868
+l=523 fam=B pred=together tier=T1 Kmin=14 basis: l = 7*(-7)^2 + 6*(-7)*(6) + 12*(6)^2
+    F0->F1 sign=- r=173235 t=0 K=14 last=3729112
+    chi0->chi1 sign=- r=173235 t=0 K=14 last=3729112
+l=541 fam=A pred=apart tier=T1 Kmin=14 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=7317 t=0 K=14 last=3812170
+    f1->f1 sign=+ r=65853 t=0 K=14 last=3870706
+    psi0->psi0 sign=+ r=7317 t=0 K=14 last=3812170
+    psi1->psi1 sign=+ r=65853 t=0 K=14 last=3870706
+l=547 fam=B pred=apart tier=T1 Kmin=13 basis: l = 3*7^2 + 25*4^2
+    F0->F1 sign=+ r=189499 t=0 K=13 last=3780007
+    chi0->chi1 sign=+ r=189499 t=0 K=13 last=3780007
+l=547 fam=G pred=apart tier=T1 Kmin=13 basis: l = 3 mod 4
+    G0->G0 sign=+ r=10686 t=0 K=14 last=3900403
+    G1->G1 sign=+ r=267151 t=1 K=13 last=3857659
+    G2->G2 sign=+ r=96174 t=0 K=14 last=3985891
+l=557 fam=B pred=apart tier=T1 Kmin=13 basis: l = 2 mod 3
+    F0->F1 sign=+ r=196491 t=0 K=13 last=3919479
+    chi0->chi1 sign=+ r=196491 t=0 K=13 last=3919479
+l=563 fam=B pred=apart tier=T1 Kmin=12 basis: l = 2 mod 3
+    F0->F1 sign=- r=200747 t=0 K=12 last=3687406
+    chi0->chi1 sign=- r=200747 t=0 K=12 last=3687406
+l=571 fam=A pred=apart tier=T1 Kmin=13 basis: l = 11^2 + 2*15^2, 5 divides y
+    f0->f0 sign=+ r=8151 t=0 K=13 last=3920643
+    f1->f1 sign=+ r=73359 t=0 K=13 last=3985851
+    psi0->psi0 sign=+ r=8151 t=0 K=13 last=3920643
+    psi1->psi1 sign=+ r=73359 t=0 K=13 last=3985851
+l=571 fam=G pred=apart tier=T1 Kmin=12 basis: l = 3 mod 4
+    G0->G1 sign=- r=291108 t=1 K=12 last=3877559
+    G1->G2 sign=+ r=104799 t=0 K=12 last=3691250
+    G2->G0 sign=- r=11644 t=0 K=13 last=3924136
+l=577 fam=A pred=together tier=T1 Kmin=12 basis: l = 17^2 + 2*12^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=74909 t=0 K=12 last=3737128
+    f1->f0 sign=- r=8323 t=0 K=12 last=3670542
+    psi0->psi1 sign=+ r=74909 t=0 K=12 last=3737128
+    psi1->psi0 sign=- r=8323 t=0 K=12 last=3670542
+l=577 fam=B pred=together tier=T1 Kmin=12 basis: l = 7*(-7)^2 + 6*(-7)*(-3) + 12*(-3)^2
+    F0->F1 sign=+ r=210855 t=0 K=12 last=3873074
+    chi0->chi1 sign=+ r=210855 t=0 K=12 last=3873074
+l=577 fam=G pred=together tier=T1 Kmin=12 basis: l = 1 mod 4
+    G0->G1 sign=+ r=297258 t=1 K=12 last=3959477
+    G1->G2 sign=- r=107013 t=0 K=12 last=3769232
+    G2->G0 sign=+ r=11890 t=0 K=12 last=3674109
+l=587 fam=B pred=apart tier=T2 Kmin=11 basis: l = 2 mod 3
+    F0->F1 sign=+ r=218227 t=0 K=11 last=3663917
+    chi0->chi1 sign=+ r=218227 t=0 K=11 last=3663917
+l=593 fam=A pred=together tier=T1 Kmin=12 basis: l = 9^2 + 2*16^2, 5 divides neither x nor y
+    f0->f1 sign=- r=79121 t=0 K=12 last=3947260
+    f1->f0 sign=+ r=8791 t=0 K=12 last=3876930
+    psi0->psi1 sign=- r=79121 t=0 K=12 last=3947260
+    psi1->psi0 sign=+ r=8791 t=0 K=12 last=3876930
+l=593 fam=B pred=apart tier=T2 Kmin=11 basis: l = 2 mod 3
+    F0->F1 sign=- r=222711 t=0 K=11 last=3739201
+    chi0->chi1 sign=- r=222711 t=0 K=11 last=3739201
+l=593 fam=G pred=together tier=T2 Kmin=11 basis: l = 1 mod 4
+    G0->G2 sign=+ r=113030 t=0 K=12 last=3981169
+    G1->G0 sign=+ r=12559 t=0 K=12 last=3880698
+    G2->G1 sign=- r=313972 t=1 K=11 last=3830462
+l=599 fam=G pred=apart tier=T2 Kmin=11 basis: l = 3 mod 4
+    G0->G1 sign=- r=320358 t=1 K=11 last=3908368
+    G1->G2 sign=+ r=115329 t=0 K=11 last=3703339
+    G2->G0 sign=- r=12814 t=0 K=12 last=3959625
+l=601 fam=G pred=together tier=T2 Kmin=11 basis: l = 1 mod 4
+    G0->G0 sign=- r=12900 t=0 K=12 last=3986111
+    G1->G1 sign=- r=322501 t=1 K=11 last=3934511
+    G2->G2 sign=- r=116100 t=0 K=11 last=3728110
+l=607 fam=A pred=apart tier=T2 Kmin=11 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=82901 t=0 K=11 last=3767391
+    f1->f0 sign=- r=9211 t=0 K=11 last=3693701
+    psi0->psi1 sign=+ r=82901 t=0 K=11 last=3767391
+    psi1->psi0 sign=- r=9211 t=0 K=11 last=3693701
+l=607 fam=B pred=apart tier=T2 Kmin=11 basis: l = 3*13^2 + 25*2^2
+    F0->F1 sign=+ r=233351 t=0 K=11 last=3917841
+    chi0->chi1 sign=+ r=233351 t=0 K=11 last=3917841
+l=613 fam=B pred=apart tier=T2 Kmin=11 basis: l = 3*14^2 + 25*1^2
+    F0->F1 sign=- r=237987 t=0 K=11 last=3995677
+    chi0->chi1 sign=- r=237987 t=0 K=11 last=3995677
+l=617 fam=A pred=apart tier=T2 Kmin=11 basis: l = 15^2 + 2*14^2, 5 divides x
+    f0->f1 sign=+ r=85655 t=0 K=11 last=3892545
+    f1->f0 sign=- r=9517 t=0 K=11 last=3816407
+    psi0->psi1 sign=+ r=85655 t=0 K=11 last=3892545
+    psi1->psi0 sign=- r=9517 t=0 K=11 last=3816407
+l=617 fam=B pred=apart tier=T2 Kmin=10 basis: l = 2 mod 3
+    F0->F1 sign=+ r=241103 t=0 K=10 last=3667304
+    chi0->chi1 sign=+ r=241103 t=0 K=10 last=3667304
+l=619 fam=A pred=apart tier=T2 Kmin=11 basis: l = 13^2 + 2*15^2, 5 divides y
+    f0->f0 sign=- r=9579 t=0 K=11 last=3841189
+    f1->f1 sign=- r=86211 t=0 K=11 last=3917821
+    psi0->psi0 sign=- r=9579 t=0 K=11 last=3841189
+    psi1->psi1 sign=- r=86211 t=0 K=11 last=3917821
+l=631 fam=G pred=apart tier=T2 Kmin=10 basis: l = 3 mod 4
+    G0->G0 sign=+ r=14220 t=0 K=11 last=3995830
+    G1->G1 sign=+ r=355501 t=1 K=10 last=3938950
+    G2->G2 sign=+ r=127980 t=0 K=10 last=3711429
+l=643 fam=B pred=apart tier=T2 Kmin=10 basis: l = 3*9^2 + 25*4^2
+    F0->F1 sign=- r=261851 t=0 K=10 last=3982892
+    chi0->chi1 sign=- r=261851 t=0 K=10 last=3982892
+l=647 fam=A pred=apart tier=T2 Kmin=10 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=94187 t=0 K=10 last=3861668
+    f1->f0 sign=- r=10465 t=0 K=10 last=3777946
+    psi0->psi1 sign=+ r=94187 t=0 K=10 last=3861668
+    psi1->psi0 sign=- r=10465 t=0 K=10 last=3777946
+l=647 fam=B pred=apart tier=T2 Kmin=9 basis: l = 2 mod 3
+    F0->F1 sign=+ r=265119 t=0 K=9 last=3613991
+    chi0->chi1 sign=+ r=265119 t=0 K=9 last=3613991
+l=653 fam=B pred=apart tier=T2 Kmin=9 basis: l = 2 mod 3
+    F0->F1 sign=- r=270059 t=0 K=9 last=3681331
+    chi0->chi1 sign=- r=270059 t=0 K=9 last=3681331
+l=659 fam=A pred=together tier=T2 Kmin=9 basis: l = 9^2 + 2*17^2, 5 divides neither x nor y
+    f0->f0 sign=- r=10857 t=0 K=10 last=3919386
+    f1->f1 sign=- r=97713 t=0 K=9 last=3571961
+    psi0->psi0 sign=- r=10857 t=0 K=10 last=3919386
+    psi1->psi1 sign=- r=97713 t=0 K=9 last=3571961
+l=659 fam=G pred=apart tier=T2 Kmin=9 basis: l = 3 mod 4
+    G0->G0 sign=+ r=15510 t=0 K=10 last=3924039
+    G1->G1 sign=+ r=387751 t=1 K=9 last=3861999
+    G2->G2 sign=+ r=139590 t=0 K=9 last=3613838
+l=661 fam=A pred=apart tier=T2 Kmin=9 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=10923 t=0 K=10 last=3943212
+    f1->f1 sign=+ r=98307 t=0 K=9 last=3593675
+    psi0->psi0 sign=+ r=10923 t=0 K=10 last=3943212
+    psi1->psi1 sign=+ r=98307 t=0 K=9 last=3593675
+l=661 fam=G pred=together tier=T2 Kmin=9 basis: l = 1 mod 4
+    G0->G1 sign=+ r=390108 t=1 K=9 last=3885476
+    G1->G2 sign=- r=140439 t=0 K=9 last=3635807
+    G2->G0 sign=+ r=15604 t=0 K=10 last=3947893
+l=673 fam=A pred=apart tier=T2 Kmin=9 basis: l = 5^2 + 2*18^2, 5 divides x
+    f0->f1 sign=- r=101909 t=0 K=9 last=3725341
+    f1->f0 sign=+ r=11323 t=0 K=9 last=3634755
+    psi0->psi1 sign=- r=101909 t=0 K=9 last=3725341
+    psi1->psi0 sign=+ r=11323 t=0 K=9 last=3634755
+l=673 fam=B pred=apart tier=T2 Kmin=9 basis: l = 3*4^2 + 25*5^2
+    F0->F1 sign=- r=286855 t=0 K=9 last=3910287
+    chi0->chi1 sign=- r=286855 t=0 K=9 last=3910287
+l=677 fam=B pred=apart tier=T2 Kmin=9 basis: l = 2 mod 3
+    F0->F1 sign=+ r=290275 t=0 K=9 last=3956907
+    chi0->chi1 sign=+ r=290275 t=0 K=9 last=3956907
+l=677 fam=G pred=together tier=T2 Kmin=8 basis: l = 1 mod 4
+    G0->G2 sign=+ r=147320 t=0 K=9 last=3813952
+    G1->G0 sign=+ r=16369 t=0 K=9 last=3683001
+    G2->G1 sign=- r=409222 t=1 K=8 last=3617525
+l=683 fam=B pred=apart tier=T2 Kmin=8 basis: l = 2 mod 3
+    F0->F1 sign=- r=295443 t=0 K=8 last=3560866
+    chi0->chi1 sign=- r=295443 t=0 K=8 last=3560866
+l=683 fam=G pred=apart tier=T2 Kmin=8 basis: l = 3 mod 4
+    G0->G1 sign=- r=416508 t=1 K=8 last=3681931
+    G1->G2 sign=+ r=149943 t=0 K=9 last=3881855
+    G2->G0 sign=- r=16660 t=0 K=9 last=3748572
+l=691 fam=A pred=together tier=T2 Kmin=9 basis: l = 23^2 + 2*9^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=11937 t=0 K=9 last=3831785
+    f1->f1 sign=+ r=107433 t=0 K=9 last=3927281
+    psi0->psi0 sign=+ r=11937 t=0 K=9 last=3831785
+    psi1->psi1 sign=+ r=107433 t=0 K=9 last=3927281
+l=701 fam=A pred=apart tier=T2 Kmin=8 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=12285 t=0 K=9 last=3943493
+    f1->f1 sign=+ r=110565 t=0 K=8 last=3550372
+    psi0->psi0 sign=+ r=12285 t=0 K=9 last=3943493
+    psi1->psi1 sign=+ r=110565 t=0 K=8 last=3550372
+l=709 fam=A pred=apart tier=T2 Kmin=8 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=12567 t=0 K=8 last=3531334
+    f1->f1 sign=- r=113103 t=0 K=8 last=3631870
+    psi0->psi0 sign=- r=12567 t=0 K=8 last=3531334
+    psi1->psi1 sign=- r=113103 t=0 K=8 last=3631870
+l=727 fam=A pred=apart tier=T2 Kmin=8 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=118919 t=0 K=8 last=3818622
+    f1->f0 sign=- r=13213 t=0 K=8 last=3712916
+    psi0->psi1 sign=+ r=118919 t=0 K=8 last=3818622
+    psi1->psi0 sign=- r=13213 t=0 K=8 last=3712916
+l=727 fam=B pred=together tier=T2 Kmin=7 basis: l = 7*(-1)^2 + 6*(-1)*(8) + 12*(8)^2
+    F0->F1 sign=+ r=334735 t=0 K=7 last=3505909
+    chi0->chi1 sign=+ r=334735 t=0 K=7 last=3505909
+l=733 fam=B pred=apart tier=T2 Kmin=7 basis: l = 3*6^2 + 25*5^2
+    F0->F1 sign=- r=340283 t=0 K=7 last=3564017
+    chi0->chi1 sign=- r=340283 t=0 K=7 last=3564017
+l=733 fam=G pred=together tier=T2 Kmin=7 basis: l = 1 mod 4
+    G0->G2 sign=+ r=172700 t=0 K=8 last=3933723
+    G1->G0 sign=+ r=19189 t=0 K=8 last=3780212
+    G2->G1 sign=- r=479722 t=1 K=7 last=3703456
+l=739 fam=A pred=apart tier=T2 Kmin=8 basis: l = 17^2 + 2*15^2, 5 divides y
+    f0->f0 sign=- r=13653 t=0 K=8 last=3836500
+    f1->f1 sign=- r=122877 t=0 K=8 last=3945724
+    psi0->psi0 sign=- r=13653 t=0 K=8 last=3836500
+    psi1->psi1 sign=- r=122877 t=0 K=8 last=3945724
+l=739 fam=G pred=apart tier=T2 Kmin=7 basis: l = 3 mod 4
+    G0->G1 sign=- r=487608 t=1 K=7 last=3764334
+    G1->G2 sign=+ r=175539 t=0 K=8 last=3998386
+    G2->G0 sign=- r=19504 t=0 K=8 last=3842351
+l=743 fam=A pred=apart tier=T2 Kmin=8 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=124211 t=0 K=8 last=3988554
+    f1->f0 sign=+ r=13801 t=0 K=8 last=3878144
+    psi0->psi1 sign=- r=124211 t=0 K=8 last=3988554
+    psi1->psi0 sign=+ r=13801 t=0 K=8 last=3878144
+l=743 fam=B pred=apart tier=T2 Kmin=7 basis: l = 2 mod 3
+    F0->F1 sign=- r=349631 t=0 K=7 last=3661925
+    chi0->chi1 sign=- r=349631 t=0 K=7 last=3661925
+l=743 fam=G pred=apart tier=T2 Kmin=7 basis: l = 3 mod 4
+    G0->G0 sign=+ r=19716 t=0 K=8 last=3884059
+    G1->G1 sign=+ r=492901 t=1 K=7 last=3805195
+    G2->G2 sign=+ r=177444 t=0 K=7 last=3489738
+l=751 fam=G pred=apart tier=T2 Kmin=7 basis: l = 3 mod 4
+    G0->G2 sign=- r=181286 t=0 K=7 last=3565292
+    G1->G0 sign=- r=20143 t=0 K=8 last=3968150
+    G2->G1 sign=+ r=503572 t=1 K=7 last=3887578
+l=757 fam=B pred=together tier=T2 Kmin=7 basis: l = 7*(-11)^2 + 6*(-11)*(3) + 12*(3)^2
+    F0->F1 sign=+ r=362931 t=0 K=7 last=3801225
+    chi0->chi1 sign=+ r=362931 t=0 K=7 last=3801225
+l=761 fam=G pred=together tier=T2 Kmin=7 basis: l = 1 mod 4
+    G0->G2 sign=+ r=186146 t=0 K=7 last=3660872
+    G1->G0 sign=+ r=20683 t=0 K=7 last=3495409
+    G2->G1 sign=- r=517072 t=1 K=7 last=3991798
+l=769 fam=G pred=together tier=T2 Kmin=6 basis: l = 1 mod 4
+    G0->G0 sign=- r=21120 t=0 K=7 last=3569286
+    G1->G1 sign=- r=528001 t=1 K=6 last=3484806
+    G2->G2 sign=- r=190080 t=0 K=7 last=3738246
+l=773 fam=B pred=apart tier=T2 Kmin=7 basis: l = 2 mod 3
+    F0->F1 sign=- r=378435 t=0 K=7 last=3963609
+    chi0->chi1 sign=- r=378435 t=0 K=7 last=3963609
+l=773 fam=G pred=together tier=T2 Kmin=6 basis: l = 1 mod 4
+    G0->G1 sign=+ r=533508 t=1 K=6 last=3521153
+    G1->G2 sign=- r=192063 t=0 K=7 last=3777237
+    G2->G0 sign=+ r=21340 t=0 K=7 last=3606514
+l=787 fam=B pred=together tier=T2 Kmin=6 basis: l = 7*(-5)^2 + 6*(-5)*(-6) + 12*(-6)^2
+    F0->F1 sign=+ r=392267 t=0 K=6 last=3489112
+    chi0->chi1 sign=+ r=392267 t=0 K=6 last=3489112
+l=797 fam=B pred=apart tier=T2 Kmin=6 basis: l = 2 mod 3
+    F0->F1 sign=+ r=402299 t=0 K=6 last=3578344
+    chi0->chi1 sign=+ r=402299 t=0 K=6 last=3578344
+l=797 fam=G pred=together tier=T2 Kmin=6 basis: l = 1 mod 4
+    G0->G0 sign=- r=22686 t=0 K=7 last=3833940
+    G1->G1 sign=- r=567151 t=1 K=6 last=3743196
+    G2->G2 sign=- r=204174 t=0 K=6 last=3380219
+l=811 fam=A pred=apart tier=T2 Kmin=6 basis: l = 19^2 + 2*15^2, 5 divides y
+    f0->f0 sign=+ r=16443 t=0 K=7 last=3962769
+    f1->f1 sign=+ r=147987 t=0 K=6 last=3436592
+    psi0->psi0 sign=+ r=16443 t=0 K=7 last=3962769
+    psi1->psi1 sign=+ r=147987 t=0 K=6 last=3436592
+l=821 fam=A pred=apart tier=T2 Kmin=6 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=16851 t=0 K=6 last=3387056
+    f1->f1 sign=+ r=151659 t=0 K=6 last=3521864
+    psi0->psi0 sign=+ r=16851 t=0 K=6 last=3387056
+    psi1->psi1 sign=+ r=151659 t=0 K=6 last=3521864
+l=823 fam=A pred=apart tier=T2 Kmin=6 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=152399 t=0 K=6 last=3539044
+    f1->f0 sign=+ r=16933 t=0 K=6 last=3403578
+    psi0->psi1 sign=- r=152399 t=0 K=6 last=3539044
+    psi1->psi0 sign=+ r=16933 t=0 K=6 last=3403578
+l=823 fam=B pred=together tier=T2 Kmin=6 basis: l = 7*(-1)^2 + 6*(-1)*(-8) + 12*(-8)^2
+    F0->F1 sign=- r=428975 t=0 K=6 last=3815620
+    chi0->chi1 sign=- r=428975 t=0 K=6 last=3815620
+l=823 fam=G pred=apart tier=T2 Kmin=6 basis: l = 3 mod 4
+    G0->G1 sign=- r=604758 t=1 K=6 last=3991403
+    G1->G2 sign=+ r=217713 t=0 K=6 last=3604358
+    G2->G0 sign=- r=24190 t=0 K=6 last=3410835
+l=827 fam=B pred=apart tier=T2 Kmin=6 basis: l = 2 mod 3
+    F0->F1 sign=+ r=433155 t=0 K=6 last=3852800
+    chi0->chi1 sign=+ r=433155 t=0 K=6 last=3852800
+l=827 fam=G pred=apart tier=T2 Kmin=5 basis: l = 3 mod 4
+    G0->G0 sign=+ r=24426 t=0 K=6 last=3444071
+    G1->G1 sign=+ r=610651 t=1 K=5 last=3346367
+    G2->G2 sign=+ r=219834 t=0 K=6 last=3639479
+l=829 fam=A pred=apart tier=T2 Kmin=6 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=17181 t=0 K=6 last=3453386
+    f1->f1 sign=- r=154629 t=0 K=6 last=3590834
+    psi0->psi0 sign=- r=17181 t=0 K=6 last=3453386
+    psi1->psi1 sign=- r=154629 t=0 K=6 last=3590834
+l=829 fam=G pred=together tier=T2 Kmin=5 basis: l = 1 mod 4
+    G0->G1 sign=+ r=613608 t=1 K=5 last=3362572
+    G1->G2 sign=- r=220899 t=0 K=6 last=3657104
+    G2->G0 sign=+ r=24544 t=0 K=6 last=3460749
+l=853 fam=B pred=together tier=T2 Kmin=5 basis: l = 7*(-7)^2 + 6*(-7)*(-5) + 12*(-5)^2
+    F0->F1 sign=- r=460819 t=0 K=5 last=3371255
+    chi0->chi1 sign=- r=460819 t=0 K=5 last=3371255
+l=853 fam=G pred=together tier=T2 Kmin=5 basis: l = 1 mod 4
+    G0->G0 sign=- r=25986 t=0 K=6 last=3664031
+    G1->G1 sign=- r=649651 t=1 K=5 last=3560087
+    G2->G2 sign=- r=233874 t=0 K=6 last=3871919
+l=857 fam=A pred=together tier=T2 Kmin=6 basis: l = 27^2 + 2*8^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=165251 t=0 K=6 last=3837496
+    f1->f0 sign=- r=18361 t=0 K=6 last=3690606
+    psi0->psi1 sign=+ r=165251 t=0 K=6 last=3837496
+    psi1->psi0 sign=- r=18361 t=0 K=6 last=3690606
+l=857 fam=B pred=apart tier=T2 Kmin=5 basis: l = 2 mod 3
+    F0->F1 sign=+ r=465151 t=0 K=5 last=3402947
+    chi0->chi1 sign=+ r=465151 t=0 K=5 last=3402947
+l=857 fam=G pred=together tier=T2 Kmin=5 basis: l = 1 mod 4
+    G0->G1 sign=+ r=655758 t=1 K=5 last=3593554
+    G1->G2 sign=- r=236073 t=0 K=6 last=3908318
+    G2->G0 sign=+ r=26230 t=0 K=6 last=3698475
+l=859 fam=A pred=together tier=T2 Kmin=6 basis: l = 29^2 + 2*3^2, 5 divides neither x nor y
+    f0->f0 sign=- r=18447 t=0 K=6 last=3707852
+    f1->f1 sign=- r=166023 t=0 K=6 last=3855428
+    psi0->psi0 sign=- r=18447 t=0 K=6 last=3707852
+    psi1->psi1 sign=- r=166023 t=0 K=6 last=3855428
+l=863 fam=A pred=apart tier=T2 Kmin=6 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=167573 t=0 K=6 last=3891418
+    f1->f0 sign=+ r=18619 t=0 K=6 last=3742464
+    psi0->psi1 sign=- r=167573 t=0 K=6 last=3891418
+    psi1->psi0 sign=+ r=18619 t=0 K=6 last=3742464
+l=863 fam=B pred=apart tier=T2 Kmin=5 basis: l = 2 mod 3
+    F0->F1 sign=- r=471687 t=0 K=5 last=3450763
+    chi0->chi1 sign=- r=471687 t=0 K=5 last=3450763
+l=863 fam=G pred=apart tier=T2 Kmin=5 basis: l = 3 mod 4
+    G0->G2 sign=- r=239390 t=0 K=6 last=3963235
+    G1->G0 sign=- r=26599 t=0 K=6 last=3750444
+    G2->G1 sign=+ r=664972 t=1 K=5 last=3644048
+l=877 fam=B pred=together tier=T2 Kmin=5 basis: l = 7*(-5)^2 + 6*(-5)*(9) + 12*(9)^2
+    F0->F1 sign=+ r=487115 t=0 K=5 last=3563631
+    chi0->chi1 sign=+ r=487115 t=0 K=5 last=3563631
+l=881 fam=G pred=together tier=T2 Kmin=5 basis: l = 1 mod 4
+    G0->G0 sign=- r=27720 t=0 K=6 last=3908525
+    G1->G1 sign=- r=693001 t=1 K=5 last=3797645
+    G2->G2 sign=- r=249480 t=0 K=5 last=3354124
+l=883 fam=B pred=together tier=T2 Kmin=5 basis: l = 7*(-11)^2 + 6*(-11)*(6) + 12*(6)^2
+    F0->F1 sign=- r=493803 t=0 K=5 last=3612559
+    chi0->chi1 sign=- r=493803 t=0 K=5 last=3612559
+l=883 fam=G pred=apart tier=T2 Kmin=5 basis: l = 3 mod 4
+    G0->G0 sign=+ r=27846 t=0 K=6 last=3926291
+    G1->G1 sign=+ r=696151 t=1 K=5 last=3814907
+    G2->G2 sign=+ r=250614 t=0 K=5 last=3369370
+l=887 fam=A pred=apart tier=T2 Kmin=5 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=177023 t=0 K=5 last=3324099
+    f1->f0 sign=- r=19669 t=0 K=6 last=3953514
+    psi0->psi1 sign=+ r=177023 t=0 K=5 last=3324099
+    psi1->psi0 sign=- r=19669 t=0 K=6 last=3953514
+l=887 fam=B pred=apart tier=T2 Kmin=5 basis: l = 2 mod 3
+    F0->F1 sign=+ r=498287 t=0 K=5 last=3645363
+    chi0->chi1 sign=+ r=498287 t=0 K=5 last=3645363
+l=907 fam=B pred=apart tier=T2 Kmin=5 basis: l = 3*13^2 + 25*4^2
+    F0->F1 sign=+ r=521011 t=0 K=5 last=3811607
+    chi0->chi1 sign=+ r=521011 t=0 K=5 last=3811607
+l=907 fam=G pred=apart tier=T2 Kmin=4 basis: l = 3 mod 4
+    G0->G1 sign=- r=734508 t=1 K=4 last=3202455
+    G1->G2 sign=+ r=264423 t=0 K=5 last=3555019
+    G2->G0 sign=- r=29380 t=0 K=5 last=3319976
+l=911 fam=G pred=apart tier=T2 Kmin=4 basis: l = 3 mod 4
+    G0->G0 sign=+ r=29640 t=0 K=5 last=3349324
+    G1->G1 sign=+ r=741001 t=1 K=4 last=3230764
+    G2->G2 sign=+ r=266760 t=0 K=5 last=3586444
+l=919 fam=G pred=apart tier=T2 Kmin=4 basis: l = 3 mod 4
+    G0->G2 sign=- r=271466 t=0 K=5 last=3649710
+    G1->G0 sign=- r=30163 t=0 K=5 last=3408407
+    G2->G1 sign=+ r=754072 t=1 K=4 last=3287755
+l=929 fam=G pred=together tier=T2 Kmin=4 basis: l = 1 mod 4
+    G0->G2 sign=+ r=277406 t=0 K=5 last=3729570
+    G1->G0 sign=+ r=30823 t=0 K=5 last=3482987
+    G2->G1 sign=- r=770572 t=1 K=4 last=3359695
+l=937 fam=A pred=together tier=T2 Kmin=5 basis: l = 17^2 + 2*18^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=197543 t=0 K=5 last=3709419
+    f1->f0 sign=- r=21949 t=0 K=5 last=3533825
+    psi0->psi1 sign=+ r=197543 t=0 K=5 last=3709419
+    psi1->psi0 sign=- r=21949 t=0 K=5 last=3533825
+l=937 fam=B pred=together tier=T2 Kmin=4 basis: l = 7*(-7)^2 + 6*(-7)*(9) + 12*(9)^2
+    F0->F1 sign=+ r=556047 t=0 K=4 last=3189954
+    chi0->chi1 sign=+ r=556047 t=0 K=4 last=3189954
+l=937 fam=G pred=together tier=T2 Kmin=4 basis: l = 1 mod 4
+    G0->G0 sign=- r=31356 t=0 K=5 last=3543232
+    G1->G1 sign=- r=783901 t=1 K=4 last=3417808
+    G2->G2 sign=- r=282204 t=0 K=5 last=3794080
+l=941 fam=A pred=apart tier=T2 Kmin=5 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=22137 t=0 K=5 last=3564061
+    f1->f1 sign=+ r=199233 t=0 K=5 last=3741157
+    psi0->psi0 sign=+ r=22137 t=0 K=5 last=3564061
+    psi1->psi1 sign=+ r=199233 t=0 K=5 last=3741157
+l=941 fam=G pred=together tier=T2 Kmin=4 basis: l = 1 mod 4
+    G0->G1 sign=+ r=790608 t=1 K=4 last=3447051
+    G1->G2 sign=- r=284619 t=0 K=5 last=3826543
+    G2->G0 sign=+ r=31624 t=0 K=5 last=3573548
+l=947 fam=B pred=apart tier=T2 Kmin=4 basis: l = 2 mod 3
+    F0->F1 sign=+ r=567979 t=0 K=4 last=3258406
+    chi0->chi1 sign=+ r=567979 t=0 K=4 last=3258406
+l=947 fam=G pred=apart tier=T2 Kmin=4 basis: l = 3 mod 4
+    G0->G2 sign=- r=288260 t=0 K=5 last=3875496
+    G1->G0 sign=- r=32029 t=0 K=5 last=3619265
+    G2->G1 sign=+ r=800722 t=1 K=4 last=3491149
+l=953 fam=A pred=together tier=T2 Kmin=5 basis: l = 21^2 + 2*16^2, 5 divides neither x nor y
+    f0->f1 sign=- r=204347 t=0 K=5 last=3837183
+    f1->f0 sign=+ r=22705 t=0 K=5 last=3655541
+    psi0->psi1 sign=- r=204347 t=0 K=5 last=3837183
+    psi1->psi0 sign=+ r=22705 t=0 K=5 last=3655541
+l=953 fam=B pred=apart tier=T2 Kmin=4 basis: l = 2 mod 3
+    F0->F1 sign=- r=575199 t=0 K=4 last=3299826
+    chi0->chi1 sign=- r=575199 t=0 K=4 last=3299826
+l=967 fam=A pred=apart tier=T2 Kmin=5 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=210395 t=0 K=5 last=3950751
+    f1->f0 sign=- r=23377 t=0 K=5 last=3763733
+    psi0->psi1 sign=+ r=210395 t=0 K=5 last=3950751
+    psi1->psi0 sign=- r=23377 t=0 K=5 last=3763733
+l=967 fam=B pred=apart tier=T2 Kmin=4 basis: l = 3*17^2 + 25*2^2
+    F0->F1 sign=+ r=592223 t=0 K=4 last=3397490
+    chi0->chi1 sign=+ r=592223 t=0 K=4 last=3397490
+l=967 fam=G pred=apart tier=T2 Kmin=4 basis: l = 3 mod 4
+    G0->G0 sign=+ r=33396 t=0 K=5 last=3773752
+    G1->G1 sign=+ r=834901 t=1 K=4 last=3640168
+    G2->G2 sign=+ r=300564 t=0 K=4 last=3105831
+l=971 fam=A pred=together tier=T2 Kmin=5 basis: l = 27^2 + 2*11^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=23571 t=0 K=5 last=3794935
+    f1->f1 sign=+ r=212139 t=0 K=5 last=3983503
+    psi0->psi0 sign=+ r=23571 t=0 K=5 last=3794935
+    psi1->psi1 sign=+ r=212139 t=0 K=5 last=3983503
+l=977 fam=A pred=together tier=T2 Kmin=4 basis: l = 3^2 + 2*22^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=214769 t=0 K=4 last=3078356
+    f1->f0 sign=- r=23863 t=0 K=5 last=3841979
+    psi0->psi1 sign=+ r=214769 t=0 K=4 last=3078356
+    psi1->psi0 sign=- r=23863 t=0 K=5 last=3841979
+l=977 fam=B pred=apart tier=T2 Kmin=4 basis: l = 2 mod 3
+    F0->F1 sign=+ r=604535 t=0 K=4 last=3468122
+    chi0->chi1 sign=+ r=604535 t=0 K=4 last=3468122
+l=983 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=217415 t=0 K=4 last=3116282
+    f1->f0 sign=+ r=24157 t=0 K=5 last=3889313
+    psi0->psi1 sign=- r=217415 t=0 K=4 last=3116282
+    psi1->psi0 sign=+ r=24157 t=0 K=5 last=3889313
+l=983 fam=B pred=apart tier=T2 Kmin=4 basis: l = 2 mod 3
+    F0->F1 sign=- r=611983 t=0 K=4 last=3510850
+    chi0->chi1 sign=- r=611983 t=0 K=4 last=3510850
+l=991 fam=G pred=apart tier=T2 Kmin=4 basis: l = 3 mod 4
+    G0->G1 sign=- r=876858 t=1 K=4 last=3823101
+    G1->G2 sign=+ r=315669 t=0 K=4 last=3261912
+    G2->G0 sign=- r=35074 t=0 K=5 last=3963398
+l=997 fam=B pred=apart tier=T2 Kmin=4 basis: l = 3*18^2 + 25*1^2
+    F0->F1 sign=+ r=629539 t=0 K=4 last=3611566
+    chi0->chi1 sign=+ r=629539 t=0 K=4 last=3611566
+l=997 fam=G pred=together tier=T2 Kmin=4 basis: l = 1 mod 4
+    G0->G1 sign=+ r=887508 t=1 K=4 last=3869535
+    G1->G2 sign=- r=319503 t=0 K=4 last=3301530
+    G2->G0 sign=+ r=35500 t=0 K=4 last=3017527
+l=1013 fam=B pred=apart tier=T2 Kmin=4 basis: l = 2 mod 3
+    F0->F1 sign=- r=649907 t=0 K=4 last=3728414
+    chi0->chi1 sign=- r=649907 t=0 K=4 last=3728414
+l=1013 fam=G pred=together tier=T2 Kmin=4 basis: l = 1 mod 4
+    G0->G2 sign=+ r=329840 t=0 K=4 last=3408347
+    G1->G0 sign=+ r=36649 t=0 K=4 last=3115156
+    G2->G1 sign=- r=916222 t=1 K=4 last=3994729
+l=1019 fam=A pred=together tier=T2 Kmin=4 basis: l = 21^2 + 2*17^2, 5 divides neither x nor y
+    f0->f0 sign=- r=25959 t=0 K=4 last=3141042
+    f1->f1 sign=- r=233631 t=0 K=4 last=3348714
+    psi0->psi0 sign=- r=25959 t=0 K=4 last=3141042
+    psi1->psi1 sign=- r=233631 t=0 K=4 last=3348714
+l=1019 fam=G pred=apart tier=T2 Kmin=3 basis: l = 3 mod 4
+    G0->G1 sign=- r=927108 t=1 K=3 last=3003830
+    G1->G2 sign=+ r=333759 t=0 K=4 last=3448842
+    G2->G0 sign=- r=37084 t=0 K=4 last=3152167
+l=1021 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=26061 t=0 K=4 last=3153384
+    f1->f1 sign=+ r=234549 t=0 K=4 last=3361872
+    psi0->psi0 sign=+ r=26061 t=0 K=4 last=3153384
+    psi1->psi1 sign=+ r=234549 t=0 K=4 last=3361872
+l=1021 fam=G pred=together tier=T2 Kmin=3 basis: l = 1 mod 4
+    G0->G0 sign=- r=37230 t=0 K=4 last=3164553
+    G1->G1 sign=- r=930751 t=1 K=3 last=3015633
+    G2->G2 sign=- r=335070 t=0 K=4 last=3462393
+l=1031 fam=G pred=apart tier=T2 Kmin=3 basis: l = 3 mod 4
+    G0->G2 sign=- r=341666 t=0 K=4 last=3530549
+    G1->G0 sign=- r=37963 t=0 K=4 last=3226846
+    G2->G1 sign=+ r=949072 t=1 K=3 last=3074994
+l=1033 fam=A pred=together tier=T2 Kmin=4 basis: l = 31^2 + 2*6^2, 5 divides neither x nor y
+    f0->f1 sign=- r=240095 t=0 K=4 last=3441362
+    f1->f0 sign=+ r=26677 t=0 K=4 last=3227944
+    psi0->psi1 sign=- r=240095 t=0 K=4 last=3441362
+    psi1->psi0 sign=+ r=26677 t=0 K=4 last=3227944
+l=1033 fam=B pred=together tier=T2 Kmin=4 basis: l = 7*(-1)^2 + 6*(-1)*(-9) + 12*(-9)^2
+    F0->F1 sign=- r=675823 t=0 K=4 last=3877090
+    chi0->chi1 sign=- r=675823 t=0 K=4 last=3877090
+l=1049 fam=G pred=together tier=T2 Kmin=3 basis: l = 1 mod 4
+    G0->G0 sign=- r=39300 t=0 K=4 last=3340503
+    G1->G1 sign=- r=982501 t=1 K=3 last=3183303
+    G2->G2 sign=- r=353700 t=0 K=4 last=3654903
+l=1051 fam=A pred=together tier=T2 Kmin=4 basis: l = 13^2 + 2*21^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=27615 t=0 K=4 last=3341418
+    f1->f1 sign=+ r=248535 t=0 K=4 last=3562338
+    psi0->psi0 sign=+ r=27615 t=0 K=4 last=3341418
+    psi1->psi1 sign=+ r=248535 t=0 K=4 last=3562338
+l=1051 fam=G pred=apart tier=T2 Kmin=3 basis: l = 3 mod 4
+    G0->G0 sign=+ r=39450 t=0 K=4 last=3353253
+    G1->G1 sign=+ r=986251 t=1 K=3 last=3195453
+    G2->G2 sign=+ r=355050 t=0 K=4 last=3668853
+l=1061 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=28143 t=0 K=4 last=3405306
+    f1->f1 sign=+ r=253287 t=0 K=4 last=3630450
+    psi0->psi0 sign=+ r=28143 t=0 K=4 last=3405306
+    psi1->psi1 sign=+ r=253287 t=0 K=4 last=3630450
+l=1063 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=254243 t=0 K=4 last=3644150
+    f1->f0 sign=+ r=28249 t=0 K=4 last=3418156
+    psi0->psi1 sign=- r=254243 t=0 K=4 last=3644150
+    psi1->psi0 sign=+ r=28249 t=0 K=4 last=3418156
+l=1063 fam=B pred=together tier=T2 Kmin=3 basis: l = 7*(-13)^2 + 6*(-13)*(4) + 12*(4)^2
+    F0->F1 sign=- r=715647 t=0 K=3 last=2975585
+    chi0->chi1 sign=- r=715647 t=0 K=3 last=2975585
+l=1069 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=28569 t=0 K=4 last=3456852
+    f1->f1 sign=- r=257121 t=0 K=4 last=3685404
+    psi0->psi0 sign=- r=28569 t=0 K=4 last=3456852
+    psi1->psi1 sign=- r=257121 t=0 K=4 last=3685404
+l=1069 fam=G pred=together tier=T2 Kmin=3 basis: l = 1 mod 4
+    G0->G2 sign=+ r=367316 t=0 K=4 last=3795599
+    G1->G0 sign=+ r=40813 t=0 K=4 last=3469096
+    G2->G1 sign=- r=1020322 t=1 K=3 last=3305844
+l=1087 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=265853 t=0 K=4 last=3810560
+    f1->f0 sign=- r=29539 t=0 K=4 last=3574246
+    psi0->psi1 sign=+ r=265853 t=0 K=4 last=3810560
+    psi1->psi0 sign=- r=29539 t=0 K=4 last=3574246
+l=1087 fam=B pred=together tier=T2 Kmin=3 basis: l = 7*(-11)^2 + 6*(-11)*(8) + 12*(8)^2
+    F0->F1 sign=+ r=748327 t=0 K=3 last=3111465
+    chi0->chi1 sign=+ r=748327 t=0 K=3 last=3111465
+l=1087 fam=G pred=apart tier=T2 Kmin=3 basis: l = 3 mod 4
+    G0->G2 sign=- r=379790 t=0 K=4 last=3924497
+    G1->G0 sign=- r=42199 t=0 K=4 last=3586906
+    G2->G1 sign=+ r=1054972 t=1 K=3 last=3418110
+l=1091 fam=A pred=together tier=T2 Kmin=4 basis: l = 33^2 + 2*1^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=29757 t=0 K=4 last=3600600
+    f1->f1 sign=+ r=267813 t=0 K=4 last=3838656
+    psi0->psi0 sign=+ r=29757 t=0 K=4 last=3600600
+    psi1->psi1 sign=+ r=267813 t=0 K=4 last=3838656
+l=1093 fam=B pred=together tier=T2 Kmin=3 basis: l = 7*(-13)^2 + 6*(-13)*(5) + 12*(5)^2
+    F0->F1 sign=- r=756611 t=0 K=3 last=3145909
+    chi0->chi1 sign=- r=756611 t=0 K=3 last=3145909
+l=1097 fam=A pred=together tier=T2 Kmin=4 basis: l = 33^2 + 2*2^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=270767 t=0 K=4 last=3880994
+    f1->f0 sign=- r=30085 t=0 K=4 last=3640312
+    psi0->psi1 sign=+ r=270767 t=0 K=4 last=3880994
+    psi1->psi0 sign=- r=30085 t=0 K=4 last=3640312
+l=1097 fam=B pred=apart tier=T2 Kmin=3 basis: l = 2 mod 3
+    F0->F1 sign=+ r=762159 t=0 K=3 last=3168977
+    chi0->chi1 sign=+ r=762159 t=0 K=3 last=3168977
+l=1097 fam=G pred=together tier=T2 Kmin=3 basis: l = 1 mod 4
+    G0->G2 sign=+ r=386810 t=0 K=4 last=3997037
+    G1->G0 sign=+ r=42979 t=0 K=4 last=3653206
+    G2->G1 sign=- r=1074472 t=1 K=3 last=3481290
+l=1103 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=273737 t=0 K=4 last=3923564
+    f1->f0 sign=+ r=30415 t=0 K=4 last=3680242
+    psi0->psi1 sign=- r=273737 t=0 K=4 last=3923564
+    psi1->psi0 sign=+ r=30415 t=0 K=4 last=3680242
+l=1103 fam=B pred=apart tier=T2 Kmin=3 basis: l = 2 mod 3
+    F0->F1 sign=- r=770519 t=0 K=3 last=3203737
+    chi0->chi1 sign=- r=770519 t=0 K=3 last=3203737
+l=1103 fam=G pred=apart tier=T2 Kmin=3 basis: l = 3 mod 4
+    G0->G1 sign=- r=1086258 t=1 K=3 last=3519476
+    G1->G2 sign=+ r=391053 t=0 K=3 last=2824271
+    G2->G0 sign=- r=43450 t=0 K=4 last=3693277
+l=1109 fam=A pred=apart tier=T2 Kmin=4 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=30747 t=0 K=4 last=3720390
+    f1->f1 sign=- r=276723 t=0 K=4 last=3966366
+    psi0->psi0 sign=- r=30747 t=0 K=4 last=3720390
+    psi1->psi1 sign=- r=276723 t=0 K=4 last=3966366
+l=1109 fam=G pred=together tier=T2 Kmin=3 basis: l = 1 mod 4
+    G0->G1 sign=+ r=1098108 t=1 K=3 last=3557870
+    G1->G2 sign=- r=395319 t=0 K=3 last=2855081
+    G2->G0 sign=+ r=43924 t=0 K=4 last=3733567
+l=1117 fam=B pred=together tier=T2 Kmin=3 basis: l = 7*(-13)^2 + 6*(-13)*(1) + 12*(1)^2
+    F0->F1 sign=+ r=790203 t=0 K=3 last=3285581
+    chi0->chi1 sign=+ r=790203 t=0 K=3 last=3285581
+l=1123 fam=B pred=together tier=T2 Kmin=3 basis: l = 7*(-7)^2 + 6*(-7)*(10) + 12*(10)^2
+    F0->F1 sign=- r=798715 t=0 K=3 last=3320973
+    chi0->chi1 sign=- r=798715 t=0 K=3 last=3320973
+l=1153 fam=A pred=together tier=T2 Kmin=3 basis: l = 1^2 + 2*24^2, 5 divides neither x nor y
+    f0->f1 sign=- r=299117 t=0 K=3 last=2957935
+    f1->f0 sign=+ r=33235 t=0 K=3 last=2692053
+    psi0->psi1 sign=- r=299117 t=0 K=3 last=2957935
+    psi1->psi0 sign=+ r=33235 t=0 K=3 last=2692053
+l=1153 fam=B pred=together tier=T2 Kmin=3 basis: l = 7*(-11)^2 + 6*(-11)*(-3) + 12*(-3)^2
+    F0->F1 sign=- r=841959 t=0 K=3 last=3500777
+    chi0->chi1 sign=- r=841959 t=0 K=3 last=3500777
+l=1153 fam=G pred=together tier=T2 Kmin=3 basis: l = 1 mod 4
+    G0->G2 sign=+ r=427310 t=0 K=3 last=3086128
+    G1->G0 sign=+ r=47479 t=0 K=3 last=2706297
+    G2->G1 sign=- r=1186972 t=1 K=3 last=3845790
+l=1163 fam=B pred=apart tier=T2 Kmin=3 basis: l = 2 mod 3
+    F0->F1 sign=- r=856627 t=0 K=3 last=3561765
+    chi0->chi1 sign=- r=856627 t=0 K=3 last=3561765
+l=1163 fam=G pred=apart tier=T2 Kmin=3 basis: l = 3 mod 4
+    G0->G0 sign=+ r=48306 t=0 K=3 last=2753444
+    G1->G1 sign=+ r=1207651 t=1 K=3 last=3912789
+    G2->G2 sign=+ r=434754 t=0 K=3 last=3139892
+l=1171 fam=A pred=together tier=T2 Kmin=3 basis: l = 17^2 + 2*21^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=34281 t=0 K=3 last=2776763
+    f1->f1 sign=+ r=308529 t=0 K=3 last=3051011
+    psi0->psi0 sign=+ r=34281 t=0 K=3 last=2776763
+    psi1->psi1 sign=+ r=308529 t=0 K=3 last=3051011
+l=1171 fam=G pred=apart tier=T2 Kmin=3 basis: l = 3 mod 4
+    G0->G2 sign=- r=440756 t=0 K=3 last=3183238
+    G1->G0 sign=- r=48973 t=0 K=3 last=2791455
+    G2->G1 sign=+ r=1224322 t=1 K=3 last=3966804
+l=1181 fam=A pred=apart tier=T2 Kmin=3 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=34869 t=0 K=3 last=2824391
+    f1->f1 sign=+ r=313821 t=0 K=3 last=3103343
+    psi0->psi0 sign=+ r=34869 t=0 K=3 last=2824391
+    psi1->psi1 sign=+ r=313821 t=0 K=3 last=3103343
+l=1181 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G2 sign=+ r=448316 t=0 K=3 last=3237838
+    G1->G0 sign=+ r=49813 t=0 K=3 last=2839335
+    G2->G1 sign=- r=1245322 t=1 K=2 last=2640083
+l=1187 fam=B pred=apart tier=T2 Kmin=3 basis: l = 2 mod 3
+    F0->F1 sign=+ r=892347 t=0 K=3 last=3710285
+    chi0->chi1 sign=+ r=892347 t=0 K=3 last=3710285
+l=1187 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G1 sign=- r=1258008 t=1 K=2 last=2666977
+    G1->G2 sign=+ r=452883 t=0 K=3 last=3270821
+    G2->G0 sign=- r=50320 t=0 K=3 last=2868258
+l=1193 fam=A pred=apart tier=T2 Kmin=3 basis: l = 15^2 + 2*22^2, 5 divides x
+    f0->f1 sign=- r=320231 t=0 K=3 last=3166729
+    f1->f0 sign=+ r=35581 t=0 K=3 last=2882079
+    psi0->psi1 sign=- r=320231 t=0 K=3 last=3166729
+    psi1->psi0 sign=+ r=35581 t=0 K=3 last=2882079
+l=1193 fam=B pred=apart tier=T2 Kmin=3 basis: l = 2 mod 3
+    F0->F1 sign=- r=901391 t=0 K=3 last=3747889
+    chi0->chi1 sign=- r=901391 t=0 K=3 last=3747889
+l=1193 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G1 sign=+ r=1270758 t=1 K=2 last=2694007
+    G1->G2 sign=- r=457473 t=0 K=3 last=3303971
+    G2->G0 sign=+ r=50830 t=0 K=3 last=2897328
+l=1213 fam=B pred=apart tier=T2 Kmin=3 basis: l = 3*14^2 + 25*5^2
+    F0->F1 sign=- r=931867 t=0 K=3 last=3874605
+    chi0->chi1 sign=- r=931867 t=0 K=3 last=3874605
+l=1217 fam=A pred=together tier=T2 Kmin=3 basis: l = 33^2 + 2*8^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=333245 t=0 K=3 last=3295423
+    f1->f0 sign=- r=37027 t=0 K=3 last=2999205
+    psi0->psi1 sign=+ r=333245 t=0 K=3 last=3295423
+    psi1->psi0 sign=- r=37027 t=0 K=3 last=2999205
+l=1217 fam=B pred=apart tier=T2 Kmin=3 basis: l = 2 mod 3
+    F0->F1 sign=+ r=938023 t=0 K=3 last=3900201
+    chi0->chi1 sign=+ r=938023 t=0 K=3 last=3900201
+l=1217 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G0 sign=- r=52896 t=0 K=3 last=3015074
+    G1->G1 sign=- r=1322401 t=1 K=2 last=2803490
+    G2->G2 sign=- r=476064 t=0 K=3 last=3438242
+l=1223 fam=A pred=apart tier=T2 Kmin=3 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=336539 t=0 K=3 last=3327997
+    f1->f0 sign=+ r=37393 t=0 K=3 last=3028851
+    psi0->psi1 sign=- r=336539 t=0 K=3 last=3327997
+    psi1->psi0 sign=+ r=37393 t=0 K=3 last=3028851
+l=1223 fam=B pred=apart tier=T2 Kmin=3 basis: l = 2 mod 3
+    F0->F1 sign=- r=947295 t=0 K=3 last=3938753
+    chi0->chi1 sign=- r=947295 t=0 K=3 last=3938753
+l=1229 fam=A pred=apart tier=T2 Kmin=3 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=37761 t=0 K=3 last=3058643
+    f1->f1 sign=- r=339849 t=0 K=3 last=3360731
+    psi0->psi0 sign=- r=37761 t=0 K=3 last=3058643
+    psi1->psi1 sign=- r=339849 t=0 K=3 last=3360731
+l=1237 fam=B pred=apart tier=T2 Kmin=2 basis: l = 3*2^2 + 25*7^2
+    F0->F1 sign=+ r=969107 t=0 K=2 last=2499276
+    chi0->chi1 sign=+ r=969107 t=0 K=2 last=2499276
+l=1237 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G2 sign=+ r=491840 t=0 K=3 last=3552178
+    G1->G0 sign=+ r=54649 t=0 K=3 last=3114987
+    G2->G1 sign=- r=1366222 t=1 K=2 last=2896391
+l=1249 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G1 sign=+ r=1392858 t=1 K=2 last=2952859
+    G1->G2 sign=- r=501429 t=0 K=3 last=3621431
+    G2->G0 sign=+ r=55714 t=0 K=3 last=3175716
+l=1259 fam=A pred=apart tier=T2 Kmin=3 basis: l = 3^2 + 2*25^2, 5 divides y
+    f0->f0 sign=- r=39627 t=0 K=3 last=3209789
+    f1->f1 sign=- r=356643 t=0 K=3 last=3526805
+    psi0->psi0 sign=- r=39627 t=0 K=3 last=3209789
+    psi1->psi1 sign=- r=356643 t=0 K=3 last=3526805
+l=1277 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1032795 t=0 K=2 last=2663524
+    chi0->chi1 sign=+ r=1032795 t=0 K=2 last=2663524
+l=1277 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G1 sign=+ r=1456008 t=1 K=2 last=3086737
+    G1->G2 sign=- r=524163 t=0 K=3 last=3785621
+    G2->G0 sign=+ r=58240 t=0 K=3 last=3319698
+l=1283 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=- r=1042523 t=0 K=2 last=2688612
+    chi0->chi1 sign=- r=1042523 t=0 K=2 last=2688612
+l=1283 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G2 sign=- r=529100 t=0 K=3 last=3821278
+    G1->G0 sign=- r=58789 t=0 K=3 last=3350967
+    G2->G1 sign=+ r=1469722 t=1 K=2 last=3115811
+l=1291 fam=A pred=apart tier=T2 Kmin=3 basis: l = 29^2 + 2*15^2, 5 divides y
+    f0->f0 sign=+ r=41667 t=0 K=3 last=3375029
+    f1->f1 sign=+ r=375003 t=0 K=3 last=3708365
+    psi0->psi0 sign=+ r=41667 t=0 K=3 last=3375029
+    psi1->psi1 sign=+ r=375003 t=0 K=3 last=3708365
+l=1297 fam=A pred=apart tier=T2 Kmin=3 basis: l = 35^2 + 2*6^2, 5 divides x
+    f0->f1 sign=+ r=378497 t=0 K=3 last=3742915
+    f1->f0 sign=- r=42055 t=0 K=3 last=3406473
+    psi0->psi1 sign=+ r=378497 t=0 K=3 last=3742915
+    psi1->psi0 sign=- r=42055 t=0 K=3 last=3406473
+l=1297 fam=B pred=together tier=T2 Kmin=2 basis: l = 7*(-5)^2 + 6*(-5)*(11) + 12*(11)^2
+    F0->F1 sign=+ r=1065399 t=0 K=2 last=2747608
+    chi0->chi1 sign=+ r=1065399 t=0 K=2 last=2747608
+l=1301 fam=A pred=apart tier=T2 Kmin=3 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=42315 t=0 K=3 last=3427517
+    f1->f1 sign=+ r=380835 t=0 K=3 last=3766037
+    psi0->psi0 sign=+ r=42315 t=0 K=3 last=3427517
+    psi1->psi1 sign=+ r=380835 t=0 K=3 last=3766037
+l=1301 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G0 sign=- r=60450 t=0 K=3 last=3445652
+    G1->G1 sign=- r=1511251 t=1 K=2 last=3203852
+    G2->G2 sign=- r=544050 t=0 K=3 last=3929252
+l=1303 fam=A pred=apart tier=T2 Kmin=3 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=382007 t=0 K=3 last=3777625
+    f1->f0 sign=+ r=42445 t=0 K=3 last=3438063
+    psi0->psi1 sign=- r=382007 t=0 K=3 last=3777625
+    psi1->psi0 sign=+ r=42445 t=0 K=3 last=3438063
+l=1303 fam=B pred=together tier=T2 Kmin=2 basis: l = 7*(-11)^2 + 6*(-11)*(-4) + 12*(-4)^2
+    F0->F1 sign=- r=1075279 t=0 K=2 last=2773088
+    chi0->chi1 sign=- r=1075279 t=0 K=2 last=2773088
+l=1303 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G0 sign=+ r=60636 t=0 K=3 last=3456254
+    G1->G1 sign=+ r=1515901 t=1 K=2 last=3213710
+    G2->G2 sign=+ r=545724 t=0 K=3 last=3941342
+l=1307 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1081891 t=0 K=2 last=2790140
+    chi0->chi1 sign=+ r=1081891 t=0 K=2 last=2790140
+l=1321 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G2 sign=+ r=560906 t=0 K=2 last=2305947
+    G1->G0 sign=+ r=62323 t=0 K=3 last=3552405
+    G2->G1 sign=- r=1558072 t=1 K=2 last=3303113
+l=1327 fam=A pred=apart tier=T2 Kmin=3 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=396209 t=0 K=3 last=3918067
+    f1->f0 sign=- r=44023 t=0 K=3 last=3565881
+    psi0->psi1 sign=+ r=396209 t=0 K=3 last=3918067
+    psi1->psi0 sign=- r=44023 t=0 K=3 last=3565881
+l=1327 fam=B pred=together tier=T2 Kmin=2 basis: l = 7*(-13)^2 + 6*(-13)*(8) + 12*(8)^2
+    F0->F1 sign=+ r=1115255 t=0 K=2 last=2876184
+    chi0->chi1 sign=+ r=1115255 t=0 K=2 last=2876184
+l=1327 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G1 sign=- r=1572258 t=1 K=2 last=3333187
+    G1->G2 sign=+ r=566013 t=0 K=2 last=2326942
+    G2->G0 sign=- r=62890 t=0 K=3 last=3584748
+l=1361 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G1 sign=+ r=1653858 t=1 K=2 last=3506179
+    G1->G2 sign=- r=595389 t=0 K=2 last=2447710
+    G2->G0 sign=+ r=66154 t=0 K=3 last=3770796
+l=1367 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=420455 t=0 K=2 last=2289144
+    f1->f0 sign=- r=46717 t=0 K=3 last=3784095
+    psi0->psi1 sign=+ r=420455 t=0 K=2 last=2289144
+    psi1->psi0 sign=- r=46717 t=0 K=3 last=3784095
+l=1367 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1183503 t=0 K=2 last=3052192
+    chi0->chi1 sign=+ r=1183503 t=0 K=2 last=3052192
+l=1367 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G2 sign=- r=600650 t=0 K=2 last=2469339
+    G1->G0 sign=- r=66739 t=0 K=3 last=3804117
+    G2->G1 sign=+ r=1668472 t=1 K=2 last=3537161
+l=1373 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=- r=1193915 t=0 K=2 last=3079044
+    chi0->chi1 sign=- r=1193915 t=0 K=2 last=3079044
+l=1381 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=47679 t=0 K=3 last=3862001
+    f1->f1 sign=+ r=429111 t=0 K=2 last=2336272
+    psi0->psi0 sign=+ r=47679 t=0 K=3 last=3862001
+    psi1->psi1 sign=+ r=429111 t=0 K=2 last=2336272
+l=1423 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=455609 t=0 K=2 last=2480538
+    f1->f0 sign=+ r=50623 t=0 K=2 last=2075552
+    psi0->psi1 sign=- r=455609 t=0 K=2 last=2480538
+    psi1->psi0 sign=+ r=50623 t=0 K=2 last=2075552
+l=1423 fam=B pred=apart tier=T2 Kmin=2 basis: l = 3*21^2 + 25*2^2
+    F0->F1 sign=- r=1282455 t=0 K=2 last=3307384
+    chi0->chi1 sign=- r=1282455 t=0 K=2 last=3307384
+l=1423 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G2 sign=- r=650870 t=0 K=2 last=2675799
+    G1->G0 sign=- r=72319 t=0 K=2 last=2097248
+    G2->G1 sign=+ r=1807972 t=1 K=2 last=3832901
+l=1427 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1289675 t=0 K=2 last=3326004
+    chi0->chi1 sign=+ r=1289675 t=0 K=2 last=3326004
+l=1429 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=51051 t=0 K=2 last=2093092
+    f1->f1 sign=- r=459459 t=0 K=2 last=2501500
+    psi0->psi0 sign=- r=51051 t=0 K=2 last=2093092
+    psi1->psi1 sign=- r=459459 t=0 K=2 last=2501500
+l=1433 fam=A pred=together tier=T2 Kmin=2 basis: l = 9^2 + 2*26^2, 5 divides neither x nor y
+    f0->f1 sign=- r=462035 t=0 K=2 last=2515524
+    f1->f0 sign=+ r=51337 t=0 K=2 last=2104826
+    psi0->psi1 sign=- r=462035 t=0 K=2 last=2515524
+    psi1->psi0 sign=+ r=51337 t=0 K=2 last=2104826
+l=1433 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=- r=1300543 t=0 K=2 last=3354032
+    chi0->chi1 sign=- r=1300543 t=0 K=2 last=3354032
+l=1433 fam=G pred=together tier=T2 Kmin=2 basis: l = 1 mod 4
+    G0->G2 sign=+ r=660050 t=0 K=2 last=2713539
+    G1->G0 sign=+ r=73339 t=0 K=2 last=2126828
+    G2->G1 sign=- r=1833472 t=1 K=2 last=3886961
+l=1439 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G1 sign=- r=1848858 t=1 K=2 last=3919579
+    G1->G2 sign=+ r=665589 t=0 K=2 last=2736310
+    G2->G0 sign=- r=73954 t=0 K=2 last=2144675
+l=1447 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=471107 t=0 K=2 last=2564916
+    f1->f0 sign=- r=52345 t=0 K=2 last=2146154
+    psi0->psi1 sign=+ r=471107 t=0 K=2 last=2564916
+    psi1->psi0 sign=- r=52345 t=0 K=2 last=2146154
+l=1447 fam=B pred=together tier=T2 Kmin=2 basis: l = 7*(-7)^2 + 6*(-7)*(-8) + 12*(-8)^2
+    F0->F1 sign=+ r=1326079 t=0 K=2 last=3419888
+    chi0->chi1 sign=+ r=1326079 t=0 K=2 last=3419888
+l=1451 fam=A pred=together tier=T2 Kmin=2 basis: l = 27^2 + 2*19^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=52635 t=0 K=2 last=2158036
+    f1->f1 sign=+ r=473715 t=0 K=2 last=2579116
+    psi0->psi0 sign=+ r=52635 t=0 K=2 last=2158036
+    psi1->psi1 sign=+ r=473715 t=0 K=2 last=2579116
+l=1451 fam=G pred=apart tier=T2 Kmin=2 basis: l = 3 mod 4
+    G0->G2 sign=- r=676736 t=0 K=2 last=2782137
+    G1->G0 sign=- r=75193 t=0 K=2 last=2180594
+    G2->G1 sign=+ r=1879822 t=1 K=2 last=3985223
+l=1453 fam=B pred=together tier=T2 Kmin=2 basis: l = 7*(-13)^2 + 6*(-13)*(9) + 12*(9)^2
+    F0->F1 sign=- r=1337099 t=0 K=2 last=3448308
+    chi0->chi1 sign=- r=1337099 t=0 K=2 last=3448308
+l=1459 fam=A pred=together tier=T2 Kmin=2 basis: l = 1^2 + 2*27^2, 5 divides neither x nor y
+    f0->f0 sign=- r=53217 t=0 K=2 last=2181898
+    f1->f1 sign=- r=478953 t=0 K=2 last=2607634
+    psi0->psi0 sign=- r=53217 t=0 K=2 last=2181898
+    psi1->psi1 sign=- r=478953 t=0 K=2 last=2607634
+l=1471 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G0 sign=+ r=77280 t=0 K=2 last=2241121
+    G1->G1 sign=+ r=1932001 t=1 K=1 last=1932001
+    G2->G2 sign=+ r=695520 t=0 K=2 last=2859361
+l=1483 fam=B pred=apart tier=T2 Kmin=2 basis: l = 3*19^2 + 25*4^2
+    F0->F1 sign=- r=1392883 t=0 K=2 last=3592172
+    chi0->chi1 sign=- r=1392883 t=0 K=2 last=3592172
+l=1487 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=497513 t=0 K=2 last=2708682
+    f1->f0 sign=- r=55279 t=0 K=2 last=2266448
+    psi0->psi1 sign=+ r=497513 t=0 K=2 last=2708682
+    psi1->psi0 sign=- r=55279 t=0 K=2 last=2266448
+l=1487 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1400407 t=0 K=2 last=3611576
+    chi0->chi1 sign=+ r=1400407 t=0 K=2 last=3611576
+l=1489 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G2 sign=+ r=712646 t=0 K=2 last=2929767
+    G1->G0 sign=+ r=79183 t=0 K=2 last=2296304
+    G2->G1 sign=- r=1979572 t=1 K=1 last=1979572
+l=1493 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=- r=1411731 t=0 K=2 last=3640780
+    chi0->chi1 sign=- r=1411731 t=0 K=2 last=3640780
+l=1499 fam=A pred=together tier=T2 Kmin=2 basis: l = 21^2 + 2*23^2, 5 divides neither x nor y
+    f0->f0 sign=- r=56175 t=0 K=2 last=2303176
+    f1->f1 sign=- r=505575 t=0 K=2 last=2752576
+    psi0->psi0 sign=- r=56175 t=0 K=2 last=2303176
+    psi1->psi1 sign=- r=505575 t=0 K=2 last=2752576
+l=1499 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G0 sign=+ r=80250 t=0 K=2 last=2327251
+    G1->G1 sign=+ r=2006251 t=1 K=1 last=2006251
+    G2->G2 sign=+ r=722250 t=0 K=2 last=2969251
+l=1523 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=- r=1469035 t=0 K=2 last=3788564
+    chi0->chi1 sign=- r=1469035 t=0 K=2 last=3788564
+l=1523 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=2071008 t=1 K=1 last=2071008
+    G1->G2 sign=+ r=745563 t=0 K=2 last=3065092
+    G2->G0 sign=- r=82840 t=0 K=2 last=2402369
+l=1531 fam=A pred=together tier=T2 Kmin=2 basis: l = 37^2 + 2*9^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=58599 t=0 K=2 last=2402560
+    f1->f1 sign=+ r=527391 t=0 K=2 last=2871352
+    psi0->psi0 sign=+ r=58599 t=0 K=2 last=2402560
+    psi1->psi1 sign=+ r=527391 t=0 K=2 last=2871352
+l=1543 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=535691 t=0 K=2 last=2916540
+    f1->f0 sign=+ r=59521 t=0 K=2 last=2440370
+    psi0->psi1 sign=- r=535691 t=0 K=2 last=2916540
+    psi1->psi0 sign=+ r=59521 t=0 K=2 last=2440370
+l=1543 fam=B pred=together tier=T2 Kmin=2 basis: l = 7*(-5)^2 + 6*(-5)*(12) + 12*(12)^2
+    F0->F1 sign=- r=1507871 t=0 K=2 last=3888720
+    chi0->chi1 sign=- r=1507871 t=0 K=2 last=3888720
+l=1549 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=59985 t=0 K=2 last=2459386
+    f1->f1 sign=- r=539865 t=0 K=2 last=2939266
+    psi0->psi0 sign=- r=59985 t=0 K=2 last=2459386
+    psi1->psi1 sign=- r=539865 t=0 K=2 last=2939266
+l=1553 fam=A pred=together tier=T2 Kmin=2 basis: l = 39^2 + 2*4^2, 5 divides neither x nor y
+    f0->f1 sign=- r=542657 t=0 K=2 last=2954466
+    f1->f0 sign=+ r=60295 t=0 K=2 last=2472104
+    psi0->psi1 sign=- r=542657 t=0 K=2 last=2954466
+    psi1->psi0 sign=+ r=60295 t=0 K=2 last=2472104
+l=1553 fam=B pred=apart tier=T2 Kmin=2 basis: l = 2 mod 3
+    F0->F1 sign=- r=1527479 t=0 K=2 last=3939288
+    chi0->chi1 sign=- r=1527479 t=0 K=2 last=3939288
+l=1553 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=86136 t=0 K=2 last=2497945
+    G1->G1 sign=- r=2153401 t=1 K=1 last=2153401
+    G2->G2 sign=- r=775224 t=0 K=2 last=3187033
+l=1567 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=552485 t=0 K=2 last=3007974
+    f1->f0 sign=- r=61387 t=0 K=2 last=2516876
+    psi0->psi1 sign=+ r=552485 t=0 K=2 last=3007974
+    psi1->psi0 sign=- r=61387 t=0 K=2 last=2516876
+l=1567 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-7)^2 + 6*(-7)*(12) + 12*(12)^2
+    F0->F1 sign=+ r=1555143 t=0 K=1 last=1555143
+    chi0->chi1 sign=+ r=1555143 t=0 K=1 last=1555143
+l=1571 fam=A pred=apart tier=T2 Kmin=2 basis: l = 39^2 + 2*5^2, 5 divides y
+    f0->f0 sign=+ r=61701 t=0 K=2 last=2529742
+    f1->f1 sign=+ r=555309 t=0 K=2 last=3023350
+    psi0->psi0 sign=+ r=61701 t=0 K=2 last=2529742
+    psi1->psi1 sign=+ r=555309 t=0 K=2 last=3023350
+l=1579 fam=A pred=together tier=T2 Kmin=2 basis: l = 11^2 + 2*27^2, 5 divides neither x nor y
+    f0->f0 sign=- r=62331 t=0 K=2 last=2555572
+    f1->f1 sign=- r=560979 t=0 K=2 last=3054220
+    psi0->psi0 sign=- r=62331 t=0 K=2 last=2555572
+    psi1->psi1 sign=- r=560979 t=0 K=2 last=3054220
+l=1579 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=2226108 t=1 K=1 last=2226108
+    G1->G2 sign=+ r=801399 t=0 K=2 last=3294640
+    G2->G0 sign=- r=89044 t=0 K=2 last=2582285
+l=1583 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=563825 t=0 K=2 last=3069714
+    f1->f0 sign=+ r=62647 t=0 K=2 last=2568536
+    psi0->psi1 sign=- r=563825 t=0 K=2 last=3069714
+    psi1->psi0 sign=+ r=62647 t=0 K=2 last=2568536
+l=1583 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=1587063 t=0 K=1 last=1587063
+    chi0->chi1 sign=- r=1587063 t=0 K=1 last=1587063
+l=1583 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G0 sign=+ r=89496 t=0 K=2 last=2595385
+    G1->G1 sign=+ r=2237401 t=1 K=1 last=2237401
+    G2->G2 sign=+ r=805464 t=0 K=2 last=3311353
+l=1597 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*18^2 + 25*5^2
+    F0->F1 sign=+ r=1615259 t=0 K=1 last=1615259
+    chi0->chi1 sign=+ r=1615259 t=0 K=1 last=1615259
+l=1601 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G2 sign=+ r=823886 t=0 K=2 last=3387087
+    G1->G0 sign=+ r=91543 t=0 K=2 last=2654744
+    G2->G1 sign=- r=2288572 t=1 K=1 last=2288572
+l=1607 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=581051 t=0 K=2 last=3163500
+    f1->f0 sign=- r=64561 t=0 K=2 last=2647010
+    psi0->psi1 sign=+ r=581051 t=0 K=2 last=3163500
+    psi1->psi0 sign=- r=64561 t=0 K=2 last=2647010
+l=1607 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1635551 t=0 K=1 last=1635551
+    chi0->chi1 sign=+ r=1635551 t=0 K=1 last=1635551
+l=1607 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=2305758 t=1 K=1 last=2305758
+    G1->G2 sign=+ r=830073 t=0 K=2 last=3412522
+    G2->G0 sign=- r=92230 t=0 K=2 last=2674679
+l=1609 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=92460 t=0 K=2 last=2681341
+    G1->G1 sign=- r=2311501 t=1 K=1 last=2311501
+    G2->G2 sign=- r=832140 t=0 K=2 last=3421021
+l=1613 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=1647787 t=0 K=1 last=1647787
+    chi0->chi1 sign=- r=1647787 t=0 K=1 last=1647787
+l=1613 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G1 sign=+ r=2323008 t=1 K=1 last=2323008
+    G1->G2 sign=- r=836283 t=0 K=2 last=3438052
+    G2->G0 sign=+ r=92920 t=0 K=2 last=2694689
+l=1619 fam=A pred=together tier=T2 Kmin=2 basis: l = 39^2 + 2*7^2, 5 divides neither x nor y
+    f0->f0 sign=- r=65529 t=0 K=2 last=2686690
+    f1->f1 sign=- r=589761 t=0 K=2 last=3210922
+    psi0->psi0 sign=- r=65529 t=0 K=2 last=2686690
+    psi1->psi1 sign=- r=589761 t=0 K=2 last=3210922
+l=1619 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G2 sign=- r=842516 t=0 K=2 last=3463677
+    G1->G0 sign=- r=93613 t=0 K=2 last=2714774
+    G2->G1 sign=+ r=2340322 t=1 K=1 last=2340322
+l=1621 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=65691 t=0 K=2 last=2693332
+    f1->f1 sign=+ r=591219 t=0 K=2 last=3218860
+    psi0->psi0 sign=+ r=65691 t=0 K=2 last=2693332
+    psi1->psi1 sign=+ r=591219 t=0 K=2 last=3218860
+l=1627 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*3^2 + 25*8^2
+    F0->F1 sign=+ r=1676515 t=0 K=1 last=1676515
+    chi0->chi1 sign=+ r=1676515 t=0 K=1 last=1676515
+l=1637 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1697187 t=0 K=1 last=1697187
+    chi0->chi1 sign=+ r=1697187 t=0 K=1 last=1697187
+l=1637 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=95706 t=0 K=2 last=2775475
+    G1->G1 sign=- r=2392651 t=1 K=1 last=2392651
+    G2->G2 sign=- r=861354 t=0 K=2 last=3541123
+l=1657 fam=A pred=together tier=T2 Kmin=2 basis: l = 37^2 + 2*12^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=617771 t=0 K=2 last=3363420
+    f1->f0 sign=- r=68641 t=0 K=2 last=2814290
+    psi0->psi1 sign=+ r=617771 t=0 K=2 last=3363420
+    psi1->psi0 sign=- r=68641 t=0 K=2 last=2814290
+l=1657 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*12^2 + 25*7^2
+    F0->F1 sign=+ r=1738911 t=0 K=1 last=1738911
+    chi0->chi1 sign=+ r=1738911 t=0 K=1 last=1738911
+l=1657 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G2 sign=+ r=882530 t=0 K=2 last=3628179
+    G1->G0 sign=+ r=98059 t=0 K=2 last=2843708
+    G2->G1 sign=- r=2451472 t=1 K=1 last=2451472
+l=1663 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=622253 t=0 K=2 last=3387822
+    f1->f0 sign=+ r=69139 t=0 K=2 last=2834708
+    psi0->psi1 sign=- r=622253 t=0 K=2 last=3387822
+    psi1->psi0 sign=+ r=69139 t=0 K=2 last=2834708
+l=1663 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-1)^2 + 6*(-1)*(12) + 12*(12)^2
+    F0->F1 sign=- r=1751527 t=0 K=1 last=1751527
+    chi0->chi1 sign=- r=1751527 t=0 K=1 last=1751527
+l=1663 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=2469258 t=1 K=1 last=2469258
+    G1->G2 sign=+ r=888933 t=0 K=2 last=3654502
+    G2->G0 sign=- r=98770 t=0 K=2 last=2864339
+l=1667 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1759963 t=0 K=1 last=1759963
+    chi0->chi1 sign=+ r=1759963 t=0 K=1 last=1759963
+l=1667 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G0 sign=+ r=99246 t=0 K=2 last=2878135
+    G1->G1 sign=+ r=2481151 t=1 K=1 last=2481151
+    G2->G2 sign=+ r=893214 t=0 K=2 last=3672103
+l=1669 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=69639 t=0 K=2 last=2855200
+    f1->f1 sign=- r=626751 t=0 K=2 last=3412312
+    psi0->psi0 sign=- r=69639 t=0 K=2 last=2855200
+    psi1->psi1 sign=- r=626751 t=0 K=2 last=3412312
+l=1669 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G1 sign=+ r=2487108 t=1 K=1 last=2487108
+    G1->G2 sign=- r=895359 t=0 K=2 last=3680920
+    G2->G0 sign=+ r=99484 t=0 K=2 last=2885045
+l=1693 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-7)^2 + 6*(-7)*(-9) + 12*(-9)^2
+    F0->F1 sign=- r=1815291 t=0 K=1 last=1815291
+    chi0->chi1 sign=- r=1815291 t=0 K=1 last=1815291
+l=1693 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=102366 t=0 K=2 last=2968615
+    G1->G1 sign=- r=2559151 t=1 K=1 last=2559151
+    G2->G2 sign=- r=921294 t=0 K=2 last=3787543
+l=1697 fam=A pred=together tier=T2 Kmin=2 basis: l = 27^2 + 2*22^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=647957 t=0 K=2 last=3527766
+    f1->f0 sign=- r=71995 t=0 K=2 last=2951804
+    psi0->psi1 sign=+ r=647957 t=0 K=2 last=3527766
+    psi1->psi0 sign=- r=71995 t=0 K=2 last=2951804
+l=1697 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=1823879 t=0 K=1 last=1823879
+    chi0->chi1 sign=+ r=1823879 t=0 K=1 last=1823879
+l=1697 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G1 sign=+ r=2571258 t=1 K=1 last=2571258
+    G1->G2 sign=- r=925653 t=0 K=2 last=3805462
+    G2->G0 sign=+ r=102850 t=0 K=2 last=2982659
+l=1699 fam=A pred=together tier=T2 Kmin=2 basis: l = 41^2 + 2*3^2, 5 divides neither x nor y
+    f0->f0 sign=- r=72165 t=0 K=2 last=2958766
+    f1->f1 sign=- r=649485 t=0 K=2 last=3536086
+    psi0->psi0 sign=- r=72165 t=0 K=2 last=2958766
+    psi1->psi1 sign=- r=649485 t=0 K=2 last=3536086
+l=1709 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=73017 t=0 K=2 last=2993698
+    f1->f1 sign=- r=657153 t=0 K=2 last=3577834
+    psi0->psi0 sign=- r=73017 t=0 K=2 last=2993698
+    psi1->psi1 sign=- r=657153 t=0 K=2 last=3577834
+l=1721 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=105780 t=0 K=2 last=3067621
+    G1->G1 sign=- r=2644501 t=1 K=1 last=2644501
+    G2->G2 sign=- r=952020 t=0 K=2 last=3913861
+l=1723 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*21^2 + 25*4^2
+    F0->F1 sign=- r=1880195 t=0 K=1 last=1880195
+    chi0->chi1 sign=- r=1880195 t=0 K=1 last=1880195
+l=1723 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G0 sign=+ r=106026 t=0 K=2 last=3074755
+    G1->G1 sign=+ r=2650651 t=1 K=1 last=2650651
+    G2->G2 sign=+ r=954234 t=0 K=2 last=3922963
+l=1733 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=1902083 t=0 K=1 last=1902083
+    chi0->chi1 sign=- r=1902083 t=0 K=1 last=1902083
+l=1741 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=75777 t=0 K=2 last=3106858
+    f1->f1 sign=+ r=681993 t=0 K=2 last=3713074
+    psi0->psi0 sign=+ r=75777 t=0 K=2 last=3106858
+    psi1->psi1 sign=+ r=681993 t=0 K=2 last=3713074
+l=1741 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G2 sign=+ r=974276 t=0 K=1 last=974276
+    G1->G0 sign=+ r=108253 t=0 K=2 last=3139334
+    G2->G1 sign=- r=2706322 t=1 K=1 last=2706322
+l=1747 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*7^2 + 25*8^2
+    F0->F1 sign=+ r=1932939 t=0 K=1 last=1932939
+    chi0->chi1 sign=+ r=1932939 t=0 K=1 last=1932939
+l=1747 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=2725008 t=1 K=1 last=2725008
+    G1->G2 sign=+ r=981003 t=0 K=1 last=981003
+    G2->G0 sign=- r=109000 t=0 K=2 last=3161009
+l=1753 fam=A pred=together tier=T2 Kmin=2 basis: l = 41^2 + 2*6^2, 5 divides neither x nor y
+    f0->f1 sign=- r=691427 t=0 K=2 last=3764436
+    f1->f0 sign=+ r=76825 t=0 K=2 last=3149834
+    psi0->psi1 sign=- r=691427 t=0 K=2 last=3764436
+    psi1->psi0 sign=+ r=76825 t=0 K=2 last=3149834
+l=1753 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*24^2 + 25*1^2
+    F0->F1 sign=- r=1946239 t=0 K=1 last=1946239
+    chi0->chi1 sign=- r=1946239 t=0 K=1 last=1946239
+l=1753 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G1 sign=+ r=2743758 t=1 K=1 last=2743758
+    G1->G2 sign=- r=987753 t=0 K=1 last=987753
+    G2->G0 sign=+ r=109750 t=0 K=2 last=3182759
+l=1759 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G2 sign=- r=994526 t=0 K=1 last=994526
+    G1->G0 sign=- r=110503 t=0 K=2 last=3204584
+    G2->G1 sign=+ r=2762572 t=1 K=1 last=2762572
+l=1777 fam=A pred=apart tier=T2 Kmin=2 basis: l = 25^2 + 2*24^2, 5 divides x
+    f0->f1 sign=+ r=710489 t=0 K=2 last=3868218
+    f1->f0 sign=- r=78943 t=0 K=2 last=3236672
+    psi0->psi1 sign=+ r=710489 t=0 K=2 last=3868218
+    psi1->psi0 sign=- r=78943 t=0 K=2 last=3236672
+l=1777 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-13)^2 + 6*(-13)*(11) + 12*(11)^2
+    F0->F1 sign=+ r=1999895 t=0 K=1 last=1999895
+    chi0->chi1 sign=+ r=1999895 t=0 K=1 last=1999895
+l=1777 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=112776 t=0 K=2 last=3270505
+    G1->G1 sign=- r=2819401 t=1 K=1 last=2819401
+    G2->G2 sign=- r=1014984 t=0 K=1 last=1014984
+l=1783 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=715295 t=0 K=2 last=3894384
+    f1->f0 sign=+ r=79477 t=0 K=2 last=3258566
+    psi0->psi1 sign=- r=715295 t=0 K=2 last=3894384
+    psi1->psi0 sign=+ r=79477 t=0 K=2 last=3258566
+l=1783 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-11)^2 + 6*(-11)*(12) + 12*(12)^2
+    F0->F1 sign=- r=2013423 t=0 K=1 last=2013423
+    chi0->chi1 sign=- r=2013423 t=0 K=1 last=2013423
+l=1787 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=2022467 t=0 K=1 last=2022467
+    chi0->chi1 sign=+ r=2022467 t=0 K=1 last=2022467
+l=1787 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G2 sign=- r=1026440 t=0 K=1 last=1026440
+    G1->G0 sign=- r=114049 t=0 K=2 last=3307418
+    G2->G1 sign=+ r=2851222 t=1 K=1 last=2851222
+l=1789 fam=A pred=apart tier=T2 Kmin=2 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=80013 t=0 K=2 last=3280534
+    f1->f1 sign=- r=720117 t=0 K=2 last=3920638
+    psi0->psi0 sign=- r=80013 t=0 K=2 last=3280534
+    psi1->psi1 sign=- r=720117 t=0 K=2 last=3920638
+l=1811 fam=A pred=together tier=T3 Kmin=1 basis: l = 33^2 + 2*19^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=81993 t=0 K=2 last=3361714
+    f1->f1 sign=+ r=737937 t=0 K=1 last=737937
+    psi0->psi0 sign=+ r=81993 t=0 K=2 last=3361714
+    psi1->psi1 sign=+ r=737937 t=0 K=1 last=737937
+l=1823 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=747749 t=0 K=1 last=747749
+    f1->f0 sign=+ r=83083 t=0 K=2 last=3406412
+    psi0->psi1 sign=- r=747749 t=0 K=1 last=747749
+    psi1->psi0 sign=+ r=83083 t=0 K=2 last=3406412
+l=1823 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=2104775 t=0 K=1 last=2104775
+    chi0->chi1 sign=- r=2104775 t=0 K=1 last=2104775
+l=1831 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=2993358 t=1 K=1 last=2993358
+    G1->G2 sign=+ r=1077609 t=0 K=1 last=1077609
+    G2->G0 sign=- r=119734 t=0 K=2 last=3472295
+l=1847 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=767567 t=0 K=1 last=767567
+    f1->f0 sign=- r=85285 t=0 K=2 last=3496694
+    psi0->psi1 sign=+ r=767567 t=0 K=1 last=767567
+    psi1->psi0 sign=- r=85285 t=0 K=2 last=3496694
+l=1847 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=2160559 t=0 K=1 last=2160559
+    chi0->chi1 sign=+ r=2160559 t=0 K=1 last=2160559
+l=1861 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=86583 t=0 K=2 last=3549904
+    f1->f1 sign=+ r=779247 t=0 K=1 last=779247
+    psi0->psi0 sign=+ r=86583 t=0 K=2 last=3549904
+    psi1->psi1 sign=+ r=779247 t=0 K=1 last=779247
+l=1861 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=123690 t=0 K=2 last=3587011
+    G1->G1 sign=- r=3092251 t=1 K=1 last=3092251
+    G2->G2 sign=- r=1113210 t=0 K=1 last=1113210
+l=1867 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-17)^2 + 6*(-17)*(2) + 12*(2)^2
+    F0->F1 sign=+ r=2207603 t=0 K=1 last=2207603
+    chi0->chi1 sign=+ r=2207603 t=0 K=1 last=2207603
+l=1871 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G2 sign=- r=1125206 t=0 K=1 last=1125206
+    G1->G0 sign=- r=125023 t=0 K=2 last=3625664
+    G2->G1 sign=+ r=3125572 t=1 K=1 last=3125572
+l=1873 fam=A pred=apart tier=T3 Kmin=1 basis: l = 35^2 + 2*18^2, 5 divides x
+    f0->f1 sign=- r=789329 t=0 K=1 last=789329
+    f1->f0 sign=+ r=87703 t=0 K=2 last=3595832
+    psi0->psi1 sign=- r=789329 t=0 K=1 last=789329
+    psi1->psi0 sign=+ r=87703 t=0 K=2 last=3595832
+l=1873 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-13)^2 + 6*(-13)*(-5) + 12*(-5)^2
+    F0->F1 sign=- r=2221815 t=0 K=1 last=2221815
+    chi0->chi1 sign=- r=2221815 t=0 K=1 last=2221815
+l=1877 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=2231315 t=0 K=1 last=2231315
+    chi0->chi1 sign=+ r=2231315 t=0 K=1 last=2231315
+l=1889 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=127440 t=0 K=2 last=3695761
+    G1->G1 sign=- r=3186001 t=1 K=1 last=3186001
+    G2->G2 sign=- r=1146960 t=0 K=1 last=1146960
+l=1901 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=90345 t=0 K=2 last=3704146
+    f1->f1 sign=+ r=813105 t=0 K=1 last=813105
+    psi0->psi0 sign=+ r=90345 t=0 K=2 last=3704146
+    psi1->psi1 sign=+ r=813105 t=0 K=1 last=813105
+l=1907 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=2303211 t=0 K=1 last=2303211
+    chi0->chi1 sign=+ r=2303211 t=0 K=1 last=2303211
+l=1913 fam=A pred=together tier=T3 Kmin=1 basis: l = 39^2 + 2*14^2, 5 divides neither x nor y
+    f0->f1 sign=- r=823403 t=0 K=1 last=823403
+    f1->f0 sign=+ r=91489 t=0 K=2 last=3751058
+    psi0->psi1 sign=- r=823403 t=0 K=1 last=823403
+    psi1->psi0 sign=+ r=91489 t=0 K=2 last=3751058
+l=1913 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=2317727 t=0 K=1 last=2317727
+    chi0->chi1 sign=- r=2317727 t=0 K=1 last=2317727
+l=1931 fam=A pred=together tier=T3 Kmin=1 basis: l = 3^2 + 2*31^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=93219 t=0 K=2 last=3821980
+    f1->f1 sign=+ r=838971 t=0 K=1 last=838971
+    psi0->psi0 sign=+ r=93219 t=0 K=2 last=3821980
+    psi1->psi1 sign=+ r=838971 t=0 K=1 last=838971
+l=1933 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-17)^2 + 6*(-17)*(1) + 12*(1)^2
+    F0->F1 sign=- r=2366443 t=0 K=1 last=2366443
+    chi0->chi1 sign=- r=2366443 t=0 K=1 last=2366443
+l=1949 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=94965 t=0 K=2 last=3893566
+    f1->f1 sign=- r=854685 t=0 K=1 last=854685
+    psi0->psi0 sign=- r=94965 t=0 K=2 last=3893566
+    psi1->psi1 sign=- r=854685 t=0 K=1 last=854685
+l=1949 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G1 sign=+ r=3391608 t=1 K=1 last=3391608
+    G1->G2 sign=- r=1220979 t=0 K=1 last=1220979
+    G2->G0 sign=+ r=135664 t=0 K=2 last=3934265
+l=1973 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=2465395 t=0 K=1 last=2465395
+    chi0->chi1 sign=- r=2465395 t=0 K=1 last=2465395
+l=1973 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=139026 t=0 K=1 last=139026
+    G1->G1 sign=- r=3475651 t=1 K=1 last=3475651
+    G2->G2 sign=- r=1251234 t=0 K=1 last=1251234
+l=1979 fam=A pred=apart tier=T3 Kmin=1 basis: l = 27^2 + 2*25^2, 5 divides y
+    f0->f0 sign=- r=97911 t=0 K=1 last=97911
+    f1->f1 sign=- r=881199 t=0 K=1 last=881199
+    psi0->psi0 sign=- r=97911 t=0 K=1 last=97911
+    psi1->psi1 sign=- r=881199 t=0 K=1 last=881199
+l=1987 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*23^2 + 25*4^2
+    F0->F1 sign=+ r=2500507 t=0 K=1 last=2500507
+    chi0->chi1 sign=+ r=2500507 t=0 K=1 last=2500507
+l=1993 fam=A pred=together tier=T3 Kmin=1 basis: l = 29^2 + 2*24^2, 5 divides neither x nor y
+    f0->f1 sign=- r=893711 t=0 K=1 last=893711
+    f1->f0 sign=+ r=99301 t=0 K=1 last=99301
+    psi0->psi1 sign=- r=893711 t=0 K=1 last=893711
+    psi1->psi0 sign=+ r=99301 t=0 K=1 last=99301
+l=1993 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*16^2 + 25*7^2
+    F0->F1 sign=- r=2515631 t=0 K=1 last=2515631
+    chi0->chi1 sign=- r=2515631 t=0 K=1 last=2515631
+l=1993 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G2 sign=+ r=1276730 t=0 K=1 last=1276730
+    G1->G0 sign=+ r=141859 t=0 K=1 last=141859
+    G2->G1 sign=- r=3546472 t=1 K=1 last=3546472
+l=1997 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=2525739 t=0 K=1 last=2525739
+    chi0->chi1 sign=+ r=2525739 t=0 K=1 last=2525739
+l=1999 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=3567858 t=1 K=1 last=3567858
+    G1->G2 sign=+ r=1284429 t=0 K=1 last=1284429
+    G2->G0 sign=- r=142714 t=0 K=1 last=142714
+l=2003 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=2540939 t=0 K=1 last=2540939
+    chi0->chi1 sign=- r=2540939 t=0 K=1 last=2540939
+l=2003 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G0 sign=+ r=143286 t=0 K=1 last=143286
+    G1->G1 sign=+ r=3582151 t=1 K=1 last=3582151
+    G2->G2 sign=+ r=1289574 t=0 K=1 last=1289574
+l=2011 fam=A pred=together tier=T3 Kmin=1 basis: l = 43^2 + 2*9^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=101103 t=0 K=1 last=101103
+    f1->f1 sign=+ r=909927 t=0 K=1 last=909927
+    psi0->psi0 sign=+ r=101103 t=0 K=1 last=101103
+    psi1->psi1 sign=+ r=909927 t=0 K=1 last=909927
+l=2011 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G2 sign=- r=1299896 t=0 K=1 last=1299896
+    G1->G0 sign=- r=144433 t=0 K=1 last=144433
+    G2->G1 sign=+ r=3610822 t=1 K=1 last=3610822
+l=2017 fam=A pred=together tier=T3 Kmin=1 basis: l = 37^2 + 2*18^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=915365 t=0 K=1 last=915365
+    f1->f0 sign=- r=101707 t=0 K=1 last=101707
+    psi0->psi1 sign=+ r=915365 t=0 K=1 last=915365
+    psi1->psi0 sign=- r=101707 t=0 K=1 last=101707
+l=2017 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-11)^2 + 6*(-11)*(13) + 12*(13)^2
+    F0->F1 sign=+ r=2576583 t=0 K=1 last=2576583
+    chi0->chi1 sign=+ r=2576583 t=0 K=1 last=2576583
+l=2027 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=2602195 t=0 K=1 last=2602195
+    chi0->chi1 sign=+ r=2602195 t=0 K=1 last=2602195
+l=2027 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=3668508 t=1 K=1 last=3668508
+    G1->G2 sign=+ r=1320663 t=0 K=1 last=1320663
+    G2->G0 sign=- r=146740 t=0 K=1 last=146740
+l=2029 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=102921 t=0 K=1 last=102921
+    f1->f1 sign=- r=926289 t=0 K=1 last=926289
+    psi0->psi0 sign=- r=102921 t=0 K=1 last=102921
+    psi1->psi1 sign=- r=926289 t=0 K=1 last=926289
+l=2029 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=147030 t=0 K=1 last=147030
+    G1->G1 sign=- r=3675751 t=1 K=1 last=3675751
+    G2->G2 sign=- r=1323270 t=0 K=1 last=1323270
+l=2039 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G2 sign=- r=1336346 t=0 K=1 last=1336346
+    G1->G0 sign=- r=148483 t=0 K=1 last=148483
+    G2->G1 sign=+ r=3712072 t=1 K=1 last=3712072
+l=2053 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*26^2 + 25*1^2
+    F0->F1 sign=- r=2669379 t=0 K=1 last=2669379
+    chi0->chi1 sign=- r=2669379 t=0 K=1 last=2669379
+l=2063 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=957593 t=0 K=1 last=957593
+    f1->f0 sign=+ r=106399 t=0 K=1 last=106399
+    psi0->psi1 sign=- r=957593 t=0 K=1 last=957593
+    psi1->psi0 sign=+ r=106399 t=0 K=1 last=106399
+l=2063 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=2695447 t=0 K=1 last=2695447
+    chi0->chi1 sign=- r=2695447 t=0 K=1 last=2695447
+l=2069 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=107019 t=0 K=1 last=107019
+    f1->f1 sign=- r=963171 t=0 K=1 last=963171
+    psi0->psi0 sign=- r=107019 t=0 K=1 last=107019
+    psi1->psi1 sign=- r=963171 t=0 K=1 last=963171
+l=2083 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-13)^2 + 6*(-13)*(-6) + 12*(-6)^2
+    F0->F1 sign=- r=2747963 t=0 K=1 last=2747963
+    chi0->chi1 sign=- r=2747963 t=0 K=1 last=2747963
+l=2083 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=3874008 t=1 K=1 last=3874008
+    G1->G2 sign=+ r=1394643 t=0 K=1 last=1394643
+    G2->G0 sign=- r=154960 t=0 K=1 last=154960
+l=2087 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=980003 t=0 K=1 last=980003
+    f1->f0 sign=- r=108889 t=0 K=1 last=108889
+    psi0->psi1 sign=+ r=980003 t=0 K=1 last=980003
+    psi1->psi0 sign=- r=108889 t=0 K=1 last=108889
+l=2087 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=2758527 t=0 K=1 last=2758527
+    chi0->chi1 sign=+ r=2758527 t=0 K=1 last=2758527
+l=2087 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G0 sign=+ r=155556 t=0 K=1 last=155556
+    G1->G1 sign=+ r=3888901 t=1 K=1 last=3888901
+    G2->G2 sign=+ r=1400004 t=0 K=1 last=1400004
+l=2089 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G1 sign=+ r=3896358 t=1 K=1 last=3896358
+    G1->G2 sign=- r=1402689 t=0 K=1 last=1402689
+    G2->G0 sign=+ r=155854 t=0 K=1 last=155854
+l=2099 fam=A pred=together tier=T3 Kmin=1 basis: l = 39^2 + 2*17^2, 5 divides neither x nor y
+    f0->f0 sign=- r=110145 t=0 K=1 last=110145
+    f1->f1 sign=- r=991305 t=0 K=1 last=991305
+    psi0->psi0 sign=- r=110145 t=0 K=1 last=110145
+    psi1->psi1 sign=- r=991305 t=0 K=1 last=991305
+l=2111 fam=G pred=apart tier=T3 Kmin=1 basis: l = 3 mod 4
+    G0->G1 sign=- r=3978858 t=1 K=1 last=3978858
+    G1->G2 sign=+ r=1432389 t=0 K=1 last=1432389
+    G2->G0 sign=- r=159154 t=0 K=1 last=159154
+l=2113 fam=A pred=together tier=T3 Kmin=1 basis: l = 31^2 + 2*24^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1004573 t=0 K=1 last=1004573
+    f1->f0 sign=+ r=111619 t=0 K=1 last=111619
+    psi0->psi1 sign=- r=1004573 t=0 K=1 last=1004573
+    psi1->psi0 sign=+ r=111619 t=0 K=1 last=111619
+l=2113 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-1)^2 + 6*(-1)*(-13) + 12*(-13)^2
+    F0->F1 sign=- r=2827687 t=0 K=1 last=2827687
+    chi0->chi1 sign=- r=2827687 t=0 K=1 last=2827687
+l=2113 fam=G pred=together tier=T3 Kmin=1 basis: l = 1 mod 4
+    G0->G0 sign=- r=159456 t=0 K=1 last=159456
+    G1->G1 sign=- r=3986401 t=1 K=1 last=3986401
+    G2->G2 sign=- r=1435104 t=0 K=1 last=1435104
+l=2131 fam=A pred=apart tier=T3 Kmin=1 basis: l = 41^2 + 2*15^2, 5 divides y
+    f0->f0 sign=+ r=113529 t=0 K=1 last=113529
+    f1->f1 sign=+ r=1021761 t=0 K=1 last=1021761
+    psi0->psi0 sign=+ r=113529 t=0 K=1 last=113529
+    psi1->psi1 sign=+ r=1021761 t=0 K=1 last=1021761
+l=2137 fam=A pred=together tier=T3 Kmin=1 basis: l = 43^2 + 2*12^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=1027523 t=0 K=1 last=1027523
+    f1->f0 sign=- r=114169 t=0 K=1 last=114169
+    psi0->psi1 sign=+ r=1027523 t=0 K=1 last=1027523
+    psi1->psi0 sign=- r=114169 t=0 K=1 last=114169
+l=2137 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-17)^2 + 6*(-17)*(-1) + 12*(-1)^2
+    F0->F1 sign=+ r=2892287 t=0 K=1 last=2892287
+    chi0->chi1 sign=+ r=2892287 t=0 K=1 last=2892287
+l=2141 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=114597 t=0 K=1 last=114597
+    f1->f1 sign=+ r=1031373 t=0 K=1 last=1031373
+    psi0->psi0 sign=+ r=114597 t=0 K=1 last=114597
+    psi1->psi1 sign=+ r=1031373 t=0 K=1 last=1031373
+l=2143 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=1033301 t=0 K=1 last=1033301
+    f1->f0 sign=+ r=114811 t=0 K=1 last=114811
+    psi0->psi1 sign=- r=1033301 t=0 K=1 last=1033301
+    psi1->psi0 sign=+ r=114811 t=0 K=1 last=114811
+l=2143 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-11)^2 + 6*(-11)*(-8) + 12*(-8)^2
+    F0->F1 sign=- r=2908551 t=0 K=1 last=2908551
+    chi0->chi1 sign=- r=2908551 t=0 K=1 last=2908551
+l=2153 fam=A pred=apart tier=T3 Kmin=1 basis: l = 45^2 + 2*8^2, 5 divides x
+    f0->f1 sign=- r=1042967 t=0 K=1 last=1042967
+    f1->f0 sign=+ r=115885 t=0 K=1 last=115885
+    psi0->psi1 sign=- r=1042967 t=0 K=1 last=1042967
+    psi1->psi0 sign=+ r=115885 t=0 K=1 last=115885
+l=2153 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=2935759 t=0 K=1 last=2935759
+    chi0->chi1 sign=- r=2935759 t=0 K=1 last=2935759
+l=2179 fam=A pred=together tier=T3 Kmin=1 basis: l = 1^2 + 2*33^2, 5 divides neither x nor y
+    f0->f0 sign=- r=118701 t=0 K=1 last=118701
+    f1->f1 sign=- r=1068309 t=0 K=1 last=1068309
+    psi0->psi0 sign=- r=118701 t=0 K=1 last=118701
+    psi1->psi1 sign=- r=1068309 t=0 K=1 last=1068309
+l=2203 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-17)^2 + 6*(-17)*(10) + 12*(10)^2
+    F0->F1 sign=- r=3073699 t=0 K=1 last=3073699
+    chi0->chi1 sign=- r=3073699 t=0 K=1 last=3073699
+l=2207 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1095941 t=0 K=1 last=1095941
+    f1->f0 sign=- r=121771 t=0 K=1 last=121771
+    psi0->psi1 sign=+ r=1095941 t=0 K=1 last=1095941
+    psi1->psi0 sign=- r=121771 t=0 K=1 last=121771
+l=2207 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3084871 t=0 K=1 last=3084871
+    chi0->chi1 sign=+ r=3084871 t=0 K=1 last=3084871
+l=2213 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=3101667 t=0 K=1 last=3101667
+    chi0->chi1 sign=- r=3101667 t=0 K=1 last=3101667
+l=2221 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=123321 t=0 K=1 last=123321
+    f1->f1 sign=+ r=1109889 t=0 K=1 last=1109889
+    psi0->psi0 sign=+ r=123321 t=0 K=1 last=123321
+    psi1->psi1 sign=+ r=1109889 t=0 K=1 last=1109889
+l=2237 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3169307 t=0 K=1 last=3169307
+    chi0->chi1 sign=+ r=3169307 t=0 K=1 last=3169307
+l=2243 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=3186331 t=0 K=1 last=3186331
+    chi0->chi1 sign=- r=3186331 t=0 K=1 last=3186331
+l=2251 fam=A pred=together tier=T3 Kmin=1 basis: l = 37^2 + 2*21^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=126675 t=0 K=1 last=126675
+    f1->f1 sign=+ r=1140075 t=0 K=1 last=1140075
+    psi0->psi0 sign=+ r=126675 t=0 K=1 last=126675
+    psi1->psi1 sign=+ r=1140075 t=0 K=1 last=1140075
+l=2267 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3254883 t=0 K=1 last=3254883
+    chi0->chi1 sign=+ r=3254883 t=0 K=1 last=3254883
+l=2269 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=128709 t=0 K=1 last=128709
+    f1->f1 sign=- r=1158381 t=0 K=1 last=1158381
+    psi0->psi0 sign=- r=128709 t=0 K=1 last=128709
+    psi1->psi1 sign=- r=1158381 t=0 K=1 last=1158381
+l=2273 fam=A pred=apart tier=T3 Kmin=1 basis: l = 15^2 + 2*32^2, 5 divides x
+    f0->f1 sign=- r=1162469 t=0 K=1 last=1162469
+    f1->f0 sign=+ r=129163 t=0 K=1 last=129163
+    psi0->psi1 sign=- r=1162469 t=0 K=1 last=1162469
+    psi1->psi0 sign=+ r=129163 t=0 K=1 last=129163
+l=2273 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=3272135 t=0 K=1 last=3272135
+    chi0->chi1 sign=- r=3272135 t=0 K=1 last=3272135
+l=2287 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1176833 t=0 K=1 last=1176833
+    f1->f0 sign=- r=130759 t=0 K=1 last=130759
+    psi0->psi1 sign=+ r=1176833 t=0 K=1 last=1176833
+    psi1->psi0 sign=- r=130759 t=0 K=1 last=130759
+l=2287 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*27^2 + 25*2^2
+    F0->F1 sign=+ r=3312567 t=0 K=1 last=3312567
+    chi0->chi1 sign=+ r=3312567 t=0 K=1 last=3312567
+l=2293 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-19)^2 + 6*(-19)*(3) + 12*(3)^2
+    F0->F1 sign=- r=3329971 t=0 K=1 last=3329971
+    chi0->chi1 sign=- r=3329971 t=0 K=1 last=3329971
+l=2297 fam=A pred=together tier=T3 Kmin=1 basis: l = 27^2 + 2*28^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=1187147 t=0 K=1 last=1187147
+    f1->f0 sign=- r=131905 t=0 K=1 last=131905
+    psi0->psi1 sign=+ r=1187147 t=0 K=1 last=1187147
+    psi1->psi0 sign=- r=131905 t=0 K=1 last=131905
+l=2297 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3341599 t=0 K=1 last=3341599
+    chi0->chi1 sign=+ r=3341599 t=0 K=1 last=3341599
+l=2309 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=133287 t=0 K=1 last=133287
+    f1->f1 sign=- r=1199583 t=0 K=1 last=1199583
+    psi0->psi0 sign=- r=133287 t=0 K=1 last=133287
+    psi1->psi1 sign=- r=1199583 t=0 K=1 last=1199583
+l=2333 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=3447163 t=0 K=1 last=3447163
+    chi0->chi1 sign=- r=3447163 t=0 K=1 last=3447163
+l=2339 fam=A pred=apart tier=T3 Kmin=1 basis: l = 33^2 + 2*25^2, 5 divides y
+    f0->f0 sign=- r=136773 t=0 K=1 last=136773
+    f1->f1 sign=- r=1230957 t=0 K=1 last=1230957
+    psi0->psi0 sign=- r=136773 t=0 K=1 last=136773
+    psi1->psi1 sign=- r=1230957 t=0 K=1 last=1230957
+l=2341 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=137007 t=0 K=1 last=137007
+    f1->f1 sign=+ r=1233063 t=0 K=1 last=1233063
+    psi0->psi0 sign=+ r=137007 t=0 K=1 last=137007
+    psi1->psi1 sign=+ r=1233063 t=0 K=1 last=1233063
+l=2347 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-19)^2 + 6*(-19)*(2) + 12*(2)^2
+    F0->F1 sign=+ r=3488659 t=0 K=1 last=3488659
+    chi0->chi1 sign=+ r=3488659 t=0 K=1 last=3488659
+l=2357 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3518451 t=0 K=1 last=3518451
+    chi0->chi1 sign=+ r=3518451 t=0 K=1 last=3518451
+l=2371 fam=A pred=together tier=T3 Kmin=1 basis: l = 47^2 + 2*9^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=140541 t=0 K=1 last=140541
+    f1->f1 sign=+ r=1264869 t=0 K=1 last=1264869
+    psi0->psi0 sign=+ r=140541 t=0 K=1 last=140541
+    psi1->psi1 sign=+ r=1264869 t=0 K=1 last=1264869
+l=2377 fam=A pred=apart tier=T3 Kmin=1 basis: l = 35^2 + 2*24^2, 5 divides x
+    f0->f1 sign=+ r=1271279 t=0 K=1 last=1271279
+    f1->f0 sign=- r=141253 t=0 K=1 last=141253
+    psi0->psi1 sign=+ r=1271279 t=0 K=1 last=1271279
+    psi1->psi0 sign=- r=141253 t=0 K=1 last=141253
+l=2377 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*28^2 + 25*1^2
+    F0->F1 sign=+ r=3578415 t=0 K=1 last=3578415
+    chi0->chi1 sign=+ r=3578415 t=0 K=1 last=3578415
+l=2381 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=141729 t=0 K=1 last=141729
+    f1->f1 sign=+ r=1275561 t=0 K=1 last=1275561
+    psi0->psi0 sign=+ r=141729 t=0 K=1 last=141729
+    psi1->psi1 sign=+ r=1275561 t=0 K=1 last=1275561
+l=2383 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=1277705 t=0 K=1 last=1277705
+    f1->f0 sign=+ r=141967 t=0 K=1 last=141967
+    psi0->psi1 sign=- r=1277705 t=0 K=1 last=1277705
+    psi1->psi0 sign=+ r=141967 t=0 K=1 last=141967
+l=2383 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-19)^2 + 6*(-19)*(8) + 12*(8)^2
+    F0->F1 sign=- r=3596503 t=0 K=1 last=3596503
+    chi0->chi1 sign=- r=3596503 t=0 K=1 last=3596503
+l=2389 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=142683 t=0 K=1 last=142683
+    f1->f1 sign=- r=1284147 t=0 K=1 last=1284147
+    psi0->psi0 sign=- r=142683 t=0 K=1 last=142683
+    psi1->psi1 sign=- r=1284147 t=0 K=1 last=1284147
+l=2393 fam=A pred=together tier=T3 Kmin=1 basis: l = 9^2 + 2*34^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1288451 t=0 K=1 last=1288451
+    f1->f0 sign=+ r=143161 t=0 K=1 last=143161
+    psi0->psi1 sign=- r=1288451 t=0 K=1 last=1288451
+    psi1->psi0 sign=+ r=143161 t=0 K=1 last=143161
+l=2393 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=3626751 t=0 K=1 last=3626751
+    chi0->chi1 sign=- r=3626751 t=0 K=1 last=3626751
+l=2411 fam=A pred=together tier=T3 Kmin=1 basis: l = 27^2 + 2*29^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=145323 t=0 K=1 last=145323
+    f1->f1 sign=+ r=1307907 t=0 K=1 last=1307907
+    psi0->psi0 sign=+ r=145323 t=0 K=1 last=145323
+    psi1->psi1 sign=+ r=1307907 t=0 K=1 last=1307907
+l=2417 fam=A pred=apart tier=T3 Kmin=1 basis: l = 45^2 + 2*14^2, 5 divides x
+    f0->f1 sign=+ r=1314425 t=0 K=1 last=1314425
+    f1->f0 sign=- r=146047 t=0 K=1 last=146047
+    psi0->psi1 sign=+ r=1314425 t=0 K=1 last=1314425
+    psi1->psi0 sign=- r=146047 t=0 K=1 last=146047
+l=2417 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3699863 t=0 K=1 last=3699863
+    chi0->chi1 sign=+ r=3699863 t=0 K=1 last=3699863
+l=2423 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=1320959 t=0 K=1 last=1320959
+    f1->f0 sign=+ r=146773 t=0 K=1 last=146773
+    psi0->psi1 sign=- r=1320959 t=0 K=1 last=1320959
+    psi1->psi0 sign=+ r=146773 t=0 K=1 last=146773
+l=2423 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=- r=3718255 t=0 K=1 last=3718255
+    chi0->chi1 sign=- r=3718255 t=0 K=1 last=3718255
+l=2437 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-17)^2 + 6*(-17)*(-3) + 12*(-3)^2
+    F0->F1 sign=+ r=3761347 t=0 K=1 last=3761347
+    chi0->chi1 sign=+ r=3761347 t=0 K=1 last=3761347
+l=2447 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1347257 t=0 K=1 last=1347257
+    f1->f0 sign=- r=149695 t=0 K=1 last=149695
+    psi0->psi1 sign=+ r=1347257 t=0 K=1 last=1347257
+    psi1->psi0 sign=- r=149695 t=0 K=1 last=149695
+l=2447 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3792279 t=0 K=1 last=3792279
+    chi0->chi1 sign=+ r=3792279 t=0 K=1 last=3792279
+l=2459 fam=A pred=apart tier=T3 Kmin=1 basis: l = 3^2 + 2*35^2, 5 divides y
+    f0->f0 sign=- r=151167 t=0 K=1 last=151167
+    f1->f1 sign=- r=1360503 t=0 K=1 last=1360503
+    psi0->psi0 sign=- r=151167 t=0 K=1 last=151167
+    psi1->psi1 sign=- r=1360503 t=0 K=1 last=1360503
+l=2467 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*17^2 + 25*8^2
+    F0->F1 sign=+ r=3854523 t=0 K=1 last=3854523
+    chi0->chi1 sign=+ r=3854523 t=0 K=1 last=3854523
+l=2473 fam=A pred=together tier=T3 Kmin=1 basis: l = 49^2 + 2*6^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1376039 t=0 K=1 last=1376039
+    f1->f0 sign=+ r=152893 t=0 K=1 last=152893
+    psi0->psi1 sign=- r=1376039 t=0 K=1 last=1376039
+    psi1->psi0 sign=+ r=152893 t=0 K=1 last=152893
+l=2473 fam=B pred=together tier=T3 Kmin=1 basis: l = 7*(-19)^2 + 6*(-19)*(9) + 12*(9)^2
+    F0->F1 sign=- r=3873295 t=0 K=1 last=3873295
+    chi0->chi1 sign=- r=3873295 t=0 K=1 last=3873295
+l=2477 fam=B pred=apart tier=T3 Kmin=1 basis: l = 2 mod 3
+    F0->F1 sign=+ r=3885835 t=0 K=1 last=3885835
+    chi0->chi1 sign=+ r=3885835 t=0 K=1 last=3885835
+l=2503 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=1409627 t=0 K=1 last=1409627
+    f1->f0 sign=+ r=156625 t=0 K=1 last=156625
+    psi0->psi1 sign=- r=1409627 t=0 K=1 last=1409627
+    psi1->psi0 sign=+ r=156625 t=0 K=1 last=156625
+l=2503 fam=B pred=apart tier=T3 Kmin=1 basis: l = 3*1^2 + 25*10^2
+    F0->F1 sign=- r=3967839 t=0 K=1 last=3967839
+    chi0->chi1 sign=- r=3967839 t=0 K=1 last=3967839
+l=2531 fam=A pred=apart tier=T3 Kmin=1 basis: l = 9^2 + 2*35^2, 5 divides y
+    f0->f0 sign=+ r=160149 t=0 K=1 last=160149
+    f1->f1 sign=+ r=1441341 t=0 K=1 last=1441341
+    psi0->psi0 sign=+ r=160149 t=0 K=1 last=160149
+    psi1->psi1 sign=+ r=1441341 t=0 K=1 last=1441341
+l=2539 fam=A pred=together tier=T3 Kmin=1 basis: l = 19^2 + 2*33^2, 5 divides neither x nor y
+    f0->f0 sign=- r=161163 t=0 K=1 last=161163
+    f1->f1 sign=- r=1450467 t=0 K=1 last=1450467
+    psi0->psi0 sign=- r=161163 t=0 K=1 last=161163
+    psi1->psi1 sign=- r=1450467 t=0 K=1 last=1450467
+l=2543 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=1455041 t=0 K=1 last=1455041
+    f1->f0 sign=+ r=161671 t=0 K=1 last=161671
+    psi0->psi1 sign=- r=1455041 t=0 K=1 last=1455041
+    psi1->psi0 sign=+ r=161671 t=0 K=1 last=161671
+l=2549 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=162435 t=0 K=1 last=162435
+    f1->f1 sign=- r=1461915 t=0 K=1 last=1461915
+    psi0->psi0 sign=- r=162435 t=0 K=1 last=162435
+    psi1->psi1 sign=- r=1461915 t=0 K=1 last=1461915
+l=2579 fam=A pred=together tier=T3 Kmin=1 basis: l = 39^2 + 2*23^2, 5 divides neither x nor y
+    f0->f0 sign=- r=166281 t=0 K=1 last=166281
+    f1->f1 sign=- r=1496529 t=0 K=1 last=1496529
+    psi0->psi0 sign=- r=166281 t=0 K=1 last=166281
+    psi1->psi1 sign=- r=1496529 t=0 K=1 last=1496529
+l=2593 fam=A pred=together tier=T3 Kmin=1 basis: l = 1^2 + 2*36^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1512821 t=0 K=1 last=1512821
+    f1->f0 sign=+ r=168091 t=0 K=1 last=168091
+    psi0->psi1 sign=- r=1512821 t=0 K=1 last=1512821
+    psi1->psi0 sign=+ r=168091 t=0 K=1 last=168091
+l=2617 fam=A pred=apart tier=T3 Kmin=1 basis: l = 5^2 + 2*36^2, 5 divides x
+    f0->f1 sign=+ r=1540955 t=0 K=1 last=1540955
+    f1->f0 sign=- r=171217 t=0 K=1 last=171217
+    psi0->psi1 sign=+ r=1540955 t=0 K=1 last=1540955
+    psi1->psi0 sign=- r=171217 t=0 K=1 last=171217
+l=2621 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=171741 t=0 K=1 last=171741
+    f1->f1 sign=+ r=1545669 t=0 K=1 last=1545669
+    psi0->psi0 sign=+ r=171741 t=0 K=1 last=171741
+    psi1->psi1 sign=+ r=1545669 t=0 K=1 last=1545669
+l=2633 fam=A pred=together tier=T3 Kmin=1 basis: l = 51^2 + 2*4^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1559855 t=0 K=1 last=1559855
+    f1->f0 sign=+ r=173317 t=0 K=1 last=173317
+    psi0->psi1 sign=- r=1559855 t=0 K=1 last=1559855
+    psi1->psi0 sign=+ r=173317 t=0 K=1 last=173317
+l=2647 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1576487 t=0 K=1 last=1576487
+    f1->f0 sign=- r=175165 t=0 K=1 last=175165
+    psi0->psi1 sign=+ r=1576487 t=0 K=1 last=1576487
+    psi1->psi0 sign=- r=175165 t=0 K=1 last=175165
+l=2657 fam=A pred=together tier=T3 Kmin=1 basis: l = 33^2 + 2*28^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=1588421 t=0 K=1 last=1588421
+    f1->f0 sign=- r=176491 t=0 K=1 last=176491
+    psi0->psi1 sign=+ r=1588421 t=0 K=1 last=1588421
+    psi1->psi0 sign=- r=176491 t=0 K=1 last=176491
+l=2659 fam=A pred=apart tier=T3 Kmin=1 basis: l = 47^2 + 2*15^2, 5 divides y
+    f0->f0 sign=- r=176757 t=0 K=1 last=176757
+    f1->f1 sign=- r=1590813 t=0 K=1 last=1590813
+    psi0->psi0 sign=- r=176757 t=0 K=1 last=176757
+    psi1->psi1 sign=- r=1590813 t=0 K=1 last=1590813
+l=2663 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=1595603 t=0 K=1 last=1595603
+    f1->f0 sign=+ r=177289 t=0 K=1 last=177289
+    psi0->psi1 sign=- r=1595603 t=0 K=1 last=1595603
+    psi1->psi0 sign=+ r=177289 t=0 K=1 last=177289
+l=2687 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1624493 t=0 K=1 last=1624493
+    f1->f0 sign=- r=180499 t=0 K=1 last=180499
+    psi0->psi1 sign=+ r=1624493 t=0 K=1 last=1624493
+    psi1->psi0 sign=- r=180499 t=0 K=1 last=180499
+l=2699 fam=A pred=together tier=T3 Kmin=1 basis: l = 51^2 + 2*7^2, 5 divides neither x nor y
+    f0->f0 sign=- r=182115 t=0 K=1 last=182115
+    f1->f1 sign=- r=1639035 t=0 K=1 last=1639035
+    psi0->psi0 sign=- r=182115 t=0 K=1 last=182115
+    psi1->psi1 sign=- r=1639035 t=0 K=1 last=1639035
+l=2713 fam=A pred=together tier=T3 Kmin=1 basis: l = 11^2 + 2*36^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1656083 t=0 K=1 last=1656083
+    f1->f0 sign=+ r=184009 t=0 K=1 last=184009
+    psi0->psi1 sign=- r=1656083 t=0 K=1 last=1656083
+    psi1->psi0 sign=+ r=184009 t=0 K=1 last=184009
+l=2731 fam=A pred=together tier=T3 Kmin=1 basis: l = 43^2 + 2*21^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=186459 t=0 K=1 last=186459
+    f1->f1 sign=+ r=1678131 t=0 K=1 last=1678131
+    psi0->psi0 sign=+ r=186459 t=0 K=1 last=186459
+    psi1->psi1 sign=+ r=1678131 t=0 K=1 last=1678131
+l=2741 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=187827 t=0 K=1 last=187827
+    f1->f1 sign=+ r=1690443 t=0 K=1 last=1690443
+    psi0->psi0 sign=+ r=187827 t=0 K=1 last=187827
+    psi1->psi1 sign=+ r=1690443 t=0 K=1 last=1690443
+l=2749 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=188925 t=0 K=1 last=188925
+    f1->f1 sign=- r=1700325 t=0 K=1 last=1700325
+    psi0->psi0 sign=- r=188925 t=0 K=1 last=188925
+    psi1->psi1 sign=- r=1700325 t=0 K=1 last=1700325
+l=2753 fam=A pred=together tier=T3 Kmin=1 basis: l = 21^2 + 2*34^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1705277 t=0 K=1 last=1705277
+    f1->f0 sign=+ r=189475 t=0 K=1 last=189475
+    psi0->psi1 sign=- r=1705277 t=0 K=1 last=1705277
+    psi1->psi0 sign=+ r=189475 t=0 K=1 last=189475
+l=2767 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1722665 t=0 K=1 last=1722665
+    f1->f0 sign=- r=191407 t=0 K=1 last=191407
+    psi0->psi1 sign=+ r=1722665 t=0 K=1 last=1722665
+    psi1->psi0 sign=- r=191407 t=0 K=1 last=191407
+l=2777 fam=A pred=together tier=T3 Kmin=1 basis: l = 27^2 + 2*32^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=1735139 t=0 K=1 last=1735139
+    f1->f0 sign=- r=192793 t=0 K=1 last=192793
+    psi0->psi1 sign=+ r=1735139 t=0 K=1 last=1735139
+    psi1->psi0 sign=- r=192793 t=0 K=1 last=192793
+l=2789 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=194463 t=0 K=1 last=194463
+    f1->f1 sign=- r=1750167 t=0 K=1 last=1750167
+    psi0->psi0 sign=- r=194463 t=0 K=1 last=194463
+    psi1->psi1 sign=- r=1750167 t=0 K=1 last=1750167
+l=2819 fam=A pred=together tier=T3 Kmin=1 basis: l = 9^2 + 2*37^2, 5 divides neither x nor y
+    f0->f0 sign=- r=198669 t=0 K=1 last=198669
+    f1->f1 sign=- r=1788021 t=0 K=1 last=1788021
+    psi0->psi0 sign=- r=198669 t=0 K=1 last=198669
+    psi1->psi1 sign=- r=1788021 t=0 K=1 last=1788021
+l=2833 fam=A pred=together tier=T3 Kmin=1 basis: l = 41^2 + 2*24^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1805825 t=0 K=1 last=1805825
+    f1->f0 sign=+ r=200647 t=0 K=1 last=200647
+    psi0->psi1 sign=- r=1805825 t=0 K=1 last=1805825
+    psi1->psi0 sign=+ r=200647 t=0 K=1 last=200647
+l=2851 fam=A pred=apart tier=T3 Kmin=1 basis: l = 49^2 + 2*15^2, 5 divides y
+    f0->f0 sign=+ r=203205 t=0 K=1 last=203205
+    f1->f1 sign=+ r=1828845 t=0 K=1 last=1828845
+    psi0->psi0 sign=+ r=203205 t=0 K=1 last=203205
+    psi1->psi1 sign=+ r=1828845 t=0 K=1 last=1828845
+l=2857 fam=A pred=together tier=T3 Kmin=1 basis: l = 47^2 + 2*18^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=1836551 t=0 K=1 last=1836551
+    f1->f0 sign=- r=204061 t=0 K=1 last=204061
+    psi0->psi1 sign=+ r=1836551 t=0 K=1 last=1836551
+    psi1->psi0 sign=- r=204061 t=0 K=1 last=204061
+l=2861 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=204633 t=0 K=1 last=204633
+    f1->f1 sign=+ r=1841697 t=0 K=1 last=1841697
+    psi0->psi0 sign=+ r=204633 t=0 K=1 last=204633
+    psi1->psi1 sign=+ r=1841697 t=0 K=1 last=1841697
+l=2887 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1875323 t=0 K=1 last=1875323
+    f1->f0 sign=- r=208369 t=0 K=1 last=208369
+    psi0->psi1 sign=+ r=1875323 t=0 K=1 last=1875323
+    psi1->psi0 sign=- r=208369 t=0 K=1 last=208369
+l=2897 fam=A pred=together tier=T3 Kmin=1 basis: l = 3^2 + 2*38^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=1888337 t=0 K=1 last=1888337
+    f1->f0 sign=- r=209815 t=0 K=1 last=209815
+    psi0->psi1 sign=+ r=1888337 t=0 K=1 last=1888337
+    psi1->psi0 sign=- r=209815 t=0 K=1 last=209815
+l=2903 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=1896167 t=0 K=1 last=1896167
+    f1->f0 sign=+ r=210685 t=0 K=1 last=210685
+    psi0->psi1 sign=- r=1896167 t=0 K=1 last=1896167
+    psi1->psi0 sign=+ r=210685 t=0 K=1 last=210685
+l=2909 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=211557 t=0 K=1 last=211557
+    f1->f1 sign=- r=1904013 t=0 K=1 last=1904013
+    psi0->psi0 sign=- r=211557 t=0 K=1 last=211557
+    psi1->psi1 sign=- r=1904013 t=0 K=1 last=1904013
+l=2927 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=1927649 t=0 K=1 last=1927649
+    f1->f0 sign=- r=214183 t=0 K=1 last=214183
+    psi0->psi1 sign=+ r=1927649 t=0 K=1 last=1927649
+    psi1->psi0 sign=- r=214183 t=0 K=1 last=214183
+l=2939 fam=A pred=together tier=T3 Kmin=1 basis: l = 51^2 + 2*13^2, 5 divides neither x nor y
+    f0->f0 sign=- r=215943 t=0 K=1 last=215943
+    f1->f1 sign=- r=1943487 t=0 K=1 last=1943487
+    psi0->psi0 sign=- r=215943 t=0 K=1 last=215943
+    psi1->psi1 sign=- r=1943487 t=0 K=1 last=1943487
+l=2953 fam=A pred=together tier=T3 Kmin=1 basis: l = 19^2 + 2*36^2, 5 divides neither x nor y
+    f0->f1 sign=- r=1962047 t=0 K=1 last=1962047
+    f1->f0 sign=+ r=218005 t=0 K=1 last=218005
+    psi0->psi1 sign=- r=1962047 t=0 K=1 last=1962047
+    psi1->psi0 sign=+ r=218005 t=0 K=1 last=218005
+l=2971 fam=A pred=together tier=T3 Kmin=1 basis: l = 53^2 + 2*9^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=220671 t=0 K=1 last=220671
+    f1->f1 sign=+ r=1986039 t=0 K=1 last=1986039
+    psi0->psi0 sign=+ r=220671 t=0 K=1 last=220671
+    psi1->psi1 sign=+ r=1986039 t=0 K=1 last=1986039
+l=3011 fam=A pred=together tier=T3 Kmin=1 basis: l = 33^2 + 2*31^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=226653 t=0 K=1 last=226653
+    f1->f1 sign=+ r=2039877 t=0 K=1 last=2039877
+    psi0->psi0 sign=+ r=226653 t=0 K=1 last=226653
+    psi1->psi1 sign=+ r=2039877 t=0 K=1 last=2039877
+l=3019 fam=A pred=together tier=T3 Kmin=1 basis: l = 29^2 + 2*33^2, 5 divides neither x nor y
+    f0->f0 sign=- r=227859 t=0 K=1 last=227859
+    f1->f1 sign=- r=2050731 t=0 K=1 last=2050731
+    psi0->psi0 sign=- r=227859 t=0 K=1 last=227859
+    psi1->psi1 sign=- r=2050731 t=0 K=1 last=2050731
+l=3023 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=2056169 t=0 K=1 last=2056169
+    f1->f0 sign=+ r=228463 t=0 K=1 last=228463
+    psi0->psi1 sign=- r=2056169 t=0 K=1 last=2056169
+    psi1->psi0 sign=+ r=228463 t=0 K=1 last=228463
+l=3061 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=234243 t=0 K=1 last=234243
+    f1->f1 sign=+ r=2108187 t=0 K=1 last=2108187
+    psi0->psi0 sign=+ r=234243 t=0 K=1 last=234243
+    psi1->psi1 sign=+ r=2108187 t=0 K=1 last=2108187
+l=3109 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=241647 t=0 K=1 last=241647
+    f1->f1 sign=- r=2174823 t=0 K=1 last=2174823
+    psi0->psi0 sign=- r=241647 t=0 K=1 last=241647
+    psi1->psi1 sign=- r=2174823 t=0 K=1 last=2174823
+l=3137 fam=A pred=together tier=T3 Kmin=1 basis: l = 33^2 + 2*32^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=2214173 t=0 K=1 last=2214173
+    f1->f0 sign=- r=246019 t=0 K=1 last=246019
+    psi0->psi1 sign=+ r=2214173 t=0 K=1 last=2214173
+    psi1->psi0 sign=- r=246019 t=0 K=1 last=246019
+l=3167 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=2256725 t=0 K=1 last=2256725
+    f1->f0 sign=- r=250747 t=0 K=1 last=250747
+    psi0->psi1 sign=+ r=2256725 t=0 K=1 last=2256725
+    psi1->psi0 sign=- r=250747 t=0 K=1 last=250747
+l=3181 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=252969 t=0 K=1 last=252969
+    f1->f1 sign=+ r=2276721 t=0 K=1 last=2276721
+    psi0->psi0 sign=+ r=252969 t=0 K=1 last=252969
+    psi1->psi1 sign=+ r=2276721 t=0 K=1 last=2276721
+l=3217 fam=A pred=apart tier=T3 Kmin=1 basis: l = 25^2 + 2*36^2, 5 divides x
+    f0->f1 sign=+ r=2328545 t=0 K=1 last=2328545
+    f1->f0 sign=- r=258727 t=0 K=1 last=258727
+    psi0->psi1 sign=+ r=2328545 t=0 K=1 last=2328545
+    psi1->psi0 sign=- r=258727 t=0 K=1 last=258727
+l=3221 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=259371 t=0 K=1 last=259371
+    f1->f1 sign=+ r=2334339 t=0 K=1 last=2334339
+    psi0->psi0 sign=+ r=259371 t=0 K=1 last=259371
+    psi1->psi1 sign=+ r=2334339 t=0 K=1 last=2334339
+l=3229 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=260661 t=0 K=1 last=260661
+    f1->f1 sign=- r=2345949 t=0 K=1 last=2345949
+    psi0->psi0 sign=- r=260661 t=0 K=1 last=260661
+    psi1->psi1 sign=- r=2345949 t=0 K=1 last=2345949
+l=3251 fam=A pred=together tier=T3 Kmin=1 basis: l = 57^2 + 2*1^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=264225 t=0 K=1 last=264225
+    f1->f1 sign=+ r=2378025 t=0 K=1 last=2378025
+    psi0->psi0 sign=+ r=264225 t=0 K=1 last=264225
+    psi1->psi1 sign=+ r=2378025 t=0 K=1 last=2378025
+l=3257 fam=A pred=together tier=T3 Kmin=1 basis: l = 57^2 + 2*2^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=2386811 t=0 K=1 last=2386811
+    f1->f0 sign=- r=265201 t=0 K=1 last=265201
+    psi0->psi1 sign=+ r=2386811 t=0 K=1 last=2386811
+    psi1->psi0 sign=- r=265201 t=0 K=1 last=265201
+l=3259 fam=A pred=apart tier=T3 Kmin=1 basis: l = 53^2 + 2*15^2, 5 divides y
+    f0->f0 sign=- r=265527 t=0 K=1 last=265527
+    f1->f1 sign=- r=2389743 t=0 K=1 last=2389743
+    psi0->psi0 sign=- r=265527 t=0 K=1 last=265527
+    psi1->psi1 sign=- r=2389743 t=0 K=1 last=2389743
+l=3299 fam=A pred=apart tier=T3 Kmin=1 basis: l = 57^2 + 2*5^2, 5 divides y
+    f0->f0 sign=- r=272085 t=0 K=1 last=272085
+    f1->f1 sign=- r=2448765 t=0 K=1 last=2448765
+    psi0->psi0 sign=- r=272085 t=0 K=1 last=272085
+    psi1->psi1 sign=- r=2448765 t=0 K=1 last=2448765
+l=3301 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=272415 t=0 K=1 last=272415
+    f1->f1 sign=+ r=2451735 t=0 K=1 last=2451735
+    psi0->psi0 sign=+ r=272415 t=0 K=1 last=272415
+    psi1->psi1 sign=+ r=2451735 t=0 K=1 last=2451735
+l=3313 fam=A pred=apart tier=T3 Kmin=1 basis: l = 55^2 + 2*12^2, 5 divides x
+    f0->f1 sign=- r=2469593 t=0 K=1 last=2469593
+    f1->f0 sign=+ r=274399 t=0 K=1 last=274399
+    psi0->psi1 sign=- r=2469593 t=0 K=1 last=2469593
+    psi1->psi0 sign=+ r=274399 t=0 K=1 last=274399
+l=3331 fam=A pred=together tier=T3 Kmin=1 basis: l = 17^2 + 2*39^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=277389 t=0 K=1 last=277389
+    f1->f1 sign=+ r=2496501 t=0 K=1 last=2496501
+    psi0->psi0 sign=+ r=277389 t=0 K=1 last=277389
+    psi1->psi1 sign=+ r=2496501 t=0 K=1 last=2496501
+l=3343 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=2514521 t=0 K=1 last=2514521
+    f1->f0 sign=+ r=279391 t=0 K=1 last=279391
+    psi0->psi1 sign=- r=2514521 t=0 K=1 last=2514521
+    psi1->psi0 sign=+ r=279391 t=0 K=1 last=279391
+l=3371 fam=A pred=together tier=T3 Kmin=1 basis: l = 3^2 + 2*41^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=284091 t=0 K=1 last=284091
+    f1->f1 sign=+ r=2556819 t=0 K=1 last=2556819
+    psi0->psi0 sign=+ r=284091 t=0 K=1 last=284091
+    psi1->psi1 sign=+ r=2556819 t=0 K=1 last=2556819
+l=3389 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=287133 t=0 K=1 last=287133
+    f1->f1 sign=- r=2584197 t=0 K=1 last=2584197
+    psi0->psi0 sign=- r=287133 t=0 K=1 last=287133
+    psi1->psi1 sign=- r=2584197 t=0 K=1 last=2584197
+l=3407 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=2611721 t=0 K=1 last=2611721
+    f1->f0 sign=- r=290191 t=0 K=1 last=290191
+    psi0->psi1 sign=+ r=2611721 t=0 K=1 last=2611721
+    psi1->psi0 sign=- r=290191 t=0 K=1 last=290191
+l=3433 fam=A pred=together tier=T3 Kmin=1 basis: l = 29^2 + 2*36^2, 5 divides neither x nor y
+    f0->f1 sign=- r=2651735 t=0 K=1 last=2651735
+    f1->f0 sign=+ r=294637 t=0 K=1 last=294637
+    psi0->psi1 sign=- r=2651735 t=0 K=1 last=2651735
+    psi1->psi0 sign=+ r=294637 t=0 K=1 last=294637
+l=3457 fam=A pred=together tier=T3 Kmin=1 basis: l = 53^2 + 2*18^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=2688941 t=0 K=1 last=2688941
+    f1->f0 sign=- r=298771 t=0 K=1 last=298771
+    psi0->psi1 sign=+ r=2688941 t=0 K=1 last=2688941
+    psi1->psi0 sign=- r=298771 t=0 K=1 last=298771
+l=3461 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=299463 t=0 K=1 last=299463
+    f1->f1 sign=+ r=2695167 t=0 K=1 last=2695167
+    psi0->psi0 sign=+ r=299463 t=0 K=1 last=299463
+    psi1->psi1 sign=+ r=2695167 t=0 K=1 last=2695167
+l=3463 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=2698283 t=0 K=1 last=2698283
+    f1->f0 sign=+ r=299809 t=0 K=1 last=299809
+    psi0->psi1 sign=- r=2698283 t=0 K=1 last=2698283
+    psi1->psi0 sign=+ r=299809 t=0 K=1 last=299809
+l=3469 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=300849 t=0 K=1 last=300849
+    f1->f1 sign=- r=2707641 t=0 K=1 last=2707641
+    psi0->psi0 sign=- r=300849 t=0 K=1 last=300849
+    psi1->psi1 sign=- r=2707641 t=0 K=1 last=2707641
+l=3491 fam=A pred=together tier=T3 Kmin=1 basis: l = 57^2 + 2*11^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=304677 t=0 K=1 last=304677
+    f1->f1 sign=+ r=2742093 t=0 K=1 last=2742093
+    psi0->psi0 sign=+ r=304677 t=0 K=1 last=304677
+    psi1->psi1 sign=+ r=2742093 t=0 K=1 last=2742093
+l=3499 fam=A pred=together tier=T3 Kmin=1 basis: l = 59^2 + 2*3^2, 5 divides neither x nor y
+    f0->f0 sign=- r=306075 t=0 K=1 last=306075
+    f1->f1 sign=- r=2754675 t=0 K=1 last=2754675
+    psi0->psi0 sign=- r=306075 t=0 K=1 last=306075
+    psi1->psi1 sign=- r=2754675 t=0 K=1 last=2754675
+l=3527 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=2798939 t=0 K=1 last=2798939
+    f1->f0 sign=- r=310993 t=0 K=1 last=310993
+    psi0->psi1 sign=+ r=2798939 t=0 K=1 last=2798939
+    psi1->psi0 sign=- r=310993 t=0 K=1 last=310993
+l=3539 fam=A pred=apart tier=T3 Kmin=1 basis: l = 33^2 + 2*35^2, 5 divides y
+    f0->f0 sign=- r=313113 t=0 K=1 last=313113
+    f1->f1 sign=- r=2818017 t=0 K=1 last=2818017
+    psi0->psi0 sign=- r=313113 t=0 K=1 last=313113
+    psi1->psi1 sign=- r=2818017 t=0 K=1 last=2818017
+l=3541 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=313467 t=0 K=1 last=313467
+    f1->f1 sign=+ r=2821203 t=0 K=1 last=2821203
+    psi0->psi0 sign=+ r=313467 t=0 K=1 last=313467
+    psi1->psi1 sign=+ r=2821203 t=0 K=1 last=2821203
+l=3571 fam=A pred=together tier=T3 Kmin=1 basis: l = 23^2 + 2*39^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=318801 t=0 K=1 last=318801
+    f1->f1 sign=+ r=2869209 t=0 K=1 last=2869209
+    psi0->psi0 sign=+ r=318801 t=0 K=1 last=318801
+    psi1->psi1 sign=+ r=2869209 t=0 K=1 last=2869209
+l=3581 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=320589 t=0 K=1 last=320589
+    f1->f1 sign=+ r=2885301 t=0 K=1 last=2885301
+    psi0->psi0 sign=+ r=320589 t=0 K=1 last=320589
+    psi1->psi1 sign=+ r=2885301 t=0 K=1 last=2885301
+l=3583 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=2888525 t=0 K=1 last=2888525
+    f1->f0 sign=+ r=320947 t=0 K=1 last=320947
+    psi0->psi1 sign=- r=2888525 t=0 K=1 last=2888525
+    psi1->psi0 sign=+ r=320947 t=0 K=1 last=320947
+l=3593 fam=A pred=apart tier=T3 Kmin=1 basis: l = 45^2 + 2*28^2, 5 divides x
+    f0->f1 sign=- r=2904671 t=0 K=1 last=2904671
+    f1->f0 sign=+ r=322741 t=0 K=1 last=322741
+    psi0->psi1 sign=- r=2904671 t=0 K=1 last=2904671
+    psi1->psi0 sign=+ r=322741 t=0 K=1 last=322741
+l=3607 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=2927351 t=0 K=1 last=2927351
+    f1->f0 sign=- r=325261 t=0 K=1 last=325261
+    psi0->psi1 sign=+ r=2927351 t=0 K=1 last=2927351
+    psi1->psi0 sign=- r=325261 t=0 K=1 last=325261
+l=3617 fam=A pred=together tier=T3 Kmin=1 basis: l = 27^2 + 2*38^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=2943605 t=0 K=1 last=2943605
+    f1->f0 sign=- r=327067 t=0 K=1 last=327067
+    psi0->psi1 sign=+ r=2943605 t=0 K=1 last=2943605
+    psi1->psi0 sign=- r=327067 t=0 K=1 last=327067
+l=3623 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=2953379 t=0 K=1 last=2953379
+    f1->f0 sign=+ r=328153 t=0 K=1 last=328153
+    psi0->psi1 sign=- r=2953379 t=0 K=1 last=2953379
+    psi1->psi0 sign=+ r=328153 t=0 K=1 last=328153
+l=3659 fam=A pred=together tier=T3 Kmin=1 basis: l = 51^2 + 2*23^2, 5 divides neither x nor y
+    f0->f0 sign=- r=334707 t=0 K=1 last=334707
+    f1->f1 sign=- r=3012363 t=0 K=1 last=3012363
+    psi0->psi0 sign=- r=334707 t=0 K=1 last=334707
+    psi1->psi1 sign=- r=3012363 t=0 K=1 last=3012363
+l=3673 fam=A pred=apart tier=T3 Kmin=1 basis: l = 55^2 + 2*18^2, 5 divides x
+    f0->f1 sign=- r=3035459 t=0 K=1 last=3035459
+    f1->f0 sign=+ r=337273 t=0 K=1 last=337273
+    psi0->psi1 sign=- r=3035459 t=0 K=1 last=3035459
+    psi1->psi0 sign=+ r=337273 t=0 K=1 last=337273
+l=3691 fam=A pred=together tier=T3 Kmin=1 basis: l = 53^2 + 2*21^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=340587 t=0 K=1 last=340587
+    f1->f1 sign=+ r=3065283 t=0 K=1 last=3065283
+    psi0->psi0 sign=+ r=340587 t=0 K=1 last=340587
+    psi1->psi1 sign=+ r=3065283 t=0 K=1 last=3065283
+l=3697 fam=A pred=together tier=T3 Kmin=1 basis: l = 13^2 + 2*42^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=3075257 t=0 K=1 last=3075257
+    f1->f0 sign=- r=341695 t=0 K=1 last=341695
+    psi0->psi1 sign=+ r=3075257 t=0 K=1 last=3075257
+    psi1->psi0 sign=- r=341695 t=0 K=1 last=341695
+l=3701 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=342435 t=0 K=1 last=342435
+    f1->f1 sign=+ r=3081915 t=0 K=1 last=3081915
+    psi0->psi0 sign=+ r=342435 t=0 K=1 last=342435
+    psi1->psi1 sign=+ r=3081915 t=0 K=1 last=3081915
+l=3709 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=343917 t=0 K=1 last=343917
+    f1->f1 sign=- r=3095253 t=0 K=1 last=3095253
+    psi0->psi0 sign=- r=343917 t=0 K=1 last=343917
+    psi1->psi1 sign=- r=3095253 t=0 K=1 last=3095253
+l=3727 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=3125369 t=0 K=1 last=3125369
+    f1->f0 sign=- r=347263 t=0 K=1 last=347263
+    psi0->psi1 sign=+ r=3125369 t=0 K=1 last=3125369
+    psi1->psi0 sign=- r=347263 t=0 K=1 last=347263
+l=3739 fam=A pred=together tier=T3 Kmin=1 basis: l = 61^2 + 2*3^2, 5 divides neither x nor y
+    f0->f0 sign=- r=349503 t=0 K=1 last=349503
+    f1->f1 sign=- r=3145527 t=0 K=1 last=3145527
+    psi0->psi0 sign=- r=349503 t=0 K=1 last=349503
+    psi1->psi1 sign=- r=3145527 t=0 K=1 last=3145527
+l=3767 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=3192815 t=0 K=1 last=3192815
+    f1->f0 sign=- r=354757 t=0 K=1 last=354757
+    psi0->psi1 sign=+ r=3192815 t=0 K=1 last=3192815
+    psi1->psi0 sign=- r=354757 t=0 K=1 last=354757
+l=3779 fam=A pred=together tier=T3 Kmin=1 basis: l = 9^2 + 2*43^2, 5 divides neither x nor y
+    f0->f0 sign=- r=357021 t=0 K=1 last=357021
+    f1->f1 sign=- r=3213189 t=0 K=1 last=3213189
+    psi0->psi0 sign=- r=357021 t=0 K=1 last=357021
+    psi1->psi1 sign=- r=3213189 t=0 K=1 last=3213189
+l=3793 fam=A pred=together tier=T3 Kmin=1 basis: l = 61^2 + 2*6^2, 5 divides neither x nor y
+    f0->f1 sign=- r=3237041 t=0 K=1 last=3237041
+    f1->f0 sign=+ r=359671 t=0 K=1 last=359671
+    psi0->psi1 sign=- r=3237041 t=0 K=1 last=3237041
+    psi1->psi0 sign=+ r=359671 t=0 K=1 last=359671
+l=3821 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=365001 t=0 K=1 last=365001
+    f1->f1 sign=+ r=3285009 t=0 K=1 last=3285009
+    psi0->psi0 sign=+ r=365001 t=0 K=1 last=365001
+    psi1->psi1 sign=+ r=3285009 t=0 K=1 last=3285009
+l=3823 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=3288449 t=0 K=1 last=3288449
+    f1->f0 sign=+ r=365383 t=0 K=1 last=365383
+    psi0->psi1 sign=- r=3288449 t=0 K=1 last=3288449
+    psi1->psi0 sign=+ r=365383 t=0 K=1 last=365383
+l=3833 fam=A pred=together tier=T3 Kmin=1 basis: l = 39^2 + 2*34^2, 5 divides neither x nor y
+    f0->f1 sign=- r=3305675 t=0 K=1 last=3305675
+    f1->f0 sign=+ r=367297 t=0 K=1 last=367297
+    psi0->psi1 sign=- r=3305675 t=0 K=1 last=3305675
+    psi1->psi0 sign=+ r=367297 t=0 K=1 last=367297
+l=3847 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=3329867 t=0 K=1 last=3329867
+    f1->f0 sign=- r=369985 t=0 K=1 last=369985
+    psi0->psi1 sign=+ r=3329867 t=0 K=1 last=3329867
+    psi1->psi0 sign=- r=369985 t=0 K=1 last=369985
+l=3851 fam=A pred=apart tier=T3 Kmin=1 basis: l = 51^2 + 2*25^2, 5 divides y
+    f0->f0 sign=+ r=370755 t=0 K=1 last=370755
+    f1->f1 sign=+ r=3336795 t=0 K=1 last=3336795
+    psi0->psi0 sign=+ r=370755 t=0 K=1 last=370755
+    psi1->psi1 sign=+ r=3336795 t=0 K=1 last=3336795
+l=3863 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=3357623 t=0 K=1 last=3357623
+    f1->f0 sign=+ r=373069 t=0 K=1 last=373069
+    psi0->psi1 sign=- r=3357623 t=0 K=1 last=3357623
+    psi1->psi0 sign=+ r=373069 t=0 K=1 last=373069
+l=3931 fam=A pred=apart tier=T3 Kmin=1 basis: l = 59^2 + 2*15^2, 5 divides y
+    f0->f0 sign=+ r=386319 t=0 K=1 last=386319
+    f1->f1 sign=+ r=3476871 t=0 K=1 last=3476871
+    psi0->psi0 sign=+ r=386319 t=0 K=1 last=386319
+    psi1->psi1 sign=+ r=3476871 t=0 K=1 last=3476871
+l=3943 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=- r=3498131 t=0 K=1 last=3498131
+    f1->f0 sign=+ r=388681 t=0 K=1 last=388681
+    psi0->psi1 sign=- r=3498131 t=0 K=1 last=3498131
+    psi1->psi0 sign=+ r=388681 t=0 K=1 last=388681
+l=3967 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=3540845 t=0 K=1 last=3540845
+    f1->f0 sign=- r=393427 t=0 K=1 last=393427
+    psi0->psi1 sign=+ r=3540845 t=0 K=1 last=3540845
+    psi1->psi0 sign=- r=393427 t=0 K=1 last=393427
+l=3989 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=- r=397803 t=0 K=1 last=397803
+    f1->f1 sign=- r=3580227 t=0 K=1 last=3580227
+    psi0->psi0 sign=- r=397803 t=0 K=1 last=397803
+    psi1->psi1 sign=- r=3580227 t=0 K=1 last=3580227
+l=4007 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=3612611 t=0 K=1 last=3612611
+    f1->f0 sign=- r=401401 t=0 K=1 last=401401
+    psi0->psi1 sign=+ r=3612611 t=0 K=1 last=3612611
+    psi1->psi0 sign=- r=401401 t=0 K=1 last=401401
+l=4019 fam=A pred=apart tier=T3 Kmin=1 basis: l = 63^2 + 2*5^2, 5 divides y
+    f0->f0 sign=- r=403809 t=0 K=1 last=403809
+    f1->f1 sign=- r=3634281 t=0 K=1 last=3634281
+    psi0->psi0 sign=- r=403809 t=0 K=1 last=403809
+    psi1->psi1 sign=- r=3634281 t=0 K=1 last=3634281
+l=4021 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 5 mod 8, so l is not x^2 + 2y^2
+    f0->f0 sign=+ r=404211 t=0 K=1 last=404211
+    f1->f1 sign=+ r=3637899 t=0 K=1 last=3637899
+    psi0->psi0 sign=+ r=404211 t=0 K=1 last=404211
+    psi1->psi1 sign=+ r=3637899 t=0 K=1 last=3637899
+l=4051 fam=A pred=apart tier=T3 Kmin=1 basis: l = 1^2 + 2*45^2, 5 divides y
+    f0->f0 sign=+ r=410265 t=0 K=1 last=410265
+    f1->f1 sign=+ r=3692385 t=0 K=1 last=3692385
+    psi0->psi0 sign=+ r=410265 t=0 K=1 last=410265
+    psi1->psi1 sign=+ r=3692385 t=0 K=1 last=3692385
+l=4057 fam=A pred=together tier=T3 Kmin=1 basis: l = 23^2 + 2*42^2, 5 divides neither x nor y
+    f0->f1 sign=+ r=3703331 t=0 K=1 last=3703331
+    f1->f0 sign=- r=411481 t=0 K=1 last=411481
+    psi0->psi1 sign=+ r=3703331 t=0 K=1 last=3703331
+    psi1->psi0 sign=- r=411481 t=0 K=1 last=411481
+l=4073 fam=A pred=apart tier=T3 Kmin=1 basis: l = 45^2 + 2*32^2, 5 divides x
+    f0->f1 sign=- r=3732599 t=0 K=1 last=3732599
+    f1->f0 sign=+ r=414733 t=0 K=1 last=414733
+    psi0->psi1 sign=- r=3732599 t=0 K=1 last=3732599
+    psi1->psi0 sign=+ r=414733 t=0 K=1 last=414733
+l=4091 fam=A pred=together tier=T3 Kmin=1 basis: l = 27^2 + 2*41^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=418407 t=0 K=1 last=418407
+    f1->f1 sign=+ r=3765663 t=0 K=1 last=3765663
+    psi0->psi0 sign=+ r=418407 t=0 K=1 last=418407
+    psi1->psi1 sign=+ r=3765663 t=0 K=1 last=3765663
+l=4099 fam=A pred=apart tier=T3 Kmin=1 basis: l = 7^2 + 2*45^2, 5 divides y
+    f0->f0 sign=- r=420045 t=0 K=1 last=420045
+    f1->f1 sign=- r=3780405 t=0 K=1 last=3780405
+    psi0->psi0 sign=- r=420045 t=0 K=1 last=420045
+    psi1->psi1 sign=- r=3780405 t=0 K=1 last=3780405
+l=4127 fam=A pred=apart tier=T3 Kmin=1 basis: (-2/l) = -1: l = 7 mod 8, so l is not x^2 + 2y^2
+    f0->f1 sign=+ r=3832229 t=0 K=1 last=3832229
+    f1->f0 sign=- r=425803 t=0 K=1 last=425803
+    psi0->psi1 sign=+ r=3832229 t=0 K=1 last=3832229
+    psi1->psi0 sign=- r=425803 t=0 K=1 last=425803
+l=4139 fam=A pred=together tier=T3 Kmin=1 basis: l = 21^2 + 2*43^2, 5 divides neither x nor y
+    f0->f0 sign=- r=428283 t=0 K=1 last=428283
+    f1->f1 sign=- r=3854547 t=0 K=1 last=3854547
+    psi0->psi0 sign=- r=428283 t=0 K=1 last=428283
+    psi1->psi1 sign=- r=3854547 t=0 K=1 last=3854547
+l=4153 fam=A pred=apart tier=T3 Kmin=1 basis: l = 25^2 + 2*42^2, 5 divides x
+    f0->f1 sign=- r=3880667 t=0 K=1 last=3880667
+    f1->f0 sign=+ r=431185 t=0 K=1 last=431185
+    psi0->psi1 sign=- r=3880667 t=0 K=1 last=3880667
+    psi1->psi0 sign=+ r=431185 t=0 K=1 last=431185
+l=4177 fam=A pred=apart tier=T3 Kmin=1 basis: l = 55^2 + 2*24^2, 5 divides x
+    f0->f1 sign=+ r=3925649 t=0 K=1 last=3925649
+    f1->f0 sign=- r=436183 t=0 K=1 last=436183
+    psi0->psi1 sign=+ r=3925649 t=0 K=1 last=3925649
+    psi1->psi0 sign=- r=436183 t=0 K=1 last=436183
+l=4211 fam=A pred=together tier=T3 Kmin=1 basis: l = 63^2 + 2*11^2, 5 divides neither x nor y
+    f0->f0 sign=+ r=443313 t=0 K=1 last=443313
+    f1->f1 sign=+ r=3989817 t=0 K=1 last=3989817
+    psi0->psi0 sign=+ r=443313 t=0 K=1 last=443313
+    psi1->psi1 sign=+ r=3989817 t=0 K=1 last=3989817

@@ -1,0 +1,22 @@
+natalEngine N10 log: the contract-side computation compiled (C on GMP, runtime libgmp.so.10; prototypes declared by hand because the machine has no gmp.h).
+What is compiled: the recorded tray steps of an engine run (tape: ingest, add/sub/mul/addi/muli/neg on every tray of a state, lifts P -> P(P+1), admission with the tag/lane/sister checks, K_signed sign reads, cell reads through a declared sister with the inverse of M/d mod the sister), plus the four negative controls and the oracle.
+What stays in Python: the plain-integer bound computation of each operand (it decides the lift count recorded on the tape) and the series construction. Claude's scope choice; undo: extend the C side to compute the bound from the shell reading.
+Chart S1 (public synthetic), systems Regiomontanus and Placidus, hint route (N2) and bisection route.
+
+  route                    resolution        notch  rung  tray steps  reads replayed   C ms  Python replay ms  C steps/s  Python steps/s  speed-up  C reads differing  Python-replay reads differing
+  hint route                 1 degree    (2, 7, 9)     6       3,072              50   15.5              53.0    197,874          58,010      3.4x                  0                              0
+  hint route              1 arcsecond  (9, 13, 16)     8       5,736              50   31.1             133.9    184,485          42,852      4.3x                  0                              0
+  hint route       0.000001 arcsecond  (9, 15, 20)     8       6,624              50   37.8             173.0    175,220          38,284      4.6x                  0                              0
+  bisection route            1 degree    (2, 7, 9)     6       8,226             217   38.0             191.0    216,212          43,076      5.0x                  0                              0
+  bisection route         1 arcsecond  (9, 13, 16)     8      35,596             504  205.4             966.1    173,280          36,843      4.7x                  0                              0
+  bisection route  0.000001 arcsecond  (9, 15, 20)     8      75,895             934  518.7           3,666.0    146,330          20,702      7.1x                  0                              0
+
+FOUR CONTROLS AND THE ORACLE, run in C on the same configuration:
+  control distinct primary tuples 30030
+  control T05 incompatible pair refused 1
+  control T08b single-tray step refused 1
+  control O8 foreign splice refused 1 (4 splices)
+  control T03f off-by-one caught 8486/8486
+  control oracle transduction and boundary read: 18861 checks, 0 disagree
+
+The Python replay uses the repository contract module (ct.State) on the same tape; the "Python steps/s" column is the interpreted side of the comparison.

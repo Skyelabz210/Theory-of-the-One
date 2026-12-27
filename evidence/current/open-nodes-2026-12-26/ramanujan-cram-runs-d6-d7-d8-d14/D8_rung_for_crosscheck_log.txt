@@ -1,0 +1,33 @@
+ramB: D8 cross-check: the evidence folder's rung_for and the contract's own rung-binding loop against the lifts of the D8 main run (run_8p3cp9wk00sn1szf6ks1qhedqt), test by test and integer by integer
+rung_for as written in evidence/current/ramanujan-collected-papers-2026-12-26/scripts/lanewise_native.py:
+def rung_for(bound):
+    """Declared public bound |X| <= bound: the tower rung P whose star pair (P, P+1) holds it (StarLift order)."""
+    P = M
+    while not (bound // P < P // 2): P *= P + 1
+    return P
+the contract's own text (AGENTS.md):
+def _inside(k, P):
+    """True while a winding k over shell P is read exactly by the star pair (P, P + 1), either sign."""
+    return -P // 2 < k < P // 2
+        P = M
+        while not _inside(x // P, P):                        # bind the rung that holds x
+            P *= P + 1
+judge integers past the first lift (pickle written by the D8 step-1 pass): dict with 146 entries
+   first entry: key ('R28-0007', 'sum tau(n) x^n = x {(1-x)(1-x^2)...}^24   [tau by its recurrence (99) of pap; value dict of length 158
+D8_reads_by_test.csv: 152 tests; integers read 266666; read by lift 2 / 3 / 4 / 5+: 143664 / 110359 / 12643 / 0
+integers checked one by one: 256044; lift by the contract's own loop {2: 133042, 3: 110359, 4: 12643}; integers where rung_for(|x|) names another lift than the contract's loop: 0
+tests: 146; tests where rung_for(largest |x| of the test) differs from the highest lift by the contract's loop on the same integers: 0
+tests of the main run matched to a judge entry by (ledger ids, number of integers past the first lift, highest lift): 146 of 152 rows of the main run; judge entries 146
+rows of the main run without a judge entry in the pickle: 6
+   R18-0281 (135) [s = 10]                          past 1929 highest lift read 2  x1
+   R18-0299 [f_18], R18-0298 (147), R18-0282 (136), past 1581 highest lift read 2  x1
+   R18-0299 [f_20], R18-0298 (147), R18-0282 (136), past 1244 highest lift read 2  x1
+   R18-0299 [f_22] as the web copy prints it        past 1972 highest lift read 2  x1
+   R18-0299 [f_22] with 1109416 and -944768, R18-02 past 1972 highest lift read 2  x1
+   R18-0299 [f_24], R18-0298 (147), R18-0282 (136), past 1924 highest lift read 2  x1
+judge entries whose (ids, count, highest lift by rung_for) is not in the main run rows: 0
+tests by highest lift named by rung_for(largest |x|): {2: 65, 3: 71, 4: 10}
+   largest: R30-0079 107 digits, rung_for names lift 4; its P_4 has 72 digits
+   largest: R18-0055 line 16 107 digits, rung_for names lift 4; its P_4 has 72 digits
+   largest: R29-0003 106 digits, rung_for names lift 4; its P_4 has 72 digits
+total 0 s

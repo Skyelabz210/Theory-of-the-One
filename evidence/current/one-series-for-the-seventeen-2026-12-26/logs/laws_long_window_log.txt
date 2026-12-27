@@ -1,0 +1,67 @@
+oracle: Q:f0 from the C program against the double sum, 1400001 coefficients, lanes that differ anywhere: 0 of 2
+oracle: Q:f1 from the C program against the double sum, 1400001 coefficients, lanes that differ anywhere: 0 of 2
+window q^1400000, lanes 2147145001 and 2147024881, primes 5 to 337: 66 primes
+
+1. THE LAWS THE REGISTER PREDICTS, WHOLE SERIES (control)
+   family A: 140 of 140 hold on every term in both lanes;  family B: 70 of 70 hold on every term in both lanes;  family G: 102 of 102 hold on every term in both lanes
+   laws that fail somewhere: none
+
+2. THE SAME LAWS ON THE PIECE FROM THE ONE SERIES (with the constant of its form); the product part obeys a law exactly when the piece does
+   family A: 35 primes carry it
+      every law closes apart (22): [7, 23, 29, 47, 59, 61, 97, 101, 103, 109, 127, 131, 149, 167, 181, 223, 229, 233, 257, 263, 269, 313]
+      no law closes apart (13): [11, 17, 19, 73, 113, 137, 139, 179, 193, 211, 251, 331, 337]
+      some do (0): []
+      Claude's reading (l = 5 or 7 mod 8), made from l <= 17: agrees at 26 of 32 primes above 17; misses [59, 97, 131, 233, 257, 313]
+      fewest terms at a prime above 17: 13; fewest nonzero: 6
+   family B: 35 primes carry it
+      every law closes apart (21): [17, 23, 37, 47, 53, 73, 83, 103, 107, 113, 127, 137, 167, 173, 197, 227, 233, 257, 263, 293, 317]
+      no law closes apart (14): [7, 13, 43, 67, 97, 157, 163, 193, 223, 277, 283, 307, 313, 337]
+      some do (0): []
+   family G: 34 primes carry it
+      every law closes apart (16): [11, 23, 43, 67, 71, 79, 107, 127, 151, 163, 179, 191, 211, 239, 263, 331]
+      no law closes apart (18): [5, 13, 17, 41, 61, 73, 89, 97, 101, 157, 173, 181, 229, 241, 257, 269, 293, 313]
+      some do (0): []
+      Claude's reading (l = 3 mod 4), made from l <= 17: agrees at 30 of 30 primes above 17; misses []
+      fewest terms at a prime above 17: 13; fewest nonzero: 5
+   family B, fundamental discriminants |d| <= 120 tried: 75; those that separate the 21 apart primes from the 14 together primes exactly: none
+      by residue of l: apart [3, 7, 13, 17, 23, 27, 33, 37] mod 40;  together [3, 7, 13, 17, 23, 27, 33, 37] mod 40
+      a coin would separate 35 primes exactly with one of 75 characters about 75 x 2 / 2^35 times
+
+3. THE PAIR THE REGISTER DOES NOT LIST: Q:F1(l^2 n + r) = -eps5(l) (Q:F0(n) - (q;q)(n)),  Q:chi1(l^2 n + r) = -eps5(l) (Q:chi0(n) - 2 (q;q)(n)),  r = (l^2 - 19)/30
+   l =   7 (r = 1, sign -): F1->F0 holds (28572 terms, 10816 nonzero);  chi1->chi0 holds (28572 terms, 14049 nonzero)
+   l =  13 (r = 5, sign +): F1->F0 holds (8284 terms, 3293 nonzero);  chi1->chi0 holds (8284 terms, 4319 nonzero)
+   l =  17 (r = 9, sign -): F1->F0 holds (4845 terms, 1955 nonzero);  chi1->chi0 holds (4845 terms, 2589 nonzero)
+   l =  23 (r = 17, sign +): F1->F0 holds (2647 terms, 1100 nonzero);  chi1->chi0 holds (2647 terms, 1459 nonzero)
+   l =  37 (r = 45, sign -): F1->F0 holds (1023 terms, 447 nonzero);  chi1->chi0 holds (1023 terms, 598 nonzero)
+   l =  43 (r = 61, sign +): F1->F0 holds (758 terms, 336 nonzero);  chi1->chi0 holds (758 terms, 449 nonzero)
+   l =  47 (r = 73, sign -): F1->F0 holds (634 terms, 280 nonzero);  chi1->chi0 holds (634 terms, 377 nonzero)
+   l =  53 (r = 93, sign +): F1->F0 holds (499 terms, 217 nonzero);  chi1->chi0 holds (499 terms, 297 nonzero)
+   l =  67 (r = 149, sign -): F1->F0 holds (312 terms, 145 nonzero);  chi1->chi0 holds (312 terms, 197 nonzero)
+   l =  73 (r = 177, sign +): F1->F0 holds (263 terms, 121 nonzero);  chi1->chi0 holds (263 terms, 165 nonzero)
+   l =  83 (r = 229, sign +): F1->F0 holds (204 terms, 97 nonzero);  chi1->chi0 holds (204 terms, 129 nonzero)
+   l =  97 (r = 313, sign -): F1->F0 holds (149 terms, 72 nonzero);  chi1->chi0 holds (149 terms, 98 nonzero)
+   l = 103 (r = 353, sign +): F1->F0 holds (132 terms, 68 nonzero);  chi1->chi0 holds (132 terms, 89 nonzero)
+   l = 107 (r = 381, sign -): F1->F0 holds (123 terms, 63 nonzero);  chi1->chi0 holds (123 terms, 84 nonzero)
+   l = 113 (r = 425, sign +): F1->F0 holds (110 terms, 57 nonzero);  chi1->chi0 holds (110 terms, 75 nonzero)
+   l = 127 (r = 537, sign -): F1->F0 holds (87 terms, 47 nonzero);  chi1->chi0 holds (87 terms, 61 nonzero)
+   l = 137 (r = 625, sign -): F1->F0 holds (75 terms, 41 nonzero);  chi1->chi0 holds (75 terms, 52 nonzero)
+   l = 157 (r = 821, sign -): F1->F0 holds (57 terms, 29 nonzero);  chi1->chi0 holds (57 terms, 39 nonzero)
+   l = 163 (r = 885, sign +): F1->F0 holds (53 terms, 27 nonzero);  chi1->chi0 holds (53 terms, 37 nonzero)
+   l = 167 (r = 929, sign -): F1->F0 holds (51 terms, 26 nonzero);  chi1->chi0 holds (51 terms, 36 nonzero)
+   l = 173 (r = 997, sign +): F1->F0 holds (47 terms, 24 nonzero);  chi1->chi0 holds (47 terms, 33 nonzero)
+   l = 193 (r = 1241, sign +): F1->F0 holds (38 terms, 20 nonzero);  chi1->chi0 holds (38 terms, 27 nonzero)
+   l = 197 (r = 1293, sign -): F1->F0 holds (37 terms, 19 nonzero);  chi1->chi0 holds (37 terms, 26 nonzero)
+   l = 223 (r = 1657, sign +): F1->F0 holds (29 terms, 15 nonzero);  chi1->chi0 holds (29 terms, 22 nonzero)
+   l = 227 (r = 1717, sign -): F1->F0 holds (28 terms, 14 nonzero);  chi1->chi0 holds (28 terms, 21 nonzero)
+   l = 233 (r = 1809, sign +): F1->F0 holds (26 terms, 12 nonzero);  chi1->chi0 holds (26 terms, 19 nonzero)
+   l = 257 (r = 2201, sign -): F1->F0 holds (22 terms, 9 nonzero);  chi1->chi0 holds (22 terms, 16 nonzero)
+   l = 263 (r = 2305, sign +): F1->F0 holds (21 terms, 9 nonzero);  chi1->chi0 holds (21 terms, 15 nonzero)
+   l = 277 (r = 2557, sign -): F1->F0 holds (19 terms, 8 nonzero);  chi1->chi0 holds (19 terms, 13 nonzero)
+   l = 283 (r = 2669, sign +): F1->F0 holds (18 terms, 7 nonzero);  chi1->chi0 holds (18 terms, 12 nonzero)
+   l = 293 (r = 2861, sign +): F1->F0 holds (17 terms, 7 nonzero);  chi1->chi0 holds (17 terms, 12 nonzero)
+   l = 307 (r = 3141, sign -): F1->F0 holds (15 terms, 7 nonzero);  chi1->chi0 holds (15 terms, 12 nonzero)
+   l = 313 (r = 3265, sign +): F1->F0 holds (15 terms, 7 nonzero);  chi1->chi0 holds (15 terms, 12 nonzero)
+   l = 317 (r = 3349, sign -): F1->F0 holds (14 terms, 7 nonzero);  chi1->chi0 holds (14 terms, 11 nonzero)
+   l = 337 (r = 3785, sign -): F1->F0 holds (13 terms, 7 nonzero);  chi1->chi0 holds (13 terms, 11 nonzero)
+   holds at 70 of 70 (prime, pair) cases, both lanes, every term; fewest nonzero terms in a case: 7
+   controls (other sign; constant left on the target; both) that hold: 0 of 210

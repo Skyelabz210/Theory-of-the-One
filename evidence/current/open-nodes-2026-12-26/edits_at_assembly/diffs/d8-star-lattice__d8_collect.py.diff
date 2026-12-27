@@ -1,0 +1,19 @@
+--- a/d8-star-lattice/d8_collect.py
++++ b/d8-star-lattice/d8_collect.py
+@@ -20,6 +20,7 @@
+ print('  N4c :', cnt(n4c, 'N4c_decision', 'REACHED'), 'of', len(n4c))
+ print('  N6  :', cnt(n6, 'N6_decision', 'REACHED'), 'of', len(n6), '; N6b:', cnt(n6b, 'N6b_decision', 'REACHED'), 'of', len(n6b))
+ def frac(s): a, b = s.split('/'); return Fraction(int(a), int(b))
++def d4(x): n = round(x * 10000); return f'{n // 10000}.{n % 10000:04d}'   # a Fraction shown to 4 decimals, exact rational arithmetic (display only; x >= 0); same digits the earlier float print gave on all 204 entries
+ for name, rows, key in (('N6 (K=20000)', n6, 'empirical_tail_exact_fraction'), ('N6b (K=200000)', n6b, 'empirical_tail_exact_fraction'), ('N4c (K=20000)', n4c, 'empirical_tail_exact_fraction')):
+     t = [frac(r[key]) for r in rows]
+     print(f'  {name}: tests with empirical tail < 0.05: {sum(1 for x in t if x < Fraction(1, 20))}; < 0.01: {sum(1 for x in t if x < Fraction(1, 100))}; < 0.002: {sum(1 for x in t if x < Fraction(1, 500))}; tail < 0.05 among the 72 tests that did not REACH in D8: {sum(1 for x, d in zip(t, d8) if x < Fraction(1, 20) and d["decision"] != "REACHES")}')
+@@ -27,7 +28,7 @@
+ print('\njitter empirical tails, window 1 (N6b) versus window 2 (N4c), by series (primes 3, 5, 7, 11, 13):')
+ a = {(r['series'], int(r['prime'])): frac(r['empirical_tail_exact_fraction']) for r in n6b}; b = {(r['series'], int(r['prime'])): frac(r['empirical_tail_exact_fraction']) for r in n4c}
+ for ser in ('f', 'chi', 'phi', 'psi', 'phi1', 'f1', 'phi0'):
+-    print(f'  {ser:4s}', ' '.join(f"p{p}: {float(a[(ser,p)]):.4f}/{float(b[(ser,p)]):.4f}" for p in (3, 5, 7, 11, 13)))
++    print(f'  {ser:4s}', ' '.join(f"p{p}: {d4(a[(ser,p)])}/{d4(b[(ser,p)])}" for p in (3, 5, 7, 11, 13)))
+ print('\nfile inventory (name, bytes, sha256 first 16):')
+ tot = 0
+ for fn in sorted(os.listdir(RES)):

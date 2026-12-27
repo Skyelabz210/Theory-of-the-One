@@ -1,0 +1,16 @@
+--- a/project/test/present/calculation-regressions.test.js
++++ b/project/test/present/calculation-regressions.test.js
+@@ -5,5 +5,5 @@
+ import * as Houses from '../../tools/ephemeris/houses.js';
+ import * as Transits from '../../src/astro/transits.js';
+-import { gastDeg, meanObliquityDeg, ttFromUtc } from '../../tools/ephemeris/timescale.js';
++import { gastDeg, trueObliquityDeg, ttFromUtc } from '../../tools/ephemeris/timescale.js';
+ const source = readFileSync(new URL('../../astro.jsx', import.meta.url), 'utf8');
+ function sandbox(houses = Houses) {
+@@ -73,5 +73,5 @@
+   const jdUt = 2451545, jdTt = ttFromUtc(jdUt);
+   let degenerate;
+-  try { Houses.ascMc(jdUt, jdTt, 90 - meanObliquityDeg(jdTt), 270 - gastDeg(jdUt, jdTt)); }
++  try { Houses.ascMc(jdUt, jdTt, 90 - trueObliquityDeg(jdTt), 270 - gastDeg(jdUt, jdTt)); }
+   catch (error) { degenerate = error; }
+   t('coincident horizon and ecliptic refuse an arbitrary angle', degenerate instanceof RangeError && degenerate.message.includes('coincide'));

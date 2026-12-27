@@ -1,0 +1,19 @@
+written digits, lift 1 to 7: [7, 28, 21, 30, 4, 17, 26] | signed steps [-16, -7, 9, 11, 13, 9]
+   sum of |step|                              written  65 | orderings <= it: 3380 | orderings >= it: 1856 | of 5040 | smaller tail 1856 | pass: False
+      distribution (value: orderings): 26: 2, 27: 2, 28: 2, 29: 2, 30: 8, 31: 8, 32: 4, 33: 8, 34: 12, 35: 24, 36: 16, 37: 12, 38: 46, 39: 36, 40: 50, 41: 50, 42: 64, 43: 82, 44: 46, 45: 76, 46: 60, 47: 74, 48: 110, 49: 116, 50: 152, 51: 114, 52: 138, 53: 120, 54: 132, 55: 128, 56: 168, 57: 154, 58: 142, 59: 154, 60: 170, 61: 192, 62: 152, 63: 172, 64: 186, 65: 196, 66: 148, 67: 178, 68: 140, 69: 180, 70: 106, 71: 144, 72: 116, 73: 108, 74: 84, 75: 78, 76: 76, 77: 54, 78: 70, 79: 18, 80: 62, 81: 12, 82: 38, 83: 4, 84: 24, 86: 14, 88: 4, 90: 2
+   most digits on one constant nonzero step   written   2 | orderings <= it: 4184 | orderings >= it: 5040 | of 5040 | smaller tail 4184 | pass: False
+      distribution (value: orderings): 2: 4184, 3: 808, 4: 48
+   turns                                      written   1 | orderings <= it: 1362 | orderings >= it: 4766 | of 5040 | smaller tail 1362 | pass: False
+      distribution (value: orderings): 0: 274, 1: 1088, 2: 1732, 3: 1364, 4: 514, 5: 68
+   WF-T2 written digits, lift 1 to 7: FAIL (smaller tail under 50 orderings on at least one statistic)
+readings at candidate 0, lift 3 to 7: [3, 36, 27, 13, 9] | signed steps [-4, -9, -14, -4]
+   sum of |step|                              written  31 | orderings <= it:   10 | orderings >= it:  114 | of 120 | smaller tail   10 | pass: False
+      distribution (value: orderings): 23: 2, 27: 2, 28: 2, 31: 4, 32: 4, 33: 8, 35: 8, 36: 6, 37: 4, 38: 4, 39: 8, 40: 6, 41: 8, 42: 10, 43: 8, 44: 2, 46: 4, 47: 6, 48: 2, 49: 4, 50: 2, 51: 6, 52: 6, 55: 4
+   most digits on one constant nonzero step   written   2 | orderings <= it:  108 | orderings >= it:  120 | of 120 | smaller tail  108 | pass: False
+      distribution (value: orderings): 2: 108, 3: 12
+   turns                                      written   0 | orderings <= it:   22 | orderings >= it:  120 | of 120 | smaller tail   22 | pass: False
+      distribution (value: orderings): 0: 22, 1: 56, 2: 38, 3: 4
+   WF-T2 readings at candidate 0, lift 3 to 7: FAIL (smaller tail under 2 orderings on at least one statistic)
+calibration: 1000 random sets of seven digits, random written order, same rule (smaller tail under 50 of 5,040 on at least one of three statistics): passes 17 of 1000
+calibration: 1000 random sets of five readings, random written order, same rule (smaller tail at most 1 of 120 on at least one statistic): passes 0 of 1000
+total 45.7 s

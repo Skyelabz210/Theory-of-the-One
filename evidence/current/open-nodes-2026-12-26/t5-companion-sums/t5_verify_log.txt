@@ -1,0 +1,205 @@
+sumT5 / node T5: a companion term for each of the fourteen (Claude Code sub-agent run)
+1. exact check of the fourteen forms (table 3.2 of the record), integer coefficients
+   psi   X(q) : coefficients 0..120 agree: True
+   f0    X(q) : coefficients 0..120 agree: True
+   f1    X(q) : coefficients 0..120 agree: True
+   F0    X(q) : coefficients 0..120 agree: True
+   F1    X(q) : coefficients 0..120 agree: True
+   phi0  X(-q): coefficients 0..120 agree: True
+   phi1  X(-q): coefficients 0..120 agree: True
+   psi0  X(q) : coefficients 0..120 agree: True
+   psi1  X(q) : coefficients 0..120 agree: True
+   chi0  X(q) : coefficients 0..120 agree: True
+   chi1  X(q) : coefficients 0..120 agree: True
+   G0    X(q) : coefficients 0..120 agree: True
+   G1    X(q) : coefficients 0..120 agree: True
+   G2    X(q) : coefficients 0..120 agree: True
+   forms confirmed: 14 of 14 (exact integers, q^0 .. q^120)
+
+2. classification and verification per series, root order K (series argument: root xi = e(h/K) of the FORM variable;
+   for phi0 and phi1 the form is for X(-q), so the root of X itself is -xi; K_X below is the order of the root of X)
+   psi   K_X=5  h=1 (form root order 5, h=1) a,m=(1,4) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.1593 ; s=2^-9: 0.08942 ; s=2^-10: 0.0479  | PASS  err/s at last s = 49.05; last halving ratio 0.536  
+   f0    K_X=5  h=1 (form root order 5, h=1) a,m=(2,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.004094 ; s=2^-9: 0.002065 ; s=2^-10: 0.001037  | PASS  err/s at last s = 1.062; last halving ratio 0.502  P decays
+   f1    K_X=5  h=1 (form root order 5, h=1) a,m=(4,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.9693 ; s=2^-9: 0.594 ; s=2^-10: 0.34  | PASS  err/s at last s = 348.2; last halving ratio 0.572  P decays
+   F0    K_X=5  h=1 (form root order 5, h=1) a,m=(1,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.2984 ; s=2^-9: 0.1707 ; s=2^-10: 0.09267  | PASS  err/s at last s = 94.89; last halving ratio 0.543  P grows
+   F1    K_X=5  h=1 (form root order 5, h=1) a,m=(2,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.0004265 ; s=2^-9: 0.000215 ; s=2^-10: 0.0001079  | PASS  err/s at last s = 0.1105; last halving ratio 0.502  P decays
+   phi0  K_X=5  h=1 (form root order 10, h=7) a,m=(1,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 0.00604 ; s=2^-9: 0.003072 ; s=2^-10: 0.00155  | PASS  err/s at last s = 1.587; last halving ratio 0.504  P decays
+   phi1  K_X=5  h=1 (form root order 10, h=7) a,m=(2,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 1.043 ; s=2^-9: 0.6903 ; s=2^-10: 0.4228  | PASS  err/s at last s = 432.9; last halving ratio 0.612  P grows
+   psi0  K_X=5  h=1 (form root order 5, h=1) a,m=(2,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.002047 ; s=2^-9: 0.001033 ; s=2^-10: 0.0005186  | PASS  err/s at last s = 0.5311; last halving ratio 0.502  P decays
+   psi1  K_X=5  h=1 (form root order 5, h=1) a,m=(4,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.4846 ; s=2^-9: 0.297 ; s=2^-10: 0.17  | PASS  err/s at last s = 174.1; last halving ratio 0.572  P grows
+   chi0  K_X=5  h=1 (form root order 5, h=1) a,m=(1,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.8952 ; s=2^-9: 0.5121 ; s=2^-10: 0.278  | PASS  err/s at last s = 284.7; last halving ratio 0.543  P grows
+   chi1  K_X=5  h=1 (form root order 5, h=1) a,m=(2,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.001279 ; s=2^-9: 0.0006449 ; s=2^-10: 0.0003238  | PASS  err/s at last s = 0.3316; last halving ratio 0.502  P decays
+   G0    K_X=5  h=1 (form root order 5, h=1) a,m=(1,7) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 0.6692 ; s=2^-9: 0.3948 ; s=2^-10: 0.2193  | PASS  err/s at last s = 224.6; last halving ratio 0.556  P grows
+   G1    K_X=5  h=1 (form root order 5, h=1) a,m=(2,7) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.3014 ; s=2^-9: 0.1775 ; s=2^-10: 0.09854  | PASS  err/s at last s = 100.9; last halving ratio 0.555  P grows
+   G2    K_X=5  h=1 (form root order 5, h=1) a,m=(3,7) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.5247 ; s=2^-9: 0.3104 ; s=2^-10: 0.1727  | PASS  err/s at last s = 176.9; last halving ratio 0.556  P grows
+   psi   K_X=7  h=1 (form root order 7, h=1) a,m=(1,4) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 0.3069 ; s=2^-9: 0.1835 ; s=2^-10: 0.1029  | PASS  err/s at last s = 105.4; last halving ratio 0.561  
+   f0    K_X=7  h=1 (form root order 7, h=1) a,m=(2,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.465 ; s=2^-9: 0.9676 ; s=2^-10: 0.5914  | PASS  err/s at last s = 605.6; last halving ratio 0.611  P grows
+   f1    K_X=7  h=1 (form root order 7, h=1) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.8939 ; s=2^-9: 0.592 ; s=2^-10: 0.3624  | PASS  err/s at last s = 371.1; last halving ratio 0.612  P grows
+   F0    K_X=7  h=1 (form root order 7, h=1) a,m=(1,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.4825 ; s=2^-9: 0.295 ; s=2^-10: 0.1685  | PASS  err/s at last s = 172.6; last halving ratio 0.571  P grows
+   F1    K_X=7  h=1 (form root order 7, h=1) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.2964 ; s=2^-9: 0.1813 ; s=2^-10: 0.1036  | PASS  err/s at last s = 106.1; last halving ratio 0.571  P grows
+   phi0  K_X=7  h=1 (form root order 14, h=9) a,m=(1,5) POLE   U has 3 terms  | s=2^-8: 0.8887 ; s=2^-9: 0.6365 ; s=2^-10: 0.4209  | PASS  err/s at last s = 431.0; last halving ratio 0.661  P grows
+   phi1  K_X=7  h=1 (form root order 14, h=9) a,m=(2,5) POLE   U has 6 terms  | s=2^-8: 1.452 ; s=2^-9: 1.037 ; s=2^-10: 0.685  | PASS  err/s at last s = 701.5; last halving ratio 0.66  P grows
+   psi0  K_X=7  h=1 (form root order 7, h=1) a,m=(2,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.7327 ; s=2^-9: 0.4838 ; s=2^-10: 0.2957  | PASS  err/s at last s = 302.8; last halving ratio 0.611  P grows
+   psi1  K_X=7  h=1 (form root order 7, h=1) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.447 ; s=2^-9: 0.296 ; s=2^-10: 0.1812  | PASS  err/s at last s = 185.6; last halving ratio 0.612  P grows
+   chi0  K_X=7  h=1 (form root order 7, h=1) a,m=(1,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.448 ; s=2^-9: 0.885 ; s=2^-10: 0.5056  | PASS  err/s at last s = 517.8; last halving ratio 0.571  P grows
+   chi1  K_X=7  h=1 (form root order 7, h=1) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.8892 ; s=2^-9: 0.5438 ; s=2^-10: 0.3108  | PASS  err/s at last s = 318.3; last halving ratio 0.571  P grows
+   G0    K_X=7  h=1 (form root order 7, h=1) a,m=(1,7) GROW     |   | RESISTS  |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.0054969; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0.0028737  P grows
+   G1    K_X=7  h=1 (form root order 7, h=1) a,m=(2,7) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.02446 ; s=2^-9: 0.0125 ; s=2^-10: 0.006319  | PASS  err/s at last s = 6.471; last halving ratio 0.506  P decays
+   G2    K_X=7  h=1 (form root order 7, h=1) a,m=(3,7) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.001819 ; s=2^-9: 0.0009142 ; s=2^-10: 0.0004583  | PASS  err/s at last s = 0.4693; last halving ratio 0.501  P decays
+   psi   K_X=5  h=2 (form root order 5, h=2) a,m=(1,4) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.1579 ; s=2^-9: 0.08868  | PASS  err/s at last s = 45.4; last halving ratio 0.562  
+   f0    K_X=5  h=2 (form root order 5, h=2) a,m=(2,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.9737 ; s=2^-9: 0.5963  | PASS  err/s at last s = 305.3; last halving ratio 0.612  P decays
+   f1    K_X=5  h=2 (form root order 5, h=2) a,m=(4,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.004226 ; s=2^-9: 0.002131  | PASS  err/s at last s = 1.091; last halving ratio 0.504  P decays
+   F0    K_X=5  h=2 (form root order 5, h=2) a,m=(1,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.001034 ; s=2^-9: 0.0005189  | PASS  err/s at last s = 0.2657; last halving ratio 0.502  P decays
+   F1    K_X=5  h=2 (form root order 5, h=2) a,m=(2,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.2927 ; s=2^-9: 0.1677  | PASS  err/s at last s = 85.86; last halving ratio 0.573  P grows
+   phi0  K_X=5  h=2 (form root order 10, h=9) a,m=(1,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 1.04 ; s=2^-9: 0.6884  | PASS  err/s at last s = 352.5; last halving ratio 0.662  P grows
+   phi1  K_X=5  h=2 (form root order 10, h=9) a,m=(2,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 0.008664 ; s=2^-9: 0.004389  | PASS  err/s at last s = 2.247; last halving ratio 0.507  P decays
+   psi0  K_X=5  h=2 (form root order 5, h=2) a,m=(2,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.4868 ; s=2^-9: 0.2982  | PASS  err/s at last s = 152.7; last halving ratio 0.612  P grows
+   psi1  K_X=5  h=2 (form root order 5, h=2) a,m=(4,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.002113 ; s=2^-9: 0.001065  | PASS  err/s at last s = 0.5455; last halving ratio 0.504  P decays
+   chi0  K_X=5  h=2 (form root order 5, h=2) a,m=(1,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.003101 ; s=2^-9: 0.001557  | PASS  err/s at last s = 0.797; last halving ratio 0.502  P decays
+   chi1  K_X=5  h=2 (form root order 5, h=2) a,m=(2,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.8781 ; s=2^-9: 0.5031  | PASS  err/s at last s = 257.6; last halving ratio 0.573  P grows
+   G0    K_X=5  h=2 (form root order 5, h=2) a,m=(1,7) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 0.6658 ; s=2^-9: 0.3931  | PASS  err/s at last s = 201.2; last halving ratio 0.59  P grows
+   G1    K_X=5  h=2 (form root order 5, h=2) a,m=(2,7) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.2947 ; s=2^-9: 0.1742  | PASS  err/s at last s = 89.17; last halving ratio 0.591  P grows
+   G2    K_X=5  h=2 (form root order 5, h=2) a,m=(3,7) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.5325 ; s=2^-9: 0.3144  | PASS  err/s at last s = 161.0; last halving ratio 0.59  P grows
+   psi   K_X=7  h=2 (form root order 7, h=2) a,m=(1,4) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 0.3112 ; s=2^-9: 0.1857  | PASS  err/s at last s = 95.06; last halving ratio 0.597  
+   f0    K_X=7  h=2 (form root order 7, h=2) a,m=(2,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.463 ; s=2^-9: 0.9665  | PASS  err/s at last s = 494.8; last halving ratio 0.661  P grows
+   f1    K_X=7  h=2 (form root order 7, h=2) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.9012 ; s=2^-9: 0.5956  | PASS  err/s at last s = 305.0; last halving ratio 0.661  P grows
+   F0    K_X=7  h=2 (form root order 7, h=2) a,m=(1,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.4841 ; s=2^-9: 0.2958  | PASS  err/s at last s = 151.5; last halving ratio 0.611  P grows
+   F1    K_X=7  h=2 (form root order 7, h=2) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.2942 ; s=2^-9: 0.1802  | PASS  err/s at last s = 92.24; last halving ratio 0.612  P grows
+   phi0  K_X=7  h=2 (form root order 14, h=11) a,m=(1,5) POLE   U has 3 terms  | s=2^-8: 0.8986 ; s=2^-9: 0.6414  | PASS  err/s at last s = 328.4; last halving ratio 0.714  P grows
+   phi1  K_X=7  h=2 (form root order 14, h=11) a,m=(2,5) POLE   U has 6 terms  | s=2^-8: 1.444 ; s=2^-9: 1.033  | PASS  err/s at last s = 528.8; last halving ratio 0.715  P grows
+   psi0  K_X=7  h=2 (form root order 7, h=2) a,m=(2,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.7315 ; s=2^-9: 0.4832  | PASS  err/s at last s = 247.4; last halving ratio 0.661  P grows
+   psi1  K_X=7  h=2 (form root order 7, h=2) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.4506 ; s=2^-9: 0.2978  | PASS  err/s at last s = 152.5; last halving ratio 0.661  P grows
+   chi0  K_X=7  h=2 (form root order 7, h=2) a,m=(1,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.452 ; s=2^-9: 0.8874  | PASS  err/s at last s = 454.4; last halving ratio 0.611  P grows
+   chi1  K_X=7  h=2 (form root order 7, h=2) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.8825 ; s=2^-9: 0.5405  | PASS  err/s at last s = 276.7; last halving ratio 0.612  P grows
+   G0    K_X=7  h=2 (form root order 7, h=2) a,m=(1,7) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.02432 ; s=2^-9: 0.01242  | PASS  err/s at last s = 6.361; last halving ratio 0.511  P decays
+   G1    K_X=7  h=2 (form root order 7, h=2) a,m=(2,7) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.00219 ; s=2^-9: 0.001099  | PASS  err/s at last s = 0.5628; last halving ratio 0.502  P decays
+   G2    K_X=7  h=2 (form root order 7, h=2) a,m=(3,7) GROW     |   | RESISTS  |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.0063299; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0.0028737  P grows
+   psi   K_X=7  h=3 (form root order 7, h=3) a,m=(1,4) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 0.3072 ; s=2^-9: 0.1836  | PASS  err/s at last s = 94.01; last halving ratio 0.598  
+   f0    K_X=7  h=3 (form root order 7, h=3) a,m=(2,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.459 ; s=2^-9: 0.9645  | PASS  err/s at last s = 493.8; last halving ratio 0.661  P grows
+   f1    K_X=7  h=3 (form root order 7, h=3) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.9094 ; s=2^-9: 0.5998  | PASS  err/s at last s = 307.1; last halving ratio 0.66  P grows
+   F0    K_X=7  h=3 (form root order 7, h=3) a,m=(1,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.4835 ; s=2^-9: 0.2955  | PASS  err/s at last s = 151.3; last halving ratio 0.611  P grows
+   F1    K_X=7  h=3 (form root order 7, h=3) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.295 ; s=2^-9: 0.1806  | PASS  err/s at last s = 92.45; last halving ratio 0.612  P grows
+   phi0  K_X=7  h=3 (form root order 14, h=13) a,m=(1,5) POLE   U has 3 terms  | s=2^-8: 0.8812 ; s=2^-9: 0.6325  | PASS  err/s at last s = 323.8; last halving ratio 0.718  P grows
+   phi1  K_X=7  h=3 (form root order 14, h=13) a,m=(2,5) POLE   U has 6 terms  | s=2^-8: 1.463 ; s=2^-9: 1.043  | PASS  err/s at last s = 533.8; last halving ratio 0.713  P grows
+   psi0  K_X=7  h=3 (form root order 7, h=3) a,m=(2,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.7296 ; s=2^-9: 0.4822  | PASS  err/s at last s = 246.9; last halving ratio 0.661  P grows
+   psi1  K_X=7  h=3 (form root order 7, h=3) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.4547 ; s=2^-9: 0.2999  | PASS  err/s at last s = 153.5; last halving ratio 0.66  P grows
+   chi0  K_X=7  h=3 (form root order 7, h=3) a,m=(1,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.451 ; s=2^-9: 0.8865  | PASS  err/s at last s = 453.9; last halving ratio 0.611  P grows
+   chi1  K_X=7  h=3 (form root order 7, h=3) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.8849 ; s=2^-9: 0.5417  | PASS  err/s at last s = 277.4; last halving ratio 0.612  P grows
+   G0    K_X=7  h=3 (form root order 7, h=3) a,m=(1,7) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.002362 ; s=2^-9: 0.001185  | PASS  err/s at last s = 0.6069; last halving ratio 0.502  P decays
+   G1    K_X=7  h=3 (form root order 7, h=3) a,m=(2,7) GROW     |   | RESISTS  |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.006332; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0.0028737  P grows
+   G2    K_X=7  h=3 (form root order 7, h=3) a,m=(3,7) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.02232 ; s=2^-9: 0.01142  | PASS  err/s at last s = 5.847; last halving ratio 0.512  P decays
+   psi   K_X=3  h=1 (form root order 3, h=1) a,m=(1,4) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.05146 ; s=2^-9: 0.02712  | PASS  err/s at last s = 13.88; last halving ratio 0.527  
+   f0    K_X=3  h=1 (form root order 3, h=1) a,m=(2,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.3046 ; s=2^-9: 0.1696  | PASS  err/s at last s = 86.82; last halving ratio 0.557  P grows
+   f1    K_X=3  h=1 (form root order 3, h=1) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.186 ; s=2^-9: 0.1036  | PASS  err/s at last s = 53.06; last halving ratio 0.557  P grows
+   F0    K_X=3  h=1 (form root order 3, h=1) a,m=(1,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.08486 ; s=2^-9: 0.04518  | PASS  err/s at last s = 23.13; last halving ratio 0.532  P grows
+   F1    K_X=3  h=1 (form root order 3, h=1) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.05004 ; s=2^-9: 0.0267  | PASS  err/s at last s = 13.67; last halving ratio 0.534  P grows
+   phi0  K_X=3  h=1 (form root order 6, h=5) a,m=(1,5) POLE   U has 1 terms  | s=2^-8: 0.2239 ; s=2^-9: 0.1326  | PASS  err/s at last s = 67.89; last halving ratio 0.592  P grows
+   phi1  K_X=3  h=1 (form root order 6, h=5) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 0.367 ; s=2^-9: 0.217  | PASS  err/s at last s = 111.1; last halving ratio 0.591  P grows
+   psi0  K_X=3  h=1 (form root order 3, h=1) a,m=(2,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.1523 ; s=2^-9: 0.08478  | PASS  err/s at last s = 43.41; last halving ratio 0.557  P grows
+   psi1  K_X=3  h=1 (form root order 3, h=1) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.09301 ; s=2^-9: 0.05182  | PASS  err/s at last s = 26.53; last halving ratio 0.557  P grows
+   chi0  K_X=3  h=1 (form root order 3, h=1) a,m=(1,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.2546 ; s=2^-9: 0.1356  | PASS  err/s at last s = 69.4; last halving ratio 0.532  P grows
+   chi1  K_X=3  h=1 (form root order 3, h=1) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.1501 ; s=2^-9: 0.08009  | PASS  err/s at last s = 41.0; last halving ratio 0.534  P grows
+   G0    K_X=3  h=1 (form root order 3, h=1) a,m=(1,7) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.1854 ; s=2^-9: 0.1007  | PASS  err/s at last s = 51.55; last halving ratio 0.543  P grows
+   G1    K_X=3  h=1 (form root order 3, h=1) a,m=(2,7) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.2349 ; s=2^-9: 0.1275  | PASS  err/s at last s = 65.26; last halving ratio 0.543  P grows
+   G2    K_X=3  h=1 (form root order 3, h=1) a,m=(3,7) W1       |   | BLOCKED  w = 1: the stopping sum gives only the constant term of R - companion (= 0 here); the finite part of g needs the first-order term  P grows
+   psi   K_X=4  h=1 (form root order 4, h=1) a,m=(1,4) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.01998 ; s=2^-9: 0.01024  | PASS  err/s at last s = 5.244; last halving ratio 0.513  
+   f0    K_X=4  h=1 (form root order 4, h=1) a,m=(2,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.1244 ; s=2^-9: 0.06587  | PASS  err/s at last s = 33.72; last halving ratio 0.529  P grows
+   f1    K_X=4  h=1 (form root order 4, h=1) a,m=(4,10) W1       |   | BLOCKED  w = 1: the stopping sum gives only the constant term of R - companion (= 0 here); the finite part of g needs the first-order term  P grows
+   F0    K_X=4  h=1 (form root order 4, h=1) a,m=(1,5) POLE   U has 1 terms  | s=2^-8: 0.09809 ; s=2^-9: 0.05416  | PASS  err/s at last s = 27.73; last halving ratio 0.552  P grows
+   F1    K_X=4  h=1 (form root order 4, h=1) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 0.1551 ; s=2^-9: 0.08576  | PASS  err/s at last s = 43.91; last halving ratio 0.553  P grows
+   phi0  K_X=4  h=1 (form root order 4, h=3) a,m=(1,5) POLE   U has 1 terms  | s=2^-8: 0.09809 ; s=2^-9: 0.05416  | PASS  err/s at last s = 27.73; last halving ratio 0.552  P grows
+   phi1  K_X=4  h=1 (form root order 4, h=3) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 0.1632 ; s=2^-9: 0.08995  | PASS  err/s at last s = 46.05; last halving ratio 0.551  P grows
+   psi0  K_X=4  h=1 (form root order 4, h=1) a,m=(2,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.0622 ; s=2^-9: 0.03293  | PASS  err/s at last s = 16.86; last halving ratio 0.529  P grows
+   psi1  K_X=4  h=1 (form root order 4, h=1) a,m=(4,10) W1       |   | BLOCKED  w = 1: the stopping sum gives only the constant term of R - companion (= 0 here); the finite part of g needs the first-order term  P grows
+   chi0  K_X=4  h=1 (form root order 4, h=1) a,m=(1,5) POLE   U has 1 terms  | s=2^-8: 0.2943 ; s=2^-9: 0.1625  | PASS  err/s at last s = 83.19; last halving ratio 0.552  P grows
+   chi1  K_X=4  h=1 (form root order 4, h=1) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 0.4654 ; s=2^-9: 0.2573  | PASS  err/s at last s = 131.7; last halving ratio 0.553  P grows
+   G0    K_X=4  h=1 (form root order 4, h=1) a,m=(1,7) POLE   U has 1 terms  | s=2^-8: 0.343 ; s=2^-9: 0.1943  | PASS  err/s at last s = 99.51; last halving ratio 0.567  P grows
+   G1    K_X=4  h=1 (form root order 4, h=1) a,m=(2,7) POLE   U has 2 terms  | s=2^-8: 0.4302 ; s=2^-9: 0.2436  | PASS  err/s at last s = 124.7; last halving ratio 0.566  P grows
+   G2    K_X=4  h=1 (form root order 4, h=1) a,m=(3,7) POLE   U has 1 terms  | s=2^-8: 0.1885 ; s=2^-9: 0.1069  | PASS  err/s at last s = 54.73; last halving ratio 0.567  P grows
+   psi   K_X=6  h=1 (form root order 6, h=1) a,m=(1,4) SETTLE g(w;eta) = block of 3 term(s) times N/(N-1)  | s=2^-8: 0.001295 ; s=2^-9: 0.0006491  | PASS  err/s at last s = 0.3324; last halving ratio 0.501  
+   f0    K_X=6  h=1 (form root order 6, h=1) a,m=(2,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.3046 ; s=2^-9: 0.1696  | PASS  err/s at last s = 86.82; last halving ratio 0.557  P grows
+   f1    K_X=6  h=1 (form root order 6, h=1) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.186 ; s=2^-9: 0.1036  | PASS  err/s at last s = 53.06; last halving ratio 0.557  P grows
+   F0    K_X=6  h=1 (form root order 6, h=1) a,m=(1,5) POLE   U has 1 terms  | s=2^-8: 0.2239 ; s=2^-9: 0.1326  | PASS  err/s at last s = 67.89; last halving ratio 0.592  P grows
+   F1    K_X=6  h=1 (form root order 6, h=1) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 0.3582 ; s=2^-9: 0.2123  | PASS  err/s at last s = 108.7; last halving ratio 0.593  P grows
+   phi0  K_X=6  h=1 (form root order 3, h=2) a,m=(1,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.08486 ; s=2^-9: 0.04518  | PASS  err/s at last s = 23.13; last halving ratio 0.532  P grows
+   phi1  K_X=6  h=1 (form root order 3, h=2) a,m=(2,5) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.05369 ; s=2^-9: 0.02857  | PASS  err/s at last s = 14.63; last halving ratio 0.532  P grows
+   psi0  K_X=6  h=1 (form root order 6, h=1) a,m=(2,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.1523 ; s=2^-9: 0.08478  | PASS  err/s at last s = 43.41; last halving ratio 0.557  P grows
+   psi1  K_X=6  h=1 (form root order 6, h=1) a,m=(4,10) POLE   U has 1 terms; terms = min(c,p-c) = 1: True  | s=2^-8: 0.09301 ; s=2^-9: 0.05182  | PASS  err/s at last s = 26.53; last halving ratio 0.557  P grows
+   chi0  K_X=6  h=1 (form root order 6, h=1) a,m=(1,5) POLE   U has 1 terms  | s=2^-8: 0.6717 ; s=2^-9: 0.3978  | PASS  err/s at last s = 203.7; last halving ratio 0.592  P grows
+   chi1  K_X=6  h=1 (form root order 6, h=1) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 1.075 ; s=2^-9: 0.637  | PASS  err/s at last s = 326.1; last halving ratio 0.593  P grows
+   G0    K_X=6  h=1 (form root order 6, h=1) a,m=(1,7) POLE   U has 1 terms  | s=2^-8: 0.4104 ; s=2^-9: 0.2521  | PASS  err/s at last s = 129.1; last halving ratio 0.614  P grows
+   G1    K_X=6  h=1 (form root order 6, h=1) a,m=(2,7) POLE   U has 2 terms  | s=2^-8: 0.7564 ; s=2^-9: 0.4631  | PASS  err/s at last s = 237.1; last halving ratio 0.612  P grows
+   G2    K_X=6  h=1 (form root order 6, h=1) a,m=(3,7) POLE   U has 3 terms  | s=2^-8: 0.9275 ; s=2^-9: 0.5692  | PASS  err/s at last s = 291.4; last halving ratio 0.614  P grows
+   psi   K_X=8  h=1 (form root order 8, h=1) a,m=(1,4) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 0.09939 ; s=2^-9: 0.05399  | PASS  err/s at last s = 27.64; last halving ratio 0.543  
+   f0    K_X=8  h=1 (form root order 8, h=1) a,m=(2,10) POLE   U has 1 terms  | s=2^-8: 0.3347 ; s=2^-9: 0.196  | PASS  err/s at last s = 100.4; last halving ratio 0.586  P grows
+   f1    K_X=8  h=1 (form root order 8, h=1) a,m=(4,10) POLE   U has 2 terms  | s=2^-8: 0.5435 ; s=2^-9: 0.3181  | PASS  err/s at last s = 162.9; last halving ratio 0.585  P grows
+   F0    K_X=8  h=1 (form root order 8, h=1) a,m=(1,5) POLE   U has 3 terms  | s=2^-8: 0.6128 ; s=2^-9: 0.3855  | PASS  err/s at last s = 197.4; last halving ratio 0.629  P grows
+   F1    K_X=8  h=1 (form root order 8, h=1) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 0.375 ; s=2^-9: 0.2362  | PASS  err/s at last s = 121.0; last halving ratio 0.63  P grows
+   phi0  K_X=8  h=1 (form root order 8, h=5) a,m=(1,5) POLE   U has 3 terms  | s=2^-8: 0.6113 ; s=2^-9: 0.3848  | PASS  err/s at last s = 197.0; last halving ratio 0.629  P grows
+   phi1  K_X=8  h=1 (form root order 8, h=5) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 0.3801 ; s=2^-9: 0.2391  | PASS  err/s at last s = 122.4; last halving ratio 0.629  P grows
+   psi0  K_X=8  h=1 (form root order 8, h=1) a,m=(2,10) POLE   U has 1 terms  | s=2^-8: 0.1673 ; s=2^-9: 0.09801  | PASS  err/s at last s = 50.18; last halving ratio 0.586  P grows
+   psi1  K_X=8  h=1 (form root order 8, h=1) a,m=(4,10) POLE   U has 2 terms  | s=2^-8: 0.2717 ; s=2^-9: 0.159  | PASS  err/s at last s = 81.43; last halving ratio 0.585  P grows
+   chi0  K_X=8  h=1 (form root order 8, h=1) a,m=(1,5) POLE   U has 3 terms  | s=2^-8: 1.838 ; s=2^-9: 1.157  | PASS  err/s at last s = 592.2; last halving ratio 0.629  P grows
+   chi1  K_X=8  h=1 (form root order 8, h=1) a,m=(2,5) POLE   U has 2 terms  | s=2^-8: 1.125 ; s=2^-9: 0.7087  | PASS  err/s at last s = 362.9; last halving ratio 0.63  P grows
+   G0    K_X=8  h=1 (form root order 8, h=1) a,m=(1,7) POLE   U has 1 terms  | s=2^-8: 0.6669 ; s=2^-9: 0.4377  | PASS  err/s at last s = 224.1; last halving ratio 0.656  P grows
+   G1    K_X=8  h=1 (form root order 8, h=1) a,m=(2,7) POLE   U has 2 terms  | s=2^-8: 1.245 ; s=2^-9: 0.811  | PASS  err/s at last s = 415.2; last halving ratio 0.652  P grows
+   G2    K_X=8  h=1 (form root order 8, h=1) a,m=(3,7) POLE   U has 3 terms  | s=2^-8: 1.512 ; s=2^-9: 0.9902  | PASS  err/s at last s = 507.0; last halving ratio 0.655  P grows
+   psi   K_X=9  h=1 (form root order 9, h=1) a,m=(1,4) POLE   U has 2 terms  | s=2^-8: 0.4865 ; s=2^-9: 0.3065  | PASS  err/s at last s = 157.0; last halving ratio 0.63  
+   f0    K_X=9  h=1 (form root order 9, h=1) a,m=(2,10) POLE   U has 2 terms  | s=2^-8: 1.317 ; s=2^-9: 0.9214  | PASS  err/s at last s = 471.8; last halving ratio 0.7  P grows
+   f1    K_X=9  h=1 (form root order 9, h=1) a,m=(4,10) POLE   U has 4 terms  | s=2^-8: 2.122 ; s=2^-9: 1.486  | PASS  err/s at last s = 761.1; last halving ratio 0.701  P grows
+   F0    K_X=9  h=1 (form root order 9, h=1) a,m=(1,5) POLE   U has 2 terms  | s=2^-8: 0.4567 ; s=2^-9: 0.2958  | PASS  err/s at last s = 151.4; last halving ratio 0.648  P grows
+   F1    K_X=9  h=1 (form root order 9, h=1) a,m=(2,5) POLE   U has 4 terms  | s=2^-8: 0.7428 ; s=2^-9: 0.4803  | PASS  err/s at last s = 245.9; last halving ratio 0.647  P grows
+   phi0  K_X=9  h=1 (form root order 18, h=11) a,m=(1,5) POLE   U has 7 terms  | s=2^-8: 2.006 ; s=2^-9: 1.501  | PASS  err/s at last s = 768.6; last halving ratio 0.748  P grows
+   phi1  K_X=9  h=1 (form root order 18, h=11) a,m=(2,5) POLE   U has 4 terms  | s=2^-8: 1.261 ; s=2^-9: 0.9393  | PASS  err/s at last s = 480.9; last halving ratio 0.745  P grows
+   psi0  K_X=9  h=1 (form root order 9, h=1) a,m=(2,10) POLE   U has 2 terms  | s=2^-8: 0.6583 ; s=2^-9: 0.4607  | PASS  err/s at last s = 235.9; last halving ratio 0.7  P grows
+   psi1  K_X=9  h=1 (form root order 9, h=1) a,m=(4,10) POLE   U has 4 terms  | s=2^-8: 1.061 ; s=2^-9: 0.7432  | PASS  err/s at last s = 380.5; last halving ratio 0.701  P grows
+   chi0  K_X=9  h=1 (form root order 9, h=1) a,m=(1,5) POLE   U has 2 terms  | s=2^-8: 1.37 ; s=2^-9: 0.8874  | PASS  err/s at last s = 454.3; last halving ratio 0.648  P grows
+   chi1  K_X=9  h=1 (form root order 9, h=1) a,m=(2,5) POLE   U has 4 terms  | s=2^-8: 2.229 ; s=2^-9: 1.441  | PASS  err/s at last s = 737.7; last halving ratio 0.647  P grows
+   G0    K_X=9  h=1 (form root order 9, h=1) a,m=(1,7) POLE   U has 4 terms  | s=2^-8: 1.848 ; s=2^-9: 1.24  | PASS  err/s at last s = 634.8; last halving ratio 0.671  P grows
+   G1    K_X=9  h=1 (form root order 9, h=1) a,m=(2,7) POLE   U has 1 terms  | s=2^-8: 0.8434 ; s=2^-9: 0.5626  | PASS  err/s at last s = 288.0; last halving ratio 0.667  P grows
+   G2    K_X=9  h=1 (form root order 9, h=1) a,m=(3,7) POLE   U has 3 terms  | s=2^-8: 1.438 ; s=2^-9: 0.9712  | PASS  err/s at last s = 497.3; last halving ratio 0.675  P grows
+   psi   K_X=10 h=1 (form root order 10, h=1) a,m=(1,4) SETTLE g(w;eta) = block of 5 term(s) times N/(N-1)  | s=2^-8: 0.004788 ; s=2^-9: 0.002416  | PASS  err/s at last s = 1.237; last halving ratio 0.505  
+   f0    K_X=10 h=1 (form root order 10, h=1) a,m=(2,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.9737 ; s=2^-9: 0.5963  | PASS  err/s at last s = 305.3; last halving ratio 0.612  P grows
+   f1    K_X=10 h=1 (form root order 10, h=1) a,m=(4,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.004226 ; s=2^-9: 0.002131  | PASS  err/s at last s = 1.091; last halving ratio 0.504  P decays
+   F0    K_X=10 h=1 (form root order 10, h=1) a,m=(1,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 1.04 ; s=2^-9: 0.6884  | PASS  err/s at last s = 352.5; last halving ratio 0.662  P decays
+   F1    K_X=10 h=1 (form root order 10, h=1) a,m=(2,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 0.005721 ; s=2^-9: 0.002913  | PASS  err/s at last s = 1.491; last halving ratio 0.509  P decays
+   phi0  K_X=10 h=1 (form root order 5, h=3) a,m=(1,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.001034 ; s=2^-9: 0.0005189  | PASS  err/s at last s = 0.2657; last halving ratio 0.502  P decays
+   phi1  K_X=10 h=1 (form root order 5, h=3) a,m=(2,5) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.3018 ; s=2^-9: 0.1725  | PASS  err/s at last s = 88.3; last halving ratio 0.572  P decays
+   psi0  K_X=10 h=1 (form root order 10, h=1) a,m=(2,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.4868 ; s=2^-9: 0.2982  | PASS  err/s at last s = 152.7; last halving ratio 0.612  P decays
+   psi1  K_X=10 h=1 (form root order 10, h=1) a,m=(4,10) SETTLE g(w;eta) = block of 1 term(s) times N/(N-1)  | s=2^-8: 0.002113 ; s=2^-9: 0.001065  | PASS  err/s at last s = 0.5455; last halving ratio 0.504  P decays
+   chi0  K_X=10 h=1 (form root order 10, h=1) a,m=(1,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 3.12 ; s=2^-9: 2.065  | PASS  err/s at last s = 1057.0; last halving ratio 0.662  P grows
+   chi1  K_X=10 h=1 (form root order 10, h=1) a,m=(2,5) SETTLE g(w;eta) = block of 2 term(s) times N/(N-1)  | s=2^-8: 0.01716 ; s=2^-9: 0.008739  | PASS  err/s at last s = 4.474; last halving ratio 0.509  P decays
+   G0    K_X=10 h=1 (form root order 10, h=1) a,m=(1,7) POLE   U has 3 terms  | s=2^-8: 1.711 ; s=2^-9: 1.18  | PASS  err/s at last s = 604.1; last halving ratio 0.69  P grows
+   G1    K_X=10 h=1 (form root order 10, h=1) a,m=(2,7) POLE   U has 4 terms  | s=2^-8: 2.153 ; s=2^-9: 1.481  | PASS  err/s at last s = 758.5; last halving ratio 0.688  P grows
+   G2    K_X=10 h=1 (form root order 10, h=1) a,m=(3,7) POLE   U has 1 terms  | s=2^-8: 0.9686 ; s=2^-9: 0.6645  | PASS  err/s at last s = 340.2; last halving ratio 0.686  P grows
+   psi   K_X=11 h=1 (form root order 11, h=1) a,m=(1,4) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.6701 ; s=2^-9: 0.4431  | PASS  err/s at last s = 226.9; last halving ratio 0.661  
+   f0    K_X=11 h=1 (form root order 11, h=1) a,m=(2,10) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 1.737 ; s=2^-9: 1.268  | PASS  err/s at last s = 649.1; last halving ratio 0.73  P grows
+   f1    K_X=11 h=1 (form root order 11, h=1) a,m=(4,10) POLE   U has 4 terms; terms = min(c,p-c) = 4: True  | s=2^-8: 2.783 ; s=2^-9: 2.037  | PASS  err/s at last s = 1043.0; last halving ratio 0.732  P grows
+   F0    K_X=11 h=1 (form root order 11, h=1) a,m=(1,5) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 0.6291 ; s=2^-9: 0.4264  | PASS  err/s at last s = 218.3; last halving ratio 0.678  P grows
+   F1    K_X=11 h=1 (form root order 11, h=1) a,m=(2,5) POLE   U has 4 terms; terms = min(c,p-c) = 4: True  | s=2^-8: 1.021 ; s=2^-9: 0.6912  | PASS  err/s at last s = 353.9; last halving ratio 0.677  P grows
+   phi0  K_X=11 h=1 (form root order 22, h=13) a,m=(1,5) POLE   U has 9 terms  | s=2^-8: 2.629 ; s=2^-9: 1.971  | PASS  err/s at last s = 1009.0; last halving ratio 0.75  P grows
+   phi1  K_X=11 h=1 (form root order 22, h=13) a,m=(2,5) POLE   U has 4 terms  | s=2^-8: 1.666 ; s=2^-9: 1.239  | PASS  err/s at last s = 634.5; last halving ratio 0.744  P grows
+   psi0  K_X=11 h=1 (form root order 11, h=1) a,m=(2,10) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 0.8684 ; s=2^-9: 0.6338  | PASS  err/s at last s = 324.5; last halving ratio 0.73  P grows
+   psi1  K_X=11 h=1 (form root order 11, h=1) a,m=(4,10) POLE   U has 4 terms; terms = min(c,p-c) = 4: True  | s=2^-8: 1.392 ; s=2^-9: 1.018  | PASS  err/s at last s = 521.5; last halving ratio 0.732  P grows
+   chi0  K_X=11 h=1 (form root order 11, h=1) a,m=(1,5) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 1.887 ; s=2^-9: 1.279  | PASS  err/s at last s = 654.9; last halving ratio 0.678  P grows
+   chi1  K_X=11 h=1 (form root order 11, h=1) a,m=(2,5) POLE   U has 4 terms; terms = min(c,p-c) = 4: True  | s=2^-8: 3.063 ; s=2^-9: 2.074  | PASS  err/s at last s = 1062.0; last halving ratio 0.677  P grows
+   G0    K_X=11 h=1 (form root order 11, h=1) a,m=(1,7) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.97 ; s=2^-9: 1.387  | PASS  err/s at last s = 709.9; last halving ratio 0.704  P grows
+   G1    K_X=11 h=1 (form root order 11, h=1) a,m=(2,7) POLE   U has 5 terms; terms = min(c,p-c) = 5: True  | s=2^-8: 2.464 ; s=2^-9: 1.733  | PASS  err/s at last s = 887.5; last halving ratio 0.704  P grows
+   G2    K_X=11 h=1 (form root order 11, h=1) a,m=(3,7) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 1.102 ; s=2^-9: 0.774  | PASS  err/s at last s = 396.3; last halving ratio 0.702  P grows
+   psi   K_X=13 h=1 (form root order 13, h=1) a,m=(1,4) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.8724 ; s=2^-9: 0.5984  | PASS  err/s at last s = 306.4; last halving ratio 0.686  
+   f0    K_X=13 h=1 (form root order 13, h=1) a,m=(2,10) POLE   U has 5 terms; terms = min(c,p-c) = 5: True  | s=2^-8: 3.432 ; s=2^-9: 2.612  | FAIL  err/s at last s = 1337.0; last halving ratio 0.761  P grows
+   f1    K_X=13 h=1 (form root order 13, h=1) a,m=(4,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 2.083 ; s=2^-9: 1.594  | FAIL  err/s at last s = 816.1; last halving ratio 0.765  P grows
+   F0    K_X=13 h=1 (form root order 13, h=1) a,m=(1,5) POLE   U has 5 terms; terms = min(c,p-c) = 5: True  | s=2^-8: 1.308 ; s=2^-9: 0.9191  | PASS  err/s at last s = 470.6; last halving ratio 0.703  P grows
+   F1    K_X=13 h=1 (form root order 13, h=1) a,m=(2,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 0.8047 ; s=2^-9: 0.566  | PASS  err/s at last s = 289.8; last halving ratio 0.703  P grows
+   phi0  K_X=13 h=1 (form root order 26, h=15) a,m=(1,5) POLE   U has 5 terms  | s=2^-8: 1.707 ; s=2^-9: 1.48  | FAIL  err/s at last s = 757.7; last halving ratio 0.867  P grows
+   phi1  K_X=13 h=1 (form root order 26, h=15) a,m=(2,5) POLE   U has 10 terms  | s=2^-8: 2.832 ; s=2^-9: 2.427  | FAIL  err/s at last s = 1242.0; last halving ratio 0.857  P grows
+   psi0  K_X=13 h=1 (form root order 13, h=1) a,m=(2,10) POLE   U has 5 terms; terms = min(c,p-c) = 5: True  | s=2^-8: 1.716 ; s=2^-9: 1.306  | FAIL  err/s at last s = 668.6; last halving ratio 0.761  P grows
+   psi1  K_X=13 h=1 (form root order 13, h=1) a,m=(4,10) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 1.042 ; s=2^-9: 0.7969  | FAIL  err/s at last s = 408.0; last halving ratio 0.765  P grows
+   chi0  K_X=13 h=1 (form root order 13, h=1) a,m=(1,5) POLE   U has 5 terms; terms = min(c,p-c) = 5: True  | s=2^-8: 3.923 ; s=2^-9: 2.757  | PASS  err/s at last s = 1412.0; last halving ratio 0.703  P grows
+   chi1  K_X=13 h=1 (form root order 13, h=1) a,m=(2,5) POLE   U has 3 terms; terms = min(c,p-c) = 3: True  | s=2^-8: 2.414 ; s=2^-9: 1.698  | PASS  err/s at last s = 869.4; last halving ratio 0.703  P grows
+   G0    K_X=13 h=1 (form root order 13, h=1) a,m=(1,7) POLE   U has 2 terms; terms = min(c,p-c) = 2: True  | s=2^-8: 1.338 ; s=2^-9: 0.983  | PASS  err/s at last s = 503.3; last halving ratio 0.735  P grows
+   G1    K_X=13 h=1 (form root order 13, h=1) a,m=(2,7) POLE   U has 4 terms; terms = min(c,p-c) = 4: True  | s=2^-8: 2.518 ; s=2^-9: 1.829  | PASS  err/s at last s = 936.3; last halving ratio 0.726  P grows
+   G2    K_X=13 h=1 (form root order 13, h=1) a,m=(3,7) POLE   U has 6 terms; terms = min(c,p-c) = 6: True  | s=2^-8: 3.065 ; s=2^-9: 2.24  | PASS  err/s at last s = 1147.0; last halving ratio 0.731  P grows
+
+3. tally (case, verdict): GROW/RESISTS: 3; POLE/FAIL: 6; POLE/PASS: 130; SETTLE/PASS: 40; W1/BLOCKED: 3
+   completed all rows: True; run time 492 s

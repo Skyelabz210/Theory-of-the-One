@@ -1,0 +1,18 @@
+D8 PREDICTION ADDENDUM 5 -- agent latticeD8, written 2026-12-26 19:57:52 UTC
+Adds to D8_prediction.txt and Addenda 1-4 (sha256 prefixes 940584c6820af78c, 7a2815698d718f07, b70fcd6937cbe84a, 7c5d0ba8410deef3); replaces nothing.  Written BEFORE nodes D8-N9 and D8-N8 were run.
+Known when written: N7 (pooled jitter over stars 1..816 and all n 0..4,000,000, K = 100000, log sha256 53591bb71b890e82): 17 of 102 tests below 1/2040: f and chi at p = 3, 5, 7, 11, 13; phi at p = 5, 7, 11, 13; psi at p = 3, 5, 7; smallest empirical tail 2.0e-5 for (phi, 7) and (phi, 13).
+N7 pooled two windows after N6b and N4 had been seen, so its reaches are one data set and not a replication.
+Arithmetic fact (Claude's, by hand; N9 checks it for all 816 stars by a sieve): 2 S_k = 3 (2k-1)^2 - 1 for S_k = 6k(k-1)+1.  An odd prime q dividing S_k therefore has 3 as a square modulo q, so q = 1 or 11 mod 12 (quadratic reciprocity); q = 3 cannot divide.  Every prime factor of every star number is 1 or 11 mod 12.  The N6/N7 jitter sets (random n = 1 mod 12) do not keep that property.
+Q:f(n) is a signed count over factor pairs (Claude's expansion of Watson's sum, checked in the N9 cell for n <= 30000): for n >= 1, Q:f(n) = 4 * sum over m >= 1, t >= 3m+1 with m t = 2n and m + t odd of (-1)^(m + (t-3m-1)/2); which divisors exist can therefore move the coefficient values.
+
+D8-N9 (prime-factor-matched pooled jitter).
+  claim: the star indices up to 4,000,000 sit in the extreme tail of the law of random n = 1 mod 12 near each star whose prime factors are all 1 or 11 mod 12.
+  test: as N7, with B_i* = {n in B_i : every prime factor of n is 1 or 11 mod 12} (n = 1 allowed; S_i in B_i* asserted for all 816); K = 100000 in 5 blocks of 20000 from numpy default_rng(seed 20261232), j_i = B_i*[u_i], u_i = rng.integers(0, |B_i*|, size = 20000) in order i = 1..816 per block; 102 tests; empirical tail (1 + #{sets with X2 >= stars}) / (K + 1), decided by exact fraction against 1/2040.
+  pass: some (X, p) below 1/2040.  fail: none.  status PENDING.
+  Reading: fail = the N7 excess is accounted for, at K = 100000, by n = 1 mod 12 together with the prime-factor restriction (the star footprint is then the quadratic character of 3; evidence grade MEASURED for the control, HYPOTHESIS_ACTIVE for the mechanism); pass = a star-specific excess beyond class and prime-factor restriction, and node N8 runs.
+
+D8-N8 (window 3 replication; runs only if N9 passes; defined now, before N9 is run).
+  claim: the (X, p) that reach in N9 (the set R9) also show star-specific excess in stars 817..1155 against the prime-factor-matched jitter, window 3 = positions 4,000,001..8,000,000.
+  test: series mod 30030 regenerated to q^8,000,000 by gen17 (same source file); its first 4,000,001 entries are compared with the N = 4,000,000 file (0 must differ), internal checks C1-C8 0 differ; T = 4,000,000 (all n in window 3), s = 339 stars (S_817 = 4,000,033 ... S_1155 = 7,997,221; S_1156 = 8,011,081 is outside);
+  B_i* = {n = 1 mod 12, every prime factor 1 or 11 mod 12, (S_(i-1)+S_i)/2 <= n < (S_i+S_(i+1))/2, 4,000,001 <= n <= 8,000,000}; statistic relative to the all-n counts of window 3; K = 100000 in 5 blocks of 20000, numpy default_rng(seed 20261233), same draw order; all 102 tests are reported.
+  pass: some (X, p) in R9 with empirical tail < 0.05/|R9| (Bonferroni over R9).  fail: none.  Also reported, no pass role: the number of R9 members with tail < 0.05 and the smallest tail among all 102.  status PENDING.

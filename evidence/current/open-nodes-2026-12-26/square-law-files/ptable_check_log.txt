@@ -1,0 +1,21 @@
+own table  M=   5  N=3000000  4.59 s
+own table  M=   7  N=3000000  4.66 s
+own table  M=  13  N=3000000  4.86 s
+own table  M= 455  N=3000000  4.69 s
+M 5 entries 3000001 max value 4
+M 7 entries 3000001 max value 6
+M 13 entries 3000001 max value 12
+M 455 entries 3000001 max value 454
+sister 455 reduced mod 5 against the lane 5 table: 0 entries differ of 3000001
+sister 455 reduced mod 7 against the lane 7 table: 0 entries differ of 3000001
+sister 455 reduced mod 13 against the lane 13 table: 0 entries differ of 3000001
+compile bundle p_mod.c rc 0 
+bundle p_mod.c lane 5: 3000001 entries, 0 differ from own table; 6.02 s
+bundle p_mod.c lane 7: 3000001 entries, 0 differ from own table; 7.31 s
+bundle p_mod.c lane 13: 3000001 entries, 0 differ from own table; 6.04 s
+exact p(n) to 40000 on Python integers: 1.7 s; p(40000) has 218 digits
+own table M=5 against exact p(n), n<=40000: 0 differ
+own table M=7 against exact p(n), n<=40000: 0 differ
+own table M=13 against exact p(n), n<=40000: 0 differ
+own table M=455 against exact p(n), n<=40000: 0 differ
+scaling: own generator 3,000,000 entries took {5: 4.59, 7: 4.66, 13: 4.86, 455: 4.69}

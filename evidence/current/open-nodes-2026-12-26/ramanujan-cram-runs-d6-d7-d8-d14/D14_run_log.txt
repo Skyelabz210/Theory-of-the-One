@@ -1,0 +1,54 @@
+contract file /home/claude/skyelabz210/theory-of-the-one/AGENTS.md  sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+contract controls (mandatory, before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+E_21 = 370371188237525
+setup:
+  primary S6 = (2, 3, 5, 7, 11, 13), M = 30030, unbroken; extension lanes (declared, d = gcd(M, A) = 1) (17, 19); star pair 30031 and its other orientation 30029
+  sister 34: d = gcd(M, A) = 2, guards lane 2, carries the outside lane 17
+  sister 57: d = gcd(M, A) = 3, guards lane 3, carries the outside lane 19
+  sister 115: d = gcd(M, A) = 5, guards lane 5, carries the outside lane 23
+  sister 203: d = gcd(M, A) = 7, guards lane 7, carries the outside lane 29
+  sister 341: d = gcd(M, A) = 11, guards lane 11, carries the outside lane 31
+  sister 481: d = gcd(M, A) = 13, guards lane 13, carries the outside lane 37
+  coverage of the six lanes by the six sisters: [2, 3, 5, 7, 11, 13]
+  starting offset: address 0 of each series (constant term); the n-th product starts at address n with reading 1 (checked on every tray below); source: R18-0297 (146), R18-0298 (147) of paper 18, continued to s = 21
+  declared dependent registers: the outside primes 17, 19 (extension trays), 23, 29, 31, 37 (carried by sisters 115, 203, 341, 481); the lifted trays P_1 = 901830930 with P_1 + 1, P_1 - 1 and, where a coefficient needs it, P_2 = P_1 (P_1 + 1) with P_2 + 1, P_2 - 1; each runs on its own modulus
+node D14: s = 21, 2s = 42 squares, 5 products, E_21 = 370371188237525; N = 2000 addresses; trays of the shell run: 20
+  small-tray namespace built (7.0 s)
+  multiply-add on the 20 trays of the harness done (42.4 s): non-zero residues of V - sum k_n P_n over 20 trays x 2000 addresses: 0; every product starts with reading 1 at its own address on every tray: True
+  coefficients read by the contract at the shell / first lift: lift per coefficient (None = past the first lift) [1, None, None, 1, 0]
+  coefficients past the first lift: addresses [2, 3]
+  next lift t = 2: P_2 = 813299027206495830  (= P_1 (P_1 + 1));  trays P_2, P_2 + 1, P_2 - 1 run the same map on their own moduli (60 bits)
+    rung 2 chain: 22.1 s; non-zero residues of V - sum k_n P_n over 3 trays x 2000 addresses: 0; products start with reading 1: True
+  lifts that read the five coefficients: [1, 2, 2, 1, 0]
+  reads that differ from the judge's integers: 0 []
+  rung the contract's interval test gives for each judge integer: [1, 2, 2, 1, 0]  (equal to the lift that read it: True)
+  line: 370371188237525 f_42(q) = 15555589903878896 f^60(-q) f^-18(q^2) + -295558407110971264 f^36(-q) f^6(q^2) + 760175956054921216 f^12(-q) f^30(q^2) + -24414062500020224 f^-12(-q) f^54(q^2) + 1048576 f^-36(-q) f^78(q^2)
+  pre-registered: E_21 on the left: True; last coefficient 1048576: True (last = 1048576)
+  the line holds on every tray: 20 trays of the shell run + 3 trays above the first lift, 2000 addresses each; non-zero residues in all: 0
+  lane criterion on the multiply-add: 800000 shifted cases on 20 trays, 800000 agree with d = 0 mod b / gcd(m, b), the coefficient stayed right in 121227
+  multipliers m_ni used: [[60], [1728, 36], [31760, 588, 12], [417714, 5664, 24, -12]]
+node D14 total 64.5 s
+K reads: 5 coefficient reads + 10 multiplier reads by State.admit() and State.boundary_X() (shell, then first lift); 2 coefficient reads at the next lift; K derived at each read, none stored or carried; transductions: none
+
+why, part 1 (ARITHMETIC): the five products are eta quotients eta(t)^(-b) eta(2t)^(3b+a) eta(4t)^(-b) of weight s = 21; order at the cusps infinity, 0, 1/2 (sum = s/2 = 21/2):
+   n = 1  f^60(-q) f^-18(q^2): order at infinity 1, at 0 1, at 1/2 17/2, total 21/2
+   n = 2  f^36(-q) f^6(q^2): order at infinity 2, at 0 2, at 1/2 13/2, total 21/2
+   n = 3  f^12(-q) f^30(q^2): order at infinity 3, at 0 3, at 1/2 9/2, total 21/2
+   n = 4  f^-12(-q) f^54(q^2): order at infinity 4, at 0 4, at 1/2 5/2, total 21/2
+   n = 5  f^-36(-q) f^78(q^2): order at infinity 5, at 0 5, at 1/2 1/2, total 21/2
+   dimension of the cusp forms of weight 21 on Gamma_0(4) with this character is (s-1)/4 = 5 = the number of products; orders at infinity 1..5 make the system triangular
+
+why, part 2 (OBSERVED on four lines): last coefficient and second-last coefficient of the lines s = 4n + 1, n = 2..5 (s = 9, 13, 17 from the earlier run's table tray_test_results.csv, s = 21 from this run)
+   s =  9 (n = 2): left 1385; last coefficient -256 = -(-16)^2 : True; second-last 24416 ; (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True
+   s = 13 (n = 3): left 2702765; last coefficient 4096 = -(-16)^3 : True; second-last -244140672 ; (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True
+   s = 17 (n = 4): left 19391512145; last coefficient -65536 = -(-16)^4 : True; second-last 2441406251008 ; (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True
+   s = 21 (n = 5): left 370371188237525; last coefficient 1048576 = -(-16)^5 : True; second-last -24414062500020224 ; (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True
+
+factors of the five coefficients and the left side of the s = 21 line (sympy factorint, trial division to 10^6 then the library's own method):
+   left  370371188237525 = 5^2 * 41737 * 354957173
+   K_1   15555589903878896 = 2^4 * 972224368992431
+   K_2   -295558407110971264 = 2^7 * 13 * 23^2 * 101 * 3324397519  (times -1)
+   K_3   760175956054921216 = 2^12 * 3229 * 57475947049
+   K_4   -24414062500020224 = 2^15 * 37307 * 19970999  (times -1)
+   K_5   1048576 = 2^20
+total 67.5 s

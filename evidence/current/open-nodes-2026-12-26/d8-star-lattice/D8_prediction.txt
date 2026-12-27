@@ -1,0 +1,79 @@
+D8 PREDICTION (preregistration)  -- node D8 "coefficient lattice", agent latticeD8, written 2026-12-26 19:18:44 UTC
+Written BEFORE any residue of Q:X(n) was compared at a star index with the residues at all n. What exists before this file:
+the 17 series generated (gen17.c) and verified (verify_series.py: lifts, shared arrays, direct q^300, literature identities);
+nothing was counted at star indices.  Inputs bound by hash:
+  ser17_30030_1400000.bin        sha256 be7d3ed2b5507f3d9fa5c1e67eb9e09b9e96cce9a255d4859c317c53c135fc9e
+  ser17_2147145001_1400000.bin   sha256 44e03a84f02e4e7c9ddb04b0c34861804e7f182a2effc9786ef8ee3e8c7eb58d
+  ser17_2147024881_1400000.bin   sha256 67269fb4a9250bc29b7da945fc142c868a743c5bb8b3c0def6ea3fec63259583
+  gen17.c                        sha256 e83fa9a03639fba3db9e22c18101be5cbf627125efa9cdf755f953ee89016743
+  verify_series.py               sha256 7fe2164820aa5930f6c9453bc35c292885a6dc0c1a4c7b23c9785363ac90f1c9
+  verify_series_log.txt          sha256 eef5fc6d07cc58804bea1f14bcb9a927c3cab7d8d1991e09669be125fa98302d
+
+1. THE CLAIM (register node D8, text of /home/claude/agents/_shared/Working_laws_register_pdf_text.txt, lines 1200-1221)
+   "Generate the seventeen series modulo 30030 ... to q^1,400,000 ... compare the residues of Q:X(n) modulo each of 2, 3, 5, 7, 11, 13
+   at the 483 star indices with all n, by an exact Pearson statistic, Bonferroni over 17 x 6 tests. Pass: any (X, p) with exact tail below
+   0.05/102, written down before the run. Fail: none reaches it: the lattice has no coefficient footprint at this size, and only the
+   exponent reading (L1) stays."   The form of the claim is Claude's (register P8). Undo: give me the form you want; the data files stay.
+
+2. WORDS USED
+   Q:X(n)      the coefficient of q^n in (q;q)_inf * X(q), (q;q)_inf = prod_{k>=1} (1 - q^k) (Euler's product). An ordinary integer (can be negative).
+   The seventeen X: order 3: f, phi, psi, chi.  order 5: f0, f1, F0, F1, phi0, phi1, psi0, psi1, chi0, chi1.  order 7: F0, F1, F2 of
+   Ramanujan's letter (named G0, G1, G2 in the files so they are not confused with the order-5 F0, F1).  Rows 0..16 of the .bin file, in the order
+   Q:f Q:phi Q:psi Q:chi Q:f0 Q:f1 Q:F0 Q:F1 Q:phi0 Q:phi1 Q:psi0 Q:psi1 Q:chi0 Q:chi1 Q:G0 Q:G1 Q:G2.
+   Residue of Q:X(n) mod p: the non-negative remainder of the integer Q:X(n) on division by p (p divides 30030, so it is read from the mod-30030 row).
+   Star index: S_k = 6k(k-1)+1 (centred hexagonal numbers 1, 13, 37, 73, 121, 181, ...), k = 1, 2, 3, ...
+   Safe Basis: {2, 3, 5, 7, 11, 13}, product 30030.  Lanes used are the six primes only (no prime powers as lane moduli).
+
+3. THE INDEX SET
+   Star indices <= 1,400,000: k = 1..483, S_483 = 1,396,837 <= 1,400,000 < S_484 = 1,402,633. Count s = 483.  (Register P8: 18 below 2000, 483 below 1,400,000.)
+   "All n": every position n = 0, 1, ..., 1,400,000 (T = 1,400,001 positions; this contains the 483 star positions, 0.03 % of it).
+
+4. THE STATISTIC AND THE EXACT TAIL (Claude's choice; undo: name another reference or statistic)
+   For one (X, p): N_a = #{n in 0..1,400,000 : Q:X(n) = a mod p} (all n), O_a = #{k = 1..483 : Q:X(S_k) = a mod p} (star indices), a = 0..p-1.
+   Cells with N_a = 0 are dropped; m = number of cells left.  E_a = s N_a / T.
+   Pearson statistic  X2 = sum_a (O_a - E_a)^2 / E_a = sum_a (T O_a - s N_a)^2 / (T s N_a)   -- a rational number, kept as an integer pair.
+   Null: the 483 star positions are a uniformly random 483-subset of the T positions (sampling without replacement), so the counts O follow the
+   multivariate hypergeometric law  P(O = o) = prod_a C(N_a, o_a) / C(T, s)  over all o with sum o_a = s, 0 <= o_a <= N_a.
+   Exact tail  tail(X, p) = P(X2(O) >= X2_observed) = sum of P(o) over all o with X2(o) >= X2_obs   (ties count).  Exact mean: E[X2] = (m-1)(T-s)/(T-1).
+   (Choosing without-replacement sampling over the multinomial: the sampling fraction is 3.45e-4, the two differ negligibly; the first is the exact law of "483 of these T positions".)
+
+5. THE 102 TESTS AND THE THRESHOLD
+   17 series x 6 primes = 102 tests. Threshold alpha = 0.05/102 = 1/2040 (4.902e-4).  A test REACHES the threshold iff its exact tail < 1/2040.
+   The node PASSES iff at least one of the 102 tests REACHES.  The node FAILS iff all 102 tests are certified NOT REACHED (tail >= 1/2040).
+
+6. HOW THE TAIL IS COMPUTED (all integer / rational; no floating point on any result path)
+   6a. m = 1 (one residue class only): X2 = 0 for every outcome, tail = 1, NOT REACHED.
+   6b. m <= 3: exact enumeration of every composition o (at most C(485,2) = 117,370), weights as exact integers, tail as an exact fraction.
+       Compared by the integer key kappa(o) = sum_a (T o_a - s N_a)^2 (L / N_a), L = lcm of the N_a, so X2 = kappa / (T s L) and the order of X2 is the order of kappa.
+   6c. m >= 4 (p = 5, 7, 11, 13, and every larger prime): exact enumeration is infeasible (p = 5 alone has about 2.3e9 compositions, p = 13 about 1e24). Instead an
+       ENCLOSURE  L <= tail <= U  by an integer dynamic programme (dp_tail.c): cells are taken in order of increasing N_a; probabilities are held as integers in
+       units of 2^-63, every product rounded DOWN; the statistic is cut to a grid of 1/D, with D = max(1, min(1500, floor(1500 / X2_obs))), each cell's contribution
+       rounded down (event G >= C gives L) or rounded up (event G <= C-1 gives 1 - U), C = ceil(D X2_obs). All rounding is in the direction that keeps L <= tail <= U.
+       U includes every unit of probability lost to rounding. The same dynamic programme is also run on every test with m <= 3 and must contain the exact enumeration (cross-check).
+       The dynamic programme itself is tested first on random small cases (T <= 200) against brute-force enumeration with exact fractions (synthetic data only).
+   6d. Decision per test: REACHES iff U < 1/2040; NOT REACHED iff L >= 1/2040; otherwise UNSETTLED, and D is multiplied by 4 (up to three times). A test still UNSETTLED
+       is reported with its enclosure and is not counted as a pass.  If no test REACHES and some are UNSETTLED the node status is BLOCKED (list given), not FAIL.
+   6e. Any chi-square approximation (m-1 degrees of freedom) is computed only inside functions named baseline_ieee754_*, every number it gives is labelled
+       "baseline (IEEE 754)", and it never decides a test.
+
+7. TEST NODES WRITTEN BEFORE THE RUN (claim, test, pass, fail, status)
+   D8     claim: the star-index residues of Q:X(n) carry a footprint at 1.4e6.  test: Sections 4-6 on all 102 (X, p).  pass: some test REACHES.  fail: all 102 NOT REACHED.  status PENDING.
+   D8-N1  claim: a D8 pass, if any, is the congruence class n = 1 (mod 12) (every S_k = 1 mod 12) and not the star lattice.  test: same statistic with the reference
+          = all n = 1 (mod 12) in 0..1,400,000 (T = 116,667 positions, the 483 stars are among them), 102 tests, threshold 1/2040.  pass: no (X, p) that REACHED in D8 still REACHES
+          there.  fail: some (X, p) REACHES in both.  status PENDING.  (Run whatever D8 gives: with a D8 fail it shows whether the class-matched reading differs.)
+   D8-N2  claim: the machinery behaves under the null.  test: K = 5000 random 483-subsets of {0..1,400,000} (numpy default_rng(seed 20261226), choice without replacement, set k = k-th draw),
+          the same statistic by exact integers, for all 102 (X, p): (i) sample mean of X2 versus the exact mean (m-1)(T-s)/(T-1); (ii) rank-based empirical tail of the star statistic
+          among the 5000; (iii) share of random sets whose leave-one-out empirical tail is < 1/2040, against 1/2040.  pass: (iii) not above 1/2040 plus binomial 3 sigma, and the mean within 3 standard errors.
+          fail: otherwise.  status PENDING.
+   D8-N3  claim: the primes 17 and 19 (extension lanes on top of the Safe Basis) show no footprint either.  test: series regenerated modulo 323 = 17 x 19 by gen17, same statistic, 2 x 17 = 34 tests,
+          threshold 0.05/34 = 1/680.  pass: some test REACHES.  fail: none.  status PENDING.
+   D8-N4  claim: a second window agrees with the first.  test: star indices 484..816 (S_816 = 3,990,241 <= 4,000,000, 333 of them) against all n in 1,400,001..4,000,000 (T = 2,600,000),
+          series generated modulo 30030 to q^4,000,000, 102 tests, threshold 1/2040.  pass: some test REACHES.  fail: none.  status PENDING.  (The register gives no definition of a "second tower";
+          "other windows" is read literally. Claude's choice; undo: give the definition.)
+   D8-N5  claim: no footprint at lattice-shifted offsets.  test: index sets {S_k + c} (k with S_k + c >= 0) for c in {-12, -1, +1, +12} against all n, 4 x 102 = 408 tests, threshold 0.05/408 = 1/8160;
+          cells with m <= 3 by exact enumeration, others by the enclosure at C_target = 300 (D = max(1, min(300, floor(300/X2_obs)))), refined to 1500 where UNSETTLED.
+          pass: some test REACHES.  fail: none.  status PENDING.  (c = +-12 keep the class 1 mod 12, c = -1, +1 leave it.)
+
+8. WHAT EACH OUTCOME MEANS (stated now)
+   D8 FAIL: the register's own reading: no coefficient footprint of the star lattice at this size, only the exponent reading (L1) stays.
+   D8 PASS with N1 pass: a star-specific footprint in the listed (X, p).   D8 PASS with N1 fail: the footprint is the class 1 mod 12, not the stars.

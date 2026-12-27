@@ -1,0 +1,90 @@
+ledger rows: 2895 ; rows marked x (same statement) with pattern_hits = 0 in the earlier run (rest on reading only): 18: ['R18-0090', 'R18-0128', 'R18-0190', 'R18-0201', 'R18-0232', 'R18-0233', 'R21-0205', 'R25-0010', 'R25-0023', 'R28-0007', 'R28-0008', 'R28-0009', 'R28-0010', 'R28-0011', 'R30-0005', 'R30-0034', 'R30-0046', 'R30-0061']
+rows marked x in all: 37
+corpus: 1103 files, 150537 lines; roots: [('session file', '/mnt/user-data/uploads'), ('handoff bundle', '/home/claude/bundle_x'), ('repo, main', '/home/claude/skyelabz210/theory-of-the-one')]
+new named forms: 17, written for 18 rows: ['R18-0090', 'R18-0128', 'R18-0190', 'R18-0201', 'R18-0232', 'R18-0233', 'R21-0205', 'R25-0010', 'R25-0023', 'R28-0007', 'R28-0008', 'R28-0009', 'R28-0010', 'R28-0011', 'R30-0005', 'R30-0034', 'R30-0046', 'R30-0061'] ; targets not covered by a form: [] ; forms naming a row that is not a target: []
+TeX side  Jacobi cube (x;x)^3 = 1 - 3x + 5x^3 - 7x^6 + 9x^10 ..., support on squares 8e + 1               selects rows ['R18-0090'] ; written for ['R18-0090'] ; EXACT
+TeX side  Jacobi cube as x^(1^2) - 3 x^(3^2) + 5 x^(5^2) ..., support on squares 8e + 1                   selects rows ['R18-0233'] ; written for ['R18-0233'] ; EXACT
+TeX side  Euler (x;x)^1 as x^(1^2) - x^(5^2) - x^(7^2) + x^(11^2) ..., support on squares 24e + 1         selects rows ['R18-0232'] ; written for ['R18-0232'] ; EXACT
+TeX side  Euler pentagonal series 1 - x - x^2 + x^5 + x^7 ... (P01, the literal Euler pentagonal recurren selects rows ['R30-0005'] ; written for ['R30-0005'] ; EXACT
+TeX side  f(q) and f^3(q) as sums over squares / crank shadow (Lean CrankCompose.all_degree_crank_shadow) selects rows ['R18-0128'] ; written for ['R18-0128'] ; EXACT
+TeX side  Delta = q (q;q)^24 as the generating function of tau                                            selects rows ['R18-0190', 'R28-0007'] ; written for ['R18-0190', 'R28-0007'] ; EXACT
+TeX side  the tau recurrence n a(n) = -24 sum sigma(k) a(n-k)                                             selects rows ['R18-0201'] ; written for ['R18-0201'] ; EXACT
+TeX side  partition generating function 1/(x;x) = sum p(n) x^n, written with the Euler product            selects rows ['R21-0205'] ; written for ['R21-0205'] ; EXACT
+TeX side  partition generating function 1/f(x) = 1 + p(1) x + p(2) x^2 + ...                              selects rows ['R30-0034'] ; written for ['R30-0034'] ; EXACT
+TeX side  lane-5 kernel (x;x)^4 as the form b^2 + 3a^2 in address units                                   selects rows ['R25-0010'] ; written for ['R25-0010'] ; EXACT
+TeX side  lane-7 kernel (x;x)^6 as the form 3 a1^2 + 3 a2^2 in address units                              selects rows ['R25-0023'] ; written for ['R25-0023'] ; EXACT
+TeX side  tau(5n) = 0 mod 5: forced class [0] on lane 5                                                   selects rows ['R28-0008'] ; written for ['R28-0008'] ; EXACT
+TeX side  tau on lane 7: forced classes [0, 3, 5, 6]                                                      selects rows ['R28-0009'] ; written for ['R28-0009'] ; EXACT
+TeX side  tau on lane 23: forced classes of non-residues                                                  selects rows ['R28-0010'] ; written for ['R28-0010'] ; EXACT
+TeX side  the eleven forced classes on lane 23: 5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22                  selects rows ['R28-0011'] ; written for ['R28-0011'] ; EXACT
+TeX side  (3.1) (Q^3 - R^2)^2 coefficient n^2 sigma_1 - n sigma_3 on lane 7                               selects rows ['R30-0046'] ; written for ['R30-0046'] ; EXACT
+TeX side  (4.6) -n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n sigma_7 on lane 11                     selects rows ['R30-0061'] ; written for ['R30-0061'] ; EXACT
+corpus side Jacobi cube (x;x)^3 = 1 - 3x + 5x^3 - 7x^6 + 9x^10 ..., support on squares 8e + 1               matches 2 corpus lines
+      session file: cram_discovery_casebook.md:179 | - **Found:** The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 to e = 3000000). On lane 3, (q;q)^2 reads half the difference of the number
+      session file: cram_breakthrough_map.csv:14 | B-13,"25 Dec from 00:18 (worker; cells 31-32, 43-45, 48, 51, 53, 63-64)",lanes 2 and 3,"The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 
+corpus side Jacobi cube as x^(1^2) - 3 x^(3^2) + 5 x^(5^2) ..., support on squares 8e + 1                   matches 2 corpus lines
+      session file: cram_discovery_casebook.md:179 | - **Found:** The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 to e = 3000000). On lane 3, (q;q)^2 reads half the difference of the number
+      session file: cram_breakthrough_map.csv:14 | B-13,"25 Dec from 00:18 (worker; cells 31-32, 43-45, 48, 51, 53, 63-64)",lanes 2 and 3,"The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 
+corpus side Euler (x;x)^1 as x^(1^2) - x^(5^2) - x^(7^2) + x^(11^2) ..., support on squares 24e + 1         matches 2 corpus lines
+      session file: cram_discovery_casebook.md:179 | - **Found:** The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 to e = 3000000). On lane 3, (q;q)^2 reads half the difference of the number
+      session file: cram_breakthrough_map.csv:14 | B-13,"25 Dec from 00:18 (worker; cells 31-32, 43-45, 48, 51, 53, 63-64)",lanes 2 and 3,"The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 
+corpus side Euler pentagonal series 1 - x - x^2 + x^5 + x^7 ... (P01, the literal Euler pentagonal recurren matches 1 corpus lines
+      repo, main: evidence/current/cram-research-cycle/README.md:11 | | P01 | Lean verified in all degrees | [Literal Euler pentagonal recurrence](remaining-loops/PROOF.md). The signed Franklin transform and finite product cancellation discharge the premise in the [earlier bridge](c01-c02-p01/PROOF.
+corpus side f(q) and f^3(q) as sums over squares / crank shadow (Lean CrankCompose.all_degree_crank_shadow) matches 15 corpus lines
+      session file: cram_discovery_casebook.md:179 | - **Found:** The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 to e = 3000000). On lane 3, (q;q)^2 reads half the difference of the number
+      session file: cram_breakthrough_map.csv:14 | B-13,"25 Dec from 00:18 (worker; cells 31-32, 43-45, 48, 51, 53, 63-64)",lanes 2 and 3,"The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 
+      repo, main: formal/universal/README.md:21 | The [ordinary coefficient theorem](CrankParityProduct.lean) identifies the signed partition sum minus the degree-one correction with the finite crank Euler product at every sufficient cutoff. [CrankShadowRecurrence.lean](CrankShad
+corpus side Delta = q (q;q)^24 as the generating function of tau                                            matches 2 corpus lines
+      session file: cram_discovery_casebook.md:179 | - **Found:** The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 to e = 3000000). On lane 3, (q;q)^2 reads half the difference of the number
+      session file: cram_breakthrough_map.csv:14 | B-13,"25 Dec from 00:18 (worker; cells 31-32, 43-45, 48, 51, 53, 63-64)",lanes 2 and 3,"The kernels on lane 2 are (q;q)^1 and (q;q)^3, nonzero exactly where 24e+1 (respectively 8e+1) is a perfect square (supports of 2829 and 2449 
+corpus side the tau recurrence n a(n) = -24 sum sigma(k) a(n-k)                                             matches 2 corpus lines
+      session file: cram_discovery_casebook.md:635 | G. tau(n) from n a(n) = -24 sum sigma(k) a(n-k), n <= 4100: tau(1..13) = [1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612, -370944, -577738]
+      session file: cram_discovery_casebook.md:657 | 1. exact tau(n) to n = 6000 by the recurrence n a(n) = -24 sum sigma(k) a(n-k); second route Delta = (E4^3 - E6^2)/1728 to n = 1000: 0 of 1001 coefficients differ; tau(1..8) = [1, -24, 252, -1472, 4830, -6048, -16744, 84480]
+corpus side partition generating function 1/(x;x) = sum p(n) x^n, written with the Euler product            matches 2 corpus lines
+      handoff bundle: cram_prime_lane_handoff/README.md:9 | - `src/p_mod.c` — O(N sqrt(N)) exact-integer pentagonal recurrence generator for p(n) mod l.
+      handoff bundle: cram_prime_lane_handoff/src/p_mod.c:5 | // Exact prime-lane partition generator p(n) mod l via Euler pentagonal recurrence.
+corpus side partition generating function 1/f(x) = 1 + p(1) x + p(2) x^2 + ...                              matches 2 corpus lines
+      handoff bundle: cram_prime_lane_handoff/README.md:9 | - `src/p_mod.c` — O(N sqrt(N)) exact-integer pentagonal recurrence generator for p(n) mod l.
+      handoff bundle: cram_prime_lane_handoff/src/p_mod.c:5 | // Exact prime-lane partition generator p(n) mod l via Euler pentagonal recurrence.
+corpus side lane-5 kernel (x;x)^4 as the form b^2 + 3a^2 in address units                                   matches 2 corpus lines
+      session file: cram_discovery_casebook.md:217 | - **Found:** In address units a = 24e + l - 1: lane 2: b^2; lane 3: b1^2 + b2^2; lane 5: b^2 + 3a^2; lane 7: 3a1^2 + 3a2^2; lane 11: 9a^2 + b^2 (Winquist: -8 (x;x)^10 is the sum over odd a > 0 and b > 0 prime to 6 of (+-a)(+-b)(b^
+      session file: cram_breakthrough_map.csv:18 | B-17,"25 Dec 14:46-15:20 (cells 71, 75, 76)",partitions,"In address units a = 24e + l - 1: lane 2: b^2; lane 3: b1^2 + b2^2; lane 5: b^2 + 3a^2; lane 7: 3a1^2 + 3a2^2; lane 11: 9a^2 + b^2 (Winquist: -8 (x;x)^10 is the sum over odd
+corpus side lane-7 kernel (x;x)^6 as the form 3 a1^2 + 3 a2^2 in address units                              matches 2 corpus lines
+      session file: cram_discovery_casebook.md:217 | - **Found:** In address units a = 24e + l - 1: lane 2: b^2; lane 3: b1^2 + b2^2; lane 5: b^2 + 3a^2; lane 7: 3a1^2 + 3a2^2; lane 11: 9a^2 + b^2 (Winquist: -8 (x;x)^10 is the sum over odd a > 0 and b > 0 prime to 6 of (+-a)(+-b)(b^
+      session file: cram_breakthrough_map.csv:18 | B-17,"25 Dec 14:46-15:20 (cells 71, 75, 76)",partitions,"In address units a = 24e + l - 1: lane 2: b^2; lane 3: b1^2 + b2^2; lane 5: b^2 + 3a^2; lane 7: 3a1^2 + 3a2^2; lane 11: 9a^2 + b^2 (Winquist: -8 (x;x)^10 is the sum over odd
+corpus side tau(5n) = 0 mod 5: forced class [0] on lane 5                                                   matches 1 corpus lines
+      session file: cram_discovery_casebook.md:661 | lane  5: 2814 of 6000 values read 0; forced classes [0]  = n divisible by l
+corpus side tau on lane 7: forced classes [0, 3, 5, 6]                                                      matches 1 corpus lines
+      session file: cram_discovery_casebook.md:662 | lane  7: 4672 of 6000 values read 0; forced classes [0, 3, 5, 6]  = n divisible by l, non-residue
+corpus side tau on lane 23: forced classes of non-residues                                                  matches 1 corpus lines
+      session file: cram_discovery_casebook.md:667 | lane 23: 4581 of 6000 values read 0; forced classes [5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22]  = non-residue
+corpus side the eleven forced classes on lane 23: 5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22                  matches 1 corpus lines
+      session file: cram_discovery_casebook.md:667 | lane 23: 4581 of 6000 values read 0; forced classes [5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22]  = non-residue
+corpus side (3.1) (Q^3 - R^2)^2 coefficient n^2 sigma_1 - n sigma_3 on lane 7                               matches 2 corpus lines
+      session file: cram_discovery_casebook.md:208 | - **Found:** Ramanujan's 1921 forms for the rung kernels, (2.1) n sigma_1(n) on lane 5, (3.1) n^2 sigma_1 - n sigma_3 on lane 7, (4.6) -n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n sigma_7 on lane 11, each match the exact ker
+      session file: cram_breakthrough_map.csv:17 | B-16,25 Dec 14:46 (cell 71) and 15:37 (cell 78),sources,"Ramanujan's 1921 forms for the rung kernels, (2.1) n sigma_1(n) on lane 5, (3.1) n^2 sigma_1 - n sigma_3 on lane 7, (4.6) -n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n 
+corpus side (4.6) -n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n sigma_7 on lane 11                     matches 3 corpus lines
+      session file: cram_discovery_casebook.md:208 | - **Found:** Ramanujan's 1921 forms for the rung kernels, (2.1) n sigma_1(n) on lane 5, (3.1) n^2 sigma_1 - n sigma_3 on lane 7, (4.6) -n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n sigma_7 on lane 11, each match the exact ker
+      session file: cram_breakthrough_map.csv:17 | B-16,25 Dec 14:46 (cell 71) and 15:37 (cell 78),sources,"Ramanujan's 1921 forms for the rung kernels, (2.1) n sigma_1(n) on lane 5, (3.1) n^2 sigma_1 - n sigma_3 on lane 7, (4.6) -n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n 
+      session file: ramanujan_squares_kernels_by_lane.csv:6 | 11,yes,(x;x)^10,9 a^2 + b^2,(+-a)(+-b)(b^2 - 9 a^2) / (-8),54519,0,5,0,-n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n sigma_7  [4.6],0,1 2 3 4 5,1 x Delta Q^2991 of 991 read 0,9 (0 mismatches of 90)
+rows with at least one pattern hit: earlier run (recorded in the ledger) 21 ; baseline on this corpus (no branch diffs) 21 ; baseline + new forms 39
+rows whose number of hits changes with the new forms: 18 ; of them targets: 18 ; others: []
+RESULT: of 18 rows that rested on reading only, 18 now also have an automatic pattern hit, 0 do not
+  R18-0090  moves:               hits now  0 ->  2 (new  2) | Jacobi cube (x;x)^3 = 1 - 3x + 5x^3 - 7x^6 + 9x^10 ..., support on squares 8e + 
+  R18-0128  moves:               hits now  0 -> 15 (new 15) | f(q) and f^3(q) as sums over squares / crank shadow (Lean CrankCompose.all_degre
+  R18-0190  moves:               hits now  0 ->  2 (new  2) | Delta = q (q;q)^24 as the generating function of tau
+  R18-0201  moves:               hits now  0 ->  2 (new  2) | the tau recurrence n a(n) = -24 sum sigma(k) a(n-k)
+  R18-0232  moves:               hits now  0 ->  2 (new  2) | Euler (x;x)^1 as x^(1^2) - x^(5^2) - x^(7^2) + x^(11^2) ..., support on squares 
+  R18-0233  moves:               hits now  0 ->  2 (new  2) | Jacobi cube as x^(1^2) - 3 x^(3^2) + 5 x^(5^2) ..., support on squares 8e + 1
+  R21-0205  moves:               hits now  0 ->  2 (new  2) | partition generating function 1/(x;x) = sum p(n) x^n, written with the Euler pro
+  R25-0010  moves:               hits now  0 ->  2 (new  2) | lane-5 kernel (x;x)^4 as the form b^2 + 3a^2 in address units
+  R25-0023  moves:               hits now  0 ->  2 (new  2) | lane-7 kernel (x;x)^6 as the form 3 a1^2 + 3 a2^2 in address units
+  R28-0007  moves:               hits now  0 ->  2 (new  2) | Delta = q (q;q)^24 as the generating function of tau
+  R28-0008  moves:               hits now  0 ->  1 (new  1) | tau(5n) = 0 mod 5: forced class [0] on lane 5
+  R28-0009  moves:               hits now  0 ->  1 (new  1) | tau on lane 7: forced classes [0, 3, 5, 6]
+  R28-0010  moves:               hits now  0 ->  1 (new  1) | tau on lane 23: forced classes of non-residues
+  R28-0011  moves:               hits now  0 ->  1 (new  1) | the eleven forced classes on lane 23: 5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22
+  R30-0005  moves:               hits now  0 ->  1 (new  1) | Euler pentagonal series 1 - x - x^2 + x^5 + x^7 ... (P01, the literal Euler pent
+  R30-0034  moves:               hits now  0 ->  2 (new  2) | partition generating function 1/f(x) = 1 + p(1) x + p(2) x^2 + ...
+  R30-0046  moves:               hits now  0 ->  2 (new  2) | (3.1) (Q^3 - R^2)^2 coefficient n^2 sigma_1 - n sigma_3 on lane 7
+  R30-0061  moves:               hits now  0 ->  3 (new  3) | (4.6) -n^4 sigma_1 + 3 n^3 sigma_3 + 3 n^2 sigma_5 - 5 n sigma_7 on lane 11

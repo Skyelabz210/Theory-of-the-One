@@ -1,0 +1,8 @@
+D8 PREDICTION ADDENDUM 3 -- agent latticeD8, written 2026-12-26 19:42:16 UTC
+Written BEFORE node D8-N2b and node D8-N5 were run.  Known when written: N2 (K = 5000 random sets) printed 2 violations of criterion (i) and none of (ii') or (iii): the two are (f, 2) and (phi, 2), where the only
+rare cell is the single position n = 0 (N = [1400000, 1]); none of the 5000 random sets contained position 0 (expected 1.7), so the sample variance of X2 was 0 and the 3-sigma rule could not hold.
+One-line slip: criterion (i) is a normal approximation and is not valid for a two-point distribution with a cell of one position; the closed-form mean is checked exactly instead, below.
+D8-N2b (exact mean check). claim: the closed form E[X2] = (m-1)(T-s)/(T-1) and the enumeration code agree exactly on every real test with m <= 3.
+  test: for the 34 tests of D8 with m <= 3 (p = 2 and p = 3) compute sum over all compositions o of P(o) X2(o) exactly (integer weights prod C(N_a, o_a) / C(T, s), integer key kappa, Fraction) and compare with (m-1)(T-s)/(T-1).
+  pass: equality in all 34.  fail: any difference.  status PENDING.
+D8-N5 as in the original text (c in -12, -1, +1, +12; 408 tests; threshold 1/8160; enclosure C_target = 300 refined x5, x20, x80 where UNSETTLED), reference all n (T = 1,400,001).

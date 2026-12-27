@@ -1,0 +1,41 @@
+casebookT PREREGISTRATION ADDENDUM A1  (written 2026-12-26, before the T-10, T-6.2, T-8.3, T-3 and T-9 cells ran; sha256 in prereg_A1_sha256.txt)
+Parent: prereg.txt (sha256 90e6926c8ad271ff5eaf3f6bced50e32d8c30b9c7eaf58065a31ed34bbd03595). Same rules R1 to R6.
+
+WHAT RAN BEFORE THIS ADDENDUM WITHOUT PREREGISTRATION (reported as exploratory, not as tests)
+E-1  T-8 root analysis: factoring the minimal polynomial of T(11^2) on lane 17 class -1 mod 17, comparing its roots with the law multiplier and the tower multiplier, and searching level-1 and level-6 eigenvalues for the second root (runs run_xbfqgnjfyyvbbxzp96hfvvefj2, run_j93swyhcyyaz4j7kmqagmq39k3, run_r55vza224t0bmrvkemszb5kfd6).
+E-2  T-7 follow-up: smallest degree d <= 4 with a monic polynomial of degree d annihilating S on class +1 (and on class 0) under T(q^2), lanes 5, 7, 13, 11, q in {5, 7}, 30,000,000 entries (run_zh01cy6nvms543ztd4ba9wgdn3).
+
+T-10 SOURCES FOUND (read-only conversation search of his own chats; no outside service)
+S1  chat f484a839 ("CRAM residue space skill"), his message of 24 Dec about 22:03: "... when all 17 of the mock data are applied, it jumps to the continuum with a remainder of 5, and this is an exact traversal ..." and, a message later, "... jump from finite to the continuum with no additional machinery ...".
+S2  chat df230727 ("Contract-based mock theta work"), his message of 23 Dec about 13:20, cut off: "... they give you a continuum that is exact with a small remainder which is five and that".
+S3  same chat: Claude asked "Which five did you mean?" with three readings: (r1) the five summands the prototype uses for f; (r2) the five coefficients in his continuum paper ("What five coefficients can settle"); (r3) the remainder itself, near 5 x 10^-8. His reply was "You get how you  my shit," (a word missing; the assistant declined to guess). The same chat reports the prototype's f remainder at q = 1/3 + i/4 as 5008876323699951171875/99341816764966045325620936704. No later message in the search hits answers the question.
+Nothing found settles which five he meant. Every reading below is Claude's.
+
+T-10.4 (reading r2: the repo's own 'five coefficients' text, dirichlet-22/PROOF.md, section 'Five surviving projected completions')
+ f(q) = sum_{j>=0} q^(j^2) / prod_{h=1..j} (1+q^h)^2 and a_n = [q^n] f by exact integer series arithmetic.
+ a. a_1, a_2, a_3, a_5, a_8 = +1, -2, +3, +3, -6.
+ b. For r in {1,3,4,5,9} the unique n0 in 0..10 with 24 n0 - 1 = r (mod 11) is 1, 2, 8, 3, 5 and the exponents 24 n0 - 1 are 23, 47, 191, 71, 119.
+ c. the majorant sum of 2^(-j^2) 4^j over j >= 0 is below 5: terms 1, 2, 1, 1/8 and ratio <= 1/32 from j = 3 on (exact fractions).
+ d. |a_n| <= 5 * 2^n for 0 <= n <= 400, and the sum over n <= 400 of |a_n| 2^(-n) is at most the majorant sum (the statement the proof uses).
+ e. For n0 in 0..10: 5 * 2^n0 / (2^253 - 1) < 1 (step 11 in n is 264 in the exponent, so 11 j - 264 j = -253 j).
+ Pass: all five. Fail: report the one that fails.
+
+T-10.5 (reading r3, identification only; no pass or fail on what he meant)
+ Factor numerator and denominator of R = 5008876323699951171875/99341816764966045325620936704; print R by integer division; test whether R >= |f(q) - sum_{j=0..4} q^(j^2)/(-q;q)_j^2| at q = 1/3 + i/4 (|q| = 5/12) by exact Gaussian-rational partial sums to j = 12 and a rigorous majorant for j >= 13. If R matches a closed form built from |q| = 5/12 and five summands, say so; that form is then a Claude hypothesis found after the fact. The prototype is not among my inputs, so how R was built stays BLOCKED on the prototype file.
+
+T-10.6 (baseline (IEEE 754), labelled)
+ B_5(e(1/10)) and B_17(e(1/34)) by the direct sum and by the reduced polynomial, in IEEE 754 doubles, against the table in docs/reviews/2026-11-20-order-34-to-10.md (-0.47213595 + 6.15536707 i and -1.77247428 + 11.26828568 i). Pass: within 1e-7 for both.
+
+T-6.2 (absolute octaves)
+ Octave j = (2^j, 2^(j+1)]. Lane 5, N = 300,000,000: full octaves j = 22..27, scores j - 22, exact Cochran-Armitage Z^2 against 6.635. Also j = 19..23 (full at 30,000,000). Pass ("levels off"): Z^2 < 6.635 on j = 22..27. Fail: Z^2 >= 6.635 with a positive sign. Shares and successive differences are printed as exact decimals.
+ Lanes 7 and 13: tables to N = 300,000,000 are built by my generator (about 6 minutes each, one process at a time, inside the 25 minute rule) and the top-six-block test and the octave test are run on them. Pass per lane: Z^2 < 6.635 on both.
+
+T-8.3 (is the coincidence at lane 17, q = 11 isolated?)
+ Lane 17: h2 = level-6 newform of weight 18, PARI mfeigenbasis index 1; h_tow = level-6 newform of weight 14, index 1. Lane 19: h2 = weight 20, index 3; h_tow = weight 16, index 1 (the forms found in E-1 and T-5.3). For primes q in 5..311 other than the lane: coincidence iff q^(-2) a_h2(q) = a_htow(q) (mod l) (the common factor (3/q) cancels).
+ Pass ("isolated"): the coincident primes include q = 11 on lane 17 and q = 37 on lane 19, their share is below 3/l, and the exact binomial upper tail P(X >= C | n, 1/l) exceeds 0.01. Fail ("structural"): share >= 3/l, or the coincident primes fill a residue class mod l.
+
+T-3 RE-READ
+ towers_above_the_locks_lanes_13_17_19_23.csv: every row has zero_digits_of_p_on_the_whole_class = 0; the rows per lane and the depth range are printed.
+
+T-9 SAMPLE (conversation search of chat f484a839 only)
+ Three cases from the casebook (B-04, B-05, B-14): the casebook's 'enabled' text names his message (time and words) or Claude's result. Pass per case: the chat text at the pivot contains that message or result. Fail: contradicted. Not found: reported as such. A sample of three does not settle T-9 for all cases; the row stays PARTIAL.

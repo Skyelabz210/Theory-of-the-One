@@ -1,0 +1,13 @@
+casebookT PREREGISTRATION ADDENDUM A5  (written 2026-12-26 after the T-7b and T-7c results, before the T-7d cell; sha256 in prereg_A5_sha256.txt)
+Parents: prereg.txt, prereg_A1.txt, prereg_A2.txt, prereg_A2b.txt, prereg_A3.txt (sha256 b1c8e436d9784479e3faff81d1e911401801a7c9977793a01b67c3e01c26b3d5), prereg_A4.txt (sha256 2c437074ba0546662f44c8d3029964ed66b18668b50eacd711fcb7938908a3ee). Same rules R1 to R6.
+
+FOUND AFTER prereg.txt WAS WRITTEN (read-only conversation search of his chat f484a839, "CRAM residue space skill"; the text is Claude's message that ends with the lists "Friction, named" and "Next tests, in order")
+ "2. The +1 class: test whether it splits by a second class of the address (K = A on a sister lane) into pieces that each obey one multiplier."
+ So the text behind casebook row T-7 ("Update 53") exists and is in that chat. It names the second class as the address read on a sister lane. prereg.txt took the Legendre class (-A/l') of the sister lane; T-7b printed those. This addendum adds the residue itself, A mod l', which refines (-A/l').
+
+T-7d
+ Same data, rows, eligibility and fit rule as T-7 and A3 (lanes 5, 7, 13 with 11 control; q in {5,7,11,13} minus l; class +1; q^2 not dividing A; 30,000,000 entries; degree 1 on n <= len(T1)-1; degree 2 on n <= len(T2)-1 for q in {5,7}).
+ Splits: A mod l' for each l' in {5,7,11,13,17,19,23} minus l (l' cells). A mod l' equals n mod l' up to a bijection because 24 is invertible mod l'.
+ Calibration: the 'none' split prints the string of the T-7 printout for every (lane, q).
+ Degree 1 pass: some l' for which the split fits (every eligible cell has one multiplier with 0 mismatches, eligible cells hold >= 90% of the class +1 rows) for the same q on every lane with data among 5, 7, 13. Degree 2 pass: every eligible cell (>= 30 rows) has a unique monic quadratic. Fail: report per split the counts.
+ The multiplier is any element of F_l (wider than the law or tower multiplier named in the update); a fail here is a fail for the update's wording.

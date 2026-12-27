@@ -1,0 +1,90 @@
+A. star tower from (36, 37): P_(t+1) = P_t x A_t, A_t = P_t + 1; beside the lock tower's own pairs (shell 36 x 37^(s-1), anchor shell + 1) at lift s
+   pair 0: P_0 = 36 = 2^2 x 3^2 | A_0 = 37 = 37 | v37(P) = 0, v37(A) = 1 | A mod 37 = 0 | gcd(30030, A) = 1
+   pair 1: P_1 = 1,332 = 2^2 x 3^2 x 37 | A_1 = 1,333 = 31 x 43 | v37(P) = 1, v37(A) = 0 | A mod 37 = 1 | gcd(30030, A) = 1
+   pair 2: P_2 = 1,775,556 = 2^2 x 3^2 x 31 x 37 x 43 | A_2 = 1,775,557 = 7 x 253651 | v37(P) = 1, v37(A) = 0 | A mod 37 = 1 | gcd(30030, A) = 7
+   pair 3: P_3 = 3,152,600,884,692 = 2^2 x 3^2 x 7 x 31 x 37 x 43 x 253651 | A_3 = 3,152,600,884,693 = 13 x 86197 x 2813413 | v37(P) = 1, v37(A) = 0 | A mod 37 = 1 | gcd(30030, A) = 13
+   37-part of the modulus resolved by pairs 0..t (exponent of 37 in the lcm of every P_i and A_i, i <= t), star tower, t = 0..3: [1, 1, 1, 1]
+   the same for the lock tower's own pairs, lift s = 1..7: [1, 1, 2, 3, 4, 5, 6]
+   lock depth the shell carries together with lane 37 (v37(P) + 1), star tower t = 0..3: [1, 2, 2, 2]; lock tower lift s = 1..7: [1, 2, 3, 4, 5, 6, 7]
+   lock tower lift 1: shell 36 anchor 37 = 37
+   lock tower lift 2: shell 1,332 anchor 1,333 = 31 x 43
+   lock tower lift 3: shell 49,284 anchor 49,285 = 5 x 9857
+   lock tower lift 4: shell 1,823,508 anchor 1,823,509 = 23 x 79283
+   lock tower lift 5: shell 67,469,796 anchor 67,469,797 = 1093 x 61729
+B. setup: primary S6 = (2,3,5,7,11,13), M = 30030, unbroken; extension lanes (17, 19); sisters (every sister tray takes an arbitrary modulus) and d = gcd(M, a), the lanes each guards:
+      sister               34: d = 2, guards [2]
+      sister               57: d = 3, guards [3]
+      sister              115: d = 5, guards [5]
+      sister              203: d = 7, guards [7]
+      sister              341: d = 11, guards [11]
+      sister              481: d = 13, guards [13]
+      sister               36: d = 6, guards [2, 3]
+      sister            1,332: d = 6, guards [2, 3]
+      sister            1,333: d = 1, guards []
+      sister        1,775,556: d = 6, guards [2, 3]
+      sister        1,775,557: d = 7, guards [7]
+      sister 3,152,600,884,692: d = 42, guards [2, 3, 7]
+      sister 3,152,600,884,693: d = 13, guards [13]
+   starting offset: none carried; each lock weight w_s = 32 + 36 K_s (K_s from the digits 7, 28, 21, 30, 4, 17, 26 of the earlier run) is written as its own source (State.ingest, source "lock weight w_s", event s)
+   declared dependent register: the winding floor(w / P_t) of each lock weight over the tower shell P_t, read at pair t by one subtraction of two transductions (tray P_t and tray A_t), each through one covering sister; no pair is read through two sisters
+   controls (run before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "10582/10582", "oracle (transduction, boundary read)": "agree"}
+   lock weights: ['284', '37,580', '1,072,544', '55,777,784', '325,656,968', '42,764,158,652', '2,444,284,077,476']
+   K-read at pair t (transduce(P_t) - transduce(A_t)) mod A_t equals floor(w / P_t) mod A_t (number-line oracle, verification only): 28 of 28
+   w_s | pair t: floor(w/P_t) -> K-read (mod A_t) | K-read mod 37 | lock digit t+1 of K_s (shown when s >= t+1) | equal
+      s=1 w=             284 pair 0: floor              7 -> read              7 | mod 37:  7 | lock digit 1:  7 | equal
+      s=2 w=          37,580 pair 0: floor          1,043 -> read              7 | mod 37:  7 | lock digit 1:  7 | equal
+      s=3 w=       1,072,544 pair 0: floor         29,792 -> read              7 | mod 37:  7 | lock digit 1:  7 | equal
+      s=4 w=      55,777,784 pair 0: floor      1,549,382 -> read              7 | mod 37:  7 | lock digit 1:  7 | equal
+      s=5 w=     325,656,968 pair 0: floor      9,046,026 -> read              7 | mod 37:  7 | lock digit 1:  7 | equal
+      s=6 w=  42,764,158,652 pair 0: floor  1,187,893,295 -> read              7 | mod 37:  7 | lock digit 1:  7 | equal
+      s=7 w=2,444,284,077,476 pair 0: floor 67,896,779,929 -> read              7 | mod 37:  7 | lock digit 1:  7 | equal
+      s=1 w=             284 pair 1: floor              0 -> read              0 | mod 37:  0 | lock digit 2:  - | -
+      s=2 w=          37,580 pair 1: floor             28 -> read             28 | mod 37: 28 | lock digit 2: 28 | equal
+      s=3 w=       1,072,544 pair 1: floor            805 -> read            805 | mod 37: 28 | lock digit 2: 28 | equal
+      s=4 w=      55,777,784 pair 1: floor         41,875 -> read            552 | mod 37: 34 | lock digit 2: 28 | not equal
+      s=5 w=     325,656,968 pair 1: floor        244,487 -> read            548 | mod 37: 30 | lock digit 2: 28 | not equal
+      s=6 w=  42,764,158,652 pair 1: floor     32,105,224 -> read          1,252 | mod 37: 31 | lock digit 2: 28 | not equal
+      s=7 w=2,444,284,077,476 pair 1: floor  1,835,048,106 -> read            316 | mod 37: 20 | lock digit 2: 28 | not equal
+      s=1 w=             284 pair 2: floor              0 -> read              0 | mod 37:  0 | lock digit 3:  - | -
+      s=2 w=          37,580 pair 2: floor              0 -> read              0 | mod 37:  0 | lock digit 3:  - | -
+      s=3 w=       1,072,544 pair 2: floor              0 -> read              0 | mod 37:  0 | lock digit 3: 21 | not equal
+      s=4 w=      55,777,784 pair 2: floor             31 -> read             31 | mod 37: 31 | lock digit 3: 21 | not equal
+      s=5 w=     325,656,968 pair 2: floor            183 -> read            183 | mod 37: 35 | lock digit 3: 21 | not equal
+      s=6 w=  42,764,158,652 pair 2: floor         24,084 -> read         24,084 | mod 37: 34 | lock digit 3: 21 | not equal
+      s=7 w=2,444,284,077,476 pair 2: floor      1,376,630 -> read      1,376,630 | mod 37:  8 | lock digit 3: 21 | not equal
+      s=1 w=             284 pair 3: floor              0 -> read              0 | mod 37:  0 | lock digit 4:  - | -
+      s=2 w=          37,580 pair 3: floor              0 -> read              0 | mod 37:  0 | lock digit 4:  - | -
+      s=3 w=       1,072,544 pair 3: floor              0 -> read              0 | mod 37:  0 | lock digit 4:  - | -
+      s=4 w=      55,777,784 pair 3: floor              0 -> read              0 | mod 37:  0 | lock digit 4: 30 | not equal
+      s=5 w=     325,656,968 pair 3: floor              0 -> read              0 | mod 37:  0 | lock digit 4: 30 | not equal
+      s=6 w=  42,764,158,652 pair 3: floor              0 -> read              0 | mod 37:  0 | lock digit 4: 30 | not equal
+      s=7 w=2,444,284,077,476 pair 3: floor              0 -> read              0 | mod 37:  0 | lock digit 4: 30 | not equal
+   pair 0: K-read mod 37 equals the lock digit 1 at 7 of 7 weights that carry that digit
+   pair 1: K-read mod 37 equals the lock digit 2 at 2 of 6 weights that carry that digit
+   pair 2: K-read mod 37 equals the lock digit 3 at 0 of 5 weights that carry that digit
+   pair 3: K-read mod 37 equals the lock digit 4 at 0 of 4 weights that carry that digit
+   lock shell at lift s against the star shells P_t: ['lift 1: 36', 'lift 2: 1,332', 'lift 3: 49,284', 'lift 4: 1,823,508', 'lift 5: 67,469,796', 'lift 6: 2,496,382,452', 'lift 7: 92,366,150,724'] | star shells: ['36', '1,332', '1,775,556', '3,152,600,884,692']
+   largest star shell not above the lock shell, and shell / P_t: [('lift 1', 0, 1, 0), ('lift 2', 1, 1, 0), ('lift 3', 1, 37, 0), ('lift 4', 2, 1, 47952), ('lift 5', 2, 37, 1774224), ('lift 6', 2, 1405, 1726272), ('lift 7', 2, 52020, 1727604)]
+C. the source on tray 1333 = 31 x 43: numerators of B_w / w, even w = 2..420, read mod 31 and mod 43
+   lane 31: readings at 196 weights, poles at 14 weights (all multiples of 30: True), readings equal to 0: 0; smallest even period in w seen: 30; a shift by 1332 acts as a shift by 12 on lane 31: reading unchanged at 14 of 177 weights
+   lane 43: readings at 200 weights, poles at 10 weights (all multiples of 42: True), readings equal to 0: 0; smallest even period in w seen: 42; a shift by 1332 acts as a shift by 30 on lane 43: reading unchanged at 9 of 176 weights
+   tray 1333: weights at which either prime reads 0: 0; joint period lcm(30, 42) = 210; the lock weights modulo 210: [74, 200, 74, 104, 98, 152, 206]
+D. the lock atlas sources on the lanes of tray 1333 (and the known locks as positive controls); addresses n = {start}..1999; a class of addresses is forced when the lane reads 0 at every address of it (at least 20 non-zero integers)
+   control p(n) on lane 5: forced classes [4] (the known locks: [4]) -> True
+   control p(n) on lane 7: forced classes [5] (the known locks: [5]) -> True
+   control p(n) on lane 11: forced classes [6] (the known locks: [6]) -> True
+   control tau(n) on lane 5: forced classes [0] (the known locks: [0]) -> True
+   control tau(n) on lane 23: forced classes [5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22] (the known locks: [5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22]) -> True
+   p(n) on lane 31: forced classes []
+   p(n) on lane 43: forced classes []
+   tau(n) on lane 31: forced classes []
+   tau(n) on lane 43: forced classes []
+   positive controls all found: True
+   the anchor A_2 = 1,775,557 = 7 x 253651; A_3 = 3,152,600,884,693 = 13 x 86197 x 2813413; primes of A_2, A_3 above the window 2000: can carry a class of addresses only when the window holds 20 addresses of a class, i.e. below 100
+   p(n) on lane 7: forced classes [5]
+   tau(n) on lane 7: forced classes [0, 3, 5, 6]
+   p(n) on lane 13: forced classes []
+   tau(n) on lane 13: forced classes []
+WF-T1 as written before the run: (1) the resolved 37-part grows at pair t = 0, 1, 2: [True, False, False] | (2) the source reads 0 on tray 1333 at some class: False
+   verdict: FAIL | first pair where the resolved 37-part stops growing: 1 (1332, 1333) | lock depth carried by pair t (v37(P_t) + 1): [1, 2, 2, 2] against the lock lift s needing depth s
+total 1.7 s

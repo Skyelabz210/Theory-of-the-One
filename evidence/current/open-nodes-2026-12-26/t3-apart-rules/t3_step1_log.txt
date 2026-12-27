@@ -1,0 +1,40 @@
+oracle: Q:f0 from the stored array against the double sum, 1400001 coefficients, lanes that differ anywhere: 0 of 2
+oracle: Q:f1 from the stored array against the double sum, 1400001 coefficients, lanes that differ anywhere: 0 of 2
+window q^1400000, lanes 2147145001 and 2147024881, primes 5 to 337: 66 primes
+
+1. WHOLE SERIES, THE LAWS THE REGISTER PREDICTS (control)
+   family A: 140 of 140 hold on every term in both lanes;  family B: 70 of 70 hold on every term in both lanes;  family G: 102 of 102 hold on every term in both lanes
+   laws that fail somewhere: none
+   piece law and product-part law fail on exactly the same terms (the sum obeys the law): 312 of 312 laws
+
+2. THE PIECE ALONE (with the constant of its form) AGAINST THE SAME LAWS, by family
+   family A: 35 primes carry it;  every law closes apart (22): [7, 23, 29, 47, 59, 61, 97, 101, 103, 109, 127, 131, 149, 167, 181, 223, 229, 233, 257, 263, 269, 313]
+      no law closes apart (13): [11, 17, 19, 73, 113, 137, 139, 179, 193, 211, 251, 331, 337];  some do (0): []
+   family B: 35 primes carry it;  every law closes apart (21): [17, 23, 37, 47, 53, 73, 83, 103, 107, 113, 127, 137, 167, 173, 197, 227, 233, 257, 263, 293, 317]
+      no law closes apart (14): [7, 13, 43, 67, 97, 157, 163, 193, 223, 277, 283, 307, 313, 337];  some do (0): []
+   family G: 34 primes carry it;  every law closes apart (16): [11, 23, 43, 67, 71, 79, 107, 127, 151, 163, 179, 191, 211, 239, 263, 331]
+      no law closes apart (18): [5, 13, 17, 41, 61, 73, 89, 97, 101, 157, 173, 181, 229, 241, 257, 269, 293, 313];  some do (0): []
+
+3. THE RECORD'S RULES (T3 row), RECOMPUTED ON THIS WINDOW
+   A corrected: apart unless l = x^2 + 2y^2 with 5 dividing neither x nor y: agrees at 35 of 35 primes (apart 22 of 22, together 13 of 13); misses []
+   B: apart unless l = 7x^2 + 6xy + 12y^2: agrees at 35 of 35 primes (apart 21 of 21, together 14 of 14); misses []
+   G (Claude's reading): apart when l = 3 mod 4: agrees at 34 of 34 primes (apart 16 of 16, together 18 of 18); misses []
+   G above 17: agrees at 30 of 30
+   A original reading (l = 5 or 7 mod 8), primes above 17: agrees at 26 of 32; misses [59, 97, 131, 233, 257, 313]
+
+4. THE TWO WAYS OF STATING EACH RULE AGREE (exact forms; every prime present in the family, 5 < l < 6000)
+   A: 'x^2+2y^2 with 5 not dividing x or y' against 'disc -200 class (3,+-2,17) or (6,+-4,9)': 393 of 393 primes the same
+   B: '7x^2+6xy+12y^2' against 'not (l = 2 mod 3 or l = 3x^2 + 25y^2)': 396 of 396 primes the same
+   reduced forms: disc -200 [(1, 0, 50), (2, 0, 25), (3, -2, 17), (3, 2, 17), (6, -4, 9), (6, 4, 9)]; disc -300 [(1, 0, 75), (3, 0, 25), (4, -2, 19), (4, 2, 19), (7, -6, 12), (7, 6, 12)]
+
+5. HOW SOON A TOGETHER PRIME SHOWS IT, AND HOW MANY TERMS AN APART PRIME OFFERS (this window, primes to 337)
+   together prime, law by law: first failing n over 134 laws: {0: 107, 1: 27}
+      a window of K = 1 term(s) still passes the law at 27 of 134 together laws
+      a window of K = 2 term(s) still passes the law at 0 of 134 together laws
+      a window of K = 3 term(s) still passes the law at 0 of 134 together laws
+      a window of K = 4 term(s) still passes the law at 0 of 134 together laws
+      a window of K = 5 term(s) still passes the law at 0 of 134 together laws
+      a window of K = 6 term(s) still passes the law at 0 of 134 together laws
+      a window of K = 7 term(s) still passes the law at 0 of 134 together laws
+   apart prime, law by law: terms where the product part is nonzero at the source or the target: min 6, laws with fewer than 3: 0 of 178
+   fewest terms in any law: 12

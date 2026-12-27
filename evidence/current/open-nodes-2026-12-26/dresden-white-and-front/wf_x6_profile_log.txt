@@ -1,0 +1,81 @@
+A. the colour profile embedded in each of the 78 facsimile page JPEGs (APP2 segments read by my own parser, compared with Pillow's)
+   distinct profiles among the 78 page files: 1 | my parser equals Pillow's info["icc_profile"] on 78 of 78 | EXIF orientation tag on the pages: ['None']
+   profile sha256 2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e | 3144 bytes | on 78 of 78 pages
+   header: {'size': 3144, 'cmm': 'Lino', 'version': '02100000', 'cls': 'mntr', 'space': 'RGB ', 'pcs': 'XYZ ', 'date': (1998, 2, 9, 6, 49, 0), 'platform': 'MSFT', 'manufacturer': 'IEC ', 'model': 'sRGB', 'intent': 0, 'illuminant_s15': (63190, 65536, 54061), 'creator': 'HP  '}
+   description: 'sRGB IEC61966-2.1' | copyright: 'Copyright (c) 1998 Hewlett-Packard Company'
+   tags (signature, size, sha256 of the tag data, first 12 hex digits): cprt 51 a656db6b86e0, desc 108 c601a61d3693, wtpt 20 0da26f631d1e, bkpt 20 76842e4e51a3, rXYZ 20 a8d8a43a083d, gXYZ 20 d8c366b887d3, bXYZ 20 3202d1b929e4, dmnd 112 65bb64403a83, dmdd 136 9131efae3c99, vued 134 83bd2681faef, view 36 45545a1b90df, lumi 20 11531a7b1f0f, meas 36 1610a791610b, tech 12 285d19b12254, rTRC 2060 3fbb19a7073a, gTRC 2060 3fbb19a7073a, bTRC 2060 3fbb19a7073a
+B. the embedded profile against sRGB reference profiles (bytes, then the seven colorimetric tags: white point, three colorants, three curves)
+   [HP] sRGB_HP_2.icc, Hewlett-Packard 1998 profile as stored in the skcms repository of Google Skia: https://skia.googlesource.com/skcms/+/52ea039af6c62d7a40716d371ce54c747c930e0a/profiles/misc/sRGB_HP_2.icc (fetched with ?format=TEXT, base64-decoded)
+       7261 bytes, sha256 a5371b9dce12310e48b2dd8684a15ef1a36b931af156e60f8ee9065f69687488 | description 'sRGB IEC61966-2.1' | cmm 'Lino', version 02100000, creator 'HP  ', date (1998, 2, 9)
+       whole file equal to the embedded profile: False
+       wtpt: equal | rXYZ: equal | gXYZ: equal | bXYZ: equal | rTRC: equal | gTRC: equal | bTRC: equal
+       all seven colorimetric tags byte-equal: True
+   [TeX Live] TeX Live colorprofiles package, tex/generic/colorprofiles/sRGB.icc (ArgyllCMS build, "Equivalent to www.srgb.com 1998 HP profile")
+       3268 bytes, sha256 049e05b4b9f85e2b65d43e1bed89e301d157f14ba8dadefe3a92e12814d763da | description 'sRGB IEC61966-2.1 (Equivalent to www.srgb.com 1998 HP profile)' | cmm 'argl', version 02200000, creator 'argl', date (2016, 9, 9)
+       whole file equal to the embedded profile: False
+       wtpt: equal | rXYZ: differs by [2, 0, 0] (s15Fixed16 units of 1/65536) | gXYZ: differs by [2, -2, 1] (s15Fixed16 units of 1/65536) | bXYZ: differs by [1, 0, 11] (s15Fixed16 units of 1/65536) | rTRC: equal | gTRC: equal | bTRC: equal
+       all seven colorimetric tags byte-equal: False
+   [lcms sRGB (pikepdf)] pikepdf/pdfa/data/sRGB.icc (a LittleCMS-built "sRGB" profile shipped with the python package pikepdf)
+       6922 bytes, sha256 2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796 | description 'sRGB' | cmm 'lcms', version 02300000, creator 'lcms', date (2004, 8, 13)
+       whole file equal to the embedded profile: False
+       wtpt: differs by [20, 0, 52] (s15Fixed16 units of 1/65536) | rXYZ: differs by [14, 7, 0] (s15Fixed16 units of 1/65536) | gXYZ: differs by [-12, -11, -4] (s15Fixed16 units of 1/65536) | bXYZ: differs by [3, 1, 17] (s15Fixed16 units of 1/65536) | rTRC: equal | gTRC: equal | bTRC: equal
+       all seven colorimetric tags byte-equal: False
+   [ICC sRGB2014 (pdfkit)] package/js/data/sRGB_IEC61966_2_1.icc of the npm package pdfkit 0.21.0 (MIT)
+       3024 bytes, sha256 384b832de3412066743b52a75ee906b6fb9fb8d9e09e936fc2c43223815c6e0a | description 'sRGB2014' | cmm '\x00\x00\x00\x00', version 02000000, creator '\x00\x00\x00\x00', date (2015, 2, 15)
+       whole file equal to the embedded profile: False
+       wtpt: differs by [-901, 0, 17311] (s15Fixed16 units of 1/65536) | rXYZ: equal | gXYZ: equal | bXYZ: equal | rTRC: equal | gTRC: equal | bTRC: equal
+       all seven colorimetric tags byte-equal: False
+   IEC 61966-2-1 transfer function, exact: the embedded red curve (1024 entries) equals round(65535 x f(i / 1023)) at 1024 of 1024 entries, largest |difference| 0 (units of 1/65535); green and blue curve tags equal the red one: True
+   verdict of B: the embedded profile's colorimetric tags equal those of the HP profile: True; whole file equal: False
+   exact check (rational arithmetic) that converting a pixel from this profile to a profile with the same curves and colorants is the identity: {'rTRC strictly increasing': True, 'rTRC round trip on 256 codes': True, 'gTRC strictly increasing': True, 'gTRC round trip on 256 codes': True, 'bTRC strictly increasing': True, 'bTRC round trip on 256 codes': True, 'matrix inverse x matrix = I': True} -> True
+   evidence copies written: evidence/wdl_embedded_srgb_profile.icc, evidence/ref_hp_skcms_sRGB_HP_2.icc, evidence/ref_texlive_colorprofiles_sRGB.icc (each with a .json sidecar)
+C. side letters before and after; the exact identity conversion leaves the pixel arrays equal on 78 of 78 pages
+   control: the side letters as decoded equal the earlier ledger side_200 on all 78 pages: True
+   pixels in the 78 pages: 72025200
+   baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself: pixels changed 0 of 72025200, largest channel difference 0 (baseline (IEEE 754) counts)
+   baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile: pixels changed 0 of 72025200, largest channel difference 0 (baseline (IEEE 754) counts)
+   baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB: pixels changed 0 of 72025200, largest channel difference 0 (baseline (IEEE 754) counts)
+   side strings (R = white centre right of the midline) of the long runs and of F46-F50:
+   F29-F45 (pdf 32-48, 17 pages):
+      decoded (no profile applied; how D1 and D2 read): LRLRLRLRLRLRLRLRL | equal to decoded: True
+      exact identity conversion to sRGB (colorimetric tags equal): LRLRLRLRLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself: LRLRLRLRLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile: LRLRLRLRLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB: LRLRLRLRLRLRLRLRL | equal to decoded: True
+      SLUB (no profile, as decoded): LRLRLRLRLRLRLRLRL
+   F61-F74 (pdf 65-78, 14 pages):
+      decoded (no profile applied; how D1 and D2 read): RLRLRLRLRLRLRL | equal to decoded: True
+      exact identity conversion to sRGB (colorimetric tags equal): RLRLRLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself: RLRLRLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile: RLRLRLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB: RLRLRLRLRLRLRL | equal to decoded: True
+      SLUB (no profile, as decoded): RLRLRLRLRLRLRL
+   F51-F60 (pdf 54-63, 10 pages):
+      decoded (no profile applied; how D1 and D2 read): RLRLRLRLRL | equal to decoded: True
+      exact identity conversion to sRGB (colorimetric tags equal): RLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself: RLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile: RLRLRLRLRL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB: RLRLRLRLRL | equal to decoded: True
+      SLUB (no profile, as decoded): RLRLRLLLRL
+   F46-F50 (pdf 49-53, 5 pages):
+      decoded (no profile applied; how D1 and D2 read): LLLLL | equal to decoded: True
+      exact identity conversion to sRGB (colorimetric tags equal): LLLLL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself: LLLLL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile: LLLLL | equal to decoded: True
+      baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB: LLLLL | equal to decoded: True
+      SLUB (no profile, as decoded): LLLLL
+   D1 base point H1-H11: pass vectors, the control against the D1 table row, and how many of the 78 side letters equal the decoded ones:
+      decoded (no profile applied; how D1 and D2 read): pass vector 11111111111 | all 11 result counts equal the D1 base row: True | pages with the same side letter as decoded: 78 of 78
+      exact identity conversion to sRGB (colorimetric tags equal): pass vector 11111111111 | all 11 result counts equal the D1 base row: True | pages with the same side letter as decoded: 78 of 78
+      baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself: pass vector 11111111111 | all 11 result counts equal the D1 base row: True | pages with the same side letter as decoded: 78 of 78
+      baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile: pass vector 11111111111 | all 11 result counts equal the D1 base row: True | pages with the same side letter as decoded: 78 of 78
+      baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB: pass vector 11111111111 | all 11 result counts equal the D1 base row: True | pages with the same side letter as decoded: 78 of 78
+   D2 gate (SLUB as decoded against the facsimile after the conversion):
+      decoded (no profile applied; how D1 and D2 read): the three long-run strings identical to SLUB: [True, True, False] (the earlier D2 gate: [True, True, False])
+      exact identity conversion to sRGB (colorimetric tags equal): the three long-run strings identical to SLUB: [True, True, False] (the earlier D2 gate: [True, True, False])
+      baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself: the three long-run strings identical to SLUB: [True, True, False] (the earlier D2 gate: [True, True, False])
+      baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile: the three long-run strings identical to SLUB: [True, True, False] (the earlier D2 gate: [True, True, False])
+      baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB: the three long-run strings identical to SLUB: [True, True, False] (the earlier D2 gate: [True, True, False])
+WF-X6 as written before the run: strings (and every side letter) equal to those read as decoded after applying the profile to sRGB: exact identity path True (all of: {'strings F29-F45': True, 'strings F61-F74': True, 'strings F51-F60': True, 'strings F46-F50': True, '78 side letters': True, 'D1 pass vector': True, 'D1 base row counts': True, 'D2 gate flags': True}) | baseline (IEEE 754) paths: {'baseline (IEEE 754): LittleCMS, embedded -> the embedded profile itself': True, 'baseline (IEEE 754): LittleCMS, embedded -> the HP reference profile': True, 'baseline (IEEE 754): LittleCMS, embedded -> LittleCMS built-in sRGB': True}
+   verdict: PASS by identity
+total 26.8 s

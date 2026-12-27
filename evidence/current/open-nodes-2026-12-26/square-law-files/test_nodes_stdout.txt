@@ -1,0 +1,52 @@
+T01 [PASS] (after the run) The file column "pairs_checked" counts the pairs (A, m): A = 24n-1 in the law class of the lane, m >= 5 with g
+      evidence: 4 rows x 4 columns: lane 5 N 30,000,000: 626,343 / 61,175 / 19,148 / 5,593; lane 7 N 30,000,000: 930,600 / 243,634 / 43,452 / 5,591; lane 13 N 30,000,000: 1,215,366 / 66,040 / 64,936 / 3,911; lane 5 N 300,000,000: 6,262,322 / 611,796 / 191,289 / 17,693
+T02 [PASS] (after the run) p(n2) = p(n) M(A, m) (mod l) on every pair with n2 <= 3,000,000 (the law, casebook B-09).
+      evidence: pairs with n2 <= 3,000,000 checked / mismatches: lane 5 N 30,000,000: 62,675 / 0; lane 7 N 30,000,000: 93,049 / 0; lane 13 N 30,000,000: 121,366 / 0; lane 5 N 300,000,000: 62,675 / 0
+T03 [PASS] (after the run) The law holds on pairs with 3,000,000 < n2 <= 300,000,000 (sampled; the files count them, this machine has no 
+      evidence: 384 sampled pairs, 0 differ from the judge (baseline (arbitrary-precision float)); 43 of them have multiplier 0 and the judge reads 0 on 43; largest n2 298,488,202
+T04 [BLOCKED] (after the run) The columns pairs_recomputed_by_the_bundle_function / of_those_differ (2,077 / 2,483 / 2,371 / 10,867 sampled 
+      evidence: multiplier function partition_multiplier (ledger L-40) is not in the bundle on this machine, sample sets not described; substitute: own two routes (divisor sum, one-prime recurrence) differ on 0 pairs over the four rows. Needs: the function source and the sampling rule/seed for 2,077 / 2,483 / 2,371 / 10,867 pairs
+T05 [PASS] (after the run) Every compared column of the 14 ladder rows (digits, multipliers, readings on lanes 5, 7, 13, sister 455, dire
+      evidence: 14 rows recomputed, rows with a real difference: none; rows whose only note is a blank file cell: ['all 17979']
+T06 [PASS] (after the run) Reading one prime at a time (at the current address) in the given order and in reverse order gives the product
+      evidence: 14 rungs, both orders "same" on all except: none
+T07 [PASS] (after the run) The direct reading at ladder rung 3 (m = 3553, n = 277,197,806, "beyond the files") equals the law: lanes 1, 5
+      evidence: m = 3553, n2 = 277,197,806: law (5, 7, 13, 455) = (1, 5, 6, 201), judge = (1, 5, 6, 201); all 24 base-527 points up to n2 = 998,402,576: 0 differ
+T08 [PASS] (before the run (the 30,000 rung had been timed once earlier in a scratch run; the 117,098-prime and 148,928-prime rungs are new)) Extension rungs (30,000 good primes; all good primes below 2,000,000; all primes below 2,000,000): the sister 
+      evidence: 30000: sister flag 1, stepped both orders same, readings 4/1/1/274; all good primes below 2000000 (117098): sister flag 1, stepped both orders same, readings 3/6/10/153; all primes below 2000000 (148928): sister flag 1, stepped no (product only), readings 0/0/0/0
+T09 [PASS] (before the run) The share of zero-multiplier pairs stays flat beyond the files: at N = 3,000,000,000 each lane is within 0.05 
+      evidence: lane 5: 9.7670% -> 9.7702% (difference 0.0032% points); lane 7: 26.1803% -> 26.1796% (difference -0.0007% points); lane 13: 5.4338% -> 5.4364% (difference 0.0026% points)
+T10 [PASS] (before the run) For a prime m = q the number of zero-multiplier pairs is pairs x z_q: z_q = q / (2 (q + 1)) when q = -2 (mod l
+      evidence: 139 (lane, prime m) rows, 139 within tolerance q; largest |difference| 10 at lane 13, m = 167 (pairs 497, observed 237, predicted 247); 12 of 48 rows with z_q > 0 agree exactly
+T11 [PASS] (before the run (the counts for primes below 200,000 were already in the earlier ladder log; the range 200,000 to 2,000,000 is new)) Ladder primes with a zero factor: share 1/8 on lane 5, 1/12 on lane 7, 1/24 on lane 13, 41/192 on at least one
+      evidence: observed vs model (lane 5, lane 7, lane 13, any lane): primes below 200,000 (17,979 primes): 12.6981% vs 12.5000%, 8.4376% vs 8.3333%, 4.1771% vs 4.1667%, 21.6308% vs 21.3542%; primes below 2,000,000 (148,928 primes): 12.5235% vs 12.5000%, 8.3658% vs 8.3333%, 4.1617% vs 4.1667%, 21.3727% vs 21.3542%
+T12 [PASS] (after the run) Negative controls fail loudly: lane 11, the other class (-A/l) = +1, and the sign of e flipped each give a lar
+      evidence: lane 11, law class (-A/11) = -1: 102,757 of 116,486 (88%); lane 5, other class (-A/5) = +1: 49,756 of 62,173 (80%); lane 7, other class (-A/7) = +1: 79,416 of 92,613 (85%); lane 13, other class (-A/13) = +1: 111,930 of 121,243 (92%); lane 5, sign of e flipped: 46,234 of 62,675 (73%); lane 7, sign of e flipped: 69,616 of 93,049 (74%); lane 13, sign of e flipped: 98,662 of 121,366 (81%)
+T13 [PASS] (after the run) The complete law (third term for q^2 | A) holds on every law-class address up to 3,000,000 for primes q = 5..3
+      evidence: lane 5 single prime (*): 60,800 checks (658 with q^2 | A), 0 mismatches; without third term 550; lane 5 pairs (recursion, with third term): 63,365 checks (690 with q^2 | A), 0 mismatches; without third term 0; lane 7 single prime (*): 90,322 checks (2,228 with q^2 | A), 0 mismatches; without third term 1855; lane 7 pairs (recursion, with third term): 95,437 checks (2,388 with q^2 | A), 0 mismatches; without third term 0; lane 13 single prime (*): 117,325 checks (2,926 with q^2 | A), 0 mismatches; without third term 2720; lane 13 pairs (recursion, with third term): 124,536 checks (3,170 with q^2 | A), 0 mismatches; without third term 0
+T14 [PASS] (after the run) The two CSV files are internally consistent and agree with the casebook text (B-09, B-24).
+      evidence: 24 PASS, 0 FAIL, 12 NOTE lines in csv_internal_checks_log.txt
+T15 [PASS] (after the run) The Hardy-Ramanujan-Rademacher judge agrees with the own tables where both exist.
+      evidence: PART 1  judge against own tables at 60 values of n in [46,578, 3,000,000]: 0 differ (7.7 s)  [baseline (arbitrary-precision float)]
+T16 [PENDING] (registered now, not run) A run of the ladder inside a CRAM configuration (contract module loaded, four controls shown) gives the same r
+      evidence: not run: the two CSV files are plain lanewise modular arithmetic; no CRAM configuration was run, no contract module loaded, so no four controls were shown
+T17 [BLOCKED] (after the run) The law holds on EVERY pair of the 30,000,000 rows (lanes 5, 7, 13) and the 300,000,000 row (lane 5), not only
+      evidence: lane 5 N 30,000,000: 563,668 of 626,343 pairs have n2 > 3,000,000; lane 7 N 30,000,000: 837,551 of 930,600 pairs have n2 > 3,000,000; lane 13 N 30,000,000: 1,094,000 of 1,215,366 pairs have n2 > 3,000,000; lane 5 N 300,000,000: 6,199,647 of 6,262,322 pairs have n2 > 3,000,000. Needs p(n) mod l tables to 30,000,000 (lanes 5, 7, 13) and 300,000,000 (lane 5); estimate from 4.6 s per 3,000,000 entries and N^1.5 growth: about 145 s per lane and 60 MB at 30,000,000; about 77 min and 600 MB at 300,000,000 (extrapolated, not measured)
+T18 [PASS] (after the run) The V3 pair set is the casebook's own set: the pair counts for one prime m at the 30,000,000 rows equal the ad
+      evidence: lane 5, m = 7: pairs 239,900 (B-34: 239,900); lane 7, m = 5: pairs 493,715 (B-34: 493,715); lane 13, m = 5: pairs 531,693 (B-34: 531,693)
+T19 [PASS] (after the run) The share of zero-multiplier pairs is still flat one decade further: at N = 30,000,000,000 each lane is within
+      evidence: lane 5: 9.7670% -> 9.7705% (difference 0.0035% points); lane 7: 26.1803% -> 26.1795% (difference -0.0008% points); lane 13: 5.4338% -> 5.4367% (difference 0.0029% points)
+
+SUPPORTING FIGURE 1: which m carry the zero-multiplier pairs (rows N = 30,000,000, first 64 m only)
+  lane 5: m=13: 32,772 of 70,586 pairs; m=23: 10,848 of 22,640 pairs; m=43: 3,168 of 6,486 pairs; m=49: 2,142 of 4,896 pairs; these four m give 48,930 of 61,175 zero pairs = 79.9837%
+  lane 7: m=5: 205,714 of 493,715 pairs; m=19: 16,869 of 35,517 pairs; m=13: 5,402 of 75,628 pairs; m=47: 2,849 of 5,817 pairs; these four m give 230,834 of 243,634 zero pairs = 94.7462%
+  lane 13: m=11: 52,013 of 113,486 pairs; m=37: 4,916 of 10,106 pairs; m=49: 2,471 of 5,648 pairs; m=55: 1,999 of 4,359 pairs; these four m give 61,399 of 66,040 zero pairs = 92.9724%
+
+SUPPORTING FIGURE 2: pairs per million of N (lane 5) -- linear growth
+  N =     30,000,000: pairs      626,343  per million of N: 20878
+  N =    300,000,000: pairs    6,262,322  per million of N: 20874
+  N =  3,000,000,000: pairs   62,619,522  per million of N: 20873
+  N = 30,000,000,000: pairs  626,183,665  per million of N: 20872
+
+SUPPORTING FIGURE 3: ladder rung 3 is itself a pair of the lane-5 row N = 300,000,000
+  A = 527 (n = 22), m = 3553 = 11 x 17 x 19: gcd(m, 6 x 5) = 1; (-A/5) = -1; 17^2 divides A: False, 11^2, 19^2 divide A: False; n2 = 277,197,806 <= 300,000,000: True; prime of m dividing A: 17 (category C1)

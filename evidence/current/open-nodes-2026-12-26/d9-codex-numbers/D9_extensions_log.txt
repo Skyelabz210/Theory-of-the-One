@@ -1,0 +1,145 @@
+prediction sha256 verified: 0f9121ecc0f66f6c92b066dde408019e0360dbddc8e1114b0fde11d95c745f43
+D9_factor_table.csv sha256: 8f0412f96723ab7bba361c72caaa2852079e04ccfe78fa8611cb72ad33b92831
+factor-table rows read: 1160 | distinct numbers per table: N1=7 N2=12 N3=4 W1=68 W2=4 W3=23 W4=13 W5=8 W6=18 X1=69 X2=3 X3=14 X4=22 X5=7 X6=36 X7=527 M1=10 M2=74 S1=19
+
+=== D9b  Safe Basis lanes 2, 3, 5, 7, 11, 13: how many distinct numbers of each table each lane divides ===
+table distinct |  div2  div3  div5  div7 div11 div13 | numbers divisible by 11 (first 12)
+N1         7 |     5     2     5     1     0     5 | 0: 
+N2        12 |    10     2    10     4     0     9 | 0: 
+N3         4 |     4     0     4     0     0     4 | 0: 
+W1        68 |    42    22    12    10     6     6 | 6: 2244 3278 4488 9537 10571 11781
+W2         4 |     2     1     0     0     0     0 | 0: 
+W3        23 |    23     6     6     3     1     3 | 1: 2662
+W4        13 |    13     4    13     1     2     0 | 2: 2200 32120
+W5         8 |     4     2     1     8     0     8 | 0: 
+W6        18 |    16     6    15     4     2     2 | 2: 220 2193400
+X1        69 |    41    22    13    11     7     7 | 7: 1034 2244 3278 4488 9537 10571 11781
+X2         3 |     2     1     0     0     0     0 | 0: 
+X3        14 |     9     4     0     2     1     1 | 1: 176
+X4        22 |    20     5     5     2     1     2 | 1: 2200
+X5         7 |     5     4     5     3     0     6 | 0: 
+X6        36 |    24    14    18     4     3     9 | 3: 30030 1771561 7438784639
+X7       527 |   527   176   109    74    46    41 | 46: 1366112 1368774 1369852 1370776 1372536 1375198 1376276 1377200 1378960 1381622 1382700 1383624
+M1        10 |     9     6     5     2     1     3 | 1: 4400
+M2        74 |    57    41    42     7     4    12 | 4: 275462 1253912 1381138 1386000
+S1        19 |     9     6     3     2     1     1 | 1: 11
+
+N1 numbers (number = factorisation):
+  260 = 2^2*5*13
+  365 = 5*73
+  584 = 2^3*73
+  780 = 2^2*3*5*13
+  819 = 3^2*7*13
+  11960 = 2^3*5*13*23
+  18980 = 2^2*5*13*73
+
+N2 numbers (number = factorisation):
+  260 = 2^2*5*13
+  365 = 5*73
+  584 = 2^3*73
+  780 = 2^2*3*5*13
+  819 = 3^2*7*13
+  1820 = 2^2*5*7*13
+  2920 = 2^3*5*73
+  7280 = 2^4*5*7*13
+  11960 = 2^3*5*13*23
+  18980 = 2^2*5*13*73
+  37960 = 2^3*5*13*73
+  58240 = 2^7*5*7*13
+
+lanes dividing at least one number of N1 or N2: [2, 3, 5, 7, 13] | lanes dividing none: [11]
+D9b numbers of N1 or N2 divisible by 11: [] -> PASS
+
+=== D9a  star numbers S_n = 6n(n-1)+1, n = 1..10000 ===
+checked: S_2 = 13, S_3 = 37, S_4 = 73, S_5 = 121, S_7 = 253, S_77 = 35113 = 13*37*73
+
+primes >= 11 of N1 (the register P9 list):
+  p = 13  mod 12 = 1  star number: S_2 = 13  least n with p | S_n: 2  S_2 = 13 = 13
+  p = 23  mod 12 = 11  star number: no  least n with p | S_n: 7  S_7 = 253 = 11*23
+  p = 73  mod 12 = 1  star number: S_4 = 73  least n with p | S_n: 4  S_4 = 73 = 73
+D9a core union: primes <= 10000: bright 33 (dividing some S_n: 33), dark 32 (dividing some S_n: 0); exceptions to (divides some S_n) iff (+-1 mod 12): []
+D9a all tables: primes <= 10000: bright 157 (dividing some S_n: 157), dark 142 (dividing some S_n: 0); exceptions to (divides some S_n) iff (+-1 mod 12): []
+core primes above 10000 (range-limited at n <= 10000): [10039]
+  p = 10039 mod 12 = 7: full-period search n = 1..10039 finds least n = None
+core primes that are themselves star numbers (p, n with p = S_n): [(13, 2), (37, 3), (73, 4), (181, 6), (337, 8), (433, 9)]
+  of them bright: 6 dark: 0
+all-table primes <= S_10000 that are star numbers: 13 (first 20: [(13, 2), (37, 3), (73, 4), (181, 6), (337, 8), (433, 9), (661, 11), (937, 13), (2053, 19), (2281, 20), (3313, 24), (7561, 36), (10837, 43)] )
+D9a verdict on the core union: PASS | core primes tested: 66 | of them <= 10000: 65
+core primes with class and least n (p mod12 : least n | star index):
+  11(11):5; 13(1):2|S_2; 17(5):None; 19(7):None; 23(11):7; 29(5):None; 31(7):None; 37(1):3|S_3; 41(5):None; 43(7):None; 53(5):None; 59(11):22; 61(1):12; 71(11):17; 73(1):4|S_4; 79(7):None; 83(11):26; 89(5):None; 97(1):15; 101(5):None; 107(11):51; 109(1):45; 137(5):None; 149(5):None; 157(1):67; 163(7):None; 173(5):None; 179(11):57; 181(1):6|S_6; 211(7):None; 223(7):None; 227(11):30; 251(11):55; 257(5):None; 269(5):None; 281(5):None; 293(5):None; 313(1):91; 337(1):8|S_8; 347(11):132; 353(5):None; 433(1):9|S_9; 439(7):None; 593(5):None; 643(7):None; 691(7):None; 967(7):None; 997(1):390; 1033(1):281; 1039(7):None; 1063(7):None; 1181(5):None; 1277(5):None; 1559(11):661; 1571(11):194; 1619(11):659; 1993(1):180; 2207(11):297; 2687(11):1055; 2953(1):1138; 3041(5):None; 3061(1):1121; 3467(11):1717; 5197(1):2232; 5813(5):None; 10039(7):None
+
+=== D9c  primes above 7 and above 13 ===
+N1  k =    3  13 23 73
+N2  k =    3  13 23 73
+N3  k =    4  13 53 89 137
+W1  k =   50  (11 13 17 19 23 29 31 41 61 79 89 101 107 149 157 173 179 181 211 223 227 251 257 269 281 ... largest 10039)
+W2  k =    4  37 59 89 157
+W3  k =   13  11 13 29 41 59 71 73 83 97 109 163 643 1039
+W4  k =    2  11 73
+W5  k =    1  13
+W6  k =   10  11 13 17 19 43 59 137 997 3467 5813
+X1  k =   52  (11 13 17 19 23 29 31 41 47 59 61 67 79 89 97 101 107 113 131 149 157 173 179 181 211 ... largest 10039)
+X2  k =    3  37 59 89
+X3  k =   12  11 13 17 19 37 43 59 61 89 97 149 449
+X4  k =   33  11 13 19 23 37 43 73 89 127 227 269 389 401 421 827 929 1399 1483 5431 5569 8543 12277 14897 15013 17401 17519 51419 358907 394747 600557 685471 696757 711967
+X5  k =    4  13 23 73 1096427
+X6  k =   16  11 13 17 19 23 29 31 37 59 73 181 347 439 709 6793 29531
+X7  k =  469  (11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103 107 109 ... largest 757387)
+M1  k =   10  11 13 23 43 59 73 83 487 2957 575513
+M2  k =   73  (11 13 17 19 29 31 37 41 43 47 53 59 61 67 71 83 89 97 101 113 131 139 157 163 179 ... largest 687539677579)
+S1  k =    4  11 13 17 19
+
+N1 primes >= 11: [13, 23, 73] -> equals [13, 23, 73]: True -> PASS
+N1 union N2 primes >= 11: [13, 23, 73]
+core union: K = 66 primes >= 11; primes above 13: 64 | bright 31 | dark 33
+core primes above 13 that are not 23 or 73: 62
+core primes above 13 with p mod 12 in {5,7} (the fail primes): [17, 19, 29, 31, 41, 43, 53, 79, 89, 101, 137, 149, 163, 173, 211, 223, 257, 269, 281, 293, 353, 439, 593, 643, 691, 967, 1039, 1063, 1181, 1277, 3041, 5813, 10039]
+
+unit tests of the exact inclusion-exclusion code against exhaustive enumeration:
+  n_list [30, 36, 50]: all primes 53836 of 54000 = enumeration 53836; bright primes only 35154 = enumeration 35154   OK
+  n_list [60, 45]: all primes 2700 of 2700 = enumeration 2700; bright primes only 1776 = enumeration 1776   OK
+  n_list [48, 49, 50]: all primes 116460 of 117600 = enumeration 116460; bright primes only 68868 = enumeration 68868   OK
+
+N1 sizes: [260, 365, 584, 780, 819, 11960, 18980] | primes above 13 up to 18980: 2152 (bright 1070 )
+(a0) P(all seven numbers are 13-smooth) = 1.262e-5
+(a)  P(all seven are {2,3,5,7,11,13,23,73}-smooth) = P(U inside {23,73}) = 5.049e-5
+     P(U = {23,73} exactly) = 9.050e-6
+(b)  P(U has 0 primes) = 1.262e-5 | P(|U| = 1) = 0.000538 | P(|U| = 2) = 0.007931 | P(|U| <= 2) = 0.008482
+(b') P(|U| <= 2 and every prime of U is +-1 mod 12) = 0.001696
+(c)  2^-3 = 0.125000 ; M2 = C(9,3)/C(17,3) = 21/170 = 0.123529
+
+=== D9e  pass rate against generic integers (model M3: each number an independent uniform integer in [1, n]) ===
+sieve limit = largest core number = 55339760
+sieve of failing integers checked against trial division for m <= 5000 and against 930 factorised table numbers: OK
+threshold for D9e PASS: exact upper tail < 0.05/9 = 1/180
+table distinct observed_pass expected_pass(M3) P(passes >= observed) P(passes <= observed) | D9e verdict (core only)
+N1      7     7     3.889      0.015057      1.000000 | FAIL
+N2     12    12     6.171      0.000290      1.000000 | PASS
+N3      4     1     1.590      0.868563      0.479128 | FAIL
+W1     68    36    32.746      0.250895      0.819945 | FAIL
+W2      4     3     2.780      0.643001      0.766807 | FAIL
+W3     23    18    13.246      0.030042      0.990673 | FAIL
+W4     13    13     5.735      2.325e-5      1.000000 | PASS
+W5      8     8     5.085      0.025821      1.000000 | FAIL
+W6     18    14    10.798      0.071929      0.978832 | FAIL
+X1     69    36    33.215      0.289997      0.786688 | 
+X2      3     2     2.079      0.775529      0.667170 | 
+X3     14     8     9.470      0.869987      0.281368 | 
+X4     22     8  not computed: a number above the sieve limit 55339760
+X5      7     7     3.185      0.003694      1.000000 | 
+X6     36    30  not computed: a number above the sieve limit 55339760
+X7    527   198   179.641      0.051171      0.957658 | 
+M1     10     5  not computed: a number above the sieve limit 55339760
+M2     74    34  not computed: a number above the sieve limit 55339760
+S1     19    17    18.780      0.999656      0.014619 | 
+
+N1 generic pass probabilities b(n) = (integers <= n that pass)/n:
+  n = 260: 172/260 = 0.6615
+  n = 365: 230/365 = 0.6301
+  n = 584: 346/584 = 0.5924
+  n = 780: 447/780 = 0.5730
+  n = 819: 462/819 = 0.5641
+  n = 11960: 5278/11960 = 0.4413
+  n = 18980: 8111/18980 = 0.4273
+N1 all seven pass under M3 with probability 0.015057
+N2 all twelve pass under M3 with probability 0.000290

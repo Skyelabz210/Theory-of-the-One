@@ -1,0 +1,11 @@
+contract controls (mandatory, before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+captured 347 tests (68.1 s)
+R21-0205 (15.4)            past   44 (judge: highest lift 2)  read   44  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 0.8 s, big {2: 4.41} s, total 5.2 s | refused {} 
+R28-0007                   past  158 (judge: highest lift 2)  read  158  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 0.6 s, big {2: 0.0} s, total 0.6 s | refused {} 
+R18-0202                   past  158 (judge: highest lift 2)  read  158  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 0.4 s, big {2: 0.24} s, total 0.6 s | refused {} 
+R25-0038                   past  233 (judge: highest lift 3)  read  233  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 2.0 s, big {2: 1.01, 3: 12.47} s, total 15.5 s | refused {2: 105} 
+R25-0036 (18)              past  234 (judge: highest lift 3)  read  234  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 2.6 s, big {2: 1.12, 3: 2.64} s, total 6.4 s | refused {2: 106} 
+R25-0037                   past  328 (judge: highest lift 3)  read  328  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 1.0 s, big {2: 0.81, 3: 1.65} s, total 3.5 s | refused {2: 148} 
+R30-0079                   past 1997 (judge: highest lift 4)  read 1997  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 1.2 s, big {2: 0.66, 3: 2.03, 4: 30.2} s, total 34.8 s | refused {2: 1989, 3: 1856} 
+R29-0003                   past 1930 (judge: highest lift 4)  read 1930  pending 0  differ-from-judge 0  lift != contract interval test: 0 | small 3.9 s, big {2: 2.37, 3: 6.28, 4: 18.22} s, total 31.3 s | refused {2: 1748, 3: 1056} 
+slice: reads by lift {2: 986, 3: 1184, 4: 2912}, differ 0; namespaces built for lifts [2, 3, 4]; total 166.6 s

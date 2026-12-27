@@ -1,0 +1,29 @@
+1. OLD PRIMES 5..337 ON THE 1,400,000 WINDOW, from the arrays
+   cells 104: A 35, B 35, G 34;  whole-series laws that hold on every term: A 140, B 70, G 102
+   family A apart    (22): [7, 23, 29, 47, 59, 61, 97, 101, 103, 109, 127, 131, 149, 167, 181, 223, 229, 233, 257, 263, 269, 313]
+   family A together (13): [11, 17, 19, 73, 113, 137, 139, 179, 193, 211, 251, 331, 337]
+   family A mixed    (0): []
+   family B apart    (21): [17, 23, 37, 47, 53, 73, 83, 103, 107, 113, 127, 137, 167, 173, 197, 227, 233, 257, 263, 293, 317]
+   family B together (14): [7, 13, 43, 67, 97, 157, 163, 193, 223, 277, 283, 307, 313, 337]
+   family B mixed    (0): []
+   family G apart    (16): [11, 23, 43, 67, 71, 79, 107, 127, 151, 163, 179, 191, 211, 239, 263, 331]
+   family G together (18): [5, 13, 17, 41, 61, 73, 89, 97, 101, 157, 173, 181, 229, 241, 257, 269, 293, 313]
+   family G mixed    (0): []
+   against the step-1 table (scratch file): verdicts that differ 0 of 104
+
+2. WHICH CONDUCTORS f = 1..60 REPRODUCE EVERY OBSERVED VERDICT (statement: together iff l splits in the CM field and its prime ideal class is non-ambiguous in the ring class group of conductor f; primes dividing f left out)
+   a cell counts as met when the statement says apart and no law failed (observed apart), or says together and at least one law failed (observed together or mixed)
+   family A (D = -8 f^2): observed cells 298 (old 35, new T1+T2 106, new T3 157)
+      conductors that meet every cell of old + T1 + T2 : [5, 10, 15, 30]
+      conductors that meet every cell of old + T1 + T2 + T3: [5, 10, 15, 30]
+      best conductors that miss somewhere: f=20: 272 of 298, f=60: 272 of 298, f=35: 263 of 297
+   family B (D = -3 f^2): observed cells 189 (old 35, new T1+T2 88, new T3 66)
+      conductors that meet every cell of old + T1 + T2 : [10, 20, 40]
+      conductors that meet every cell of old + T1 + T2 + T3: [10, 20, 40]
+      best conductors that miss somewhere: f=30: 169 of 189, f=60: 169 of 189, f=50: 162 of 189
+   family G (D = -4 f^2): observed cells 165 (old 34, new T1+T2 86, new T3 45)
+      conductors that meet every cell of old + T1 + T2 : [7, 14, 21, 28, 35, 42, 49, 53, 56, 59]
+      conductors that meet every cell of old + T1 + T2 + T3: [7, 14, 21, 28, 35, 42, 49, 56]
+      conductor 53 meets old + T1 + T2 but misses 4 cell(s) once T3 is added: primes [1489, 1669, 1949, 2089]
+      conductor 59 meets old + T1 + T2 but misses 2 cell(s) once T3 is added: primes [1741, 1753]
+      best conductors that miss somewhere: f=59: 163 of 165, f=54: 162 of 165, f=47: 161 of 165

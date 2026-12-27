@@ -1,0 +1,48 @@
+compile rc 0 warnings: none
+ROWS OF THE FILE, recomputed (pairs V3 = categories 0 + 1; p(n) tables only to n = 3,000,000)
+lane  5 N= 30,000,000: pairs   626,343 vs   626,343  zero   61,175 vs   61,175  m not prime  19,148 vs  19,148  largest m  5,593 vs  5,593  | checkable  62,675 mism 0  routes differ 0  excluded(q^2|A) 6,930  forced-zero targets 58,419
+lane  7 N= 30,000,000: pairs   930,600 vs   930,600  zero  243,634 vs  243,634  m not prime  43,452 vs  43,452  largest m  5,591 vs  5,591  | checkable  93,049 mism 0  routes differ 0  excluded(q^2|A) 23,899  forced-zero targets 235,150
+lane 13 N= 30,000,000: pairs 1,215,366 vs 1,215,366  zero   66,040 vs   66,040  m not prime  64,936 vs  64,936  largest m  3,911 vs  3,911  | checkable 121,366 mism 0  routes differ 0  excluded(q^2|A) 31,807  forced-zero targets 61,253
+lane  5 N=300,000,000: pairs 6,262,322 vs 6,262,322  zero  611,796 vs  611,796  m not prime 191,289 vs 191,289  largest m 17,693 vs 17,693  | checkable  62,675 mism 0  routes differ 0  excluded(q^2|A) 69,187  forced-zero targets 584,160
+
+T10  prime m: zero-multiplier pairs against pairs x z_q (z_q = q/(2(q+1)) if q = -2 mod l; 1/(q+1) if q = -1 mod l; else 0), rows N = 30,000,000
+  lane 5: 50 prime m, 25 with z_q > 0, within tolerance q: 50/50;  largest |observed - predicted| = 4 at m = 103 (pairs 1132, observed 557, predicted 561, q = -2 mod l)
+  lane 7: 46 prime m, 16 with z_q > 0, within tolerance q: 46/46;  largest |observed - predicted| = 6 at m = 103 (pairs 1212, observed 594, predicted 600, q = -2 mod l)
+  lane 13: 43 prime m, 7 with z_q > 0, within tolerance q: 43/43;  largest |observed - predicted| = 10 at m = 167 (pairs 497, observed 237, predicted 247, q = -2 mod l)
+   lane 5 m = 13 q = -2 mod l z_q = 13/28 pairs 70586 observed zero 32772 predicted 32772 diff 0
+   lane 5 m = 19 q = -1 mod l z_q = 1/20 pairs 33150 observed zero 1658 predicted 1658 diff 0
+   lane 5 m = 23 q = -2 mod l z_q = 23/48 pairs 22640 observed zero 10848 predicted 10848 diff 0
+   lane 5 m = 29 q = -1 mod l z_q = 1/30 pairs 14251 observed zero 474 predicted 475 diff -1
+   lane 5 m = 43 q = -2 mod l z_q = 43/88 pairs 6486 observed zero 3168 predicted 3169 diff -1
+   lane 5 m = 53 q = -2 mod l z_q = 53/108 pairs 4270 observed zero 2095 predicted 2095 diff 0
+   lane 5 m = 59 q = -1 mod l z_q = 1/60 pairs 3446 observed zero 57 predicted 57 diff 0
+
+NEGATIVE CONTROLS (N = 3,000,000)
+control lane 11, law class (-A/11) = -1              pairs  116,486  checked  116,486  mismatches  102,757  (88% )
+control lane 5, other class (-A/5) = +1              pairs   62,173  checked   62,173  mismatches   49,756  (80% )
+control lane 7, other class (-A/7) = +1              pairs   92,613  checked   92,613  mismatches   79,416  (85% )
+control lane 13, other class (-A/13) = +1            pairs  121,243  checked  121,243  mismatches  111,930  (92% )
+control lane 5, sign of e flipped                    pairs   62,675  checked   62,675  mismatches   46,234  (73% )
+control lane 7, sign of e flipped                    pairs   93,049  checked   93,049  mismatches   69,616  (74% )
+control lane 13, sign of e flipped                   pairs  121,366  checked  121,366  mismatches   98,662  (81% )
+
+ZERO-MULTIPLIER SHARE BEYOND THE FILES (counting only; the pair set is V3)
+  lane  5 N= 3,000,000,000: pairs   62,619,522  zero   6,118,052  share 9.7702%  m not prime 1,911,905  largest m 55,949  excluded(q^2|A) 691,629  routes differ 0  (3.2 s)
+  lane  7 N= 3,000,000,000: pairs   93,063,932  zero  24,363,764  share 26.1796%  m not prime 4,353,057  largest m 55,949  excluded(q^2|A) 2,390,419  routes differ 0  (4.3 s)
+  lane 13 N= 3,000,000,000: pairs  121,605,746  zero   6,610,968  share 5.4364%  m not prime 6,537,119  largest m 39,139  excluded(q^2|A) 3,186,570  routes differ 0  (6.0 s)
+  lane  5 N=30,000,000,000: pairs  626,183,665  zero  61,181,055  share 9.7705%  m not prime 19,114,719  largest m 176,929  excluded(q^2|A) 6,915,652  routes differ 0  (38.9 s)
+  lane  7 N=30,000,000,000: pairs  930,642,352  zero 243,637,233  share 26.1795%  m not prime 43,535,282  largest m 176,929  excluded(q^2|A) 23,904,515  routes differ 0  (70.6 s)
+  lane 13 N=30,000,000,000: pairs 1,216,109,843  zero  66,115,662  share 5.4367%  m not prime 65,408,021  largest m 123,769  excluded(q^2|A) 31,870,440  routes differ 0  (101.7 s)
+
+SHARE TABLE (zero-multiplier pairs / pairs)
+  lane  5  N =     30,000,000       61,175 /      626,343 = 9.7670%   [file row, recomputed here]
+  lane  5  N =    300,000,000      611,796 /    6,262,322 = 9.7695%   [file row, recomputed here]
+  lane  5  N =  3,000,000,000    6,118,052 /   62,619,522 = 9.7702%   [extension (this report)]
+  lane  5  N = 30,000,000,000   61,181,055 /  626,183,665 = 9.7705%   [extension (this report)]
+  lane  7  N =     30,000,000      243,634 /      930,600 = 26.1803%   [file row, recomputed here]
+  lane  7  N =  3,000,000,000   24,363,764 /   93,063,932 = 26.1796%   [extension (this report)]
+  lane  7  N = 30,000,000,000  243,637,233 /  930,642,352 = 26.1795%   [extension (this report)]
+  lane 13  N =     30,000,000       66,040 /    1,215,366 = 5.4338%   [file row, recomputed here]
+  lane 13  N =  3,000,000,000    6,610,968 /  121,605,746 = 5.4364%   [extension (this report)]
+  lane 13  N = 30,000,000,000   66,115,662 / 1,216,109,843 = 5.4367%   [extension (this report)]
+written: ['pairs_by_m_first64.csv', 'pairs_driver_stdout.txt', 'pairs_negative_controls.csv', 'pairs_prime_m_zero_prediction.csv', 'pairs_recomputed_vs_csv.csv', 'pairs_run_log.txt', 'pairs_zero_share_by_octave.csv', 'pairs_zero_share_extension.csv']

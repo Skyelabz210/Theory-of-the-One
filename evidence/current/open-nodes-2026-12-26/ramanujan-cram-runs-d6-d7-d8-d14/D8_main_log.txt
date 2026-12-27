@@ -1,0 +1,172 @@
+contract file /home/claude/skyelabz210/theory-of-the-one/AGENTS.md  sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+contract controls (mandatory, before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+setup: primary S6 = (2, 3, 5, 7, 11, 13), M = 30030, unbroken; extension lanes (17, 19); sisters (34, 57, 115, 203, 341, 481) with d = gcd(M, A) = [2, 3, 5, 7, 11, 13] guarding lanes [2, 3, 5, 7, 11, 13]; star pair 30031 and 30029; first lift P_1 = 901830930 with 901830931, 901830929
+  starting offset: address 0 of each series; each address is its own written state with source = the test's ledger id and event = the address; K derived at each read by State.boundary_X(), none stored or carried; no transductions
+  declared dependent registers: outside primes 17, 19, 23, 29, 31, 37 (extension trays and sisters 115, 203, 341, 481); the lifted trays (P_t, P_t + 1, P_t - 1) each run on their own modulus
+registered 347 tests (33.6 s); earlier run: 152 tests with integers past the first lift, 266666 integers
+test keys of the earlier run not registered by my copy: 2; mapped to the s = 11 test's left side: 2 ['R18-0299 [f_22] as the web copy prints it', 'R18-0299 [f_22] with 1109416 and -944768, R18-0298']
+   judge for a test not in step 1: R18-0299 [f_18], R18-0298 (147), R18-028 | 1581 past the first lift (earlier run 1581)
+   judge for a test not in step 1: R18-0299 [f_20], R18-0298 (147), R18-028 | 1244 past the first lift (earlier run 1244)
+   judge for a test not in step 1: R18-0299 [f_22] as the web copy prints i | 1972 past the first lift (earlier run 1972)
+   judge for a test not in step 1: R18-0299 [f_24], R18-0298 (147), R18-028 | 1924 past the first lift (earlier run 1924)
+   judge for a test not in step 1: R18-0281 (135) [s = 10] | 1929 past the first lift (earlier run 1929)
+   judge for a test not in step 1: R18-0299 [f_22] with 1109416 and -944768 | 1972 past the first lift (earlier run 1972)
+tests by the highest lift the judge's integers need: {2: 71, 3: 71, 4: 10}
+judge integers past the first lift per test equal the earlier run's past_rung1 for 152 of 152 tests; judge total 266666; earlier total for these tests 266666
+  0 R21-0205 (15.4)            past   44 read   44 (lift2   44 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  2.2 s 
+  1 R28-0007                   past  158 read  158 (lift2  158 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+  2 R18-0202                   past  158 read  158 (lift2  158 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+  3 R26-0010 (6)               past  187 read  187 (lift2  187 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  6.9 s 
+  4 R26-0012 (8)               past  187 read  187 (lift2  187 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  7.8 s 
+  5 R18-0118 (59)              past  336 read  336 (lift2  336 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  5.8 s 
+  6 R18-0018, R18-0019 [r = 5] past  843 read  843 (lift2  843 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+  7 R30-0003 (1.13)            past 1045 read 1045 (lift2 1045 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  3.5 s 
+  8 R29-0002; R26-0017 (11)    past 1137 read 1137 (lift2 1137 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.9 s 
+  9 R26-0017 (11) middle       past 1137 read 1137 (lift2 1137 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 10 R29-0001 as the web copy p past 1155 read 1155 (lift2 1155 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.9 s 
+ 11 R29-0001 with second term  past 1155 read 1155 (lift2 1155 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 12 R26-0016 (10) middle       past 1155 read 1155 (lift2 1155 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+ 13 R18-0059 (28) [n = 4]      past 1168 read 1168 (lift2 1168 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 14 R18-0299 [f_20], R18-0298  past 1244 read 1244 (lift2 1244 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  5.7 s 
+ 15 R30-0021 (1.82)            past 1262 read 1262 (lift2 1262 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 16 R18-0068 line 2            past 1262 read 1262 (lift2 1262 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.6 s 
+ 17 R18-0200 (98)              past 1373 read 1373 (lift2 1373 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 18 R30-0006 (1.4); R18-0089 ( past 1472 read 1472 (lift2 1472 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 19 R18-0091 (46)              past 1472 read 1472 (lift2 1472 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+ 20 R18-0299 [f_18], R18-0298  past 1581 read 1581 (lift2 1581 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  7.7 s 
+ 21 R30-0025 (1.93)            past 1584 read 1584 (lift2 1584 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+ 22 R30-0067 a                 past 1584 read 1584 (lift2 1584 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+ 23 R18-0068 line 9            past 1584 read 1584 (lift2 1584 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.8 s 
+ 24 R18-0116 line 2; R18-0002  past 1602 read 1602 (lift2 1602 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 25 R18-0203 (100)             past 1648 read 1648 (lift2 1648 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 26 R18-0066 (31) [r = 4, s =  past 1675 read 1675 (lift2 1675 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 27 R30-0018 (1.73)            past 1728 read 1728 (lift2 1728 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 28 R30-0066 (5.13)            past 1728 read 1728 (lift2 1728 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 29 R18-0060 line 3            past 1728 read 1728 (lift2 1728 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 30 R18-0074 (34) [m = 0, n =  past 1774 read 1774 (lift2 1774 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 31 R18-0074 (34) [m = 0, n =  past 1774 read 1774 (lift2 1774 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 32 R30-0024 (1.92)            past 1781 read 1781 (lift2 1781 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+ 33 R18-0068 line 7            past 1781 read 1781 (lift2 1781 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 34 R18-0194 (94) [r = 1, s =  past 1790 read 1790 (lift2 1790 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 35 R18-0194 (94) [r = 3, s =  past 1811 read 1811 (lift2 1811 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 36 R30-0067 b                 past 1832 read 1832 (lift2 1832 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+ 37 R18-0194 (94) [r = 5, s =  past 1833 read 1833 (lift2 1833 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 38 R18-0066 (31) [r = 3, s =  past 1841 read 1841 (lift2 1841 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 39 R30-0013 (1.61)            past 1864 read 1864 (lift2 1864 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 40 R18-0055 line 4            past 1864 read 1864 (lift2 1864 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 41 R18-0048 (22) [n = 4]      past 1864 read 1864 (lift2 1864 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 42 R30-0022 (1.83)            past 1886 read 1886 (lift2 1886 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+ 43 R18-0068 line 3            past 1886 read 1886 (lift2 1886 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 44 R30-0067 c                 past 1914 read 1914 (lift2 1914 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 45 R18-0059 (28) [n = 6]      past 1915 read 1915 (lift2 1915 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 46 R18-0299 [f_24], R18-0298  past 1924 read 1924 (lift2 1924 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  4.3 s 
+ 47 R18-0068 line 10           past 1928 read 1928 (lift2 1928 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  1.0 s 
+ 48 R18-0281 (135) [s = 10]    past 1929 read 1929 (lift2 1929 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 49 R30-0019 (1.74)            past 1930 read 1930 (lift2 1930 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 50 R18-0060 line 4            past 1930 read 1930 (lift2 1930 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 51 R18-0116 line 3; R18-0002  past 1931 read 1931 (lift2 1931 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 52 R18-0116 line 4; R18-0002  past 1938 read 1938 (lift2 1938 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 53 R18-0068 line 8            past 1945 read 1945 (lift2 1945 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 54 R30-0070                   past 1948 read 1948 (lift2 1948 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 55 R30-0014 (1.62)            past 1951 read 1951 (lift2 1951 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 56 R18-0055 line 5            past 1951 read 1951 (lift2 1951 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 57 R18-0048 (22) [n = 6]      past 1954 read 1954 (lift2 1954 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 58 R18-0193 (93), R18-0196 (9 past 1958 read 1958 (lift2 1958 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 59 R18-0059 (28) [n = 8]      past 1962 read 1962 (lift2 1962 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 60 R18-0068 line 4            past 1966 read 1966 (lift2 1966 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 61 R18-0193 (93), R18-0196 (9 past 1966 read 1966 (lift2 1966 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 62 R18-0193 (93), R18-0196 (9 past 1966 read 1966 (lift2 1966 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 63 R18-0299 [f_22] as the web past 1972 read 1972 (lift2 1972 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  6.6 s 
+ 64 R18-0299 [f_22] with 11094 past 1972 read 1972 (lift2 1972 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 65 R18-0116 line 6; R18-0002  past 1975 read 1975 (lift2 1975 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 66 R18-0193 (93), R18-0196 (9 past 1979 read 1979 (lift2 1979 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 67 R18-0193 (93), R18-0196 (9 past 1979 read 1979 (lift2 1979 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 68 R18-0198 (96) [(1,9) and ( past 1982 read 1982 (lift2 1982 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 69 R18-0198 (96) [(3,7) and ( past 1983 read 1983 (lift2 1983 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 70 R18-0193 (93), R18-0196 (9 past 1985 read 1985 (lift2 1985 lift3    0 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 71 R25-0038                   past  233 read  233 (lift2  128 lift3  105 lift4    0) pending 0 differ 0 wrong-lift 0  4.6 s 
+ 72 R25-0036 (18)              past  234 read  234 (lift2  128 lift3  106 lift4    0) pending 0 differ 0 wrong-lift 0  1.6 s 
+ 73 R25-0037                   past  328 read  328 (lift2  180 lift3  148 lift4    0) pending 0 differ 0 wrong-lift 0  0.9 s 
+ 74 R25-0035 (17)              past  329 read  329 (lift2  180 lift3  149 lift4    0) pending 0 differ 0 wrong-lift 0  0.9 s 
+ 75 R25-0021                   past 1577 read 1577 (lift2 1093 lift3  484 lift4    0) pending 0 differ 0 wrong-lift 0  1.3 s 
+ 76 R18-0066 (31) [r = 2, s =  past 1960 read 1960 (lift2 1655 lift3  305 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 77 R18-0018, R18-0019 [r = 11 past 1964 read 1964 (lift2 1086 lift3  878 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 78 R18-0300 (148) with (131)  past 1968 read 1968 (lift2 1285 lift3  683 lift4    0) pending 0 differ 0 wrong-lift 0  5.3 s 
+ 79 R18-0066 (31) [r = 1, s =  past 1970 read 1970 (lift2  882 lift3 1088 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+ 80 R18-0060 line 5            past 1972 read 1972 (lift2 1678 lift3  294 lift4    0) pending 0 differ 0 wrong-lift 0  0.6 s 
+ 81 R18-0074 (34) [m = 1, n =  past 1972 read 1972 (lift2 1678 lift3  294 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+ 82 R18-0074 (34) [m = 1, n =  past 1972 read 1972 (lift2 1678 lift3  294 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 83 R18-0068 line 5            past 1979 read 1979 (lift2  840 lift3 1139 lift4    0) pending 0 differ 0 wrong-lift 0  1.4 s 
+ 84 R18-0116 line 5; R18-0002  past 1981 read 1981 (lift2 1827 lift3  154 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 85 R18-0055 line 7            past 1982 read 1982 (lift2  405 lift3 1577 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 86 R30-0015 (1.63)            past 1985 read 1985 (lift2  604 lift3 1381 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 87 R18-0055 line 6            past 1985 read 1985 (lift2  604 lift3 1381 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 88 R18-0059 (28) [n = 10]     past 1986 read 1986 (lift2  567 lift3 1419 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+ 89 R18-0048 (22) [n = 8]      past 1986 read 1986 (lift2  567 lift3 1419 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 90 R18-0048 (22) [n = 10]     past 1986 read 1986 (lift2  305 lift3 1681 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+ 91 R18-0060 line 7            past 1987 read 1987 (lift2  229 lift3 1758 lift4    0) pending 0 differ 0 wrong-lift 0  1.4 s 
+ 92 R18-0074 (34) [m = 2, n =  past 1987 read 1987 (lift2  229 lift3 1758 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 93 R18-0074 (34) [m = 2, n =  past 1987 read 1987 (lift2  229 lift3 1758 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 94 R18-0060 line 6            past 1988 read 1988 (lift2  350 lift3 1638 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+ 95 R18-0193 (93), R18-0196 (9 past 1988 read 1988 (lift2  947 lift3 1041 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+ 96 R18-0193 (93), R18-0196 (9 past 1988 read 1988 (lift2  947 lift3 1041 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 97 R18-0074 (34) [m = 1, n =  past 1989 read 1989 (lift2  125 lift3 1864 lift4    0) pending 0 differ 0 wrong-lift 0  0.9 s 
+ 98 R18-0074 (34) [m = 1, n =  past 1989 read 1989 (lift2  125 lift3 1864 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+ 99 R18-0193 (93), R18-0196 (9 past 1989 read 1989 (lift2  508 lift3 1481 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+100 R18-0116 line 8; R18-0002  past 1990 read 1990 (lift2  221 lift3 1769 lift4    0) pending 0 differ 0 wrong-lift 0  0.3 s 
+101 R18-0059 (28) [n = 12]     past 1990 read 1990 (lift2  218 lift3 1772 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+102 R18-0193 (93), R18-0196 (9 past 1990 read 1990 (lift2 1301 lift3  689 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+103 R18-0116 line 7; R18-0002  past 1991 read 1991 (lift2  200 lift3 1791 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+104 R18-0193 (93), R18-0196 (9 past 1991 read 1991 (lift2 1136 lift3  855 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+105 R18-0055 line 8            past 1992 read 1992 (lift2  115 lift3 1877 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+106 R18-0048 (22) [n = 12]     past 1993 read 1993 (lift2   92 lift3 1901 lift4    0) pending 0 differ 0 wrong-lift 0  0.6 s 
+107 R18-0193 (93), R18-0196 (9 past 1993 read 1993 (lift2  304 lift3 1689 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+108 R18-0116 line 9; R18-0002  past 1994 read 1994 (lift2  104 lift3 1890 lift4    0) pending 0 differ 0 wrong-lift 0  0.7 s 
+109 R18-0055 line 9            past 1994 read 1994 (lift2   62 lift3 1932 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+110 R18-0055 line 10           past 1994 read 1994 (lift2   39 lift3 1955 lift4    0) pending 0 differ 0 wrong-lift 0  1.0 s 
+111 R18-0193 (93), R18-0196 (9 past 1994 read 1994 (lift2  441 lift3 1553 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+112 R18-0193 (93), R18-0196 (9 past 1994 read 1994 (lift2  476 lift3 1518 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+113 R18-0193 (93), R18-0196 (9 past 1995 read 1995 (lift2  435 lift3 1560 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+114 R18-0193 (93), R18-0196 (9 past 1995 read 1995 (lift2  232 lift3 1763 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+115 R18-0193 (93), R18-0196 (9 past 1995 read 1995 (lift2  119 lift3 1876 lift4    0) pending 0 differ 0 wrong-lift 0  0.7 s 
+116 R18-0198 (96) [(5,9) and ( past 1995 read 1995 (lift2 1161 lift3  834 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+117 R18-0193 (93), R18-0196 (9 past 1996 read 1996 (lift2  222 lift3 1774 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+118 R18-0193 (93), R18-0196 (9 past 1996 read 1996 (lift2  195 lift3 1801 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+119 R18-0193 (93), R18-0196 (9 past 1996 read 1996 (lift2   92 lift3 1904 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+120 R18-0193 (93), R18-0196 (9 past 1997 read 1997 (lift2   44 lift3 1953 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+121 R18-0193 (93), R18-0196 (9 past 1997 read 1997 (lift2   71 lift3 1926 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+122 R18-0193 (93), R18-0196 (9 past 1997 read 1997 (lift2   62 lift3 1935 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+123 R18-0193 (93), R18-0196 (9 past 1997 read 1997 (lift2   70 lift3 1927 lift4    0) pending 0 differ 0 wrong-lift 0  0.5 s 
+124 R18-0198 (96) [(1,13) and  past 1997 read 1997 (lift2  657 lift3 1340 lift4    0) pending 0 differ 0 wrong-lift 0  0.4 s 
+125 R18-0198 (96) [(3,11) and  past 1998 read 1998 (lift2  559 lift3 1439 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+126 R18-0198 (96) [(1,15) and  past 1998 read 1998 (lift2  195 lift3 1803 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+127 R18-0198 (96) [(3,13) and  past 1998 read 1998 (lift2  169 lift3 1829 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+128 R18-0198 (96) [(5,11) and  past 1998 read 1998 (lift2  169 lift3 1829 lift4    0) pending 0 differ 0 wrong-lift 0  0.2 s 
+129 R18-0198 (96) [(7,13) and  past 1998 read 1998 (lift2   55 lift3 1943 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+130 R18-0198 (96) [(1,17) and  past 1999 read 1999 (lift2   26 lift3 1973 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+131 R18-0198 (96) [(3,15) and  past 1999 read 1999 (lift2   63 lift3 1936 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+132 R18-0198 (96) [(5,13) and  past 1999 read 1999 (lift2   68 lift3 1931 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+133 R18-0198 (96) [(7,11) and  past 1999 read 1999 (lift2   68 lift3 1931 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+134 R18-0198 (96) [(1,19) and  past 1999 read 1999 (lift2   14 lift3 1985 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+135 R18-0198 (96) [(3,17) and  past 1999 read 1999 (lift2   16 lift3 1983 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+136 R18-0198 (96) [(5,15) and  past 1999 read 1999 (lift2   45 lift3 1954 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+137 R18-0198 (96) [(1,23) and  past 1999 read 1999 (lift2    3 lift3 1996 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+138 R18-0198 (96) [(3,21) and  past 1999 read 1999 (lift2    5 lift3 1994 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+139 R18-0198 (96) [(5,19) and  past 1999 read 1999 (lift2    5 lift3 1994 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+140 R18-0198 (96) [(7,17) and  past 1999 read 1999 (lift2    8 lift3 1991 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+141 R18-0198 (96) [(9,15) and  past 1999 read 1999 (lift2   13 lift3 1986 lift4    0) pending 0 differ 0 wrong-lift 0  0.1 s 
+142 R29-0003                   past 1930 read 1930 (lift2  182 lift3  692 lift4 1056) pending 0 differ 0 wrong-lift 0  14.8 s 
+143 R18-0074 (34) [m = 3, n =  past 1993 read 1993 (lift2   32 lift3 1152 lift4  809) pending 0 differ 0 wrong-lift 0  4.2 s 
+144 R18-0074 (34) [m = 3, n =  past 1993 read 1993 (lift2   32 lift3 1152 lift4  809) pending 0 differ 0 wrong-lift 0  0.6 s 
+145 R18-0055 line 11           past 1994 read 1994 (lift2   31 lift3 1811 lift4  152) pending 0 differ 0 wrong-lift 0  1.6 s 
+146 R18-0055 line 13           past 1995 read 1995 (lift2   19 lift3  605 lift4 1371) pending 0 differ 0 wrong-lift 0  0.2 s 
+147 R18-0055 line 12           past 1996 read 1996 (lift2   17 lift3  737 lift4 1242) pending 0 differ 0 wrong-lift 0  2.4 s 
+148 R18-0055 line 14           past 1996 read 1996 (lift2   11 lift3  302 lift4 1683) pending 0 differ 0 wrong-lift 0  2.9 s 
+149 R30-0079                   past 1997 read 1997 (lift2    8 lift3  133 lift4 1856) pending 0 differ 0 wrong-lift 0  3.6 s 
+150 R18-0055 line 15           past 1997 read 1997 (lift2    9 lift3  179 lift4 1809) pending 0 differ 0 wrong-lift 0  2.3 s 
+151 R18-0055 line 16           past 1997 read 1997 (lift2    8 lift3  133 lift4 1856) pending 0 differ 0 wrong-lift 0  2.3 s 
+
+D8 totals: tests run 152 of 152 (not run for time: 0; not registered by my copy: 0); tests fully read 152; integers read 266666 of 266666 (earlier run's past_rung1 over the 152 tests: 266666); by lift {2: 143664, 3: 110359, 4: 12643}; reads that differ from the judge 0; reads whose lift differs from the contract's interval test 0
+tests with an error: 0 []
+tests not run: []
+total 272.2 s

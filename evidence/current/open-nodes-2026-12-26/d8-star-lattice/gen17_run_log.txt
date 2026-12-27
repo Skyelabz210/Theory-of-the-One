@@ -1,0 +1,41 @@
+compile line: gcc -O3 -march=native -o gen17 gen17.c ; run line: nice -n 10 ./gen17 M 1400000 OUT 30000
+--- modulus 30030  N 1400000  rc 0  seconds 65.9
+series built: modulus 30030, N = 1400000, NCHK = 30000
+CHECK C1 chi0 (definition, to NCHK) = 2 F0 - phi0(-q): 0 of 30001 differ
+CHECK C2 chi1 (definition, to NCHK) = 2 F1 + phi1(-q)/q: 0 of 30001 differ
+CHECK C7 phi0(q) -> phi0(-q) = sum (-1)^n q^(n^2) (q;q^2)_n: 0 of 1400001 differ
+CHECK C8 phi1(q) -> phi1(-q), /q = -sum (-1)^n q^(n^2+2n) (q;q^2)_n: 0 of 1400000 differ
+CHECK C3 f + 4 psi(-q) = theta4(q)/(-q;q): 0 of 1400001 differ
+CHECK C4 2 phi(-q) - f = theta4(q)/(-q;q): 0 of 1400001 differ
+Euler products and Watson sum done
+CHECK C5 4 Q:chi - Q:f = 3 theta4(q^3)^2: 0 of 1400001 differ
+CHECK C6 Q:f (definition) = Q:f (Watson's sum): 0 of 1400001 differ
+modulus 30030: 19 rows of 1400001 written
+sha256 ser17_30030_1400000.bin = be7d3ed2b5507f3d9fa5c1e67eb9e09b9e96cce9a255d4859c317c53c135fc9e  size 106400076 (expected 106400076)
+--- modulus 2147145001  N 1400000  rc 0  seconds 75.3
+series built: modulus 2147145001, N = 1400000, NCHK = 30000
+CHECK C1 chi0 (definition, to NCHK) = 2 F0 - phi0(-q): 0 of 30001 differ
+CHECK C2 chi1 (definition, to NCHK) = 2 F1 + phi1(-q)/q: 0 of 30001 differ
+CHECK C7 phi0(q) -> phi0(-q) = sum (-1)^n q^(n^2) (q;q^2)_n: 0 of 1400001 differ
+CHECK C8 phi1(q) -> phi1(-q), /q = -sum (-1)^n q^(n^2+2n) (q;q^2)_n: 0 of 1400000 differ
+CHECK C3 f + 4 psi(-q) = theta4(q)/(-q;q): 0 of 1400001 differ
+CHECK C4 2 phi(-q) - f = theta4(q)/(-q;q): 0 of 1400001 differ
+Euler products and Watson sum done
+CHECK C5 4 Q:chi - Q:f = 3 theta4(q^3)^2: 0 of 1400001 differ
+CHECK C6 Q:f (definition) = Q:f (Watson's sum): 0 of 1400001 differ
+modulus 2147145001: 19 rows of 1400001 written
+sha256 ser17_2147145001_1400000.bin = 44e03a84f02e4e7c9ddb04b0c34861804e7f182a2effc9786ef8ee3e8c7eb58d  size 106400076 (expected 106400076)
+--- modulus 2147024881  N 1400000  rc 0  seconds 85.4
+series built: modulus 2147024881, N = 1400000, NCHK = 30000
+CHECK C1 chi0 (definition, to NCHK) = 2 F0 - phi0(-q): 0 of 30001 differ
+CHECK C2 chi1 (definition, to NCHK) = 2 F1 + phi1(-q)/q: 0 of 30001 differ
+CHECK C7 phi0(q) -> phi0(-q) = sum (-1)^n q^(n^2) (q;q^2)_n: 0 of 1400001 differ
+CHECK C8 phi1(q) -> phi1(-q), /q = -sum (-1)^n q^(n^2+2n) (q;q^2)_n: 0 of 1400000 differ
+CHECK C3 f + 4 psi(-q) = theta4(q)/(-q;q): 0 of 1400001 differ
+CHECK C4 2 phi(-q) - f = theta4(q)/(-q;q): 0 of 1400001 differ
+Euler products and Watson sum done
+CHECK C5 4 Q:chi - Q:f = 3 theta4(q^3)^2: 0 of 1400001 differ
+CHECK C6 Q:f (definition) = Q:f (Watson's sum): 0 of 1400001 differ
+modulus 2147024881: 19 rows of 1400001 written
+sha256 ser17_2147024881_1400000.bin = 67269fb4a9250bc29b7da945fc142c868a743c5bb8b3c0def6ea3fec63259583  size 106400076 (expected 106400076)
+total seconds 228.0

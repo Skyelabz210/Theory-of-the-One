@@ -1,0 +1,19 @@
+--- a/d6-d7-shadows/scan_prefix.py
++++ b/d6-d7-shadows/scan_prefix.py
+@@ -8,6 +8,7 @@
+ # Output: shadowD6D7/prefix_scan_all.csv   (run from /home/claude/results/ ; no floating point is used for any decision)
+ # Usage: executed inside a compute cell:  exec(open('/home/claude/results/shadowD6D7/scan_prefix.py').read())
+ import numpy as np, os, csv, time
++from math import isqrt
+ from fractions import Fraction as Fr
+ 
+ LANES = [2147145001, 2147024881]
+@@ -21,7 +22,7 @@
+ 
+ def primes_upto(m):
+     s = [True] * (m + 1); s[0] = s[1] = False
+-    for i in range(2, int(m ** 0.5) + 1):
++    for i in range(2, isqrt(m) + 1):
+         if s[i]:
+             for j in range(i * i, m + 1, i): s[j] = False
+     return [i for i in range(m + 1) if s[i]]

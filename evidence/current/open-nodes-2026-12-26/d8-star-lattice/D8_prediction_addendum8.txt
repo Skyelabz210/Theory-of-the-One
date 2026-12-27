@@ -1,0 +1,20 @@
+D8 PREDICTION ADDENDUM 8 -- agent latticeD8, written 2026-12-26 20:25:24 UTC
+Adds to D8_prediction.txt and Addenda 1-7 (sha256 prefixes 940584c6820af78c, 7a2815698d718f07, b70fcd6937cbe84a, 7c5d0ba8410deef3, e6871b85b30d639e, 1184803925fb3585, 5cd797c2885113c2); replaces nothing.  Written BEFORE node D8-N12 was run.
+Known when written: N11 (log sha256 b36bf143d2ed4d56, table sha256 ebe85d81f431f1c6), positions i = 15..816 (802), against the prime-factor-matched jitter (seed 20261236, K = 100000), 32 triples of R10, threshold 1/640:
+  stars (control): 22 of 22 A-type and 10 of 10 B-type triples below 1/640, all A-type 'below';  S_i - 60: 21 of 22 and 9 of 10 (misses: (phi, 3));  S_i - 84: 22 of 22 and 10 of 10.  N11 status PASS: the footprint beyond class and prime-factor restriction is shared by the norm-form relatives x = 11 and x = 13.
+Exploratory description before N12 (D8_explore_values_log.txt): over i = 15..816 the mean divisor count tau is 4.346 for the stars, 4.231 and 4.236 for S_i - 60 and S_i - 84, against 3.304 expected for split-class jitter; Q:f = 0 for 681 / 687 / 680 of 802 against 732.8 expected.
+Algebra (Claude's, by hand; Watson's sum expands to a signed count over factor pairs, checked to n = 30000 in the N9 cell): Q:f(n) = 4 * sum over m >= 1, t >= 3m+1, m t = 2n, m + t odd of (-1)^(m + (t-3m-1)/2); a position with more divisors has more factor pairs and so more chance of a nonzero value.
+Hypothesis before the run (HYPOTHESIS_ACTIVE, Claude's): what is left after class and prime-factor matching is the divisor count of the positions.
+
+D8-N12 (divisor-count-matched jitter).
+  claim: matching the jitter on the divisor count tau(n) of each position removes the footprint of N10a / N10 for the stars (and for S_i - 60, S_i - 84).
+  test: as N11 (positions i = 15..816, s = 802; T = 4,000,001 for statistic A; T' = 138,773 for statistic B; the same 32 triples of R10: 22 A-type, 10 B-type from D8_N10_two_statistics_102_tests.csv; same two statistics, same exact integer keys),
+        with the bucket of position i for the set c (c = 0 stars, c = -60, c = -84) replaced by B_i^tau(c) = {n in B_i* : tau(n) = tau(S_i + c)} (B_i* as in N9 / N10 / N11; S_i + c is a member, asserted).
+        K = 100000 in 5 blocks of 20000 from numpy default_rng(seed 20261237); in each block the sets are drawn in the order stars, c = -60, c = -84, and for each set the positions in the order i = 15..816: j_i = B_i^tau(c)[u_i], u_i = rng.integers(0, |B_i^tau(c)|, size = 20000).
+        tau(n) = number of divisors of n (integer sieve; checked against direct counting for n = 1..2000).  Each set is compared with its own jitter family; 102 tests and both statistics are computed for each set, only the 32 triples of R10 decide.
+        Printed for each set: bucket-size distribution (min, median, number of buckets with fewer than 5 members, number of singletons), the mean of tau over the set and the exact mean over the jitter positions (equal by construction up to the draw).
+  pass (the footprint is explained by the divisor count): for the star set no R10 triple has tail below 0.05 / 32 = 1/640 (A: p2 = min(1, 2 (1 + min(n_ge, n_le)) / (K + 1)); B: (1 + n_ge) / (K + 1)).
+  fail (a residue remains beyond divisor-count matching): some R10 triple of the star set stays below 1/640.
+  BLOCKED (not powered): more than half of the 802 buckets of the star set have fewer than 5 members.
+  Also reported, no pass role: for each set the number of R10 triples below 1/640 and below 0.05, and the direction counts for the A-type triples.
+  Reading: pass = the divisor count of the position carries the footprint in the third-order family (evidence grade MEASURED for tau as the carrier, one data set, 802 positions); fail = tau alone does not carry it, the candidates are the divisors of 2n by residue class mod 4 (the signs in the factor-pair sum).  status PENDING.

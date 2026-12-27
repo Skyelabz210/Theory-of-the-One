@@ -1,0 +1,49 @@
+1. LEADING TERM OF EACH PIECE, read from the arrays (row 12 + series number), both lanes, against the record table 3.2: (c, s) with c q^s the first nonzero term
+   f0    lane 1 (c, s) = (-2, 2), lane 2 = (-2, 2), record (-2, 2): equal
+   f1    lane 1 (c, s) = (-2, 3), lane 2 = (-2, 3), record (-2, 3): equal
+   psi0  lane 1 (c, s) = (1, 2), lane 2 = (1, 2), record (1, 2): equal
+   psi1  lane 1 (c, s) = (1, 3), lane 2 = (1, 3), record (1, 3): equal
+   F0    lane 1 (c, s) = (1, 1), lane 2 = (1, 1), record (1, 1): equal
+   F1    lane 1 (c, s) = (1, 1), lane 2 = (1, 1), record (1, 1): equal
+   chi0  lane 1 (c, s) = (3, 1), lane 2 = (3, 1), record (3, 1): equal
+   chi1  lane 1 (c, s) = (3, 1), lane 2 = (3, 1), record (3, 1): equal
+   G0    lane 1 (c, s) = (2, 1), lane 2 = (2, 1), record (2, 1): equal
+   G1    lane 1 (c, s) = (2, 2), lane 2 = (2, 2), record (2, 2): equal
+   G2    lane 1 (c, s) = (2, 2), lane 2 = (2, 2), record (2, 2): equal
+   equal at 11 of 11 series
+
+2. RANGE OF THE PIECE COEFFICIENTS OVER THE WHOLE WINDOW 0..4,000,000 (lane 1, centered residues; the piece alone, without the constant of its form)
+   f0    smallest  -12, largest   12; distinct values 13; positions (of 4000001) where the coefficient is 0: 2758537
+   f1    smallest  -12, largest   12; distinct values 13; positions (of 4000001) where the coefficient is 0: 2758127
+   psi0  smallest   -6, largest    6; distinct values 13; positions (of 4000001) where the coefficient is 0: 2758537
+   psi1  smallest   -6, largest    6; distinct values 13; positions (of 4000001) where the coefficient is 0: 2758127
+   F0    smallest   -7, largest    6; distinct values 14; positions (of 4000001) where the coefficient is 0: 2563997
+   F1    smallest   -7, largest    7; distinct values 15; positions (of 4000001) where the coefficient is 0: 2564175
+   chi0  smallest  -21, largest   18; distinct values 14; positions (of 4000001) where the coefficient is 0: 2563997
+   chi1  smallest  -21, largest   21; distinct values 15; positions (of 4000001) where the coefficient is 0: 2564175
+   G0    smallest  -16, largest   16; distinct values 16; positions (of 4000001) where the coefficient is 0: 2411544
+   G1    smallest  -16, largest   16; distinct values 17; positions (of 4000001) where the coefficient is 0: 2411141
+   G2    smallest  -16, largest   16; distinct values 17; positions (of 4000001) where the coefficient is 0: 2411717
+
+3. THE FAILING LAWS (piece with its constant): 539 of 1753 laws; passing laws 1214
+   defect recomputed from the arrays equals the defect column of the table (both lanes): 539 of 539
+   |defect| equals |c| of the series (A: f 2, psi 1; B: F 1, chi 3; G 2), both lanes: 539 of 539
+   defect the same in lane 1 and lane 2: 539 of 539
+   family A: failing laws 250; first failing n {0: 182, 1: 68}; target position below the target piece's first term s: 250 of 250
+      defect by source series: f0: -2 x 32, f0: +2 x 32, f1: -2 x 29, f1: +2 x 32, psi0: -1 x 32, psi0: +1 x 32, psi1: -1 x 32, psi1: +1 x 29
+      (first failing n, source value, sign x target value) -> laws: (0, -2, +0) -> 45; (0, -1, +0) -> 46; (0, +1, +0) -> 45; (0, +2, +0) -> 46; (1, -2, +0) -> 16; (1, -1, +0) -> 18; (1, +1, +0) -> 16; (1, +2, +0) -> 18
+   family B: failing laws 94; first failing n {0: 94}; target position below the target piece's first term s: 94 of 94
+      defect by source series: F0: -1 x 26, F0: +1 x 21, chi0: -3 x 26, chi0: +3 x 21
+      (first failing n, source value, sign x target value) -> laws: (0, -3, +0) -> 26; (0, -1, +0) -> 26; (0, +1, +0) -> 21; (0, +3, +0) -> 21
+   family G: failing laws 195; first failing n {0: 195}; target position below the target piece's first term s: 195 of 195
+      defect by source series: G0: +2 x 65, G1: -2 x 65, G2: -2 x 65
+      (first failing n, source value, sign x target value) -> laws: (0, -2, +0) -> 89; (0, +0, -2) -> 24; (0, +0, +2) -> 41; (0, +2, +0) -> 41
+   first failing n is 0 or 1 in 539 of 539 failing laws; largest first failing n 1
+
+4. THE LAWS THAT HOLD (apart cells): the common value of the two sides at n = 0 and n = 1 (piece with its constant, lane 1)
+   family A, n = 0: laws 802; common value -> laws: {0: 802}
+   family A, n = 1: laws 300; common value -> laws: {0: 300}
+   family B, n = 0: laws 214; common value -> laws: {0: 214}
+   family B, n = 1: laws 120; common value -> laws: {-3: 32, -1: 32, 1: 28, 3: 28}
+   family G, n = 0: laws 198; common value -> laws: {-2: 45, 0: 132, 2: 21}
+   family G, n = 1: laws 154; common value -> laws: {-2: 15, 0: 111, 2: 28}

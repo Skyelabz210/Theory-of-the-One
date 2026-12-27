@@ -1,0 +1,10 @@
+ramB: validation of the compiled generator ramB_gen_wide.c (second version: part (ii) compares under the section 6.3 definition; the first version of this cell, run_rv86eqnsjyfxkpdp7fqwkh7464, compared raw flags and is kept below as rule 1): (i) 9 products x 15 trays x 3000 addresses against exact integers (J.C.P. Miller recurrence for the powers of f, schoolbook products, each reduced modulo the tray), (ii) the first 20,000 addresses of the 1,000,000-address files against the earlier 20,000-address run (columns live_at_20000 and forced_at_20000 of D6_live_counts_1e6.csv)
+gcc rc 0 
+generated the 15 trays (2, 3, 5, 7, 11, 13, 17, 19, 34, 57, 115, 203, 341, 481, 30031) at 3000 addresses, 0 s
+exact integers of the nine products at 3000 addresses built, 0 s; tau(2) = -24, tau(3) = 252, tau(11) = 534612 (exact)
+(i) readings compared with the exact integers reduced modulo the tray: 405000; mismatches: 0
+control: chi_4 on tray 481 with the reading at address 1234 raised by 1: mismatches 1
+(ii) (product, lane) rows compared at 20,000 addresses: 99
+   rule 1 (raw: zero at every own multiple; live count at multiples on every row): flags equal 96, live counts equal 33  (the earlier file leaves the live count at 0 on pairs it did not call forced, and does not call a pair with no live address forced)
+   rule 2 (section 6.3: forced = zero at every own multiple and at least one live address): flags equal 99 of 99; pairs forced in the earlier run 30, live counts at their own multiples equal on 30; rows that differ: []
+total 1 s

@@ -1,0 +1,17 @@
+ramB: D8 facts: the star tower P_0 = 30030, P_t = P_(t-1) (P_(t-1) + 1) and the interval each lift holds (the contract's _inside: -P//2 < x//P < P//2), exact integers; and the per-test seconds of the main run (run_8p3cp9wk00sn1szf6ks1qhedqt, file D8_reads_by_test.csv)
+lift 0: P_0 = 30030; 15 bits; holds x from -450870420 to 450900449
+lift 1: P_1 = 901830930; 30 bits; holds x from -406649512250501520 to 406649513152332449
+lift 2: P_2 = 813299027206495830; 60 bits; holds x with up to 36 digits (about P_2^2 / 2)
+lift 3: P_3 has 36 digits; 119 bits; holds x with up to 72 digits (about P_3^2 / 2)
+lift 4: P_4 has 72 digits; 238 bits; holds x with up to 143 digits (about P_4^2 / 2)
+lift 5: P_5 has 144 digits; 476 bits; holds x with up to 287 digits (about P_5^2 / 2)
+lift 6: P_6 has 287 digits; 952 bits; holds x with up to 573 digits (about P_6^2 / 2)
+largest integer read in D8 has 107 digits (D8_step1_log.txt); lift 3 holds up to 72 digits, lift 4 up to 143 digits, lift 5 up to 287 digits
+tests by highest lift read: lift 2: 71 tests, 112706 integers, 66 s; lift 3: 71 tests, 134072 integers, 37 s; lift 4: 10 tests, 19888 integers, 34 s
+sum of the per-test seconds of the main run: 138 s over 152 tests; errors recorded: 0; tests with pending > 0: 0; tests with differ > 0: 0; tests with wrong_lift > 0: 0
+   slowest: R29-0003                           past  1930 highest lift 4 14.8 s
+   slowest: R26-0012 (8)                       past   187 highest lift 2 7.8 s
+   slowest: R18-0299 [f_18], R18-0298 (147), R past  1581 highest lift 2 7.7 s
+   slowest: R26-0010 (6)                       past   187 highest lift 2 6.9 s
+   slowest: R18-0299 [f_22] as the web copy pr past  1972 highest lift 2 6.6 s
+integers read, all tests: 266666; past (judge) 266666; by lift 2 / 3 / 4 / 5+: 143664 / 110359 / 12643 / 0
