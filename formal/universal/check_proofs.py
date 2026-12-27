@@ -23,6 +23,7 @@ MODULES = ["ExactObservation", "UniversalLift", "DresdenLifts", "RingReadout",
            "PartitionCrank11", "CrankShadow11", "CrankCharacter11", "MockThetaShadow", "QuantumRadial", "Stirling",
            "CrankParitySectors", "CrankParitySummation", "CrankParityProduct", "CrankShadowRecurrence", "CrankWeightedEuler",
            "HM02Coefficients", "PrimeObservableCenter", "PrimeObservableInvisibility", "PrimeObservableTie",
+           "SquaresStep", "ShellExhaustion", "LaneLock",
            "UniversalKElimination"]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
