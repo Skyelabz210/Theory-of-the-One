@@ -154,6 +154,8 @@ It is not yet a statement that the nearby residue-zero classes are the nontrivia
 
 The exact K test is designed to check both directions: a readable target projects correctly; an unreadable target has two source representatives with the same current anchor observations and different target residues. The target-specific universal anchor `A=M*h_b` supplies a single composite observation sufficient for any finite positive target.
 
+A matching in-session exact Python replay on the fixed S6 frame checked **8,463** signed-source/target projections across **508** distinct target moduli. It found no mismatch. Against the twelve existing star/sister anchors listed in the script, 143 of those targets were individually readable and 365 required another same-source observation under the strict one-anchor policy. The committed script is the reproducible form of that check; the repository script itself has not been run from a local checkout in this environment.
+
 ## 9. Closure sequence
 
 1. Run the generalized target test and retain its exact receipt.
