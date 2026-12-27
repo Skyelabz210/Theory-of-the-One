@@ -1,0 +1,63 @@
+N6 (natalInstant): the stated minute as 60 candidate instants; UT1 - UTC and TT - UTC as ledger integers
+
+SETUP
+  contract: Theory-of-the-One AGENTS.md executed as written (not modified); kernels E (engine), JK (plain integers), EK, the lattice,
+            the trig bounds and the cusp solvers are n1_natal_on_contract.py loaded as written; only the clock layer is new (natal_instant.py)
+  primary S6 = (2, 3, 5, 7, 11, 13), M = 30,030, intact; extension (17, 19)
+  sisters of the base configuration, with d = gcd(M, A) as the lanes of the Safe Basis they guard: 34: d = 2, lanes [2], 57: d = 3, lanes [3], 115: d = 5, lanes [5], 203: d = 7, lanes [7], 341: d = 11, lanes [11], 481: d = 13, lanes [13], 1,652,990,976,000,000: d = 2730, lanes [2, 3, 5, 7, 13]
+  plus one clock sister per lattice, A = Q x L (Q = one turn in clock units); for every lattice used here d = gcd(M, A) is listed below
+  starting offset and source: each candidate instant X (UTC ticks since Julian Day 0.0) is ingested once; source tag 'candidate instant', starting offset X itself (values in hold/)
+  declared dependent register for the clocks: 487 (36,525 days = 3 x 5^2 x 487); the calendar register 73 is not used in N6
+  tick: 1/(86400 x 10^7) s; one Julian century = 2,726,576,640,000,000,000,000 ticks; one turn = 262,698,824,969,774,680,586,311,434,240,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 clock units
+  K reads and transductions that run: every sign read is the winding K of the active star pair (one subtraction), derived at the read, never stored;
+            every clock-angle read is the fifth operator (two transductions through the clock sister, x never formed); counts are given below
+  controls on the base configuration, run first: {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} -> all pass: True  [1235 ms]
+  model: sidereal angle = IAU 1982 GMST polynomial of UT1; obliquity = IAU 1976 polynomial of TT; nutation = IAU 1980, the 20 largest terms, arguments of TT
+         (ERFA eraGmst82 takes a UT1 date, eraObl80 and eraNut80 take TT dates; sources read 2026-12-26 from the liberfa/erfa repository)
+
+REGRESSION AND CHECKS
+  n1's hard-coded instant equals the birth file's instant: True
+  scenario S0 (every clock on UTC) gives the same ten cusp cells as n1's own chart() at 1 arcsecond: 60 of 60 seconds
+  clock configurations used by the engine: 7; controls run first on each; all pass: True
+    clock sister Q x L (287 bits): d = gcd(M, A) = 30, lanes [2, 3, 5]; controls {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} [1429 ms]
+    clock sister Q x L (289 bits): d = gcd(M, A) = 30, lanes [2, 3, 5]; controls {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} [1171 ms]
+    clock sister Q x L (290 bits): d = gcd(M, A) = 30, lanes [2, 3, 5]; controls {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} [1127 ms]
+    clock sister Q x L (297 bits): d = gcd(M, A) = 30, lanes [2, 3, 5]; controls {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} [1487 ms]
+    clock sister Q x L (307 bits): d = gcd(M, A) = 30, lanes [2, 3, 5]; controls {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} [1674 ms]
+    clock sister Q x L (309 bits): d = gcd(M, A) = 30, lanes [2, 3, 5]; controls {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} [1332 ms]
+    clock sister Q x L (313 bits): d = gcd(M, A) = 30, lanes [2, 3, 5]; controls {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} [1298 ms]
+  runs: 1080 candidate-instant charts by the judge (plain exact integers), 152 of them also by the engine on the contract
+  engine equals judge (all ten cusp cells, the clock bounds, nutation bounds, every sign read): 152 of 152 runs; sign reads that differ: 0
+  work on the trays over all engine runs: 78,548 sign reads (K), 3,192 cell reads = 6,384 transductions, 148,454 ingests, 231,410 admissions, 5,436,286 tray steps, 1,649,116 star lifts; highest star rung 9 (pair of 7,616 bits)
+  notch escalations needed (largest number of raises for one candidate): 4
+
+WHICH QUANTITIES CHANGE ACROSS THE STATED MINUTE (first second against last second, exact; the amounts are in hold/)
+  UTC instant X                            changes
+  UT1 - UTC                                changes
+  TT - UTC                                 does not change
+  Delta T = TT - UT1                       changes
+  mean local sidereal angle                changes
+  mean obliquity                           changes
+  nutation in longitude                    changes
+  nutation in obliquity                    changes
+  equation of the equinoxes                changes
+  true sidereal angle                      changes
+  true obliquity                           changes
+  cusp MC                                  changes
+  cusp R11                                 changes
+  cusp R12                                 changes
+  cusp ASC                                 changes
+  cusp R2                                  changes
+  cusp R3                                  changes
+  cusp P11                                 changes
+  cusp P12                                 changes
+  cusp P2                                  changes
+  cusp P3                                  changes
+  latitude, longitude of the site          does not change
+  the ten cusps (all three lattices)       change: True; each is nondecreasing over the 60 seconds: True
+
+GATE N6 (an interval per cusp, exact ends)
+  ten cusps x 60 candidate seconds decided on three lattices (1, 0.001, 0.000001 arcsecond), ends exact on each lattice: True
+  controls pass, S0 reproduces n1, engine equals judge on every compared run, no sign read differs: True
+  N6 status: PASS
+  elapsed 582 s

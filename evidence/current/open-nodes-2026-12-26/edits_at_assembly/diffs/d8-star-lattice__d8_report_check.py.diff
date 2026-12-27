@@ -1,0 +1,10 @@
+--- a/d8-star-lattice/d8_report_check.py
++++ b/d8-star-lattice/d8_report_check.py
+@@ -47,4 +47,6 @@
+ byp = {}
+ for r in rows: byp.setdefault(r['prime'], [0, 0]); byp[r['prime']][0 if r['decision'] == 'REACHES' else 1] += 1
+ print('D8 reaches by prime (REACHES, NOT_REACHED):', byp)
+-print('baseline (IEEE 754) ratios (exact tail / baseline) from printed values: chi3 3.65484e-33/3.6479e-38 =', 3.65484e-33 / 3.6479e-38, '; G1 p2 1.75075e-5/2.9023e-17 =', 1.75075e-5 / 2.9023e-17, '; psi p2 3.80083e-5/3.6859e-5 =', 3.80083e-5 / 3.6859e-5, '; psi p13 [7.172e-2, 7.191e-2]/7.3530e-4 =', 7.172e-2 / 7.353e-4, 7.191e-2 / 7.353e-4, '; psi p11 [3.439e-2, 3.603e-2]/2.0263e-4 =', 3.439e-2 / 2.0263e-4, 3.603e-2 / 2.0263e-4, '(display only, baseline (IEEE 754) arithmetic on printed decimals)')
++def rat(a, b): return Fraction(a) / Fraction(b)   # Fraction reads '3.65484e-33' exactly
++def d6(x): n = round(x * 10**6); return f'{n // 10**6}.{n % 10**6:06d}'   # a Fraction shown to 6 decimals, exact rational arithmetic (display only)
++print('ratios (exact tail / baseline (IEEE 754) value), computed exactly from the printed decimals: chi3 3.65484e-33/3.6479e-38 =', d6(rat('3.65484e-33', '3.6479e-38')), '; G1 p2 1.75075e-5/2.9023e-17 =', d6(rat('1.75075e-5', '2.9023e-17')), '; psi p2 3.80083e-5/3.6859e-5 =', d6(rat('3.80083e-5', '3.6859e-5')), '; psi p13 [7.172e-2, 7.191e-2]/7.3530e-4 =', d6(rat('7.172e-2', '7.353e-4')), d6(rat('7.191e-2', '7.353e-4')), '; psi p11 [3.439e-2, 3.603e-2]/2.0263e-4 =', d6(rat('3.439e-2', '2.0263e-4')), d6(rat('3.603e-2', '2.0263e-4')), '(display only)')

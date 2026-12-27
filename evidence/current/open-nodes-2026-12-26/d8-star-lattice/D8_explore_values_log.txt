@@ -1,0 +1,23 @@
+Q:f read as a symmetric small integer from the mod-30030 row (exact where |value| < 15015); largest |Q:f(n)| over n = 0..4,000,000: 76
+symmetric read versus the exact lifted integers, n = 0..1,400,000: entries that differ: 0
+Q:f at the 483 star indices S_1..S_483 (exact lifted integers): value -> count [(-4, 37), (0, 411), (4, 35)]
+Q:f at the 816 star indices S_1..S_816 (symmetric read): value -> count [(-4, 63), (0, 693), (4, 60)]
+divisor-count sieve checked against direct counting for n = 1..2000: True ; tau(12) = 6 , tau(1) = 1 , tau(4000000) = 63
+Q:f(n) = 0 for 2055678 of 4000000 = 0.5139 : all n = 1..4,000,000
+Q:f(n) = 0 for 268349 of 333334 = 0.8050 : n = 1 mod 12 (class)
+Q:f(n) = 0 for 127144 of 138773 = 0.9162 : n = 1 mod 12 with every prime factor 1 or 11 mod 12 (split class)
+Q:f(n) = 0 for 141205 of 194561 = 0.7257 : n = 1 mod 12 with some prime factor 5 or 7 mod 12
+Q:f(n) = 0 for 693 of 816 = 0.8492 : star indices S_1..S_816
+mean divisor count tau(n): all n = 15.356 ; class = 5.947 ; split class = 3.395 ; non-split class = 7.766
+positions i = 15..816 (802 of them); bucket-matched expectations (exact, mean over one uniformly drawn position per bucket):
+  expected number with Q:f = 0: class jitter 643.3 of 802, split-class jitter 732.8 of 802
+  expected mean divisor count: class jitter 5.660, split-class jitter 3.304
+observed for the sets S_i + c, i = 15..816 (c = 0 is the star set; S_i - 60 and S_i - 84 have every prime factor 1 or 11 mod 12; S_i - 12 and S_i - 24 may contain the primes 5 and 7):
+  c =    0: Q:f = 0 for 681 of 802; mean divisor count 4.346; positions with every prime factor 1 or 11 mod 12: 802 of 802; all inside their own bucket range: True
+  c =  -12: Q:f = 0 for 651 of 802; mean divisor count 5.609; positions with every prime factor 1 or 11 mod 12: 642 of 802; all inside their own bucket range: True
+  c =  -24: Q:f = 0 for 649 of 802; mean divisor count 5.199; positions with every prime factor 1 or 11 mod 12: 687 of 802; all inside their own bucket range: True
+  c =  -60: Q:f = 0 for 687 of 802; mean divisor count 4.231; positions with every prime factor 1 or 11 mod 12: 802 of 802; all inside their own bucket range: True
+  c =  -84: Q:f = 0 for 680 of 802; mean divisor count 4.236; positions with every prime factor 1 or 11 mod 12: 802 of 802; all inside their own bucket range: True
+done
+
+exit code 0

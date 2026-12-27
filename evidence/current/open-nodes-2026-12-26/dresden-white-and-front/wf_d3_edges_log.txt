@@ -1,0 +1,9 @@
+1. leaf-edge rules on the 41 pages of the three long runs (a side counts as found when the longest gap run in its 25 % zone is at least 5 columns wide):
+   rule A (max < 70, at least 50 % of rows): left edge found 6 of 41, right edge 5 of 41, both 1 of 41; both found by run: F29-F45 0 of 17; F51-F60 0 of 10; F61-F74 1 of 14
+   rule B (max < 110, at least 40 % of rows): left edge found 12 of 41, right edge 14 of 41, both 8 of 41; both found by run: F29-F45 6 of 17; F51-F60 1 of 10; F61-F74 1 of 14
+   rule C (max < 130, at least 50 % of rows): left edge found 22 of 41, right edge 23 of 41, both 11 of 41; both found by run: F29-F45 8 of 17; F51-F60 1 of 10; F61-F74 2 of 14
+   pages with both edges under rule C: [32, 33, 43, 44, 45, 46, 47, 48, 63, 77, 78]
+   the rule width of the gap runs found under rule C (columns), left: [5, 5, 6, 9, 10, 10, 10, 10, 10, 11, 11, 12, 12, 13, 14, 17, 19, 19, 19, 19, 25, 31]; right: [5, 5, 5, 6, 8, 9, 9, 9, 9, 9, 10, 11, 11, 12, 12, 12, 14, 18, 20, 21, 30, 50, 69]
+2. WF-D3 status: BLOCKED before the rim / field split. The split needs a leaf edge on both sides of each page; no automatic rule written here finds both edges on all 41 pages (rule A: 1 of 41). By eye (copies in the evidence folder): facsimile pdf 32 has a black gap between its leaf and each neighbour; pdf 56 has no black gap on its left, where the fibrous edge strip lies between two painted red bands.
+   what unblocks it: a table of the leaf edge x (left and right) for each of the 41 pages, read by eye from the page images, or his rule for where a leaf ends; the split (rim = between the leaf edge and the frame line, field = inside it; frame line = the red earthy column maximum within 12 % of the leaf width; decision rule in PREREG.md) is then a short run.
+3. evidence copies written (name, bytes, sha256 equals the source file): [('wdl_pdf032_p-037.jpg', 285194, True), ('wdl_pdf056_p-061.jpg', 277996, True), ('slub_032.jpg', 441093, True)]

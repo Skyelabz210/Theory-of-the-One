@@ -1,0 +1,12 @@
+--- a/coordinator-independent-checks/coord_indep_t5.py
++++ b/coordinator-independent-checks/coord_indep_t5.py
+@@ -8,7 +8,8 @@
+ from cypari import pari
+ t0 = time.perf_counter_ns()
+ pari.allocatemem(2 * 10**9)
+-rows = list(csv.DictReader(open('/home/claude/agents/_shared/uploads_named/square_relation_multipliers_by_lane_and_prime.csv')))
++# the CSV is the researcher's upload (not in this repository); its path is the first argument:  python3 -I coord_indep_t5.py PATH_TO_square_relation_multipliers_by_lane_and_prime.csv
++rows = list(csv.DictReader(open(sys.argv[1])))
+ series = defaultdict(list)
+ for r in rows:
+     series[(int(r['lane']), r['depth_parity'], int(r['k_prime']))].append((int(r['prime_q']), int(r['lambda_q_on_the_lane']), int(r['mismatches'])))

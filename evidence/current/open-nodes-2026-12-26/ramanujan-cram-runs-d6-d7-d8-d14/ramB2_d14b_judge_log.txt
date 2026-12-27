@@ -1,0 +1,22 @@
+node D14b, judge step, started 2026-12-26 20:39:50 UTC
+route: log-derivative (Miller) recurrence for the powers in exact integers, plain exact convolution for the products; no float, no Garner, no mixed radix, no Fermat inverse
+E_21 = 370371188237525 (zigzag 370371188237525, harness secant_numbers 370371188237525: equal True)
+E_25 = 15514534163557086905 (zigzag 15514534163557086905, harness secant_numbers 15514534163557086905: equal True)
+validation on s = 21 (the first pass judge, the harness Z class, 466 s):
+  s = 21: c_delta = 370371188237525/1; theta^42 by Miller 10 ms; V and G_delta 4 ms; 5 products 1209 ms; total 1225 ms
+  the n-th product starts at address n with reading 1 and nothing before it: True
+  after taking off the 5 terms, non-zero coefficients left of 2000 addresses: 0
+  raw coefficients [31111179807757792, -591116814221942528, 1520351912109842432, -48828125000040448, 2097152]
+  equal to the first-pass judge integers (D14_squares_s21_line.csv, column judge_integer): True
+  line: 370371188237525 f_42(q) = 15555589903878896 f^60(-q) f^-18(q^2) + -295558407110971264 f^36(-q) f^6(q^2) + 760175956054921216 f^12(-q) f^30(q^2) + -24414062500020224 f^-12(-q) f^54(q^2) + 1048576 f^-36(-q) f^78(q^2)
+judge for s = 25 (n = 6, 50 squares):
+prediction file ramB/ramB2_d14b_prediction.txt: 1214 bytes, sha256 a9dae21d84cbbb8353c09a4559c9aebcfd9b12ab2837959653a68e1fd84234ac (unchanged since it was written)
+  s = 25: c_delta = 15514534163557086905/1; theta^50 by Miller 12 ms; V and G_delta 6 ms; 6 products 1536 ms; total 1555 ms
+  the n-th product starts at address n with reading 1 and nothing before it: True
+  after taking off the 6 terms, non-zero coefficients left of 2000 addresses: 0
+  raw coefficients of 2 num f_50: [1551453416355641581632, -41889243367498941212160, 266831092635676239953920, -159541230803448715345920, 488281250000000778240, -33554432]
+  gcd with 2 num: 2 -> left 15514534163557086905, coefficients [775726708177820790816, -20944621683749470606080, 133415546317838119976960, -79770615401724357672960, 244140625000000389120, -16777216]
+  line: 15514534163557086905 f_50(q) = 775726708177820790816 f^76(-q) f^-26(q^2) + -20944621683749470606080 f^52(-q) f^-2(q^2) + 133415546317838119976960 f^28(-q) f^22(q^2) + -79770615401724357672960 f^4(-q) f^46(q^2) + 244140625000000389120 f^-20(-q) f^70(q^2) + -16777216 f^-44(-q) f^94(q^2)
+  prediction: last coefficient -16777216: True (judge -16777216); second-last 244140625000000389120: True (judge 244140625000000389120); left side E_25 15514534163557086905: True (judge 15514534163557086905)
+  digits of the raw coefficients: [22, 23, 24, 24, 21, 8]
+total 3024 ms; finished 2026-12-26 20:39:54 UTC

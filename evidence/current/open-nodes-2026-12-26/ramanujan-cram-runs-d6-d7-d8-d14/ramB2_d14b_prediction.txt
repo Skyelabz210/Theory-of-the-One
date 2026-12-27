@@ -1,0 +1,10 @@
+ramB2 prediction file for node D14b, written before the judge and before the trays ran.
+node: D14b (s = 25, n = 6 products, 50 squares)
+claim (REPORT.md section 12, the formulas fitted on s = 9, 13, 17, 21 in D14_pattern_check_log.txt): the reduced line  E_25 f_50(q) = sum over k = 1..6 of K_k f^b_k(-q) f^a_k(q^2)
+  with (b_k, a_k) = (4s - 24k, 24k - 2s) = [(76, -26), (52, -2), (28, 22), (4, 46), (-20, 70), (-44, 94)]
+  has last coefficient K_6 = -(-16)^6 = -16777216
+  and second-last coefficient K_5 = (-1)^6 2^(s-13) (5^(s-1) + 4s - 5) = 244140625000000389120
+test: the judge (exact integers, own route, outside the tray path), then the trays and the contract (four controls first; coefficients read at the boundary by State.admit and State.boundary_X, K derived at each read; a coefficient past the first lift is read at the next lift); the line is checked at every address of every tray
+pass: both coefficients equal the values above
+fail: either differs; the first difference is recorded and explained
+also recorded before the run, not part of the gate: the left side is E_25 = 15514534163557086905 (the secant number E_24 of the Euler zigzag sequence, by the Seidel-Entringer boustrophedon in integers)

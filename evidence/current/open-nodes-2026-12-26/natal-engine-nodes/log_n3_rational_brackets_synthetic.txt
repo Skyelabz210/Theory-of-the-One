@@ -1,0 +1,30 @@
+natalEngine N3 log: rational half-angle brackets (RB provider) on chart S1 (public synthetic).
+Each fixed angle (reduced to the first octant) is bracketed between the simplest rationals t1 <= tan(r/2) <= t2; each rational is certified by one engine sign read (phase "cert").
+The circle points (2pq, q^2-p^2, p^2+q^2) give sin/cos bounds over a common denominator; the cusp cross products are then short products (phase "cusp").
+
+HINT ROUTE (candidate cell from an integer arctangent + two edge reads), five resolutions
+N3 rational half-angle brackets (hint route), chart S1, systems regiomontanus, placidus
+  resolution                 notch  series reads  series max bits  RB cusp reads  RB cusp max bits  RB certificate reads  certificate max bits  fixed angles  steps series  steps RB  ms series  ms RB  RB rung  cells equal
+  1 degree              (4, 9, 12)            29            1,230             29               236                    84                   504            42         3,072     3,790         98    254        5          yes
+  1 arcminute         (10, 15, 20)            29            4,219             29               428                    92                 1,394            46         5,736     6,418        334    732        6          yes
+  1 arcsecond          (9, 13, 16)            29            4,400             29               368                    92                 1,093            46         5,736     5,614        360    426        6          yes
+  0.001 arcsecond      (9, 13, 17)            29            5,081             29               405                    94                 1,261            47         5,736     5,692        315    577        6          yes
+  0.000001 arcsecond  (11, 17, 23)            29            7,064             29               559                    94                 2,198            47         6,624     7,324        277    962        7          yes
+
+BISECTION ROUTE, 1 arcsecond
+N3 rational half-angle brackets (bisection route), chart S1, systems regiomontanus, placidus
+  resolution         notch  series reads  series max bits  RB cusp reads  RB cusp max bits  RB certificate reads  certificate max bits  fixed angles  steps series  steps RB  ms series  ms RB  RB rung  cells equal
+  1 arcsecond  (9, 13, 16)           483            4,417            486               383                   682                 1,096           341        35,596    32,605      1,330  1,515        6          yes
+
+BITS OF THE LARGEST SIGN-READ INTEGER BY LAYER (hint route)
+resolution | notch | series route max bits | RB cusp-layer max bits | RB certificate max bits | RB cusp reads | RB certificate reads | certificates
+1 degree | (4, 9, 12) | 1230 | 236 | 504 | 29 | 84 | 84
+1 arcminute | (10, 15, 20) | 4219 | 428 | 1394 | 29 | 92 | 92
+1 arcsecond | (9, 13, 16) | 4400 | 368 | 1093 | 29 | 92 | 92
+0.001 arcsecond | (9, 13, 17) | 5081 | 405 | 1261 | 29 | 94 | 94
+0.000001 arcsecond | (11, 17, 23) | 7064 | 559 | 2198 | 29 | 94 | 94
+
+PERTURBED WITNESS (a certified rational moved outside its bound; the certificate read must refuse it)
+  poisoned witness                                 judge reads                                engine reads  angles tried (judge)  angles tried (engine)
+  t1                judge: 12 refused, 0 ACCEPTED, 0 unchanged  engine: 4 refused, 0 ACCEPTED, 0 unchanged                    12                      4
+  t2                judge: 11 refused, 0 ACCEPTED, 1 unchanged  engine: 3 refused, 0 ACCEPTED, 1 unchanged                    12                      4

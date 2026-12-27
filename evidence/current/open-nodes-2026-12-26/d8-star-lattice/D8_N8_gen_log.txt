@@ -1,0 +1,19 @@
+series built: modulus 30030, N = 8000000, NCHK = 30000
+CHECK C1 chi0 (definition, to NCHK) = 2 F0 - phi0(-q): 0 of 30001 differ
+CHECK C2 chi1 (definition, to NCHK) = 2 F1 + phi1(-q)/q: 0 of 30001 differ
+CHECK C7 phi0(q) -> phi0(-q) = sum (-1)^n q^(n^2) (q;q^2)_n: 0 of 8000001 differ
+CHECK C8 phi1(q) -> phi1(-q), /q = -sum (-1)^n q^(n^2+2n) (q;q^2)_n: 0 of 8000000 differ
+CHECK C3 f + 4 psi(-q) = theta4(q)/(-q;q): 0 of 8000001 differ
+CHECK C4 2 phi(-q) - f = theta4(q)/(-q;q): 0 of 8000001 differ
+Euler products and Watson sum done
+CHECK C5 4 Q:chi - Q:f = 3 theta4(q^3)^2: 0 of 8000001 differ
+CHECK C6 Q:f (definition) = Q:f (Watson's sum): 0 of 8000001 differ
+modulus 30030: 19 rows of 8000001 written
+
+gen17 modulus 30030, N = 8000000: rc 0 seconds 421.4
+first 4,000,001 entries of each of the 19 rows versus the N = 4,000,000 file: differing entries 0 of 76000019
+largest stored value 30029 (modulus 30030, so below 30030)
+sha256 ser17_30030_8000000.bin = 75921e4b39f78eec355f6290679739ea0c35ac6657daba5b7f29622d50219e78  size 608000076
+total 422 s
+
+exit code 0

@@ -1,0 +1,18 @@
+1. C source wf_x4_sigma_lifts.c: 11132 bytes, 240 lines; floating-point types or conversion specifiers in the code (comments removed): 0
+   build: gcc -O3 -march=native -std=c11 -Wall -Wextra -o /home/claude/agents/whiteFront/code/wf_x4_sigma_lifts /home/claude/results/whiteFront/wf_x4_sigma_lifts.c | return code 0 | compiler messages: none
+2. earlier Python run rebuilt on the 40 weights of lifts 1 and 2 (w = 32 + 36 K, K = 0..36, and 284 + 1332 j, j = 0..2), modulus 37^3 = 50653, exact tangent numbers to index 2947: 4.5 s
+3. control (i), C at modulus 37^3 on the 40 weights (return code 0): pivot S_B equal as a full residue on 40 of 40: True | c equal on the 35 readable weights (pivot a unit mod 37) and unreadable at the same 5: True | Euler number mod 37^3 and Bernoulli route -T/u equal to the exact values on 40 of 40: True | sigma route equals Bernoulli route as full residues in C at every readable weight: True (35 of 35)
+   unreadable weights in C (pivot not a unit mod 37): [680, 1184, 1220, 1256, 1292]
+4. control (ii), the same weights at modulus 37^6 = 2565726409 (unsigned __int128 accumulation, uint64 only up to 2 terms): residues mod 37^3 equal those at 37^3 on 35 of 35 readable weights: True | sigma route equals Bernoulli route as full residues mod 37^6: True
+5. control (iii), w = 11996 (dimension 1000) at modulus 37^4 = 1874161: Python build (numpy int64 convolutions, 2.3 s): pivot S_B = 196618, c = None | C: S_B = 196618, c = None (pivot divisible by 37: not readable on lane 37 alone, in both) | agree: True
+5. control (iii), w = 12008 (dimension 1001) at modulus 37^4 = 1874161: Python build (numpy int64 convolutions, 1.6 s): pivot S_B = 37185, c = None | C: S_B = 37185, c = None (pivot divisible by 37: not readable on lane 37 alone, in both) | agree: True
+5. control (iii), w = 12020 (dimension 1002) at modulus 37^4 = 1874161: Python build (numpy int64 convolutions, 1.5 s): pivot S_B = 1859306, c = 838494 | C: S_B = 1859306, c = 838494 | sigma route equals Bernoulli route as full residues mod 37^4: True | agree: True
+6. timing (integer milliseconds, C program, one process, nice 15):
+   dimension 1000 (w = 11996): series 2 ms + rows 34 ms + Euler triangle 80 ms = 116 ms | sigma route equals Bernoulli route: -1 (1 = equal, -1 = pivot not a unit) | pivot unit mod 37: False
+   dimension 2000 (w = 23996): series 14 ms + rows 292 ms + Euler triangle 289 ms = 595 ms | sigma route equals Bernoulli route: 1 (1 = equal, -1 = pivot not a unit) | pivot unit mod 37: True
+   cube law from dimension 1000 (116 ms): time(k) = 116 x (k / 1000)^3 ms; check at dimension 2000: estimate 928 ms, measured 595 ms
+   estimate at dimension 3132: 3563 ms = 3 s = 0 min
+   estimate at dimension 7239: 44004 ms = 44 s = 0 min
+   estimate for the two weights together: 47567 ms = 0 min 47 s of one core; limit 90 min = 5400000 ms; decision: RUN w = 37,580 and 86,864 (job below)
+   all controls pass: True
+total 11.2 s

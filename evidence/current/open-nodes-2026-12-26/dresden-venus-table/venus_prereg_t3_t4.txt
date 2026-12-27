@@ -1,0 +1,33 @@
+venus: TESTS 3 and 4, statements written BEFORE the run (cell printed these lines first, then computed)
+
+TEST 3, sites (open test 3 of the brief)
+  Claim under test: the first run's offsets do not depend on where the observer stood.  The first run used Chichen Itza
+  (20.683 N, 88.569 W).  Copan, Tikal and Mayapan are the three other sites the brief names.
+  Test: move the observer to each site (coordinates from Wikipedia, read 2026-12-26, listed below), redo the whole
+  PyEphem calculation (conjunction day, Venus horizon crossing, Sun depression at the crossing, first/last appearance
+  days for the 4.5 / 5.5 / 6.5 degree rules), build the same station table (2 bases x 2 C x 4 stations = 16 middle offsets
+  per site, rule 5.5, middle = 33rd of the 65 sorted cycles) and subtract the Chichen Itza middle offset.
+  PASS: all 48 differences (3 sites x 16) are within 1 day, and the spread over all four sites of every one of the 16
+        middle offsets is at most 1 day.
+  FAIL: any difference larger than 1 day.  On FAIL: list the events and offsets that differ and say why (latitude changes
+        the depression at the crossing, longitude changes the local day label), then run the next test at once.
+  Expectation written before the run: PASS (latitude 14.8 to 20.7 N moves the horizon-crossing time of Venus by minutes
+        only; the local day label moves by at most 4 minutes of clock).  Coordinates and the five-minute scale are
+        my expectation, not a result.
+
+TEST 4, day boundary (open test 4 of the brief)
+  Claim under test: counting the day from sunrise or from sunset instead of midnight moves no station offset by more
+  than 1 day.
+  Test: for every event of the 5.5 rule (and 4.5 / 6.5) take the actual instant of Venus's horizon crossing and the
+  actual sunrise and sunset (Sun's centre at altitude -0.8333 deg, no refraction model beyond that standard value) of the
+  same civil day.  Relabel the event under three boundary conventions, using the actual instants:
+    V1  the day begins at sunrise and carries the civil date of that sunrise;
+    V2  the day begins at sunset and carries the civil date of the daylight that follows;
+    V3  the day begins at sunset and carries the civil date of that sunset.
+  Then rebuild the station table and subtract the midnight value (V0).
+  PASS: every middle offset, and every one of the 1040 x 3 per-cycle offsets, moves by at most 1 day under V1, V2, V3.
+  FAIL: any move larger than 1 day; then find which events (which kind of appearance, which minutes before sunrise or
+        after sunset) and why.
+  Expectation written before the run: PASS with a move of exactly 1 day for the two morning stations under V1/V3
+        (offset +1) and for the two evening stations under V2 (offset -1), and 0 for the others; this follows if every
+        morning crossing precedes sunrise and every evening crossing follows sunset.  The run checks that with the instants.

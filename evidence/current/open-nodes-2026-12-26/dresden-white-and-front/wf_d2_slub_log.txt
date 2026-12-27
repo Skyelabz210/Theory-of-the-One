@@ -1,0 +1,50 @@
+0. SLUB files: sha256 recomputed equals the stored list for 78 of 78; sizes [(1000, 2024)]; ICC profiles in the SLUB files: ['none']
+   WDL page files (extracted by pdfimages -j; JPEG streams byte-identical to the PDF): ICC profiles {'sRGB IEC61966-2.1 (3144 bytes)': 78}
+1. pooled white pixels over the 78 interiors at threshold 200, facsimile: 6627319 of 48092616 ; SLUB at 200: 16454061 of 105577680; per million: facsimile 137803, SLUB at 200 155847
+   calibrated SLUB white threshold (same pooled white share as the facsimile at 200, integer cross-multiplied): t* = 202; per million at t*: 133798; at t*-1: 144629; at t*+1: 123437
+2. measured both imagings at white thresholds [180, 190, 200, 202, 210, 220]; 66.9 s
+   control: the histogram count of white at 200 equals the class count of the transform on all 156 page images: True
+   control: the facsimile side letters at 200 rebuilt here equal the earlier ledger side_200 on all 78 pages: True
+3. GATE at the base thresholds (wmn 200, wsp 30, ink 80, ...; ROI 12-88 % x, 6-94 % y):
+   F29-F45 (pdf 32-48, 17 pages): facsimile LRLRLRLRLRLRLRLRL | SLUB LRLRLRLRLRLRLRLRL | identical True | differing pdf pages []
+   F61-F74 (pdf 65-78, 14 pages): facsimile RLRLRLRLRLRLRL | SLUB RLRLRLRLRLRLRL | identical True | differing pdf pages []
+   F51-F60 (pdf 54-63, 10 pages): facsimile RLRLRLRLRL | SLUB RLRLRLLLRL | identical False | differing pdf pages [60]
+   WF-D2 verdict as pre-registered: FAIL (three strings identical: [True, True, False])
+   beside: F46-F50 (pdf 49-53) facsimile LLLLL | SLUB LLLLL
+   all 78 pages: side letter equal at the base thresholds on 77 of 78
+   shift control (SLUB page i against facsimile page i+1; a gate that cannot fail would not tell the difference): F29-F45: 0 of 16; F61-F74: 0 of 13; F51-F60: 1 of 9
+4. control of the counting formula against brute force on 4 small cases: True
+   facsimile F29-F45: 8 R and 9 L, 16 side changes of 16 folds; arrangements of these letters with at least 16 changes: 1 of 24310
+   facsimile F61-F74: 7 R and 7 L, 13 side changes of 13 folds; arrangements of these letters with at least 13 changes: 2 of 3432
+   facsimile F51-F60: 5 R and 5 L, 9 side changes of 9 folds; arrangements of these letters with at least 9 changes: 2 of 252
+   SLUB F29-F45: 8 R and 9 L, 16 side changes of 16 folds; arrangements of these letters with at least 16 changes: 1 of 24310
+   SLUB F61-F74: 7 R and 7 L, 13 side changes of 13 folds; arrangements of these letters with at least 13 changes: 2 of 3432
+   SLUB F51-F60: 4 R and 6 L, 7 side changes of 9 folds; arrangements of these letters with at least 7 changes: 25 of 210
+5. beside the gate (not part of the pre-registered pass condition): same threshold t on both imagings, identical strings of the three runs:
+   t=180: [True, True, True]  | pages with equal side letter 78 of 78
+   t=190: [True, True, False]  | pages with equal side letter 76 of 78
+   t=200: [True, True, False]  | pages with equal side letter 77 of 78
+   t=202: [True, True, False]  | pages with equal side letter 75 of 78
+   t=210: [True, False, True]  | pages with equal side letter 76 of 78
+   t=220: [True, False, False]  | pages with equal side letter 75 of 78
+   calibration reading: SLUB at t*=202 against the facsimile at 200:
+   F29-F45: facsimile LRLRLRLRLRLRLRLRL | SLUB LRLRLRLRLRLRLRLRL | identical True | differing pdf pages []
+   F61-F74: facsimile RLRLRLRLRLRLRL | SLUB RLRLRLRLRLRLRL | identical True | differing pdf pages []
+   F51-F60: facsimile RLRLRLRLRL | SLUB RLRLRLLLRL | identical False | differing pdf pages [60]
+   pages with equal side letter, SLUB t*=202 against facsimile 200: 76 of 78
+6. H1-H11 at the base point. control: the facsimile result run here equals the base row of the D1 table on all 11 results: True
+   H1: facsimile 38/38 pass True | SLUB 36/38 pass False
+   H2: facsimile 0/4 pass True | SLUB 0/4 pass True
+   H3: facsimile 38/38 pass True | SLUB 38/38 pass True
+   H4: facsimile 54/68 pass True | SLUB 52/68 pass True
+   H5: facsimile 54/68 pass True | SLUB 56/68 pass True
+   H6: facsimile 46/32 pass True | SLUB 45/33 pass True
+   H7: facsimile 28/28/30/31 pass True | SLUB 26/27/29/30 pass True
+   H8: facsimile 61/78 pass True | SLUB 61/78 pass True
+   H9: facsimile 26101/2802670/1275636/45289946 pass True | SLUB 12972/8250530/751154/97327150 pass True
+   H10: facsimile 4557/121932/233416/6043788/202/175510/44416/2907350 pass True | SLUB 1230/601985/76203/12933615/16/474857/12571/6292943 pass False
+   H11: facsimile 116/8 pass True | SLUB 130/10 pass True
+   pass vectors: facsimile 11111111111 | SLUB 01111111101
+7. canvas-index check: SLUB page whose 24 x 12 white per-mille grid is closest (sum of absolute differences) to the facsimile page of the same pdf index: 78 of 78; others (slub canvas, closest facsimile page): []
+   the four pale leaves (pdf 29, 30, 31, 64): white pixels per million of the interior, facsimile / SLUB at 200: [(29, 322666, 347576), (30, 191340, 208524), (31, 181218, 203111), (64, 63432, 71806)]
+total 66.9 s

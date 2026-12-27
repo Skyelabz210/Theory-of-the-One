@@ -1,0 +1,23 @@
+# lines added to ramB's copy of d1_paper18_part2.py (inside run_part2_squares, after the loop over s); the rest of the file is unchanged
+# unmodified sha256 d7cf5cb2eaf66455697dd40363a19ae94980a407b783b3ff3b55c85ef359e084
+# edited     sha256 592233e801b6f6a75f5dd92c504a5de5b1caaf07f5d6432da2305e226ed1bd65
+    # ramB2 (second pass, H-keys closing test): the two f_22 variants of the earlier run (rows 'R18-0299 [f_22] as the web copy prints it' and
+    # 'R18-0299 [f_22] with 1109416 and -944768, ...' of tray_test_results.csv), added to ramB's copy of the harness only.  Same left side as the
+    # s = 11 test above (the series 50521 f_22 cleared of denominators); the right side takes the printed pair, then the pair that the first two addresses force.
+    K11, c11 = F_TABLE[11][0], c_delta(11)
+
+    def fn_f22(s, terms):
+        L = (php(s, 22) - 1) * (K11 * c11.numerator) - G_delta(s, 11) * (2 * K11 * c11.denominator)
+        Rr = s.zero
+        for coef, a, b in terms:
+            Rr = Rr + eta_term(s, a, b) * (2 * c11.numerator * coef)
+        return L, Rr
+    printed11 = F_TABLE[11][1]
+    forced11 = [(1109416, 2, 20), (-944768, 26, -4)]
+    rhs_printed = ' + '.join(f'{coef} f^{a}(q^2) f^{b}(-q)' for coef, a, b in printed11)
+    B.run('R18-0299 [f_22] as the web copy prints it',
+          f'{K11} f_22(q) = {rhs_printed}, with f_22 = sum (r_22(n) - delta_22(n)) q^n, delta from his Lambert series, c = {c11}   [cleared of denominators]',
+          lambda s: fn_f22(s, printed11), note='copy under test: 1103272 and -821888; this pair reproduces address 2 exactly and misses address 1 by 6144')
+    B.run('R18-0299 [f_22] with 1109416 and -944768, R18-0298 (147), R18-0282 (136), R18-0296 (145), R18-0278 (134)',
+          f'{K11} f_22(q) = 1109416 f^20(-q) f^2(q^2) - 944768 f^26(q^2)/f^4(-q)   [the pair that the first two addresses force]',
+          lambda s: fn_f22(s, forced11), note='50521 x 22 - 2046 = 1109416 is 50521 (r_22(1) - delta_22(1)); the printed 1103272 is 6144 less')

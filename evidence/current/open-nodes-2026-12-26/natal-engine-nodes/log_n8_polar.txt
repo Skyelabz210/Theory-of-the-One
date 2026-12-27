@@ -1,0 +1,114 @@
+natalEngine N8 log: the Placidus family (semi-arc systems) against latitude. No chart: the clocks are supplied as lattice cells.
+unchecked first-run route = the judge without the cos(eps + |phi|) read, bracket (0, 60 degrees) assumed, end reads f(0) > 0 > f(60 degrees) only.
+Comparators are labelled baseline (IEEE 754): the own float port of the definitions and the app's own house code run by node on the same clocks.
+N8 Placidus family against latitude (clocks supplied: obliquity 23.44 degrees, polar circle at 66.56 degrees), N = 1,296,000
+  side  latitude  sidereal angle   result                                  detail  engine=judge / engine refused  baseline (IEEE 754) float port  baseline (IEEE 754) app code  unchecked first-run route
+  N          0.5           186/5    cells             notch (7, 11, 13) reads 346                            yes                           6/0/0                         6/0/0                          -
+  N          0.5          1058/5    cells              notch (5, 9, 10) reads 319                            yes                           6/0/0                         6/0/0                          -
+  N           30           186/5    cells             notch (7, 11, 13) reads 335                            yes                           6/0/0                         6/0/0                          -
+  N           30          1058/5    cells              notch (5, 9, 10) reads 319                            yes                           6/0/0                         6/0/0                          -
+  N           60           186/5    cells             notch (7, 11, 13) reads 344                            yes                           6/0/0                         6/0/0                          -
+  N           60          1058/5    cells             notch (7, 11, 13) reads 353                            yes                           6/0/0                         6/0/0                          -
+  N           65           186/5    cells             notch (7, 11, 13) reads 382                            yes                           6/0/0                         6/0/0                          -
+  N           65          1058/5    cells             notch (7, 11, 13) reads 348                            yes                           6/0/0                         6/0/0                          -
+  N           66           186/5    cells             notch (7, 11, 13) reads 344                            yes                           6/0/0                         6/0/0                          -
+  N           66          1058/5    cells             notch (7, 11, 13) reads 356                            yes                           6/0/0                         6/0/0                          -
+  N         66.5           186/5    cells             notch (7, 11, 13) reads 336                            yes                           6/0/0                         6/0/0                          -
+  N         66.5          1058/5    cells             notch (7, 11, 13) reads 375                            yes                           6/0/0                         6/0/0                          -
+  N        66.55           186/5    cells             notch (7, 11, 13) reads 358                            yes                           6/0/0                         6/0/0                          -
+  N        66.55          1058/5    cells             notch (9, 13, 16) reads 365                            yes                           6/0/0                         6/0/0                          -
+  N       66.559           186/5    cells             notch (7, 11, 13) reads 374                            yes                           6/0/0                         6/0/0                          -
+  N       66.559          1058/5    cells             notch (9, 13, 16) reads 396                            yes                           6/0/0                         6/0/0                          -
+  N      66.5599           186/5    cells             notch (7, 11, 13) reads 384                            yes                           6/0/0                         6/0/0                          -
+  N      66.5599          1058/5    cells             notch (7, 11, 13) reads 407                            yes                           6/0/0                         6/0/0                          -
+  N        66.56           186/5  REFUSED  the sign of cos(eps + |phi|) is undeci                            yes                   returns cusps                 returns cusps              returns cells
+  N        66.56          1058/5  REFUSED  the sign of cos(eps + |phi|) is undeci                            yes                   returns cusps                 returns cusps              returns cells
+  N      66.5601           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  N      66.5601          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  N       66.561           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  N       66.561          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  N        66.57           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  N        66.57          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           67           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           67          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           70           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           70          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           80           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           80          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           89           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  N           89          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S          0.5           186/5    cells             notch (7, 11, 13) reads 328                            yes                           6/0/0                         6/0/0                          -
+  S          0.5          1058/5    cells              notch (5, 9, 10) reads 333                            yes                           6/0/0                         6/0/0                          -
+  S           30           186/5    cells             notch (9, 13, 16) reads 336                            yes                           6/0/0                         6/0/0                          -
+  S           30          1058/5    cells             notch (7, 11, 13) reads 348                            yes                           6/0/0                         6/0/0                          -
+  S           60           186/5    cells             notch (7, 11, 13) reads 348                            yes                           6/0/0                         6/0/0                          -
+  S           60          1058/5    cells             notch (7, 11, 13) reads 351                            yes                           6/0/0                         6/0/0                          -
+  S           65           186/5    cells             notch (7, 11, 13) reads 349                            yes                           6/0/0                         6/0/0                          -
+  S           65          1058/5    cells             notch (9, 13, 16) reads 353                            yes                           6/0/0                         6/0/0                          -
+  S           66           186/5    cells             notch (9, 13, 16) reads 335                            yes                           6/0/0                         6/0/0                          -
+  S           66          1058/5    cells              notch (5, 9, 10) reads 339                            yes                           6/0/0                         6/0/0                          -
+  S         66.5           186/5    cells             notch (9, 13, 16) reads 377                            yes                           6/0/0                         6/0/0                          -
+  S         66.5          1058/5    cells             notch (9, 13, 16) reads 357                            yes                           6/0/0                         6/0/0                          -
+  S        66.55           186/5    cells             notch (7, 11, 13) reads 353                            yes                           6/0/0                         6/0/0                          -
+  S        66.55          1058/5    cells            notch (11, 15, 19) reads 374                            yes                           6/0/0                         6/0/0                          -
+  S       66.559           186/5    cells             notch (7, 11, 13) reads 376                            yes                           6/0/0                         6/0/0                          -
+  S       66.559          1058/5    cells              notch (5, 9, 10) reads 368                            yes                           6/0/0                         6/0/0                          -
+  S      66.5599           186/5    cells             notch (7, 11, 13) reads 386                            yes                           6/0/0                         6/0/0                          -
+  S      66.5599          1058/5    cells             notch (7, 11, 13) reads 400                            yes                           6/0/0                         6/0/0                          -
+  S        66.56           186/5  REFUSED  the sign of cos(eps + |phi|) is undeci                            yes                   returns cusps                 returns cusps              returns cells
+  S        66.56          1058/5  REFUSED  the sign of cos(eps + |phi|) is undeci                            yes                   returns cusps                 returns cusps              returns cells
+  S      66.5601           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  S      66.5601          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  S       66.561           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  S       66.561          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  S        66.57           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses              returns cells
+  S        66.57          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           67           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           67          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           70           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           70          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           80           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           80          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           89           186/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+  S           89          1058/5  REFUSED  tan(eps) tan|phi| is above 1: the semi                            yes                   returns cusps                       refuses   refused by the end reads
+SUMMARY: 36 runs below the circle, every one with engine = judge and no wrong cell against the baseline (IEEE 754) float port or app code: True; 32 runs at or above the circle, refused by the engine's own read: 32 of 32; the unchecked first-run route still returned cells in 14 of them
+
+COST ON THE APPROACH TO THE POLAR CIRCLE (latitude 66.56 minus delta, obliquity 23.44 degrees, N = 1,296,000, Placidus, sidereal angle 37.2 degrees):
+  66.56 minus (degrees)        notch  raises  sign reads  max bits  rung  engine ms
+  1                      (7, 11, 13)       1         331     3,201     7        455
+  0.1                    (7, 11, 13)       1         335     3,201     7        434
+  0.01                   (7, 11, 13)       1         358     3,201     7        491
+  0.001                  (7, 11, 13)       1         374     3,303     7        487
+  0.0001                 (7, 11, 13)       1         384     3,405     7        490
+  0.00001                (7, 11, 13)       1         389     3,551     7        548
+
+BASELINE (IEEE 754) roots of the four semi-arc equations on (0, 60 degrees) above the polar circle (grid of 20,000 points):
+  side  latitude  sidereal angle  roots of F_1 / F_2 / F_-2 / F_-1 on (0, 60 degrees)  end signs f(0) > 0 > f(60) hold
+  N      66.5601           186/5                                              1/1/1/1                           4 of 4
+  N      66.5601          1058/5                                              1/1/1/1                           4 of 4
+  N       66.561           186/5                                              1/1/1/1                           4 of 4
+  N       66.561          1058/5                                              1/1/1/1                           4 of 4
+  N        66.57           186/5                                              1/1/1/1                           4 of 4
+  N        66.57          1058/5                                              1/1/2/1                           3 of 4
+  N           67           186/5                                              0/1/1/1                           3 of 4
+  N           67          1058/5                                              1/1/0/1                           3 of 4
+  N           70           186/5                                              0/1/1/1                           3 of 4
+  N           70          1058/5                                              1/1/0/1                           3 of 4
+  N           80           186/5                                              0/1/1/1                           3 of 4
+  N           80          1058/5                                              0/0/1/3                           0 of 4
+  N           89           186/5                                              0/0/1/1                           2 of 4
+  N           89          1058/5                                              0/0/1/1                           0 of 4
+  S      66.5601           186/5                                              1/1/1/1                           4 of 4
+  S      66.5601          1058/5                                              1/1/1/1                           4 of 4
+  S       66.561           186/5                                              1/1/1/1                           4 of 4
+  S       66.561          1058/5                                              1/1/1/1                           4 of 4
+  S        66.57           186/5                                              1/1/1/1                           4 of 4
+  S        66.57          1058/5                                              0/1/1/1                           3 of 4
+  S           67           186/5                                              1/1/0/1                           3 of 4
+  S           67          1058/5                                              0/1/1/1                           3 of 4
+  S           70           186/5                                              1/1/0/1                           3 of 4
+  S           70          1058/5                                              0/1/1/1                           3 of 4
+  S           80           186/5                                              0/0/1/0                           0 of 4
+  S           80          1058/5                                              0/0/1/1                           2 of 4
+  S           89           186/5                                              0/0/1/1                           0 of 4
+  S           89          1058/5                                              0/0/1/1                           2 of 4

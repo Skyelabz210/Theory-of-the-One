@@ -1,0 +1,8 @@
+C job: weights [37580, 86864], dimensions [3132, 7239], modulus 37^4 = 1874161
+controls of part 1 (C against Python at lifts 1 and 2, the 37^6 path, dimension 1000 to 1002, sigma = Bernoulli in C): {'sb': True, 'c': True, 'T': True, 'eq': True, 'u128': True, 'eq6': True, 'k1000': True}
+   w =  37580 (k = 3132): pivot S_B = 1249193 (mod 37: 36, unit: True) | c = 861101 | -2c mod 37^4 = 151959 = 3 x 37^3 + 0 | Bernoulli route (Euler number 1114366 mod 37^4, u = 1084697): B_w/w mod 37^4 = 151959 | full residues equal: True | 37^3 divides both: True | reading ((B_w/w)/37^3) mod 37: sigma 3, Bernoulli 3
+   w =  86864 (k = 7239): pivot S_B = 1745180 (mod 37: 1, unit: True) | c = 1266325 | -2c mod 37^4 = 1215672 = 24 x 37^3 + 0 | Bernoulli route (Euler number 1418284 mod 37^4, u = 71637): B_w/w mod 37^4 = 1215672 | full residues equal: True | 37^3 divides both: True | reading ((B_w/w)/37^3) mod 37: sigma 24, Bernoulli 24
+   third route, WF-F1 (wf_f1_lifts67.json, lift 3, shell 49284, candidates j = 0, 1 at w = 37,580 + 49284 j): readings [3, 24] | equal to the sigma readings: True
+   step between the readings at 37,580 and 86,864: (24 - 3) mod 37 = 21 | winding from the two readings alone: -3 x 21^-1 = 21 (mod 37) | lock digit 3 of the earlier run: 21
+WF-X4 as written before the run: pivots units True | sigma route = Bernoulli route as full residues mod 37^4 True | step 21 True | winding 21 True  ->  verdict: PASS
+time: measured {3132: 2153, 7239: 15058} ms (series + rows + Euler triangle) against the cube-law estimate {'3132': 3563, '7239': 44004} ms from dimension 1000 (116 ms); the pair together took 17211 ms of one core

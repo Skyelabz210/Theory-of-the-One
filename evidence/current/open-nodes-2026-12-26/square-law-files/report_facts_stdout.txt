@@ -1,0 +1,96 @@
+(a) THREE READINGS OF "PAIR" at N = 3,000,000 (p(n) tables exist for every pair here); V1 = categories 0+1+2, V2 = category 0, V3 = categories 0+1
+    category 0: no prime of m divides A; 1: some prime of m divides A, none squared; 2: some prime q of m has q^2 dividing A
+    lane  5: pairs V1 63,365  V2 57,397  V3 62,675 (casebook B-09: 62,675)   forced-zero targets V1 5,866  V2 5,631  V3 5,854 (casebook B-11: 5,854)   one-term law mismatches / pairs: cat 0 0/57,397, cat 1 0/5,278, cat 2 577/690
+    lane  7: pairs V1 95,437  V2 81,913  V3 93,049 (casebook B-09: 93,049)   forced-zero targets V1 23,562  V2 22,956  V3 23,516 (casebook B-11: 23,516)   one-term law mismatches / pairs: cat 0 0/81,913, cat 1 0/11,136, cat 2 1989/2,388
+    lane 13: pairs V1 124,536  V2 106,138  V3 121,366 (no casebook number for lane 13)   forced-zero targets V1 6,118  V2 6,098  V3 6,114 (casebook B-11: 6,114)   one-term law mismatches / pairs: cat 0 0/106,138, cat 1 0/15,228, cat 2 2946/3,170
+
+(b) FROM pairs_run_log.txt (first block of each of the four file rows)
+    sq_pairs lane 5 N 30000000 table p5.bin NT 3000000   (0.05 s)
+       FIRSTMISM cat 2 A 1127 m 7 n 47 n2 2301 table 0 expected 2
+       CAT 0 pairs 573617 zero 58595 comp 16554 largest 5593 checked 57397 mism 0 stepdiff 0
+       CAT 1 pairs 52726 zero 2580 comp 2594 largest 5543 checked 5278 mism 0 stepdiff 0
+       CAT 2 pairs 6930 zero 149 comp 353 largest 791 checked 690 mism 577 stepdiff 0
+       FORCED V1 58533 V2 56162 V3 58419
+    sq_pairs lane 7 N 30000000 table p7.bin NT 3000000   (0.07 s)
+       FIRSTMISM cat 2 A 575 m 5 n 24 n2 599 table 1 expected 0
+       CAT 0 pairs 819246 zero 237110 comp 35972 largest 5591 checked 81913 mism 0 stepdiff 0
+       CAT 1 pairs 111354 zero 6524 comp 7480 largest 5543 checked 11136 mism 0 stepdiff 0
+       CAT 2 pairs 23899 zero 562 comp 1640 largest 1115 checked 2388 mism 1989 stepdiff 0
+       FORCED V1 235604 V2 229542 V3 235150
+    sq_pairs lane 13 N 30000000 table p13.bin NT 3000000   (0.07 s)
+       FIRSTMISM cat 2 A 1175 m 5 n 49 n2 1224 table 9 expected 6
+       CAT 0 pairs 1062762 zero 65272 comp 52986 largest 3911 checked 106138 mism 0 stepdiff 0
+       CAT 1 pairs 152604 zero 768 comp 11950 largest 3901 checked 15228 mism 0 stepdiff 0
+       CAT 2 pairs 31807 zero 164 comp 2558 largest 775 checked 3170 mism 2946 stepdiff 0
+       FORCED V1 61289 V2 61095 V3 61253
+    sq_pairs lane 5 N 300000000 table p5.bin NT 3000000   (0.40 s)
+       FIRSTMISM cat 2 A 1127 m 7 n 47 n2 2301 table 0 expected 2
+       CAT 0 pairs 5735231 zero 585868 comp 165560 largest 17693 checked 57397 mism 0 stepdiff 0
+       CAT 1 pairs 527091 zero 25928 comp 25729 largest 17687 checked 5278 mism 0 stepdiff 0
+       CAT 2 pairs 69187 zero 1496 comp 3480 largest 2527 checked 690 mism 577 stepdiff 0
+       FORCED V1 585286 V2 561577 V3 584160
+
+(c) SHA-256 of the uploaded files
+    e5fe85baec88123fa5b3f555294242c5dcc13728c62a578896f0291974939a0b square_law_pairs_checked.csv
+    4fc842d05cacbc278672afeda9e738115d0063819816a832a01317d9e52026fb square_law_ladder_lanes_5_7_13.csv
+
+(d) FLOATING-POINT SCAN of the own sources (A1): lines with float tokens outside comments
+    sq_baseline_samples.py: 7 line(s)
+        line 4 : The judge is baseline_ieee754_hrr: Hardy-Ramanujan-Rademacher p(n) in arbitrary-precision floating point (symp
+        line 5 : Every number it produces is labelled "baseline (arbitrary-precision float)". It never feeds the exact side: th
+        line 17 : """baseline (arbitrary-precision float): exact-integer-valued p(n) by Hardy-Ramanujan-Rademacher; judge only""
+        line 18 : from sympy.functions.combinatorial.numbers import partition
+        line 57 : P(f'PART 1  judge against own tables at {len(ns)} values of n in [{min(ns):,}, {max(ns):,}]: {bad} differ ({ti
+        line 72 : P(f'PART 2  lane {l}, row n <= {N:,}: {len(samples)} sampled pairs with n2 > {NT:,} (largest n2 {max(s[3] for 
+        line 102 : P(f'PART 3  {len(pick)} values of m, largest n2 {max(r[2] for r in rows3):,}: {bad3} differ ({time.time() - t0
+    sq_boundary_check.py: 0 line(s)
+    sq_complete_law.py: 0 line(s)
+    sq_csv_checks.py: 0 line(s)
+    sq_ladder.py: 0 line(s)
+    sq_pairs.c: 0 line(s)
+    sq_pairs_driver.py: 0 line(s)
+    sq_ptable.c: 0 line(s)
+    sq_report_facts.py: 2 line(s)
+        line 34 : print('\n(d) FLOATING-POINT SCAN of the own sources (A1): lines with float tokens outside comments')
+        line 35 : pat = re.compile(r'\bfloat\b|\bdouble\b|\*\*\s*0?\.5|math\.(sqrt|log|exp|pow)|np\.(sqrt|log|exp|float)|\bsqrt\
+    sq_test_nodes.py: 3 line(s)
+        line 17 : '384 hash-sampled pairs against the Hardy-Ramanujan-Rademacher value of p(n2) (sympy partition; baseline (arbi
+        line 25 : 'Hardy-Ramanujan-Rademacher p(n) (sympy; baseline (arbitrary-precision float)) reduced mod 5, 7, 13, 455.', 'e
+        line 69 : R['T03'] = ('PASS' if not bad else 'FAIL', f'{len(s)} sampled pairs, {len(bad)} differ from the judge (baselin
+
+(e) INVENTORY of squareFiles
+       51,729 bytes  REPORT.md
+        1,226 bytes  baseline_mini_ladder.csv
+       18,792 bytes  baseline_pair_samples.csv
+        4,176 bytes  baseline_samples_log.txt
+        1,062 bytes  boundary_check_stdout.txt
+        1,205 bytes  complete_law_log.txt
+          413 bytes  complete_law_summary.csv
+        4,855 bytes  csv_internal_checks_log.txt
+          657 bytes  ladder_extension_rungs.csv
+        3,018 bytes  ladder_recomputed_vs_csv.csv
+        7,736 bytes  ladder_run_log.txt
+        6,164 bytes  pairs_by_m_first64.csv
+        5,621 bytes  pairs_driver_stdout.txt
+          471 bytes  pairs_negative_controls.csv
+        5,369 bytes  pairs_prime_m_zero_prediction.csv
+          826 bytes  pairs_recomputed_vs_csv.csv
+       42,910 bytes  pairs_run_log.txt
+        6,882 bytes  pairs_zero_share_by_octave.csv
+        1,146 bytes  pairs_zero_share_extension.csv
+        1,139 bytes  ptable_check_log.txt
+        6,430 bytes  report_facts_stdout.txt
+        6,085 bytes  sq_baseline_samples.py
+        1,592 bytes  sq_boundary_check.py
+        6,093 bytes  sq_complete_law.py
+        9,054 bytes  sq_csv_checks.py
+       14,587 bytes  sq_ladder.py
+        9,647 bytes  sq_pairs.c
+       10,804 bytes  sq_pairs_driver.py
+        2,117 bytes  sq_ptable.c
+        3,852 bytes  sq_report_facts.py
+       17,972 bytes  sq_test_nodes.py
+       10,419 bytes  test_nodes.csv
+        1,629 bytes  test_nodes_before_runs.csv
+        8,426 bytes  test_nodes_stdout.txt
+    274,104 bytes in 34 files

@@ -1,0 +1,31 @@
+D8 PREDICTION ADDENDUM 1 (preregistration of one more node and of reading rules) -- agent latticeD8, written 2026-12-26 19:31:20 UTC
+Original preregistration: D8_prediction.txt, sha256 d6263a358d36fb5dbaf2a4bd37421f41e1a096bb53322b1a83e1e57e11b4a7c6 (unchanged; this file adds to it, it replaces nothing).
+Written BEFORE nodes D8-N1, D8-N2, D8-N3, D8-N4, D8-N5 and D8-N6 were run. What had been computed when this was written:
+  the main node D8: all 102 (X, p) tests, D8_102_tests.csv sha256 e28290f9aab7bdc4d07abb716d2a8cabd42d6696ccd1f2e1c4a047ac37926824: 30 of 102 REACH the threshold 1/2040, 72 are NOT REACHED, 0 UNSETTLED.
+  By Section 5 of the original file the node D8 status is PASS (some test REACHES). The register's Fail reading ("no coefficient footprint") does not apply to this data.
+  The 102 tests are not independent (examples that are exact consequences of the recorded relations: Q:chi = Q:f mod 3 because 4 Q:chi - Q:f = 3 theta4(q^3)^2; Q:chi0 = Q:phi0 mod 2 because chi0 = 2 F0 - phi0(-q)).
+  Nothing else has been computed at star indices or at any other index set.
+
+1. WHY MORE NODES. A D8 pass says the star-index residues differ from the all-n residues. Three readings are not separated by that statistic:
+   (a) the congruence class: every star number S_k = 6k(k-1)+1 is 1 mod 12;  (b) the position profile: star numbers are denser at small n than uniform positions
+   (the count of stars up to x grows like sqrt(x/6)), so any dependence of the residue law of Q:X(n) on the size of n makes the all-n reference the wrong comparison for them;
+   (c) star-specific arithmetic (24 S_k - 1 = 36 (2k-1)^2 - 13).  N1 separates (a). The new node N6 separates (b). N4 gives an independent window.
+
+2. NEW NODE D8-N6 (jittered class-and-size-matched control). claim: the D8 pass is explained by the class n = 1 mod 12 together with the density profile of the star positions, not by the star positions themselves.
+   test: for i = 1..483 let S_0 = 1, S_484 = 1,402,633 and B_i = { n = 1 mod 12 : (S_(i-1)+S_i)/2 <= n < (S_i+S_(i+1))/2, n <= 1,400,000 } (S_i is in B_i).
+   A jittered set is J = (j_1..j_483) with j_i drawn independently and uniformly from B_i. K = 20000 jittered sets from numpy default_rng(seed 20261227), j_i = first element of B_i + 12 u_i, u_i = rng.integers(0, |B_i|, size K).
+   For each of the 102 (X, p): the same statistic X2 relative to the same all-n counts N_a (exact integers, integer key kappa), for the stars and for each jittered set.
+   Empirical tail of the stars = (1 + #{k : X2(J_k) >= X2(stars)}) / (K + 1), ties count (an exact rational, Monte Carlo over the jitter, not a closed-form tail).
+   pass (star-specific footprint beyond class and size profile): some (X, p) has empirical tail < 1/2040.  fail: none.  status PENDING.
+
+3. READING RULES FOR THE COMBINATION (stated now). For an (X, p) that REACHES in D8:
+   R1: N1 NOT REACHED  -> the footprint is the class n = 1 mod 12 (or the all-n reference is wrong for the class).
+   R2: N1 REACHES and N6 NOT reached (empirical tail >= 1/2040) -> class plus position profile explain it; the stars themselves add nothing detectable at this size.
+   R3: N1 REACHES and N6 reached -> a star-specific footprint beyond class and profile (then N4, N5 are the replication and the neighbourhood checks).
+   N4 reading: an (X, p) that REACHES in D8 and again in N4 replicates in a window where the stars are not concentrated at small n.
+
+4. CLARIFICATIONS (before the runs).
+   N2 status is read literally: PASS iff no (X, p) violates criterion (i) or (iii) of the original text; the number of violations out of 2 x 102 checks is reported with its chance expectation (3-sigma two-sided gives 0.0027 per check, about 0.55 over 204).
+   One-line slip fix: the claim sentences of N3 and N5 say "no footprint"; their pass rule ("some test REACHES") is the rule that is applied, so the claim is read as "does this lane / offset set show a footprint at 0.05 / number of tests".
+   N5 sets: c = -12 drops k = 1 (S_1 - 12 < 0), so s = 482 there; c = -1 keeps position 0; c = +1 and +12 have s = 483.
+   Seeds: N2 default_rng(20261226), N6 default_rng(20261227). Exploratory description (not a node): the share of each residue by n mod 12, printed next to N1.

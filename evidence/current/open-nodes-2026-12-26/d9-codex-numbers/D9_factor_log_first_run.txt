@@ -1,0 +1,46 @@
+prediction sha256 verified: 0f9121ecc0f66f6c92b066dde408019e0360dbddc8e1114b0fde11d95c745f43
+M2 rows skipped (>= 3.317e24): 1
+distinct numbers factored: 830  rows: 1160
+
+PER-TABLE SUMMARY (distinct numbers counted once; k = distinct primes >= 11)
+N1  core      rows    7 distinct    7 | pass(with primes>7)    7 pass(vacuous)   0 FAIL    0 | k=   3 | M1 2^-3 = 1.250e-1 (truncated) | M2 C(9,3)/C(17,3) = 21/170 | PASS
+N2  core      rows   12 distinct   12 | pass(with primes>7)   12 pass(vacuous)   0 FAIL    0 | k=   3 | M1 2^-3 = 1.250e-1 (truncated) | M2 C(9,3)/C(17,3) = 21/170 | PASS
+N3  core      rows    5 distinct    4 | pass(with primes>7)    1 pass(vacuous)   0 FAIL    3 | k=   4 | M1 2^-4 = 6.250e-2 (truncated) | M2 C(14,4)/C(29,4) = 11/261 | FAIL
+W1  core      rows   68 distinct   68 | pass(with primes>7)   34 pass(vacuous)   2 FAIL   32 | k=  50 | M1 2^-50 = 8.881e-16 (truncated) | M2 C(609,50)/C(1229,50) = 1.967e-16 (truncated) | FAIL
+W2  core      rows   69 distinct    4 | pass(with primes>7)    3 pass(vacuous)   0 FAIL    1 | k=   4 | M1 2^-4 = 6.250e-2 (truncated) | M2 C(15,4)/C(33,4) = 91/2728 | FAIL
+W3  core      rows   40 distinct   23 | pass(with primes>7)   14 pass(vacuous)   4 FAIL    5 | k=  13 | M1 2^-13 = 1.220e-4 (truncated) | M2 C(83,13)/C(171,13) = 15149909/307999027518 | FAIL
+W4  core      rows   13 distinct   13 | pass(with primes>7)   13 pass(vacuous)   0 FAIL    0 | k=   2 | M1 2^-2 = 2.500e-1 (truncated) | M2 C(9,2)/C(17,2) = 9/34 | PASS
+W5  core      rows    8 distinct    8 | pass(with primes>7)    8 pass(vacuous)   0 FAIL    0 | k=   1 | M1 2^-1 = 5.000e-1 (truncated) | M2 C(2,1)/C(2,1) = 1/1 | PASS
+W6  core      rows   22 distinct   18 | pass(with primes>7)    5 pass(vacuous)   9 FAIL    4 | k=  10 | M1 2^-10 = 9.765e-4 (truncated) | M2 C(370,10)/C(759,10) = 1781897842940017/2504402157165443775 | FAIL
+X1  secondary rows   69 distinct   69 | pass(with primes>7)   35 pass(vacuous)   1 FAIL   33 | k=  52 | M1 2^-52 = 2.220e-16 (truncated) | M2 C(609,52)/C(1229,52) = 4.417e-17 (truncated) | FAIL
+X2  secondary rows   69 distinct    3 | pass(with primes>7)    2 pass(vacuous)   0 FAIL    1 | k=   3 | M1 2^-3 = 1.250e-1 (truncated) | M2 C(10,3)/C(20,3) = 2/19 | FAIL
+X3  secondary rows   66 distinct   14 | pass(with primes>7)    6 pass(vacuous)   2 FAIL    6 | k=  12 | M1 2^-12 = 2.441e-4 (truncated) | M2 C(42,12)/C(83,12) = 7378/64619235 | FAIL
+X4  secondary rows   23 distinct   22 | pass(with primes>7)    8 pass(vacuous)   0 FAIL   14 | k=  33 | M1 2^-33 = 1.164e-10 (truncated) | M2 C(28681,33)/C(57454,33) = 1.094e-10 (truncated) | FAIL
+X5  secondary rows    7 distinct    7 | pass(with primes>7)    7 pass(vacuous)   0 FAIL    0 | k=   4 | M1 2^-4 = 6.250e-2 (truncated) | M2 C(42696,4)/C(85460,4) = 27688949598463902/444467301516829657 | PASS
+X6  secondary rows   45 distinct   36 | pass(with primes>7)   21 pass(vacuous)   9 FAIL    6 | k=  16 | M1 2^-16 = 1.525e-5 (truncated) | M2 C(1589,16)/C(3202,16) = 63561768316402849628709257903541/4881546092553727594412255421258058568 | FAIL
+X7  secondary rows  527 distinct  527 | pass(with primes>7)  198 pass(vacuous)   0 FAIL  329 | k= 469 | M1 2^-469 = 6.560e-142 (truncated) | M2 C(30333,469)/C(60776,469) = 4.515e-143 (truncated) | FAIL
+M1  control   rows   10 distinct   10 | pass(with primes>7)    5 pass(vacuous)   0 FAIL    5 | k=  10 | M1 2^-10 = 9.765e-4 (truncated) | M2 C(23587,10)/C(47238,10) = 275796070073212143207122386127/286543753962872884541433542421732 | FAIL
+M2  control   rows   81 distinct   75 | pass(with primes>7)   30 pass(vacuous)   4 FAIL   40 | k=  73 | M1 2^-73 = 1.058e-22 (truncated) | M2 n/a (largest prime above sieve) | FAIL
+S1  digit     rows   19 distinct   19 | pass(with primes>7)    2 pass(vacuous)  15 FAIL    2 | k=   4 | M1 2^-4 = 6.250e-2 (truncated) | M2 C(2,4)/C(4,4) = 0/1 | FAIL
+
+CORE UNION: distinct numbers 146, FAIL numbers 45, K = 66 distinct primes >= 11, M1 2^-K = 1.355e-20 (truncated)
+OVERALL D9 on the literal rule (every core table must pass): FAIL
+
+FAILING NUMBERS BY TABLE (number = factorisation; offending primes with residue mod 12):
+  N1: 0 failing
+  N2: 0 failing
+  N3: 3 failing: 35620 = 2^2*5*13*137 [137(5)] | 68900 = 2^2*5^2*13*53 [53(5)] | 185120 = 2^5*5*13*89 [89(5)]
+  W1: 32 failing: 353 = 353 [353(5)] | 1211 = 7*173 [173(5)] | 1748 = 2^2*19*23 [19(7)] | 1919 = 19*101 [19(7),101(5)] | 2244 = 2^2*3*11*17 [17(5)] | 3278 = 2*11*149 [149(5)] | 3455 = 5*691 [691(7)] | 3809 = 13*293 [293(5)] | 4340 = 2^2*5*7*31 [31(7)] | 4488 = 2^3*3*11*17 [17(5)] | 4842 = 2*3^2*269 [269(5)] | 5905 = 5*1181 [1181(5)] | 6082 = 2*3041 [3041(5)] | 6230 = 2*5*7*89 [89(5)] | 6408 = 2^3*3^2*89 [89(5)] | 6585 = 3*5*439 [439(7)] | 6939 = 3^3*257 [257(5)] | 7116 = 2^2*3*593 [593(5)] | 7441 = 7*1063 [1063(7)] | 7618 = 2*13*293 [293(5)] | 8149 = 29*281 [29(5),281(5)] | 8474 = 2*19*223 [19(7),223(7)] | 8651 = 41*211 [41(5),211(7)] | 9006 = 2*3*19*79 [19(7),79(7)] | 9537 = 3*11*17^2 [17(5)] | 10039 = 10039 [10039(7)] | 10216 = 2^3*1277 [1277(5)] | 10571 = 11*31^2 [31(7)] | 10925 = 5^2*19*23 [19(7)] | 11427 = 3*13*293 [293(5)] | 11604 = 2^2*3*967 [967(7)] | 11781 = 3^2*7*11*17 [17(5)]
+  W2: 1 failing: 178 = 2*89 [89(5)]
+  W3: 5 failing: 326 = 2*163 [163(7)] | 820 = 2^2*5*41 [41(5)] | 1160 = 2^3*5*29 [29(5)] | 2078 = 2*1039 [1039(7)] | 2572 = 2^2*643 [643(7)]
+  W4: 0 failing
+  W5: 0 failing
+  W6: 4 failing: 380 = 2^2*5*19 [19(7)] | 1806 = 2*3*7*43 [43(7)] | 21920 = 2^5*5*137 [137(5)] | 55339760 = 2^4*5*7*17*5813 [17(5),5813(5)]
+  X2: 1 failing: 178 = 2*89 [89(5)]
+  X5: 0 failing
+  X6: 6 failing: 93 = 3*31 [31(7)] | 116 = 2^2*29 [29(5)] | 399 = 3*7*19 [19(7)] | 6585 = 3*5*439 [439(7)] | 12053 = 17*709 [17(5)] | 7438784639 = 11^6*13*17*19 [17(5),19(7)]
+  M1: 5 failing: 2922 = 2*3*487 [487(7)] | 8766 = 2*3^2*487 [487(7)] | 490862 = 2*83*2957 [2957(5)] | 696600 = 2^3*3^4*5^2*43 [43(7)] | 1841641600 = 2^7*5^2*575513 [575513(5)]
+  S1: 2 failing: 17 = 17 [17(5)] | 19 = 19 [19(7)]
+
+primes >= 11 found over all tables: 537  of them +-5 mod 12: 259
+methods used: {'trial': 827, 'trial+rho': 2, 'zero (not factorable)': 1, 'one': 1}

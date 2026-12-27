@@ -1,0 +1,200 @@
+=== Cell "ramB: time Kronecker series products at 60..480-bit moduli"
+=== run run_t8cvj4jfa38pjx8sxt3ehcymfp, status succeeded
+3.13.18 (main, Nov 20 2026, 18:21:35) [Clang 23.1.3 ]
+30 bits modulus: product of two length-2000 series 8.7 ms; coefficient 777 check True
+60 bits modulus: product of two length-2000 series 13.8 ms; coefficient 777 check True
+120 bits modulus: product of two length-2000 series 53.3 ms; coefficient 777 check True
+240 bits modulus: product of two length-2000 series 81.9 ms; coefficient 777 check True
+480 bits modulus: product of two length-2000 series 316.8 ms; coefficient 777 check True
+
+=== Cell "ramB: compile C generator, validate against exact judge and earlier route, time a slice"
+=== run run_a5abn4hx91qhty6p7ehj0nyy4t, status succeeded
+gcc rc 0 
+exact judge (harness Z, packed big integers) vs C generator: N = 3000 ; 15 trays x 9 products; readings compared 405000 ; mismatches 0
+earlier wide-window route (numpy) vs C generator: N = 20000 tray 2 mismatches 0 of 180000
+earlier wide-window route (numpy) vs C generator: N = 20000 tray 481 mismatches 0 of 180000
+earlier wide-window route (numpy) vs C generator: N = 20000 tray 30031 mismatches 0 of 180000
+timing: tray 481 N 200000 0.37 s; tray 481: 9 products of 200000 addresses written to /home/claude/agents/ramB/wide/time
+timing: tray 30031 N 200000 0.37 s; tray 30031: 9 products of 200000 addresses written to /home/claude/agents/ramB/wide/time
+
+=== Cell "ramB: D6 verdict under the section 6.3 definition and list of narrowed/gone atlas rows (reads the CSVs from the 1,000,000-address run)"
+=== run run_m9p4vygh3bhx1sdqd5w5kryeat, status succeeded
+rows (product x lane): 99
+pairs forced in the 20,000-address table of section 6.3 (zero at every multiple, >= 1 live): 30
+of those, pairs with 0 non-zero readings at their multiples in 1,000,000 addresses: 30
+non-zero readings at multiples summed over those pairs: 0
+smallest live count over those pairs at 1,000,000 addresses: (146, 'Psi_4(n): x f(x^6)^4', '29')
+pairs with fewer than 100 live addresses: []
+lanes 23..31 pairs, live at 20,000 -> live at 1,000,000:
+   Psi_4(n): x f(x^6)^4                 lane 23      7 ->     224
+   Psi_4(n): x f(x^6)^4                 lane 29      4 ->     146
+   Psi_6(n) = chi(n): x f(x^4)^6        lane 23      8 ->     276
+   Psi_6(n) = chi(n): x f(x^4)^6        lane 31      5 ->     160
+   Psi_8(n): x f(x^3)^8                 lane 23     10 ->     311
+   Psi_8(n): x f(x^3)^8                 lane 29      6 ->     203
+   chi_4(n): x f(x)^4 f(x^2)^2 f(x^4)^4 lane 23     19 ->     589
+   chi_4(n): x f(x)^4 f(x^2)^2 f(x^4)^4 lane 31     12 ->     342
+pairs forced at 1,000,000 with >= 1 live address: 30 ; same set as the 20,000 table: True
+support rows (zero at every multiple, no live address; the integer itself is 0 there): [('Psi_2(n): x f(x^12)^2', '3'), ('Psi_4(n): x f(x^6)^4', '3'), ('Psi_8(n): x f(x^3)^8', '3')]
+  Psi_6(n) = chi(n): x f(x^4)^6      forced lanes [3, 7, 11, 19, 23, 31] ; lanes of the form named [3, 7, 11, 19, 23, 31] ; equal: True
+  chi_4(n): x f(x)^4 f(x^2)^2 f(x^4)^4 forced lanes [3, 7, 11, 19, 23, 31] ; lanes of the form named [3, 7, 11, 19, 23, 31] ; equal: True
+  Psi_4(n): x f(x^6)^4               forced lanes [5, 11, 17, 23, 29] ; lanes of the form named [5, 11, 17, 23, 29] ; equal: True
+  Psi_8(n): x f(x^3)^8               forced lanes [5, 11, 17, 23, 29] ; lanes of the form named [5, 11, 17, 23, 29] ; equal: True
+D6 verdict (section 6.3 definition; pass: no non-zero reading at a multiple on a forced lane, at least 100 live per forced lane): PASS
+the run log line printed FAIL because its verdict code counted the 3 support rows above as forced pairs needing 100 live addresses (my slip, kept in the log)
+old atlas sequences matching the nine products: ['P(n): f^4(x^2) f^4(x^4)', 'Psi_12(n): x f(x^2)^12', 'Psi_2(n): x f(x^12)^2', 'Psi_4(n): x f(x^6)^4', 'Psi_6(n): x f(x^4)^6', 'Psi_8(n): x f(x^3)^8', 'Theta(n): f^8(x) f^8(x^2)', 'chi(n): f^6(x^4)', 'chi_4(n): f^4(x) f^2(x^2) f^4(x^4)']
+old rows of those sequences: 257
+new product names: ['P(n): x f(x^2)^4 f(x^4)^4', 'Psi_12(n) = Omega(n): x f(x^2)^12', 'Psi_2(n): x f(x^12)^2', 'Psi_4(n): x f(x^6)^4', 'Psi_6(n) = chi(n): x f(x^4)^6', 'Psi_8(n): x f(x^3)^8', 'Theta(n): x f(x)^8 f(x^2)^8', 'chi_4(n): x f(x)^4 f(x^2)^2 f(x^4)^4', 'tau(n): x f(x)^24']
+
+=== Cell "ramB: list the atlas rows of the nine products that are gone or narrowed at 1,000,000 addresses (reads the old atlas CSV and my D7 CSV)"
+=== run run_an8p9f8v1je1qpjwk8ecawrgv3, status succeeded
+distinct (product, value lane, class modulus) rows of the nine products in the 2,000-address atlas: 242
+in my 1,000,000-address file: 230
+rows at 1,000,000 with no counterpart at 2,000: 0
+gone (row at 2,000 addresses, none at 1,000,000): 12
+   product 1  lane  3 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane  5 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane  7 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 11 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 13 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 17 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 19 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 23 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 29 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 31 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 1  lane 37 mod 37 classes 5 31                     live     0  [other]  the integer itself is 0 there (support of the series)
+   product 3  lane  3 mod 37 classes 5 31                     live    13  [other]  thin: under 15 addresses carry a non-zero integer
+narrowed (class set differs): 9  all inside the old class set: True
+   product 1 lane 2 mod 29: classes 16 -> 14
+   product 1 lane 2 mod 31: classes 18 -> 15
+   product 1 lane 2 mod 37: classes 23 -> 18
+   product 2 lane 2 mod 29: classes 16 -> 14
+   product 2 lane 2 mod 31: classes 18 -> 15
+   product 2 lane 2 mod 37: classes 23 -> 18
+   product 4 lane 2 mod 29: classes 16 -> 14
+   product 4 lane 2 mod 31: classes 18 -> 15
+   product 4 lane 2 mod 37: classes 23 -> 18
+class_set_is of the gone rows: Counter({'other': 12})
+
+=== Cell "ramB: D14 judge look at 42 squares (s = 21): exact line, pre-registered values, rung needed per coefficient; contract controls first"
+=== run run_vcjn2zcp61ee48njtfc488ckct, status succeeded
+harness files loaded (my copies, unmodified): 0.3 s
+contract file /home/claude/skyelabz210/theory-of-the-one/AGENTS.md
+contract controls (mandatory, before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+E_21 (= |E_20|, the secant number) = 370371188237525 ; pre-registered 370371188237525 -> True
+s = 21 : 2s = 42 squares; products n = 1..5; c_delta = 370371188237525/1
+exponents (b, a) of f^b(-q) f^a(q^2): [(60, -18), (36, 6), (12, 30), (-12, 54), (-36, 78)]
+judge: after taking off the five terms, non-zero coefficients left of 2000 addresses: 0
+raw coefficients (X_n of 2 num f_42): [31111179807757792, -591116814221942528, 1520351912109842432, -48828125000040448, 2097152]
+gcd with 2 num: 2 -> left 370371188237525  coefficients [15555589903878896, -295558407110971264, 760175956054921216, -24414062500020224, 1048576]
+pre-registered: left E_21 = 370371188237525 : True ; last coefficient 1048576 : True (last = 1048576)
+rung that holds each raw coefficient (0 = shell 30030, 1 = first lift, ...): [1, 2, 2, 1, 0] ; digits: [17, 18, 19, 17, 7]
+the n-th product starts at address n with reading 1:  True
+multipliers m_ni (value of product i at address n): [[60], [1728, 36], [31760, 588, 12], [417714, 5664, 24, -12]]
+line: 370371188237525 f_42(q) = 15555589903878896 f^60(-q) f^-18(q^2) + -295558407110971264 f^36(-q) f^6(q^2) + 760175956054921216 f^12(-q) f^30(q^2) + -24414062500020224 f^-12(-q) f^54(q^2) + 1048576 f^-36(-q) f^78(q^2)
+total 466.2 s
+
+=== Cell "ramB: D8 step 1, judge integers of the 152 tests with values past the first lift, the lift each needs (rung histogram), checked against the earlier run's counts; contract controls first"
+=== run run_yvdc6nv8hepbcbyw1qxjny32td, status succeeded
+contract file /home/claude/skyelabz210/theory-of-the-one/AGENTS.md  sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+contract controls (mandatory, before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+namespaces built 17.3 s
+registered register_core  +  0 tests  0.0 s
+registered register_wide  +  0 tests  0.0 s
+registered run_part1      + 76 tests  1.4 s
+HOLDS R18-0199 (97) [(1,9) and (5,5)]    pointwise products addr  1770 judge     0 trays      0 | E(1,9)(m) E(5,5)(n) = E(1,9)(n) E(5,5)(m)   [1770 pairs m < n <= 60]
+HOLDS R18-0199 (97) [(1,13) and (7,7)]   pointwise products addr  1770 judge     0 trays      0 | E(1,13)(m) E(7,7)(n) = E(1,13)(n) E(7,7)(m)   [1770 pairs m < n <= 60]
+HOLDS R18-0199 (97) [(1,23) and (11,13)] pointwise products addr  1770 judge     0 trays      0 | E(1,23)(m) E(11,13)(n) = E(1,23)(n) E(11,13)(m)   [1770 pairs m < n <=
+HOLDS R18-0222 (108), R18-0224 [r = 5, s = 5] multiplicative str addr  3426 judge     0 trays      0 | E(5,5)(n)/E(5,5)(1) has the Euler product with factors 1/(1 - 2 c_p p^
+HOLDS R18-0223 [r = 5, s = 5]            integer inequality addr   303 judge     0 trays      0 | c_p^2 <= p^11 for every prime p below 2000   [as E(p)^2 <= 4 E(1)^2 p^
+HOLDS R18-0226 (109) [r = 5, s = 5]      integer inequality addr  1999 judge     0 trays      0 | |E(5,5)(n)/E(5,5)(1)| <= n^(11/2) d(n) for 1 <= n < 2000   [squared]
+HOLDS R18-0222 (108), R18-0224 [r = 7, s = 7] multiplicative str addr  3426 judge     0 trays      0 | E(7,7)(n)/E(7,7)(1) has the Euler product with factors 1/(1 - 2 c_p p^
+HOLDS R18-0223 [r = 7, s = 7]            integer inequality addr   303 judge     0 trays      0 | c_p^2 <= p^15 for every prime p below 2000   [as E(p)^2 <= 4 E(1)^2 p^
+HOLDS R18-0226 (109) [r = 7, s = 7]      integer inequality addr  1999 judge     0 trays      0 | |E(7,7)(n)/E(7,7)(1)| <= n^(15/2) d(n) for 1 <= n < 2000   [squared]
+HOLDS R18-0222 (108), R18-0224 [r = 7, s = 9] multiplicative str addr  3426 judge     0 trays      0 | E(7,9)(n)/E(7,9)(1) has the Euler product with factors 1/(1 - 2 c_p p^
+HOLDS R18-0223 [r = 7, s = 9]            integer inequality addr   303 judge     0 trays      0 | c_p^2 <= p^17 for every prime p below 2000   [as E(p)^2 <= 4 E(1)^2 p^
+HOLDS R18-0226 (109) [r = 7, s = 9]      integer inequality addr  1999 judge     0 trays      0 | |E(7,9
+[… 6983 bytes omitted …]
+-0052 (5.1) [s = 3]             finite identity    addr    80 judge     0 trays      0 | sigma_3(n)/n^3 = c_1(n) sum 1/nu^4 + c_2(n) sum 1/(2nu)^4 + ..., sums 
+HOLDS R21-0055 (5.4) [s = 1]             finite identity    addr   300 judge     0 trays      0 | sigma_1(n) = c_q(n) sums of (q nu)^0 to u, plus n^1 times c_q(n) sums 
+HOLDS R21-0055 (5.4) [s = 2]             finite identity    addr   300 judge     0 trays      0 | sigma_2(n) = c_q(n) sums of (q nu)^1 to u, plus n^2 times c_q(n) sums 
+HOLDS R21-0059 (5.5)                     finite identity    addr    80 judge     0 trays      0 | d(n) = c_1(n) sum 1/nu + c_2(n) sum 1/2nu + c_3(n) sum 1/3nu + ..., su
+HOLDS R21-0062 (5.8)                     finite identity    addr   300 judge     0 trays      0 | d(n) = c_q(n) (sum of 1/(q nu) to u/q + sum of 1/(q nu) to v/q), u v =
+HOLDS R21-0066 (5.9)                     finite identity    addr    34 judge     0 trays      0 | d(n)/2 = c_1(n) sum 1/nu + c_2(n) sum 1/2nu + ..., sums to sqrt(n), sq  [at the 6 squares the right side is (d(n) + 1)/2 at 6 of them]
+HOLDS R21-0109, R21-0110 [s = 1]         arithmetic         addr   300 judge     0 trays      0 | F(u,v) = mu(u) v^1 gives D(n) = phi_1(n) = n^1 prod (1 - p^-1)   [n = 
+HOLDS R21-0109, R21-0110 [s = 2]         arithmetic         addr   300 judge     0 trays      0 | F(u,v) = mu(u) v^2 gives D(n) = phi_2(n) = n^2 prod (1 - p^-2)   [n = 
+HOLDS R21-0109, R21-0110 [s = 3]         arithmetic         addr   300 judge     0 trays      0 | F(u,v) = mu(u) v^3 gives D(n) = phi_3(n) = n^3 prod (1 - p^-3)   [n = 
+HOLDS R21-0111 (9.2) [s = 1]             finite identity    addr    80 judge     0 trays      0 | phi_1(n)/n^1 = c_1(n) sum mu(nu)/nu^2 + c_2(n) sum mu(2nu)/(2nu)^2 + .
+HOLDS R21-0111 (9.2) [s = 2]             finite identity    addr    80 judge     0 trays      0 | phi_2(n)/n^2 = c_1(n) sum mu(nu)/nu^3 + c_2(n) sum mu(2nu)/(2nu)^3 + .
+registered run_paper21    + 16 tests  8.8 s
+tests with integers past the first lift in the earlier run: 152, integers 266666
+of those, found among the 155 captured tests: 101; not found: 51
+   NOT FOUND: R28-0007 | sum tau(n) x^n = x {(1-x)(1-x^2)...}^24   [tau by its recurrence (99) of paper 1
+   NOT FOUND: R29-0001 as the web copy prints it | G(x) = 1 + 1/(1-x) + x^4/((1-x)(1-x^2)) + ... = 1/prod(1-x^(5k+1))(1-x^(5k+4))
+   NOT FOUND: R29-0001 with second term x/(1-x); R26-0016 (10) | G(x) = 1 + x/(1-x) + x^4/((1-x)(1-x^2)) + ... = 1/prod(1-x^(5k+1))(1-x^(5k+4))
+   NOT FOUND: R29-0002; R26-0017 (11) | H(x) = 1 + x^2/(1-x) + x^6/((1-x)(1-x^2)) + ... = 1/prod(1-x^(5k+2))(1-x^(5k+3))
+   NOT FOUND: R29-0003 | H(x){G(x)}^11 - x^2 G(x){H(x)}^11 = 1 + 11x {G(x)H(x)}^6
+   NOT FOUND: R30-0003 (1.13) | R = 1 - 504 (x/(1-x) + 2^5 x^2/(1-x^2) + ...)
+   NOT FOUND: R30-0006 (1.4); R18-0089 (44) | Q^3 - R^2 = 1728 x (f(x))^24
+   NOT FOUND: R30-0013 (1.61) | Q^2 = 1 + 480 Phi_{0,7}
+   NOT FOUND: R30-0014 (1.62) | QR = 1 - 264 Phi_{0,9}
+   NOT FOUND: R30-0015 (1.63) | 441 Q^3 + 250 R^2 = 691 + 65520 Phi_{0,11}
+   NOT FOUND: R30-0018 (1.73) | Q^2 - PR = 1008 Phi_{1,6}
+   NOT FOUND: R30-0019 (1.74) | Q(PQ - R) = 720 Phi_{1,8}
+   NOT FOUND: R30-0021 (1.82) | P^2 Q - 2PR + Q^2 = 1728 Phi_{2,5}
+   NOT FOUND: R30-0022 (1.83) | 2PQ^2 - P^2 R - QR = 1728 Phi_{2,7}
+   NOT FOUND: R30-0024 (1.92) | P^3 Q - 3P^2 R + 3PQ^2 - QR = 3456 Phi_{3,6}
+   NOT FOUND: R30-0025 (1.93) | 15PQ^2 - 20P^2 R + 10P^3 Q - 4QR - P^5 = 20736 Phi_{4,5}
+   NOT FOUND: R30-0066 (5.13) | 2 theta R = PR - Q^2
+   NOT FOUND: R30-0067 a | 864 theta^4 P = P^5 - 10P^3Q - 15PQ^2 + 20P^2R + 4QR
+   NOT FOUND: R30-0067 b | 72 theta^3 Q = 5P^3Q + 15PQ^2 - 15P^2R - 5QR
+   NOT FOUND: R30-0067 c | 24 theta^2 R = -14PQ^2 + 7P^2R + 7QR
+   NOT FOUND: R30-0070 | 6P^2R - 6QR = 72 x R dP/dx
+   NOT FOUND: R30-0079 | 7709321041217 + 32640 Phi_{0,31} = 764412173217 Q^8 + 5323905468000 Q^5R^2 + 162
+   NOT FOUND: R25-0021 | x f(x^5)/f(x) = x f^4 . f(x^5)/f^5
+   NOT FOUND: R25-0035 (17) | p(4) + p(9)x + p(14)x^2 + ... = 5 f(x^5)^5 / f(x)^6
+   NOT FOUND: R25-0036 (18) | p(5) + p(12)x + p(19)x^2 + ... = 7 f(x^7)^3/f(x)^4 + 49x f(x^7)^7/f(x)^8
+   NOT FOUND: R25-0037 | (p(4)x + p(9)x^2 + ...)/(5 f(x^5)^4) = x/f(x) . f(x^5)/f(x)^5   [cleared: both s
+   NOT FOUND: R25-0038 | (p(5)x + p(12)x^2 + ...)/(7 f(x^7)^2) = x j3 f(x^7)/f^7 + 7x^2 f(x^7)^5/f^8   [c
+   NOT FOUND: R26-0010 (6) | 1/(1 + q/(1 + q^2/(1 + ...))) = 1/K(1) = (1-q)G(q)/G(1)
+   NOT FOUND: R26-0012 (8) | ... = prod (1-q^(5k+1))(1-q^(5k+4)) / prod (1-q^(5k+2))(1-q^(5k+3))
+   NOT FOUND: R26-0016 (10) middle | 1 + q/(1-q) + q^4/((1-q)(1-q^2)) + ... = (1 - q^2 - q^3 + q^9 + ...)/((1-q)(1-q^
+   NOT FOUND: R26-0017 (11) middle | 1 + q^2/(1-q) + q^6/((1-q)(1-q^2)) + ... = (1 - q - q^4 + q^7 + ...)/((1-q)(1-q^
+   NOT FOUND: R18-0091 (46) | Q^3 - R^2 = 1728 x (1 - 3x + 5x^3 - 7x^6 + ...)^8
+   NOT FOUND: R18-0116 line 2; R18-0002 (1) | sum_(1,3)(n) = (7 sigma_5(n) -10 n sigma_3(n))/80   [cleared: times 460800]
+   NOT FOUND: R18-0116 line 3; R18-0002 (1) | sum_(3,3)(n) = (1 sigma_7(n) +0 n sigma_5(n))/120   [cleared: times 6912000]
+   NOT FOUND: R18-0116 line 4; R18-0002 (1) | sum_(1,5)(n) = (10 sigma_7(n) -21 n sigma_5(n))/252   [cleared: times 3048192]
+   NOT FOUND: R18-0116 line 5; R18-0002 (1) | sum_(3,5)(n) = (11 sigma_9(n) +0 n sigma_7(n))/5040   [cleared: times 609638400]
+   NOT FOUND: R18-0116 line 6; R18-0002 (1) | sum_(1,7)(n) = (11 sigma_9(n) -30 n sigma_7(n))/480   [cleared: times 5529600]
+   NOT FOUND: R18-0116 line 7; R18-0002 (1) | sum_(5,7)(n) = (1 sigma_13(n) +0 n sigma_11(n))/10080   [cleared: times 24385536
+   NOT FOUND: R18-0116 line 8; R18-0002 (1) | sum_(3,9)(n) = (1 sigma_13(n) +0 n sigma_11(n))/2640   [cleared: times 167270400
+   NOT FOUND: R18-0116 line 9; R18-0002 (1) | sum_(1,11)(n) = (691 sigma_13(n) -2730 n sigma_11(n))/65520   [cleared: times 10
+   NOT FOUND: R18-0118 (59) | 1^5 x/(1-x) + 3^5 x^2/(1-x^3) + 5^5 x^3/(1-x^5) + ... = Q (x/(1-x) + 3x^2/(1-x^3
+   NOT FOUND: R18-0200 (98) | sum n tau(n) x^n = P sum tau(n) x^n
+   NOT FOUND: R18-0203 (100) | (n-1)tau(n) - 3(n-10)tau(n-1) + 5(n-28)tau(n-3) - 7(n-55)tau(n-6) + ... = 0   [a
+   NOT FOUND: R18-0300 (148) with (131) at s = 12 and (136) | (691/64) e_24(n) = (-1)^(n-1) 259 tau(n) - 512 tau(n/2),  r_24 = delta_24 + e_24
+   NOT FOUND: R21-0205 (15.4) | 1/((1-x)(1-x^2)(1-x^3)...) = sum p(n) x^n   [p by the recurrence of the product 
+   NOT FOUND: R18-0299 [f_18], R18-0298 (147), R18-0282 (136), R18-0296 (1 | 1385 f_18(q) = 24416 f^6(q^2) f^12(-q) + -256 f^30(q^2) f^-12(-q), with f_18 = s
+   NOT FOUND: R18-0299 [f_20], R18-0298 (147), R18-0282 (136), R18-0296 (1 | 31 f_20(q) = 616 f^4(q^2) f^16(-q) + -128 f^28(q^2) f^-8(-q), with f_20 = sum (r
+   NOT FOUND: R18-0299 [f_22] as the web copy prints it | 50521 f_22(q) = 1103272 f^2(q^2) f^20(-q) + -821888 f^26(q^2) f^-4(-q), with f_2
+   NOT FOUND: R18-0299 [f_24], R18-0298 (147), R18-0282 (136), R18-0296 (1 | 691 f_24(q) = 16576 f^0(q^2) f^24(-q) + -32768 f^24(q^2) f^0(-q), with f_24 = su
+   NOT FOUND: R18-0281 (135) [s = 10] | (2^10 - 1) B_10 delta_20(n) = 10 (sigma_9(n) - 2^10 sigma_9(n/4))
+   NOT FOUND: R18-0299 [f_22] with 1109416 and -944768, R18-0298 (147), R1 | 50521 f_22(q) = 1109416 f^20(-q) f^2(q^2) - 944768 f^26(q^2)/f^4(-q)   [the pair
+judge pass over 101 tests: 41.3 s; tests whose rung counts differ from the earlier run's read counts: 0
+integers past the first lift by the lift that holds them: {2: 82803, 3: 100874, 4: 9731} ; total 193408
+largest number of digits among them: 107
+tests by their highest lift: {2: 33, 3: 60, 4: 8}
+saved ramB/D8_rung_histogram.csv, ramB/D8_step1_log.txt; judge integers kept in scratch (not a deliverable)
+
+=== Cell "ramB: D8 main run, the 152 tests (266,666 integers past the first lift) read at lifts 2, 3, 4 by the contract on trays that run on their own moduli; contract controls first; stops launching tests …"
+=== run run_mpgs04w41h7bt90g1bdw3dcsgv, status failed
+contract file /home/claude/skyelabz210/theory-of-the-one/AGENTS.md  sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+contract controls (mandatory, before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+setup: primary S6 = (2, 3, 5, 7, 11, 13), M = 30030, unbroken; extension lanes (17, 19); sisters (34, 57, 115, 203, 341, 481) with d = gcd(M, A) = [2, 3, 5, 7, 11, 13] guarding lanes [2, 3, 5, 7, 11, 13]; star pair 30031 and 30029; first lift P_1 = 901830930 with 901830931, 901830929
+  starting offset: address 0 of each series; each address is its own written state with source = the test's ledger id and event = the address; K derived at each read by State.boundary_X(), none stored or carried; no transductions
+  declared dependent registers: outside primes 17, 19, 23, 29, 31, 37 (extension trays and sisters 115, 203, 341, 481); the lifted trays (P_t, P_t + 1, P_t - 1) each run on their own modulus
+registered 347 tests (35.4 s); earlier run: 152 tests with integers past the first lift, 266666 integers
+   judge for a test not in step 1: R18-0299 [f_18], R18-0298 (147), R18-028 | 1581 past the first lift (earlier run 1581)
+   judge for a test not in step 1: R18-0299 [f_20], R18-0298 (147), R18-028 | 1244 past the first lift (earlier run 1244)
+ERROR KeyError: ('R18-0299 [f_22] as the web copy prints it', '50521 f_22(q) = 1103272 f^2(q^2) f^20(-q) + -821888 f^26(q^2) f^-4(-q), with f_22 = sum (r_22(n) - delta_22(n)) q^n, delta from his Lambert series, c = 50521   [cleared of denominators]')File "<run>", line 41, in <module>
+KeyError: ('R18-0299 [f_22] as the web copy prints it', '50521 f_22(q) = 1103272 f^2(q^2) f^20(-q) + -821888 f^26(q^2) f^-4(-q), with f_22 = sum (r_22(n) - delta_22(n)) q^n, delta from his Lambert series, c = 50521   [cleared of denominators]')

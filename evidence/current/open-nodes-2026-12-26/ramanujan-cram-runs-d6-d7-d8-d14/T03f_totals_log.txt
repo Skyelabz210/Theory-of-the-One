@@ -1,0 +1,10 @@
+ramB: why the T03f control totals differ between my runs (8486/8486) and the evidence folder's run (4294/4294): one contract file, two configurations
+contract as loaded by my harness: /home/claude/skyelabz210/theory-of-the-one/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+the evidence folder's own copy scripts/cram_contract.py:        sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+the contract's T03f list: 2062 written states from -100000 to 100000 step 97 (below the first lift: no star readings) and 34 states of 10^9 .. 10^57 either sign (past the first lift: the three star readings P, P + 1, P - 1)
+mine (all runs of this task): sisters 34, 57, 115, 203, 341, 481 and extension lanes 17, 19
+   mutants per written state: 2 (30031, 30029) + 0 coprime sisters + 2 coprime extension lanes = 4; past the first lift + 3 star readings
+   predicted 2062 x 4 + 34 x 7 = 8486; run_controls T03f: 8486/8486; all four controls: T05 True, T08b True, O8 True  (0 s)
+evidence folder (REPORT section 2): ten sisters 1650, 1078, 242, 4862, 15202, 9614, 792, 2750, 7546, 2662, no extension lane
+   mutants per written state: 2 (30031, 30029) + 0 coprime sisters + 0 coprime extension lanes = 2; past the first lift + 3 star readings
+   predicted 2062 x 2 + 34 x 5 = 4294; run_controls T03f: 4294/4294; all four controls: T05 True, T08b True, O8 True  (0 s)

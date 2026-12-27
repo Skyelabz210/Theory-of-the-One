@@ -1,0 +1,76 @@
+casebookT PREREGISTRATION v1  (written 2026-12-26 before any test cell ran; sha256 in prereg_sha256.txt)
+Agent: casebookT. Inputs are read-only. Refinements go to separate addendum files, each with its own sha256, written before the run they govern.
+
+RULES FOR EVERY ROW
+R1 Counts are integers. Shares are exact fractions (decimals are printed by integer division). Test statistics are rational (fractions.Fraction) and compared with rational critical values for chi-square, 1 df: 1% = 6.635, 0.1% = 10.828. Anything IEEE 754 sits in a function named baseline_ieee754_* and is labelled "baseline (IEEE 754)".
+R2 Symbols (-A/l), (3/q), (-3A/q) come from residue tables or Jacobi reciprocity. No Euler criterion, no Fermat inverse (inverses by pow(a,-1,m)).
+R3 Tables of p(n) mod l come from my own blocked pentagonal-recurrence generator, one array per lane (lanes are never packed into one number). Gate G-1 must pass before any table is used.
+R4 Compute rule: time a 1,000,000 slice; a run estimated over 25 minutes on one core is not run. The largest slice that fits is run and the rest is BLOCKED on compute with the estimate. One process, nice 10.
+R5 None of these tests runs a CRAM configuration (all are arithmetic on p(n) mod l and on modular forms), so the contract module's run_controls is not exercised; the report says so.
+R6 "Wrong" = technique incorrect. "Off by one" = something missing inside a correct application. Doubt becomes a test node (claim, test, pass, fail, status).
+
+G-1 GENERATOR EXACTNESS
+Claim: my generator gives p(n) mod l identical to (a) the bundle's scalar p_mod.c and (b) exact big-integer p(n) for n <= 3000.
+Test: lanes 5,7,11,13,17,19,23,37,59: first 2,000,000 entries against p_mod.c byte for byte; first 3000 against Python exact integers mod l.
+Pass: 0 differing bytes. Fail: any difference; then the scalar reference is used instead.
+
+CALIBRATION C-B34 (operator and row convention)
+Operator (my reading of B-34 / ledger L-52, not his text): T f[A] = f[q^2 A] + (-3A/q) q^-2 f[A] + [q^2 | A] q^-3 f[A/q^2], A = 24n-1, index of q^2 A is q^2 n - (q^2-1)/24, index of A/q^2 is (A/q^2+1)/24, inverses mod l.
+Rows for degree d: class -1 addresses (class of -A on lane l), q^2 not dividing A, n <= N/q^(2d) (N = table top).
+Targets from casebook B-34 (monic minimal polynomial, the only one with 0 mismatches at its degree, row count): lane 5 q=7: T+2, 239,900; lane 7 q=5: T+5, 493,715; lane 13 q=5: T+7, 531,693; lane 11 q=5: T^2+8T+1, 20,945 (degree 1 fewest mismatches 18,534); lane 17 q=5: T^2+9T+3, 1,445 (deg 1: 1,277); lane 19 q=5: T^2+T, 1,454 (deg 1: 1,329); lane 23 q=5: T^3+2T^2+19T+20, 59 (deg 1: 52, deg 2: 49). Tables: 30,000,000 entries on lanes 5,7,11,13; 2,000,000 on 17,19,23.
+Pass: all 7 polynomials and row counts equal. Fail: report each difference; then T-8, T-11, T-12, T-13 are run with the reading stated and flagged "operator reading unconfirmed".
+
+T-8  (casebook: the odd cell at lane 17, address prime 11, at a larger range)
+Claim: on lane 17, class -1, q = 11, the two-multiplier product (T-law)(T-tow) applied to S = p mod 17 is 0 on every checked address at 30,000,000 entries (about 964 addresses; 64 at 2,000,000). law = (3/q) q^-2 (1+q) mod l; tow = lambda_q odd depth from square_relation_multipliers_by_lane_and_prime.csv; the product is T2[n] - (law+tow) T1[n] + law*tow*S[n] with T1 = T S, T2 = T T1, n over 1..len(T2)-1 restricted to the class.
+T-8.0 calibration: my code reproduces all 48 rows (addresses_checked, two_step_not_zero, law_alone, tower_alone) of square_relation_two_multipliers_together.csv, tables of 30,000,000 entries on lanes 5,7,11,13 and 2,000,000 on lanes 17,19,23. Only variant allowed if a row set differs: table length N versus N+1 entries. Pass 48/48 rows.
+T-8.1 pass: two_step_not_zero = 0 with addresses_checked >= 800 at 30,000,000 on lane 17, class -1, q = 11. Fail: any nonzero ("it stops"); then report the first 10 failing addresses with A mod 11, (-A/11), q | A, q^2 | A, p[A] = 0, and the share of failures by those splits.
+T-8.2 context: the same product on lane 17 for q = 5, 7, 13, and on lanes 19, 23 for q = 11, at 30,000,000; whether law == tow (mod 17) at q = 11; the minimal-polynomial degree of T(11^2) on lane 17 class -1 (rows n <= N/q^(2d)).
+
+T-6  (where the law-class zero share levels off)
+Set: n in 1..N with A = 24n-1 squarefree and (-A/l) = -1 ("squarefree law-class addresses"). Zero: p(n) = 0 mod l.
+Calibration C-6: lane 5 at N = 30,000,000 gives 11,398,575 addresses and 2,361,434 zeros (the record); lanes 7, 13, 11 give zero shares 0.1452663, 0.0772457, 0.0908708 to 7 digits. Pass = equal.
+Blocks: B_i = (N/2^(i+1), N/2^i], i = 0..9, B_0 the top; the trend uses the top six blocks (i = 0..5) with score -i.
+Statistic: exact Cochran-Armitage trend Z^2 = (N_tot * sum(s_i z_i) - Z_tot * sum(s_i n_i))^2 / (Z_tot (N_tot - Z_tot) (N_tot * sum(n_i s_i^2) - (sum n_i s_i)^2)) / N_tot ... evaluated exactly in Fractions; sign from the numerator.
+Pass ("levels off") per lane: Z^2 < 6.635 on the top six blocks. Fail: Z^2 >= 6.635 with a positive sign ("still rising") or negative ("falling").
+Lanes: 5, 7, 13 at N = 30,000,000; lane 11 control; lane 5 at N = 300,000,000 only if the timed estimate is <= 25 minutes, else the 300M part is BLOCKED on compute with the estimate.
+Descriptive (Claude's candidates, analysis only): top-block share against 1/l, l/(l^2-1), and S = 1 - prod_{i>=1}(1 - l^(1-2i)) truncated at i = 8, as exact fractions with exact binomial z^2 against 6.635.
+If Fail: next node = exact per-octave rise and the number of octaves to reach each candidate (SPECULATIVE).
+
+T-5  (closed form for the square-relation multiplier on lanes 7 to 23)
+Series: S_odd(l) = (x;x)^(24-l) F_l, S_even(l) = (x;x)^23 F_l, F = 1 (l = 5,7,13), E4^2 (11), E4 (17), E6 (19), E4 E6 (23); r = 24-l or 23; K = 24m+r; k' from the CSV column k_prime (cross-checked with k' = (r + 2w - 1)/2, w the weight of F).
+Relation (B-21 as I read it): S[q^2 m + c] + eps q^(k'-1) S[m] + q^(2k'-1) S[(K/q^2 - r)/24] = lambda_q S[m], c = r(q^2-1)/24, eps = (((-1)^k' * 3K)/q), the last term only when q^2 | K.
+T-5.1 (exactness, Claude's insight HYPOTHESIS_ACTIVE): S is an exact eigenvector over the integers: for q in {5,7,11,13} the relation holds in characteristic 0 for every m in range with one integer lambda~_q, equal to S[c] + eps q^(k'-1) at m = 0. Pass: 0 failures on all 14 series. Fail: report first failing (series, q, m); try only the sign variant eps -> -eps.
+T-5.2 (CSV link): lambda~_q mod l equals the CSV lambda_q for every q in 5..47 present in the CSV. Pass: 0 differences.
+T-5.3 (identification, fit set q in {5,7,11,13,17,19,23}, hold-out q in {29,31,37,41,43,47} in characteristic 0 and all 61 CSV primes mod l): for each series find a newform h of weight 2k' and level 6 with integer Hecke eigenvalues and a quadratic character psi (d/.) with d in {1,-1,2,-2,3,-3,6,-6} such that lambda~_q = psi(q) a_h(q) at all 7 fit primes. Then check the hold-out. Pass per series: exactly one (h, psi) survives the fit set and the hold-out has 0 misses. Pass for the row: 14 of 14 series.
+T-5.4 (structure): for the identified h, a_h(2) = +-2^(k'-1) and a_h(3) = +-3^(k'-1) (the Steinberg shape at 2 and 3 that the Shimura lift of a form supported on exponents = r mod 24 forces).
+Fail handling: if level 6 fails for a series, try new spaces at levels 1,2,3,4,8,12,16,24,48 with the same procedure, then report the closest structure with the first misses. A fit found only at a higher level is reported as such. If PARI (cypari) cannot run in the made environment the node is BLOCKED and an in-house Gamma0(6) build is the fallback.
+Why this reads "off by one, not wrong": the earlier search (level 1 only) is a correct technique whose candidate space lacked level 6.
+
+T-7  (class +1 split by a second class of the address)  [Update 53 text was not found in any file provided; this definition is mine]
+Claim: some split of the class +1 addresses by a second class of the address gives cells in which one multiplier mu in F_l fits the single step T S[n] = mu S[n] with 0 mismatches.
+Data: tables of 30,000,000 entries on lanes 5, 7, 13 (11 control); q in {5,7,11,13} minus l; rows n <= N/q^2, class +1, q^2 not dividing A.
+Splits tried (one at a time): e = (-3A/q); A mod l; A mod l^2; (-A/l') for each other lane prime l' in {5,7,11,13,17,19,23}; e x (A mod l).
+Cell eligibility: >= 200 addresses and >= 100 with S[n] != 0. A split fits if every eligible cell has a mu with 0 mismatches and the eligible cells hold >= 90% of the class +1 rows.
+Pass: a split fits on lanes 5, 7 and 13 for the same q. Fail: report per split the share of cells that fit and the best cell mismatch rate. Chance fit probability of a cell is below l^-100, so no multiple-testing correction is applied.
+Fail next node: two-step (T-mu1)(T-mu2) per cell.
+
+T-10  (his 'remainder of 5')  [his sentence is cut off; the reading is Claude's]
+Reading run: the five-term packet. At z a primitive 10th root of unity, B_5 = -4 sum_{n=0}^{4} z^(n+1) (-z;z)_n^2.
+T-10.1: in Z[x]/Phi_10 the terms n >= 0 of sum z^(n+1)(-z;z)_n^2 have exactly 5 nonzero terms and the sum equals -z + z^2 - 2 z^3, so B_5 = 4z - 4z^2 + 8z^3. Pass: both. Fail: report.
+T-10.2: for every primitive 2k-th root with k = 2..60 the number of nonzero terms is exactly k.
+T-10.3: order 34: the 17-term sum has coefficients (c_0..c_15) = (-4,8,-4,8,-8,12,-8,8,-4,8,-12,12,-8,8,-8,12) in Z[x]/Phi_34.
+Other readings (five summands of f in the prototype, five coefficients of the continuum paper, remainder near 5e-8) are read from the repo text and named; any exact statement found there is run; otherwise listed as not testable from text.
+
+T-11 and T-12 (tables made by my generator; operator from the calibration above)
+T-11: lanes 37,41,43,47,53,59, q = 5, class 0 (l | A), q^2 not dividing A, rows n <= N/q^4, N = 12,000,000. Claim: one monic degree-2 polynomial per lane with 0 mismatches and no degree-1 polynomial, equal to the staircase pairs (a,b): 37 (4,32), 41 (1,35), 43 (35,28), 47 (11,45), 53 (27,14), 59 (10,50). Pass: 0 mismatches and equal pairs on all 6 lanes. The second half (match to the level-6 lifts: equal characteristic polynomials) is BLOCKED on which lifts and weights; stated, not run.
+T-12: lanes 41 and 43, q = 5, class -1, rows n <= N/q^8, N = 12,000,000. Claim: the only monic quartic with 0 mismatches (system of rank 4 and consistent), and no cubic. Pass: both lanes. The row count (14 each in the record) is reported next to mine.
+
+T-13 (degree is a property of the lane for a second prime)
+Re-run with q = 7 on lanes 11, 17, 19, 23, tables of 30,000,000 entries, rows n <= N/q^(2d). Pass: the same degree as with q = 5 (2, 2, 2, 3), each with >= 100 rows. Fail: report.
+
+DECISIONS WITHOUT A RUN
+T-1: PASS in the record; it is a statement about an earlier session's cell output; not re-runnable here.
+T-2: BLOCKED: blind runs with and without the skill need agents launched on his word.
+T-3: PASS in the record. Cheap re-read: towers_above_the_locks_lanes_13_17_19_23.csv has zero_digits_of_p_on_the_whole_class = 0 at every depth for lanes 13, 17, 19, 23; and depth 1 from my tables: class 0 (l | A) values of p mod l are not all 0 on lanes 13,17,19,23 (29, 31 if tables exist) and are all 0 on lanes 5, 7, 11.
+T-4: his call; left.
+T-9: runnable in part (conversation search is open from here). Run only a sample if budget remains after the rows above; otherwise NOT RUN (budget) with the exact next step.

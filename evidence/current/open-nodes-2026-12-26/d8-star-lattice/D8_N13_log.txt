@@ -1,0 +1,22 @@
+window 3: positions 4000001 to 8000000 (T = 4000000 ); n = 1 mod 12 in the window: 333333 ; split class: T' = 132868
+divisor-count sieve checked against direct counting for n = 1..2000: True ; tau(12) = 6 , tau(1) = 1 , tau(8000000) = 70
+stars 817..1155 (s = 339): tau-matched bucket sizes: min 1, median 153.0, max 230; buckets with fewer than 5 members: 11 of 339; singletons: 2; mean tau of the stars 4.814 (exact sum 1632)
+block 1 of 5 done, 14 s elapsed
+block 2 of 5 done, 25 s elapsed
+block 3 of 5 done, 36 s elapsed
+block 4 of 5 done, 49 s elapsed
+block 5 of 5 done, 61 s elapsed
+integer tau sums: stars 1632 x 100000 = 163200000 versus jittered sets 163200000
+N13 phi1 p= 7 A*: X2all(stars)=7.8046e+1 jitter mean=2.1337e+1 ratio=3.657e+0 n_ge=31 n_le=99969 upper tail=0.000319 two-sided p2=0.000639 (above) REPLICATED | B : X2split(stars)=1.7811e+1 n_ge=608 tail=0.006089 | O=[168, 43, 39, 14, 13, 22, 40] E=['188.5', '42.2', '25.9', '7.0', '6.9', '25.9', '42.5']
+N13 phi1 p=11 A*: X2all(stars)=9.3920e+1 jitter mean=2.8631e+1 ratio=3.280e+0 n_ge=58 n_le=99942 upper tail=0.000589 two-sided p2=0.001179 (above) REPLICATED | B : X2split(stars)=2.2389e+1 n_ge=1143 tail=0.011439 | O=[168, 40, 39, 5, 8, 1, 1, 10, 7, 22, 38] E=['188.4', '41.6', '25.7', '2.6', '4.7', '0.5', '0.5', '4.8', '2.6', '25.8', '41.8']
+N13 phi1 p=13 A*: X2all(stars)=9.8925e+1 jitter mean=3.2077e+1 ratio=3.083e+0 n_ge=111 n_le=99889 upper tail=0.001119 two-sided p2=0.002239 (above) REPLICATED | B : X2split(stars)=2.3333e+1 n_ge=2207 tail=0.022079 | O=[168, 40, 39, 4, 8, 1, 1, 1, 2, 10, 5, 22, 38] E=['188.4', '41.6', '25.7', '2.3', '4.6', '0.5', '0.5', '0.4', '0.4', '4.8', '2.3', '25.8', '41.8']
+
+N13 threshold 0.05 / 3 = 1/60
+N13 triples with upper tail below 1/60: [('phi1', 7, '0.000319'), ('phi1', 11, '0.000589'), ('phi1', 13, '0.001119')]
+N13 triples not below 1/60: []
+exploratory, tests outside the three triples with two-sided p2 below 1/4080 (statistic A): [] ; statistic B upper tail below 1/4080 (all tests): []
+exploratory, number of tests with two-sided p2 < 0.05 (statistic A): 4 of 102 ; direction above among them: 4 , below: 0
+N13 status (pass: some of the three triples with upper tail < 1/60; fail: none): PASS
+total 61 s
+
+exit code 0

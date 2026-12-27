@@ -1,0 +1,27 @@
+pi to 40 decimals (Machin, integers): 3.1415926535897932384626433832795028841971
+(19/16)*sqrt(7) = 3.1418296818892013262206687074466217555309   (exact digits, floor)
+(9^2 + 19^2/22)^(1/4) = 3.1415926525826461252060371796440223715578   (exact digits, floor)
+digits shared with pi: (19/16)sqrt7 -> "3.141"; fourth root -> "3.14159265"
+exact value minus printed value (K=40 decimals, exact floor): first (19/16)sqrt7 minus 3.14180 = +0.0000296818892013262206687074466217555309 ; second fourth-root minus 3.14159265262 = -0.0000000000373538747939628203559776284422
+exact value minus pi: first = +0.0002370282994080877580253241671188713338 ; second = -0.0000000010071471132566062036354805126393
+printed value minus pi: first (3.14180) = +0.0002073464102067615373566167204971158029 ; second (3.14159265262) = -0.0000000009697932384626433832795028841971
+first decimal place where print and exact value differ: (19/16)sqrt7: (5, '0', '2', '14180', '14182968') ; fourth root: (10, '6', '5', '14159265262', '14159265258264')   [place, print digit, exact digit, printed decimals, exact decimals shown]
+(34): x d/dx(Q^m R^n) = (m/3+n/2) P Q^m R^n - (m/3 Q^(m-1) R^(n+1) + n/2 Q^(m+2) R^(n-1)) holds to x^30 for (m,n) in [(1, 1), (2, 1), (1, 2), (3, 2), (2, 3), (4, 1)]: [True, True, True, True, True, True]
+(34) with n/3 as in the print: index of the first coefficient of x that differs, per (m,n): {(1, 1): [0], (2, 1): [0], (1, 2): [0], (3, 2): [0], (2, 3): [0], (4, 1): [0]}  (index 0 = constant term)
+(34) with n/3: constant term of the right-hand side, per (m,n): {(1, 1): '1/6', (2, 1): '1/6', (1, 2): '1/3', (3, 2): '1/3', (2, 3): '1/2', (4, 1): '1/6'} ; n/6 for comparison: {(1, 1): '1/6', (2, 1): '1/6', (1, 2): '1/3', (3, 2): '1/3', (2, 3): '1/2', (4, 1): '1/6'} ; the left-hand side x d/dx(...) has constant term 0
+e_16(n) = r_16(n) - (32/17) sum_(d|n) (-1)^(n+d) d^7, n <= 64. e_16(1) = 512/17
+e_16(n) / [q^n] q f^8(q) f^8(q^2): distinct values ['-512/17', '512/17']
+e_16(n) / ((-1)^(n-1) [q^n] q f^8(q) f^8(q^2)): distinct values ['512/17']  (so with e_16 as defined here, 17 * sum e_16(n) q^n = 512 q f^8(-q) f^8(q^2); Table VI row 3 on p.159 prints 17 f_16(q) = 256 f^8(-q) f^8(q^2): the constant is half of 512, the same factor 1/2 as in the other Table VI rows tested in D1)
+multiplicative (e(mn) e(1) = e(m) e(n), (m,n)=1, mn <= 64): failures []
+e_16(2^k)/e_16(1), k = 1..6: ['8', '-64', '512', '-4096', '32768', '-262144'] ; -(-8)^k: ['8', '-64', '512', '-4096', '32768', '-262144']
+factor at 2 of the Dirichlet series: 1 + sum_(k>=1) e(2^k)/e(1) 2^(-ks) = (1 + 2^(4-s))/(1 + 2^(3-s)) [coefficients of y=2^-s: 1, 8, -64, 512, ... = (1+16y)/(1+8y)]; the print shows 1/(1+2^(3-s)) [coefficients 1, -8, 64, -512]
+check of the closed form against the six exact ratios: True
+Rogers-Ramanujan: sum x^(n^2)/((1-x)...(1-x^n)) equals prod 1/((1-x^(5m+1))(1-x^(5m+4))) to x^40: True
+with the second term printed 1/(1-x) instead of x/(1-x): first coefficients [2, 1, 1, 1, 2, 2] vs [1, 1, 1, 1, 2, 2]; first index where they differ: 0
+weights (P: 2, Q: 4, R: 6, J: ?): P^3 - 2PQ + R has the single weight 6; P^2 - 2PQ + R mixes weights 4 and 6. The web copy "P^2" is not homogeneous; the print has P^3.
+x_41 = log 2 / log(10/9) = 6.578813478960 ; x_44 = log 103 / log 2 = 6.686500527183  (12 decimals, integer series, floor)
+printed minus exact: x_41: 6.5790 - exact = +0.000186521040 ; x_44: 6.6724 - exact = -0.014100527183
+first decimal place where the print and the exact value differ (place, print digit, exact digit, printed decimals, exact decimals): x_41: (3, '9', '8', '5790', '5788134') ; x_44: (2, '7', '8', '6724', '6865005')
+log 102 / log 2 = 6.672425341971 ; its first four decimals equal the printed 6.6724 (102 is not prime; 103 is)
+candidates (p <= 397, a <= 60: 4680) with exact x = log p / log((a+1)/a) in [6.5785, 6.5795): [(2, 9, '6.578813478960')] ; in [6.6719, 6.6729): []
+verdicts: {'print': 8, 'copy': 3}

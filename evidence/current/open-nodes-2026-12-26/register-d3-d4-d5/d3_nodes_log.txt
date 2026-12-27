@@ -1,0 +1,218 @@
+D3, D4, D5 on the 4,000,000-term arrays, both lanes (primes 2147145001 and 2147024881); rules as in d3_prediction_file.txt
+prediction file sha256 (read from D3_prediction_sha256.txt): 2fa2aab231e323ad43b8949c2e6d09c1f07ec0c14c4ffd92946d215e1eb61ccf
+
+A. D3 clause 1: the order-3 clock (Q:psi(l^2 M) = (-2/l) Q:psi(M), Q:f(l^2 M) = Q:f(M)), K = floor(4,000,000/l^2) + 1 terms
+     l      K   M0=(l^2+5)/6  eps   psi first failure (lane 1, lane 2 differences)   f first failure (l = 1 mod 4: difference; l = 3 mod 4: failure at)
+      5 160001         5    -    psi: 6 (-1, -1)     f: 6 (-4, -4) [1 mod 4]
+      7  81633         9    -    psi: 9 (1, 1)     f: 2 (8, 8) [3 mod 4]
+     11  33058        21    +    psi: 21 (1, 1)     f: 2 (8, 8) [3 mod 4]
+     13  23669        29    -    psi: 29 (1, 1)     f: 29 (4, 4) [1 mod 4]
+     17  13841        49    +    psi: 49 (1, 1)     f: 49 (4, 4) [1 mod 4]
+     19  11081        61    +    psi: 61 (1, 1)     f: 2 (8, 8) [3 mod 4]
+     23   7562        89    -    psi: 89 (1, 1)     f: 2 (8, 8) [3 mod 4]
+     29   4757       141    -    psi: 141 (1, 1)     f: 141 (4, 4) [1 mod 4]
+     31   4163       161    -    psi: 161 (1, 1)     f: 2 (8, 8) [3 mod 4]
+     37   2922       229    -    psi: 229 (1, 1)     f: 229 (4, 4) [1 mod 4]
+     41   2380       281    +    psi: 281 (1, 1)     f: 281 (4, 4) [1 mod 4]
+     43   2164       309    +    psi: 309 (1, 1)     f: 2 (8, 8) [3 mod 4]
+     47   1811       369    -    psi: 369 (1, 1)     f: 2 (8, 8) [3 mod 4]
+     53   1424       469    -    psi: 469 (1, 1)     f: 469 (4, 4) [1 mod 4]
+     59   1150       581    +    psi: 581 (1, 1)   <- registered     f: 2 (8, 8) [3 mod 4]
+     61   1075       621    -    psi: 621 (1, 1)   <- registered     f: 621 (4, 4) [1 mod 4]
+     67    892       749    +    psi: 749 (1, 1)   <- registered     f: 2 (8, 8) [3 mod 4]
+     71    794       841    -    psi: None (None, None)     f: 2 (8, 8) [3 mod 4]
+     73    751       889    +    psi: None (None, None)     f: None (None, None) [1 mod 4]
+     79    641      1041    -    psi: None (None, None)     f: 2 (8, 8) [3 mod 4]
+     83    581      1149    +    psi: None (None, None)     f: 2 (8, 8) [3 mod 4]
+     89    505      1321    +    psi: None (None, None)     f: None (None, None) [1 mod 4]
+     97    426      1569    +    psi: None (None, None)     f: None (None, None) [1 mod 4]
+    101    393      1701    -    psi: None (None, None)     f: None (None, None) [1 mod 4]
+    103    378      1769    -    psi: None (None, None)     f: 2 (8, 8) [3 mod 4]
+    107    350      1909    +    psi: None (None, None)     f: 2 (8, 8) [3 mod 4]
+    109    337      1981    -    psi: None (None, None)     f: None (None, None) [1 mod 4]
+    113    314      2129    +    psi: None (None, None)     f: None (None, None) [1 mod 4]
+   registered: psi first fails at M = 581, 621, 749 for l = 59, 61, 67 (eps = +, -, +), difference +1; f at l = 61 at M = 621; l^2 M = 2,022,461, 2,310,741, 3,362,261
+   psi at l = 59: eps +1 (registered +1), first failure M = 581 (registered 581), l^2 M = 2,022,461, difference 1, 1 (registered +1): AS REGISTERED
+   psi at l = 61: eps -1 (registered -1), first failure M = 621 (registered 621), l^2 M = 2,310,741, difference 1, 1 (registered +1): AS REGISTERED
+   psi at l = 67: eps +1 (registered +1), first failure M = 749 (registered 749), l^2 M = 3,362,261, difference 1, 1 (registered +1): AS REGISTERED
+   f at l = 61 (1 mod 4): first failure M = 621 (registered 621), difference 4, 4: AS REGISTERED
+   (T3, scored separately) f at l = 59 (3 mod 4): first failure M = 2 (T3: 2), difference 8, 8
+   (T3, scored separately) f at l = 67 (3 mod 4): first failure M = 2 (T3: 2), difference 8, 8
+   psi at the 14 clock primes 5 .. 53 and the three new ones: every first failure equals M0 = (l^2 + 5)/6 except l = 5 (T2 of the register: off by one there): [(5, 6, 5)]
+   primes 71 .. 337 at which the psi relation holds on every available term (no failure inside the window): 49 of 49; first failures at l >= 71: []
+   f relation at l = 1 mod 4, 59 <= l <= 337: holds on every available term at 24 of 25 primes
+   control, l = 59: the relation with the opposite sign (-) first fails at M = 1 (difference 2, 2); it must fail well before M = 581
+   control, l = 61: the relation with the opposite sign (+) first fails at M = 1 (difference -2, -2); it must fail well before M = 621
+   control, l = 67: the relation with the opposite sign (-) first fails at M = 1 (difference 2, 2); it must fail well before M = 749
+   CLAUSE 1 (clock): MET
+
+B. the scan: every lattice-admissible pair of orders 5 and 7 at every prime 5 <= l <= 1999 on the 4,000,000 window
+   pairs scanned: 8700; at absent primes: 4493; same-function at absent primes: 1985
+
+C. D3 clause 2: new would-be pairs = same-function pairs at absent primes with at least 4 nonzero matched terms on the 4,000,000 window, not among the 17 of P1
+   l  source->target  fam  K  matched prefix  nz  sign  break n  difference (lane 1, lane 2)   status
+    359 f1->f1  A  K=31     prefix=31     nz=16   sign +  no break  difference none (holds on all 31 terms)   [new]
+    359 ψ1->ψ1  A  K=31     prefix=31     nz=16   sign +  no break  difference none (holds on all 31 terms)   [new]
+    373 G2->G1  G  K=28     prefix=23     nz=9    sign +  break n = 23  difference +2, +2   [new]
+    389 χ1->χ1  B  K=26     prefix=4      nz=4    sign +  break n = 4  difference +3, +3   [new]
+    389 φ1->φ1  C  K=26     prefix=4      nz=4    sign -  break n = 4  difference -1, -1   [new]
+    397 f0->f1  A  K=26     prefix=11     nz=7    sign -  break n = 11  difference -2, -2   [new]
+    397 ψ0->ψ1  A  K=26     prefix=11     nz=7    sign -  break n = 11  difference +1, +1   [new]
+    401 F1->F1  B  K=25     prefix=11     nz=6    sign -  break n = 11  difference +1, +1   [new]
+    401 G2->G1  G  K=24     prefix=9      nz=4    sign +  break n = 9  difference -2, -2   [new]
+    401 χ1->χ1  B  K=25     prefix=11     nz=10   sign -  break n = 11  difference +3, +3   [new]
+    421 φ1->φ1  C  K=22     prefix=4      nz=4    sign +  break n = 4  difference +1, +1   [new]
+    431 f1->f1  A  K=22     prefix=11     nz=7    sign -  break n = 11  difference -2, -2   [new]
+    431 ψ1->ψ1  A  K=22     prefix=11     nz=7    sign -  break n = 11  difference +1, +1   [new]
+    439 G0->G2  G  K=21     prefix=11     nz=5    sign -  break n = 11  difference +2, +2   [new]
+    479 F1->F1  B  K=17     prefix=11     nz=6    sign +  break n = 11  difference -1, -1   [new]
+    479 χ1->χ1  B  K=17     prefix=11     nz=10   sign +  break n = 11  difference -3, -3   [new]
+    491 χ1->χ1  B  K=16     prefix=6      nz=6    sign -  break n = 6  difference -3, -3   [new]
+    509 χ1->χ1  B  K=15     prefix=4      nz=4    sign +  break n = 4  difference +3, +3   [new]
+    523 G1->G0  G  K=15     prefix=14     nz=5    sign +  break n = 14  difference +2, +2   [new]
+    523 G2->G1  G  K=14     prefix=14     nz=6    sign -  no break  difference none (holds on all 14 terms)   [new]
+    541 G0->G2  G  K=14     prefix=14     nz=6    sign +  no break  difference none (holds on all 14 terms)   [new]
+    557 G0->G1  G  K=13     prefix=13     nz=6    sign -  no break  difference none (holds on all 13 terms)   [new]
+    557 G2->G0  G  K=13     prefix=13     nz=5    sign -  no break  difference none (holds on all 13 terms)   [new]
+    563 G1->G2  G  K=13     prefix=13     nz=6    sign +  no break  difference none (holds on all 13 terms)   [new]
+    631 f1->f1  A  K=10     prefix=10     nz=7    sign -  no break  difference none (holds on all 10 terms)   [new]
+    631 ψ1->ψ1  A  K=10     prefix=10     nz=6    sign -  no break  difference none (holds on all 10 terms)   [new]
+    641 G0->G1  G  K=9      prefix=9      nz=4    sign -  no break  difference none (holds on all 9 terms)   [new]
+    647 G0->G1  G  K=9      prefix=9      nz=4    sign +  no break  difference none (holds on all 9 terms)   [new]
+    647 G1->G2  G  K=10     prefix=10     nz=4    sign -  no break  difference none (holds on all 10 terms)   [new]
+    647 G2->G0  G  K=10     prefix=10     nz=5    sign +  no break  difference none (holds on all 10 terms)   [new]
+    709 φ1->φ1  C  K=8      prefix=4      nz=4    sign -  break n = 4  difference -1, -1   [new]
+    719 F1->F1  B  K=8      prefix=8      nz=5    sign +  no break  difference none (holds on all 8 terms)   [new]
+    719 χ1->χ1  B  K=8      prefix=8      nz=8    sign +  no break  difference none (holds on all 8 terms)   [new]
+    719 f1->f1  A  K=8      prefix=8      nz=6    sign +  no break  difference none (holds on all 8 terms)   [new]
+    719 φ1->φ1  C  K=8      prefix=8      nz=7    sign +  no break  difference none (holds on all 8 terms)   [new]
+    719 ψ1->ψ1  A  K=8      prefix=8      nz=5    sign +  no break  difference none (holds on all 8 terms)   [new]
+    809 χ1->χ1  B  K=6      prefix=4      nz=4    sign +  break n = 4  difference +3, +3   [new]
+    821 χ1->χ1  B  K=6      prefix=4      nz=4    sign -  break n = 4  difference -3, -3   [new]
+    877 f0->f1  A  K=5      prefix=5      nz=4    sign -  no break  difference none (holds on all 5 terms)   [new]
+    877 ψ0->ψ1  A  K=5      prefix=5      nz=4    sign -  no break  difference none (holds on all 5 terms)   [new]
+    941 χ1->χ1  B  K=4      prefix=4      nz=4    sign -  no break  difference none (holds on all 4 terms)   [new]
+    971 χ1->χ1  B  K=4      prefix=4      nz=4    sign -  no break  difference none (holds on all 4 terms)   [new]
+   1019 χ1->χ1  B  K=4      prefix=4      nz=4    sign +  no break  difference none (holds on all 4 terms)   [new]
+   1019 φ1->φ1  C  K=4      prefix=4      nz=4    sign -  no break  difference none (holds on all 4 terms)   [new]
+   new would-be pairs: 44; with a break: 20; without a break in their window: 24 [(359, 'f1', 'f1', 31), (359, 'psi1', 'psi1', 31), (523, 'G2', 'G1', 14), (541, 'G0', 'G2', 14), (557, 'G0', 'G1', 13), (557, 'G2', 'G0', 13), (563, 'G1', 'G2', 13), (631, 'f1', 'f1', 10), (631, 'psi1', 'psi1', 10), (641, 'G0', 'G1', 9), (647, 'G0', 'G1', 9), (647, 'G1', 'G2', 10), (647, 'G2', 'G0', 10), (719, 'F1', 'F1', 8), (719, 'chi1', 'chi1', 8), (719, 'f1', 'f1', 8), (719, 'phi1', 'phi1', 8), (719, 'psi1', 'psi1', 8), (877, 'f0', 'f1', 5), (877, 'psi0', 'psi1', 5), (941, 'chi1', 'chi1', 4), (971, 'chi1', 'chi1', 4), (1019, 'chi1', 'chi1', 4), (1019, 'phi1', 'phi1', 4)]
+   differences at the new breaks (lane 1): {-3: 3, -2: 3, -1: 3, 1: 4, 2: 3, 3: 4}; |difference| > 3 in either lane: []; lanes differ: []
+   CLAUSE 2 (defect range of new would-be-pair breaks, |difference| <= 3 in both lanes): MET  [20 new breaks tested]
+
+   all same-function absent-prime breaks with at least 4 nonzero terms, old and new (P2 on the 4M window): difference range
+   36 breaks; difference counts {-3: 6, -2: 7, -1: 5, 1: 6, 2: 7, 3: 5}; lanes equal at 36 of 36
+
+   D3 clause 3: G2->G2 at l = 251 (r = 20250, t = 0) and, as my extension, chi1->chi1 at l = 179 (r = 20292, t = 0)
+   l = 251 G2->G2: r = 20250, t = 0, K = 64 terms (n = 0 .. 63), matched prefix 50, sign +, nonzero terms in the prefix 16; breaks at n = 50 with difference +2, +2: MET
+   l = 179 χ1->χ1: r = 20292, t = 0, K = 125 terms (n = 0 .. 124), matched prefix 21, sign +, nonzero terms in the prefix 18; breaks at n = 21 with difference +3, +3: MET
+   CLAUSE 3 (G2->G2 at 251): MET
+
+   D3 as a whole (all three clauses): PASS   [clause 1 True, clause 2 True, clause 3 True]
+
+D. D4: order-5 sign. New absent-prime same-function pairs of A and B with at least 3 nonzero terms (not among the 24 of the register), observed sign against -kappa eps5(l) (s/l)
+   l  source->target  fam  mod5  K  prefix  nz  observed sign  predicted -kappa eps5 (s/l)  L7 rule sign   agree   new prime?
+    359 f1->f1  A   4   K=31    prefix=31    nz=16  observed +   predicted +   L7 -   AGREE   new
+    359 ψ1->ψ1  A   4   K=31    prefix=31    nz=16  observed +   predicted +   L7 -   AGREE   new
+    373 f0->f1  A   3   K=29    prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    373 ψ0->ψ1  A   3   K=29    prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    389 F1->F1  B   4   K=26    prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    389 χ1->χ1  B   4   K=26    prefix=4     nz=4   observed +   predicted +   L7 -   AGREE   new
+    397 f0->f1  A   2   K=26    prefix=11    nz=7   observed -   predicted -   L7 +   AGREE   new
+    397 ψ0->ψ1  A   2   K=26    prefix=11    nz=7   observed -   predicted -   L7 +   AGREE   new
+    401 F1->F1  B   1   K=25    prefix=11    nz=6   observed -   predicted -   L7 +   AGREE   new
+    401 χ1->χ1  B   1   K=25    prefix=11    nz=10  observed -   predicted -   L7 +   AGREE   new
+    431 f1->f1  A   1   K=22    prefix=11    nz=7   observed -   predicted -   L7 +   AGREE   new
+    431 ψ1->ψ1  A   1   K=22    prefix=11    nz=7   observed -   predicted -   L7 +   AGREE   new
+    479 F1->F1  B   4   K=17    prefix=11    nz=6   observed +   predicted +   L7 -   AGREE   new
+    479 χ1->χ1  B   4   K=17    prefix=11    nz=10  observed +   predicted +   L7 -   AGREE   new
+    491 F1->F1  B   1   K=16    prefix=6     nz=3   observed -   predicted -   L7 +   AGREE   new
+    491 χ1->χ1  B   1   K=16    prefix=6     nz=6   observed -   predicted -   L7 +   AGREE   new
+    509 F1->F1  B   4   K=15    prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    509 χ1->χ1  B   4   K=15    prefix=4     nz=4   observed +   predicted +   L7 -   AGREE   new
+    631 f1->f1  A   1   K=10    prefix=10    nz=7   observed -   predicted -   L7 +   AGREE   new
+    631 ψ1->ψ1  A   1   K=10    prefix=10    nz=6   observed -   predicted -   L7 +   AGREE   new
+    677 f0->f1  A   2   K=9     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    677 ψ0->ψ1  A   2   K=9     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    719 F1->F1  B   4   K=8     prefix=8     nz=5   observed +   predicted +   L7 -   AGREE   new
+    719 χ1->χ1  B   4   K=8     prefix=8     nz=8   observed +   predicted +   L7 -   AGREE   new
+    719 f1->f1  A   4   K=8     prefix=8     nz=6   observed +   predicted +   L7 -   AGREE   new
+    719 ψ1->ψ1  A   4   K=8     prefix=8     nz=5   observed +   predicted +   L7 -   AGREE   new
+    751 f1->f1  A   1   K=7     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    751 ψ1->ψ1  A   1   K=7     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    773 f0->f1  A   3   K=7     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    773 ψ0->ψ1  A   3   K=7     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    809 F1->F1  B   4   K=6     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    809 χ1->χ1  B   4   K=6     prefix=4     nz=4   observed +   predicted +   L7 -   AGREE   new
+    821 F1->F1  B   1   K=6     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    821 χ1->χ1  B   1   K=6     prefix=4     nz=4   observed -   predicted -   L7 +   AGREE   new
+    877 f0->f1  A   2   K=5     prefix=5     nz=4   observed -   predicted -   L7 +   AGREE   new
+    877 ψ0->ψ1  A   2   K=5     prefix=5     nz=4   observed -   predicted -   L7 +   AGREE   new
+    919 f1->f1  A   4   K=5     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    919 ψ1->ψ1  A   4   K=5     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+    941 F1->F1  B   1   K=4     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    941 χ1->χ1  B   1   K=4     prefix=4     nz=4   observed -   predicted -   L7 +   AGREE   new
+    971 F1->F1  B   1   K=4     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    971 χ1->χ1  B   1   K=4     prefix=4     nz=4   observed -   predicted -   L7 +   AGREE   new
+    991 f1->f1  A   1   K=4     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    991 ψ1->ψ1  A   1   K=4     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    997 f0->f1  A   2   K=4     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+    997 ψ0->ψ1  A   2   K=4     prefix=4     nz=3   observed -   predicted -   L7 +   AGREE   new
+   1013 f0->f1  A   3   K=4     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+   1013 ψ0->ψ1  A   3   K=4     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+   1019 F1->F1  B   4   K=4     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+   1019 χ1->χ1  B   4   K=4     prefix=4     nz=4   observed +   predicted +   L7 -   AGREE   new
+   1093 f0->f1  A   3   K=4     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+   1093 ψ0->ψ1  A   3   K=4     prefix=4     nz=3   observed +   predicted +   L7 -   AGREE   new
+   1109 χ1->χ1  B   4   K=3     prefix=3     nz=3   observed +   predicted +   L7 -   AGREE   new
+   1151 χ1->χ1  B   1   K=3     prefix=3     nz=3   observed -   predicted -   L7 +   AGREE   new
+   new pairs 54; at 27 primes; new primes (outside [71, 151, 157, 179, 191, 251, 311]): 27 [359, 373, 389, 397, 401, 431, 479, 491, 509, 631, 677, 719, 751, 773, 809, 821, 877, 919, 941, 971, 991, 997, 1013, 1019, 1093, 1109, 1151]; new primes all agreeing: 27; disagreeing pairs: none
+   the register's own 14 order-5 pairs re-scanned on the 4M window: nz >= 3 still at 14; agree with the P3 form at 14 of 14
+   chance that 27 new primes all agree under a fair coin: 1/134217728
+   D4: PASS  (27 new primes, 27 agreeing, 0 disagreeing pairs; pass needs at least 6 new primes all agreeing)
+   beside D4, family C same-function absent-prime pairs with at least 3 nonzero terms (9): l=251 φ1->φ1 sign + nz 5 K 63; l=311 φ1->φ1 sign - nz 4 K 41; l=389 φ1->φ1 sign - nz 4 K 26; l=421 φ1->φ1 sign + nz 4 K 22; l=709 φ1->φ1 sign - nz 4 K 8; l=719 φ1->φ1 sign + nz 7 K 8; l=1019 φ1->φ1 sign - nz 4 K 4; l=1069 φ1->φ1 sign - nz 3 K 3; l=1109 φ1->φ1 sign - nz 3 K 3
+
+E. D5: order-7 sign. Absent-prime same-function G pairs with at least 3 nonzero terms (old and new): verdict per prime against the L8 sign, then the 75 characters
+   nz >= 3: 19 primes; same as L8 at 11 [19, 53, 199, 373, 401, 523, 557, 641, 647, 719, 877]; opposite at 8 [109, 251, 439, 541, 563, 691, 757, 809]; mixed []
+      l =   19 (mod 7 = 5, c = 2): G2->G1 observed - L8 - nz 5 K 11080 [S17]
+      l =   53 (mod 7 = 4, c = 3): G0->G1 observed - L8 - nz 19 K 1424 [S17]; G1->G2 observed + L8 + nz 6 K 1424 [S17]; G2->G0 observed - L8 - nz 7 K 1424 [S17]
+      l =  109 (mod 7 = 4, c = 3): G1->G2 observed - L8 + nz 3 K 337 [S24]
+      l =  199 (mod 7 = 3, c = 3): G0->G1 observed + L8 + nz 4 K 101 [S17]
+      l =  251 (mod 7 = 6, c = 1): G1->G1 observed + L8 - nz 4 K 63 [S17]; G2->G2 observed + L8 - nz 16 K 64 [S17]
+      l =  373 (mod 7 = 2, c = 2): G2->G1 observed + L8 + nz 9 K 28 [new]
+      l =  401 (mod 7 = 2, c = 2): G2->G1 observed + L8 + nz 4 K 24 [new]
+      l =  439 (mod 7 = 5, c = 2): G0->G2 observed - L8 + nz 5 K 21 [new]
+      l =  523 (mod 7 = 5, c = 2): G0->G2 observed + L8 + nz 3 K 15 [new]; G1->G0 observed + L8 + nz 5 K 15 [new]; G2->G1 observed - L8 - nz 6 K 14 [new]
+      l =  541 (mod 7 = 2, c = 2): G0->G2 observed + L8 - nz 6 K 14 [new]; G2->G1 observed - L8 + nz 3 K 13 [new]
+      l =  557 (mod 7 = 4, c = 3): G0->G1 observed - L8 - nz 6 K 13 [new]; G1->G2 observed + L8 + nz 3 K 13 [new]; G2->G0 observed - L8 - nz 5 K 13 [new]
+      l =  563 (mod 7 = 3, c = 3): G0->G1 observed - L8 + nz 3 K 12 [new]; G1->G2 observed + L8 - nz 6 K 13 [new]
+      l =  641 (mod 7 = 4, c = 3): G0->G1 observed - L8 - nz 4 K 9 [new]
+      l =  647 (mod 7 = 3, c = 3): G0->G1 observed + L8 + nz 4 K 9 [new]; G1->G2 observed - L8 - nz 4 K 10 [new]; G2->G0 observed + L8 + nz 5 K 10 [new]
+      l =  691 (mod 7 = 5, c = 2): G0->G2 observed - L8 + nz 3 K 9 [new]
+      l =  719 (mod 7 = 5, c = 2): G2->G1 observed - L8 - nz 3 K 7 [new]
+      l =  757 (mod 7 = 1, c = 1): G1->G1 observed - L8 + nz 3 K 7 [new]; G2->G2 observed - L8 + nz 3 K 7 [new]
+      l =  809 (mod 7 = 4, c = 3): G1->G2 observed - L8 + nz 3 K 6 [new]
+      l =  877 (mod 7 = 2, c = 2): G0->G2 observed - L8 - nz 3 K 5 [new]; G2->G1 observed + L8 + nz 3 K 5 [new]
+   nz >= 3: discriminants of the 75 that separate the 19 pure primes exactly: none; chance of at least one by a fair coin among 75: 2.861e-4 (75 x 2/2^19)
+   nz >= 3: best three characters by agreement over the pure primes: [(-88, 15), (61, 14), (29, 14)] of 19
+   nz >= 2: 41 primes; same as L8 at 22 [19, 47, 53, 193, 199, 311, 373, 401, 523, 557, 641, 647, 709, 719, 821, 859, 877, 953, 1033, 1063, 1091, 1123]; opposite at 19 [37, 59, 103, 109, 227, 251, 281, 389, 439, 449, 541, 563, 653, 691, 757, 809, 811, 983, 1009]; mixed []
+   nz >= 2: discriminants of the 75 that separate the 41 pure primes exactly: none; chance of at least one by a fair coin among 75: 6.821e-11 (75 x 2/2^41)
+   nz >= 2: best three characters by agreement over the pure primes: [(-116, 28), (-55, 27), (85, 26)] of 41
+   D5 (set with at least 3 nonzero terms): FAIL   (19 pure primes, 0 separating discriminants [], mixed primes []; pass needs one character separating at least 12 primes exactly)
+   D5 under reading a of rule c6 (FAIL only when the set holds no mixed prime): FAIL
+
+F. P1 on primes it has not seen (R9): absent primes 337 < l <= 1999 with K >= 4, same-function and cross pairs, exact hypergeometric tails
+   population: 1752 pairs, 766 same-function (4.3721e-1 of all)
+   nz >= 2: 139 pairs matched, 116 same-function; exact tail P(>= 116) = 1.0532e-23
+   nz >= 3: 96 pairs matched, 81 same-function; exact tail P(>= 81) = 3.3678e-17
+   nz >= 4: 47 pairs matched, 44 same-function; exact tail P(>= 44) = 2.4840e-13
+   nz >= 5: 30 pairs matched, 27 same-function; exact tail P(>= 27) = 1.2572e-7
+   nz >= 6: 24 pairs matched, 21 same-function; exact tail P(>= 21) = 1.0104e-5
+   R9 pass (tail at nz >= 3 below 1/20): PASS
+   for comparison, absent primes l <= 337 on the 4M window: population 921; nz >= 3: 34 matched, 24 same-function; nz >= 4: 17 matched, 16 same-function
+
+G. control: the register's closure laws on the whole 4,000,000 window, every prime 5 <= l <= 1999, rule sign, both lanes
+   family A: laws holding on every term 608 of 608; with at least 8 terms and 6 nonzero (evidence) 247 of 247
+   family B: laws holding on every term 308 of 308; with at least 8 terms and 6 nonzero (evidence) 121 of 121
+   family C: laws holding on every term 226 of 226; with at least 8 terms and 6 nonzero (evidence) 99 of 99
+   family G: laws holding on every term 465 of 465; with at least 8 terms and 6 nonzero (evidence) 158 of 158
+   laws that fail somewhere: none

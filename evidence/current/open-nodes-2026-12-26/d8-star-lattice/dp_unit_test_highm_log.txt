@@ -1,0 +1,13 @@
+example: T=136 s=2 cells=[36, 2, 20, 6, 43, 2, 15, 2, 3, 7] obs=[1, 0, 0, 0, 1, 0, 0, 0, 0, 0] X2=569/387 exact_tail=1 (1.000000) D=102 C=150 L=0.831372 U=1.000000
+example: T=134 s=2 cells=[25, 0, 0, 0, 33, 1, 2, 0, 6, 0, 14, 53] obs=[1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0] X2=2236/825 exact_tail=5837/8911 (0.655033) D=55 C=150 L=0.562450 U=0.655033
+example: T=77 s=3 cells=[4, 2, 15, 2, 5, 8, 22, 13, 1, 1, 4] obs=[0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0] X2=11413/1560 exact_tail=33477/73150 (0.457648) D=20 C=147 L=0.429487 U=0.498660
+example: T=77 s=2 cells=[2, 1, 2, 3, 1, 1, 3, 3, 1, 3, 1, 56] obs=[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] X2=595/16 exact_tail=192/1463 (0.131237) D=4 C=149 L=0.035543 U=0.132604
+example: T=138 s=2 cells=[0, 12, 6, 55, 1, 41, 5, 1, 17] obs=[0, 1, 0, 0, 1, 0, 0, 0, 0] X2=291/4 exact_tail=47/9453 (0.004971) D=2 C=146 L=0.002433 U=0.008568
+example: T=77 s=3 cells=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] obs=[0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0] X2=8 exact_tail=1 (1.000000) D=18 C=144 L=0.226315 U=1.000000
+synthetic cases checked: 260  (cell-size modes {'uniform': 78, 'skew': 73, 'rare': 57, 'equal': 52}); exact_tail_enum vs brute force: 0 checked, 0 mismatches
+ctarget=30: enclosure violations (exact outside [L,U]) = 0; wrong decisions at alpha 1/2040,1/20,1/3 = 0; median width = 0.168834; max width = 1.000000; decisions at alpha=1/20: REACHES 66, NOT_REACHED 174, UNSETTLED 20; max total mass lost to rounding = 1143 units of 2^-63
+ctarget=150: enclosure violations (exact outside [L,U]) = 0; wrong decisions at alpha 1/2040,1/20,1/3 = 0; median width = 0.063807; max width = 1.000000; decisions at alpha=1/20: REACHES 69, NOT_REACHED 178, UNSETTLED 13; max total mass lost to rounding = 1143 units of 2^-63
+ctarget=600: enclosure violations (exact outside [L,U]) = 0; wrong decisions at alpha 1/2040,1/20,1/3 = 0; median width = 0.039220; max width = 1.000000; decisions at alpha=1/20: REACHES 69, NOT_REACHED 176, UNSETTLED 15; max total mass lost to rounding = 1430 units of 2^-63
+guard test (largest cell smaller than s): raised as designed -> dp_tail failed: largest cell smaller than s
+
+exit code 0

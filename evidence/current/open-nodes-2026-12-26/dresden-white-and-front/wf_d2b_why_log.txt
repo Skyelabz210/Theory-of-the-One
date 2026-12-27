@@ -1,0 +1,12 @@
+1. white-centre x, SLUB minus facsimile at 200, per mille of the ROI width, 78 pages: smallest -22, largest 29; median of the absolute differences 9/9 (39th/40th of 78 sorted); pages with absolute difference of 20 or more: 8; 30 or more: 0
+   pages whose white centre lies within the largest difference (29) of the side line 500 in either imaging (pdf page, facsimile cx-500, SLUB cx-500): [(5, 8, 9), (9, -33, -11), (19, 19, 28), (20, 5, 12), (21, 7, 10), (23, 23, 26), (24, -12, -5), (50, -13, -22), (52, -6, -25), (55, -13, -6), (59, -44, -22), (60, 2, -5), (64, -28, -25), (73, 49, 27)]
+   pages where the side letter differs: [60]; of the 14 pages within 29 of the line, 1 differ
+   among the 41 pages of the three long runs, pages within 29 of the line: [55, 59, 60, 73]
+2. pooled ink pixels (mx < 80) over the 78 interiors: facsimile 1301737 of 48092616 = 27067 per million; SLUB at 80: 764126 of 105577680 = 7237 per million
+   calibrated SLUB ink threshold (same pooled ink share as the facsimile at 80): 97; per million 27311 (at 96: 25909, at 98: 28737)
+   SLUB at ink 80 (base): pass vector 01111111101 | H1 (36, 38) H9 12972/8250530/751154/97327150 H10 1230/601985/76203/12933615/16/474857/12571/6292943
+      H10 ink per million px in white-dominant cells / in the other cells: F51-F60 2043 / 5891 (needs white at least 4/5 of the rest); F46-F50 33 / 1997 (needs white under 1/5 of the rest)
+   SLUB at ink 97 (calibrated): pass vector 01111111111 | H1 (36, 38) H9 91688/8250530/2791754/97327150 H10 18860/601985/497199/12933615/671/474857/100235/6292943
+      H10 ink per million px in white-dominant cells / in the other cells: F51-F60 31329 / 38442 (needs white at least 4/5 of the rest); F46-F50 1413 / 15928 (needs white under 1/5 of the rest)
+   facsimile at ink 80: ink per million px in white-dominant cells / in the other cells: F51-F60 37373 / 38620; F46-F50 1150 / 15277
+total 18.7 s

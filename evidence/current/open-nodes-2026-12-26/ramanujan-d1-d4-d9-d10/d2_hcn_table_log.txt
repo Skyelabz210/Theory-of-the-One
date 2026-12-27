@@ -1,0 +1,28 @@
+contract file /home/claude/skyelabz210/theory-of-the-one/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+SETUP  primary Safe Basis S6 = (2, 3, 5, 7, 11, 13), M = 30030 (unbroken); extension lanes (17, 19); shell tray 30030; star pair (30030, 30031), other orientation 30029
+        sister   34 = 2 x 17  d = gcd(M, 34) = 2   guards lane 2, carries cofactor 17
+        sister   57 = 3 x 19  d = gcd(M, 57) = 3   guards lane 3, carries cofactor 19
+        sister  115 = 5 x 23  d = gcd(M, 115) = 5   guards lane 5, carries cofactor 23
+        sister  203 = 7 x 29  d = gcd(M, 203) = 7   guards lane 7, carries cofactor 29
+        sister  341 = 11 x 31  d = gcd(M, 341) = 11  guards lane 11, carries cofactor 31
+        sister  481 = 13 x 37  d = gcd(M, 481) = 13  guards lane 13, carries cofactor 37
+        coverage gate: sisters guard [2, 3, 5, 7, 11, 13]; lanes 2 and 11 hooked; R = 222844765941233473
+        rung 0 star (30030, 30031) reads |X| < M^2/2 = 450900450 ; rung 1 star (901830930, 901830931) reads |X| < P1^2/2 = 406649513152332450, lifting itself before X can pass it
+        starting offset and origin: none (each printed number is a written state, its own source, ingested once at the boundary); declared dependent register: none
+        K read: K_signed = (g - s) mod (P + 1) by one subtraction at the read, never stored; transductions to targets 17, 19, 23, 29, 31, 37 (one sister each: 34, 57, 115, 203, 341, 481)
+FOUR NEGATIVE CONTROLS before any data: {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+rows transcribed: 103 (page 87: 58, page 88: 45)
+exact enumeration of the 5932 numbers <= 6746328388800 with non-increasing exponents: 104 records of d (including N = 1), 103 above 1
+independent divisor-count sieve of every m <= 50000000: 54 records; enumeration gives 54 below the same limit; identical lists (numbers and d): True
+printed N strictly increasing: True
+printed set == exact highly composite set above 1: True ; exact, not printed: [] ; printed, not exact: []
+superior highly composite numbers <= 6746328388800 by the exact enclosure test (18): [2, 6, 12, 60, 120, 360, 2520, 5040, 55440, 720720, 1441440, 4324320, 21621600, 367567200, 6983776800, 13967553600, 321253732800, 2248776129600]
+undecided by the enclosures: []
+starred in the print (18): [2, 6, 12, 60, 120, 360, 2520, 5040, 55440, 720720, 1441440, 4324320, 21621600, 367567200, 6983776800, 13967553600, 321253732800, 2248776129600]
+starred and not superior: [] ; superior and not starred: []
+ROWS matching on every test: 103 of 103; rows that differ: []
+exact: N = product of its printed factors 103/103; d(N) = prod(1+a) 103/103; printed d factors multiply to printed d 103/103; dd(N) = d(printed d) 103/103; N in exact HCN list 103/103; printed d = exact d(N) 103/103
+trays (20 trays per row): factor readings = value reading on all trays 103/103; d readings 103/103; dd readings 103/103
+contract: ingest admitted and lanewise state equal to it 103/103; boundary read X == N 103/103; transductions equal N mod b 103/103; divisibility by 17,19,23,29,31,37 matches factor list 103/103; d and dd boundary reads 103/103
+rung of the star that holds N: rung 0 (shell, M^2/2 = 450900450) 62 rows; rung 1 41 rows
+stars: printed star agrees with the exact superior test 103/103 (undecided 0)

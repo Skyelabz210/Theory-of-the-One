@@ -1,0 +1,29 @@
+(1) difference at the first failing n of same-function absent-prime pairs, by the threshold on nonzero matched terms
+   nz >= 1: 722 breaks; lanes equal at 722; signed range -4 .. 4; |difference| > 3 at 10: [(41, 'f0', 'f0', 1, 2, -4), (53, 'f1', 'f0', 1, 2, 4), (79, 'f0', 'f0', 1, 2, -4), (191, 'f0', 'f0', 1, 2, 4), (317, 'f1', 'f0', 1, 2, -4), (547, 'f1', 'f0', 1, 2, 4), (599, 'f0', 'f0', 1, 2, -4), (613, 'f1', 'f0', 1, 2, 4), (797, 'f1', 'f0', 1, 2, -4), (1187, 'f1', 'f0', 1, 2, 4)]
+   nz >= 2: 109 breaks; lanes equal at 109; signed range -3 .. 3; |difference| > 3 at 0: []
+   nz >= 3: 63 breaks; lanes equal at 63; signed range -3 .. 3; |difference| > 3 at 0: []
+   nz >= 4: 36 breaks; lanes equal at 36; signed range -3 .. 3; |difference| > 3 at 0: []
+
+(2) pair types of the order-5 same-function absent-prime pairs with nz >= 3 (D4 population): the register's 14 and the 54 new
+   register's 14 (seen): ['F1->F1', 'chi1->chi1', 'f0->f1', 'f1->f1', 'psi0->psi1', 'psi1->psi1']
+   new 54: ['F1->F1', 'chi1->chi1', 'f0->f1', 'f1->f1', 'psi0->psi1', 'psi1->psi1'] counts {'F1->F1': 11, 'chi1->chi1': 13, 'f0->f1': 8, 'f1->f1': 7, 'psi0->psi1': 8, 'psi1->psi1': 7}
+   kappa = -1 pair types (f1->f0, psi1->psi0) among same-function absent-prime pairs: 156 pairs; with nz >= 2: 0; with nz >= 3: 0; nz histogram {0: 92, 1: 64}
+   those with nz = 1: observed sign equals -kappa eps5 (s/l) at 17 of 64; equals -(that) at 47
+
+(3) the factor (s/l) at the absent primes of the order-5 families: values taken
+   family A: (s/l) with s = 10 over all 592 absent-prime same-function pairs takes the values [1]
+   family B: (s/l) with s = 5 over all 584 absent-prime same-function pairs takes the values [1]
+
+(4) D4 form by pair type and nz class (A and B), agree / total
+   F0->F0       nz>=3: 0/0  nz=2: 24/42  nz=1: 28/59
+   F1->F1       nz>=3: 15/15  nz=2: 2/2  nz=1: 24/50
+   chi0->chi0   nz>=3: 0/0  nz=2: 0/0  nz=1: 1/24
+   chi1->chi1   nz>=3: 17/17  nz=2: 2/2  nz=1: 22/22
+   f0->f0       nz>=3: 0/0  nz=2: 0/0  nz=1: 16/59
+   f0->f1       nz>=3: 9/9  nz=2: 5/5  nz=1: 15/15
+   f1->f0       nz>=3: 0/0  nz=2: 0/0  nz=1: 16/63
+   f1->f1       nz>=3: 9/9  nz=2: 5/5  nz=1: 14/14
+   psi0->psi0   nz>=3: 0/0  nz=2: 0/0  nz=1: 2/2
+   psi0->psi1   nz>=3: 9/9  nz=2: 1/1  nz=1: 19/19
+   psi1->psi0   nz>=3: 0/0  nz=2: 0/0  nz=1: 1/1
+   psi1->psi1   nz>=3: 9/9  nz=2: 2/2  nz=1: 17/17
