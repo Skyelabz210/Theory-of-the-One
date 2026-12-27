@@ -138,13 +138,16 @@ def main() -> None:
             else:
                 raise AssertionError("no one-anchor collision witness found")
 
-    assert universal_checks == 8_463
+    assert universal_checks == 6_604
+    assert existing_anchor_checks == 1_859
+    assert universal_checks + existing_anchor_checks == 8_463
     assert individually_readable == 143
     assert needs_observation == 365
     print(
         "PASS generalized K/target transport: "
-        f"{universal_checks} signed-source checks; {len(targets)} target moduli; "
-        f"{existing_anchor_checks} current-anchor projections; "
+        f"{universal_checks} target-specific checks; {len(targets)} target moduli; "
+        f"{existing_anchor_checks} existing-anchor projections; "
+        f"{universal_checks + existing_anchor_checks} total projections; "
         f"{individually_readable} individually readable; "
         f"{needs_observation} need another same-source observation."
     )
