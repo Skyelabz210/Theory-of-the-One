@@ -34,6 +34,19 @@ def random_signed(bits: int) -> int:
     return -value if RNG.randrange(2) else value
 
 
+def decimal_digits(value: int) -> int:
+    """Exact decimal digit count without Python's large-int string limit."""
+    value = abs(value)
+    if value == 0:
+        return 1
+    digits = 0
+    chunk = 10**9
+    while value >= chunk:
+        value //= chunk
+        digits += 9
+    return digits + len(str(value))
+
+
 def check_contract_controls() -> dict:
     cfg = Config((34, 57, 115, 203, 341, 481))
     result = run_controls(cfg)
@@ -63,7 +76,7 @@ def check_adaptive_starlift() -> dict:
         assert anchor.mod == shell.mod + 1
         k = state.K_signed()
         assert inside(k, shell.mod), "active winding escaped its local signed window"
-        largest_digits = max(largest_digits, len(str(shell.mod)))
+        largest_digits = max(largest_digits, decimal_digits(shell.mod))
         lifts = 0
         p = M
         while p != shell.mod:
@@ -89,7 +102,7 @@ def check_adaptive_starlift() -> dict:
         shell, anchor = state.pair()
         assert anchor.mod == shell.mod + 1
         assert inside(state.K_signed(), shell.mod)
-        largest_digits = max(largest_digits, len(str(shell.mod)))
+        largest_digits = max(largest_digits, decimal_digits(shell.mod))
 
     return {
         "source_cases": len(values),
