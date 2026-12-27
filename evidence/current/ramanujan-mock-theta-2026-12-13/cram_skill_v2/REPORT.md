@@ -9,8 +9,8 @@ Files in this folder:
 - `prerun_checks.py`, output `prerun_checks_out.txt`: skill formulas against the kernel, and the skill's six pre-run checks.
 - `mock_run.py`, output `mock_run_N1500.txt`, packets `packets_N1500.json`: the mock theta run (also `mock_run_N200.txt`).
 - `depth_check_N6000.txt`: the packet classes rechecked to q^6000.
-- `kernel/cram_contract_v3_2.py`: unmodified copy. `kernel/cram_contract_v3_2_signed.py`: local copy with the two fixes below.
-  `kernel/signed_patch.diff`: the 55 diff lines. `static_gate_patch_out.txt`, `transduce_paths.txt`.
+- `kernel/cram_contract_v3_2.py`: unmodified copy. `kernel/cram_contract_v3_2_signed.py`: copy with the two fixes below.
+  `kernel/signed_patch.diff`: the diff between them, with the fixes of 26 and 27 Dec 2026 (`check_step_lift.py`). `static_gate_patch_out.txt`, `transduce_paths.txt`.
 
 Configuration for the mock theta run (Claude's choice, his to correct): Safe Basis intact; sisters 12, 10, 22, 34, 14, 26
 (the skill's packet moduli and two more to cover 7 and 13; coverage {2, 3, 5, 7, 11, 13}); carried 60061 = 2M + 1;

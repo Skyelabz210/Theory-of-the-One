@@ -28,9 +28,9 @@ Write-up: Claude Doc "Ramanujan's mock theta functions, as he wrote them".
 The mod 4 law that novelty_check/REPORT.md states with its data is the law proved in mod4_proof/REPORT.md.
 
 The order 5 and 7 run through CRAM is on branch `claude/focused-maxwell-me2fw6`, in
-`evidence/current/remainder-study-2026-12-23/cram-order57/`. The kernel in `cram_skill_v2/kernel/` is the copy that run
-used; the current signed kernel is on the same branch, in
-`evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2_signed.py`.
+`evidence/current/remainder-study-2026-12-23/cram-order57/`. The signed kernel in
+`cram_skill_v2/kernel/` is the version merged there on 26 Dec 2026
+(`evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2_signed.py`) with the two fixes of 27 Dec 2026 below.
 
 ## Running the scripts
 
@@ -45,4 +45,8 @@ used; the current signed kernel is on the same branch, in
 - `mod4_proof/law_check_big.py` and `mod4_proof/scratch/explore3.py`, `explore4.py`, `explore6.py`, `explore7.py`: a loop bound
   took a square root with `** 0.5`; it now uses `math.isqrt`.
 - `cram_skill_v2/mock_run_N200.txt`: written again by the current `mock_run.py`. Only the layout of Part 3b moved.
+- `cram_skill_v2/kernel/cram_contract_v3_2_signed.py`: the version merged on 26 Dec 2026 takes the place of the first copy, with
+  two fixes, both off by one. `step_add` refused a step past the top rung; the tower now lifts itself before the step. Moduli
+  handed over as generators were read once by the check and stored empty; they are now stored first. The kernel run and the
+  pre-run checks give the same output, and `check_step_lift.py` checks both fixes (`check_step_lift_out.txt`).
 - This README: two table rows put back in the table, and the sections from Folders on added.
