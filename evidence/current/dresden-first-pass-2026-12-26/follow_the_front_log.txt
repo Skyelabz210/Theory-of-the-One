@@ -1,0 +1,39 @@
+A. setup: primary S6 = (2,3,5,7,11,13), M = 30030; extension (17, 19); sisters and the lanes they guard: {34: [2], 57: [3], 115: [5], 203: [7], 341: [11], 481: [13], 584: [2]} | declared dependent register: 73, on sister 584 (584 / 2 = 292 = 4 x 73)
+   readable by the fifth operator through one sister: {260: 584, 365: 584, 584: 584, 2920: 584, 18980: 584, 37960: 584}
+   controls: {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+   starting state 9.9.9.16.0 = 1364360: read 1 Ahau, 18 Kayab; place in the 584 count 136; winding over 30030 derived at this read only: 45
+   page col step total | read: coefficient sign, year position, place in the 584 count from the start
+   F46  1   236   236  |  3 Cib     9 Zac      236
+   F46  2    90   326  |  2 Cimi    19 Muan    326
+   F46  3   250   576  |  5 Cib     4 Yax      576
+   F46  4     8   584  | 13 Kan     12 Yax       0
+   F47  1   236   820  |  2 Ahau    3 Zotz     236
+   F47  2    90   910  |  1 Oc      13 Mol     326
+   F47  3   250  1160  |  4 Ahau    18 Uo      576
+   F47  4     8  1168  | 12 Lamat   6 Zip        0
+   F48  1   236  1404  |  1 Kan     2 Muan     236
+   F48  2    90  1494  | 13 Ix      7 Pop      326
+   F48  3   250  1744  |  3 Kan     17 Mac     576
+   F48  4     8  1752  | 11 Eb      5 Kankin     0
+   F49  1   236  1988  | 13 Lamat   16 Yaxkin  236
+   F49  2    90  2078  | 12 Etznab  6 Ceh      326
+   F49  3   250  2328  |  2 Lamat   11 Xul     576
+   F49  4     8  2336  | 10 Cib     19 Xul       0
+   F50  1   236  2572  | 12 Eb      15 Cumku   236
+   F50  2    90  2662  | 11 Ik      0 Tzec     326
+   F50  3   250  2912  |  1 Eb      10 Kayab   576
+   F50  4     8  2920  |  9 Ahau    18 Kayab     0
+   totals read by eye in this copy on F47 to F50 (820 ... 2920): all 16 equal the stepped totals: True
+   13 rows of 2920: the sign stays Ahau, the coefficient moves by 8 each row, the 584 place returns each row: True; after 37960: 1 Ahau, 18 Kayab (the starting reading again: True)
+   584 K - c = 0 (mod 260): gcd(584, 260) = 4, so c is a multiple of 4; K = (c / 4) x 61 (mod 65), 61 being the inverse of 146 mod 65
+     4.12.8.0 = 33280 = 584 x 57 - 8 = 260 x 128: K mod 65 = 57; the K-read gives 57
+     9.11.7.0 = 68900 = 584 x 118 - 12 = 260 x 265: K mod 65 = 53; the K-read gives 53
+   1.5.14.4.0 = 185120 = 584 x 317 - 8 = 260 x 712: K mod 65 = 57; the K-read gives 57
+B. low-digit arithmetic equals the fully formed integers of the earlier run at weights 284 and 37580: True
+   lift 3: shell        49,284 | reading at 0:  3 | every lap moves it by 21 (evenly: True) | K-read: -3 x 21^-1 = 21 (mod 37) | all 37 candidates read: 0 only at [21] | weight 1,072,544 | 0.1 s
+   lift 4: shell     1,823,508 | reading at 0: 36 | every lap moves it by 21 (evenly: True) | K-read: -36 x 21^-1 = 30 (mod 37) | all 37 candidates read: 0 only at [30] | weight 55,777,784 | 4.8 s
+   lift 5: shell    67,469,796 | reading at 0: 27 | every lap moves it by 21 (evenly: True) | K-read: -27 x 21^-1 =  4 (mod 37) | all 37 candidates read: 0 only at [4] | weight 325,656,968 | 11.1 s
+   lift 6: shell 2,496,382,452 | reading at 0: 13 | every lap moves it by 21 (evenly: True) | K-read: -13 x 21^-1 = 17 (mod 37) | read at j = [0, 1, 2, 16, 17, 18]: 0 at 17 only; the other candidates not read | weight 42,764,158,652 | 46.8 s
+   lift 7: shell 92,366,150,724 | reading at 0:  9 | every lap moves it by 21 (evenly: True) | K-read: -9 x 21^-1 = 26 (mod 37) | read at j = [0, 1, 2, 25, 26, 27]: 0 at 26 only; the other candidates not read | weight 2,444,284,077,476 | 101.0 s
+   winding digits, base 37, lift 1 upward: [7, 28, 21, 30, 4, 17, 26]
+   weight at which lane 37 reads 0 8 digits deep on the numerator of B_w/w: 2,444,284,077,476 = 32 + 36 x (7 + 28 x 37^1 + 21 x 37^2 + 30 x 37^3 + 4 x 37^4 + 17 x 37^5 + 26 x 37^6)
