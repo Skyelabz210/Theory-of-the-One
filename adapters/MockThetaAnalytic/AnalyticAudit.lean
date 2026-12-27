@@ -40,6 +40,7 @@ import FOROrder24
 import FOREvenRoot
 import FORWatsonMultiplicity
 import FORWatsonCharTwo
+import FORWatsonCharTwoEven
 import FORWatsonCharThree
 import ScheduleRadial
 import ShadowDirichlet
@@ -442,6 +443,30 @@ example : (watsonCongruenceDifference 1 (X : (ZMod 2)[X])).rootMultiplicity (-1)
   ⟨watson_rootMultiplicity_char_two_of_odd (by decide), watson_rootMultiplicity_char_two_of_odd (by decide),
     watson_char_two_sq_dvd (by decide)⟩
 
+-- Characteristic two at even half-periods (nodes 5a and 5b): (X^k+1)² divides the difference for
+-- every k, and the root −1 carries at least 2^(e+1) linear factors at k = h·2^e. The multiplicity
+-- is a lower bound here; exactness at even k is not asserted.
+example : (X^2+1 : (ZMod 2)[X])^2 ∣ watsonCongruenceDifference 2 (X : (ZMod 2)[X]) ∧
+    (X^4+1 : (ZMod 2)[X])^2 ∣ watsonCongruenceDifference 4 (X : (ZMod 2)[X]) ∧
+    (X^12+1 : (ZMod 2)[X])^2 ∣ watsonCongruenceDifference 12 (X : (ZMod 2)[X]) :=
+  ⟨watson_char_two_sq_dvd_of_even (by decide), watson_char_two_sq_dvd_of_even (by decide),
+    watson_char_two_sq_dvd_all 12⟩
+
+example : 4 ≤ (watsonCongruenceDifference 2 (X : (ZMod 2)[X])).rootMultiplicity (-1) ∧
+    8 ≤ (watsonCongruenceDifference 4 (X : (ZMod 2)[X])).rootMultiplicity (-1) ∧
+    8 ≤ (watsonCongruenceDifference 12 (X : (ZMod 2)[X])).rootMultiplicity (-1) :=
+  ⟨watson_rootMultiplicity_char_two_ge (h := 1) (by norm_num) 1,
+    watson_rootMultiplicity_char_two_ge (h := 1) (by norm_num) 2,
+    watson_rootMultiplicity_char_two_ge (h := 3) (by norm_num) 2⟩
+
+-- The cyclic partial-sum identity holds in every commutative ring with x^(2k) = 1, not only in
+-- characteristic two: k = 2 and x = 2 in ZMod 5 (x^4 = 1) gives 4 = 1 * 4 on both sides.
+example : ∑ m ∈ Finset.range 2, watsonDen (2 : ZMod 5) 1 m =
+    (watsonDen (2 : ZMod 5) 1 2 - 1) *
+      ∑ n ∈ Finset.range 2, (2 : ZMod 5)^(n+1) *
+        ∏ i ∈ Finset.range n, (((2 : ZMod 5)^2)^(i+1) - 1) :=
+  watson_odd_prefix_sum_identity (2 : ZMod 5) 2 (by decide)
+
 -- The cubic and quartic Taylor coefficients at −1 match the integer replay:
 -- a₃(3) = 998 and a₄(5) = −95270, with Δ‴ = 6a₃ and Δ⁗ = 24a₄.
 example : (watsonCongruenceDifference 3 (X : ℤ[X])).derivative.derivative.derivative.eval (-1) = 6*998 := by
@@ -532,7 +557,8 @@ run_cmd do
       `ShadowReconstruction, `ShadowPeriod, `GaussianEndpoint, `ShadowEndpoint,
       `ShadowEndpointValue24, `FORPsiRadial, `FOROrder24, `FORWatsonTerms, `FKTYReflection,
       `FORFiniteTransform, `FORWatsonBoundary, `FORWatsonQuotient, `FOREvenRoot, `FORWatsonCongruence,
-      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharThree, `ScheduleRadial,
+      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharTwoEven, `FORWatsonCharThree,
+      `ScheduleRadial,
       `ShadowDirichlet, `ShadowMellin]
   let mut audited := #[]
   for mod in modules do
@@ -821,6 +847,12 @@ run_cmd do
       ``MockThetaAnalytic.watson_char_two_factor, ``MockThetaAnalytic.watson_char_two_sq_dvd,
       ``MockThetaAnalytic.watsonCharTwoCofactor_eval,
       ``MockThetaAnalytic.watson_rootMultiplicity_char_two_of_odd,
+      ``MockThetaAnalytic.watson_odd_prefix_sum_identity, ``MockThetaAnalytic.watson_E_eq_zero,
+      ``MockThetaAnalytic.watson_symmetry_lemma, ``MockThetaAnalytic.watson_even_difference_eq_E,
+      ``MockThetaAnalytic.watson_char_two_sq_dvd_of_even, ``MockThetaAnalytic.watson_char_two_sq_dvd_all,
+      ``MockThetaAnalytic.watson_char_two_root_pow_dvd,
+      ``MockThetaAnalytic.watsonCongruenceDifference_ne_zero,
+      ``MockThetaAnalytic.watson_rootMultiplicity_char_two_ge,
       ``MockThetaAnalytic.radialF_compensated_tendsto_boundary_of_half_power,
       ``MockThetaAnalytic.radialF_compensated_tendsto_watson,
       ``MockThetaAnalytic.coupled_phase_fiber_constant_iff, ``MockThetaAnalytic.order22_shadow_anchor,
