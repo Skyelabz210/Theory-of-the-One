@@ -64,9 +64,9 @@ Everything else is as run, including the slips the agents themselves report. Fou
 
 ## What is not here
 
-- `NOT_COMMITTED.csv` lists the 73 files of the agents' folders that were left out, each with its size, sha256 and the reason (58 not UTF-8 text, 9 binary, image or archive, 5 third-party web page dumps, 1 OEIS term list under CC BY-NC 4.0), plus one line for the 23 held-back files. The hashes are kept; the sources are named in the reports.
+- `NOT_COMMITTED.csv` lists the 73 files of the agents' folders that were left out, each with its size, sha256 and the reason (58 not UTF-8 text, 9 binary, image or archive, 5 third-party web page dumps, 1 OEIS term list under CC BY-NC 4.0), plus one line for the 34 held-back files. The hashes are kept; the sources are named in the reports.
 - The researcher's uploaded documents (the casebook, the choices ledger, the result CSVs, the Working-laws PDF, the Codex PDF and video, the handoff bundle) are not copied; folders refer to them by name and sha256 where the record needs it.
-- Files that carry the researcher's own birth values or the chart built from them: 23 files kept in `hold/` folders of three agents on the work machine, and the chart-specific logs of the earlier records. The public folders carry the same nodes on three synthetic charts, or counts only.
+- Files that carry the researcher's own birth values or the chart built from them: 34 files kept in `hold/` folders of three agents on the work machine (11 of them are the raw answers of the JPL Horizons service for the birth instant, in a subfolder of one of the three folders), and the chart-specific logs of the earlier records. The public folders carry the same nodes on three synthetic charts, or counts only.
 - The page images of the Dresden Codex (and their crops) are the PDF's own pages; the hashes are in `../dresden-first-pass-2026-12-26/dresden_page_images_source.txt` and in the reports.
 - The scripts name files by the work machine's paths (`/home/claude/...` and upload folders) and many print wall-clock seconds as run (see above). Reading what a path was is the report's job; running a script here means replacing the paths.
 
