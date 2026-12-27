@@ -126,6 +126,8 @@ Reproduce with:
 
 `python3 tools/diagnostics/svd_square_observables.py`
 
+The exact input snapshot, SVD output and interpretation boundary are also recorded in [the replay receipt](../evidence/current/continuum-squarelift-observability-2026-12-27/REPLAY.md).
+
 ## 6. Residue-fiber 3-SAT: use SAT to find what the packet cannot see
 
 The Theory repository does not yet contain a deployed 3-SAT residue-fiber runner. The proposed continuum integration is different from routing the existing NINE65 gate implementation.
@@ -154,7 +156,7 @@ It is not yet a statement that the nearby residue-zero classes are the nontrivia
 
 The exact K test is designed to check both directions: a readable target projects correctly; an unreadable target has two source representatives with the same current anchor observations and different target residues. The target-specific universal anchor `A=M*h_b` supplies a single composite observation sufficient for any finite positive target.
 
-A matching in-session exact Python replay on the fixed S6 frame checked **6,604** target-specific projections across **508** distinct target moduli, plus **1,859** projections through the twelve existing star/sister anchors: **8,463 total projections, zero mismatches**. Of those targets, 143 were individually readable from the existing anchor inventory and 365 required another same-source observation under the strict one-anchor policy. The committed script is the reproducible form of that check; its exact local run produced these same counts.
+A local exact-integer replay of the committed check logic on the fixed S6 frame checked **6,604** target-specific projections across **508** distinct target moduli, plus **1,859** projections through the twelve existing star/sister anchors: **8,463 total projections, zero mismatches**. Of those targets, 143 were individually readable from the existing anchor inventory and 365 required another same-source observation under the strict one-anchor policy. The checked-in script asserts these counts; the detailed run scope is recorded in [the replay receipt](../evidence/current/continuum-squarelift-observability-2026-12-27/REPLAY.md).
 
 ## 9. Closure sequence
 
