@@ -1,0 +1,14 @@
+toolchain: leanprover/lean4:v4.27.0-rc1
+repo: Theory-of-the-One main 0433d10, formal/universal copied to scratch; SquaresStep added to the lakefile roots
+$ lake build SquaresStep
+ℹ [7/7] Replayed SquaresStep
+info: SquaresStep.lean:117:0: 'KElimination.SquaresStep.coefficient_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquaresStep.lean:118:0: 'KElimination.SquaresStep.derived_coefficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquaresStep.lean:119:0: 'KElimination.SquaresStep.squares22_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquaresStep.lean:120:0: 'KElimination.SquaresStep.squares22_printed_second_right_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquaresStep.lean:121:0: 'KElimination.SquaresStep.squares22_printed_second_on_safe_basis' does not depend on any axioms
+info: SquaresStep.lean:122:0: 'KElimination.SquaresStep.squares22_printed_first_on_safe_basis' does not depend on any axioms
+info: SquaresStep.lean:123:0: 'KElimination.SquaresStep.star_read_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquaresStep.lean:124:0: 'KElimination.SquaresStep.squares30_star_read_36_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7 jobs).
+sorry or error lines: 0
