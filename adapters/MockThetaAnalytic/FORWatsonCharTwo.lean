@@ -56,7 +56,9 @@ theorem watsonCharTwoCofactor_eval (m : ℕ) : (watsonCharTwoCofactor m).eval (-
     rfl
   · intro h; exact absurd (mem_range.mpr (Nat.lt_succ_self m)) h
 
-private theorem odd_cofactor_char_two {h : ℕ} (hh : Odd h) :
+/-- For odd `h` the polynomial `X^h + 1` over 𝔽₂ has the simple root `-1 = 1`: it factors as
+`(X - (-1)) * T` with `T(-1) ≠ 0`, since `T(-1) = h = 1` in 𝔽₂. -/
+theorem odd_cofactor_char_two {h : ℕ} (hh : Odd h) :
     ∃ T : (ZMod 2)[X], X^h+1 = (X-C (-1))*T ∧ T.eval (-1) ≠ 0 := by
   have hdvd : (X-C (-1) : (ZMod 2)[X]) ∣ X^h+1 :=
     dvd_iff_isRoot.mpr (by simp [IsRoot.def]; decide)

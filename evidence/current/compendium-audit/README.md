@@ -22,11 +22,12 @@ Run from the repository root. The kernel was read before it was run (static AST 
 | Replay of the kernel's own `__main__` in an empty working directory | `python3 -I <uploaded cram_contract_v3_1.py>` | 0 | 0.575 s | 5 lines, below |
 | T-LIFT: preregistered squarefree lifting scan (plain integer arithmetic, no S6 tray) | `python3 -I tools/check_squarefree_lifting_scan.py --receipt evidence/current/compendium-audit/lifting-scan.json` | 0 | 35.6 s | `SUMMARY: 12 core and 36 extension squarefree moduli scanned (N up to 1000), 0 with a survivor; 135 boundary moduli scanned, 2 with a full congruence` |
 | T-LIFT follow-up, post-hoc and not gated | `python3 -I tools/check_squarefree_lifting_followup.py --receipt evidence/current/compendium-audit/lifting-followup.json` | 0 | 20.1 s | observations FU1 to FU4, below |
+| T-CERT: square-class certificate for the squarefree lifting statement, conditional on one published theorem (H1) | `python3 -I tools/check_square_class_certificate.py --receipt evidence/current/compendium-audit/lifting-certificate.json` | 0 | 1.6 s | `SUMMARY: G0 to G4 PASS; 48 of 48 scan moduli certified for all n (conditional on H1); 1816 of 1816 squarefree M <= 3000 certified, 0 not` |
 | Controls replay, attached module | `python3 -I tools/replay_contract_controls.py --module <uploaded cram_contract.py> --sha256 b3c0e664c8fb9e9169fe02722bb9f01b11509f72f02d4cc049cf5ba5b7f63d91` | 0 | 0.67 s | matrix below |
 | Controls replay, v3_1 | `python3 -I tools/replay_contract_controls.py --module <uploaded cram_contract_v3_1.py> --sha256 7b4e6418fccc1c6f22b27fe600bc4b83d3a439a51c5bd36d48a126b84b2d1007` | 0 | 1.03 s | matrix below |
 | Replay of the repository's own radial check, for review item C17 | `python3 -I tools/check_quantum_radial.py --dps 340 --receipt <path outside the repository>` | 0 | 9.95 s | receipt equals `evidence/current/quantum-radial/numerical.json` except the recorded Python version (3.13.18 against 3.12.14) |
 
-Transcripts: `groupA.txt` (245 lines), `groupB.txt` (157 lines), `kernel-replay.txt` (5 lines), `quantum-radial-replay.txt`, `lifting-scan.txt` (121 lines), `lifting-followup.txt` (34 lines), `controls-replay-attached.txt` and `controls-replay-v3_1.txt`. Receipts: `claims.json`, `cram-runs.json`, `lifting-scan.json`, `lifting-followup.json`. The receipts record the sha256 of the script that produced them (`75c54db7…`, `37249067…`, scan `65ca690d…`, follow-up `f336aef0…`); the controls replay prints its own source sha256 (`85e4c64f…`) in each transcript.
+Transcripts: `groupA.txt` (245 lines), `groupB.txt` (157 lines), `kernel-replay.txt` (5 lines), `quantum-radial-replay.txt`, `lifting-scan.txt` (121 lines), `lifting-followup.txt` (34 lines), `lifting-certificate.txt` (110 lines), `controls-replay-attached.txt` and `controls-replay-v3_1.txt`. Receipts: `claims.json`, `cram-runs.json`, `lifting-scan.json`, `lifting-followup.json`, `lifting-certificate.json`. The receipts record the sha256 of the script that produced them (`75c54db7…`, `37249067…`, scan `65ca690d…`, follow-up `f336aef0…`); the controls replay prints its own source sha256 (`85e4c64f…`) in each transcript.
 
 The seven group A nodes that differ are corrections of scope, labelling or wording, not a refusal of the claim; each has its note in `groupA.txt` and its corrected statement in `docs/reviews/2026-12-22-compendium-audit.md`:
 
@@ -182,9 +183,52 @@ Setup (same in all runs, full lines in the transcripts): primary S6 = (2, 3, 5, 
 
 [ran] The attached module reports no exception and no message when it skips O8 and T03f: they sit under `if cfg.carried:` (module line 178). [work] v3_1 aims O8 at the adjacent anchor and, with no carried register, T03f at the anchor's own reading (v3_1 lines 558 to 583), which is why its report always has four entries. The contract says that a gate which cannot be met stops the run. [my reading] *off by one* for the attached module: the controls for carried registers are correct as written and the case of no carried register lacks the guard that v3_1 has on the adjacent anchor. Nothing here is claimed for the active kernel `cram_contract_v3_2.py`, which was not supplied (node T-CTRL-SKIP, repeated under T-V32). A second, wording-level difference is named once in the review (friction 9): both modules call the per-reading event tag "Lane 1", while the owner's clarification of 22 December 2026 makes Lane 1 the modulus-1 time lane.
 
+## Square-class certificate (node T-CERT), conditional on H1
+
+Local run on 27 December 2026. `tools/check_square_class_certificate.py` (sha256 `e30fa91e…`) fixes its gates in a preregistered text whose sha256 it prints (`1c4e38c5…`) and refuses to run when the scan source or the scan receipt differs from the hashes named in it. It is plain integer arithmetic, not a CRAM run; node T-LIFT-CRAM stays blocked on the active kernel.
+
+The one published theorem it rests on, called H1. Radu, J. reine angew. Math. 672 (2012), Theorem 5.4, as stated in Ahlgren–Beckwith, arXiv:2508.19512v2, Theorem 2.1: if p(mn + β) ≡ 0 (mod ℓ) for all n, then the same congruence holds for every β′ with 24β′ − 1 ≡ a²(24β − 1) (mod m) for some a with gcd(a, 6m) = 1. The primary text of Radu 2012 was not read. The statement is the same in the two preprints that quote it (ABR23 Theorem 3.1 and AB25 Theorem 2.1, both citing it as [Rad12, Theorem 5.4]), and H1 is a hypothesis of every certificate below.
+
+What the certificate says. If every such square-class orbit of residue classes modulo M contains some N ≤ 30,000 with p(N) ≢ 0 (mod ℓ′), then by H1 no β gives p(Mn + β) ≡ 0 (mod ℓ′) for all n, hence none gives p(Mn + β) ≡ 0 (mod M). For squarefree M the orbits are the classes of equal signature, where for a prime r ≥ 5 dividing M the entry s_r(N) is 0 when r | 24N − 1 and the Legendre symbol (24N − 1 | r) otherwise. The primes 2 and 3 impose nothing, since 24N − 1 ≡ −1 modulo 2 and modulo 3. An uncovered orbit is a candidate, not a congruence.
+
+Outcome, verbatim from `lifting-certificate.txt` (exit 0; gates G0 to G4 decide the exit status, G5 is reported):
+
+```
+   G1: PASS   (exact table to 30000 equals the coin-change DP for m <= 1000 and the scan's table at every m <= 30000; Ramanujan's three congruences hold at every index)
+   (b) orbit of 237 in Z/17303: 30 elements; equals Raum's 30 B: True; equals the scan's survivors: True
+   (c) survivors of the scan at 14375: [3474, 6349, 9224, 12099]; orbits [[3474, 12099], [6349, 9224]]: True
+   G2: PASS
+   G3: PASS
+   G4: PASS
+   48 of 48 certified; the largest N needed to cover the last class is 5199 (range LE = 30000)
+   1816 of 1816 moduli certified; not certified: 0
+   largest N needed over this family: 11659
+SUMMARY: G0 to G4 PASS; 48 of 48 scan moduli certified for all n (conditional on H1); 1816 of 1816 squarefree M <= 3000 certified, 0 not
+```
+
+[my reading] What this adds: direction (⇒) for the 48 scanned moduli, and for every squarefree M ≤ 3000 with a prime factor outside {5, 7, 11}, is certified for all n and not only for n < 1000, on the two inputs H1 and an exact finite table. What it does not add: for 913 of the 1816 (610 at ℓ = 2 and 303 at ℓ = 3 in the printed counts) the smallest certifying prime is 2 or 3, where the published statement that no congruence modulo 2 or 3 exists for any m (the main theorem of Radu 2012, a different statement from H1, as quoted in the preprints below) already gives the conclusion without H1. The other 903 rest on H1 and the table. The seven squarefree M ≤ 3000 with every prime in {5, 7, 11} are excluded by design, since Ramanujan's congruences hold there. Nothing here is a statement about M > 3000, and nothing about non-squarefree M. The by-product that the 30 classes of Atkin's congruence at 17303 form exactly one orbit, and the four classes at 14375 exactly two orbits of two, is an exact computation (G2 b, c); the mutation gate G4 rejects three corrupted orbit definitions.
+
+Literature, read for statements only. Three preprints were downloaded, read, and are not copied into this repository; their sha256 are recorded here.
+
+| Preprint | sha256 |
+|---|---|
+| arXiv:2006.07645v3, Ahlgren, Beckwith, Raum, "Scarcity of congruences for the partition function" (Amer. J. Math. 145 (2023)) | `3c2afbe4…` |
+| arXiv:2508.19512v2, Ahlgren, Beckwith, "Scarcity of partition congruences on semiprime progressions" | `d1117c1c…` |
+| arXiv:1911.04925v1, Raum, "Congruences on Square-Classes for the Partition Function" | `577cbbdb…` |
+
+A file saved as the primary text of Radu 2013 (28,552 bytes, sha256 `2184773e…`) held no extractable text and was not used. The primary texts of Kiming–Olsson 1992, Ahlgren–Boylan 2003, Radu 2012 and Radu 2013 were not obtained: the publisher and author pages answered 503, 429 or a reset connection and were not retried or bypassed. What follows is what the three preprints state about them, [my reading] sorted by what it covers for the compendium's direction (⇒):
+
+- Modulus 2 or 3, any m: no congruence p(mn + β) ≡ 0 (mod ℓ) for ℓ = 2, 3 (the main theorem of Radu 2012, "A proof of Subbarao's conjecture", as stated in ABR23 and AB25).
+- M = ℓ prime ≥ 13: none (Ahlgren–Boylan 2003, with Kiming–Olsson 1992 giving β ≡ 1/24 (mod ℓ); as stated).
+- Any modulus m and prime ℓ ≥ 5: ℓ | m and (1 − 24β | ℓ) ∈ {0, −1} (Radu 2013, Theorem 1.1, as stated).
+- ℓ ≥ 13 and Q squarefree with Q | 24β − 1: no congruence p(ℓQn + β) ≡ 0 (mod ℓ) (ABR23, Section 3, which derives it from Ahlgren–Boylan 2003 and H1; as stated).
+- M = ℓQ, Q ≠ ℓ prime ≥ 5: no congruence when Q divides 1 − 24β (ABR23 Theorem 1.5(1), as stated in AB25 Theorem 2.3); none apart from Ramanujan's for ℓ < 1,000 and Q < 10^13, and for ℓ < 10,000 and Q < 10^9 (ABR23 Theorem 1.3); the set of such Q has density zero for ℓ ≥ 5, with β ≢ 1/24 (mod ℓ) when ℓ ∈ {5, 7, 11} (AB25 Theorem 1.1). ABR23 remarks that non-existence at modulus ℓQ implies non-existence at ℓQQ′ for many Q′ (by Radu 2013, Theorem 4.3 and Lemma 4.5); the range of Q′ was not worked out here.
+- Open: the statement for every squarefree M. ABR23 writes that no example of p(ℓQn + β) ≡ 0 (mod ℓ) or p(ℓQ²n + β) ≡ 0 (mod ℓ) is known outside Ramanujan's, and speculates that none exists.
+- Atkin 1968 (as cited in ABR23): 30 values of β with p(13·11³n + β) ≡ 0 (mod 13), which is the 17303 case of G2 (b).
+
 ## Scope
 
-- Group A and B check bounded ranges and exact identities. Finite scans are witnesses, not proofs; the theorems the compendium cites (Ahlgren–Boylan, Kiming–Olsson, Atkin, Zwegers, Bruinier–Funke) were checked by venue and title only, not read.
+- Group A and B check bounded ranges and exact identities. Finite scans are witnesses, not proofs; the theorems the compendium cites (Ahlgren–Boylan, Kiming–Olsson, Atkin, Zwegers, Bruinier–Funke) were checked by venue and title only when this audit was written on 22 December. On 26 and 27 December three preprints that state the partition-congruence theorems were read for their statements (section on T-CERT); the primary texts of Ahlgren–Boylan, Kiming–Olsson, Radu 2012 and Radu 2013 were not read.
 - Group A nodes A06, A14, A15\*, A21, A23 and A24 recompute the compendium's own K-read arithmetic on toy or abstract moduli as plain integers and never load S6; their S6 counterparts are group B nodes B02, B05, B06, B09, B11, B12, B13.
 - Node A22 is a measured baseline in arbitrary-precision real arithmetic (mpmath, 40 digits; not IEEE-754 and not CRAM) kept in `tools/baseline_hl.py`, labelled as such; nothing else imports it. The ln-growth null of A09f uses the same module. No float appears on a CRAM path (the group A file passes its own A1 self-gate, the group B file passes the kernel's `check_static_compliance`).
 - Items that rest on data that was not supplied were **reported, not run**: the 69-station table (148 shift, K_36 isolation of the six 178 stations, F74 counts), the half-LSB pixel statistic 49.47% to 50.06%, `carry_questions_output.txt` counts (20,539 and 9,000 cases), the order-3 ψ clock at ℓ = 5 ("Q:ψ" is not defined in anything supplied), the 65/65 pairs and 14 primes, the atlas of section 6.2 (910 ± 1 per mille, 571 per mille, 12:1, 500:1), the F₂ inversion of the degree-labelled prefix modulo 30,030 and the Franklin cancellation of section 5.3 (repository computations, not repeated here), and the T40 and v9.1 identifiers.
@@ -201,6 +245,7 @@ python3 -I tools/check_compendium_claims.py --receipt REPLAY_CLAIMS_RECEIPT.json
 python3 -I tools/check_compendium_cram_runs.py --kernel PATH_TO_cram_contract_v3_1.py --kernel-sha256 7b4e6418fccc1c6f22b27fe600bc4b83d3a439a51c5bd36d48a126b84b2d1007 --receipt REPLAY_CRAM_RUNS_RECEIPT.json
 python3 -I tools/check_squarefree_lifting_scan.py --receipt REPLAY_LIFTING_SCAN_RECEIPT.json
 python3 -I tools/check_squarefree_lifting_followup.py --receipt REPLAY_LIFTING_FOLLOWUP_RECEIPT.json
+python3 -I tools/check_square_class_certificate.py --receipt REPLAY_CERTIFICATE_RECEIPT.json
 python3 -I tools/replay_contract_controls.py --module PATH_TO_cram_contract.py --sha256 b3c0e664c8fb9e9169fe02722bb9f01b11509f72f02d4cc049cf5ba5b7f63d91
 python3 -I tools/replay_contract_controls.py --module PATH_TO_cram_contract_v3_1.py --sha256 7b4e6418fccc1c6f22b27fe600bc4b83d3a439a51c5bd36d48a126b84b2d1007
 ```

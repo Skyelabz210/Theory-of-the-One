@@ -41,6 +41,7 @@ import FOREvenRoot
 import FORWatsonMultiplicity
 import FORWatsonCharTwo
 import FORWatsonCharTwoEven
+import FORWatsonCharTwoExact
 import FORWatsonCharThree
 import ScheduleRadial
 import ShadowDirichlet
@@ -444,8 +445,8 @@ example : (watsonCongruenceDifference 1 (X : (ZMod 2)[X])).rootMultiplicity (-1)
     watson_char_two_sq_dvd (by decide)⟩
 
 -- Characteristic two at even half-periods (nodes 5a and 5b): (X^k+1)² divides the difference for
--- every k, and the root −1 carries at least 2^(e+1) linear factors at k = h·2^e. The multiplicity
--- is a lower bound here; exactness at even k is not asserted.
+-- every k, and the root −1 carries at least 2^(e+1) linear factors at k = h·2^e. These are the
+-- lower bounds; the exact multiplicity (node D8b, `FORWatsonCharTwoExact`) follows below.
 example : (X^2+1 : (ZMod 2)[X])^2 ∣ watsonCongruenceDifference 2 (X : (ZMod 2)[X]) ∧
     (X^4+1 : (ZMod 2)[X])^2 ∣ watsonCongruenceDifference 4 (X : (ZMod 2)[X]) ∧
     (X^12+1 : (ZMod 2)[X])^2 ∣ watsonCongruenceDifference 12 (X : (ZMod 2)[X]) :=
@@ -458,6 +459,25 @@ example : 4 ≤ (watsonCongruenceDifference 2 (X : (ZMod 2)[X])).rootMultiplicit
   ⟨watson_rootMultiplicity_char_two_ge (h := 1) (by norm_num) 1,
     watson_rootMultiplicity_char_two_ge (h := 1) (by norm_num) 2,
     watson_rootMultiplicity_char_two_ge (h := 3) (by norm_num) 2⟩
+
+-- Node D8b: the multiplicity is exactly 2^(v₂(k)+1). Instances k = 1, 2, 4, 6, 12, 16 give
+-- 2, 4, 8, 4, 8, 32; the last example uses the unified statement with the factorization exponent.
+example : (watsonCongruenceDifference 1 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 2 ∧
+    (watsonCongruenceDifference 2 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 4 ∧
+    (watsonCongruenceDifference 4 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 8 ∧
+    (watsonCongruenceDifference 6 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 4 ∧
+    (watsonCongruenceDifference 12 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 8 ∧
+    (watsonCongruenceDifference 16 (X : (ZMod 2)[X])).rootMultiplicity (-1) = 32 :=
+  ⟨by simpa using watson_rootMultiplicity_char_two (k := 1) (by norm_num),
+    by simpa using watson_rootMultiplicity_char_two_factored (h := 1) (e := 1) (by decide) (by norm_num),
+    by simpa using watson_rootMultiplicity_char_two_factored (h := 1) (e := 2) (by decide) (by norm_num),
+    by simpa using watson_rootMultiplicity_char_two_factored (h := 3) (e := 1) (by decide) (by norm_num),
+    by simpa using watson_rootMultiplicity_char_two_factored (h := 3) (e := 2) (by decide) (by norm_num),
+    by simpa using watson_rootMultiplicity_char_two_factored (h := 1) (e := 4) (by decide) (by norm_num)⟩
+
+example : (watsonCongruenceDifference 12 (X : (ZMod 2)[X])).rootMultiplicity (-1) =
+    2^((12 : ℕ).factorization 2 + 1) :=
+  watson_rootMultiplicity_char_two (by norm_num)
 
 -- The cyclic partial-sum identity holds in every commutative ring with x^(2k) = 1, not only in
 -- characteristic two: k = 2 and x = 2 in ZMod 5 (x^4 = 1) gives 4 = 1 * 4 on both sides.
@@ -557,7 +577,8 @@ run_cmd do
       `ShadowReconstruction, `ShadowPeriod, `GaussianEndpoint, `ShadowEndpoint,
       `ShadowEndpointValue24, `FORPsiRadial, `FOROrder24, `FORWatsonTerms, `FKTYReflection,
       `FORFiniteTransform, `FORWatsonBoundary, `FORWatsonQuotient, `FOREvenRoot, `FORWatsonCongruence,
-      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharTwoEven, `FORWatsonCharThree,
+      `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharTwoEven, `FORWatsonCharTwoExact,
+      `FORWatsonCharThree,
       `ScheduleRadial,
       `ShadowDirichlet, `ShadowMellin]
   let mut audited := #[]
@@ -853,6 +874,11 @@ run_cmd do
       ``MockThetaAnalytic.watson_char_two_root_pow_dvd,
       ``MockThetaAnalytic.watsonCongruenceDifference_ne_zero,
       ``MockThetaAnalytic.watson_rootMultiplicity_char_two_ge,
+      ``MockThetaAnalytic.watson_symmetry_dvd, ``MockThetaAnalytic.watson_symmetry_quotients,
+      ``MockThetaAnalytic.watson_prefix_sum_dvd_int, ``MockThetaAnalytic.watson_int_quotient,
+      ``MockThetaAnalytic.watson_cyclic_quotient, ``MockThetaAnalytic.watson_char_two_even_cofactor,
+      ``MockThetaAnalytic.watson_rootMultiplicity_char_two_factored,
+      ``MockThetaAnalytic.watson_rootMultiplicity_char_two,
       ``MockThetaAnalytic.radialF_compensated_tendsto_boundary_of_half_power,
       ``MockThetaAnalytic.radialF_compensated_tendsto_watson,
       ``MockThetaAnalytic.coupled_phase_fiber_constant_iff, ``MockThetaAnalytic.order22_shadow_anchor,
