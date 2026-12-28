@@ -1,0 +1,52 @@
+[1.1] CONFIRMED | least return time of diagonal = lcm(B), B=[4,6,9] | first return 36, lcm 36
+[1.2] CONFIRMED | with overlap only compatible readings realizable | 36 realized of 216 raw tuples
+[1.3] CONFIRMED | pairwise coprime primary -> bijection Z/30030 onto product | 30030 distinct of 30030
+[1.4] CONFIRMED | negative sources use least nonnegative residues consistently | (-x mod m == (M-x) mod m) for x<50: True
+[2.1] CONFIRMED | u*k=b mod m solvable iff gcd(u,m)|b; k unique mod m/gcd | exhaustive m<=60: True
+[2.2] CONFIRMED | every nonzero has inverse iff m prime | exhaustive m in 2..300: True
+[2.3] CONFIRMED | a^-1 = a^(p-2) for prime p, a!=0 | all primes <300: True
+[2.4] CONFIRMED | nonzero squares mod odd p number (p-1)/2 | all odd primes <300: True
+[2.5] CONFIRMED | 2 has order 6 mod 9 | ord_9(2)=6
+[2.6] CONFIRMED | 1 has four square roots mod 15 | [1, 4, 11, 14]
+[2.7] CONFIRMED | X and X+30030 coincide on primary | True
+[2.8] CONFIRMED | units among nonzero residues 11:10/10 13:12/12 36:12/35 37:36/36 49:42/48 73:72/72 | {11: (10, 10), 13: (12, 12), 36: (12, 35), 37: (36, 36), 49: (42, 48), 73: (72, 72)}
+[2.9] CONFIRMED | in Z/49, 7*7=0 | 7*7 mod 49 = 0
+[3.1] CONFIRMED | 1+1=0 mod 2 with quotient carry 1 | divmod(2,2)=(1, 0)
+[3.2] CONFIRMED | 2 and 5 divide SCALE=10000 (no inverse); 3003 coprime | gcd(2,1e4)=2 gcd(5,1e4)=5 gcd(3003,1e4)=1
+[3.3] CONFIRMED | SG (r,2r+1): mod 3 excludes r=1; mod 5 excludes r=2 | mod3 [1], mod5 [2]
+[3.4] CONFIRMED | 2^2 = -1 mod 5, first odd prime with -1 a square | 4 mod 5=4=-1; first odd p: 5
+[3.5] CONFIRMED | gcd(260,365)=5 | 5
+[3.6] CONFIRMED | (5,7) twin; (7,11) sole gap-4 pair in {5,7,11} | [(5, 7, 2), (5, 11, 6), (7, 11, 4)]
+[3.7] CONFIRMED | dim S_{l-1}(SL2Z) for l=5,7,11,13 = 0,0,0,1 | [0, 0, 0, 1]
+[3.8] CONFIRMED | 24r=1 mod 13 -> r=6, p(6)=11 not 0 mod 13 | r=[6], p(6)=11, p(6) mod 13=11
+[4.1] CONFIRMED | (r,ar+b) at prime l: forbidden {0,-b/a}, two distinct iff l!|b | exhaustive primes <60: True
+[4.2] CONFIRMED | twin midpoints beyond (3,5) are multiples of 6 | 1223 twin pairs to 1e5, all mid%6==0: True; e.g. 6*20=120 neighbors 119=7*17,121=11^2
+[4.3] CONFIRMED | 6,35,143 pairwise coprime, product 30030, 30030 distinct triples, recover lanes | gcds (1, 1, 1), product 30030, triples 30030, recovery True
+[4.4] CONFIRMED | offsets 385->369, 35->19, 55->39, 77->61 | {'385': 369, '35': 19, '55': 39, '77': 61}
+[4.5] CONFIRMED | products 1001=7*11*13, 2730=2*3*5*7*13, 3003=3*7*11*13 | 1001,2730,3003
+[4.6] CONFIRMED | phi(3003)=1440 | 1440
+[4.7] CONFIRMED | 30030 has 5760 units; 5760/30030 ~ 19.18% | phi=5760; fraction=192/1001 = 5760/30030; 10^6*fraction floor=191808 (i.e. 19.1808..%)
+[4.8] CONFIRMED | 4 is smallest composite; 6 smallest product of two distinct primes | 4, 6
+[5.1] CONFIRMED | 2730=2 mod 11, 2^-1=6; sheet formula recovers all 30030; X=-1 -> r=2729,s=10,k=10, addr 30029 | 2730%11=2, inv2=6, all30030=True, X=-1: r=2729 s=10 k=10 addr=30029, signed quotient -1
+[5.2] CONFIRMED | 11011 raw pairs, 1001 compatible, 13 b per a, F=x^2+3x+7 zero failures, Z/1001 = fiber product | raw 11011, compat 1001, per-a {13}, F-failures 0, image of Z/1001 = compat set: True
+[5.3] CONFIRMED | id x (+1) sends (0,0) to (0,1), incompatible | (0,1): 0%11=0 vs 1%11=1
+[5.4] CONFIRMED | K-Elim M=36,A=37,X=100: r=28,s=26,k=2; X+1332 same readings quotient 39 | r=28 s=26 k=2 (r-s mod 37=2); X2=1432: r=28 s=26 q=39
+[5.5] CONFIRMED | 36^-1 mod 37^2 = -(1+37), not -1 | inv=1331, 1369-38=1331, 36*inv%1369=1, 36*(-1)%1369=1333
+[5.6] CONFIRMED | M^2=901800900; X=-1 readings 30029 and 901800899; higher reduces to lower | M^2=901800900, 30029, 901800899, 30029
+[5.7] CONFIRMED | mod-17 sister: 0 -> 0, M -> 8 | 0, 8
+[6.1] CONFIRMED | 30030*17*19=9699690; 143*17=2431 | 9699690, 2431
+[6.2] CONFIRMED | 65537=2^16+1, 2^17-1, 2^19-1 prime; 65537 is 17 bits | 65537 prime=True, bits=17; 131071 prime=True; 524287 prime=True
+[6.3] CONFIRMED | 23=2*11+1 prime; 11960=2^3*5*13*23=46*260 | 23, 11960, 11960
+[6.4] CONFIRMED | 365=5*73, 584=8*73, lcm(260,365)=18980=260*73=52*365 | 365,584,18980,18980,18980
+[6.5] CONFIRMED | dividing by gcd 5 exposes 73: 365/5 | 73 (exact, 365%5=0)
+[6.6] CONFIRMED | B12 = -691/2730 | -691/2730
+[6.7] CONFIRMED | tau(2)=-24, sigma11(2)=2049, diff 2073=3*691; tau=sigma11 mod 691 | tau(2)=-24, sigma11(2)=2049, diff=2073=3*691; congruence n=1..30: True
+[7.1] CONFIRMED | increment orthogonal; E(F)=(1+x^2)E; (2,0): 4,20,100; (-6,8) -> 3700 | inner0=True, identity=True, orbit (2, 0)->(2, 4)->(-6, 8) energies 4,20,100; F(-6,8)=(42, 44) E=3700
+[7.2] CONFIRMED | integer polynomial map respects congruences at prime powers | True
+[7.3] CONFIRMED | (3/7)(5/11)(6/13)=90/1001; 6*10*12 vs 90; 2<7 | 90/1001; 6*10*12=720 (<=90 is False); 2<7 True
+[7.4] CONFIRMED | squares mod 11 {1,3,4,5,9}; negatives {2,6,7,8,10}; -m^2 never hits square slots | [1, 3, 4, 5, 9], [2, 6, 7, 8, 10], overlap set(), -m^2 slots for m in 0..10: [0, 2, 6, 7, 8, 10]
+[7.5] CONFIRMED | DCCMS page 8: 13+8=21, 21=0 mod 7, 6*6=1 mod 7, 21/7=3 | 21, 0, 1, 3 rem 0
+[8.1] CONFIRMED | ord_11(4)=5, ord_121(4)=55, ord_121(81)=5, |U(121)|=110, 11 nonunit | 5, 55, 5, 110, gcd(11,121)=11
+[8.2] CONFIRMED | partition controls through 1500: counts 300,214,136,43,27,19,3 all pass | {5: 300, 7: 214, 11: 136, 35: 43, 55: 27, 77: 19, 385: 3}, all pass=True, p(1500)=1329461690763193888825263136701886891117
+
+TOTAL 50 checks; CONFIRMED 50; DOES-NOT-YET-MATCH 0 []

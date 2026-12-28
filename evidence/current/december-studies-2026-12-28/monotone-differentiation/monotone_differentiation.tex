@@ -1,0 +1,360 @@
+% Reading note: status words here are not verdicts. Every result stays active.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+
+\title{Monotone Functions Are Differentiable Almost Everywhere,\\
+and \(\displaystyle F(b)-F(a)\ge\int_a^b F'\,dm\)}
+\author{}
+\date{}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Dpu}{D^{+}\!F}
+\newcommand{\Dpl}{D_{+}F}
+\newcommand{\Dmu}{D^{-}\!F}
+\newcommand{\Dml}{D_{-}F}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(F\colon[a,b]\to\mathbb R\) be increasing. We prove that \(F'\) exists
+and is finite \(m\)-almost everywhere, that \(F'\) is Lebesgue integrable,
+and that \(\int_a^b F'\,dm\le F(b)-F(a)\). No continuity of \(F\) is
+assumed. The proof uses the Vitali covering lemma, which is proved here
+for completeness, to compare Dini derivatives, and Fatou's lemma for the
+integral inequality. A final section computes, in exact rational
+arithmetic, how the inequality can be strict for the Cantor function: the
+difference quotients keep integral tending to \(1\) while their support
+shrinks onto the null Cantor set.
+\end{abstract}
+
+\section{Statement and conventions}
+
+\begin{theorem}\label{thm:main}
+Let \(F\colon[a,b]\to\mathbb R\) be increasing (\(x\le y\Rightarrow
+F(x)\le F(y)\)). Then
+\begin{enumerate}[label=(\roman*)]
+\item \(F\) is differentiable at \(m\)-almost every \(x\in[a,b]\), with a
+finite derivative \(F'(x)\geq 0\);
+\item \(F'\), defined almost everywhere, is Lebesgue integrable on
+\([a,b]\);
+\item \(\displaystyle F(b)-F(a)\ \ge\ \int_a^b F'(t)\,dm(t).\)
+\end{enumerate}
+\end{theorem}
+
+Throughout, \(m\) is Lebesgue measure and \(m^*\) is Lebesgue outer
+measure. Extend \(F\) to \(\mathbb R\) by \(F(x)=F(a)\) for \(x<a\) and
+\(F(x)=F(b)\) for \(x>b\). The extension is increasing. It is Borel
+measurable, since every set \(\{F>c\}\) is an interval, and it is bounded.
+
+\begin{definition}[Dini derivatives]
+For \(x\in(a,b)\) put
+\[
+\begin{aligned}
+\Dpu(x)&=\limsup_{h\downarrow0}\frac{F(x+h)-F(x)}{h},&
+\Dpl(x)&=\liminf_{h\downarrow0}\frac{F(x+h)-F(x)}{h},\\
+\Dmu(x)&=\limsup_{h\downarrow0}\frac{F(x)-F(x-h)}{h},&
+\Dml(x)&=\liminf_{h\downarrow0}\frac{F(x)-F(x-h)}{h}.
+\end{aligned}
+\]
+Since \(F\) is increasing, all four lie in \([0,\infty]\). Also
+\(\Dpl\le\Dpu\) and \(\Dml\le\Dmu\). \(F\) is differentiable at \(x\) exactly
+when the four values are equal and finite, and the common value is
+\(F'(x)\).
+\end{definition}
+
+The endpoints \(a,b\) form a null set and play no role.
+
+\section{The Vitali covering lemma}
+
+A family \(\mathcal V\) of nondegenerate closed bounded intervals
+\emph{covers \(E\subseteq\mathbb R\) in the sense of Vitali} if for every
+\(x\in E\) and every \(\delta>0\) there is \(I\in\mathcal V\) with \(x\in I\)
+and \(0<|I|<\delta\).
+
+\begin{lemma}[Vitali]\label{lem:vitali}
+Let \(m^*(E)<\infty\) and let \(\mathcal V\) cover \(E\) in the sense of
+Vitali. For every \(\varepsilon>0\) there are finitely many pairwise
+disjoint \(I_1,\dots,I_N\in\mathcal V\) with
+\[
+m^*\Bigl(E\setminus\bigcup_{n=1}^N I_n\Bigr)<\varepsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose an open set \(O\supseteq E\) with \(m(O)<\infty\). Discard the
+intervals of \(\mathcal V\) that are not contained in \(O\). Each
+\(x\in E\) has a neighbourhood inside \(O\), so the remaining family still
+covers \(E\) in the sense of Vitali.
+
+Choose \(I_1\in\mathcal V\). Having chosen disjoint
+\(I_1,\dots,I_n\), stop if \(E\subseteq I_1\cup\dots\cup I_n\); then the
+lemma holds. Otherwise let
+\[
+\delta_n=\sup\{|I|:I\in\mathcal V,\ I\cap(I_1\cup\dots\cup I_n)=\varnothing\}.
+\]
+Pick \(x\in E\setminus(I_1\cup\dots\cup I_n)\). The finite union is
+closed, so a small interval of \(\mathcal V\) around \(x\) misses it, and
+therefore \(0<\delta_n\le m(O)<\infty\). Choose \(I_{n+1}\in\mathcal V\),
+disjoint from \(I_1,\dots,I_n\), with \(|I_{n+1}|>\delta_n/2\).
+
+If the process never stops, the \(I_n\) are disjoint subsets of \(O\), so
+\(\sum_n|I_n|\le m(O)<\infty\). Fix \(N\ge1\) with
+\(\sum_{n>N}|I_n|<\varepsilon/5\), and write \(5I_n\) for the closed
+interval with the same centre as \(I_n\) and five times its length. Let
+\(x\in R:=E\setminus(I_1\cup\dots\cup I_N)\). Some \(I\in\mathcal V\)
+contains \(x\) and misses \(I_1\cup\dots\cup I_N\). The interval \(I\) must
+meet some \(I_n\): otherwise \(|I|\le\delta_n<2|I_{n+1}|\) for every
+\(n\), and \(|I_{n+1}|\to0\) forces \(|I|=0\). Let \(n\) be the least
+index with \(I\cap I_n\ne\varnothing\). Then \(n>N\), and since \(I\) misses
+\(I_1,\dots,I_{n-1}\), we get \(|I|\le\delta_{n-1}<2|I_n|\). As \(x\in I\) and
+\(I\) meets \(I_n\), the distance from \(x\) to the centre of \(I_n\) is at
+most \(|I|+\tfrac12|I_n|<\tfrac52|I_n|\), so \(x\in 5I_n\). Hence
+\[
+m^*(R)\le\sum_{n>N}|5I_n|=5\sum_{n>N}|I_n|<\varepsilon .
+\qedhere
+\]
+\end{proof}
+
+\section{Comparing Dini derivatives}
+
+\begin{lemma}\label{lem:uv}
+For real numbers \(u<v\), the set
+\[
+E_{u,v}=\{x\in(a,b):\ \Dml(x)<u<v<\Dpu(x)\}
+\]
+has measure zero.
+\end{lemma}
+
+\begin{proof}
+If \(u\le0\), then \(E_{u,v}=\varnothing\) because \(\Dml\ge0\). So assume
+\(u>0\). Let \(s=m^*(E_{u,v})\le b-a\), let \(\varepsilon>0\), and choose an
+open \(O\supseteq E_{u,v}\) with \(m(O)<s+\varepsilon\).
+
+\emph{Left intervals.} For \(x\in E_{u,v}\) we have \(\Dml(x)<u\), so there
+are arbitrarily small \(h>0\) with \([x-h,x]\subseteq O\) and
+\(F(x)-F(x-h)<uh\). These intervals cover \(E_{u,v}\) in the sense of
+Vitali. By Lemma~\ref{lem:vitali} there are disjoint
+\(I_n=[x_n-h_n,x_n]\) (\(1\le n\le N\)) from this family with
+\(m^*\bigl(E_{u,v}\setminus\bigcup_n I_n\bigr)<\varepsilon\). Then
+\[
+\sum_{n=1}^N\bigl(F(x_n)-F(x_n-h_n)\bigr)
+\le u\sum_{n=1}^N h_n\le u\,m(O)\le u(s+\varepsilon). \tag{1}
+\]
+
+\emph{Right intervals.} Let
+\(A=E_{u,v}\cap\bigcup_n\operatorname{int}I_n\). Since the endpoints are
+finitely many, \(m^*(A)\ge s-\varepsilon\). For \(y\in A\) we have
+\(\Dpu(y)>v\), so there are arbitrarily small \(k>0\) with
+\([y,y+k]\subseteq\operatorname{int}I_n\) (for the \(n\) with
+\(y\in\operatorname{int}I_n\)) and \(F(y+k)-F(y)>vk\). These intervals cover
+\(A\) in the sense of Vitali. By Lemma~\ref{lem:vitali} there are disjoint
+\(J_i=[y_i,y_i+k_i]\) (\(1\le i\le M\)) with
+\(m^*\bigl(A\setminus\bigcup_iJ_i\bigr)<\varepsilon\). Hence
+\(\sum_ik_i\ge m^*(A)-\varepsilon\ge s-2\varepsilon\), and
+\[
+\sum_{i=1}^M\bigl(F(y_i+k_i)-F(y_i)\bigr)\ge v\sum_i k_i\ge v(s-2\varepsilon). \tag{2}
+\]
+
+\emph{Comparison.} Each \(J_i\) lies in exactly one \(I_n\). For fixed
+\(n\), the \(J_i\subseteq I_n\) are disjoint closed subintervals. Listing
+them from left to right and using that \(F\) is increasing,
+\(\sum_{J_i\subseteq I_n}\bigl(F(y_i+k_i)-F(y_i)\bigr)\le F(x_n)-F(x_n-h_n)\).
+Summing over \(n\) and combining with (1) and (2),
+\[
+v(s-2\varepsilon)\le u(s+\varepsilon).
+\]
+Letting \(\varepsilon\downarrow0\) gives \(vs\le us\). Since \(u<v\) and
+\(s\geq0\), this forces \(s=0\).
+\end{proof}
+
+\begin{lemma}[Reflection]\label{lem:reflect}
+For real \(u<v\), the set
+\(E'_{u,v}=\{x\in(a,b):\ \Dpl(x)<u<v<\Dmu(x)\}\) has measure zero.
+\end{lemma}
+
+\begin{proof}
+The function \(G(y)=-F(-y)\) is increasing on \([-b,-a]\). For \(y=-x\),
+\[
+\begin{aligned}
+D^+G(y)&=\limsup_{h\downarrow0}\frac{G(y+h)-G(y)}{h}
+=\limsup_{h\downarrow0}\frac{F(x)-F(x-h)}{h}=\Dmu(x),\\
+D_-G(y)&=\liminf_{h\downarrow0}\frac{G(y)-G(y-h)}{h}
+=\liminf_{h\downarrow0}\frac{F(x+h)-F(x)}{h}=\Dpl(x).
+\end{aligned}
+\]
+So \(E'_{u,v}=-\{y:D_-G(y)<u<v<D^+G(y)\}\), which is null by
+Lemma~\ref{lem:uv} applied to \(G\). Reflection preserves Lebesgue
+measure.
+\end{proof}
+
+\begin{proposition}\label{prop:equal}
+There is a null set \(Z\subseteq(a,b)\) such that for every
+\(x\in(a,b)\setminus Z\) the four Dini derivatives of \(F\) at \(x\) are
+equal, with a common value in \([0,\infty]\).
+\end{proposition}
+
+\begin{proof}
+Let \(Z=\bigcup_{u<v,\ u,v\in\mathbb Q}\bigl(E_{u,v}\cup E'_{u,v}\bigr)\),
+a countable union of null sets. If \(\Dml(x)<\Dpu(x)\), rationals
+\(u<v\) strictly between them put \(x\) in \(E_{u,v}\). So off \(Z\) we have
+\(\Dpu\le\Dml\), and likewise \(\Dmu\le\Dpl\). Together with the trivial
+inequalities,
+\[
+\Dpu\le\Dml\le\Dmu\le\Dpl\le\Dpu \qquad\text{on }(a,b)\setminus Z,
+\]
+so all four agree there.
+\end{proof}
+
+\section{Integrability and the inequality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(x\in(a,b)\setminus Z\), let \(F'(x)\in[0,\infty]\) be the common value
+from Proposition~\ref{prop:equal}, and set \(F'=0\) on the null set
+\(Z\cup\{a,b\}\). For \(n\ge1\) define
+\[
+g_n(x)=n\bigl(F(x+\tfrac1n)-F(x)\bigr),\qquad x\in[a,b].
+\]
+Each \(g_n\) is nonnegative and Borel measurable. For
+\(x\in(a,b)\setminus Z\), the right Dini derivatives coincide, so the
+difference quotients \((F(x+h)-F(x))/h\) converge to \(F'(x)\) as
+\(h\downarrow0\). In particular \(g_n(x)\to F'(x)\). Hence
+\(F'=\liminf_n g_n\) almost everywhere. Since Lebesgue measure is
+complete, \(F'\) is measurable.
+
+By Fatou's lemma,
+\[
+\int_a^b F'\,dm\ \le\ \liminf_{n\to\infty}\int_a^b g_n\,dm .
+\]
+By translation invariance of \(m\), for \(n\) large enough that
+\(a+\tfrac1n\le b\),
+\[
+\int_a^b g_n\,dm
+=n\Bigl(\int_{a+1/n}^{b+1/n}F\,dm-\int_a^bF\,dm\Bigr)
+=n\int_b^{b+1/n}F\,dm-n\int_a^{a+1/n}F\,dm .
+\]
+On \((b,b+\tfrac1n]\) the extension equals \(F(b)\), so the first term is
+\(F(b)\). On \([a,a+\tfrac1n]\) we have \(F\ge F(a)\), so the second term is
+at least \(F(a)\). Therefore \(\int_a^b g_n\,dm\le F(b)-F(a)\) for all
+large \(n\), and
+\[
+\int_a^b F'\,dm\ \le\ F(b)-F(a)\ <\ \infty .
+\]
+This proves (iii). Since \(F'\ge0\) and its integral is finite, \(F'\) is
+integrable, which is (ii). In particular \(F'<\infty\) almost everywhere.
+So at almost every \(x\) the four Dini derivatives are equal and finite,
+that is, \(F\) is differentiable there. This is (i).
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}[label=(\alph*)]
+\item Continuity of \(F\) was never used; jumps are allowed. The
+inequality is strict, for example, for \(F=\mathbf 1_{[c,b]}\) with
+\(a<c\le b\): here \(F'=0\) a.e. but \(F(b)-F(a)=1\).
+\item The only place mass can be lost is the passage to the limit
+inside Fatou's lemma. Equality \(\int_a^bF'\,dm=F(b)-F(a)\) holds exactly
+when \(F\) is absolutely continuous; this is the fundamental theorem of
+calculus for the Lebesgue integral and is not needed here.
+\item Part (i) is also formalized in Lean's Mathlib library, in the file
+\begin{center}
+\texttt{Mathlib/Analysis/Calculus/Monotone.lean},
+\end{center}
+under the names \texttt{Monotone.ae\_differentiableAt} and
+\begin{center}
+\texttt{MonotoneOn.ae\_differentiableWithinAt}.
+\end{center}
+\end{enumerate}
+\end{remark}
+
+\section{An exact computation: where the Cantor function loses its mass}
+
+Let \(F\) be the Cantor function on \([0,1]\), extended by \(F=1\) on
+\((1,\infty)\), and let \(C\) be the Cantor set. Off \(C\), \(F\) is locally
+constant, so \(F'=0\) almost everywhere. Hence
+\(\int_0^1F'\,dm=0<1=F(1)-F(0)\). The following proposition shows, in
+exact rational arithmetic, how Fatou's inequality loses this mass along
+the difference quotients \(g_h(x)=(F(x+h)-F(x))/h\) with \(h=3^{-m}\).
+
+\begin{proposition}\label{prop:cantor}
+For \(h=3^{-m}\), \(m\ge0\),
+\[
+\int_0^1 g_h\,dm=1-2^{-(m+1)},
+\qquad
+m\{x\in[0,1]:g_h(x)>0\}=2\Bigl(\frac23\Bigr)^{m}-3^{-m}.
+\]
+So \(\int g_h\to1\), while \(g_h\) vanishes off sets whose measure tends
+to \(0\), and \(g_h\to0=F'\) off \(C\).
+\end{proposition}
+
+\begin{proof}
+The Cantor function satisfies \(F(x/3)=F(x)/2\) and \(F(1-x)=1-F(x)\) on
+\([0,1]\). The second identity gives \(\int_0^1F=\tfrac12\). The first gives
+\(\int_0^{3^{-m}}F=3^{-m}2^{-m}\int_0^1F=3^{-m}2^{-m-1}\). As in the proof
+of Theorem~\ref{thm:main},
+\[
+\int_0^1g_h\,dm=\frac1h\Bigl(\int_1^{1+h}F-\int_0^hF\Bigr)
+=\frac1h\bigl(h-3^{-m}2^{-m-1}\bigr)=1-2^{-(m+1)} .
+\]
+Next, \(g_h(x)>0\) exactly when the open interval \((x,x+h)\) meets \(C\).
+If it does not, then \((x,x+h)\) lies in one component of
+\(\mathbb R\setminus C\), and \(F\) is constant on the closure of that
+component. If it does, then, since \(C\) has no isolated points, it
+contains three points \(c_1<c_2<c_3\) of \(C\). The interval \((c_1,c_3)\)
+meets \(C\), so it is not a gap, and \(F(x)\le F(c_1)<F(c_3)\le F(x+h)\).
+(For \(p<q\) in \(C\), \(F(p)=F(q)\) holds exactly when \((p,q)\) is a gap.) The level-\(m\)
+construction covers \(C\) by \(2^m\) closed intervals \([c,c+h]\), each
+with both endpoints in \(C\), and consecutive ones are separated by gaps of
+length at least \(h\). For one such interval, the set of \(x\) with
+\((x,x+h)\cap C\cap[c,c+h]\ne\varnothing\) is \((c-h,c+h)\): for
+\(c-h<x<c\) the point \(c\) lies in \((x,x+h)\); for \(c\le x<c+h\) the
+points of \(C\) accumulate at \(c+h\) from the left; and for \(x\le c-h\)
+or \(x\ge c+h\) the interval \((x,x+h)\) misses \((c,c+h)\), while the
+endpoints \(c\), \(c+h\) are not in it. These sets
+overlap only at endpoints. Intersected with \([0,1]\), the first loses
+length \(h\), which gives \(2^m\cdot2h-h\).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\toprule
+\(m\) & \(\int_0^1 g_{3^{-m}}\) & \(m\{g_{3^{-m}}>0\}\) & Darboux bracket contains the value \\
+\midrule
+0 & \(1/2\) & \(1\) & yes\\
+1 & \(3/4\) & \(1\) & yes\\
+2 & \(7/8\) & \(7/9\) & yes\\
+3 & \(15/16\) & \(5/9\) & yes\\
+4 & \(31/32\) & \(31/81\) & yes\\
+5 & \(63/64\) & \(7/27\) & yes\\
+6 & \(127/128\) & \(127/729\) & yes\\
+7 & \(255/256\) & \(85/729\) & yes\\
+8 & \(511/512\) & \(511/6561\) & yes\\
+\bottomrule
+\end{tabular}
+\caption{Proposition~\ref{prop:cantor} checked for \(m=0,\dots,8\) in
+exact rational arithmetic (no floating point). The integral
+\(\int_0^1 g_h=\frac1h\bigl(\int_0^1F(x+h)\,dx-\int_0^1F(x)\,dx\bigr)\) is
+bracketed independently of the proof: both integrands are increasing, so
+left- and right-endpoint sums on the grid \(3^{-(m+6)}\) bound each one.
+The measure is the exact length of the union of the intervals
+\((c-h,c+h)\cap[0,1]\) over the level-\(m\) intervals \([c,c+h]\).}
+\end{table}
+
+\end{document}

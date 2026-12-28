@@ -1,0 +1,73 @@
+--- /tmp/l11/ns3d_n32.rs.orig	2026-12-13 17:09:27.924729397 +0000
++++ src/ns3d_n32.rs	2026-12-13 17:09:27.958716438 +0000
+@@ -210,6 +210,25 @@
+ 
+ /// Biot-Savart for N=32.
+ /// BS_NORM is calibrated on first run via the calibration test.
++
++// ---- lane-11 diagnostic (local copy only): exact remainders dropped at each truncating site ----
++pub mod l11diag {
++    use std::sync::Mutex;
++    // per site: (divisions, nonzero remainders, sum |rem|, max |rem|, divisor)
++    pub static SITES: Mutex<[(u64, u64, i128, i128, i128); 7]> = Mutex::new([(0,0,0,0,0); 7]);
++    pub const NAMES: [&str; 7] = ["biot_savart garner4/n6", "advection (raw*N)/(4*SCALE)", "stretching (raw*N)/(2*SCALE)",
++                                  "diffusion nu*lap/SCALE^2", "update dt*rhs/N^2", "clamp hits (count only)", "max |garner4| vs NTT_MODULUS/2"];
++    pub fn rec(site: usize, num: i128, den: i128) -> i128 {
++        let q = num / den; let r = num % den;
++        let mut g = SITES.lock().unwrap(); let e = &mut g[site];
++        e.0 += 1; if r != 0 { e.1 += 1; } e.2 += r.abs(); if r.abs() > e.3 { e.3 = r.abs(); } e.4 = den; q
++    }
++    pub fn clamp_hit(v: i128) { if v > i64::MAX as i128 || v < i64::MIN as i128 { SITES.lock().unwrap()[5].1 += 1; } SITES.lock().unwrap()[5].0 += 1; }
++    pub fn garner_mag(v: i64) { let mut g = SITES.lock().unwrap(); g[6].0 += 1; if (v as i128).abs() > g[6].3 { g[6].3 = (v as i128).abs(); } g[6].4 = (super::NTT_MODULUS / 2) as i128; }
++    pub fn reset() { *SITES.lock().unwrap() = [(0,0,0,0,0); 7]; }
++    pub fn snapshot() -> [(u64, u64, i128, i128, i128); 7] { *SITES.lock().unwrap() }
++}
++
+ pub fn biot_savart(w: &Vort3D) -> Vel3D {
+     let mut per_prime_ux: Vec<Field3D> = vec![zero_field(); 4];
+     let mut per_prime_uy: Vec<Field3D> = vec![zero_field(); 4];
+@@ -266,9 +285,9 @@
+                   per_prime_uy[2][i][j][k] as u64, per_prime_uy[3][i][j][k] as u64];
+         let rz = [per_prime_uz[0][i][j][k] as u64, per_prime_uz[1][i][j][k] as u64,
+                   per_prime_uz[2][i][j][k] as u64, per_prime_uz[3][i][j][k] as u64];
+-        ux[i][j][k] = garner4(rx) / n6;
+-        uy[i][j][k] = garner4(ry) / n6;
+-        uz[i][j][k] = garner4(rz) / n6;
++        { let g = garner4(rx); l11diag::garner_mag(g); ux[i][j][k] = l11diag::rec(0, g as i128, n6 as i128) as i64; }
++        { let g = garner4(ry); l11diag::garner_mag(g); uy[i][j][k] = l11diag::rec(0, g as i128, n6 as i128) as i64; }
++        { let g = garner4(rz); l11diag::garner_mag(g); uz[i][j][k] = l11diag::rec(0, g as i128, n6 as i128) as i64; }
+     }}}
+     Vel3D { ux, uy, uz }
+ }
+@@ -333,7 +352,7 @@
+             let cons = u_plus * f_plus - u_minus * f_minus;
+             raw += adv + cons;
+         }
+-        out[i][j][k] = ((raw * ni) / denom).clamp(i64::MIN as i128, i64::MAX as i128) as i64;
++        { let q = l11diag::rec(1, raw * ni, denom); l11diag::clamp_hit(q); out[i][j][k] = q.clamp(i64::MIN as i128, i64::MAX as i128) as i64; }
+     }}}
+     out
+ }
+@@ -365,7 +384,7 @@
+         raw += w.wx[i][j][k] as i128 * (ul[ip][j][k] - ul[im][j][k]) as i128;
+         raw += w.wy[i][j][k] as i128 * (ul[i][jp][k] - ul[i][jm][k]) as i128;
+         raw += w.wz[i][j][k] as i128 * (ul[i][j][kp] - ul[i][j][km]) as i128;
+-        out[i][j][k] = ((raw * ni) / d).clamp(i64::MIN as i128, i64::MAX as i128) as i64;
++        { let q = l11diag::rec(2, raw * ni, d); l11diag::clamp_hit(q); out[i][j][k] = q.clamp(i64::MIN as i128, i64::MAX as i128) as i64; }
+     }}}
+     out
+ }
+@@ -405,10 +424,10 @@
+         let dt = p.dt_latt as i128;
+         let mut out = zero_field();
+         for i in 0..N { for j in 0..N { for k in 0..N {
+-            let diff = nu * (lap[i][j][k] as i128) / s2;
++            let diff = l11diag::rec(3, nu * (lap[i][j][k] as i128), s2);
+             let rhs = diff - adv[i][j][k] as i128 + str_[i][j][k] as i128;
+-            let next = wl[i][j][k] as i128 + (dt * rhs) / n2;
+-            out[i][j][k] = next.clamp(i64::MIN as i128, i64::MAX as i128) as i64;
++            let next = wl[i][j][k] as i128 + l11diag::rec(4, dt * rhs, n2);
++            { l11diag::clamp_hit(next); out[i][j][k] = next.clamp(i64::MIN as i128, i64::MAX as i128) as i64; }
+         }}}
+         out
+     };

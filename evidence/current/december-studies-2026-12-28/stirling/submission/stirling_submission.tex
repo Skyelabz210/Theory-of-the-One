@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{Stirling Numbers, Leader Bijections,\\
+Symmetric-Polynomial Expansions, and Exact Residue Transport}
+\author{}
+\date{}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an identity expressing the Stirling numbers of the
+second kind as complete homogeneous symmetric polynomials:
+\[
+S(n,k)=h_{n-k}(1,2,\ldots,k).
+\]
+The principal proof is bijective. Set partitions are grouped by
+their sets of block leaders; the leader sets correspond bijectively
+to weakly increasing sequences in \(\{1,\ldots,k\}\), and the
+partitions with a given leader set number exactly the product of
+the sequence entries. A second proof follows from the shared
+recurrence, and a generating-function identity gives the
+corresponding finite-product representation.
+We then establish the independent finite-difference formula
+\[
+k!\,S(n,k)=
+\sum_{j=0}^{k}(-1)^{k-j}\binom{k}{j}j^n .
+\]
+These two representations provide distinct exact computational
+routes. We formulate their residue-level consequences, including
+prime-power extraction at the Legendre valuation depth and
+adjacent-modulus quotient transport. The classical identities
+are separated from the CRAM-specific transport constructions:
+the latter are stated as exact algebraic results and are not
+identified with ordinary integer reconstruction.
+\end{abstract}
+
+\section{Notation and statement of the identity}
+
+Let \(S(n,k)\) denote the Stirling number of the second kind,
+the number of partitions of an \(n\)-element labelled set into
+exactly \(k\) nonempty, unordered blocks.
+
+For \(r\geq 0\), define the complete homogeneous symmetric
+polynomial
+\[
+h_r(x_1,\ldots,x_k)
+=
+\sum_{1\leq i_1\leq\cdots\leq i_r\leq k}
+x_{i_1}\cdots x_{i_r},
+\]
+with the conventions
+\[
+h_0(x_1,\ldots,x_k)=1,
+\qquad
+h_r(\,)=0\quad(r>0),
+\]
+the second being the empty sum in zero variables.
+At the specialization \(x_j=j\), this becomes
+\[
+h_r(1,2,\ldots,k)
+=
+\sum_{1\leq i_1\leq\cdots\leq i_r\leq k}
+\prod_{\ell=1}^{r}i_\ell .
+\]
+
+\begin{theorem}[Stirling--symmetric-polynomial identity]\label{thm:main}
+For all integers \(n\geq k\geq 0\),
+\[
+\boxed{
+S(n,k)=h_{n-k}(1,2,\ldots,k).
+}
+\]
+Equivalently,
+\[
+\boxed{
+S(n,k)=
+\sum_{1\leq i_1\leq\cdots\leq i_{n-k}\leq k}
+\ \prod_{j=1}^{n-k}i_j .
+}
+\]
+The empty product is interpreted as \(1\).
+\end{theorem}
+
+\section{A bijective proof using block leaders}
+
+We prove the identity by encoding each set partition through
+its block leaders. Throughout this section \(k\geq 1\); the case
+\(k=0\) is immediate, since \(S(0,0)=1\) equals the single empty
+product, and for \(n>0\) there are no partitions into \(0\) blocks
+and no sequences of length \(n\) with entries in the empty set.
+
+\begin{definition}[Leader]
+Let \(\mathcal P\) be a partition of
+\(\{1,2,\ldots,n\}\) into \(k\) nonempty blocks.
+The \emph{leader} of a block is its smallest element.
+\end{definition}
+
+Every block has exactly one leader. Thus there are \(k\) leaders
+and \(n-k\) non-leaders. Since the element \(1\) is necessarily
+the smallest element of its block, every leader set contains \(1\).
+
+Read the elements \(1,2,\ldots,n\) in increasing order. When a
+leader is encountered, a new block opens. When a non-leader is
+encountered, its block has already opened, because its leader is
+smaller.
+
+For each non-leader \(x\), let \(i(x)\) be the number of blocks
+that have opened when \(x\) is encountered. List the non-leaders
+as
+\[
+x_1<x_2<\cdots<x_{n-k},
+\]
+and put \(i_j=i(x_j)\). Blocks open but never close, and the first
+element read is a leader. Consequently,
+\[
+1\leq i_1\leq i_2\leq\cdots\leq i_{n-k}\leq k.
+\]
+
+\begin{lemma}[A fixed leader set]\label{lem:fibre}
+Fix a leader set
+\[
+L=\{\ell_1,\ell_2,\ldots,\ell_k\},
+\qquad
+1=\ell_1<\ell_2<\cdots<\ell_k\leq n .
+\]
+For each non-leader \(x_j\), let \(i_j\) be the number of leaders
+smaller than \(x_j\).
+Then the number of set partitions whose leader set is exactly
+\(L\) is
+\[
+\prod_{j=1}^{n-k}i_j .
+\]
+\end{lemma}
+
+\begin{proof}
+Construct the partition by processing the elements in increasing
+order. Each leader starts a new block. When a non-leader \(x_j\)
+is processed, exactly \(i_j\) blocks have already opened, and
+\(x_j\) may join any one of them.
+The choices for different non-leaders are independent: assigning
+a non-leader to an already opened block does not open another
+block and does not alter the number of blocks available to
+subsequent elements. There are therefore
+\(i_1i_2\cdots i_{n-k}\) possible assignments.
+
+Every assignment produces a partition into \(k\) nonempty blocks
+whose leaders are exactly \(L\), since each non-leader joins a
+block whose leader is smaller than itself. Blocks are identified
+by their leaders, so distinct assignments give distinct partitions.
+Conversely, every partition with leader set \(L\) arises from
+exactly one assignment, namely the one sending each non-leader
+to its own block. Hence the count is the stated product.
+\end{proof}
+
+\begin{lemma}[Leader sets and weakly increasing sequences]\label{lem:leaders}
+The map sending a leader set \(L\) to its sequence
+\((i_1,\ldots,i_{n-k})\) is a bijection between
+\begin{enumerate}[label=(\roman*)]
+\item the \(k\)-element subsets of \(\{1,\ldots,n\}\)
+containing \(1\), and
+\item the weakly increasing sequences of length \(n-k\)
+with entries in \(\{1,\ldots,k\}\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write the elements \(1,\ldots,n\) as a word in the letters
+\(\mathsf L\) (leader) and \(\mathsf N\) (non-leader). A leader set
+containing \(1\) is exactly a word of the form
+\[
+\mathsf L\,\mathsf N^{m_1}\,\mathsf L\,\mathsf N^{m_2}\cdots
+\mathsf L\,\mathsf N^{m_k},
+\qquad m_t\geq 0,\quad m_1+\cdots+m_k=n-k,
+\]
+where \(m_t\) is the number of non-leaders after the \(t\)-th leader
+and before the \((t+1)\)-st (after the last leader when \(t=k\)).
+The value \(t\) occurs in the sequence \((i_j)\) exactly \(m_t\)
+times, and the sequence is weakly increasing. Conversely, a weakly
+increasing sequence with entries in \(\{1,\ldots,k\}\) is determined
+by the multiplicities \(m_t\) of its values, and these multiplicities
+determine the word, hence a unique leader set containing \(1\).
+The two constructions are inverse to each other. (Both sides have
+\(\binom{n-1}{k-1}\) elements.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Sum the number of partitions over all possible leader sets.
+By Lemma~\ref{lem:fibre}, the contribution of a leader set \(L\)
+is \(\prod_j i_j\). By Lemma~\ref{lem:leaders}, the leader sets
+correspond bijectively to all weakly increasing sequences in
+\(\{1,\ldots,k\}\) of length \(n-k\). It follows that
+\[
+\begin{aligned}
+S(n,k)
+&=\sum_L\ \prod_{j=1}^{n-k}i_j
+=\sum_{1\leq i_1\leq\cdots\leq i_{n-k}\leq k}
+\ \prod_{j=1}^{n-k}i_j
+=h_{n-k}(1,2,\ldots,k).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{remark}[Example]
+For \(n=4\), \(k=2\):
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+leader set & non-leaders & sequence \((i_1,i_2)\) & partitions \\
+\midrule
+\(\{1,2\}\) & \(3,4\) & \((2,2)\) & \(4\)\\
+\(\{1,3\}\) & \(2,4\) & \((1,2)\) & \(2\)\\
+\(\{1,4\}\) & \(2,3\) & \((1,1)\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total is \(1\cdot1+1\cdot2+2\cdot2=7=S(4,2)\).
+\end{remark}
+
+\section{The shared recurrence and finite product}
+
+The same identity follows from a recurrence shared by the
+Stirling numbers and the complete homogeneous polynomials.
+
+\begin{lemma}[Recurrence for complete homogeneous polynomials]
+For \(r\geq 1\) and \(k\geq 1\),
+\[
+h_r(1,\ldots,k)
+=
+k\,h_{r-1}(1,\ldots,k)
++
+h_r(1,\ldots,k-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Separate the weakly increasing selections according to whether
+the largest value \(k\) occurs. If \(k\) does not occur, the
+contribution is \(h_r(1,\ldots,k-1)\). If \(k\) occurs, remove one
+occurrence of \(k\) (the last entry). This is a bijection onto the
+weakly increasing selections of length \(r-1\) from
+\(\{1,\ldots,k\}\), and the removed factor contributes \(k\).
+Thus this contribution is \(k\,h_{r-1}(1,\ldots,k)\). Adding the
+two contributions proves the recurrence.
+\end{proof}
+
+The Stirling recurrence is
+\[
+S(n,k)=k\,S(n-1,k)+S(n-1,k-1)\qquad(n,k\geq1).
+\]
+It follows by considering whether the element \(n\) joins one
+of the \(k\) blocks of a partition of \(\{1,\ldots,n-1\}\) or forms
+a singleton block. Writing \(r=n-k\), the two recurrences agree:
+\[
+S(r+k,k)=k\,S(r+k-1,k)+S(r+k-1,k-1),
+\qquad
+h_r(1,\ldots,k)=k\,h_{r-1}(1,\ldots,k)+h_r(1,\ldots,k-1),
+\]
+since \((r+k-1)-k=r-1\) and \((r+k-1)-(k-1)=r\).
+The boundary values are
+\[
+S(k,k)=1=h_0(1,\ldots,k),
+\qquad
+S(n,0)=0=h_n(\,)\quad(n>0).
+\]
+Induction on \(n\) gives the same identity.
+
+\begin{theorem}[Finite-product generating function]
+For every fixed \(k\geq 0\), as formal power series,
+\[
+\boxed{
+\sum_{r\geq0}h_r(1,\ldots,k)\,x^r
+=
+\prod_{j=1}^{k}\frac{1}{1-jx}.
+}
+\]
+Consequently,
+\[
+\boxed{
+\sum_{n\geq k}S(n,k)\,x^{n-k}
+=
+\prod_{j=1}^{k}\frac{1}{1-jx}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+For each \(j\), \(\frac{1}{1-jx}=\sum_{a\geq0}j^a x^a\).
+Multiplying the \(k\) geometric series gives
+\[
+\prod_{j=1}^{k}\frac{1}{1-jx}
+=
+\sum_{a_1,\ldots,a_k\geq0}
+1^{a_1}2^{a_2}\cdots k^{a_k}\,
+x^{a_1+\cdots+a_k}.
+\]
+The coefficient of \(x^r\) is the sum over all \(k\)-tuples of
+nonnegative multiplicities with total \(r\). Reading \(a_j\) as the
+multiplicity of the value \(j\), this is the sum over all weakly
+increasing selections of length \(r\) from \(\{1,\ldots,k\}\),
+weighted by the product of their entries, which is
+\(h_r(1,\ldots,k)\). The second identity follows from
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{An independent finite-difference representation}
+
+\begin{theorem}[Finite-difference formula]\label{thm:fd}
+For all integers \(n,k\geq0\),
+\[
+\boxed{
+k!\,S(n,k)=
+\sum_{j=0}^{k}
+(-1)^{k-j}\binom{k}{j}j^n .
+}
+\]
+The convention \(0^0=1\) is used; it matters only when \(n=0\).
+\end{theorem}
+
+\begin{proof}
+Count surjective functions from an \(n\)-element set onto a
+\(k\)-element set. There are \(k!\,S(n,k)\) of them: partition the
+domain into \(k\) nonempty fibres, then assign the \(k\) distinct
+target elements to those fibres. (For \(k>n\) both counts are
+zero.) By inclusion--exclusion over the set \(J\) of omitted target
+elements, the number of functions that omit no target element is
+\[
+\sum_{J\subseteq\{1,\ldots,k\}}
+(-1)^{|J|}(k-|J|)^n .
+\]
+Grouping subsets by cardinality and substituting \(j=k-|J|\) gives
+\(\sum_{j=0}^{k}(-1)^{k-j}\binom{k}{j}j^n\). Equating the two counts
+proves the formula. When \(n=0\), the term \(J=\{1,\ldots,k\}\)
+counts the empty function, which is why \(0^0=1\).
+\end{proof}
+
+Define
+\[
+D(n,k)=
+\sum_{j=0}^{k}
+(-1)^{k-j}\binom{k}{j}j^n .
+\]
+Theorem~\ref{thm:fd} states \(D(n,k)=k!\,S(n,k)\). In particular
+\(D(n,k)\equiv0\pmod{k!}\), and \(S(n,k)=D(n,k)/k!\) is an exact
+integer quotient with zero remainder.
+
+\section{Exact residue transport}
+
+We now distinguish the two classical representations by their
+computational roles.
+
+\subsection{Direct recurrence in an arbitrary modulus}\label{sec:direct}
+
+Let \(m\geq1\). Define residues \(H_m(r,k)\in\{0,\ldots,m-1\}\) by
+\[
+H_m(0,k)=1\bmod m,
+\qquad
+H_m(r,0)=0\quad(r>0),
+\]
+and, for \(r,k\geq1\),
+\[
+H_m(r,k)=
+\bigl(k\,H_m(r-1,k)+H_m(r,k-1)\bigr)\bmod m .
+\]
+
+\begin{theorem}[Direct modular evaluation]
+For all \(r,k\geq0\) and all \(m\geq1\),
+\[
+\boxed{
+H_m(r,k)\equiv S(r+k,k)\pmod m.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+The recurrence for \(H_m\) is the reduction modulo \(m\) of the
+recurrence for \(h_r(1,\ldots,k)\), and the boundary values agree.
+Induction on \(r+k\), followed by Theorem~\ref{thm:main}, gives
+the result.
+\end{proof}
+
+This route uses only addition and multiplication by known integer
+constants. It requires neither division nor reconstruction of a
+large integer.
+
+\subsection{Prime-power depth of the finite-difference route}
+
+Let \(p\) be prime, and write
+\[
+v=v_p(k!)=\sum_{a\geq1}\left\lfloor\frac{k}{p^a}\right\rfloor,
+\qquad
+k!=p^v u,\quad p\nmid u .
+\]
+
+\begin{theorem}[Legendre-depth extraction]\label{thm:legendre}
+For all \(n,k\geq0\), the residue of \(D(n,k)\) modulo \(p^{v+1}\)
+determines \(S(n,k)\) modulo \(p\) through
+\[
+\boxed{
+S(n,k)\equiv
+\left(
+\frac{D(n,k)\bmod p^{v+1}}{p^v}
+\right)u^{-1}\pmod p .
+}
+\]
+Here \(D(n,k)\bmod p^{v+1}\) is the least nonnegative residue,
+the division by \(p^v\) is exact, and \(u^{-1}\) is the inverse of
+\(u\) modulo \(p\).
+\end{theorem}
+
+\begin{proof}
+Since \(D(n,k)=p^v u\,S(n,k)\), the integer \(D(n,k)\) is divisible
+by \(p^v\). Let \(d\) be its least nonnegative residue modulo
+\(p^{v+1}\). Because \(p^v\mid D(n,k)\) and \(p^v\mid p^{v+1}\), also
+\(p^v\mid d\), so \(d/p^v\) is an integer. Write
+\(D(n,k)=d+q\,p^{v+1}\). Dividing by \(p^v\) gives
+\[
+u\,S(n,k)=\frac{d}{p^v}+q\,p,
+\qquad\text{so}\qquad
+u\,S(n,k)\equiv\frac{d}{p^v}\pmod p .
+\]
+Since \(p\nmid u\), the inverse \(u^{-1}\bmod p\) exists, and
+multiplying by it yields the formula.
+\end{proof}
+
+\begin{corollary}[Minimal prime-power depth]\label{cor:minimal}
+For every \(e\leq v\) and every \(n\), \(D(n,k)\equiv0\pmod{p^e}\).
+Consequently, no function of the residue \(D(n,k)\bmod p^e\) with
+\(e\leq v\) determines \(S(n,k)\bmod p\) for all \(n\geq0\), and
+\(p^{v+1}\) is the least power of \(p\) that does.
+\end{corollary}
+
+\begin{proof}
+The identity \(D(n,k)=p^v u\,S(n,k)\) gives \(D(n,k)\equiv0\pmod{p^e}\)
+for every \(n\) when \(e\leq v\). For \(k\geq1\), the sources
+\(n=k-1\) and \(n=k\) have the same reading \(0\) but
+\(S(k-1,k)=0\) and \(S(k,k)=1\), which differ modulo \(p\). For
+\(k=0\), the sources \(n=1\) and \(n=0\) play the same role. By
+Theorem~\ref{thm:legendre}, \(p^{v+1}\) suffices.
+\end{proof}
+
+\begin{remark}[Restricting to \(n\geq k\)]
+On the natural range \(n\geq k\), the witness above is unavailable,
+and minimality holds exactly when \(S(n,k)\bmod p\) is not constant
+in \(n\). This fails only in the cases \(k=1\) (where \(S(n,1)=1\))
+and \(k=2\), \(p=2\) (where \(S(n,2)=2^{n-1}-1\) is odd). Indeed,
+reducing the generating function modulo \(p\), if \(S(n,k)\equiv c\)
+for all \(n\geq k\), then \(c=S(k,k)=1\) and
+\(\prod_{j=1}^{k}(1-jx)^{-1}=(1-x)^{-1}\) in \(\mathbb F_p[[x]]\). Hence
+\(\prod_{j=1}^{k}(1-jx)=1-x\) in \(\mathbb F_p[x]\), and after
+cancelling \(1-x\) (if \(k\geq1\)),
+\(\prod_{j=2}^{k}(1-jx)=1\). A product of polynomials equals \(1\)
+only if every factor is a constant, so \(p\mid j\) for
+\(2\leq j\leq k\). Since \(p\) cannot divide both \(2\) and \(3\),
+this forces \(k=1\), or \(k=2\) with \(p=2\). (For \(k=0\) the
+series is \(1\neq(1-x)^{-1}\).)
+\end{remark}
+
+\begin{remark}
+When \(p>k\), one has \(v_p(k!)=0\), so the required reading depth
+is simply \(p\). When \(p\leq k\), the finite-difference expression
+vanishes modulo \(p\), and the higher prime-power reading is
+required.
+\end{remark}
+
+\subsection{Numerical example}
+
+Take \(n=20\), \(k=7\), and \(p=3\). Then
+\[
+7!=5040=3^2\cdot560,
+\qquad
+v_3(7!)=2,
+\qquad
+u=560\equiv2\pmod3,
+\qquad
+u^{-1}\equiv2\pmod3 .
+\]
+The required reading modulus is \(3^{2+1}=27\). For
+\[
+S(20,7)=11\,143\,554\,045\,652,
+\]
+the finite-difference value satisfies \(D(20,7)\bmod27=18\).
+Therefore \(18/9=2\), and
+\[
+S(20,7)\equiv2\cdot2\equiv1\pmod3,
+\]
+in agreement with direct reduction of the Stirling number.
+
+\section{Adjacent-modulus quotient transport}
+
+Let
+\[
+M=30030=2\cdot3\cdot5\cdot7\cdot11\cdot13,
+\]
+the product of the six-prime reference basis
+\(\mathcal B=\{2,3,5,7,11,13\}\).
+The following calculation concerns quotient transport from
+adjacent moduli. It does not combine the basis lanes or require a
+magnitude bound.
+
+\begin{theorem}[Adjacent-modulus quotient identities]
+Let \(X\) be an integer and write
+\[
+X=r+MK,\qquad r=X\bmod M,\qquad K=\lfloor X/M\rfloor .
+\]
+Let \(s_+=X\bmod(M+1)\) and \(s_-=X\bmod(M-1)\). Then
+\[
+\boxed{
+K\equiv r-s_+\pmod{M+1}
+}
+\qquad\text{and}\qquad
+\boxed{
+K\equiv s_--r\pmod{M-1}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Modulo \(M+1\) one has \(M\equiv-1\), so
+\(X=r+MK\equiv r-K\pmod{M+1}\). Since \(X\equiv s_+\pmod{M+1}\),
+\(K\equiv r-s_+\pmod{M+1}\). Modulo \(M-1\) one has \(M\equiv1\), so
+\(X\equiv r+K\pmod{M-1}\), and \(K\equiv s_--r\pmod{M-1}\).
+\end{proof}
+
+These equations recover quotient residue classes. They do not by
+themselves assert recovery of the unbounded integer \(K\); if
+\(0\leq K<M+1\) is known, the first class is \(K\) itself.
+Applied to \(X=S(n,k)\), the readings \(r\), \(s_+\), \(s_-\) can each
+be produced directly by the modular recurrence of Section~\ref{sec:direct}.
+
+\subsection{Factorial anchors}
+
+The same algebra applies to the factorial denominator. Let
+\(c\geq1\), \(\varepsilon\in\{-1,1\}\), and define the anchor
+\[
+A_\varepsilon=c\,k!+\varepsilon,
+\]
+assumed to satisfy \(A_\varepsilon\geq2\) (this excludes only
+\(k\leq1\), \(c=1\), \(\varepsilon=-1\)). Since \(\varepsilon^2=1\),
+\[
+(-\varepsilon c)\,k!
+=
+1-\varepsilon\,(c\,k!+\varepsilon),
+\qquad\text{so}\qquad
+\boxed{
+(k!)^{-1}\equiv-\varepsilon c\pmod{A_\varepsilon}.
+}
+\]
+If \(X=r+k!\,K\) and \(s_\varepsilon=X\bmod A_\varepsilon\), then
+\(s_\varepsilon\equiv r+k!\,K\pmod{A_\varepsilon}\), and multiplication
+by the public inverse gives
+\[
+\boxed{
+K\equiv-\varepsilon c\,(s_\varepsilon-r)\pmod{A_\varepsilon}.
+}
+\]
+For \(A_+=c\,k!+1\) and \(A_-=c\,k!-1\) this reads
+\(K\equiv c(r-s_+)\pmod{A_+}\) and \(K\equiv c(s_--r)\pmod{A_-}\).
+
+\begin{corollary}[Stirling residues from finite differences]
+Take \(X=D(n,k)=0+k!\,S(n,k)\), so that \(r=0\) and \(K=S(n,k)\).
+Then
+\[
+\boxed{
+S(n,k)\equiv-\varepsilon c\,D(n,k)\pmod{A_\varepsilon},
+}
+\]
+and if \(S(n,k)<A_\varepsilon\), then
+\(S(n,k)=\bigl(-\varepsilon c\,D(n,k)\bigr)\bmod A_\varepsilon\) exactly.
+\end{corollary}
+
+The inverse is supplied algebraically by the anchor construction;
+it need not be computed by a runtime modular-inversion procedure.
+
+\section{CRAM interpretation and formal boundary}
+
+The preceding mathematics supplies three distinct exact
+computational routes.
+\begin{enumerate}
+\item \textbf{Selection route.}
+The identity \(S(n,k)=h_{n-k}(1,\ldots,k)\) permits direct modular
+evaluation using addition and multiplication only.
+\item \textbf{Finite-difference route.}
+The identity \(D(n,k)=k!\,S(n,k)\) permits exact quotient
+extraction. For a prime \(p\), Legendre's valuation gives the
+prime-power reading depth needed to recover the Stirling residue
+modulo \(p\), and Corollary~\ref{cor:minimal} shows that depth is
+the least one.
+\item \textbf{Adjacent-anchor route.}
+The adjacent-modulus identities recover quotient residue classes
+without imposing a magnitude bound on the quotient. The
+factorial-anchor construction supplies an explicit inverse for the
+denominator in its anchor modulus.
+\end{enumerate}
+
+In the CRAM architecture, these are separate readings. No lane is
+combined with another in the statements above. The six-prime basis
+is the reference product \(M=30030\); the direct recurrence and
+prime-power extraction statements are valid one modulus at a time.
+
+The classical Stirling identities do not, by themselves, establish
+that the index \(k\) is a CRAM lane count, that the monomial weights
+are physical carries, or that the finite-difference representation
+is a complete CRAM implementation. Such interpretations require
+separate architectural definitions and verification.
+
+\paragraph{Formal and computational status.}
+The Lean~4 module \texttt{formal/universal/Stirling.lean} (no Mathlib,
+no \texttt{sorry}; axioms limited to \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}) defines \(S\) by
+the Stirling recurrence and proves: \(S=h\); that \(h\) equals the
+finite-product coefficient and the literal sum over weakly ordered
+selections, with each selection enumerated exactly once;
+\(k!\,S=D\) (by Pascal and absorption identities) with exact
+division; the direct modular recurrence; unit-anchor extraction,
+including the factorial anchors; shared-factor vanishing; and the
+StarLift winding identity at the adjacent anchor \(M+1\), with its
+exact form inside the window \(0\leq S(n,k)<M(M+1)\). A companion file,
+\texttt{StirlingPrimePower.lean}, proves the extraction of
+Theorem~\ref{thm:legendre} for any factorization \(k!=d\,u\) with
+\(u\) invertible modulo \(p\), together with the vanishing at depth
+\(d\); the identification \(d=p^{v_p(k!)}\) is Legendre's formula
+and is not formalized there. The leader bijection and the reading
+of \(S\) as a count of set partitions are not formalized. They were
+checked exhaustively by exact enumeration of every partition of
+\(\{1,\ldots,n\}\) for \(n\leq10\). The other numerical statements
+were checked with exact integer arithmetic.
+
+\section{Conclusion}
+
+The Stirling numbers of the second kind admit the exact identity
+\[
+\boxed{
+S(n,k)=
+h_{n-k}(1,2,\ldots,k)
+=
+\sum_{1\leq i_1\leq\cdots\leq i_{n-k}\leq k}
+\ \prod_{j=1}^{n-k}i_j .
+}
+\]
+The leader bijection explains the weighted selections
+combinatorially. The shared recurrence and finite-product
+generating function give independent structural descriptions.
+Inclusion--exclusion supplies the separate finite-difference
+representation
+\[
+\boxed{
+k!\,S(n,k)=
+\sum_{j=0}^{k}(-1)^{k-j}\binom{k}{j}j^n .
+}
+\]
+Together, these identities provide an exact finite combinatorial
+domain for testing modular evaluation, prime-power quotient
+extraction, and adjacent-modulus quotient transport. The resulting
+separation between direct residue evaluation, exact division, and
+quotient transport makes the example useful for formal verification
+without conflating its classical combinatorics with the distinct
+architectural claims of CRAM.
+
+\end{document}
