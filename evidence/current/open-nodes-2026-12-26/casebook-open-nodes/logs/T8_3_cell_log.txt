@@ -1,0 +1,22 @@
+S_14^new(Gamma0(6)): forms (0-based position: coefficient-field degree, a2, a3): [(0, 1, (64, -729))]
+S_16^new(Gamma0(6)): forms (0-based position: coefficient-field degree, a2, a3): [(0, 1, (-128, -2187)), (1, 1, (128, 2187)), (2, 1, (128, -2187))]
+S_18^new(Gamma0(6)): forms (0-based position: coefficient-field degree, a2, a3): [(0, 1, (256, -6561)), (1, 1, (-256, 6561)), (2, 1, (-256, -6561))]
+S_20^new(Gamma0(6)): forms (0-based position: coefficient-field degree, a2, a3): [(0, 1, (512, 19683)), (1, 1, (-512, 19683)), (2, 1, (-512, -19683))]
+check against the T-5.3 table: weight 14 form 1 has (a2, a3) = (64, -729) expected (64, -729); weight 16 form 1 has (-128, -2187) expected (-128, -2187)
+lane 17: second-root form S_18^new position 0 (0-based), tower form S_14^new position 0
+  CSV cross-check: lambda_q (CSV) = (3/q) a_htow(q) mod 17: 61 primes compared, 0 differ
+  primes tested 61 (q = 5..311 except 17); coincidences C = 3: q = [11, 149, 191]
+  share C/n = 0.0492; chance rate 1/17 = 0.0588; 3/17 = 0.1765; exact P(X >= C | n, 1/17) = 0.7037
+  coincidences by q mod 17 (class: coincident/primes): {4: (1, 4), 11: (1, 5), 13: (1, 4)}
+  classes mod 17 with every prime coincident (at least 3 primes): []
+lane 19: second-root form S_20^new position 2 (0-based), tower form S_16^new position 0
+  CSV cross-check: lambda_q (CSV) = (3/q) a_htow(q) mod 19: 61 primes compared, 0 differ
+  primes tested 61 (q = 5..311 except 19); coincidences C = 5: q = [37, 41, 101, 137, 271]
+  share C/n = 0.0820; chance rate 1/19 = 0.0526; 3/19 = 0.1579; exact P(X >= C | n, 1/19) = 0.2174
+  coincidences by q mod 19 (class: coincident/primes): {3: (1, 5), 4: (1, 4), 5: (1, 5), 6: (1, 2), 18: (1, 4)}
+  classes mod 19 with every prime coincident (at least 3 primes): []
+lane 17, q = 11: (3/11) * q^-2 a_h2(11) mod 17 = 15 (E-1 found the second root 15); tower multiplier from CSV: 15
+lane 19, q = 37: (3/37) * q^-2 a_h2(37) mod 19 = 15 ; tower multiplier from CSV: 15
+T-8.3 lane 17: q = 11 coincident True; share below 3/17: True; upper tail above 0.01: True; no class filled: True -> PASS (isolated)
+T-8.3 lane 19: q = 37 coincident True; share below 3/19: True; upper tail above 0.01: True; no class filled: True -> PASS (isolated)
+T-8.3 overall: PASS (the coincidences are isolated)

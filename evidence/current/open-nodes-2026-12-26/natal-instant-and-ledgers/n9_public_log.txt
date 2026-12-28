@@ -1,0 +1,23 @@
+N9 (natalInstant): the outer bodies and the node against JPL Horizons, a third source
+
+SOURCE
+  host: ssd.jpl.nasa.gov (JPL Horizons API v1.2, reached through the Firecrawl scrape tool); retrieved 2026-12-26; no host was refused
+  query, one per body (percent-encoding of the quotes omitted here; the full URLs with the instant are in hold/horizons_raw/):
+    https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='<code>'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500@399'
+      &TLIST='<the instant, UT>'&TLIST_TYPE='CAL'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&CSV_FORMAT='NO'&TIME_DIGITS='SECONDS'
+    codes: Sun 10, Moon 301, Mercury 199, Venus 299, Mars 499, Jupiter 599, Saturn 699, Uranus 799, Neptune 899, Pluto 999; quantity 31 = observer-centered IAU76/80 ecliptic-of-date longitude and latitude of the target center's apparent position
+      with light-time, gravitational deflection of light and stellar aberration (Horizons API documentation, ssd-api.jpl.nasa.gov/doc/horizons.html); UT is UTC after 1962; ephemeris DE441 (stated in each response)
+  all ten response time stamps equal the instant of the ledgers: True
+  ledger A = the app's astronomy-engine 2.1.19 integers (nearest arcsecond, from the earlier app run); ledger B = PyEphem 4.2.1 floor integers, baseline (IEEE 754);
+  ledger C = floor of the Horizons longitude in arcseconds (the Horizons longitudes are decimal strings of 7 decimals of a degree, read as exact fractions)
+
+GATE N9: Uranus, Neptune, Pluto and the node within one arcminute (60 arcseconds) of the ledger
+  Uranus   Horizons within 60 arcseconds of ledger A: True; of ledger B: True
+  Neptune  Horizons within 60 arcseconds of ledger A: True; of ledger B: True
+  Pluto    Horizons within 60 arcseconds of ledger A: True; of ledger B: True
+  all ten bodies within 60 arcseconds of ledger A: 10 of 10; within 10 arcseconds: 9 of 10; within 2 arcseconds: 4 of 10
+  node: Horizons has no mean-node quantity (its Moon elements are osculating). The ledger's node is the engine's IAU 1980 mean node; it is compared with the published IERS 2003 mean-node polynomial (ERFA eraFaom03), formula against formula:
+    within 60 arcseconds: True
+    Horizons' osculating node, moved to the ecliptic of date, differs from the mean node by an amount of the size the Moon's orbit makes it (value in hold/); the March 2026 record's node differs from both by a larger amount (values in hold/)
+  N9 status: Uranus, Neptune, Pluto against Horizons: PASS; node against the published formula: PASS; node against a Horizons mean node: BLOCKED (Horizons offers none)
+  elapsed 0.0 s

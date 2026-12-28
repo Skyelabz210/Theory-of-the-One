@@ -1,0 +1,19 @@
+builds agree (primes and products against one pow per term) on three weights: [True, True, True]
+lift 1: shell 36 | sum below 37^1 | lock 1 digits deep at all 37 candidates: True | step per candidate 21 (linear in j: True) | K-read -1 x 21^-1 = 7 | candidates reading 0: [7] | weight 284 | 0.0 s
+         the 37 readings, j = 0..36: [1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17]
+lift 2: shell 1,332 | sum below 37^2 | lock 2 digits deep at all 37 candidates: True | step per candidate 21 (linear in j: True) | K-read -4 x 21^-1 = 28 | candidates reading 0: [28] | weight 37,580 | 0.0 s
+         the 37 readings, j = 0..36: [4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17, 1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20]
+lift 3: shell 49,284 | sum below 37^2 | lock 3 digits deep at all 37 candidates: True | step per candidate 21 (linear in j: True) | K-read -3 x 21^-1 = 21 | candidates reading 0: [21] | weight 1,072,544 | 0.1 s
+         the 37 readings, j = 0..36: [3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17, 1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25, 9, 30, 14, 35, 19]
+lift 4: shell 1,823,508 | sum below 37^3 | lock 4 digits deep at all 37 candidates: True | step per candidate 21 (linear in j: True) | K-read -36 x 21^-1 = 30 | candidates reading 0: [30] | weight 55,777,784 | 2.3 s
+         the 37 readings, j = 0..36: [36, 20, 4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17, 1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15]
+lift 5: shell 67,469,796 | sum below 37^3 | lock 5 digits deep at all 37 candidates: True | step per candidate 21 (linear in j: True) | K-read -27 x 21^-1 = 4 | candidates reading 0: [4] | weight 325,656,968 | 4.9 s
+         the 37 readings, j = 0..36: [27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17, 1, 22, 6]
+lift 6: shell 2,496,382,452 | sum below 37^4 | lock 6 digits deep at all 37 candidates: True | step per candidate 21 (linear in j: True) | K-read -13 x 21^-1 = 17 | candidates reading 0: [17] | weight 42,764,158,652 | 104.2 s
+         the 37 readings, j = 0..36: [13, 34, 18, 2, 23, 7, 28, 12, 33, 17, 1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29]
+lift 7: shell 92,366,150,724 | sum below 37^4 | lock 7 digits deep at all 37 candidates: True | step per candidate 21 (linear in j: True) | K-read -9 x 21^-1 = 26 | candidates reading 0: [26] | weight 2,444,284,077,476 | 239.1 s
+         the 37 readings, j = 0..36: [9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17, 1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25]
+winding digits, base 37, lift 1 upward: [7, 28, 21, 30, 4, 17, 26]
+earlier run digits [7, 28, 21, 30, 4, 17, 26] and weights 284, 37,580, 1,072,544, 55,777,784, 325,656,968, 42,764,158,652, 2,444,284,077,476 reproduced: True
+WF-F1 gate (0 only at the K-read, every lift 1..7, lock deep at every candidate, same step 21, linear): True
+total 389.3 s

@@ -1,0 +1,50 @@
+$ grep -rniE 'garner|mixed.?radix|\bmrc\b|fermat|prime.?power|epoch|rollover|dyncrt' --include='*.py' --include='*.c' open-nodes-2026-12-26 one-series-for-the-seventeen-2026-12-26 ramanujan-solo-checkoff-2026-12-26 dresden-first-pass-2026-12-26
+open-nodes-2026-12-26/coordinator-independent-checks/coord_indep_t5.py:18:def jacobi(a, n):               # integers only, no inverse, no Fermat
+open-nodes-2026-12-26/d6-d7-shadows/derive_D7.py:4:# "multiplication by l", for every prime l = 5..337, in exact arithmetic (Fractions, integers, Jacobi symbols by reciprocity; no floating point, no Fermat).
+open-nodes-2026-12-26/d6-d7-shadows/lattice_check.py:13:def jacobi(a, n):                      # Jacobi symbol by reciprocity (no Fermat, no pow)
+open-nodes-2026-12-26/d9-codex-numbers/D9_factor_tables.py:10:of 10**12 or more stops the run: no probabilistic, Fermat-type or powering test is used anywhere in this script.
+open-nodes-2026-12-26/dresden-white-and-front/wf_f1_lifts67.py:4:Exact integers only (no floats). Inverses by extended Euclid on lane 37; no Fermat inverse; K derived at the read.
+open-nodes-2026-12-26/dresden-white-and-front/wf_f6_sigma_step.py:3:Exact integers only (numpy int64 below 2^63 is used as an integer array; no floats). Inverses by extended Euclid (pow(a, -1, m)); no Fermat inverse.
+open-nodes-2026-12-26/dresden-white-and-front/wf_t1_star_tower.py:4:Exact integers only. Inverses by pow(a, -1, m) (extended Euclid), no Fermat inverse. K derived at the read (one subtraction of two transductions).
+open-nodes-2026-12-26/dresden-white-and-front/wf_x4_sigma_lifts.c:2: * Exact integers modulo 37^E. No floating-point types or conversions anywhere (time is read as integer nanoseconds). Inverses by extended Euclid; no Fermat inverse.
+open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:14:exponent greater than 1 as the third argument modulus (a power step; listed as a lead), the words garner, mixed radix,
+open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:15:mrc, fermat, dyncrt, epoch, rollover in code (not in comments or doc strings).
+open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:24:WORDS = re.compile(r'garner|mixed.?radix|\bmrc\b|fermat|dyncrt|epoch|rollover', re.I)
+open-nodes-2026-12-26/natal-engine-nodes/c/natal_replay.c:12:   Rules kept: no floating point; no Garner / mixed radix; the inverse is mpz_invert of M/d mod a (the contract's pow(M // d, -1, a));
+open-nodes-2026-12-26/natal-engine-nodes/natal_lib.py:19:A2 no Garner / mixed radix, no Fermat inverse (pow(x, -1, m) only), K derived at the read by one subtraction, never stored.
+open-nodes-2026-12-26/natal-instant-and-ledgers/n9_horizons_vs_ledger.py:82:        bd.compute(obs.date, epoch=obs.date)
+open-nodes-2026-12-26/natal-instant-and-ledgers/n9_horizons_vs_ledger.py:83:        ecl = ephem.Ecliptic(ephem.Equatorial(bd.g_ra, bd.g_dec, epoch=obs.date))
+open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB2_d14b_judge.py:129:log('route: log-derivative (Miller) recurrence for the powers in exact integers, plain exact convolution for the products; no float, no Garner, no mixed radix, no Fermat inverse')
+open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_bigtray.py:7:Every tray runs on its own modulus; nothing is formed on the number line and reduced after; no mixed radix, no Garner, no
+open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_bigtray.py:8:inverse by Fermat (the harness inverts a series by Newton steps, which need no modular inverse).  Which trays a run uses is the
+open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_check_report.py:131:         'around', 'about', 'novel', 'novelty', 'RNS', 'RRNS', 'Garner', 'mixed radix', 'Fermat', 'float']
+open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_gen_wide.c:7:   Sums are exact 64-bit integers (|sum| < 2^36 for M < 2^15).  No Garner, no mixed radix, no CRT, no Fermat inverse,
+open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_make_report.py:220:step on its own modulus: no Garner, no mixed radix, no CRT, no Fermat inverse. Lane l (the primes 3 to 37) is read on the tray that carries it, reduced
+open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_make_report.py:313:residues, each slot reduced on that tray's own modulus; the inverse is Newton's, not Fermat's; the harness files are unmodified.
+open-nodes-2026-12-26/ramanujan-d1-d4-d9-d10/d1_open_rows.py:8:integers, Fractions (rationals as integer pairs), residues.  No Fermat inverses, no Garner / mixed radix.
+open-nodes-2026-12-26/ramanujan-d1-d4-d9-d10/d2_hcn_table.py:260:    """the state whose every reading is made on its own tray from the printed prime-power factors: prod p^a mod m, by modular power"""
+open-nodes-2026-12-26/ramanujan-d1-d4-d9-d10/d2_hcn_table.py:8:Exact integers and Fractions only (rule A1); no Garner / mixed radix / DynCRT, no Fermat inverse (rule A2).
+open-nodes-2026-12-26/register-d3-d4-d5/d3_lattice.py:48:    """Legendre / Jacobi symbol (a/l) for odd l by quadratic reciprocity (no Euler criterion, no Fermat)."""
+open-nodes-2026-12-26/square-law-files/sq_ladder.py:10:no Fermat inverse, no Garner. The sister 455 is its own modulus: every factor is taken mod 455 directly, and the
+open-nodes-2026-12-26/square-law-files/sq_ladder.py:198:        if len(set(qs)) != len(qs): continue                    # squarefree m only here; prime powers are in the pair table
+open-nodes-2026-12-26/square-law-files/sq_pairs.c:18:   Everything is integer arithmetic (A1). No Fermat inverse: inverses by extended Euclid, symbols by reciprocity.
+open-nodes-2026-12-26/square-law-files/sq_pairs.c:75:        /* factorisation of m and the lane constants of each prime power */
+open-nodes-2026-12-26/t3-apart-rules/t3_conductor_scan_all.py:7:Exact integers only; no floating point; no Fermat power.
+open-nodes-2026-12-26/t3-apart-rules/t3_extras.py:5:Exact integers only; no floating point; no Fermat power.
+open-nodes-2026-12-26/t3-apart-rules/t3_holdout_conductor.py:5:Exact integers only; no floating point; no Fermat power.
+open-nodes-2026-12-26/t3-apart-rules/t3_lib.py:8:Legendre symbols by reciprocity (no Fermat or Euler power). No floating point on any path.
+open-nodes-2026-12-26/t3-apart-rules/t3_tables_and_conductors.py:4:(2) Where the larger conductors that also fit the old primes first differ from the smallest conductor (exact integers; no floating point; no Fermat power).
+open-nodes-2026-12-26/t3-apart-rules/t3_test_4M.py:7:Exact integers only (numpy int64 residues); no floating point; no Fermat power. Every window comes from the prediction file, not from the data.
+ramanujan-solo-checkoff-2026-12-26/scripts/checkoff_build.py:125:    'congruence': 'as written: one source read on the lane named by the modulus (prime-power moduli: a digit read of the exact integer)',
+ramanujan-solo-checkoff-2026-12-26/scripts/checkoff_build.py:80:                                        'analysed: the prime-power depth of a lock', 'proved in Lean', 'in part')
+ramanujan-solo-checkoff-2026-12-26/scripts/cram_ramanujan.py:2:"""Ramanujan's solo equations run on a CRAM instance.  Exact integers only (A1); no Garner, no mixed radix (A2).
+ramanujan-solo-checkoff-2026-12-26/scripts/d1_paper18_part2.py:67:    return custom(B, ids, text + f'   [{len(cp)} coprime pairs, {len(pp)} prime-power steps' + (f', {len(tw)} powers of 2' if tw else '') + ']',
+ramanujan-solo-checkoff-2026-12-26/scripts/tests_wide.py:2:Papers 18, 17, 4, 21, 20, 1, 3, 5, 6, 24 and the prime-power lines of 25 and 28 as digit reads.
+ramanujan-solo-checkoff-2026-12-26/scripts/tests_wide.py:594:    # ============================================================ prime-power lines of papers 25 and 28: digit reads of the exact integer
+ramanujan-solo-checkoff-2026-12-26/scripts/tests_wide.py:608:        # R25-0004: p(lambda + n delta) = 0 (mod delta), delta = 5^a 7^b 11^c, 24 lambda = 1 (mod delta): the first prime-power cases in range
+ramanujan-solo-checkoff-2026-12-26/scripts/verify_headlines.py:147:# the bundle's two Fermat-family calls against their replacements
+ramanujan-solo-checkoff-2026-12-26/scripts/write_report.py:512:        ('D11', 'The handoff bundle\'s `verify_handoff_bundle.py` uses a Fermat-family residue call and a Fermat inverse (`pow(a, (p-1)//2, p)`, `pow(5, 9, 11)`), which your rules list as tools not used.', 'Replacements written (`verify_handoff_bundle_no_fermat.patch`): the square-set class and the inverse by extended Euclid (9, since 5 x 9 = 45 = 4 x 11 + 1).', 'Equal on every a and every odd prime below 400: PASS. The script itself, with its compiled generators, was not run here.', 'PASS for the two functions; the script run is yours'),
+ramanujan-solo-checkoff-2026-12-26/scripts/write_report.py:550:    A('- `verify_handoff_bundle_no_fermat.patch`.')
+ramanujan-solo-checkoff-2026-12-26/scripts/write_report.py:87:    A('| Read the next digit at a lock; peel the forced zeros (B-07, B-19) | Prime-power statements run as digit reads of the exact integer; p(5n+4)/5, p(7n+5)/7, p(11n+6)/11 put back through the atlas. |')
+ramanujan-solo-checkoff-2026-12-26/scripts/write_report.py:91:    A('| A rule-breaking shortcut turned into a verified equivalence (B-29) | The bundle\'s two Fermat-family calls: replacements written and checked equal (section 7). |')
+lines: 48 | files: 34

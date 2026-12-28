@@ -1,0 +1,77 @@
+natalEngine N5 log: declare the sister D x L (the nutation layer's product) so the cell is read through it; no boundary read (K.X) before the cusps.
+Declared extra sisters (native clocks): QU x L and QUD x L with QU = QQ x U1, QUD = QQ x U1 x Dn, U1 = Dn x 10^4 x RING.
+Added sign reads on the native route: the two interval-product-rule reads of the nutation sums (tagged phase "clock").
+engine = judge compares every sign read of the engine with the same expression on plain exact integers.
+
+[S1, 1 degree]
+N5 native clocks, chart S1, N = 360
+  route                                               notch  boundary reads (X)  sign reads  rung  tray steps  engine ms  engine = judge  four controls  cells = first route
+  boundary reads between the layers (first run)   (2, 7, 9)                   8          29     6       3,072        228             yes            yes                  yes
+  declared sisters D x L, read through them (N5)  (2, 7, 9)                   0          31     6       3,092        176             yes            yes                  yes
+  nutation/obliquity lattice intervals identical on both routes: True; interval width (lattice cells): {('placidus', 'h11'): 1, ('placidus', 'h12'): 1, ('placidus', 'h2'): 1, ('placidus', 'h3'): 2}; phases (reads, max bits) native route: {'clock': (2, 327), 'cusp': (29, 1230)}
+  engine counters native route: ops 3,092, lifts 1,325, ingests 149, admits 205, boundary reads 0; first route boundary reads 8
+
+[S1, 1 arcminute]
+N5 native clocks, chart S1, N = 21,600
+  route                                                 notch  boundary reads (X)  sign reads  rung  tray steps  engine ms  engine = judge  four controls  cells = first route
+  boundary reads between the layers (first run)   (8, 13, 17)                   8          29     8       5,736        368             yes            yes                  yes
+  declared sisters D x L, read through them (N5)  (8, 13, 17)                   0          31     8       5,756        326             yes            yes                  yes
+  nutation/obliquity lattice intervals identical on both routes: True; interval width (lattice cells): {('placidus', 'h11'): 1, ('placidus', 'h12'): 1, ('placidus', 'h2'): 2, ('placidus', 'h3'): 1}; phases (reads, max bits) native route: {'clock': (2, 1076), 'cusp': (29, 4219)}
+  engine counters native route: ops 5,756, lifts 1,780, ingests 149, admits 205, boundary reads 0; first route boundary reads 8
+
+[S1, 1 arcsecond]
+N5 native clocks, chart S1, N = 1,296,000
+  route                                                 notch  boundary reads (X)  sign reads  rung  tray steps  engine ms  engine = judge  four controls  cells = first route
+  boundary reads between the layers (first run)   (9, 13, 16)                   8          29     8       5,736        318             yes            yes                  yes
+  declared sisters D x L, read through them (N5)  (9, 13, 16)                   0          31     8       5,756        347             yes            yes                  yes
+  nutation/obliquity lattice intervals identical on both routes: True; interval width (lattice cells): {('placidus', 'h11'): 1, ('placidus', 'h12'): 1, ('placidus', 'h2'): 2, ('placidus', 'h3'): 1}; phases (reads, max bits) native route: {'clock': (2, 1122), 'cusp': (29, 4400)}
+  engine counters native route: ops 5,756, lifts 1,780, ingests 149, admits 205, boundary reads 0; first route boundary reads 8
+
+[S1, 0.001 arcsecond]
+N5 native clocks, chart S1, N = 1,296,000,000
+  route                                                 notch  boundary reads (X)  sign reads  rung  tray steps  engine ms  engine = judge  four controls  cells = first route
+  boundary reads between the layers (first run)   (9, 13, 17)                   8          29     8       5,736        305             yes            yes                  yes
+  declared sisters D x L, read through them (N5)  (9, 13, 17)                   0          31     8       5,756        420             yes            yes                  yes
+  nutation/obliquity lattice intervals identical on both routes: True; interval width (lattice cells): {('placidus', 'h11'): 1, ('placidus', 'h12'): 6, ('placidus', 'h2'): 2, ('placidus', 'h3'): 3}; phases (reads, max bits) native route: {'clock': (2, 1295), 'cusp': (29, 5081)}
+  engine counters native route: ops 5,756, lifts 1,839, ingests 149, admits 205, boundary reads 0; first route boundary reads 8
+
+[S1, 0.000001 arcsecond]
+N5 native clocks, chart S1, N = 1,296,000,000,000
+  route                                                 notch  boundary reads (X)  sign reads  rung  tray steps  engine ms  engine = judge  four controls  cells = first route
+  boundary reads between the layers (first run)   (9, 15, 20)                   8          29     8       6,624        468             yes            yes                  yes
+  declared sisters D x L, read through them (N5)  (9, 15, 20)                   0          31     8       6,644        555             yes            yes                  yes
+  nutation/obliquity lattice intervals identical on both routes: True; interval width (lattice cells): {('placidus', 'h11'): 1, ('placidus', 'h12'): 13, ('placidus', 'h2'): 7, ('placidus', 'h3'): 6}; phases (reads, max bits) native route: {'clock': (2, 1793), 'cusp': (29, 7064)}
+  engine counters native route: ops 6,644, lifts 1,840, ingests 149, admits 205, boundary reads 0; first route boundary reads 8
+
+[S2, 1 arcsecond]
+N5 native clocks, chart S2, N = 1,296,000
+  route                                                 notch  boundary reads (X)  sign reads  rung  tray steps  engine ms  engine = judge  four controls  cells = first route
+  boundary reads between the layers (first run)   (7, 11, 13)                   8          29     7       4,848        256             yes            yes                  yes
+  declared sisters D x L, read through them (N5)  (7, 11, 13)                   0          31     7       4,868        291             yes            yes                  yes
+  nutation/obliquity lattice intervals identical on both routes: True; interval width (lattice cells): {('placidus', 'h11'): 1, ('placidus', 'h12'): 1, ('placidus', 'h2'): 1, ('placidus', 'h3'): 1}; phases (reads, max bits) native route: {'clock': (2, 817), 'cusp': (29, 3185)}
+  engine counters native route: ops 4,868, lifts 1,396, ingests 149, admits 205, boundary reads 0; first route boundary reads 8
+
+[S3, 1 arcsecond]
+N5 native clocks, chart S3, N = 1,296,000
+  route                                                 notch  boundary reads (X)  sign reads  rung  tray steps  engine ms  engine = judge  four controls  cells = first route
+  boundary reads between the layers (first run)   (7, 11, 13)                   8          29     7       4,906        363             yes            yes                  yes
+  declared sisters D x L, read through them (N5)  (7, 11, 13)                   0          31     7       4,926        368             yes            yes                  yes
+  nutation/obliquity lattice intervals identical on both routes: True; interval width (lattice cells): {('placidus', 'h11'): 1, ('placidus', 'h12'): 2, ('placidus', 'h2'): 2, ('placidus', 'h3'): 1}; phases (reads, max bits) native route: {'clock': (2, 818), 'cusp': (29, 3185)}
+  engine counters native route: ops 4,926, lifts 1,410, ingests 151, admits 207, boundary reads 0; first route boundary reads 8
+
+SETUP REPORT (chart S1, 1 arcsecond, native clocks)
+  primary Safe Basis (2, 3, 5, 7, 11, 13), M = 30,030, intact; extension lanes (17, 19)
+  sister 34: d = gcd(M, A) = 2, lanes guarded [2]
+  sister 57: d = gcd(M, A) = 3, lanes guarded [3]
+  sister 115: d = gcd(M, A) = 5, lanes guarded [5]
+  sister 203: d = gcd(M, A) = 7, lanes guarded [7]
+  sister 341: d = gcd(M, A) = 11, lanes guarded [11]
+  sister 481: d = gcd(M, A) = 13, lanes guarded [13]
+  sister 1652990976000000: d = gcd(M, A) = 2,730, lanes guarded [2, 3, 5, 7, 13]
+  sister 168-bit modulus: d = gcd(M, A) = 30, lanes guarded [2, 3, 5]
+  sister 1306-bit modulus: d = gcd(M, A) = 30,030, lanes guarded [2, 3, 5, 7, 11, 13]
+  sister 2411-bit modulus: d = gcd(M, A) = 30,030, lanes guarded [2, 3, 5, 7, 11, 13]
+  starting offset: the instant X (UT seconds since Julian Day 0.0), source tag 'chart instant X (UT seconds since JD 0.0): public synthetic chart S1'; declared dependent registers: 73 (calendar), 487 (clocks)
+  K reads and transductions that run: K_signed at every sign read; transduce through q x L (cell) and through q; lap through S (N12)
+  four negative controls on this configuration: distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 8486/8486; oracle (transduction, boundary read): agree
+  contract SHA-256 of AGENTS.md as loaded: 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea

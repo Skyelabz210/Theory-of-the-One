@@ -1,0 +1,39 @@
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"T-10.1  Z[x]/Phi_10, Phi_10 = [1, -1, 1, -1, 1]"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  nonzero term indices n (of 0..14): [0, 1, 2, 3, 4]  count 5"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  sum of terms (coefficients z^0..z^3): [0, -1, 1, -2]  expected [0,-1,1,-2]: True"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  B_5 = -4 * sum (z^0..z^3): [0, 4, -4, 8]  expected [0,4,-4,8]: True"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  T-10.1 PASS"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"T-10.2  k = 1..60: nonzero terms are exactly n = 0..k-1 and the sum over n \u003c 3k equals the sum over n \u003c k: True"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  counts of nonzero terms by k: True"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  k=1 B_1: [4]  k=2 B_2: [0, 4]  (Lean record: B_1(-1)=4, B_2(i)=4i)"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  T-10.2 PASS"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"T-10.3  Z[x]/Phi_34 (degree 16 ): B_17 = [-4, 8, -4, 8, -8, 12, -8, 8, -4, 8, -12, 12, -8, 8, -8, 12]"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  equals (c_0..c_15) of the doc: True  nonzero term count 17"}
+{"t":"2026-12-26T19:44:08.264Z","stream":"stdout","text":"  T-10.3 PASS"}
+{"t":"2026-12-26T19:44:08.265Z","stream":"stdout","text":"T-10.4  a_0..a_14 of f: [1, 1, -2, 3, -3, 3, -5, 7, -6, 6, -10, 12, -11, 13, -17]"}
+{"t":"2026-12-26T19:44:08.265Z","stream":"stdout","text":"  (a) a_1,a_2,a_3,a_5,a_8 = (1, -2, 3, 3, -6) True"}
+{"t":"2026-12-26T19:44:08.265Z","stream":"stdout","text":"  (b) sector r: (first index n0, exponent 24 n0 - 1, a_n0): {1: (1, 23, 1), 3: (2, 47, -2), 4: (8, 191, -6), 5: (3, 71, 3), 9: (5, 119, 3)}"}
+{"t":"2026-12-26T19:44:08.265Z","stream":"stdout","text":"      n0 = 1,2,8,3,5, exponents 23,47,191,71,119, every leading magnitude \u003e= 1: True"}
+{"t":"2026-12-26T19:44:08.265Z","stream":"stdout","text":"  (c) majorant terms j=0..4: ['1', '2', '1', '1/8', '1/256']  ratios from j=3 on \u003c= 1/32: True"}
+{"t":"2026-12-26T19:44:08.265Z","stream":"stdout","text":"      upper bound of the sum (exact: first 13 terms + m_12/31) = 4.128936827212  \u003c 5: True"}
+{"t":"2026-12-26T19:44:08.269Z","stream":"stdout","text":"  (d) |a_n| \u003c= 5 * 2^n for n = 0..400: True  largest |a_n|/2^n = 1.000000000000  at n = 0"}
+{"t":"2026-12-26T19:44:08.269Z","stream":"stdout","text":"      sum_{n\u003c=400} |a_n| 2^-n = 2.846485511709  \u003c= majorant bound: True"}
+{"t":"2026-12-26T19:44:08.269Z","stream":"stdout","text":"  (e) 5*2^n0 \u003c 2^253 - 1 for n0 = 0..10: True ; 24*11 = 264 , 264 - 11 = 253"}
+{"t":"2026-12-26T19:44:08.269Z","stream":"stdout","text":"  T-10.4 PASS"}
+{"t":"2026-12-26T19:44:08.269Z","stream":"stdout","text":"T-10.5  R = 5008876323699951171875 / 99341816764966045325620936704"}
+{"t":"2026-12-26T19:44:08.269Z","stream":"stdout","text":"  gcd(num, den) = 1 ; R by integer division = 0.00000005042062"}
+{"t":"2026-12-26T19:44:08.357Z","stream":"stdout","text":"  numerator   = 5^25 * 7^5"}
+{"t":"2026-12-26T19:44:08.429Z","stream":"stdout","text":"  denominator = 2^28 * 3^20 * 2531 * 41934839"}
+{"t":"2026-12-26T19:44:08.564Z","stream":"stdout","text":"  R / |q|^9 = 2564544677734375/19253109626354506752  num: 5^16 * 7^5  den: 2^10 * 3^11 * 2531 * 41934839"}
+{"t":"2026-12-26T19:44:08.749Z","stream":"stdout","text":"  R / |q|^16 = 525218750000/8597103278229  num: 2^4 * 5^9 * 7^5  den: 3^4 * 2531 * 41934839"}
+{"t":"2026-12-26T19:44:08.928Z","stream":"stdout","text":"  R / |q|^25 = 17129961160704/106137077509  num: 2^22 * 3^5 * 7^5  den: 2531 * 41934839"}
+{"t":"2026-12-26T19:44:09.112Z","stream":"stdout","text":"  R / |q|^36 = 12727704531963400371044352/5182474487744140625  num: 2^44 * 3^16 * 7^5  den: 5^11 * 2531 * 41934839"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"  exact |tail after j = 0..4| (terms j = 5..12 exactly; rest below 0.000 e-0 form: bound 2*|q|^169*49/4): 0.00000000017032"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"  exact |first omitted term j=5| = 0.00000000017032 ; |q|^25 = 0.00000000031241"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"  R \u003e= |true five-summand remainder| (exact comparison with the rigorous rest bound): True"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"  R / |true remainder| = 296.019"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"T-10.6  baseline (IEEE 754), not a result path:"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"  k=5: direct sum (-0.4721359549995796+6.155367074350515j); reduced polynomial (-0.47213595499957917+6.155367074350507j); doc table (-0.47213595+6.15536707j); |direct-poly| = 8.006e-15; |direct-table| = 6.627e-09"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"   within 1e-7 of the table: True  and of the polynomial: True"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"  k=17: direct sum (-1.7724742769483868+11.268285679040625j); reduced polynomial (-1.772474276918805+11.268285679059849j); doc table (-1.77247428+11.26828568j); |direct-poly| = 3.528e-11; |direct-table| = 3.199e-09"}
+{"t":"2026-12-26T19:44:09.114Z","stream":"stdout","text":"   within 1e-7 of the table: True  and of the polynomial: True"}

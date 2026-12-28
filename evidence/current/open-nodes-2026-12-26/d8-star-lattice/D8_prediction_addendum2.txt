@@ -1,0 +1,25 @@
+D8 PREDICTION ADDENDUM 2 -- agent latticeD8, written 2026-12-26 19:35:59 UTC
+Adds to D8_prediction.txt (sha256 d6263a358d36fb5dbaf2a4bd37421f41e1a096bb53322b1a83e1e57e11b4a7c6) and to Addendum 1 (sha256 940584c6820af78c6e7598afea2b175d718b664b2b201257e81e235b303d81f5); replaces nothing.
+Written BEFORE nodes D8-N2, D8-N5, D8-N3, D8-N4 (a, b, c) and the replicate N6b were run.  What was known when this was written:
+  N1 (class-matched, all n = 1 mod 12, 102 tests): 0 of 102 REACH; the 30 tests that REACHED in D8 all stop reaching. N1 status PASS by its rule; reading R1 (the D8 pass is the class). log sha256 0cd0fd552ad252a9e3f2aedc3181a15bce512975821f15d267b4932036982450
+  N6 (jitter control, K = 20000): one test, (psi, 5), has empirical tail 4.4e-4 < 1/2040 (8 of 20000 jittered sets at or above the stars) so N6 status is PASS by its rule. The next smallest tails are 5.4e-4 (phi1, 7), 5.9e-4 (phi1, 11),
+  6.4e-4 (chi, 13) and (psi, 3), 6.9e-4 (chi, 7), (chi, 11), (f, 7), (f, 13). With 8 exceedances the Monte Carlo noise is large (Poisson 95 % interval 3.4 to 15.8), so the margin is not resolved. log sha256 ce717d7ce3505e49f4a202b0fe2648a3f14c91581159213c00dfd825a1d3585c
+  N1 and N6 use different nulls (uniform inside the class versus class-and-size-matched jitter); they are not contradictory, but they do not give the same answer for (psi, 5); the replicate below is written to resolve it.
+
+1. D8-N6b (replicate of N6, fresh randomness, ten times the draws). claim: the star set sits in the extreme tail of the class-and-size-matched jitter law for the (X, p) that came close in N6.
+   test: identical to N6 (same B_i, same statistic relative to all-n counts, exact integer key) with K = 200000 jittered sets drawn in 10 consecutive blocks of 20000 from numpy default_rng(seed 20261229); all 102 (X, p).
+   empirical tail = (1 + #{sets with X2 >= stars}) / (K + 1), decided by exact fraction comparison with 1/2040.  pass: some (X, p) has empirical tail < 1/2040.  fail: none.  status PENDING.
+   reading: N6b pass for an (X, p) that also REACHED in D8 means the star positions are more concentrated in the dominant residue cells than class-and-size-matched positions (a star-specific excess, evidence grade MEASURED, size of the effect reported); N6b fail means N6 was Monte Carlo noise.
+
+2. D8-N4 is run in three versions on the second window (star indices 484..816, 333 of them; all n in 1,400,001..4,000,000, T = 2,600,000), all with the series generated modulo 30030 to q^4,000,000:
+   N4a: reference = all n of the window, exact tails, 102 tests, threshold 1/2040 (as in the original text).
+   N4b: reference = all n = 1 mod 12 of the window (T = 216,667), exact tails, 102 tests, threshold 1/2040.
+   N4c: jitter control in the window: B_i for i = 484..816 as in N6 with S_483 and S_817 = 4,000,033 as neighbours, clipped to 1,400,001..4,000,000 and to n = 1 mod 12, K = 20000, default_rng(seed 20261230), 102 tests, empirical tail < 1/2040.
+   Reading: a D8 or N6 signal that comes back in N4b or N4c (not only in N4a) is a star-specific effect that replicates in fresh positions; a signal that comes back only in N4a is the class.
+
+3. D8-N2 as written, with two corrections made now: (iii) cannot fail: the leave-one-out empirical tail is count/K with count >= 1, so at most 2 of K sets can be below 1/2040 and the share is at most 2/K = 4.0e-4 < 1/2040; it is computed and printed but carries no information.
+   The informative check is (ii'), added now: for each (X, p) with m >= 2 let n_ge = #{random sets with X2 >= stars} (K = 5000), [Lo, Up] the D8 enclosure of the exact tail, t* = the value in [Lo, Up] closest to n_ge / K;
+   inconsistent iff (K t* >= 5 and (n_ge - K t*)^2 > 16 K t* (1 - t*)) or (K t* < 5 and n_ge > 20)  (a normal / Poisson approximation, labelled approximate). Chance expectation of an inconsistent flag over 102 tests: about 0.01.
+   N2 status: PASS iff no (X, p) violates (i), (ii') or (iii); the number of violations is reported with its chance expectation (0.55 for (i)).
+
+4. D8-N5 as written. Reading aid added: for the 30 (X, p) that REACHED in D8 the Pearson X2 of the stars is printed next to the X2 of S_k + c for each c (descriptive).

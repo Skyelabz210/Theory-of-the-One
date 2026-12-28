@@ -1,0 +1,55 @@
+ramB: D6 verdict (section 6.3 definition), D7 verdicts and the 2,000 vs 1,000,000 address atlas comparison, from the files of run run_5wt0j514mv039963jm8a4c87j0 (D6_live_counts_1e6.csv, D7_thin_rows_1e6.csv, D7_atlas_rows_1e6.csv) and the earlier run files lock_atlas_ramanujan_sequences.csv
+D6 table rows: 99: 9 products x 11 lanes [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
+pairs (product, lane) that read 0 at every own multiple with at least one live address in the 20,000-address table of section 6.3: 30
+non-zero readings at a multiple on those pairs at 1,000,000 addresses: 0
+smallest live count over those pairs at 1,000,000 addresses: 146 (Psi_4(n), lane 29)
+pairs with fewer than 100 live addresses: 0 []
+pairs that read 0 at every own multiple with at least one live address at 1,000,000 addresses: 30; equal to the 20,000-address set: True
+support rows (zero at every own multiple, no live address: the integer itself is 0 there): 3 [('Psi_2(n)', 3), ('Psi_4(n)', 3), ('Psi_8(n)', 3)]
+   lane 23 Psi_4(n)                     live addresses 20,000 -> 1,000,000: 7 -> 224
+   lane 29 Psi_4(n)                     live addresses 20,000 -> 1,000,000: 4 -> 146
+   lane 23 Psi_6(n) = chi(n)            live addresses 20,000 -> 1,000,000: 8 -> 276
+   lane 31 Psi_6(n) = chi(n)            live addresses 20,000 -> 1,000,000: 5 -> 160
+   lane 23 Psi_8(n)                     live addresses 20,000 -> 1,000,000: 10 -> 311
+   lane 29 Psi_8(n)                     live addresses 20,000 -> 1,000,000: 6 -> 203
+   lane 23 chi_4(n)                     live addresses 20,000 -> 1,000,000: 19 -> 589
+   lane 31 chi_4(n)                     live addresses 20,000 -> 1,000,000: 12 -> 342
+Psi_6(n) = chi(n): x f(x^4)^6: forced lanes [3, 7, 11, 19, 23, 31]; lanes 3 mod 4 among 3..37 [3, 7, 11, 19, 23, 31]; equal: True
+chi_4(n): x f(x)^4 f(x^2)^2 f(x^4)^4: forced lanes [3, 7, 11, 19, 23, 31]; lanes 3 mod 4 among 3..37 [3, 7, 11, 19, 23, 31]; equal: True
+Psi_4(n): x f(x^6)^4: forced lanes with a live address [5, 11, 17, 23, 29]; lanes 2 mod 3 among 3..37 [5, 11, 17, 23, 29]; equal: True
+Psi_8(n): x f(x^3)^8: forced lanes with a live address [5, 11, 17, 23, 29]; lanes 2 mod 3 among 3..37 [5, 11, 17, 23, 29]; equal: True
+D6 verdict: PASS  (pass written before the run: no non-zero reading at a multiple on a forced lane, and at least 100 live addresses per forced lane)
+
+atlas file lock_atlas_ramanujan_sequences.csv: 443 rows; thin rows 25; of them among the nine products 25
+D7 rows listed in D7_thin_rows_1e6.csv: 25; verdicts {'LOCK (live >= 100)': 23, 'DROPPED: a non-zero reading appears': 2}
+   lock rows: 23; smallest live count at 1,000,000 addresses 146; non-zero readings in the classes over all lock rows: 0
+   dropped: Psi_6(n): x f(x^4)^6, value lane 3, address mod 37 classes 5 31: live at 2,000 13 -> 5640 at 1,000,000; non-zero readings in the classes 1546; first at address address 2521 reads 2
+   dropped: chi(n): f^6(x^4), value lane 3, address mod 37 classes 5 31: live at 2,000 13 -> 5640 at 1,000,000; non-zero readings in the classes 1546; first at address address 2521 reads 2
+D7 verdict: PASS  (pass written before the run: each thin row becomes a lock or is dropped)
+
+atlas rows of the nine products at 2,000 addresses: 242; at 1,000,000: 230; kept as they were 221, narrowed 9, gone 12; rows at 1,000,000 that are not inside a 2,000-address row: 0
+gone rows (product, value lane, address mod, classes | reading at 2,000 addresses | live addresses at 2,000):
+   Psi_2(n)                           lane  3 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane  5 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane  7 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 11 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 13 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 17 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 19 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 23 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 29 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 31 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_2(n)                           lane 37 mod 37 classes [5, 31] | the integer itself is 0 there (support of the series) | 0
+   Psi_6(n) = chi(n)                  lane  3 mod 37 classes [5, 31] | thin: under 15 addresses carry a non-zero integer | 13
+narrowed rows (product, value lane, address mod, classes at 2,000 -> classes at 1,000,000):
+   Psi_2(n)                           lane  2 mod 29 [2, 3, 8, 9, 10, 11, 12, 14, 15, 17, 18, 19, 21, 23, 26, 27] -> [[2, 3, 8, 10, 11, 12, 14, 15, 17, 18, 19, 21, 26, 27]]
+   Psi_2(n)                           lane  2 mod 31 [3, 6, 8, 9, 11, 12, 13, 15, 17, 19, 21, 22, 23, 24, 26, 27, 29, 30] -> [[3, 6, 11, 12, 13, 15, 17, 21, 22, 23, 24, 26, 27, 29, 30]]
+   Psi_2(n)                           lane  2 mod 37 [2, 3, 5, 6, 7, 8, 9, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 26, 29, 31, 32, 34, 35] -> [[2, 5, 6, 8, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 29, 31, 32, 35]]
+   Psi_4(n)                           lane  2 mod 29 [2, 3, 8, 9, 10, 11, 12, 14, 15, 17, 18, 19, 21, 23, 26, 27] -> [[2, 3, 8, 10, 11, 12, 14, 15, 17, 18, 19, 21, 26, 27]]
+   Psi_4(n)                           lane  2 mod 31 [3, 6, 8, 9, 11, 12, 13, 15, 17, 19, 21, 22, 23, 24, 26, 27, 29, 30] -> [[3, 6, 11, 12, 13, 15, 17, 21, 22, 23, 24, 26, 27, 29, 30]]
+   Psi_4(n)                           lane  2 mod 37 [2, 3, 5, 6, 7, 8, 9, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 26, 29, 31, 32, 34, 35] -> [[2, 5, 6, 8, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 29, 31, 32, 35]]
+   Psi_8(n)                           lane  2 mod 29 [2, 3, 8, 9, 10, 11, 12, 14, 15, 17, 18, 19, 21, 23, 26, 27] -> [[2, 3, 8, 10, 11, 12, 14, 15, 17, 18, 19, 21, 26, 27]]
+   Psi_8(n)                           lane  2 mod 31 [3, 6, 8, 9, 11, 12, 13, 15, 17, 19, 21, 22, 23, 24, 26, 27, 29, 30] -> [[3, 6, 11, 12, 13, 15, 17, 21, 22, 23, 24, 26, 27, 29, 30]]
+   Psi_8(n)                           lane  2 mod 37 [2, 3, 5, 6, 7, 8, 9, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 26, 29, 31, 32, 34, 35] -> [[2, 5, 6, 8, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 29, 31, 32, 35]]
+
+done

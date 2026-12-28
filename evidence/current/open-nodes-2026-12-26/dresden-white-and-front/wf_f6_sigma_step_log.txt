@@ -1,0 +1,13 @@
+tangent numbers to index 2947 and tau to 260 built: 13.9 s
+method check, exact rationals at w = 32, 68, 104: constant from sigma readings equals -B_w/(2w): [True, True, True]
+lift 1, w = 32 + 36 K, K = 0..36, reading ((B_w/w)/37) mod 37
+  sigma route   : [1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25, None, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, None, None, None, None, 17]
+  Bernoulli route: [1, 22, 6, 27, 11, 32, 16, 0, 21, 5, 26, 10, 31, 15, 36, 20, 4, 25, 9, 30, 14, 35, 19, 3, 24, 8, 29, 13, 34, 18, 2, 23, 7, 28, 12, 33, 17]
+  pivot S_B mod 37 (nonzero = unit): [36, 10, 31, 1, 6, 21, 36, 36, 19, 26, 9, 34, 26, 25, 17, 23, 2, 10, 0, 20, 21, 4, 16, 18, 30, 26, 26, 36, 33, 30, 17, 31, 0, 0, 0, 0, 36]
+  readable weights 32 of 37; the two routes equal at every readable K: True | step per lap between consecutive readable K (sigma route): {21} | winding from K = 0, 1 alone: -1 x 21^-1 = 7 (mod 37)
+lift 2, w = 284 + 1332 j, j = 0, 1, 2, reading ((B_w/w)/37^2) mod 37
+  sigma route   : [4, 25, 9] | Bernoulli route: [4, 25, 9] | pivot S_B mod 37: [36, 36, 10]
+  equal at every j: True | steps: {21} | winding from j = 0, 1 alone: -4 x 21^-1 = 28 (mod 37)
+WF-F6 gate (sigma route equals Bernoulli route where the pivot is a unit; step 21 at lifts 1 and 2; windings 7 and 28 from the first two weights): True
+weights whose pivot is not a unit mod 37 (not readable on lane 37 alone): [680, 1184, 1220, 1256, 1292]
+total 14.3 s

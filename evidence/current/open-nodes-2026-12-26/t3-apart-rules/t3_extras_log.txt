@@ -1,0 +1,36 @@
+1. THE OLD PRIMES 5..337 ON THE 4,000,000 WINDOW (same code as the 1.4M run; lanes both)
+   whole series, every term of the 4M window: family A: 140 of 140 laws hold;  family B: 70 of 70 laws hold;  family G: 102 of 102 laws hold
+   whole-series laws that fail somewhere (l, source, target, first failing n, K): none
+   cells whose verdict on the 4M window differs from the verdict on the 1.4M window: 0 of 104  
+   family A rule on the 4M window at the old primes: agrees at 35 of 35
+   family B rule on the 4M window at the old primes: agrees at 35 of 35
+   family G rule on the 4M window at the old primes: agrees at 34 of 34
+   terms per law: fewest 35, most 160000 (1.4M window: fewest 12)
+
+2. HOW MUCH EVIDENCE EACH PASS CARRIES (new primes; nvR = terms where the product part is nonzero at the source or the target, the terms at which a failure could have shown)
+   family A T1: predicted apart 15 (nvR_min >= 1: 15, >= 2: 15, >= 3: 15, >= 6: 15);  predicted together 6, of which a failure was seen in every law: 6, in at least one law: 6
+   family A T2: predicted apart 57 (nvR_min >= 1: 57, >= 2: 37, >= 3: 19, >= 6: 7);  predicted together 28, of which a failure was seen in every law: 28, in at least one law: 28
+   family A T3: predicted apart 100 (nvR_min >= 1: 6, >= 2: 0, >= 3: 0, >= 6: 0);  predicted together 57, of which a failure was seen in every law: 0, in at least one law: 57
+   family B T1: predicted apart 11 (nvR_min >= 1: 11, >= 2: 11, >= 3: 11, >= 6: 11);  predicted together 7, of which a failure was seen in every law: 7, in at least one law: 7
+   family B T2: predicted apart 49 (nvR_min >= 1: 49, >= 2: 49, >= 3: 27, >= 6: 11);  predicted together 21, of which a failure was seen in every law: 21, in at least one law: 21
+   family B T3: predicted apart 47 (nvR_min >= 1: 47, >= 2: 0, >= 3: 0, >= 6: 0);  predicted together 19, of which a failure was seen in every law: 19, in at least one law: 19
+   family G T1: predicted apart 11 (nvR_min >= 1: 11, >= 2: 11, >= 3: 11, >= 6: 11);  predicted together 9, of which a failure was seen in every law: 9, in at least one law: 9
+   family G T2: predicted apart 32 (nvR_min >= 1: 32, >= 2: 22, >= 3: 15, >= 6: 1);  predicted together 34, of which a failure was seen in every law: 34, in at least one law: 34
+   family G T3: predicted apart 23 (nvR_min >= 1: 23, >= 2: 0, >= 3: 0, >= 6: 0);  predicted together 22, of which a failure was seen in every law: 22, in at least one law: 22
+   largest prime with a cell: A: K_min >= 2 up to 1789, K_min >= 12 up to 593, any window up to 4211; B: K_min >= 2 up to 1553, K_min >= 12 up to 577, any window up to 2503; G: K_min >= 2 up to 1451, K_min >= 12 up to 577, any window up to 2113
+
+3. COMPARATORS ON THE NEW PRIMES (strict verdicts, tiers T1 + T2)
+   family A: 106 cells; the rule agrees at 106; best single quadratic character of 75 fundamental discriminants |d| <= 120 (together iff (d/l) = s): d=-8 s=+1 91, d=-20 s=-1 91, d=40 s=+1 72
+   family B: 88 cells; the rule agrees at 88; best single quadratic character of 75 fundamental discriminants |d| <= 120 (together iff (d/l) = s): d=-3 s=+1 73, d=-15 s=-1 73, d=5 s=+1 60
+   family G: 86 cells; the rule agrees at 86; best single quadratic character of 75 fundamental discriminants |d| <= 120 (together iff (d/l) = s): d=-4 s=+1 86, d=-7 s=-1 86, d=93 s=+1 52
+   family A, Claude's first reading (apart when l = 5 or 7 mod 8): agrees at 91 of 106; the corrected rule at 106 of 106
+   family A, T3 cells (one term, weak form): first reading would call together at 28 cells where the corrected rule says apart and the data show apart (no law fails)
+
+4. THE THREE RULES AS ONE STATEMENT: "together iff l splits in the CM field K and its prime ideal has a non-ambiguous class in the ring class group of conductor f" (conductors 5, 10, 7)
+   family A: discriminant -200 (reduced forms [(1, 0, 50), (2, 0, 25), (3, -2, 17), (3, 2, 17), (6, -4, 9), (6, 4, 9)]; ambiguous ones [(1, 0, 50), (2, 0, 25)]); class statement equals the fitted rule at 393 of 393 present primes below 6000
+   family B: discriminant -300 (reduced forms [(1, 0, 75), (3, 0, 25), (4, -2, 19), (4, 2, 19), (7, -6, 12), (7, 6, 12)]; ambiguous ones [(1, 0, 75), (3, 0, 25)]); class statement equals the fitted rule at 396 of 396 present primes below 6000
+   family G: discriminant -196 (reduced forms [(1, 0, 49), (2, 2, 25), (5, -2, 10), (5, 2, 10)]; ambiguous ones [(1, 0, 49), (2, 2, 25)]); class statement equals the fitted rule at 396 of 396 present primes below 6000
+   which conductors f fit every observed verdict? (old primes 5..337 from the 1.4M run, new primes tiers T1 + T2 from the 4M run; primes dividing f left out)
+   family A (D = -8 f^2), 141 observed primes: conductors f = 1..30 that agree at every prime: [5, 10, 15, 30]; others best: 
+   family B (D = -3 f^2), 123 observed primes: conductors f = 1..30 that agree at every prime: [10, 20]; others best: f=30: 110 of 123, f=18: 103 of 123
+   family G (D = -4 f^2), 120 observed primes: conductors f = 1..30 that agree at every prime: [7, 14, 21, 28]; others best: 

@@ -1,0 +1,26 @@
+node H-keys closing test, started 2026-12-26 20:37:39 UTC
+harness copy edited: /home/claude/agents/ramB/h/d1_paper18_part2.py  sha256 592233e801b6f6a75f5dd92c504a5de5b1caaf07f5d6432da2305e226ed1bd65
+unmodified file kept as /home/claude/agents/ramB/ramB2_prev/ramB2_orig_d1_paper18_part2.py  sha256 d7cf5cb2eaf66455697dd40363a19ae94980a407b783b3ff3b55c85ef359e084
+lines added to the file: 20; lines removed: 0
+contract file /home/claude/skyelabz210/theory-of-the-one/AGENTS.md  sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+contract controls (mandatory, before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"}
+setup: primary S6 = (2, 3, 5, 7, 11, 13), M = 30030, unbroken; extension lanes (declared, d = gcd(M, A) = 1) (17, 19); star pair 30031 and its other orientation 30029; first lift P_1 = 901830930 with 901830931, 901830929
+  sister 34: d = gcd(M, A) = 2, guards lane 2, carries the outside lane 17
+  sister 57: d = gcd(M, A) = 3, guards lane 3, carries the outside lane 19
+  sister 115: d = gcd(M, A) = 5, guards lane 5, carries the outside lane 23
+  sister 203: d = gcd(M, A) = 7, guards lane 7, carries the outside lane 29
+  sister 341: d = gcd(M, A) = 11, guards lane 11, carries the outside lane 31
+  sister 481: d = gcd(M, A) = 13, guards lane 13, carries the outside lane 37
+  coverage of the six lanes by the six sisters: [2, 3, 5, 7, 11, 13]
+  each written state is its own source (source = the ledger id of the test, event = the address); K derived at each read by State.boundary_X(), none stored or carried; declared dependent registers: the outside primes 17, 19 (extension trays), 23, 29, 31, 37 (carried by sisters 115, 203, 341, 481); the lifted trays (P_t, P_t + 1, P_t - 1) each run on their own modulus
+namespaces built 4602 ms
+registered 349 tests (349 distinct keys) in 19006 ms
+keys of the earlier run with integers past the first lift: 152; their integers 266666
+lookup in the registry without the two added tests: 150 of 152 (missing 2)
+   missing before the edit: R18-0299 [f_22] as the web copy prints it | 50521 f_22(q) = 1103272 f^2(q^2) f^20(-q) + -821888 f^26(q^2) f^-4(-q), with f_2
+   missing before the edit: R18-0299 [f_22] with 1109416 and -944768, R18-0298 (147), R18-0282 (13 | 50521 f_22(q) = 1109416 f^20(-q) f^2(q^2) - 944768 f^26(q^2)/f^4(-q)   [the pair
+lookup in the registry of the edited copy: 152 of 152 (missing 0)
+   added test R18-0299 [f_22] as the web copy prints it: integers past the first lift 1972; earlier run 1972; equal True; judge: non-zero coefficients of left - right: 1998 (earlier run holds = False, judge_mismatch 1998)
+   added test R18-0299 [f_22] with 1109416 and -944768, R18-0298 (147), R1: integers past the first lift 1972; earlier run 1972; equal True; judge: non-zero coefficients of left - right: 0 (earlier run holds = True, judge_mismatch 0)
+H-keys closing test: 152 of 152 keys found; counts of the two added tests equal the earlier run: True  =>  PASS
+total 24353 ms; finished 2026-12-26 20:38:04 UTC

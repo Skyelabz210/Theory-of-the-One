@@ -1,0 +1,50 @@
+casebookT SOURCES (written by a cell on 2026-12-26)
+
+A. Read-only input files (every one opened for reading only; none modified)
+  casebook (section 9 rows T-1 to T-13)
+    path /home/claude/agents/_shared/cram_discovery_casebook.md
+    bytes 97127  sha256 52695f836ed8a1a9fb8061ca904c418b2467f27b72422069be50aab58311feb8
+  working rules
+    path /home/claude/agents/_shared/AGENT_RULES.md
+    bytes 10420  sha256 2346161a48e370498b98ea0f45df3aa2343f9cc515a4803d5049c328cf6d2766
+  upload: square_relation_multipliers_by_lane_and_prime.csv (854 rows)
+    path /home/claude/agents/_shared/uploads_named/square_relation_multipliers_by_lane_and_prime.csv
+    bytes 21667  sha256 4dadebcd538eb4ef24eaed61528ba0ded052a65d083082ccc0e33132cf799948
+  upload: square_relation_two_multipliers_together.csv (48 rows)
+    path /home/claude/agents/_shared/uploads_named/square_relation_two_multipliers_together.csv
+    bytes 1299  sha256 ac6c4388f98dc6acd4f0eff5d9f99e9522e36b1dd6c169ad3f26cc942ed5cd1a
+  upload: prime_lane_dimension_staircase_5_to_109.csv
+    path /home/claude/agents/_shared/uploads_named/prime_lane_dimension_staircase_5_to_109.csv
+    bytes 1066  sha256 e71390109bd90fa59c4a741bccc5ef295a0b1b79e16f03dee8b94c92bcf8b88a
+  upload: towers_above_the_locks_lanes_13_17_19_23.csv (14 rows)
+    path /home/claude/agents/_shared/uploads_named/towers_above_the_locks_lanes_13_17_19_23.csv
+    bytes 800  sha256 bd6e57cadac62c580dab8399d71c6aa757c81c12d43d5cb5826fa3a0553ff278
+  bundle scalar reference p_mod.c (extracted copy of the uploaded handoff bundle, folder created 2026-12-25 18:23 by an earlier session, read only)
+    path /home/claude/bundle_x/cram_prime_lane_handoff/src/p_mod.c
+    bytes 1609  sha256 d4aca7f43fcd6f6eaf526006aaa35a11f5e33b1221df029391e976f47eb0acdc
+  repo: docs/reviews/order34-reduced-prefix.md
+    path /home/claude/skyelabz210/theory-of-the-one/docs/reviews/order34-reduced-prefix.md
+    bytes 6704  sha256 b40f4b4106f10192deef739220be41bc09334f5442b9cb917e3b8002c0a977a7
+  repo: docs/reviews/2026-11-20-order-34-to-10.md
+    path /home/claude/skyelabz210/theory-of-the-one/docs/reviews/2026-11-20-order-34-to-10.md
+    bytes 32209  sha256 16b18749cc9457118d7702cf2a884dd7a50b64e926b558fcb05cb7a95f962b31
+  repo: evidence/current/cram-research-cycle/dirichlet-22/PROOF.md
+    path /home/claude/skyelabz210/theory-of-the-one/evidence/current/cram-research-cycle/dirichlet-22/PROOF.md
+    bytes 10725  sha256 4e73e0df667e430715ea340d3f0c004bcfa64f145f6b8d8e3fd33bc15ed83917
+
+B. His chats read by conversation search and read_conversation (read only; the searches were made from inside this session, no outside service saw any of his text)
+  S1  chat f484a839 (title: CRAM residue space skill). His message of 24 Dec about 22:03: "... when all 17 of the mock data are applied, it jumps to the continuum with a remainder of 5, and this is an exact traversal ..." (a message later he says it needs no additional machinery).
+  S2  chat df230727 (title: Contract-based mock theta work). His message of 23 Dec about 13:20, cut off: "... they give you a continuum that is exact with a small remainder which is five and that"
+  S3  same chat as S2: Claude asked "Which five did you mean?" with three readings (r1 the five summands the prototype uses for f; r2 the five coefficients in his continuum paper; r3 the remainder itself, near 5 x 10^-8). His reply was "You get how you  my shit," (a word missing; the assistant declined to guess). No later message answers it.
+  U53 chat f484a839: Claude's message that ends with the lists "Friction, named" and "Next tests, in order"; item 2 of the second list: "The +1 class: test whether it splits by a second class of the address (K = A on a sister lane) into pieces that each obey one multiplier." Item 1 is the multiplier on lanes 7 to 23 (T-5); item 3 is lane 17, q = 11, rerun at 30,000,000 entries (T-8). The label "Update 53" is in no provided file except the casebook's T-7 row; the text behind it is in this chat.
+  T9S T-9 sample: the pivot passages for casebook cases B-04, B-05 and B-14 in chat f484a839, read with read_conversation.
+
+C. Literature (title, authors, year, link; each page opened in this session)
+  Shimura, G. (1973). On modular forms of half integral weight. Annals of Mathematics, Second Series. doi:10.2307/1970831. Record page: https://portal.mardi4nfdi.de/wiki/Publication:2562105
+  Atkin, A. O. L. and Lehner, J. (1970). Hecke operators on Gamma_0(m). Mathematische Annalen 185, 134-160. https://link.springer.com/doi/10.1007/BF01359701
+  Belabas, K. and Cohen, H. (2018). Modular Forms in Pari/GP. arXiv:1810.00547. https://arxiv.org/abs/1810.00547
+  LMFDB labels of the level-6 forms were not looked up; the forms are identified by weight, PARI mfeigenbasis position and (a_2, a_3) in REPORT.md.
+
+D. Software used by the cells
+  Python kernel of this session; numpy, scipy, fractions (standard library); a C99 generator (pgen.c in this folder) compiled with the system compiler.
+  PARI/GP 2.15.4 through cypari, in the environment casebookt-pari.0d15a4519f9a made with env_create for T-5 and T-8.3 (numpy 2.5.3 printed by the environment probe).

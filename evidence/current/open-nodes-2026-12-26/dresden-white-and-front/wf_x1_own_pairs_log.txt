@@ -1,0 +1,89 @@
+A. the lock tower's own pairs: shell_s = 36 x 37^(s-1), anchor_s = shell_s + 1, lift s = 1..7 (pair 2 is the star tower's pair (1332, 1333) of WF-T1)
+   pair 1: shell 36 = 2^2 x 3^2 | anchor 37 = 37 | v37(shell) = 0, so the lock depth carried by the shell with lane 37 is 1 | anchor mod 37 = 0 | gcd(30030, anchor) = 1
+   pair 2: shell 1,332 = 2^2 x 3^2 x 37 | anchor 1,333 = 31 x 43 | v37(shell) = 1, so the lock depth carried by the shell with lane 37 is 2 | anchor mod 37 = 1 | gcd(30030, anchor) = 1
+   pair 3: shell 49,284 = 2^2 x 3^2 x 37^2 | anchor 49,285 = 5 x 9857 | v37(shell) = 2, so the lock depth carried by the shell with lane 37 is 3 | anchor mod 37 = 1 | gcd(30030, anchor) = 5
+   pair 4: shell 1,823,508 = 2^2 x 3^2 x 37^3 | anchor 1,823,509 = 23 x 79283 | v37(shell) = 3, so the lock depth carried by the shell with lane 37 is 4 | anchor mod 37 = 1 | gcd(30030, anchor) = 1
+   pair 5: shell 67,469,796 = 2^2 x 3^2 x 37^4 | anchor 67,469,797 = 1093 x 61729 | v37(shell) = 4, so the lock depth carried by the shell with lane 37 is 5 | anchor mod 37 = 1 | gcd(30030, anchor) = 1
+   pair 6: shell 2,496,382,452 = 2^2 x 3^2 x 37^5 | anchor 2,496,382,453 = 59 x 6133 x 6899 | v37(shell) = 5, so the lock depth carried by the shell with lane 37 is 6 | anchor mod 37 = 1 | gcd(30030, anchor) = 1
+   pair 7: shell 92,366,150,724 = 2^2 x 3^2 x 37^6 | anchor 92,366,150,725 = 5^2 x 181 x 20412409 | v37(shell) = 6, so the lock depth carried by the shell with lane 37 is 7 | anchor mod 37 = 1 | gcd(30030, anchor) = 5
+   lock depth carried (v37(shell) + 1), pairs 1..7: [1, 2, 3, 4, 5, 6, 7] (the lock lift s needs depth s)
+B. setup: primary S6 = (2,3,5,7,11,13), M = 30030, unbroken; extension lanes (17, 19); sisters (every sister tray takes an arbitrary modulus) and d = gcd(M, a), the lanes each guards:
+      sister               34: d = 2, guards [2]
+      sister               57: d = 3, guards [3]
+      sister              115: d = 5, guards [5]
+      sister              203: d = 7, guards [7]
+      sister              341: d = 11, guards [11]
+      sister              481: d = 13, guards [13]
+      sister               36: d = 6, guards [2, 3]
+      sister            1,332: d = 6, guards [2, 3]
+      sister           49,284: d = 6, guards [2, 3]
+      sister        1,823,508: d = 6, guards [2, 3]
+      sister       67,469,796: d = 6, guards [2, 3]
+      sister    2,496,382,452: d = 6, guards [2, 3]
+      sister   92,366,150,724: d = 6, guards [2, 3]
+      sister               37: d = 1, guards []
+      sister            1,333: d = 1, guards []
+      sister           49,285: d = 5, guards [5]
+      sister        1,823,509: d = 1, guards []
+      sister       67,469,797: d = 1, guards []
+      sister    2,496,382,453: d = 1, guards []
+      sister   92,366,150,725: d = 5, guards [5]
+   starting offset: none carried; each lock weight w_t = 32 + 36 K_t is written as its own source (State.ingest, source "lock weight w_t", event t)
+   declared dependent register: the winding floor(w / shell_s) of each lock weight over the own shell, read at own pair s by one subtraction of two transductions (tray shell_s and tray anchor_s), each through one covering sister (the covering sister of each target is printed); no pair is read through two sisters
+   covering sister of each target: 36 <- 36; 37 <- 481; 1,332 <- 1,332; 1,333 <- 1,333; 49,284 <- 49,284; 49,285 <- 49,285; 1,823,508 <- 1,823,508; 1,823,509 <- 1,823,509; 67,469,796 <- 67,469,796; 67,469,797 <- 67,469,797; 2,496,382,452 <- 2,496,382,452; 2,496,382,453 <- 2,496,382,453; 92,366,150,724 <- 92,366,150,724; 92,366,150,725 <- 92,366,150,725
+   controls (run before any data): {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "18966/18966", "oracle (transduction, boundary read)": "agree"}
+   lock weights: ['284', '37,580', '1,072,544', '55,777,784', '325,656,968', '42,764,158,652', '2,444,284,077,476'] | lock digits (base 37, lift 1 upward): [7, 28, 21, 30, 4, 17, 26]
+C. K-read at own pair s of the lock weight w_t (t >= s: the weights that carry digit s): read r = (transduce(shell_s) - transduce(anchor_s)) mod anchor_s, against the number-line oracle floor(w_t / shell_s) mod anchor_s (verification only)
+   oracle: the K-read equals floor(w / shell) mod anchor at 28 of 28 reads
+   pair s | weight w_t | floor(w/shell) | wraps (floor // anchor) | K-read | K-read mod 37 | lock digit s | equal | floor mod 37 | K-read in base 37 (lowest first) | lock digits s..t
+      s=1 t=1 w=             284 | floor              7 | wraps   0 | read              7 | mod 37:  7 | digit  7 | equal | floor mod 37:  7 | base 37: [7] | digits [7]
+      s=1 t=2 w=          37,580 | floor          1,043 | wraps  28 | read              7 | mod 37:  7 | digit  7 | equal | floor mod 37:  7 | base 37: [7] | digits [7, 28]
+      s=1 t=3 w=       1,072,544 | floor         29,792 | wraps 805 | read              7 | mod 37:  7 | digit  7 | equal | floor mod 37:  7 | base 37: [7] | digits [7, 28, 21]
+      s=1 t=4 w=      55,777,784 | floor      1,549,382 | wraps 41875 | read              7 | mod 37:  7 | digit  7 | equal | floor mod 37:  7 | base 37: [7] | digits [7, 28, 21, 30]
+      s=1 t=5 w=     325,656,968 | floor      9,046,026 | wraps 244487 | read              7 | mod 37:  7 | digit  7 | equal | floor mod 37:  7 | base 37: [7] | digits [7, 28, 21, 30, 4]
+      s=1 t=6 w=  42,764,158,652 | floor  1,187,893,295 | wraps 32105224 | read              7 | mod 37:  7 | digit  7 | equal | floor mod 37:  7 | base 37: [7] | digits [7, 28, 21, 30, 4, 17]
+      s=1 t=7 w=2,444,284,077,476 | floor 67,896,779,929 | wraps 1835048106 | read              7 | mod 37:  7 | digit  7 | equal | floor mod 37:  7 | base 37: [7] | digits [7, 28, 21, 30, 4, 17, 26]
+      s=2 t=2 w=          37,580 | floor             28 | wraps   0 | read             28 | mod 37: 28 | digit 28 | equal | floor mod 37: 28 | base 37: [28] | digits [28]
+      s=2 t=3 w=       1,072,544 | floor            805 | wraps   0 | read            805 | mod 37: 28 | digit 28 | equal | floor mod 37: 28 | base 37: [28, 21] | digits [28, 21]
+      s=2 t=4 w=      55,777,784 | floor         41,875 | wraps  31 | read            552 | mod 37: 34 | digit 28 | NOT equal | floor mod 37: 28 | base 37: [34, 14] | digits [28, 21, 30]
+      s=2 t=5 w=     325,656,968 | floor        244,487 | wraps 183 | read            548 | mod 37: 30 | digit 28 | NOT equal | floor mod 37: 28 | base 37: [30, 14] | digits [28, 21, 30, 4]
+      s=2 t=6 w=  42,764,158,652 | floor     32,105,224 | wraps 24084 | read          1,252 | mod 37: 31 | digit 28 | NOT equal | floor mod 37: 28 | base 37: [31, 33] | digits [28, 21, 30, 4, 17]
+      s=2 t=7 w=2,444,284,077,476 | floor  1,835,048,106 | wraps 1376630 | read            316 | mod 37: 20 | digit 28 | NOT equal | floor mod 37: 28 | base 37: [20, 8] | digits [28, 21, 30, 4, 17, 26]
+      s=3 t=3 w=       1,072,544 | floor             21 | wraps   0 | read             21 | mod 37: 21 | digit 21 | equal | floor mod 37: 21 | base 37: [21] | digits [21]
+      s=3 t=4 w=      55,777,784 | floor          1,131 | wraps   0 | read          1,131 | mod 37: 21 | digit 21 | equal | floor mod 37: 21 | base 37: [21, 30] | digits [21, 30]
+      s=3 t=5 w=     325,656,968 | floor          6,607 | wraps   0 | read          6,607 | mod 37: 21 | digit 21 | equal | floor mod 37: 21 | base 37: [21, 30, 4] | digits [21, 30, 4]
+      s=3 t=6 w=  42,764,158,652 | floor        867,708 | wraps  17 | read         29,863 | mod 37:  4 | digit 21 | NOT equal | floor mod 37: 21 | base 37: [4, 30, 21] | digits [21, 30, 4, 17]
+      s=3 t=7 w=2,444,284,077,476 | floor     49,595,894 | wraps 1006 | read         15,184 | mod 37: 14 | digit 21 | NOT equal | floor mod 37: 21 | base 37: [14, 3, 11] | digits [21, 30, 4, 17, 26]
+      s=4 t=4 w=      55,777,784 | floor             30 | wraps   0 | read             30 | mod 37: 30 | digit 30 | equal | floor mod 37: 30 | base 37: [30] | digits [30]
+      s=4 t=5 w=     325,656,968 | floor            178 | wraps   0 | read            178 | mod 37: 30 | digit 30 | equal | floor mod 37: 30 | base 37: [30, 4] | digits [30, 4]
+      s=4 t=6 w=  42,764,158,652 | floor         23,451 | wraps   0 | read         23,451 | mod 37: 30 | digit 30 | equal | floor mod 37: 30 | base 37: [30, 4, 17] | digits [30, 4, 17]
+      s=4 t=7 w=2,444,284,077,476 | floor      1,340,429 | wraps   0 | read      1,340,429 | mod 37: 30 | digit 30 | equal | floor mod 37: 30 | base 37: [30, 4, 17, 26] | digits [30, 4, 17, 26]
+      s=5 t=5 w=     325,656,968 | floor              4 | wraps   0 | read              4 | mod 37:  4 | digit  4 | equal | floor mod 37:  4 | base 37: [4] | digits [4]
+      s=5 t=6 w=  42,764,158,652 | floor            633 | wraps   0 | read            633 | mod 37:  4 | digit  4 | equal | floor mod 37:  4 | base 37: [4, 17] | digits [4, 17]
+      s=5 t=7 w=2,444,284,077,476 | floor         36,227 | wraps   0 | read         36,227 | mod 37:  4 | digit  4 | equal | floor mod 37:  4 | base 37: [4, 17, 26] | digits [4, 17, 26]
+      s=6 t=6 w=  42,764,158,652 | floor             17 | wraps   0 | read             17 | mod 37: 17 | digit 17 | equal | floor mod 37: 17 | base 37: [17] | digits [17]
+      s=6 t=7 w=2,444,284,077,476 | floor            979 | wraps   0 | read            979 | mod 37: 17 | digit 17 | equal | floor mod 37: 17 | base 37: [17, 26] | digits [17, 26]
+      s=7 t=7 w=2,444,284,077,476 | floor             26 | wraps   0 | read             26 | mod 37: 26 | digit 26 | equal | floor mod 37: 26 | base 37: [26] | digits [26]
+   floor(w_t / shell_s) mod 37 equals the lock digit s at 28 of 28 reads (arithmetic identity: floor(w / (36 x 37^(s-1))) = floor(K / 37^(s-1)))
+   pair 1: K-read mod 37 equals the lock digit 1 at 7 of 7 weights that carry it; the quotient is below the anchor (read exact, no wrap) at 1 of 7
+   pair 2: K-read mod 37 equals the lock digit 2 at 2 of 6 weights that carry it; the quotient is below the anchor (read exact, no wrap) at 2 of 6
+   pair 3: K-read mod 37 equals the lock digit 3 at 3 of 5 weights that carry it; the quotient is below the anchor (read exact, no wrap) at 3 of 5
+   pair 4: K-read mod 37 equals the lock digit 4 at 4 of 4 weights that carry it; the quotient is below the anchor (read exact, no wrap) at 4 of 4
+   pair 5: K-read mod 37 equals the lock digit 5 at 3 of 3 weights that carry it; the quotient is below the anchor (read exact, no wrap) at 3 of 3
+   pair 6: K-read mod 37 equals the lock digit 6 at 2 of 2 weights that carry it; the quotient is below the anchor (read exact, no wrap) at 2 of 2
+   pair 7: K-read mod 37 equals the lock digit 7 at 1 of 1 weights that carry it; the quotient is below the anchor (read exact, no wrap) at 1 of 1
+   the first weight that carries digit s, read at pair s (t = s): reads [7, 28, 21, 30, 4, 17, 26] against the lock digits [7, 28, 21, 30, 4, 17, 26] -> True (7 of 7)
+   where the quotient is below the anchor the K-read is the whole quotient and its base-37 digits are the lock digits s..t: 16 of 16 exact reads
+   largest t read exactly (quotient below the anchor) at each pair s = 1..7: [1, 3, 5, 7, 7, 7, 7] | pair 1 is read mod 37 itself (anchor 37), so every weight reads digit 1 through the wrap
+D. the pair (1332, 1333) = own pair 2 = the first pair where WF-T1 stopped (tray 1333 = 31 x 43 never reads 0): what the pair read returns, for every lock weight
+      w_1 =              284: w mod 1332 =   284, w mod 1333 =   284 -> K-read     0 | floor(w/1332) =              0 | wraps         0 | read mod 37 =  0 (lock digit 2 = 28)
+      w_2 =           37,580: w mod 1332 =   284, w mod 1333 =   256 -> K-read    28 | floor(w/1332) =             28 | wraps         0 | read mod 37 = 28 (lock digit 2 = 28)
+      w_3 =        1,072,544: w mod 1332 =   284, w mod 1333 =   812 -> K-read   805 | floor(w/1332) =            805 | wraps         0 | read mod 37 = 28 (lock digit 2 = 28)
+      w_4 =       55,777,784: w mod 1332 =   284, w mod 1333 =  1065 -> K-read   552 | floor(w/1332) =         41,875 | wraps        31 | read mod 37 = 34 (lock digit 2 = 28)
+      w_5 =      325,656,968: w mod 1332 =   284, w mod 1333 =  1069 -> K-read   548 | floor(w/1332) =        244,487 | wraps       183 | read mod 37 = 30 (lock digit 2 = 28)
+      w_6 =   42,764,158,652: w mod 1332 =   284, w mod 1333 =   365 -> K-read  1252 | floor(w/1332) =     32,105,224 | wraps    24,084 | read mod 37 = 31 (lock digit 2 = 28)
+      w_7 = 2,444,284,077,476: w mod 1332 =   284, w mod 1333 =  1301 -> K-read   316 | floor(w/1332) =  1,835,048,106 | wraps 1,376,630 | read mod 37 = 20 (lock digit 2 = 28)
+   anchor 1333 is below 37^2 = 1369: the pair holds the quotient exactly only while it has at most two base-37 digits (w_2 and w_3); from w_4 on the read is the quotient minus 1333 times the wrap count
+WF-X1 as written before the run: pair s reads digit s mod 37 at every weight that carries it (28 reads): False | reads that do not: 6 of 28 at (s, t) = [(2, 4), (2, 5), (2, 6), (2, 7), (3, 6), (3, 7)]
+   verdict: FAIL | every miss is a read whose quotient reached the anchor (wrap): True
+total 1.2 s

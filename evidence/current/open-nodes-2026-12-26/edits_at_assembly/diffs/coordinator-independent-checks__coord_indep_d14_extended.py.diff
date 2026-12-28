@@ -1,0 +1,14 @@
+--- a/coordinator-independent-checks/coord_indep_d14_extended.py
++++ b/coordinator-independent-checks/coord_indep_d14_extended.py
+@@ -96,8 +96,9 @@
+     pred_last = -((-16) ** n)
+     print(f"   last coefficient {last}; -(-16)^{n} = {pred_last}; equal: {last == pred_last}")
+     if n > 1:
+-        pred_second = (-1) ** n * 2 ** (s - 13) * (5 ** (s - 1) + 4 * s - 5) if s >= 13 else None
+-        print(f"   second-last coefficient {second}; ramB's fitted formula (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) = {pred_second}; equal: {second == pred_second}")
++        pred_second = (-1) ** n * Fr(2) ** (s - 13) * (5 ** (s - 1) + 4 * s - 5)      # exact rational: 2^(s-13) is 1/16 at s = 9 (the first version skipped s < 13 and printed None, so s = 9 showed "equal: False" although the formula gives 24416)
++        shown = pred_second.numerator if pred_second.denominator == 1 else pred_second
++        print(f"   second-last coefficient {second}; ramB's fitted formula (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) = {shown}; equal: {second == pred_second}")
+     print(f"   beta = {r['beta']}; |last cusp coefficient| / left (raw k_last) = {abs(Fr(2 * r['coefs'][-1], 2 * r['left'])) if False else abs(r['ks'][-1])}; equal in size to beta: {abs(r['ks'][-1]) == r['beta']}; sign of k_last = {'+' if r['ks'][-1] > 0 else '-'}")
+     sys.stdout.flush()
+     if s in printed:

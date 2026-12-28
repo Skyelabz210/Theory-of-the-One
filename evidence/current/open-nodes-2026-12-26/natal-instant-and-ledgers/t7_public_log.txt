@@ -1,0 +1,105 @@
+T7 (natalInstant): the bare integers at each of the 60 candidate seconds of the stated minute, through the mock theta functions
+
+SETUP
+  contract: Theory-of-the-One AGENTS.md executed as written; the contract instance is n9's: primary S6, M = 30,030, intact; extension (17, 19)
+  sisters (as n9) and the lanes they guard: 34: d = 2, lanes [2], 57: d = 3, lanes [3], 115: d = 5, lanes [5], 203: d = 7, lanes [7], 341: d = 11, lanes [11], 481: d = 13, lanes [13]
+  starting offset and source: each integer is ingested with source tag 'chart' and starting offset 0 (n9's call); dependent register 487 for the clock integers
+  K reads and transductions that run: lanes read on admission; K (winding) is read by the ingest's own admission; the order-10 and order-34 phases are read by the fifth operator through sisters 10 and 34 (transduction)
+  controls, run first: {"distinct primary tuples": 30030, "T05 incompatible pair refused": true, "T08b single-tray step refused": true, "O8 foreign splice refused": true, "T03f off-by-one caught": "8486/8486", "oracle (transduction, boundary read)": "agree"} -> all pass: True  [1046 ms]
+  table of exact series results built in the field of each root (orders 1, 2, 3, 5, 7, 10, 17, 34): 54 entries, 5 s
+  third-order codes at the order-1 root CCSP, at the order-3 root CCSC; fifth-order codes at the order-1 root CGGSSCGGSS, at the order-5 root CGGSSCGGSS; seventh-order at the order-1 root SSS, at the order-7 root SSS
+  (C settles: the sum is an exact element of the field of the root; T stops; P turns; G grows; S breaks: a denominator is 0)
+
+PART A  n9's model (every clock on UTC, one second as the unit). Each cell is the three digits [lane 2][lane 3][lane 5] read on that integer at that second.
+  c1 = sidereal angle, c2 = obliquity, c3 to c7 = the arguments D, l', l, F, Omega (n9's order)
+   s |    a    b   c1   c2   c3   c4   c5   c6   c7
+   0 |  000  000  000  000  000  000  000  000  000
+   1 |  111  111  000  010  010  000  010  020  020
+   2 |  022  022  000  020  020  000  020  010  010
+   3 |  103  103  000  000  000  000  000  000  000
+   4 |  014  014  000  010  010  000  010  020  020
+   5 |  120  120  000  020  020  000  020  010  010
+   6 |  001  001  000  000  000  000  000  000  000
+   7 |  112  112  000  010  010  000  010  020  020
+   8 |  023  023  000  020  020  000  020  010  010
+   9 |  104  104  000  000  000  000  000  000  000
+  10 |  010  010  000  010  010  000  010  020  020
+  11 |  121  121  000  020  020  000  020  010  010
+  12 |  002  002  000  000  000  000  000  000  000
+  13 |  113  113  000  010  010  000  010  020  020
+  14 |  024  024  000  020  020  000  020  010  010
+  15 |  100  100  000  000  000  000  000  000  000
+  16 |  011  011  000  010  010  000  010  020  020
+  17 |  122  122  000  020  020  000  020  010  010
+  18 |  003  003  000  000  000  000  000  000  000
+  19 |  114  114  000  010  010  000  010  020  020
+  20 |  020  020  000  020  020  000  020  010  010
+  21 |  101  101  000  000  000  000  000  000  000
+  22 |  012  012  000  010  010  000  010  020  020
+  23 |  123  123  000  020  020  000  020  010  010
+  24 |  004  004  000  000  000  000  000  000  000
+  25 |  110  110  000  010  010  000  010  020  020
+  26 |  021  021  000  020  020  000  020  010  010
+  27 |  102  102  000  000  000  000  000  000  000
+  28 |  013  013  000  010  010  000  010  020  020
+  29 |  124  124  000  020  020  000  020  010  010
+  30 |  000  000  000  000  000  000  000  000  000
+  31 |  111  111  000  010  010  000  010  020  020
+  32 |  022  022  000  020  020  000  020  010  010
+  33 |  103  103  000  000  000  000  000  000  000
+  34 |  014  014  000  010  010  000  010  020  020
+  35 |  120  120  000  020  020  000  020  010  010
+  36 |  001  001  000  000  000  000  000  000  000
+  37 |  112  112  000  010  010  000  010  020  020
+  38 |  023  023  000  020  020  000  020  010  010
+  39 |  104  104  000  000  000  000  000  000  000
+  40 |  010  010  000  010  010  000  010  020  020
+  41 |  121  121  000  020  020  000  020  010  010
+  42 |  002  002  000  000  000  000  000  000  000
+  43 |  113  113  000  010  010  000  010  020  020
+  44 |  024  024  000  020  020  000  020  010  010
+  45 |  100  100  000  000  000  000  000  000  000
+  46 |  011  011  000  010  010  000  010  020  020
+  47 |  122  122  000  020  020  000  020  010  010
+  48 |  003  003  000  000  000  000  000  000  000
+  49 |  114  114  000  010  010  000  010  020  020
+  50 |  020  020  000  020  020  000  020  010  010
+  51 |  101  101  000  000  000  000  000  000  000
+  52 |  012  012  000  010  010  000  010  020  020
+  53 |  123  123  000  020  020  000  020  010  010
+  54 |  004  004  000  000  000  000  000  000  000
+  55 |  110  110  000  010  010  000  010  020  020
+  56 |  021  021  000  020  020  000  020  010  010
+  57 |  102  102  000  000  000  000  000  000  000
+  58 |  013  013  000  010  010  000  010  020  020
+  59 |  124  124  000  020  020  000  020  010  010
+
+PART A  VERDICT PER INTEGER (pass at a second = lane 3 and lane 5 both read nonzero; fail = still 0)
+  a           lane 3 nonzero at 40 of 60 seconds | lane 5 nonzero at 48 of 60 | lane 2 nonzero at 30 of 60 | both 3 and 5 nonzero at 32 of 60 -> PASS | seconds where both read 0: [0, 15, 30, 45]
+              seconds with lane 3 reading 0: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57]; with lane 5 reading 0: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+  b = a - c   lane 3 nonzero at 40 of 60 seconds | lane 5 nonzero at 48 of 60 | lane 2 nonzero at 30 of 60 | both 3 and 5 nonzero at 32 of 60 -> PASS | seconds where both read 0: [0, 15, 30, 45]
+              seconds with lane 3 reading 0: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57]; with lane 5 reading 0: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+  cubic 1     lane 3 nonzero at  0 of 60 seconds | lane 5 nonzero at  0 of 60 | lane 2 nonzero at  0 of 60 | both 3 and 5 nonzero at  0 of 60 -> FAIL
+  cubic 2     lane 3 nonzero at 40 of 60 seconds | lane 5 nonzero at  0 of 60 | lane 2 nonzero at  0 of 60 | both 3 and 5 nonzero at  0 of 60 -> FAIL
+  cubic 3     lane 3 nonzero at 40 of 60 seconds | lane 5 nonzero at  0 of 60 | lane 2 nonzero at  0 of 60 | both 3 and 5 nonzero at  0 of 60 -> FAIL
+  cubic 4     lane 3 nonzero at  0 of 60 seconds | lane 5 nonzero at  0 of 60 | lane 2 nonzero at  0 of 60 | both 3 and 5 nonzero at  0 of 60 -> FAIL
+  cubic 5     lane 3 nonzero at 40 of 60 seconds | lane 5 nonzero at  0 of 60 | lane 2 nonzero at  0 of 60 | both 3 and 5 nonzero at  0 of 60 -> FAIL
+  cubic 6     lane 3 nonzero at 40 of 60 seconds | lane 5 nonzero at  0 of 60 | lane 2 nonzero at  0 of 60 | both 3 and 5 nonzero at  0 of 60 -> FAIL
+  cubic 7     lane 3 nonzero at 40 of 60 seconds | lane 5 nonzero at  0 of 60 | lane 2 nonzero at  0 of 60 | both 3 and 5 nonzero at  0 of 60 -> FAIL
+  structural reading: at a whole minute X = 0 mod 60 and J2000.0 = 0 mod 60, and one Julian century in seconds C = 2^7 3^4 5^4 487 carries 2, 3 and 5, so mod 2, 3, 5:
+    a and b read s (the second); each cubic reads (its t^3 coefficient) x s^3. Predicted readings equal the observed ones in 1620 of 1620 (second, integer, lane) readings.
+    t^3 coefficients in the model's units of 1e-7 arcsecond, mod 2, mod 3, mod 5: cubic 1 000; cubic 2 010; cubic 3 010; cubic 4 000; cubic 5 010; cubic 6 020; cubic 7 020
+
+IS THE LANE 2, 3, 5 TABLE A PROPERTY OF THE WHOLE MINUTE? the same 60 x 9 x 3 readings at two other whole-minute instants (no birth value)
+  whole minute at 1999-03-14 08:27:00 UT: lanes 2, 3, 5 equal the table in 540 of 540 (second, integer) pairs
+  whole minute at 2031-07-09 19:03:00 UT: lanes 2, 3, 5 equal the table in 540 of 540 (second, integer) pairs
+
+MOCK THETA PATTERNS READ AT THE ROOT EACH READING SELECTS (third order from lane 3, fifth order from lane 5), over the 540 (second, integer) pairs of Part A
+  fifth order pattern CGGSSCGGSS: 540 of 540
+  third order pattern CCSC: 280 of 540
+  third order pattern CCSP: 260 of 540
+
+PART B  N6's model (UT1 and TT as ledger integers, one tick = 1/(86400 x 10^7) s), ten integers: integers with a second where lane 3 and lane 5 both read nonzero: 0 of 10 (the readings depend on the ledger values, so they are in hold/)
+
+T7 status, Part A: PASS for a, b = a - c; FAIL (reads 0 on lane 5 at all 60 seconds) for cubic 1, cubic 2, cubic 3, cubic 4, cubic 5, cubic 6, cubic 7
+  elapsed 6 s

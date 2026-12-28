@@ -1,0 +1,22 @@
+D8 PREDICTION ADDENDUM 6 -- agent latticeD8, written 2026-12-26 20:03:53 UTC
+Adds to D8_prediction.txt and Addenda 1-5 (sha256 prefixes 940584c6820af78c, 7a2815698d718f07, b70fcd6937cbe84a, 7c5d0ba8410deef3, e6871b85b30d639e); replaces nothing.  Written BEFORE nodes D8-N10a and D8-N10 were run.
+Known when written: N9 (log sha256 46ca2b0fd403d0f5): by its rule FAIL, 0 of 102 empirical upper tails below 1/2040 (smallest 0.0043 for (phi1, 13), 0.0047 for (phi1, 11), 0.0092 for (phi1, 7)).
+But for the 17 tests that reached in N7 the N9 lines read "sets >= stars: 100000 of 100000": every one of the 100000 prime-factor-matched jitter sets has an X2 (against the all-n counts) at or above the stars' X2, and the stars' X2 is 0.35 to 0.81 of the jitter mean (smallest ratio 0.3497 for (psi, 3), largest 0.8087 for (chi, 13)).
+So the stars differ from the matched jitter in the other direction (less far from the all-n proportions), which the N9 rule does not test.  The N9 reading line "fail = the N7 excess is accounted for" is therefore withdrawn as a complete statement; N10a and N10 test the difference in both directions.
+
+D8-N10a (two-sided test of the N9 statistic).
+  claim: the star indices up to 4,000,000 are distinguishable, in either direction, from random n = 1 mod 12 near each star whose prime factors are all 1 or 11 mod 12, by the Pearson statistic against the all-n counts.
+  test: as N9 (same buckets B_i*, stars 1..816, T = 4,000,001, s = 816) with a new seed: K = 100000 in 5 blocks of 20000 from numpy default_rng(seed 20261234), same draw order; per test count n_ge = #(sets with X2 >= stars) and n_le = #(sets with X2 <= stars), ties in both; two-sided empirical tail p2 = min(1, 2 (1 + min(n_ge, n_le)) / (K + 1)), decided by exact fraction against 1/4080 (= 0.05 / 204: two statistics on 102 tests each).
+  pass: some (X, p) with p2 < 1/4080.  fail: none.  status PENDING.
+
+D8-N10 (upper tail of the Pearson statistic against the split-class counts).
+  claim: the star indices up to 4,000,000 deviate from the residue proportions of the split class (all n = 1 mod 12 up to 4,000,000 whose prime factors are all 1 or 11 mod 12; T' = |split class|, counted in the run) by more than random split-class positions near each star do.
+  test: on the same draws as N10a: X2_split(o) = sum over residues a with N'_a > 0 of (T' o_a - s N'_a)^2 / (T' s N'_a), N'_a = counts of residue a over the split class; exact integer key as for the other nodes; empirical tail (1 + #(sets with X2_split >= stars)) / (K + 1), decided by exact fraction against 1/4080.
+  pass: some (X, p) below 1/4080.  fail: none.  status PENDING.
+  Also printed, no pass role: for every test the star counts O and the jitter mean counts E (exact mean of the integer counts over the 100000 sets, one decimal), the jitter mean of both statistics and the ratio stars / jitter mean.
+  Reading: N10a pass = the star set is not a typical draw from the matched law in the all-n statistic (direction = sign of stars minus jitter mean, recorded per test); N10 pass = star-specific excess over the split-class proportions beyond class and prime-factor restriction (evidence grade MEASURED for those (X, p), one data set); both fail = the stars are indistinguishable from the matched law at this resolution.  If N10a passes and N10 fails, the difference lies in a direction that X2_split does not see and the O versus E table decides what it is.
+
+D8-N8 (window 3 replication, redefined; Addendum 5's condition "N9 passes" is replaced): runs only if N10a or N10 passes.
+  claim: the (X, p, statistic) triples that reach in N10a or N10 (the set R10, |R10| = their number) reach again in stars 817..1155, positions 4,000,001..8,000,000.
+  test: as Addendum 5's N8 (gen17 to q^8,000,000 compared with the N = 4,000,000 file on the first 4,000,001 entries, 0 must differ; T = 4,000,000, s = 339; B_i* = split-class positions inside the midpoints of neighbouring stars and inside the window), K = 100000 in 5 blocks of 20000, seed 20261235; statistic A against the all-n counts of window 3 (two-sided p2), statistic B against the split-class counts of window 3 (upper tail), each triple of R10 checked with its own statistic.
+  pass: some triple of R10 with tail < 0.05 / |R10|.  fail: none.  Also reported, no pass role: the number of R10 triples with tail < 0.05 and, for A-type triples, the direction (stars below or above the jitter mean).  status PENDING.

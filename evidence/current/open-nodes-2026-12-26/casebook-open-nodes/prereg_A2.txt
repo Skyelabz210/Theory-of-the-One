@@ -1,0 +1,10 @@
+casebookT PREREGISTRATION ADDENDUM A2  (written 2026-12-26 after T-8.3, T-6.2 and T-6.3 ran and before the T-8.4 cell; sha256 in prereg_A2_sha256.txt)
+Parent files: prereg.txt (sha256 90e6926c8ad271ff5eaf3f6bced50e32d8c30b9c7eaf58065a31ed34bbd03595) and prereg_A1.txt (sha256 8430b71d0a9dcd3c00586602791ccb99c296ede86c0026282c9834950ca7a3fd).
+
+T-8.4 (a prediction that follows from the T-8.3 explanation; the explanation itself was found after the fact)
+Explanation (Claude's, HYPOTHESIS_ACTIVE): on lane l, class -1, T(q^2) has minimal polynomial (T - law_q)(T - beta_q) with law_q = (3/q) q^-2 (1+q) and beta_q = (3/q) q^-2 a_h2(q) mod l (h2 the level-6 newform of weight l+1 found in E-1). The two-multiplier product (T - law_q)(T - tow_q) is therefore 0 on every address exactly when tow_q = beta_q (or tow_q = law_q). T-8.3 lists the primes q <= 311 with tow_q = beta_q on lane 19: 37, 41, 101, 137, 271.
+Test: lane 19 table to N = 300,000,000 built by my generator (one process, nice 10). Rows as in T-8.0 and T-8.1: class -1 (law), q^2 not dividing A, n = 1..len(T2)-1; law_q, tow_q as in T-8.1 (tow_q = lambda_q, odd depth, from square_relation_multipliers_by_lane_and_prime.csv). Output per q: (addresses, two_step_not_zero, law_alone, tower_alone).
+Calibration first, with the same code: lane 17, q = 11, N = 30,000,000 must give (966, 0, 848, 920).
+Predictions: (P1) q = 37 and q = 41: two_step_not_zero = 0 with at least 40 addresses each. (P2) q = 43, 47, 53 (not coincidence primes): two_step_not_zero >= 1 with at least 15 addresses each. q with fewer addresses are printed as too few and not counted.
+Pass: P1 and P2 and the calibration. Fail: report which. Chance of 40 vanishing addresses without structure is below 19^-40.
+The other coincidence primes (101, 137, 271 on lane 19; 149, 191 on lane 17) need N above 10^10 for 15 addresses (q^4 * 15 / 0.47) and are BLOCKED on compute.

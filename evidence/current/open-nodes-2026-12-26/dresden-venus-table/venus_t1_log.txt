@@ -1,0 +1,110 @@
+VENUS TEST 1: second ephemeris | table side exact integers | sky side baseline (IEEE 754): JPL DE441 via Horizons vs PyEphem 4.2.1
+Horizons: ssd.jpl.nasa.gov/api/horizons.api, retrieved 2026-12-26 through the Firecrawl research tool; target {source: DE441}, centre GEOCENTRIC (500@399), TIME_TYPE TT, quantities 2 (airless apparent RA/DEC: light time, light deflection, stellar aberration, precession-nutation) and 20 (delta)
+grid: 226083 daily rows, JD(TT) 1947143.0 to 2173225.0; 8-point barycentric Lagrange interpolation between rows
+
+A. DAILY GRID: SMOOTHNESS (baseline). Leave-one-out: predict each daily row from its 8 neighbours (+-1..+-4 d) and compare; residuals in arcsec (RA times cos DEC, and DEC)
+   Venus, inferior side (delta < 1 AU)                                            rows  86356 | residual median 9.9e-06  max 2.3e-04 arcsec
+   Venus, superior side, Sun-Venus separation > 1.5 deg                           rows 136553 | residual median 8.6e-06  max 3.2e-04 arcsec
+   Venus, superior side, separation <= 1.5 deg (light-deflection region)          rows   3166 | residual median 4.6e-04  max 5.8e-01 arcsec
+   Sun, all rows                                                                  rows 226075 | residual median 8.5e-06  max 1.3e-04 arcsec
+   (the 0.5 arcsec alternating-sign residuals of Venus sit in rows within 1.3 deg of the Sun at superior conjunction, where Horizons' light deflection by the Sun changes quickly; they are a property of the Horizons table, not of the interpolation, and they touch only the superior conjunctions)
+   Hold-out at larger spacing, rows with separation > 1.5 deg (8-point interpolant from every h-th row, query halfway between two nodes), max error arcsec over 4000 random rows
+      spacing 2 d: Venus RA*cos 8.22e-03  Venus DEC 4.02e-03  Sun RA*cos 1.34e-03  Sun DEC 5.43e-04  separation 8.71e-03
+      spacing 4 d: Venus RA*cos 2.02e-01  Venus DEC 1.09e-01  Sun RA*cos 6.67e-02  Sun DEC 2.72e-02  separation 1.59e-01
+
+A2. DIRECT HORIZONS VALUES AT OFF-GRID INSTANTS against the interpolation of the daily grid (30 TT instants around six inferior conjunctions, TLIST query, retrieved 2026-12-26)
+   Venus: 30 instants | interpolated minus direct: RA*cos max 1.73e-05 arcsec, DEC max 4.56e-06 arcsec, delta max 6.22e-04 km
+   Sun: 30 instants | interpolated minus direct: RA*cos max 1.11e-05 arcsec, DEC max 2.40e-06 arcsec, delta max 4.82e-04 km
+   Sun-Venus separation, interpolated minus direct: max |.| 7.91e-06 arcsec over the 30 instants (separations 0.028 to 8.801 deg)
+
+B. CLOCKS (baseline). Horizons' own TDB-UT (VEC_DELTA_T) against PyEphem's ephem.delta_t, seconds
+   JD(UT) 1947143.0 (0618-12-27): Horizons 4497.012  PyEphem 4563.415  Horizons - PyEphem -66.403
+   JD(UT) 1969751.2 (0680-11-19): Horizons 3943.147  PyEphem 3987.775  Horizons - PyEphem -44.628
+   JD(UT) 1992359.4 (0742-10-13): Horizons 3415.450  PyEphem 3446.342  Horizons - PyEphem -30.892
+   JD(UT) 2014967.6 (0804-09-06): Horizons 2921.071  PyEphem 2924.427  Horizons - PyEphem -3.356
+   JD(UT) 2037575.8 (0866-07-31): Horizons 2467.157  PyEphem 2454.000  Horizons - PyEphem 13.157
+   JD(UT) 2060184.0 (0928-06-23): Horizons 2060.856  PyEphem 2020.596  Horizons - PyEphem 40.260
+   JD(UT) 2082792.2 (0990-05-17): Horizons 1709.317  PyEphem 1630.641  Horizons - PyEphem 78.676
+   JD(UT) 2105400.4 (1052-04-09): Horizons 1417.898  PyEphem 1319.090  Horizons - PyEphem 98.809
+   JD(UT) 2128008.6 (1114-03-04): Horizons 1180.465  PyEphem 1040.405  Horizons - PyEphem 140.061
+   JD(UT) 2150616.8 (1176-01-26): Horizons 986.343  PyEphem 823.758  Horizons - PyEphem 162.584
+   JD(UT) 2173225.0 (1237-12-19): Horizons 824.978  PyEphem 645.086  Horizons - PyEphem 179.892
+   over 1131 samples: Horizons - PyEphem min -66.403  max 180.616  mean 51.454 s
+   linear-interpolated PyEphem delta T against direct ephem.delta_t on 300 random dates: max |difference| 0.0005 s
+
+C. CONJUNCTIONS. DE441 grid: 775 minima of the Sun-Venus separation: inferior 387, superior 388. PyEphem (first run): inferior 387, superior 388
+   matched pairs (same kind, instants within 0.5 d on the TT clock): 775 of 775 DE441 and 775 PyEphem conjunctions
+   unmatched PyEphem: [] | unmatched DE441: []
+   inferior (387 expected)  n=387 | least separation DE441 - PyEphem, arcsec: mean +0.284  min -0.397  max +1.035  max|.| 1.035 | instant of least separation (TT clock), minutes: mean +0.043  max|.| 0.314 | instant of equal ecliptic longitude, minutes: mean +0.049  max|.| 0.327
+   superior                 n=388 | least separation DE441 - PyEphem, arcsec: mean -0.070  min -1.621  max +0.098  max|.| 1.621 | instant of least separation (TT clock), minutes: mean +0.062  max|.| 1.368 | instant of equal ecliptic longitude, minutes: mean +0.068  max|.| 0.414
+   all                      n=775 | least separation DE441 - PyEphem, arcsec: mean +0.106  min -1.621  max +1.035  max|.| 1.621 | instant of least separation (TT clock), minutes: mean +0.053  max|.| 1.368 | instant of equal ecliptic longitude, minutes: mean +0.058  max|.| 0.414
+   inferior conjunctions inside the pass bands: separation within 2 arcsec: 387 of 387 | instant of least separation within 2 min: 387 of 387 | instant of equal ecliptic longitude within 2 min: 387 of 387
+   why: predicted shift of the least-separation instant from the slope of (DE441 - PyEphem) separation at the minimum, minutes, against the observed shift: correlation 0.9989, max |observed - predicted| 0.060 min (inferior)
+   least separation DE441 over the inferior conjunctions runs 99.2 to 31560.8 arcsec (0.03 to 8.77 deg); the curvature of the separation curve at the minimum is s''=v^2/s_min, so an instant shift = -(slope of the separation difference)/s''
+   the eight inferior conjunctions with the largest instant shift (least separation): date, least separation deg, shift min, predicted min, slope arcsec/day, shift of the equal-ecliptic-longitude instant min
+      1206-08-24  s_min 8.729 deg  -0.31  -0.32  slope +0.215  lon-instant -0.270
+      0706-04-08  s_min 5.903 deg  +0.31  +0.31  slope -0.327  lon-instant +0.297
+      0637-07-07  s_min 5.769 deg  +0.30  +0.30  slope -0.323  lon-instant +0.327
+      1182-09-01  s_min 8.734 deg  -0.29  -0.30  slope +0.203  lon-instant -0.229
+      0739-11-01  s_min 3.575 deg  +0.29  +0.29  slope -0.538  lon-instant +0.295
+      0746-03-27  s_min 7.025 deg  +0.29  +0.29  slope -0.258  lon-instant +0.294
+      0687-01-31  s_min 8.311 deg  +0.27  +0.27  slope -0.207  lon-instant +0.291
+      0707-11-11  s_min 2.043 deg  +0.27  +0.27  slope -0.890  lon-instant +0.265
+   JD 1.94e+06 to 2.00e+06: n 90 | mean shift least separation +0.145 min | mean shift equal ecliptic longitude +0.1567 min | mean separation difference +0.256 arcsec
+   JD 2.00e+06 to 2.06e+06: n 103 | mean shift least separation +0.098 min | mean shift equal ecliptic longitude +0.1004 min | mean separation difference +0.296 arcsec
+   JD 2.06e+06 to 2.12e+06: n 103 | mean shift least separation -0.002 min | mean shift equal ecliptic longitude +0.0006 min | mean separation difference +0.312 arcsec
+   JD 2.12e+06 to 2.18e+06: n 91 | mean shift least separation -0.067 min | mean shift equal ecliptic longitude -0.0608 min | mean separation difference +0.265 arcsec
+   on UT with each model's own delta T (DE441 with Horizons' delta T minus PyEphem with its delta T), minutes, inferior: min -3.31  max +1.34  max|.| 3.31 ; the common-clock (TT) differences above are the ephemeris difference, this one adds the delta T tables' difference (Horizons - PyEphem -66 to 181 s over the scan)
+   local day of the conjunction (first run's definition, Chichen Itza): DE441 with PyEphem's delta T minus PyEphem: {0: 775} | DE441 with Horizons' delta T minus PyEphem: {-1: 2, 0: 773}
+
+D. NASA GSFC catalog of Venus transits (667-1153), the first run's cross-check, against DE441
+   0667-11-23 catalog 22:24, least separation 99.2 arcsec | DE441 least separation 99.2 arcsec (diff +0.0) | DE441 instant on TT clock minus catalog clock reading = 3311 s (a catalog on UT would imply delta T = this); Horizons delta T 4057 s, PyEphem delta T 4109 s
+   0789-05-24 catalog 15:24, least separation 307.6 arcsec | DE441 least separation 307.5 arcsec (diff -0.1) | DE441 instant on TT clock minus catalog clock reading = 2593 s (a catalog on UT would imply delta T = this); Horizons delta T 3040 s, PyEphem delta T 3050 s
+   0797-05-22 catalog 08:32, least separation 866.6 arcsec | DE441 least separation 866.7 arcsec (diff +0.1) | DE441 instant on TT clock minus catalog clock reading = 2540 s (a catalog on UT would imply delta T = this); Horizons delta T 2977 s, PyEphem delta T 2982 s
+   0910-11-23 catalog 21:28, least separation 207.9 arcsec | DE441 least separation 208.0 arcsec (diff +0.1) | DE441 instant on TT clock minus catalog clock reading = 1970 s (a catalog on UT would imply delta T = this); Horizons delta T 2171 s, PyEphem delta T 2131 s
+   1032-05-24 catalog 19:03, least separation 373.4 arcsec | DE441 least separation 373.3 arcsec (diff -0.1) | DE441 instant on TT clock minus catalog clock reading = 1504 s (a catalog on UT would imply delta T = this); Horizons delta T 1505 s, PyEphem delta T 1415 s
+   1040-05-22 catalog 12:23, least separation 791.8 arcsec | DE441 least separation 791.9 arcsec (diff +0.1) | DE441 instant on TT clock minus catalog clock reading = 1501 s (a catalog on UT would imply delta T = this); Horizons delta T 1469 s, PyEphem delta T 1376 s
+   1153-11-23 catalog 20:38, least separation 307.6 arcsec | DE441 least separation 307.7 arcsec (diff +0.1) | DE441 instant on TT clock minus catalog clock reading = 1092 s (a catalog on UT would imply delta T = this); Horizons delta T 1052 s, PyEphem delta T 901 s
+
+E. DE441 TOPOCENTRIC ALTITUDE (own implementation) against PyEphem at Chichen Itza (20.683 N, 88.569 W), 400 random UT instants, PyEphem's delta T; arcsec
+   Venus altitude, DE441-based minus PyEphem: mean -0.01  max|.| 1.22 arcsec
+   Sun altitude, DE441-based minus PyEphem: mean +0.01  max|.| 1.12 arcsec
+
+F. THE FOUR EVENT DAYS with DE441 (first run's rule: Sun's centre at least h degrees below the horizon at the moment Venus's centre crosses it; Chichen Itza; no refraction)
+   clock A: PyEphem delta T (first run's clock): 226073 local days solved for rise and set, 0 days with a horizon crossing outside the bracket
+   clock B: Horizons delta T: 226073 local days solved for rise and set, 0 days with a horizon crossing outside the bracket
+   event day, DE441 minus PyEphem, by kind and rule (counts of each difference in whole days)
+   clock A: PyEphem delta T (first run's clock)
+      rule 4.5 FMA: n 387, differences {0: 387}
+      rule 4.5 LMA: n 386, differences {0: 386}
+      rule 4.5 FEA: n 386, differences {0: 386}
+      rule 4.5 LEA: n 387, differences {0: 387}
+      rule 5.5 FMA: n 387, differences {0: 387}
+      rule 5.5 LMA: n 386, differences {0: 386}
+      rule 5.5 FEA: n 386, differences {0: 386}
+      rule 5.5 LEA: n 387, differences {0: 387}
+      rule 6.5 FMA: n 387, differences {0: 387}
+      rule 6.5 LMA: n 386, differences {0: 386}
+      rule 6.5 FEA: n 386, differences {0: 386}
+      rule 6.5 LEA: n 387, differences {0: 387}
+      largest |difference| over all events and rules: 0 day(s)
+      station middle offsets (5.5 rule): DE441 minus PyEphem over 16 (base, C, station) entries: {0: 16}
+   clock B: Horizons delta T
+      rule 4.5 FMA: n 387, differences {0: 387}
+      rule 4.5 LMA: n 386, differences {-1: 1, 0: 385}
+      rule 4.5 FEA: n 386, differences {0: 386}
+      rule 4.5 LEA: n 387, differences {0: 387}
+      rule 5.5 FMA: n 387, differences {0: 387}
+      rule 5.5 LMA: n 386, differences {0: 386}
+      rule 5.5 FEA: n 386, differences {-1: 1, 0: 385}
+      rule 5.5 LEA: n 387, differences {0: 387}
+      rule 6.5 FMA: n 387, differences {0: 387}
+      rule 6.5 LMA: n 386, differences {0: 386}
+      rule 6.5 FEA: n 386, differences {-1: 1, 0: 385}
+      rule 6.5 LEA: n 387, differences {0: 387}
+      largest |difference| over all events and rules: 1 day(s)
+      station middle offsets (5.5 rule): DE441 minus PyEphem over 16 (base, C, station) entries: {0: 16}
+   PASS CONDITION (every event day within 1 day): PASS
+
+files: venus_t1_conjunctions_two_ephemerides.csv (775 rows), venus_t1_events_two_ephemerides.csv (9276 rows)
+seconds 53.8

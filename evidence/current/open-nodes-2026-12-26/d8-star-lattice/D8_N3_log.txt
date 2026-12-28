@@ -1,0 +1,56 @@
+series built: modulus 323, N = 1400000, NCHK = 30000
+CHECK C1 chi0 (definition, to NCHK) = 2 F0 - phi0(-q): 0 of 30001 differ
+CHECK C2 chi1 (definition, to NCHK) = 2 F1 + phi1(-q)/q: 0 of 30001 differ
+CHECK C7 phi0(q) -> phi0(-q) = sum (-1)^n q^(n^2) (q;q^2)_n: 0 of 1400001 differ
+CHECK C8 phi1(q) -> phi1(-q), /q = -sum (-1)^n q^(n^2+2n) (q;q^2)_n: 0 of 1400000 differ
+CHECK C3 f + 4 psi(-q) = theta4(q)/(-q;q): 0 of 1400001 differ
+CHECK C4 2 phi(-q) - f = theta4(q)/(-q;q): 0 of 1400001 differ
+Euler products and Watson sum done
+CHECK C5 4 Q:chi - Q:f = 3 theta4(q^3)^2: 0 of 1400001 differ
+CHECK C6 Q:f (definition) = Q:f (Watson's sum): 0 of 1400001 differ
+modulus 323: 19 rows of 1400001 written
+
+gen17 modulus 323: rc 0 seconds 25.6
+sha256 ser17_323_1400000.bin = 2d97acb2d233bad4ea088a4f1435d2454c33a3705a79df4bb13e077d1ad15127
+rows modulo 323 versus the exact lifted integers reduced modulo 323: differing entries 0 of 26600019
+N3 f    p=17 m=17 T=1400001 s=483 X2=2.7195e+2 tail [0, 1.95e-12] -> REACHES [0.3s]
+N3 phi  p=17 m=17 T=1400001 s=483 X2=2.5310e+2 tail [0, 1.89e-12] -> REACHES [0.3s]
+N3 psi  p=17 m=14 T=1400001 s=483 X2=3.3762e+1 tail [7.17e-2, 7.19e-2] -> NOT_REACHED [0.2s]
+N3 chi  p=17 m=17 T=1400001 s=483 X2=3.5413e+2 tail [0, 1.77e-12] -> REACHES [0.4s]
+N3 f0   p=17 m=17 T=1400001 s=483 X2=1.6288e+1 tail [3.61e-1, 3.64e-1] -> NOT_REACHED [0.2s]
+N3 f1   p=17 m=17 T=1400001 s=483 X2=5.4873e+1 tail [1.42e-2, 1.46e-2] -> NOT_REACHED [0.2s]
+N3 F0   p=17 m=17 T=1400001 s=483 X2=6.1308e+0 tail [6.04e-1, 6.12e-1] -> NOT_REACHED [0.1s]
+N3 F1   p=17 m=17 T=1400001 s=483 X2=6.9191e+0 tail [5.24e-1, 5.31e-1] -> NOT_REACHED [0.1s]
+N3 phi0 p=17 m=17 T=1400001 s=483 X2=4.2442e+1 tail [4.48e-2, 4.71e-2] -> NOT_REACHED [0.3s]
+N3 phi1 p=17 m=17 T=1400001 s=483 X2=1.5448e+2 tail [1.19e-4, 1.43e-4] -> REACHES [0.4s]
+N3 psi0 p=17 m=17 T=1400001 s=483 X2=2.0798e+1 tail [2.49e-1, 2.53e-1] -> NOT_REACHED [0.2s]
+N3 psi1 p=17 m=17 T=1400001 s=483 X2=1.8943e+1 tail [2.84e-1, 2.88e-1] -> NOT_REACHED [0.2s]
+N3 chi0 p=17 m=17 T=1400001 s=483 X2=1.0238e+1 tail [7.08e-1, 7.17e-1] -> NOT_REACHED [0.4s]
+N3 chi1 p=17 m=17 T=1400001 s=483 X2=1.0950e+1 tail [6.54e-1, 6.63e-1] -> NOT_REACHED [0.3s]
+N3 G0   p=17 m=17 T=1400001 s=483 X2=1.6423e+1 tail [1.98e-1, 2.02e-1] -> NOT_REACHED [0.1s]
+N3 G1   p=17 m=17 T=1400001 s=483 X2=1.0307e+2 tail [3.67e-3, 3.69e-3] -> NOT_REACHED [0.2s]
+N3 G2   p=17 m=17 T=1400001 s=483 X2=1.1486e+1 tail [3.09e-1, 3.14e-1] -> NOT_REACHED [0.1s]
+N3 f    p=19 m=19 T=1400001 s=483 X2=2.7196e+2 tail [6.13e-12, 1.18e-11] -> REACHES [0.5s]
+N3 phi  p=19 m=19 T=1400001 s=483 X2=2.5507e+2 tail [1.34e-15, 2.23e-12] -> REACHES [0.5s]
+N3 psi  p=19 m=14 T=1400001 s=483 X2=3.3762e+1 tail [7.17e-2, 7.19e-2] -> NOT_REACHED [0.2s]
+N3 chi  p=19 m=19 T=1400001 s=483 X2=3.5643e+2 tail [0, 2.07e-12] -> REACHES [0.6s]
+N3 f0   p=19 m=19 T=1400001 s=483 X2=1.6288e+1 tail [3.68e-1, 3.71e-1] -> NOT_REACHED [0.2s]
+N3 f1   p=19 m=19 T=1400001 s=483 X2=5.5665e+1 tail [3.62e-2, 3.67e-2] -> NOT_REACHED [0.2s]
+N3 F0   p=19 m=17 T=1400001 s=483 X2=6.1308e+0 tail [6.04e-1, 6.12e-1] -> NOT_REACHED [0.1s]
+N3 F1   p=19 m=17 T=1400001 s=483 X2=6.9191e+0 tail [5.24e-1, 5.31e-1] -> NOT_REACHED [0.1s]
+N3 phi0 p=19 m=19 T=1400001 s=483 X2=4.2450e+1 tail [5.16e-2, 5.28e-2] -> NOT_REACHED [0.3s]
+N3 phi1 p=19 m=19 T=1400001 s=483 X2=1.4303e+2 tail [4.82e-4, 5.08e-4] -> REACHES [0.3s]
+N3 psi0 p=19 m=19 T=1400001 s=483 X2=2.0798e+1 tail [2.56e-1, 2.59e-1] -> NOT_REACHED [0.2s]
+N3 psi1 p=19 m=19 T=1400001 s=483 X2=1.8943e+1 tail [2.89e-1, 2.93e-1] -> NOT_REACHED [0.2s]
+N3 chi0 p=19 m=19 T=1400001 s=483 X2=1.0240e+1 tail [7.34e-1, 7.42e-1] -> NOT_REACHED [0.3s]
+N3 chi1 p=19 m=19 T=1400001 s=483 X2=1.0952e+1 tail [6.90e-1, 6.98e-1] -> NOT_REACHED [0.3s]
+N3 G0   p=19 m=18 T=1400001 s=483 X2=1.6423e+1 tail [1.98e-1, 2.02e-1] -> NOT_REACHED [0.1s]
+N3 G1   p=19 m=18 T=1400001 s=483 X2=1.0307e+2 tail [3.67e-3, 3.69e-3] -> NOT_REACHED [0.1s]
+N3 G2   p=19 m=19 T=1400001 s=483 X2=1.1486e+1 tail [3.09e-1, 3.15e-1] -> NOT_REACHED [0.1s]
+
+N3: REACHES 8, NOT_REACHED 26, UNSETTLED 0 of 34; threshold 1/680
+REACHES: [('f', 17), ('phi', 17), ('chi', 17), ('phi1', 17), ('f', 19), ('phi', 19), ('chi', 19), ('phi1', 19)]
+N3 status (pass: some test REACHES; fail: none): PASS
+total 35 s
+
+exit code 0

@@ -1,0 +1,12 @@
+ramB: D14 post hoc checks on the s = 21 line (file D14_squares_s21_line.csv of run_a4krq72m8cdhrsp74r9fsgvtk6 and the s = 9, 13, 17 values printed in D14_run_log.txt): 2-adic valuations, the last and second-last coefficient formulas, and the s = 25 prediction
+s = 21 coefficients K_1..K_5 (reduced by the common factor 2): [15555589903878896, -295558407110971264, 760175956054921216, -24414062500020224, 1048576]
+2-adic valuations of K_1..K_5: [4, 7, 12, 15, 20]
+rule "4n for odd n, 4n - 1 for even n" on those five: True
+lines read from D14_run_log.txt: s = [9, 13, 17, 21]
+s =  9 (n = 2): last coefficient -256 = -(-16)^2: True; second-last 24416: formula (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True (exact division True); 2-adic valuation of last 8 (4n = 8), of second-last 5
+s = 13 (n = 3): last coefficient 4096 = -(-16)^3: True; second-last -244140672: formula (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True (exact division True); 2-adic valuation of last 12 (4n = 12), of second-last 7
+s = 17 (n = 4): last coefficient -65536 = -(-16)^4: True; second-last 2441406251008: formula (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True (exact division True); 2-adic valuation of last 16 (4n = 16), of second-last 16
+s = 21 (n = 5): last coefficient 1048576 = -(-16)^5: True; second-last -24414062500020224: formula (-1)^n 2^(s-13) (5^(s-1) + 4s - 5) equal: True (exact division True); 2-adic valuation of last 20 (4n = 20), of second-last 15
+rule "4n for odd n, 4n - 1 for even n" on the last coefficient (valuation 4n for every n): n = 2 gives 8 against 7: the rule is not met
+prediction for s = 25 (n = 6, 6 products, 50 squares): last coefficient -(-16)^6 = -16777216; second-last (-1)^6 2^12 (5^24 + 95) = 244140625000000389120  (5^24 + 95 = 59604644775390720)
+whether those two are what a run of s = 25 returns is node D14b below: PENDING, not run

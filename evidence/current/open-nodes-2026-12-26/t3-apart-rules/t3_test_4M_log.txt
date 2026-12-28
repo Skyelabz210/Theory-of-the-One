@@ -1,0 +1,53 @@
+prediction file sha256 now ef7a6bfc8dae5b3fced48f17db5197ca8e5e0a8975e6f960e19ff3589709b3bd; hash stored before the run ef7a6bfc8dae5b3fced48f17db5197ca8e5e0a8975e6f960e19ff3589709b3bd; equal: True
+cells parsed from the file: 548; laws: 1753
+cells whose laws, windows or prediction differ from a fresh derivation: 0 of 548
+oracle: Q:f0 from the stored array against the double sum, 4000001 coefficients, lanes that differ anywhere: 0 of 2
+oracle: Q:f1 from the stored array against the double sum, 4000001 coefficients, lanes that differ anywhere: 0 of 2
+laws evaluated: 1753; piece law and product-part law fail on exactly the same terms: 1753 of 1753
+laws where the two lanes give different piece verdicts: 0 of 1753
+
+A. CONTROL: the whole series obeys the register laws at the new primes (law by law, both lanes, every window term)
+   family A: 1052 of 1052 laws hold on every term
+   family B: 308 of 308 laws hold on every term
+   family G: 393 of 393 laws hold on every term
+   laws that fail somewhere (l, source, target, first failing n, K): none
+
+B. HEADLINE: verdict of the piece alone against the rule, by family and tier
+   family A T1             : cells  21  PASS  21  MISS   0  CONTROL-FAIL   0
+   family A T2             : cells  85  PASS  85  MISS   0  CONTROL-FAIL   0
+   family A T1+T2          : cells 106  PASS 106  MISS   0  CONTROL-FAIL   0
+   family A T3 (weak form) : cells 157  PASS 157  MISS   0  CONTROL-FAIL   0
+   family B T1             : cells  18  PASS  18  MISS   0  CONTROL-FAIL   0
+   family B T2             : cells  70  PASS  70  MISS   0  CONTROL-FAIL   0
+   family B T1+T2          : cells  88  PASS  88  MISS   0  CONTROL-FAIL   0
+   family B T3 (weak form) : cells  66  PASS  66  MISS   0  CONTROL-FAIL   0
+   family G T1             : cells  20  PASS  20  MISS   0  CONTROL-FAIL   0
+   family G T2             : cells  66  PASS  66  MISS   0  CONTROL-FAIL   0
+   family G T1+T2          : cells  86  PASS  86  MISS   0  CONTROL-FAIL   0
+   family G T3 (weak form) : cells  45  PASS  45  MISS   0  CONTROL-FAIL   0
+   all families T1+T2: cells 280  PASS 280  MISS 0  CONTROL-FAIL 0
+   every cell (T1+T2+T3): cells 548  PASS 548  MISS 0  CONTROL-FAIL 0
+
+C. OBSERVED CLASSES BY FAMILY (strict verdict of the piece alone; tier in brackets)
+   family A apart    (T1+T2, 72): ['349', '353', '367', '383', '389', '421', '461', '463', '487', '491', '499', '503', '509', '541', '571', '607', '617', '619', '647', '661', '673', '701', '709', '727', '739', '743', '811', '821', '823', '829', '863', '887', '941', '967', '983', '1021', '1061', '1063', '1069', '1087', '1103', '1109', '1181', '1193', '1223', '1229', '1259', '1291', '1297', '1301', '1303', '1327', '1367', '1381', '1423', '1429', '1447', '1487', '1543', '1549', '1567', '1571', '1583', '1607', '1621', '1663', '1669', '1709', '1741', '1777', '1783', '1789']
+   family A together (T1+T2, 34): ['379', '419', '433', '457', '577', '593', '659', '691', '857', '859', '937', '953', '971', '977', '1019', '1033', '1051', '1091', '1097', '1153', '1171', '1217', '1433', '1451', '1459', '1499', '1531', '1553', '1579', '1619', '1657', '1697', '1699', '1753']
+   family A mixed    (T1+T2, 0): []
+   family A T3 cells, (predicted, observed) counts: {('apart', 'apart'): 100, ('together', 'mixed'): 57}
+   family B apart    (T1+T2, 60): ['347', '353', '383', '443', '457', '463', '467', '503', '547', '557', '563', '587', '593', '607', '613', '617', '643', '647', '653', '673', '677', '683', '733', '743', '773', '797', '827', '857', '863', '887', '907', '947', '953', '967', '977', '983', '997', '1013', '1097', '1103', '1163', '1187', '1193', '1213', '1217', '1223', '1237', '1277', '1283', '1307', '1367', '1373', '1423', '1427', '1433', '1483', '1487', '1493', '1523', '1553']
+   family B together (T1+T2, 28): ['367', '373', '397', '433', '487', '523', '577', '727', '757', '787', '823', '853', '877', '883', '937', '1033', '1063', '1087', '1093', '1117', '1123', '1153', '1297', '1303', '1327', '1447', '1453', '1543']
+   family B mixed    (T1+T2, 0): []
+   family B T3 cells, (predicted, observed) counts: {('apart', 'apart'): 47, ('together', 'together'): 19}
+   family G apart    (T1+T2, 43): ['347', '359', '379', '431', '443', '463', '487', '491', '499', '547', '571', '599', '631', '659', '683', '739', '743', '751', '823', '827', '863', '883', '907', '911', '919', '947', '967', '991', '1019', '1031', '1051', '1087', '1103', '1163', '1171', '1187', '1283', '1303', '1327', '1367', '1423', '1439', '1451']
+   family G together (T1+T2, 43): ['349', '353', '397', '409', '433', '461', '509', '521', '577', '593', '601', '661', '677', '733', '761', '769', '773', '797', '829', '853', '857', '881', '929', '937', '941', '997', '1013', '1021', '1049', '1069', '1097', '1109', '1153', '1181', '1193', '1217', '1237', '1249', '1277', '1301', '1321', '1361', '1433']
+   family G mixed    (T1+T2, 0): []
+   family G T3 cells, (predicted, observed) counts: {('apart', 'apart'): 23, ('together', 'together'): 22}
+
+D. THE MISSES (every tier)
+   none
+
+E. SECONDARY PREDICTIONS (S5)
+   (a) together-predicted cells with K_min >= 2 in which every law first fails at n = 0 or 1: 105 of 105
+   (b) cells in which the whole-series control passes on every law: 548 of 548
+   (c) A primes where Rule A differs from the first reading (apart although l = 1 or 3 mod 8): 43 cells; observed apart in 43 (strict) ; tiers {'T1': 4, 'T2': 11, 'T3': 28}; primes [353, 491, 499, 571, 617, 619, 673, 739, 811, 1193, 1259, 1291, 1297, 1571, 1777] (T1+T2), 28 more at T3
+       strict verdicts at those T1+T2 primes: {'apart': 15}
+   evidence columns: fewest terms where the product part is nonzero (nvR_min) over apart-predicted PASS cells in T1+T2: 1; fewest nonzero source terms of the whole series (nzQ_min) over all T1+T2 cells: 1

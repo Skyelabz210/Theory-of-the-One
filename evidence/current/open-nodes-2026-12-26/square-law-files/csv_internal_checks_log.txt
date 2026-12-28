@@ -1,0 +1,36 @@
+NOTE pairs file bytes  [350 bytes, CRLF line ends: 5, bare LF: 0, ends with newline: True]
+PASS P1 header has the 9 expected columns  [['lane', 'n_up_to', 'pairs_checked', 'mismatches', 'pairs_whose_multiplier_reads_0', 'pairs_with_m_not_a_prime', 'largest_m', 'pairs_recomputed_by_the_bundle_function', 'of_those_differ']]
+PASS P2 four data rows, every cell an integer
+PASS P3 mismatches = 0 and of_those_differ = 0 on every row
+PASS P4 zero-multiplier, composite-m and bundle-sample counts never exceed pairs_checked
+PASS P5 lane 5: every count rises from n <= 30,000,000 to n <= 300,000,000
+NOTE P6 scale: pairs(300M)/pairs(30M) on lane 5  [6262322/626343 = 9.99823 (pairs grow like n_up_to, so about 10)]
+PASS P7 lane 5, n <= 30,000,000: largest m = largest m coprime to 6 x 5 with A_min m^2 < 24 n_up_to  [smallest address in the law class A_min = 23; bound isqrt = 5595; largest allowed m = 5593; file 5593]
+PASS P7 lane 7, n <= 30,000,000: largest m = largest m coprime to 6 x 7 with A_min m^2 < 24 n_up_to  [smallest address in the law class A_min = 23; bound isqrt = 5595; largest allowed m = 5591; file 5591]
+PASS P7 lane 13, n <= 30,000,000: largest m = largest m coprime to 6 x 13 with A_min m^2 < 24 n_up_to  [smallest address in the law class A_min = 47; bound isqrt = 3913; largest allowed m = 3911; file 3911]
+PASS P7 lane 5, n <= 300,000,000: largest m = largest m coprime to 6 x 5 with A_min m^2 < 24 n_up_to  [smallest address in the law class A_min = 23; bound isqrt = 17693; largest allowed m = 17693; file 17693]
+NOTE P8 lane 5, n <= 30,000,000: share of pairs whose multiplier reads 0  [61175/626343 = 0.09767; m not a prime: 0.03057; bundle sample share 0.00331]
+NOTE P8 lane 7, n <= 30,000,000: share of pairs whose multiplier reads 0  [243634/930600 = 0.26180; m not a prime: 0.04669; bundle sample share 0.00266]
+NOTE P8 lane 13, n <= 30,000,000: share of pairs whose multiplier reads 0  [66040/1215366 = 0.05433; m not a prime: 0.05342; bundle sample share 0.00195]
+NOTE P8 lane 5, n <= 300,000,000: share of pairs whose multiplier reads 0  [611796/6262322 = 0.09769; m not a prime: 0.03054; bundle sample share 0.00173]
+PASS P9 every number of casebook B-09 about these rows appears in the file  [missing: []]
+PASS P10 and every one of those 11 numbers is a cell of the file
+NOTE ladder file bytes  [1239 bytes, CRLF: 15, LF: 0]
+PASS L1 header and every row have 17 cells  [17 columns, 14 rows]
+PASS L2 rung counts  [['0', '1', '2', '3', '5', '10', '30', '100', '300', '1000', '3000', '10000', '14090', 'all 17979']]
+PASS L3 rung counts strictly increase
+PASS L4 largest prime does not decrease  [[11, 17, 19, 29, 59, 191, 797, 2753, 10433, 36013, 137197, 199999, 199999]]
+PASS L5 digit counts do not decrease
+NOTE L6 digits(address) - 2 digits(m) per row  [[1, 1, 2, 2, 2, 2, 3, 3, 2, 2, 2, 1, 2, 2]   (address = 527 m^2; 527 has 3 digits)]
+NOTE L7 digits(address) - digits(n) per row  [[1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 2, 1, 1, 1]   (n = (address + 1)/24)]
+PASS L8 multipliers lie in 0..l-1 on each lane
+PASS L9 reading = base reading x multiplier (mod l) on lanes 5, 7, 13, every row  [base readings {5: 2, 7: 1, 13: 1}; failing rows []]
+PASS L10 sister 455 reading reduced mod 5, 7, 13 equals the three lane readings (no joining), every row  [failing rows []]
+PASS L11 order_reversed and one_prime_at_a_time read "same" on rows 0..13
+NOTE L12 blank cells  [[('0', 'largest_prime'), ('3', 'direct_against_the_law'), ('5', 'direct_against_the_law'), ('10', 'direct_against_the_law'), ('30', 'direct_against_the_law'), ('100', 'direct_against_the_law'), ('300', 'direct_against_the_law'), ('1000', 'direct_against_the_law'), ('3000', 'direct_against_the_law'), ('10000', 'direct_against_the_law'), ('14090', 'direct_against_the_law'), ('all 17979', 'order_reversed'), ('all 17979', 'one_prime_at_a_time'), ('all 17979', 'direct_against_the_law')]]
+NOTE L13 direct_reading_from / direct_against_the_law by row  [[('0', 'exact p(n)', 'equal'), ('1', 'exact p(n)', 'equal'), ('2', 'lane files', 'equal'), ('3', 'beyond the files', ''), ('5', 'beyond the files', ''), ('10', 'beyond the files', ''), ('30', 'beyond the files', ''), ('100', 'beyond the files', ''), ('300', 'beyond the files', ''), ('1000', 'beyond the files', ''), ('3000', 'beyond the files', ''), ('10000', 'beyond the files', ''), ('14090', 'beyond the files', ''), ('all 17979', 'beyond the files', '')]]
+PASS L14 last row (all 17979 primes) reads 0 on all three lanes and on the sister
+PASS L15 casebook B-24 numbers (17,979 primes; 14,090 good; 30 primes largest 191: m 56, address 115, n 113 digits) against the file  [row 30: largest 191, digits 56/115/113]
+PASS L16 row 0: address 527 (3 digits), n = 22 (2 digits), sister reading = 1002 mod 455
+PASS L17 rungs 14090 and all 17979 both end at the prime 199999
+NOTE L18 overall  [24 PASS, 0 FAIL, 11 NOTE]

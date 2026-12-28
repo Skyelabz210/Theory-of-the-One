@@ -1,0 +1,100 @@
+T5-e: the w = 1 rows at 100 digits (baseline (IEEE 754)): g - |q|^(a^2/m) C/(x(1-x)) against the predicted finite part -1/w = -1
+   G2 K=3 h=1: s=2^-8: |C|=93.0, value (-0.957013971 + 0.00843897958j), |value + 1| = 0.04381; s=2^-9: |C|=5.27e+4, value (-0.976410209 + 0.00458692487j), |value + 1| = 0.02403; s=2^-10: |C|=2.38e+10, value (-0.987566028 + 0.00240557736j), |value + 1| = 0.01266; s=2^-11: |C|=6.89e+21, value (-0.993603681 + 0.00123426694j), |value + 1| = 0.006514
+   f1 K=4 h=1: s=2^-8: |C|=4.34e+3, value (-0.973379785 + 0.0j), |value + 1| = 0.02662; s=2^-9: |C|=1.15e+8, value (-0.985645992 + 0.0j), |value + 1| = 0.01435; s=2^-10: |C|=1.13e+17, value (-0.992522396 + 0.0j), |value + 1| = 0.007478; s=2^-11: |C|=1.56e+35, value (-0.99617986 + 0.0j), |value + 1| = 0.00382
+   psi1 K=4 h=1: s=2^-8: |C|=4.34e+3, value (-0.973379785 + 0.0j), |value + 1| = 0.02662; s=2^-9: |C|=1.15e+8, value (-0.985645992 + 0.0j), |value + 1| = 0.01435; s=2^-10: |C|=1.13e+17, value (-0.992522396 + 0.0j), |value + 1| = 0.007478; s=2^-11: |C|=1.56e+35, value (-0.99617986 + 0.0j), |value + 1| = 0.00382
+
+Tables read back from t5_verification_table.csv
+   rows in the CSV: 182
+   by K_X (case/verdict: count):
+      K_X=3   POLE/PASS: 13; W1/BLOCKED: 1
+      K_X=4   POLE/PASS: 11; SETTLE/PASS: 1; W1/BLOCKED: 2
+      K_X=5   POLE/PASS: 8; SETTLE/PASS: 20
+      K_X=6   POLE/PASS: 13; SETTLE/PASS: 1
+      K_X=7   GROW/RESISTS: 3; POLE/PASS: 33; SETTLE/PASS: 6
+      K_X=8   POLE/PASS: 13; SETTLE/PASS: 1
+      K_X=9   POLE/PASS: 14
+      K_X=10  POLE/PASS: 3; SETTLE/PASS: 11
+      K_X=11  POLE/PASS: 14
+      K_X=13  POLE/FAIL: 6; POLE/PASS: 8
+   orders 5 and 7, h = 1: series | case | exact finite part L_X in Q(x), x = e(1/K_form), power basis | numeric | verdict | product term
+      psi   K_X=5 (form root order 5, h=1) POLE   L = [0, 1, 1, 2]  = (-2.118033989 + 0.363271264j)  PASS  product term -
+      f0    K_X=5 (form root order 5, h=1) SETTLE L = [0, 2, -2, 2]  = (0.6180339887 - 0.4490279766j)  PASS  product term decays
+      f1    K_X=5 (form root order 5, h=1) SETTLE L = [2, 2, 0, -2]  = (4.236067977 + 3.077683537j)  PASS  product term decays
+      F0    K_X=5 (form root order 5, h=1) SETTLE L = [2, 2, 1, 0]  = (1.809016994 + 2.489898285j)  PASS  product term grows
+      F1    K_X=5 (form root order 5, h=1) SETTLE L = [-1, 1, -1, 0]  = (0.1180339887 + 0.363271264j)  PASS  product term decays
+      phi0  K_X=5 (form root order 10, h=7) SETTLE L = [2, -3, 3, -1]  = (0.8090169944 + 0.1387572757j)  PASS  product term decays
+      phi1  K_X=5 (form root order 10, h=7) SETTLE L = [-3, 0, -2, 1]  = (-3.927050983 - 0.9510565163j)  PASS  product term grows
+      psi0  K_X=5 (form root order 5, h=1) SETTLE L = [0, -1, 1, -1]  = (-0.3090169944 + 0.2245139883j)  PASS  product term decays
+      psi1  K_X=5 (form root order 5, h=1) SETTLE L = [-1, -1, 0, 1]  = (-2.118033989 - 1.538841769j)  PASS  product term grows
+      chi0  K_X=5 (form root order 5, h=1) SETTLE L = [5, 6, 3, 0]  = (4.427050983 + 7.469694855j)  PASS  product term grows
+      chi1  K_X=5 (form root order 5, h=1) SETTLE L = [-3, 3, -3, 0]  = (0.3541019662 + 1.089813792j)  PASS  product term decays
+      G0    K_X=5 (form root order 5, h=1) POLE   L = [6, 4, 6, 4]  = (-0.8541019662 + 4.97979657j)  PASS  product term grows
+      G1    K_X=5 (form root order 5, h=1) POLE   L = [0, 0, -2, 0]  = (1.618033989 - 1.175570505j)  PASS  product term grows
+      G2    K_X=5 (form root order 5, h=1) POLE   L = [2, 0, 2, 4]  = (-2.854101966 - 1.175570505j)  PASS  product term grows
+      psi   K_X=7 (form root order 7, h=1) POLE   L = [-1, -1, -2, -1, -1, -2]  = (1.06853167 - 0.7818314825j)  PASS  product term -
+      f0    K_X=7 (form root order 7, h=1) POLE   L = [2, 4, -2, 0, 0, -2]  = (5.384042943 + 3.12732593j)  PASS  product term grows
+      f1    K_X=7 (form root order 7, h=1) POLE   L = [-2, -2, 0, -2, -2, -4]  = (1.246979604 + 2.336048684j)  PASS  product term grows
+      F0    K_X=7 (form root order 7, h=1) POLE   L = [-1, 0, -1, -1, -3, -1]  = (3.04891734 + 0.8677674782j)  PASS  product term grows
+      F1    K_X=7 (form root order 7, h=1) POLE   L = [1, 1, 2, 1, 0, 1]  = (0.05495813209 + 2.190643134j)  PASS  product term grows
+      phi0  K_X=7 (form root order 14, h=9) POLE   L = [-1, 0, -1, 0, 0, -1]  = (-1.0 - 1.563662965j)  PASS  product term grows
+      phi1  K_X=7 (form root order 14, h=9) POLE   L = [2, -1, 1, 2, 1, -3]  = (3.815511273 + 0.9272370325j)  PASS  product term grows
+      psi0  K_X=7 (form root order 7, h=1) POLE   L = [-1, -2, 1, 0, 0, 1]  = (-2.692021472 - 1.563662965j)  PASS  product term grows
+      psi1  K_X=7 (form root order 7, h=1) POLE   L = [1, 1, 0, 1, 1, 2]  = (-0.6234898019 - 1.168024342j)  PASS  product term grows
+      chi0  K_X=7 (form root order 7, h=1) POLE   L = [-4, 0, -3, -3, -9, -3]  = (8.146752019 + 2.603302435j)  PASS  product term grows
+      chi1  K_X=7 (form root order 7, h=1) POLE   L = [3, 3, 6, 3, 0, 3]  = (0.1648743963 + 6.571929401j)  PASS  product term grows
+      G0    K_X=7 (form root order 7, h=1) GROW   L =   =   RESISTS  product term grows
+      G1    K_X=7 (form root order 7, h=1) SETTLE L = [-2, 2, -2, 2, -2, 0]  = (-0.3079785284 + 1.349342097j)  PASS  product term decays
+      G2    K_X=7 (form root order 7, h=1) SETTLE L = [4, 2, 0, 2, 4, 0]  = (-0.1588336037 + 0.6958954867j)  PASS  product term decays
+   order 7, other primitive roots (h = 2, 3): series | case | verdict
+      psi   h=2 POLE   PASS  err/s at last s = 95.06; last halving ratio 0.597
+      f0    h=2 POLE   PASS  err/s at last s = 494.8; last halving ratio 0.661
+      f1    h=2 POLE   PASS  err/s at last s = 305.0; last halving ratio 0.661
+      F0    h=2 POLE   PASS  err/s at last s = 151.5; last halving ratio 0.611
+      F1    h=2 POLE   PASS  err/s at last s = 92.24; last halving ratio 0.612
+      phi0  h=2 POLE   PASS  err/s at last s = 328.4; last halving ratio 0.714
+      phi1  h=2 POLE   PASS  err/s at last s = 528.8; last halving ratio 0.715
+      psi0  h=2 POLE   PASS  err/s at last s = 247.4; last halving ratio 0.661
+      psi1  h=2 POLE   PASS  err/s at last s = 152.5; last halving ratio 0.661
+      chi0  h=2 POLE   PASS  err/s at last s = 454.4; last halving ratio 0.611
+      chi1  h=2 POLE   PASS  err/s at last s = 276.7; last halving ratio 0.612
+      G0    h=2 SETTLE PASS  err/s at last s = 6.361; last halving ratio 0.511
+      G1    h=2 SETTLE PASS  err/s at last s = 0.5628; last halving ratio 0.502
+      G2    h=2 GROW   RESISTS  |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.0063299; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0
+      psi   h=3 POLE   PASS  err/s at last s = 94.01; last halving ratio 0.598
+      f0    h=3 POLE   PASS  err/s at last s = 493.8; last halving ratio 0.661
+      f1    h=3 POLE   PASS  err/s at last s = 307.1; last halving ratio 0.66
+      F0    h=3 POLE   PASS  err/s at last s = 151.3; last halving ratio 0.611
+      F1    h=3 POLE   PASS  err/s at last s = 92.45; last halving ratio 0.612
+      phi0  h=3 POLE   PASS  err/s at last s = 323.8; last halving ratio 0.718
+      phi1  h=3 POLE   PASS  err/s at last s = 533.8; last halving ratio 0.713
+      psi0  h=3 POLE   PASS  err/s at last s = 246.9; last halving ratio 0.661
+      psi1  h=3 POLE   PASS  err/s at last s = 153.5; last halving ratio 0.66
+      chi0  h=3 POLE   PASS  err/s at last s = 453.9; last halving ratio 0.611
+      chi1  h=3 POLE   PASS  err/s at last s = 277.4; last halving ratio 0.612
+      G0    h=3 SETTLE PASS  err/s at last s = 0.6069; last halving ratio 0.502
+      G1    h=3 GROW   RESISTS  |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.006332; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0.
+      G2    h=3 SETTLE PASS  err/s at last s = 5.847; last halving ratio 0.512
+   order 5, h = 2: series | case | verdict | product term
+      psi   h=2 POLE   PASS product term -
+      f0    h=2 SETTLE PASS product term decays
+      f1    h=2 SETTLE PASS product term decays
+      F0    h=2 SETTLE PASS product term decays
+      F1    h=2 SETTLE PASS product term grows
+      phi0  h=2 SETTLE PASS product term grows
+      phi1  h=2 SETTLE PASS product term decays
+      psi0  h=2 SETTLE PASS product term grows
+      psi1  h=2 SETTLE PASS product term decays
+      chi0  h=2 SETTLE PASS product term decays
+      chi1  h=2 SETTLE PASS product term grows
+      G0    h=2 POLE   PASS product term grows
+      G1    h=2 POLE   PASS product term grows
+      G2    h=2 POLE   PASS product term grows
+   GROW and W1 rows:
+      G0 K_X=7 h=1 GROW RESISTS |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.0054969; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0.0028737
+      G2 K_X=7 h=2 GROW RESISTS |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.0063299; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0.0028737
+      G1 K_X=7 h=3 GROW RESISTS |1-w^K'|^2 = 0.75302; measured growth c in exp(c/s) = 0.006332; Gaussian-saddle value (ln N)^2/(4 K'^2 m) = 0.0028737
+      G2 K_X=3 h=1 W1 BLOCKED w = 1: the stopping sum gives only the constant term of R - companion (= 0 here); the finite part of g needs the first-order term
+      f1 K_X=4 h=1 W1 BLOCKED w = 1: the stopping sum gives only the constant term of R - companion (= 0 here); the finite part of g needs the first-order term
+      psi1 K_X=4 h=1 W1 BLOCKED w = 1: the stopping sum gives only the constant term of R - companion (= 0 here); the finite part of g needs the first-order term
+   POLE rows whose U has min(c, p-c) terms (record 3.8b rule), where the rule applies:
+      78 of 78

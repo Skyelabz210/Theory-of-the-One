@@ -1,0 +1,131 @@
+RECORDED CELL OUTPUTS: shadowD6D7 (agent stopped by the user before its report)
+Added by the coordinator, not by the agent.  The agent ended before it wrote a report; these are the outputs that its cells printed,
+copied verbatim from the session notebook.  Nothing below was edited.  Only cells whose caption starts with the listed prefixes are included.
+A stored output is cut at 10,235 characters by the notebook; a block marked [CUT AT 10235 CHARACTERS] continues in the agent's own log file if it has one.
+
+==============================================================================================================
+CELL: shadowD6D7 compile phi generator and check it against the register's own phi(-q) routine at N=300000
+--------------------------------------------------------------------------------------------------------------
+compile rc 0 
+2147145001 rc 0 5.6 s
+check phi0: coefficients that differ from the register generator's phi_minus: 0 of 300001
+check phi1: coefficients that differ from the register generator's phi_minus: 0 of 300001
+prime 2147145001: 2 rows (Q:phi0, Q:phi1) of 300001 written
+
+2147024881 rc 0 3.9 s
+check phi0: coefficients that differ from the register generator's phi_minus: 0 of 300001
+check phi1: coefficients that differ from the register generator's phi_minus: 0 of 300001
+prime 2147024881: 2 rows (Q:phi0, Q:phi1) of 300001 written
+
+==============================================================================================================
+CELL: shadowD6D7 generate Q:phi0 and Q:phi1 to q^4,000,000 in both lanes (nice 10, single process)
+--------------------------------------------------------------------------------------------------------------
+2147145001 rc 0 213.0 s prime 2147145001: 2 rows (Q:phi0, Q:phi1) of 4000001 written 
+ size 32000008 sha256 d1d6e448ab5ba7678fdf16b2a30ef3e0f4e9781e2a668eb444b2398bcc1e41e1
+2147024881 rc 0 160.0 s prime 2147024881: 2 rows (Q:phi0, Q:phi1) of 4000001 written 
+ size 32000008 sha256 9103ff582327b1cd16bdd2ed9fabffddfd9f57d666d46dbb12b028e67c34bda0
+
+==============================================================================================================
+CELL: shadowD6D7 scan every lattice-admissible closure combination at all 66 primes on the 4,000,000 window, both signs, both lanes
+--------------------------------------------------------------------------------------------------------------
+lane 2147145001 done 1.3 s
+lane 2147024881 done 2.5 s
+combinations (prime, source, target, t, r): 1885 ; rows written (x2 signs): 3770 ; lane disagreements: 0
+csv rows 3770
+whole-window holds (sign included): 366
+by group Counter({'A': 140, 'G': 102, 'B': 70, 'C': 54})
+lanes disagree rows: 0
+
+==============================================================================================================
+CELL: shadowD6D7 S1 lattice sums (Zwegers Lemma 4.8, Prop 4.5) against stored rows on 4,000,001 coefficients, and S8 support test by quadratic field
+--------------------------------------------------------------------------------------------------------------
+lattice sums built in 2.0 s; largest |count| per row: {'f0': 22, 'f1': 24, 'G0': 14, 'G2': 14, 'G1': 16}
+S1  lane 2147145001  Q:f0 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147145001  Q:f1 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147145001  Q:G0 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147145001  Q:G2 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147145001  Q:G1 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147024881  Q:f0 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147024881  Q:f1 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147024881  Q:G0 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147024881  Q:G2 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S1  lane 2147024881  Q:G1 lattice sum vs stored row: coefficients that differ: 0 of 4000001
+S8  support test, lane 2147145001 , N <= 200000, primes 5..3000; entries = nonzero coefficients that violate "v_p(M) even at every p with (D/p) = -1"; 0 means field D is consistent
+    row                   nonzero D=2    D=3    D=5    D=6    D=7    D=10   D=14   D=15   D=21   D=30   D=35   D=42   D=70   D=105 
+    Q:f0  (M=40N+1)         59132 17724  16804  17724  18758  18290  0      15276  18758  16529  16804  15276  15529  18290  15529 
+    Q:f1  (M=40N+9)         59076 17794  16798  17794  18786  18374  0      15329  18786  16556  16798  15329  15613  18374  15613 
+    Q:psi0 (M=40N+1)        69437 18952  18204  18952  19951  19725  0      16374  19951  17354  18204  16374  16702  19725  16702 
+    Q:F0  (M=30N+1)         70854 24646  22320  0      23260  21085  24646  20901  22320  25978  23260  21085  16275  20901  25978 
+    Q:F1  (M=30N+19)        70769 24654  22341  0      23258  21108  24654  20915  22341  25999  23258  21108  16251  20915  25999 
+    Q:chi0 (M=30N+1)        90760 26051  23907  0      24251  21950  26051  22452  23907  27427  24251  21950  17075  22452  27427 
+    Q:phi0 (M=30N+1)        87500 31315  29862  13270  35246  27218  32810  24799  28367  30850  21976  25521  19521  26858  28791 
+    Q:phi1 (M=30N-11)       87551 31308  29937  13251  35208  27249  32856  24832  28389  30859  21957  25595  19587  26835  28856 
+    Q:G0  (M=28N+1)         44859 15403  15799  12629  12297  0      15287  15403  16361  15799  12285  12629  12297  15287  16361 
+    Q:G1  (M=28N-3)         44794 15402  15779  12608  12295  0      15250  15402  16330  15779  12255  12608  12295  15250  16330 
+    Q:G2  (M=28N+9)         44880 15466  15820  12705  12311  0      15315  15466  16431  15820  12283  12705  12311  15315  16431 
+done 58.5 s
+
+==============================================================================================================
+CELL: shadowD6D7 S8 fit test: is Q:F0 a signed lattice count on x^2-5y^2 inside a cone (and sanity run on Q:f0)
+--------------------------------------------------------------------------------------------------------------
+sanity (A family): Q:f0 on x^2-10y^2 = 40N+1, cone 5|y|<x, classes (x mod 10, y mod 4)
+Q:f0           D=10 form x^2-10 y^2 = 40 N + 1  cone 5|y|<1 x  classes (x mod 10, y mod 4): rank 4 of 40, max|w| = 1, residual nonzero at 0 of 6001 coefficients
+family B guess scan: Q:F0 on x^2 - 5 y^2 = 30 N + 1
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 5|y|<1 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 2, residual nonzero at 2725 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 5|y|<1 x  classes (x mod 30, y mod 12): rank 20 of 360, max|w| = 1, residual nonzero at 2677 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 4|y|<1 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 2, residual nonzero at 2703 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 4|y|<1 x  classes (x mod 30, y mod 12): rank 20 of 360, max|w| = 1, residual nonzero at 2650 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 3|y|<1 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 2, residual nonzero at 2564 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 3|y|<1 x  classes (x mod 30, y mod 12): rank 20 of 360, max|w| = 1073572500, residual nonzero at 2542 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 5|y|<2 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 1073572500, residual nonzero at 2378 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 30 N + 1  cone 5|y|<2 x  classes (x mod 30, y mod 12): rank 20 of 360, max|w| = 1073572500, residual nonzero at 2208 of 6001 coefficients
+elapsed 0.3 s
+
+==============================================================================================================
+CELL: shadowD6D7 S8 fit test of Q:F0 on the ring-of-integers norm form x^2-5y^2 = 120N+4 with several cones
+--------------------------------------------------------------------------------------------------------------
+Q:F0 on x^2-5y^2 = 120N+4 (ring of integers: x = y mod 2 allowed), cone den|y|<num x
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 5|y|<2 x  classes (x mod 10, y mod 12): rank 12 of 120, max|w| = 1073572500, residual nonzero at 3093 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 5|y|<2 x  classes (x mod 20, y mod 12): rank 18 of 240, max|w| = 1073572500, residual nonzero at 2953 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 5|y|<1 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 1073572500, residual nonzero at 1939 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 5|y|<1 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 1073572500, residual nonzero at 1780 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 4|y|<1 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 1073572500, residual nonzero at 2353 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 4|y|<1 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 2, residual nonzero at 2256 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 3|y|<1 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 1073572500, residual nonzero at 2134 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 3|y|<1 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 1073572500, residual nonzero at 2325 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 7|y|<3 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 1073572500, residual nonzero at 3043 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 7|y|<3 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 1073572499, residual nonzero at 2867 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 9|y|<4 x  classes (x mod 10, y mod 12): rank 8 of 120, max|w| = 1073572500, residual nonzero at 2911 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 9|y|<4 x  classes (x mod 20, y mod 12): rank 12 of 240, max|w| = 1073572500, residual nonzero at 2928 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 6|y|<1 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 2, residual nonzero at 1580 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 6|y|<1 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 2, residual nonzero at 1335 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 7|y|<2 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 1073572500, residual nonzero at 2443 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 7|y|<2 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 1073572500, residual nonzero at 2223 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 8|y|<3 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 7, residual nonzero at 2212 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 8|y|<3 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 19, residual nonzero at 3078 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 9|y|<2 x  classes (x mod 10, y mod 12): rank 14 of 120, max|w| = 1073572500, residual nonzero at 1912 of 6001 coefficients
+Q:F0           D=5 form x^2-5 y^2 = 120 N + 4  cone 9|y|<2 x  classes (x mod 20, y mod 12): rank 20 of 240, max|w| = 2, residual nonzero at 1816 of 6001 coefficients
+
+==============================================================================================================
+CELL: shadowD6D7 first run of derive_D7.py: Zwegers-lattice pair/sign derivation vs register laws and scan holds
+--------------------------------------------------------------------------------------------------------------
+whole-window holds read from the scan: 366
+A {'primes_present_register': 35, 'primes_present_derived': 35, 'pair_sign_equal_register': 66, 'pair_sign_unequal': 0, 'data_holds_equal_derived': 66, 'data_holds_unequal': 0}
+B {'primes_present_register': 35, 'primes_present_derived': 35, 'pair_sign_equal_register': 31, 'pair_sign_unequal': 35, 'data_holds_equal_derived': 31, 'data_holds_unequal': 35}
+C {'primes_present_register': 27, 'primes_present_derived': 0, 'pair_sign_equal_register': 0, 'pair_sign_unequal': 0, 'data_holds_equal_derived': 66, 'data_holds_unequal': 0}
+G {'primes_present_register': 34, 'primes_present_derived': 34, 'pair_sign_equal_register': 66, 'pair_sign_unequal': 0, 'data_holds_equal_derived': 66, 'data_holds_unequal': 0}
+unequal cases (first 12):
+   (7, 'B', 'derived vs register', [(('F0', 'F1'), 1), (('F1', 'F0'), -1), (('chi0', 'chi1'), 1), (('chi1', 'chi0'), -1)], [(('F0', 'F1'), 1), (('chi0', 'chi1'), 1)])
+   (7, 'B', 'derived vs data', [(('F0', 'F1'), 1), (('F1', 'F0'), -1), (('chi0', 'chi1'), 1), (('chi1', 'chi0'), -1)], [(('F0', 'F1'), 1), (('chi0', 'chi1'), 1)])
+   (13, 'B', 'derived vs register', [(('F0', 'F1'), -1), (('F1', 'F0'), 1), (('chi0', 'chi1'), -1), (('chi1', 'chi0'), 1)], [(('F0', 'F1'), -1), (('chi0', 'chi1'), -1)])
+   (13, 'B', 'derived vs data', [(('F0', 'F1'), -1), (('F1', 'F0'), 1), (('chi0', 'chi1'), -1), (('chi1', 'chi0'), 1)], [(('F0', 'F1'), -1), (('chi0', 'chi1'), -1)])
+   (17, 'B', 'derived vs register', [(('F0', 'F1'), 1), (('F1', 'F0'), -1), (('chi0', 'chi1'), 1), (('chi1', 'chi0'), -1)], [(('F0', 'F1'), 1), (('chi0', 'chi1'), 1)])
+   (17, 'B', 'derived vs data', [(('F0', 'F1'), 1), (('F1', 'F0'), -1), (('chi0', 'chi1'), 1), (('chi1', 'chi0'), -1)], [(('F0', 'F1'), 1), (('chi0', 'chi1'), 1)])
+   (23, 'B', 'derived vs register', [(('F0', 'F1'), -1), (('F1', 'F0'), 1), (('chi0', 'chi1'), -1), (('chi1', 'chi0'), 1)], [(('F0', 'F1'), -1), (('chi0', 'chi1'), -1)])
+   (23, 'B', 'derived vs data', [(('F0', 'F1'), -1), (('F1', 'F0'), 1), (('chi0', 'chi1'), -1), (('chi1', 'chi0'), 1)], [(('F0', 'F1'), -1), (('chi0', 'chi1'), -1)])
+   (37, 'B', 'derived vs register', [(('F0', 'F1'), 1), (('F1', 'F0'), -1), (('chi0', 'chi1'), 1), (('chi1', 'chi0'), -1)], [(('F0', 'F1'), 1), (('chi0', 'chi1'), 1)])
+   (37, 'B', 'derived vs data', [(('F0', 'F1'), 1), (('F1', 'F0'), -1), (('chi0', 'chi1'), 1), (('chi1', 'chi0'), -1)], [(('F0', 'F1'), 1), (('chi0', 'chi1'), 1)])
+   (43, 'B', 'derived vs register', [(('F0', 'F1'), -1), (('F1', 'F0'), 1), (('chi0', 'chi1'), -1), (('chi1', 'chi0'), 1)], [(('F0', 'F1'), -1), (('chi0', 'chi1'), -1)])
+   (43, 'B', 'derived vs data', [(('F0', 'F1'), -1), (('F1', 'F0'), 1), (('chi0', 'chi1'), -1), (('chi1', 'chi0'), 1)], [(('F0', 'F1'), -1), (('chi0', 'chi1'), -1)])
+elapsed 1.7 s
+

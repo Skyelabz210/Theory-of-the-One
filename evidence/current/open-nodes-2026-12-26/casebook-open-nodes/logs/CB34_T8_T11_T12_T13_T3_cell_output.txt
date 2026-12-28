@@ -1,0 +1,58 @@
+{"t":"2026-12-26T19:28:09.279Z","stream":"stdout","text":"== C-B34 calibration (operator reading + row convention) against casebook B-34"}
+{"t":"2026-12-26T19:28:09.470Z","stream":"stdout","text":"lane 5 q=7 deg 1: unique coef(c0..)=[2] expect [2]; rows 239900 expect 239900; mism 0; lower fewest {} expect {} -\u003e MATCH"}
+{"t":"2026-12-26T19:28:09.720Z","stream":"stdout","text":"lane 7 q=5 deg 1: unique coef(c0..)=[5] expect [5]; rows 493715 expect 493715; mism 0; lower fewest {} expect {} -\u003e MATCH"}
+{"t":"2026-12-26T19:28:10.003Z","stream":"stdout","text":"lane 13 q=5 deg 1: unique coef(c0..)=[7] expect [7]; rows 531693 expect 531693; mism 0; lower fewest {} expect {} -\u003e MATCH"}
+{"t":"2026-12-26T19:28:10.256Z","stream":"stdout","text":"lane 11 q=5 deg 2: unique coef(c0..)=[1, 8] expect [1, 8]; rows 20945 expect 20945; mism 0; lower fewest {1: 18534} expect {1: 18534} -\u003e MATCH"}
+{"t":"2026-12-26T19:28:10.298Z","stream":"stdout","text":"lane 17 q=5 deg 2: unique coef(c0..)=[3, 9] expect [3, 9]; rows 1445 expect 1445; mism 0; lower fewest {1: 1277} expect {1: 1277} -\u003e MATCH"}
+{"t":"2026-12-26T19:28:10.322Z","stream":"stdout","text":"lane 19 q=5 deg 2: unique coef(c0..)=[0, 1] expect [0, 1]; rows 1454 expect 1454; mism 0; lower fewest {1: 1329} expect {1: 1329} -\u003e MATCH"}
+{"t":"2026-12-26T19:28:10.346Z","stream":"stdout","text":"lane 23 q=5 deg 3: unique coef(c0..)=[20, 19, 2] expect [20, 19, 2]; rows 59 expect 59; mism 0; lower fewest {1: 52, 2: 49} expect {1: 52, 2: 49} -\u003e MATCH"}
+{"t":"2026-12-26T19:28:10.346Z","stream":"stdout","text":"C-B34: PASS"}
+{"t":"2026-12-26T19:28:10.346Z","stream":"stdout","text":"== T-8.0 calibration: 48 rows of square_relation_two_multipliers_together.csv"}
+{"t":"2026-12-26T19:28:11.788Z","stream":"stdout","text":"T-8.0 rows matched: 48 of 48"}
+{"t":"2026-12-26T19:28:11.788Z","stream":"stdout","text":"== T-8 at 30,000,000 entries on lanes 17, 19, 23 (class, q: addresses, two_step_not_zero, law_alone, tower_alone)"}
+{"t":"2026-12-26T19:28:11.911Z","stream":"stdout","text":" lane 17 q=5 law=12 tow=1  class-1: (22590, 20234, 20234, 21224)   class+1: (22586, 21249, 21241, 21203)"}
+{"t":"2026-12-26T19:28:11.998Z","stream":"stdout","text":" lane 17 q=7 law=4 tow=5  class-1: (5880, 5222, 5222, 5550)   class+1: (5879, 5518, 5528, 5551)"}
+{"t":"2026-12-26T19:28:12.110Z","stream":"stdout","text":" lane 17 q=11 law=6 tow=15  class-1: (966, 0, 848, 920)   class+1: (962, 889, 904, 917)"}
+{"t":"2026-12-26T19:28:12.217Z","stream":"stdout","text":" lane 17 q=13 law=3 tow=12  class-1: (495, 428, 428, 475)   class+1: (493, 473, 469, 454)"}
+{"t":"2026-12-26T19:28:12.422Z","stream":"stdout","text":" lane 19 q=5 law=18 tow=2  class-1: (22737, 20656, 20656, 21556)   class+1: (22736, 21576, 21545, 21516)"}
+{"t":"2026-12-26T19:28:12.528Z","stream":"stdout","text":" lane 19 q=7 law=1 tow=2  class-1: (5920, 5356, 5356, 5597)   class+1: (5916, 5622, 5646, 5605)"}
+{"t":"2026-12-26T19:28:12.611Z","stream":"stdout","text":" lane 19 q=11 law=18 tow=9  class-1: (972, 881, 881, 921)   class+1: (969, 923, 914, 924)"}
+{"t":"2026-12-26T19:28:12.699Z","stream":"stdout","text":" lane 19 q=13 law=12 tow=9  class-1: (498, 445, 445, 480)   class+1: (496, 470, 474, 471)"}
+{"t":"2026-12-26T19:28:12.859Z","stream":"stdout","text":" lane 23 q=5 law=20 tow=0  class-1: (22957, 21861, 21932, 21964)   class+1: (22956, 22003, 21987, 21948)"}
+{"t":"2026-12-26T19:28:12.969Z","stream":"stdout","text":" lane 23 q=7 law=5 tow=10  class-1: (5977, 5686, 5662, 5693)   class+1: (5973, 5695, 5702, 5731)"}
+{"t":"2026-12-26T19:28:13.053Z","stream":"stdout","text":" lane 23 q=11 law=2 tow=18  class-1: (980, 938, 900, 936)   class+1: (979, 944, 925, 935)"}
+{"t":"2026-12-26T19:28:13.131Z","stream":"stdout","text":" lane 23 q=13 law=19 tow=12  class-1: (504, 476, 480, 476)   class+1: (500, 480, 475, 482)"}
+{"t":"2026-12-26T19:28:13.131Z","stream":"stdout","text":"T-8.1: lane 17, class -1, q=11 at 30M: addresses 966 two_step_not_zero 0 -\u003e PASS"}
+{"t":"2026-12-26T19:28:13.131Z","stream":"stdout","text":"== degree of the minimal polynomial of T(q^2) on class -1 (tables of 30M), first consistent degree"}
+{"t":"2026-12-26T19:28:13.334Z","stream":"stdout","text":" lane 11 q=5: degree 2 rows 20945 unique coef [1, 8]; inconsistent below: [(1, 523636)]"}
+{"t":"2026-12-26T19:28:13.551Z","stream":"stdout","text":" lane 17 q=5: degree 2 rows 21686 unique coef [3, 9]; inconsistent below: [(1, 542117)]"}
+{"t":"2026-12-26T19:28:13.771Z","stream":"stdout","text":" lane 19 q=5: degree 2 rows 21827 unique coef [0, 1]; inconsistent below: [(1, 545685)]"}
+{"t":"2026-12-26T19:28:13.982Z","stream":"stdout","text":" lane 23 q=5: degree 3 rows 882 unique coef [20, 19, 2]; inconsistent below: [(1, 550957), (2, 22037)]"}
+{"t":"2026-12-26T19:28:14.129Z","stream":"stdout","text":" lane 11 q=7: degree 2 rows 5563 unique coef [2, 10]; inconsistent below: [(1, 272614)]"}
+{"t":"2026-12-26T19:28:14.264Z","stream":"stdout","text":" lane 17 q=7: degree 2 rows 5760 unique coef [0, 13]; inconsistent below: [(1, 282236)]"}
+{"t":"2026-12-26T19:28:14.399Z","stream":"stdout","text":" lane 19 q=7: degree 2 rows 5799 unique coef [9, 9]; inconsistent below: [(1, 284090)]"}
+{"t":"2026-12-26T19:28:14.533Z","stream":"stdout","text":" lane 23 q=7: degree 3 rows 118 unique coef [6, 8, 18]; inconsistent below: [(1, 286837), (2, 5855)]"}
+{"t":"2026-12-26T19:28:14.630Z","stream":"stdout","text":" lane 17 q=11: degree 2 rows 958 unique coef [5, 13]; inconsistent below: [(1, 115709)]"}
+{"t":"2026-12-26T19:28:14.721Z","stream":"stdout","text":" lane 17 q=13: degree 2 rows 491 unique coef [6, 12]; inconsistent below: [(1, 83041)]"}
+{"t":"2026-12-26T19:28:14.721Z","stream":"stdout","text":"== T-11: class 0, q=5, N=12M, degree 2 against staircase (a,b); T-12: class -1 quartics on lanes 41, 43"}
+{"t":"2026-12-26T19:28:14.781Z","stream":"stdout","text":" lane 37: class0 rows 498 (record 404); deg-1 fewest mismatches 472; deg-2 unique T^2+4T+32 (record T^2+4T+32) mism 0 -\u003e MATCH"}
+{"t":"2026-12-26T19:28:14.835Z","stream":"stdout","text":" lane 41: class0 rows 450 (record 365); deg-1 fewest mismatches 431; deg-2 unique T^2+1T+35 (record T^2+1T+35) mism 0 -\u003e MATCH"}
+{"t":"2026-12-26T19:28:14.894Z","stream":"stdout","text":" lane 43: class0 rows 429 (record 349); deg-1 fewest mismatches 414; deg-2 unique T^2+35T+28 (record T^2+35T+28) mism 0 -\u003e MATCH"}
+{"t":"2026-12-26T19:28:14.952Z","stream":"stdout","text":" lane 47: class0 rows 392 (record 320); deg-1 fewest mismatches 377; deg-2 unique T^2+11T+45 (record T^2+11T+45) mism 0 -\u003e MATCH"}
+{"t":"2026-12-26T19:28:15.025Z","stream":"stdout","text":" lane 53: class0 rows 348 (record 285); deg-1 fewest mismatches 333; deg-2 unique T^2+27T+14 (record T^2+27T+14) mism 0 -\u003e MATCH"}
+{"t":"2026-12-26T19:28:15.106Z","stream":"stdout","text":" lane 59: class0 rows 312 (record 256); deg-1 fewest mismatches 302; deg-2 unique T^2+10T+50 (record T^2+10T+50) mism 0 -\u003e MATCH"}
+{"t":"2026-12-26T19:28:15.107Z","stream":"stdout","text":"T-11 first half (degree-2 polynomial, 0 mismatches, equal to staircase): PASS"}
+{"t":"2026-12-26T19:28:15.168Z","stream":"stdout","text":" lane 41: class-1 rows 16 (record 14); quartic unique rank 4 coef(c0..c3) [21, 19, 6, 26] mism 0; cubic inconsistent; quadratic inconsistent -\u003e PASS"}
+{"t":"2026-12-26T19:28:15.227Z","stream":"stdout","text":" lane 43: class-1 rows 16 (record 14); quartic unique rank 4 coef(c0..c3) [1, 16, 0, 15] mism 0; cubic inconsistent; quadratic inconsistent -\u003e PASS"}
+{"t":"2026-12-26T19:28:15.227Z","stream":"stdout","text":"T-12: PASS"}
+{"t":"2026-12-26T19:28:15.227Z","stream":"stdout","text":"== T-3 depth 1 (class 0 values of p mod l, tables)"}
+{"t":"2026-12-26T19:28:15.768Z","stream":"stdout","text":" lane 5: class-0 rows 6000000, nonzero p mod l: 0"}
+{"t":"2026-12-26T19:28:16.288Z","stream":"stdout","text":" lane 7: class-0 rows 4285714, nonzero p mod l: 0"}
+{"t":"2026-12-26T19:28:16.804Z","stream":"stdout","text":" lane 11: class-0 rows 2727273, nonzero p mod l: 0"}
+{"t":"2026-12-26T19:28:17.286Z","stream":"stdout","text":" lane 13: class-0 rows 2307692, nonzero p mod l: 2109831"}
+{"t":"2026-12-26T19:28:17.768Z","stream":"stdout","text":" lane 17: class-0 rows 1764706, nonzero p mod l: 1656835"}
+{"t":"2026-12-26T19:28:18.251Z","stream":"stdout","text":" lane 19: class-0 rows 1578948, nonzero p mod l: 1490135"}
+{"t":"2026-12-26T19:28:18.745Z","stream":"stdout","text":" lane 23: class-0 rows 1304348, nonzero p mod l: 1239197"}
+{"t":"2026-12-26T19:28:18.944Z","stream":"stdout","text":" lane 29: class-0 rows 413793, nonzero p mod l: 398523"}
+{"t":"2026-12-26T19:28:19.159Z","stream":"stdout","text":" lane 31: class-0 rows 387097, nonzero p mod l: 374345"}
+{"t":"2026-12-26T19:28:19.159Z","stream":"stdout","text":"loadavg (3.14990234375, 4.66064453125, 5.05859375)"}

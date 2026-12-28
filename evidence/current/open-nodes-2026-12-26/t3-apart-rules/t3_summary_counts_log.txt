@@ -1,0 +1,40 @@
+1. CELLS AND PASSES BY TIER (all three families), and by family
+   T1              : cells  59, PASS  59   by family: A 21, B 18, G 20
+   T2              : cells 221, PASS 221   by family: A 85, B 70, G 66
+   T3 (weak form)  : cells 268, PASS 268   by family: A 157, B 66, G 45
+   T1+T2 (strict)  : cells 280, PASS 280   by family: A 106, B 88, G 86
+   every cell      : cells 548, PASS 548   by family: A 263, B 154, G 131
+   primes with at least one cell: 374; smallest 347, largest 4211
+
+2. LAWS
+   family A: laws 1052; piece law fails somewhere in 250, holds on every term in 802; whole series holds on every term in 1052
+   family B: laws 308; piece law fails somewhere in 94, holds on every term in 214; whole series holds on every term in 308
+   family G: laws 393; piece law fails somewhere in 195, holds on every term in 198; whole series holds on every term in 393
+   all families: laws 1753; piece law fails in 539; holds in 1214; whole series holds in 1753
+
+3. SHORTEST WINDOW OF A CELL (K_min) BY FAMILY AND TIER
+   family A T1: K_min from 12 to 33; primes 349 to 593
+   family A T2: K_min from 2 to 11; primes 607 to 1789
+   family A T3: K_min from 1 to 1; primes 1811 to 4211
+   family B T1: K_min from 12 to 33; primes 347 to 577
+   family B T2: K_min from 2 to 11; primes 587 to 1553
+   family B T3: K_min from 1 to 1; primes 1567 to 2503
+   family G T1: K_min from 12 to 33; primes 347 to 577
+   family G T2: K_min from 2 to 11; primes 593 to 1451
+   family G T3: K_min from 1 to 1; primes 1471 to 2113
+
+4. PREDICTED-APART CELLS WITH A LAW THAT CANNOT FAIL (nvR_min = 0: in at least one law of the cell the product part is zero at the source and at the target on every window term, so that law holds whatever the rule says)
+   family A T1: predicted apart  15; nvR_min = 0 at   0; nvR_min >= 1 at  15
+   family A T2: predicted apart  57; nvR_min = 0 at   0; nvR_min >= 1 at  57
+   family A T3: predicted apart 100; nvR_min = 0 at  94; nvR_min >= 1 at   6
+   family B T1: predicted apart  11; nvR_min = 0 at   0; nvR_min >= 1 at  11
+   family B T2: predicted apart  49; nvR_min = 0 at   0; nvR_min >= 1 at  49
+   family B T3: predicted apart  47; nvR_min = 0 at   0; nvR_min >= 1 at  47
+   family G T1: predicted apart  11; nvR_min = 0 at   0; nvR_min >= 1 at  11
+   family G T2: predicted apart  32; nvR_min = 0 at   0; nvR_min >= 1 at  32
+   family G T3: predicted apart  23; nvR_min = 0 at   0; nvR_min >= 1 at  23
+
+5. WINDOW THAT WOULD GIVE EVERY LAW OF THE LARGEST CELL TWO TERMS (r < l^2 in every law, so N = 2 l^2 is enough)
+   family A: largest prime with a cell 4211; 2 l^2 = 35465042
+   family B: largest prime with a cell 2503; 2 l^2 = 12530018
+   family G: largest prime with a cell 2113; 2 l^2 = 8929538

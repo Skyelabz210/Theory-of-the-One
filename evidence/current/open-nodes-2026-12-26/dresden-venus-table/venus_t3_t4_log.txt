@@ -1,0 +1,171 @@
+venus TEST 3 and TEST 4   (cell start 2026-12-26 19:05:31 container clock)
+---- statements written before the run (file venus_prereg_t3_t4.txt) ----
+venus: TESTS 3 and 4, statements written BEFORE the run (cell printed these lines first, then computed)
+
+TEST 3, sites (open test 3 of the brief)
+  Claim under test: the first run's offsets do not depend on where the observer stood.  The first run used Chichen Itza
+  (20.683 N, 88.569 W).  Copan, Tikal and Mayapan are the three other sites the brief names.
+  Test: move the observer to each site (coordinates from Wikipedia, read 2026-12-26, listed below), redo the whole
+  PyEphem calculation (conjunction day, Venus horizon crossing, Sun depression at the crossing, first/last appearance
+  days for the 4.5 / 5.5 / 6.5 degree rules), build the same station table (2 bases x 2 C x 4 stations = 16 middle offsets
+  per site, rule 5.5, middle = 33rd of the 65 sorted cycles) and subtract the Chichen Itza middle offset.
+  PASS: all 48 differences (3 sites x 16) are within 1 day, and the spread over all four sites of every one of the 16
+        middle offsets is at most 1 day.
+  FAIL: any difference larger than 1 day.  On FAIL: list the events and offsets that differ and say why (latitude changes
+        the depression at the crossing, longitude changes the local day label), then run the next test at once.
+  Expectation written before the run: PASS (latitude 14.8 to 20.7 N moves the horizon-crossing time of Venus by minutes
+        only; the local day label moves by at most 4 minutes of clock).  Coordinates and the five-minute scale are
+        my expectation, not a result.
+
+TEST 4, day boundary (open test 4 of the brief)
+  Claim under test: counting the day from sunrise or from sunset instead of midnight moves no station offset by more
+  than 1 day.
+  Test: for every event of the 5.5 rule (and 4.5 / 6.5) take the actual instant of Venus's horizon crossing and the
+  actual sunrise and sunset (Sun's centre at altitude -0.8333 deg, no refraction model beyond that standard value) of the
+  same civil day.  Relabel the event under three boundary conventions, using the actual instants:
+    V1  the day begins at sunrise and carries the civil date of that sunrise;
+    V2  the day begins at sunset and carries the civil date of the daylight that follows;
+    V3  the day begins at sunset and carries the civil date of that sunset.
+  Then rebuild the station table and subtract the midnight value (V0).
+  PASS: every middle offset, and every one of the 1040 x 3 per-cycle offsets, moves by at most 1 day under V1, V2, V3.
+  FAIL: any move larger than 1 day; then find which events (which kind of appearance, which minutes before sunrise or
+        after sunset) and why.
+  Expectation written before the run: PASS with a move of exactly 1 day for the two morning stations under V1/V3
+        (offset +1) and for the two evening stations under V2 (offset -1), and 0 for the others; this follows if every
+        morning crossing precedes sunrise and every evening crossing follows sunset.  The run checks that with the instants.
+---- end of statements; computation starts now ----
+
+cached first-run scan (PyEphem, baseline IEEE 754): 775 conjunctions, site Chichen Itza (first run)
+PyEphem version 4.2.1 | the table side below is exact integers
+
+0. CHECK: conjunction instants do not depend on the site (Copan, scan days 1947143..1948643)
+   conjunctions in window: Copan 5 | first run 5 | instants identical (exact float equality): True
+
+site Chichen Itza (first run)   lat 20.683 N lon 88.569 W | roots solved 51603 | 35.0 s | source: first run's pick; Wikipedia https://en.wikipedia.org/wiki/Chichen_Itza gives 20.68306 N 88.56861 W
+site Copan                      lat 14.8375 N lon 89.1425 W | roots solved 50412 | 49.0 s | source: Wikipedia https://en.wikipedia.org/wiki/Cop%C3%A1n : 14 50 15 N 89 08 33 W = 14.83750 N 89.14250 W
+site Tikal                      lat 17.22194 N lon 89.62361 W | roots solved 50831 | 61.1 s | source: Wikipedia https://en.wikipedia.org/wiki/Tikal : 17 13 19 N 89 37 25 W = 17.22194 N 89.62361 W
+site Mayapan                    lat 20.62944 N lon 89.46056 W | roots solved 51588 | 64.4 s | source: Wikipedia https://en.wikipedia.org/wiki/Mayapan : 20 37 46 N 89 27 38 W = 20.62944 N 89.46056 W
+
+REGRESSION at the first run's site: event days of all 3 rules x 4 kinds identical to the first run's cached events: True
+
+TEST 3 (sites). Middle offsets (table day - actual event day, 5.5 rule), days; middle = 33rd of 65 sorted cycles
+ site Chichen Itza (first run)
+   base 9.9.9.16.0 C=584283 : FMA -14  LMA -41  FEA +0  LEA -13
+   base 9.9.9.16.0 C=584285 : FMA -12  LMA -39  FEA +2  LEA -11
+   base 10.5.6.4.0 C=584283 : FMA +1  LMA -26  FEA +15  LEA +2
+   base 10.5.6.4.0 C=584285 : FMA +3  LMA -24  FEA +17  LEA +4
+ site Copan
+   base 9.9.9.16.0 C=584283 : FMA -14  LMA -42  FEA +1  LEA -13
+   base 9.9.9.16.0 C=584285 : FMA -12  LMA -40  FEA +3  LEA -11
+   base 10.5.6.4.0 C=584283 : FMA +1  LMA -27  FEA +16  LEA +2
+   base 10.5.6.4.0 C=584285 : FMA +3  LMA -25  FEA +18  LEA +4
+ site Tikal
+   base 9.9.9.16.0 C=584283 : FMA -14  LMA -42  FEA +0  LEA -13
+   base 9.9.9.16.0 C=584285 : FMA -12  LMA -40  FEA +2  LEA -11
+   base 10.5.6.4.0 C=584283 : FMA +1  LMA -27  FEA +16  LEA +2
+   base 10.5.6.4.0 C=584285 : FMA +3  LMA -25  FEA +18  LEA +4
+ site Mayapan
+   base 9.9.9.16.0 C=584283 : FMA -14  LMA -41  FEA +0  LEA -13
+   base 9.9.9.16.0 C=584285 : FMA -12  LMA -39  FEA +2  LEA -11
+   base 10.5.6.4.0 C=584283 : FMA +1  LMA -26  FEA +15  LEA +2
+   base 10.5.6.4.0 C=584285 : FMA +3  LMA -24  FEA +17  LEA +4
+
+differences of the middle offset, site minus Chichen Itza (5.5 rule); 16 per site
+   Copan      differences over the 16 (base, C, station): {-1: 4, 0: 8, 1: 4} | largest |difference| 1
+   Tikal      differences over the 16 (base, C, station): {-1: 4, 0: 10, 1: 2} | largest |difference| 1
+   Mayapan    differences over the 16 (base, C, station): {0: 16} | largest |difference| 0
+   largest spread (max - min over the four sites) of any of the 16 middle offsets: 1 day(s)
+
+per-cycle offsets (1040 per rule), site minus Chichen Itza: histogram of the difference, by rule
+   Copan    rule 4.5: {-4: 4, -3: 48, -2: 56, -1: 184, 0: 420, 1: 304, 2: 24}
+   Copan    rule 5.5: {-4: 22, -3: 48, -2: 58, -1: 162, 0: 418, 1: 260, 2: 70, 3: 2}
+   Copan    rule 6.5: {-5: 2, -4: 44, -3: 44, -2: 54, -1: 138, 0: 404, 1: 256, 2: 76, 3: 22}
+   Tikal    rule 4.5: {-3: 2, -2: 50, -1: 176, 0: 612, 1: 200}
+   Tikal    rule 5.5: {-3: 10, -2: 64, -1: 170, 0: 554, 1: 236, 2: 6}
+   Tikal    rule 6.5: {-3: 20, -2: 72, -1: 158, 0: 530, 1: 220, 2: 40}
+   Mayapan  rule 4.5: {-1: 6, 0: 1026, 1: 8}
+   Mayapan  rule 5.5: {-1: 2, 0: 1030, 1: 8}
+   Mayapan  rule 6.5: {-1: 2, 0: 1036, 1: 2}
+
+middle offsets for the 4.5 and 6.5 rules: largest |site - Chichen| over 16 x 3 sites
+   rule 4.5: 1
+   rule 6.5: 1
+
+event level (conjunction by conjunction, same conjunction), event day at site minus event day at Chichen Itza, rule 5.5:
+  site Copan
+   local day label of the conjunction itself, site - Chichen: {-1: 3, 0: 772}
+   FMA: n=387  {-1: 88, 0: 251, 1: 48}
+   LMA: n=386  {-1: 66, 0: 103, 1: 56, 2: 60, 3: 59, 4: 42}
+   FEA: n=386  {-3: 1, -2: 99, -1: 172, 0: 114}
+   LEA: n=387  {-1: 68, 0: 166, 1: 124, 2: 29}
+  site Tikal
+   local day label of the conjunction itself, site - Chichen: {-1: 5, 0: 770}
+   FMA: n=387  {-1: 56, 0: 300, 1: 31}
+   LMA: n=386  {-1: 36, 0: 147, 1: 96, 2: 88, 3: 19}
+   FEA: n=386  {-2: 4, -1: 216, 0: 166}
+   LEA: n=387  {-1: 43, 0: 231, 1: 113}
+  site Mayapan
+   local day label of the conjunction itself, site - Chichen: {-1: 5, 0: 770}
+   FMA: n=387  {-1: 2, 0: 385}
+   LMA: n=386  {0: 383, 1: 3}
+   FEA: n=386  {-1: 9, 0: 377}
+   LEA: n=387  {0: 387}
+
+why (baseline IEEE 754): Sun depression at Venus's horizon crossing on the same civil day, site minus Chichen, degrees
+   Copan    morning  days 25106: min -2.985  median +0.029  max +1.058  mean -0.227
+   Copan    evening  days 25130: min -2.660  median +0.045  max +1.733  mean -0.238
+   Tikal    morning  days 25364: min -1.795  median +0.021  max +0.598  mean -0.138
+   Tikal    evening  days 25356: min -1.607  median +0.026  max +1.058  mean -0.147
+   Mayapan  morning  days 25812: min -0.027  median +0.001  max +0.013  mean -0.001
+   Mayapan  evening  days 25770: min -0.027  median -0.000  max +0.015  mean -0.004
+
+TEST 3 largest |middle-offset difference| vs Chichen Itza: 1 day(s); largest spread over four sites: 1 day(s)
+TEST 3 STATUS: PASS   (criterion: every difference <= 1 day and spread <= 1 day)
+
+TEST 4 (day boundary). Actual instants (baseline IEEE 754): Venus horizon crossing, sunrise, sunset (Sun centre altitude -0.8333 deg)
+ site Chichen Itza (first run): events with the crossing on the wrong side of sunrise/sunset: 0 of 4638
+   rule 4.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 15.7 med 19.5 max 24.4 | LMA min 15.7 med 17.0 max 18.5 | FEA min 15.7 med 17.0 max 18.7 | LEA min 15.7 med 19.4 max 24.6
+   rule 5.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 20.0 med 24.0 max 29.0 | LMA min 20.0 med 21.5 max 23.3 | FEA min 20.0 med 21.5 max 23.5 | LEA min 20.1 med 24.0 max 29.3
+   rule 6.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 24.3 med 28.4 max 33.2 | LMA min 24.3 med 26.0 max 28.2 | FEA min 24.3 med 26.0 max 28.3 | LEA min 24.4 med 28.4 max 34.1
+   label identity: V3 labels == V1 labels for every event: True
+   V1 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V2 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {0: 780}, 'LMA': {0: 780}, 'FEA': {-1: 780}, 'LEA': {-1: 780}}
+   V3 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V0 (midnight) table equals the Test-3 site table: True
+ site Copan: events with the crossing on the wrong side of sunrise/sunset: 0 of 4638
+   rule 4.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 15.3 med 18.8 max 23.5 | LMA min 15.2 med 16.4 max 17.9 | FEA min 15.2 med 16.4 max 17.9 | LEA min 15.2 med 19.0 max 23.6
+   rule 5.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 19.4 med 23.2 max 28.2 | LMA min 19.3 med 20.7 max 22.4 | FEA min 19.4 med 20.8 max 22.5 | LEA min 19.4 med 23.2 max 28.2
+   rule 6.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 23.5 med 27.4 max 32.6 | LMA min 23.5 med 25.0 max 27.0 | FEA min 23.5 med 25.1 max 27.0 | LEA min 24.0 med 27.4 max 32.9
+   label identity: V3 labels == V1 labels for every event: True
+   V1 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V2 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {0: 780}, 'LMA': {0: 780}, 'FEA': {-1: 780}, 'LEA': {-1: 780}}
+   V3 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V0 (midnight) table equals the Test-3 site table: True
+ site Tikal: events with the crossing on the wrong side of sunrise/sunset: 0 of 4638
+   rule 4.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 15.5 med 19.2 max 24.0 | LMA min 15.4 med 16.6 max 18.0 | FEA min 15.5 med 16.6 max 18.3 | LEA min 15.4 med 19.1 max 24.0
+   rule 5.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 19.7 med 23.5 max 28.2 | LMA min 19.6 med 21.0 max 22.7 | FEA min 19.6 med 21.0 max 22.9 | LEA min 19.8 med 23.6 max 28.2
+   rule 6.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 23.9 med 27.9 max 32.8 | LMA min 23.7 med 25.4 max 27.4 | FEA min 23.8 med 25.4 max 27.6 | LEA min 23.8 med 27.9 max 33.1
+   label identity: V3 labels == V1 labels for every event: True
+   V1 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V2 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {0: 780}, 'LMA': {0: 780}, 'FEA': {-1: 780}, 'LEA': {-1: 780}}
+   V3 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V0 (midnight) table equals the Test-3 site table: True
+ site Mayapan: events with the crossing on the wrong side of sunrise/sunset: 0 of 4638
+   rule 4.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 15.7 med 19.5 max 24.4 | LMA min 15.7 med 17.0 max 18.5 | FEA min 15.7 med 17.0 max 18.7 | LEA min 15.8 med 19.4 max 24.6
+   rule 5.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 20.1 med 24.0 max 29.0 | LMA min 20.0 med 21.5 max 23.3 | FEA min 20.0 med 21.5 max 23.3 | LEA min 20.1 med 24.0 max 29.3
+   rule 6.5 minutes (morning: Venus crossing before sunrise; evening: after sunset): FMA min 24.2 med 28.4 max 33.2 | LMA min 24.2 med 25.9 max 28.2 | FEA min 24.2 med 26.0 max 28.3 | LEA min 24.4 med 28.5 max 34.1
+   label identity: V3 labels == V1 labels for every event: True
+   V1 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V2 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {0: 780}, 'LMA': {0: 780}, 'FEA': {-1: 780}, 'LEA': {-1: 780}}
+   V3 offset change vs midnight, all 1040 x 3 per-cycle offsets, by station: {'FMA': {1: 780}, 'LMA': {1: 780}, 'FEA': {0: 780}, 'LEA': {0: 780}}
+   V0 (midnight) table equals the Test-3 site table: True
+
+TEST 4 middle offsets (5.5 rule) at the first run's site, midnight V0 and change under V1, V2, V3 (days)
+   base 9.9.9.16.0 C=584283 : FMA -14 (V1 +1, V2 +0, V3 +1); LMA -41 (V1 +1, V2 +0, V3 +1); FEA +0 (V1 +0, V2 -1, V3 +0); LEA -13 (V1 +0, V2 -1, V3 +0)
+   base 9.9.9.16.0 C=584285 : FMA -12 (V1 +1, V2 +0, V3 +1); LMA -39 (V1 +1, V2 +0, V3 +1); FEA +2 (V1 +0, V2 -1, V3 +0); LEA -11 (V1 +0, V2 -1, V3 +0)
+   base 10.5.6.4.0 C=584283 : FMA +1 (V1 +1, V2 +0, V3 +1); LMA -26 (V1 +1, V2 +0, V3 +1); FEA +15 (V1 +0, V2 -1, V3 +0); LEA +2 (V1 +0, V2 -1, V3 +0)
+   base 10.5.6.4.0 C=584285 : FMA +3 (V1 +1, V2 +0, V3 +1); LMA -24 (V1 +1, V2 +0, V3 +1); FEA +17 (V1 +0, V2 -1, V3 +0); LEA +4 (V1 +0, V2 -1, V3 +0)
+TEST 4 largest |middle-offset change| over 4 sites x 16 x 3 rules x V1,V2,V3: 1 day(s); largest |per-cycle offset change|: 1 day(s)
+TEST 4 STATUS: PASS   (criterion: every move <= 1 day)
+
+files: venus_t3_sites_station_offsets.csv, venus_t4_boundary_station_offsets.csv, venus_t4_event_instants_rule55.csv (6184 rows)

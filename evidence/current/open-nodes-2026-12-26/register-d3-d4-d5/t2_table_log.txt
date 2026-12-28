@@ -1,0 +1,47 @@
+primes l >= 7, l <= 1999 with (5/l) = -1: 154
+control: the earlier log's lines for l = 7 .. 337 (q^1,400,000): reproduced by this script from the 4,000,000 arrays: 35 of 35 (terms, nonzero terms and holds)
+
+RESULT  Q:F1(l^2 n + r) = -eps5(l) (Q:F0(n) - (q;q)(n))  and  Q:chi1(l^2 n + r) = -eps5(l) (Q:chi0(n) - 2 (q;q)(n)),  r = (l^2 - 19)/30
+   window q^1.4M, l <= 337        : cases (prime, pair) 70; hold on every available term in both lanes 70; with at least 8 terms and 6 nonzero (evidence) 70, of which hold 70; failures none
+   window q^  4M, l <= 337        : cases (prime, pair) 70; hold on every available term in both lanes 70; with at least 8 terms and 6 nonzero (evidence) 70, of which hold 70; failures none
+   window q^1.4M, 337 < l <= 1999 : cases (prime, pair) 238; hold on every available term in both lanes 238; with at least 8 terms and 6 nonzero (evidence) 13, of which hold 13; failures none
+   window q^  4M, 337 < l <= 1999 : cases (prime, pair) 238; hold on every available term in both lanes 238; with at least 8 terms and 6 nonzero (evidence) 58, of which hold 58; failures none
+   window q^1.4M, all l <= 1999   : cases (prime, pair) 308; hold on every available term in both lanes 308; with at least 8 terms and 6 nonzero (evidence) 83, of which hold 83; failures none
+   window q^  4M, all l <= 1999   : cases (prime, pair) 308; hold on every available term in both lanes 308; with at least 8 terms and 6 nonzero (evidence) 128, of which hold 128; failures none
+   controls on the evidence cases at q^4M (other sign; constant left on the target; both): cases that hold other sign 0 of 128; constant left on 0 of 128; both 0 of 128
+   largest prime with at least 8 terms: 743; largest prime with a hold on at least 6 nonzero terms: 743
+   fewest nonzero terms among the evidence cases: 6; smallest K among them: 8
+
+per-prime lines for 337 < l <= 1999 with K >= 8 (l, r, sign, then each pair: terms, nonzero, holds):
+   l =  347 (r = 4013, sign -): F1->F0 holds (34 terms, 18 nonzero);  chi1->chi0 holds (34 terms, 24 nonzero)
+   l =  353 (r = 4153, sign +): F1->F0 holds (33 terms, 17 nonzero);  chi1->chi0 holds (33 terms, 23 nonzero)
+   l =  367 (r = 4489, sign -): F1->F0 holds (30 terms, 15 nonzero);  chi1->chi0 holds (30 terms, 22 nonzero)
+   l =  373 (r = 4637, sign +): F1->F0 holds (29 terms, 15 nonzero);  chi1->chi0 holds (29 terms, 22 nonzero)
+   l =  383 (r = 4889, sign +): F1->F0 holds (28 terms, 14 nonzero);  chi1->chi0 holds (28 terms, 21 nonzero)
+   l =  397 (r = 5253, sign -): F1->F0 holds (26 terms, 12 nonzero);  chi1->chi0 holds (26 terms, 19 nonzero)
+   l =  433 (r = 6249, sign +): F1->F0 holds (22 terms, 9 nonzero);  chi1->chi0 holds (22 terms, 16 nonzero)
+   l =  443 (r = 6541, sign +): F1->F0 holds (21 terms, 9 nonzero);  chi1->chi0 holds (21 terms, 15 nonzero)
+   l =  457 (r = 6961, sign -): F1->F0 holds (20 terms, 8 nonzero);  chi1->chi0 holds (20 terms, 14 nonzero)
+   l =  463 (r = 7145, sign +): F1->F0 holds (19 terms, 8 nonzero);  chi1->chi0 holds (19 terms, 13 nonzero)
+   l =  467 (r = 7269, sign -): F1->F0 holds (19 terms, 8 nonzero);  chi1->chi0 holds (19 terms, 13 nonzero)
+   l =  487 (r = 7905, sign -): F1->F0 holds (17 terms, 7 nonzero);  chi1->chi0 holds (17 terms, 12 nonzero)
+   l =  503 (r = 8433, sign +): F1->F0 holds (16 terms, 7 nonzero);  chi1->chi0 holds (16 terms, 12 nonzero)
+   l =  523 (r = 9117, sign +): F1->F0 holds (15 terms, 7 nonzero);  chi1->chi0 holds (15 terms, 12 nonzero)
+   l =  547 (r = 9973, sign -): F1->F0 holds (14 terms, 7 nonzero);  chi1->chi0 holds (14 terms, 11 nonzero)
+   l =  557 (r = 10341, sign -): F1->F0 holds (13 terms, 7 nonzero);  chi1->chi0 holds (13 terms, 11 nonzero)
+   l =  563 (r = 10565, sign +): F1->F0 holds (13 terms, 7 nonzero);  chi1->chi0 holds (13 terms, 11 nonzero)
+   l =  577 (r = 11097, sign -): F1->F0 holds (12 terms, 7 nonzero);  chi1->chi0 holds (12 terms, 10 nonzero)
+   l =  587 (r = 11485, sign -): F1->F0 holds (12 terms, 7 nonzero);  chi1->chi0 holds (12 terms, 10 nonzero)
+   l =  593 (r = 11721, sign +): F1->F0 holds (12 terms, 7 nonzero);  chi1->chi0 holds (12 terms, 10 nonzero)
+   l =  607 (r = 12281, sign -): F1->F0 holds (11 terms, 6 nonzero);  chi1->chi0 holds (11 terms, 9 nonzero)
+   l =  613 (r = 12525, sign +): F1->F0 holds (11 terms, 6 nonzero);  chi1->chi0 holds (11 terms, 9 nonzero)
+   l =  617 (r = 12689, sign -): F1->F0 holds (11 terms, 6 nonzero);  chi1->chi0 holds (11 terms, 9 nonzero)
+   l =  643 (r = 13781, sign +): F1->F0 holds (10 terms, 6 nonzero);  chi1->chi0 holds (10 terms, 9 nonzero)
+   l =  647 (r = 13953, sign -): F1->F0 holds (10 terms, 6 nonzero);  chi1->chi0 holds (10 terms, 9 nonzero)
+   l =  653 (r = 14213, sign +): F1->F0 holds (10 terms, 6 nonzero);  chi1->chi0 holds (10 terms, 9 nonzero)
+   l =  673 (r = 15097, sign +): F1->F0 holds (9 terms, 5 nonzero);  chi1->chi0 holds (9 terms, 8 nonzero)
+   l =  677 (r = 15277, sign -): F1->F0 holds (9 terms, 5 nonzero);  chi1->chi0 holds (9 terms, 8 nonzero)
+   l =  683 (r = 15549, sign +): F1->F0 holds (9 terms, 5 nonzero);  chi1->chi0 holds (9 terms, 8 nonzero)
+   l =  727 (r = 17617, sign -): F1->F0 holds (8 terms, 4 nonzero);  chi1->chi0 holds (8 terms, 7 nonzero)
+   l =  733 (r = 17909, sign +): F1->F0 holds (8 terms, 4 nonzero);  chi1->chi0 holds (8 terms, 7 nonzero)
+   l =  743 (r = 18401, sign +): F1->F0 holds (8 terms, 4 nonzero);  chi1->chi0 holds (8 terms, 7 nonzero)

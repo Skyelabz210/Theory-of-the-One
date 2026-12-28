@@ -1,0 +1,109 @@
+gen17.c sha256 e83fa9a03639fba3db9e22c18101be5cbf627125efa9cdf755f953ee89016743 (preregistered e83fa9a03639fba3db9e22c18101be5cbf627125efa9cdf755f953ee89016743)
+
+number of compositions of s = 483 into m cells, C(s+m-1, m-1) (upper bound on the sum over o in the exact tail):
+  m =  4: 1.901e+7
+  m =  5: 2.314e+9
+  m =  7: 1.841e+13
+  m = 11: 2.132e+20
+  m = 13: 3.949e+23
+  m = 17: 5.539e+29
+  m = 19: 4.534e+32
+
+node counts (REACHES / empirical tail below 1/2040):
+  D8  : 30 of 102 ; UNSETTLED 0
+  N1  : 0 of 102 ; UNSETTLED 0
+  N5  : 114 of 408 ; by shift: {'-12': 17, '-1': 40, '1': 26, '12': 31} ; UNSETTLED 0
+  N3  : 8 of 34 ; UNSETTLED 0
+  N4a : 17 of 102 ; N4b: 0 of 102 ; UNSETTLED 0 0
+  N4c : 0 of 102
+  N6  : 1 of 102 ; N6b: 1 of 102
+  N6 (K=20000): tests with empirical tail < 0.05: 28; < 0.01: 23; < 0.002: 19; tail < 0.05 among the 72 tests that did not REACH in D8: 5
+  N6b (K=200000): tests with empirical tail < 0.05: 28; < 0.01: 23; < 0.002: 19; tail < 0.05 among the 72 tests that did not REACH in D8: 5
+  N4c (K=20000): tests with empirical tail < 0.05: 24; < 0.01: 4; < 0.002: 1; tail < 0.05 among the 72 tests that did not REACH in D8: 5
+
+jitter empirical tails, window 1 (N6b) versus window 2 (N4c), by series (primes 3, 5, 7, 11, 13):
+  f    p3: 0.0020/0.0349 p5: 0.0011/0.0193 p7: 0.0008/0.0160 p11: 0.0007/0.0149 p13: 0.0007/0.0149
+  chi  p3: 0.0020/0.0349 p5: 0.0011/0.0208 p7: 0.0009/0.0180 p11: 0.0008/0.0166 p13: 0.0008/0.0164
+  phi  p3: 0.8458/0.3459 p5: 0.0085/0.0018 p7: 0.0011/0.0029 p11: 0.0009/0.0065 p13: 0.0006/0.0076
+  psi  p3: 0.0009/0.0263 p5: 0.0004/0.0163 p7: 0.0007/0.0248 p11: 0.0253/0.0867 p13: 0.0317/0.0870
+  phi1 p3: 0.5887/0.6980 p5: 0.2582/0.6919 p7: 0.0006/0.4912 p11: 0.0006/0.3067 p13: 0.0015/0.1856
+  f1   p3: 0.0049/0.1423 p5: 0.0128/0.1134 p7: 0.0565/0.1181 p11: 0.4315/0.2638 p13: 0.4761/0.3438
+  phi0 p3: 0.6829/0.1905 p5: 0.2441/0.0375 p7: 0.1713/0.0302 p11: 0.1821/0.0363 p13: 0.1859/0.0382
+
+file inventory (name, bytes, sha256 first 16):
+  D8_102_tests.csv                                    23766  e28290f9aab7bdc4
+  D8_102_tests_summary_log.txt                         9039  007a2c2eb20b6050
+  D8_N1_class_matched_102_tests.csv                   19135  0ef93fb3852e9780
+  D8_N1_log.txt                                       12693  0cd0fd552ad252a9
+  D8_N2_calibration_102_tests.csv                      8875  c7fce30659894bc6
+  D8_N2_log.txt                                       16491  52c04348d8ec3c85
+  D8_N2b_log.txt                                       3224  617edfdfdf81995d
+  D8_N3_log.txt                                        4308  4b304cb2ca49c79f
+  D8_N3_primes17_19_34_tests.csv                       9773  6b00131c6e142830
+  D8_N4_gen_log.txt                                    1092  d66ed45c38854178
+  D8_N4_log.txt                                       33923  2b5bed1d2ff32fd6
+  D8_N4a_window2_all_n_102_tests.csv                  20432  73849b37a0eaf749
+  D8_N4b_window2_class_102_tests.csv                  18501  4c39c86021acad51
+  D8_N4c_window2_jitter_102_tests.csv                  6498  059123f6a113e9a6
+  D8_N5_log.txt                                       43560  5a0a0580d9df8f87
+  D8_N5_shifted_408_tests.csv                         82765  e56b4d9f0c78ad7c
+  D8_N6_jitter_102_tests.csv                          10678  1a51c9e97ec841d5
+  D8_N6_log.txt                                       20344  ce717d7ce3505e49
+  D8_N6b_jitter200k_102_tests.csv                      8617  b6edc02005a84b0d
+  D8_N6b_log.txt                                      17771  b3392168d0086c7c
+  D8_exact_tails_m_le_3.tsv                          100289  41925ea2563dd378
+  D8_main_log_p11.txt                                  5354  0306e1b1000a8ccd
+  D8_main_log_p13.txt                                  5631  336921884edd5908
+  D8_main_log_p2_p3.txt                                8106  5c1749c72cfa7ea5
+  D8_main_log_p5.txt                                   4448  b97717d450b66832
+  D8_main_log_p7.txt                                   4767  35cc5267e284c40a
+  D8_prediction.txt                                    9358  d6263a358d36fb5d
+  D8_prediction_addendum1.txt                          4248  940584c6820af78c
+  D8_prediction_addendum1_sha256.txt                    134  0a612bd5ee539055
+  D8_prediction_addendum2.txt                          4202  7a2815698d718f07
+  D8_prediction_addendum2_sha256.txt                    134  b3e3cbed9f661955
+  D8_prediction_addendum3.txt                          1295  b70fcd6937cbe84a
+  D8_prediction_addendum3_sha256.txt                    134  e1d9bd2c134411aa
+  D8_prediction_sha256.txt                              194  7008700ff9f2e8c4
+  D8_tests_p11.json                                   15406  bd1803fdcc8adff3
+  D8_tests_p13.json                                   15846  5bdeee184f710af0
+  D8_tests_p2.json                                   138784  d88c5f64b47a9b0f
+  D8_tests_p3.json                                   180266  bec5244e3fb27bdc
+  D8_tests_p5.json                                    14144  b56ed2c174bbad3e
+  D8_tests_p7.json                                    14589  28fda4fd63f16fb9
+  X_coeffs_0_300.json                                 29831  85f7ccb73f0af1c0
+  d8_collect.py                                        4261  7aa5efa193e6105a
+  d8_lib.py                                            3601  ee3cf9bc990c6b70
+  d8_merge.py                                          3479  daa7ae9cc98f9b7c
+  d8_n1.py                                             2606  e3c70ac3fc5aa809
+  d8_n2.py                                             4486  26bba88366e0ce74
+  d8_n2b.py                                            1827  b113e4d238115db1
+  d8_n3.py                                             1924  00aac82404a57c00
+  d8_n4.py                                             5807  78278b6343b92b76
+  d8_n4_gen.py                                         1427  1b5ee988b3a67b04
+  d8_n5.py                                             2387  e9009e92d6dfa92a
+  d8_n6.py                                             3999  bb18246b65fb0877
+  d8_n6b.py                                            4101  e853b12dcfc09b47
+  d8_nodes.py                                          3810  ddd53cfd79418f4e
+  d8_run.py                                            5995  86f5d201db416620
+  dp_tail.c                                            6897  46a627b8714c005b
+  dp_unit_test.py                                      4620  14ac96e50631edcd
+  dp_unit_test_highm.py                                4700  a73dc43bbe155b9c
+  dp_unit_test_highm_log.txt                           2128  48e8505ad5284cfd
+  dp_unit_test_log.txt                                 1918  bd86970be446c0a7
+  gen17.c                                             15720  e83fa9a03639fba3
+  gen17_run_log.txt                                    2834  d6118d8d79cb0318
+  oeis_compare.py                                      2647  a8d8103ba291d788
+  oeis_compare_log.txt                                 3116  cb6a13b9644bae4a
+  oeis_terms.json                                     13515  6de1a3900ab6fdc2
+  verify_series.py                                    13480  7fe2164820aa5930
+  verify_series_log.txt                                9021  eef5fc6d07cc5880
+number of files 67  total bytes 1058951
+scratch (not a deliverable): ser17_30030_1400000.bin 106400076 bytes
+scratch (not a deliverable): ser17_2147145001_1400000.bin 106400076 bytes
+scratch (not a deliverable): ser17_2147024881_1400000.bin 106400076 bytes
+scratch (not a deliverable): ser17_323_1400000.bin 106400076 bytes
+scratch (not a deliverable): ser17_30030_4000000.bin 304000076 bytes
+scratch (not a deliverable): lift_rows_int64.npy 212800280 bytes
+
+exit code 0

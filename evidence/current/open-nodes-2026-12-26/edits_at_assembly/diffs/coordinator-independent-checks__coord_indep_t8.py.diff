@@ -1,0 +1,23 @@
+--- a/coordinator-independent-checks/coord_indep_t8.py
++++ b/coordinator-independent-checks/coord_indep_t8.py
+@@ -3,11 +3,12 @@
+ beta_q = (3/q) q^-2 a_h2(q) mod l, h2 the level-6 newform of weight l + 1 with the (a_2, a_3) that casebookT names;
+ tow_q = the CSV's multiplier at odd depth on lane l (k_prime from the CSV).  List the primes q (from the CSV's 61, q != l) with beta_q = tow_q."""
+ import csv
+-from fractions import Fraction
++import sys
+ from collections import defaultdict
+ from cypari import pari
+ pari.allocatemem(2 * 10**9)
+-rows = list(csv.DictReader(open('/home/claude/agents/_shared/uploads_named/square_relation_multipliers_by_lane_and_prime.csv')))
++# the CSV is the researcher's upload (not in this repository); its path is the first argument:  python3 -I coord_indep_t8.py PATH_TO_square_relation_multipliers_by_lane_and_prime.csv
++rows = list(csv.DictReader(open(sys.argv[1])))
+ tow = defaultdict(dict)
+ for r in rows:
+     if r['depth_parity'] == 'odd':
+@@ -38,4 +39,4 @@
+     for q in qs:
+         beta = (jacobi(3, q) * found[q] * pow(q * q, -1, lane)) % lane      # pow(x, -1, m) is the extended Euclid inverse
+         if beta == tow[lane][q] % lane: coinc.append(q)
+-    print(f'lane {lane}: weight {weight} newform with (a2,a3)=({a2},{a3}); primes tested {len(qs)} (CSV rows at odd depth); beta_q = tow_q at q = {coinc}  (count {len(coinc)}; chance count 61/{lane} = {Fraction(61, lane)})')
++    print(f'lane {lane}: weight {weight} newform with (a2,a3)=({a2},{a3}); primes tested {len(qs)} (CSV rows at odd depth); beta_q = tow_q at q = {coinc}  (count {len(coinc)}; chance count 61/{lane})')

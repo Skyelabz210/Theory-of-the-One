@@ -1,0 +1,45 @@
+natalEngine N2 log: candidate cell from an integer arctangent, certified by two sign reads at its edges (one read of the lower bound at the lower edge, one of the upper bound at the upper edge).
+reads per cusp: the cusp's own reads plus the full reads of its own semi-arc root bracket (2: f(lo) > 0 and f(hi) < 0). One more read, shared by every semi-arc cusp, certifies tan(eps) tan|phi| < 1.
+N2 hint + two edge reads, chart S1, systems regiomontanus, placidus
+  resolution                notch  reads bisection  reads hint  cusps  max reads/cusp  min  fallbacks  first-try cells  max bits bis  max bits hint  steps bis  steps hint  ms bis  ms hint  cells equal
+  1 degree              (2, 7, 9)              196          29     10               4    2          0            10/10         1,235          1,230      8,226       3,072     170       60          yes
+  1 arcminute         (8, 13, 17)              343          29     10               4    2          0            10/10         4,231          4,219     25,708       5,736     597      125          yes
+  1 arcsecond         (9, 13, 16)              483          29     10               4    2          0            10/10         4,417          4,400     35,596       5,736     790      138          yes
+  0.001 arcsecond     (9, 13, 17)              707          29     10               4    2          0            10/10         5,108          5,081     50,257       5,736   1,281      127          yes
+  0.000001 arcsecond  (9, 15, 20)              913          29     10               4    2          0            10/10         7,101          7,064     75,895       6,624   2,145      141          yes
+  1 degree: reads per cusp histogram [(2, 6), (4, 4)]; moves of the candidate [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; root reads {1: 2, 2: 2, -2: 2, -1: 2}
+  1 arcminute: reads per cusp histogram [(2, 6), (4, 4)]; moves of the candidate [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; root reads {1: 2, 2: 2, -2: 2, -1: 2}
+  1 arcsecond: reads per cusp histogram [(2, 6), (4, 4)]; moves of the candidate [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; root reads {1: 2, 2: 2, -2: 2, -1: 2}
+  0.001 arcsecond: reads per cusp histogram [(2, 6), (4, 4)]; moves of the candidate [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; root reads {1: 2, 2: 2, -2: 2, -1: 2}
+  0.000001 arcsecond: reads per cusp histogram [(2, 6), (4, 4)]; moves of the candidate [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; root reads {1: 2, 2: 2, -2: 2, -1: 2}
+
+ALL EIGHT SYSTEMS (48 cusps; MC and ASC shared)
+N2 hint + two edge reads, chart S1, systems meridian, morinus, regiomontanus, campanus, topocentric, koch, alcabitius, placidus
+  resolution         notch  reads bisection  reads hint  cusps  max reads/cusp  min  fallbacks  first-try cells  max bits bis  max bits hint  steps bis  steps hint  ms bis  ms hint  cells equal
+  1 arcsecond  (9, 13, 16)            1,495          93     40               4    2          0            40/40         5,522          5,505     95,164      13,716   2,325      304          yes
+  1 arcsecond: reads per cusp histogram [(2, 28), (4, 12)]; fallbacks 0; root reads {0: 2, 3: 2, 1: 2, 2: 2, -2: 2, -1: 2}
+
+S2
+N2 hint + two edge reads, chart S2, systems meridian, morinus, regiomontanus, campanus, topocentric, koch, alcabitius, placidus
+  resolution         notch  reads bisection  reads hint  cusps  max reads/cusp  min  fallbacks  first-try cells  max bits bis  max bits hint  steps bis  steps hint  ms bis  ms hint  cells equal
+  1 arcsecond  (7, 11, 13)            1,476          93     40               4    2          0            40/40         4,003          3,986     78,785      11,580   2,105      272          yes
+  1 arcsecond: reads per cusp histogram [(2, 28), (4, 12)]; fallbacks 0
+
+S3
+N2 hint + two edge reads, chart S3, systems meridian, morinus, regiomontanus, campanus, topocentric, koch, alcabitius, placidus
+  resolution         notch  reads bisection  reads hint  cusps  max reads/cusp  min  fallbacks  first-try cells  max bits bis  max bits hint  steps bis  steps hint  ms bis  ms hint  cells equal
+  1 arcsecond  (7, 11, 13)            1,431          93     40               4    2          0            40/40         4,003          3,986     79,042      11,638   1,725      310          yes
+  1 arcsecond: reads per cusp histogram [(2, 28), (4, 12)]; fallbacks 0
+
+N2 perturbed candidates, chart S1, N = 1,296,000
+  perturbation                            cells = judge/bisection  engine = judge  fallbacks to bisection  cells certified on the first candidate  sign reads
+  candidate +1 cell                                           yes             yes                       0                                       0          59
+  candidate -1 cell                                           yes             yes                       0                                       0          59
+  candidate +2 cells                                          yes             yes                       0                                       0          89
+  candidate -2 cells                                          yes             yes                       0                                       0          89
+  candidate +3 cells                                          yes             yes                       0                                       0         119
+  candidate in another quadrant (+N/4)                        yes             yes                      10                                       0         475
+  candidate on the opposite point (+N/2)                      yes             yes                      10                                       0         475
+  root bracket moved +1 cell                                  yes             yes                       4                                      10         191
+  root bracket moved -5 cells                                 yes             yes                       4                                      10         195
+  both: +2 cells and root +1                                  yes             yes                       4                                       0         251

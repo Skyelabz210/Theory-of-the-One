@@ -1,0 +1,16 @@
+ALL NODES TOGETHER, chart S1, systems regiomontanus, placidus: first run (series, bisection, boundary clocks, bound (|k|+1)P) against N4 + N2 + N3 + N5
+  resolution                notch  reads (first run)  max bits  cusp rung  clock rung  tray steps  engine ms  X reads  reads cusp+cert (all nodes)  max bits cusp/cert  cusp rung  clock rung  tray steps  engine ms  X reads  cells equal  controls
+  1 degree              (2, 7, 9)                196     1,235          6           3       8,226        169        8                        29+84             236/504          6           3       3,810        172        0          yes       yes
+  1 arcminute         (8, 13, 17)                343     4,231          8           3      25,708        546        8                        29+92           428/1,394          7           3       6,438        280        0          yes       yes
+  1 arcsecond         (9, 13, 16)                483     4,417          8           3      35,596        853        8                        29+92           368/1,093          7           3       5,634        216        0          yes       yes
+  0.001 arcsecond     (9, 13, 17)                707     5,108          8           3      50,257      1,249        8                        29+94           405/1,261          7           3       5,712        293        0          yes       yes
+  0.000001 arcsecond  (9, 15, 20)                913     7,101          8           3      75,895      2,071        8                        29+94           559/2,198          8           3       7,344        771        0          yes       yes
+
+Reading the columns: "first run" = series sign reads, bisection to the cell, boundary reads between the layers, the contract-step bound (|k|+1)P, no hint.
+"all nodes" = N4 balanced bound + N2 hint with two edge reads + N3 rational brackets (cusp reads + certificate reads, counted apart) + N5 native clocks (2 extra sign reads of the nutation sums, inside the cusp+cert count).
+rung r holds a pair P of about 2^(30*2^(r-1)) at r >= 1: rung 3 ~ 2^119, rung 4 ~ 2^238, rung 5 ~ 2^476, rung 6 ~ 2^952, rung 7 ~ 2^1904, rung 8 ~ 2^3808, rung 9 ~ 2^7616. This is accounting of cost, not a limit: the tower continues.
+1 degree: first run 196 reads, 8,226 tray steps, 3,515 lifts, 952-bit pair; all nodes 115 reads, 3,810 tray steps, 1,696 lifts, 952-bit pair, phases {'cert': (84, 504), 'clock': (2, 525), 'cusp': (29, 236)}
+1 arcminute: first run 343 reads, 25,708 tray steps, 8,045 lifts, 3,808-bit pair; all nodes 123 reads, 6,438 tray steps, 1,672 lifts, 1,904-bit pair, phases {'cert': (92, 1394), 'clock': (2, 1421), 'cusp': (29, 428)}
+1 arcsecond: first run 483 reads, 35,596 tray steps, 11,154 lifts, 3,808-bit pair; all nodes 123 reads, 5,634 tray steps, 1,672 lifts, 1,904-bit pair, phases {'cert': (92, 1093), 'clock': (2, 1122), 'cusp': (29, 368)}
+0.001 arcsecond: first run 707 reads, 50,257 tray steps, 16,743 lifts, 3,808-bit pair; all nodes 125 reads, 5,712 tray steps, 1,654 lifts, 1,904-bit pair, phases {'cert': (94, 1261), 'clock': (2, 1295), 'cusp': (29, 405)}
+0.000001 arcsecond: first run 913 reads, 75,895 tray steps, 21,983 lifts, 3,808-bit pair; all nodes 125 reads, 7,344 tray steps, 1,698 lifts, 3,808-bit pair, phases {'cert': (94, 2198), 'clock': (2, 2236), 'cusp': (29, 559)}

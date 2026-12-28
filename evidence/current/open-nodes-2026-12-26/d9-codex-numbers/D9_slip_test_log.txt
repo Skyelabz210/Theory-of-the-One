@@ -1,0 +1,109 @@
+prediction sha256 verified: 0f9121ecc0f66f6c92b066dde408019e0360dbddc8e1114b0fde11d95c745f43
+station CSV sha256: b8953c3cd3856178b7101a09b6247c234efb174baba35648590b301e0a1d0182
+
+=== D9d (i)-(iii): the station table (his transcription CSV, 69 stations) ===
+stations with a readable transcribed upper: 68 | unreadable: [27]
+stations where transcribed upper differs from his corrected upper: 9
+  station 1 (53a col 0): transcribed 157 corrected 177 difference -20 | transcribed pass | corrected pass
+  station 2 (53a col 1): transcribed 353 corrected 354 difference -1 | transcribed FAIL 353(5) | corrected pass
+  station 4 (53a col 3): transcribed 674 corrected 679 difference -5 | transcribed pass | corrected pass
+  station 6 (53a col 5): transcribed 1033 corrected 1034 difference -1 | transcribed pass | corrected pass
+  station 10 (54a col 3): transcribed 1748 corrected 1742 difference +6 | transcribed FAIL 19(7) | corrected FAIL 67(7)
+  station 12 (54a col 5): transcribed 2016 corrected 2096 difference -80 | transcribed pass | corrected pass
+  station 14 (55a col 0): transcribed 3142 corrected 2422 difference +720 | transcribed pass | corrected FAIL 173(5)
+  station 15 (55a col 1): transcribed 2598 corrected 2599 difference -1 | transcribed pass | corrected FAIL 113(5)
+  station 24 (57a col 1): transcribed 4164 corrected 4163 difference +1 | transcribed pass | corrected pass
+printed transcribed_upper_advance disagrees with the difference of the printed uppers at (station, printed, difference): [(13, 288, 228)]
+
+failing W1 numbers (transcribed upper with a prime factor above 7 that is 5 or 7 mod 12): 32
+st leaf col  number = factorisation | offending | corrected (verdict) | equal | fwd bwd link_in link_out | class
+ 2 53a 1  353 = 353 | FAIL 353(5) | 354 (pass) | differs | 334 354 19 1 | BOTH-BROKEN
+ 7 54a 0  1211 = 7*173 | FAIL 173(5) | 1211 (FAIL 173(5)) | equal | 1210 1211 1 0 | IN-ONLY
+10 54a 3  1748 = 2^2*19*23 | FAIL 19(7) | 1742 (FAIL 67(7)) | differs | 1742 1742 6 -6 | SLIP-SIGNATURE
+11 54a 4  1919 = 19*101 | FAIL 19(7),101(5) | 1919 (FAIL 19(7),101(5)) | equal | 1925 1839 -6 -80 | BOTH-BROKEN
+13 54a 6  2244 = 2^2*3*11*17 | FAIL 17(5) | 2244 (FAIL 17(5)) | equal | 2164 2965 80 721 | BOTH-BROKEN
+19 56a 0  3278 = 2*11*149 | FAIL 149(5) | 3278 (FAIL 149(5)) | equal | 3278 3278 0 0 | INTACT
+20 56a 1  3455 = 5*691 | FAIL 691(7) | 3455 (FAIL 691(7)) | equal | 3455 3455 0 0 | INTACT
+22 56a 3  3809 = 13*293 | FAIL 293(5) | 3809 (FAIL 293(5)) | equal | 3809 3808 0 -1 | OUT-ONLY
+25 57a 2  4340 = 2^2*5*7*31 | FAIL 31(7) | 4340 (FAIL 31(7)) | equal | 4341 4311 -1 -29 | BOTH-BROKEN
+26 57a 3  4488 = 2^3*3*11*17 | FAIL 17(5) | 4488 (FAIL 17(5)) | equal | 4517 4488 -29 0 | IN-ONLY
+28 58a 1  4842 = 2*3^2*269 | FAIL 269(5) | 4842 (FAIL 269(5)) | equal | 4842 4843 0 1 | OUT-ONLY
+34 51b 3  5905 = 5*1181 | FAIL 1181(5) | 5905 (FAIL 1181(5)) | equal | 5905 5905 0 0 | INTACT
+35 51b 4  6082 = 2*3041 | FAIL 3041(5) | 6082 (FAIL 3041(5)) | equal | 6082 6082 0 0 | INTACT
+36 51b 5  6230 = 2*5*7*89 | FAIL 89(5) | 6230 (FAIL 89(5)) | equal | 6230 6231 0 1 | OUT-ONLY
+37 52b 0  6408 = 2^3*3^2*89 | FAIL 89(5) | 6408 (FAIL 89(5)) | equal | 6407 6408 1 0 | IN-ONLY
+38 52b 1  6585 = 3*5*439 | FAIL 439(7) | 6585 (FAIL 439(7)) | equal | 6585 6585 0 0 | INTACT
+40 52b 3  6939 = 3^3*257 | FAIL 257(5) | 6939 (FAIL 257(5)) | equal | 6939 6939 0 0 | INTACT
+41 53b 0  7116 = 2^2*3*593 | FAIL 593(5) | 7116 (FAIL 593(5)) | equal | 7116 7116 0 0 | INTACT
+43 53b 2  7441 = 7*1063 | FAIL 1063(7) | 7441 (FAIL 1063(7)) | equal | 7441 7441 0 0 | INTACT
+44 53b 3  7618 = 2*13*293 | FAIL 293(5) | 7618 (FAIL 293(5)) | equal | 7618 7618 0 0 | INTACT
+47 54b 1  8149 = 29*281 | FAIL 29(5),281(5) | 8149 (FAIL 29(5),281(5)) | equal | 8149 8149 0 0 | INTACT
+49 54b 3  8474 = 2*19*223 | FAIL 19(7),223(7) | 8474 (FAIL 19(7),223(7)) | equal | 8474 8494 0 20 | OUT-ONLY
+50 54b 4  8651 = 41*211 | FAIL 41(5),211(7) | 8651 (FAIL 41(5),211(7)) | equal | 8631 8651 20 0 | IN-ONLY
+52 55b 1  9006 = 2*3*19*79 | FAIL 19(7),79(7) | 9006 (FAIL 19(7),79(7)) | equal | 9005 9006 1 0 | IN-ONLY
+55 55b 4  9537 = 3*11*17^2 | FAIL 17(5) | 9537 (FAIL 17(5)) | equal | 9537 9537 0 0 | INTACT
+58 55b 7  10039 = 10039 | FAIL 10039(7) | 10039 (FAIL 10039(7)) | equal | 10039 10039 0 0 | INTACT
+59 56b 0  10216 = 2^3*1277 | FAIL 1277(5) | 10216 (FAIL 1277(5)) | equal | 10216 10217 0 1 | OUT-ONLY
+61 56b 2  10571 = 11*31^2 | FAIL 31(7) | 10571 (FAIL 31(7)) | equal | 10571 10571 0 0 | INTACT
+63 57b 0  10925 = 5^2*19*23 | FAIL 19(7) | 10925 (FAIL 19(7)) | equal | 10925 10925 0 0 | INTACT
+66 57b 3  11427 = 3*13*293 | FAIL 293(5) | 11427 (FAIL 293(5)) | equal | 11427 11427 0 0 | INTACT
+67 57b 4  11604 = 2^2*3*967 | FAIL 967(7) | 11604 (FAIL 967(7)) | equal | 11604 11604 0 0 | INTACT
+68 58b 0  11781 = 3^2*7*11*17 | FAIL 17(5) | 11781 (FAIL 17(5)) | equal | 11781 11781 0 0 | INTACT
+
+prediction part 1: failing numbers that differ from the corrected value: [(2, 353), (10, 1748)]
+  literal rule (chain broken at the station: upper(i) - upper(i-1) != lower_step(i)): broken at [(2, 19), (10, 6)] -> holds
+prediction part 2: failing numbers equal to the corrected value: 30
+  literal rule: equal-to-corrected failing numbers with the chain broken at the station: 8 [(7, 1211, 1), (11, 1919, -6), (13, 2244, 80), (25, 4340, -1), (26, 4488, -29), (37, 6408, 1), (50, 8651, 20), (52, 9006, 1)]
+  refined rule (slip signature = both neighbours vote for one other value): equal-to-corrected failing numbers with a slip signature: 0 []
+  refined rule: differing failing numbers with a slip signature: [(10, 1748, 1742)] of 2
+  vote values at the differing failing numbers (station: forward vote, backward vote, corrected): [(2, 334, 354, 354), (10, 1742, 1742, 1742)]
+D9d chain-and-corrected test, literal preregistered rule: FAIL
+D9d chain-and-corrected test, refined slip-signature rule: FAIL
+
+cross-table of the stations with a readable transcribed upper: (transcribed fails?, corrected fails?)
+  transcribed fails & corrected fails: 31 | transcribed fails & corrected passes: 1 | transcribed passes & corrected fails: 2 | both pass: 34
+  numbers of the corrected table that fail: 33 of 69
+  all stations with a slip signature (station, written, chain value, written - chain value): [(4, 674, 679, -5), (10, 1748, 1742, 6), (12, 2016, 2096, -80), (14, 3142, 2421, 721), (23, 3986, 3987, -1), (24, 4164, 4163, 1)]
+  class counts: {'INTACT': 38, 'SLIP-SIGNATURE': 6, 'IN-ONLY': 9, 'OUT-ONLY': 8, 'BOTH-BROKEN': 7, 'UNREADABLE': 1}
+
+=== D9d for W2 (lower steps) ===
+distinct lower steps: [148, 157, 177, 178] | failing: [(178, '2*89', 'FAIL 89(5)')]
+  lower step 178 at station 23 (57a col 0): corrected advance 177, upper-strip advance 177, lower - corrected = +1
+stations where the lower step differs from the corrected advance (station, lower step, corrected advance): [(6, 177, 178), (14, 177, 178), (23, 178, 177), (26, 177, 148), (29, 177, 178), (37, 177, 178), (50, 157, 177), (52, 177, 178), (60, 177, 178)]
+corrected advances present: [148, 177, 178] with counts {148: 9, 177: 54, 178: 6} | {148: 'pass', 177: 'pass', 178: 'FAIL 89(5)'}
+
+=== D9d for W3 (Venus steps and running totals): chain closure ===
+rows read 20 | totals equal to the running sum of the steps: 20 | last total 2920 = 5 x 584: True
+  F46 col 2: step 90 total 326 = 2*163 -> FAIL 163(7)
+  F47 col 1: step 236 total 820 = 2^2*5*41 -> FAIL 41(5)
+  F47 col 3: step 250 total 1160 = 2^3*5*29 -> FAIL 29(5)
+  F49 col 2: step 90 total 2078 = 2*1039 -> FAIL 1039(7)
+  F50 col 1: step 236 total 2572 = 2^2*643 -> FAIL 643(7)
+
+=== D9d for N3 (F24 corrections): form k x 584 - c ===
+  33280 = 57 x 584 - 8  = 2^9*5*13  | n/260 = 128 | pass
+  35620 = 61 x 584 - 4  = 2^2*5*13*137  | n/260 = 137 | FAIL 137(5)
+  68900 = 118 x 584 - 12  = 2^2*5^2*13*53  | n/260 = 265 | FAIL 53(5)
+  185120 = 317 x 584 - 8  = 2^5*5*13*89  | n/260 = 712 | FAIL 89(5)
+
+=== D9d for W6: source rows of the failing proposed numerals ===
+  value 55339760 = 2^4*5*7*17*5813 | numeral 19.4.6.1.10.0 | pdf 54 register 1 group 1-54 at native x 134 y 597 | places 6 | FAIL 17(5),5813(5)
+  value 1806 = 2*3*7*43 | numeral 5.0.6 | pdf 58 register 2 group 2-18 at native x 177 y 904 | places 3 | FAIL 43(7)
+  value 21920 = 2^5*5*137 | numeral 3.0.16.0 | pdf 68 register 1 group 1-06 at native x 185 y 112 | places 4 | FAIL 137(5)
+  (neighbour) value 21840 | numeral 3.0.12.0 | pdf 68 group 1-07 at x 252 y 113 | pass
+  value 380 = 2^2*5*19 | numeral 1.1.0 | pdf 68 register 1 group 1-17 at native x 131 y 173 | places 3 | FAIL 19(7)
+  value 21920 = 2^5*5*137 | numeral 3.0.16.0 | pdf 68 register 1 group 1-18 at native x 185 y 172 | places 4 | FAIL 137(5)
+  (neighbour) value 21840 | numeral 3.0.12.0 | pdf 68 group 1-19 at x 250 y 173 | pass
+
+=== image provenance: re-extract the embedded JPEG of each cited page from the unaltered PDF and hash it ===
+source PDF sha256: ed6717315f41dea10e3d72d57b5f1e79fb1799030f6ec12ec75c4de85615337b
+  PDF page 24 (Forstemann F24): sha256 58654a8dc8b8d456ff56c345a63a1a6637e46d96c6290a1a15fe1c260d978528 size 248500 bytes
+  PDF page 54 (Forstemann F51): sha256 a8b0e164fa2ee7c80e44e8150323c3a1d9d37cad3a26a209fc0754501c19029a size 274159 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf54-000.jpg identical
+  PDF page 55 (Forstemann F52): sha256 b9fc568d9b541192230be83a7c0c8192524dc214c984baba9ed9a1aa1807521f size 273455 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf55-000.jpg identical
+  PDF page 56 (Forstemann F53): sha256 b8f569d312b9728c0728ecbd7a4e13c8fada9b2f30413fc60764cd0569e05a53 size 277996 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf56-000.jpg identical
+  PDF page 57 (Forstemann F54): sha256 c97471bec12c43c0d7b119dbb14c940b3ea272d6496e9795f8d9234fdad4a906 size 274376 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf57-000.jpg identical
+  PDF page 58 (Forstemann F55): sha256 6aca6fcefcdf983a52b0f0819c43993196dbbb9ff66d59fd07dafc103d130138 size 278681 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf58-000.jpg identical
+  PDF page 59 (Forstemann F56): sha256 818f7e6ef85a65cb3582e123a022f6530679833c3a5507b55ad6ce8ab1d2e4bc size 277671 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf59-000.jpg identical
+  PDF page 60 (Forstemann F57): sha256 74a9fc53c9f0b4059350dbedf16f394831809881082b4ce572a27fb82e9c9895 size 276727 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf60-000.jpg identical
+  PDF page 61 (Forstemann F58): sha256 a3876810048accf40456214f2d2fabb28b53836b294e7473bd649acd7bb39437 size 286592 bytes | scratch copy /home/claude/agents/codexD9/pages/pdf61-000.jpg identical
+  PDF page 68 (Forstemann F64): sha256 a5cf94a1f131084aa516fa994bbac7ac15813349e775a8d09a97c72b3bd92679 size 271746 bytes | copied to /home/claude/agents/codexD9/pages/pdf68-000.jpg

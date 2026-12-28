@@ -1,0 +1,77 @@
+REGISTER REPRODUCTION at its windows, primes 5 to 337, orders 5 and 7 (q^1,400,000; chi q^480,000), both lanes
+1. counts
+   admissible pairs of orders 5 and 7 with at least one term: mine 1885; register 1885; EQUAL
+   at absent primes: mine 921; register 921; EQUAL
+   same-function among them: mine 409; register 409; EQUAL
+   whole-window holds by (family, present prime) [register: A 140, B 70 + 1 absent, C 54, G 102 + 1 absent]: mine [(('A', True), 140), (('B', False), 1), (('B', True), 70), (('C', True), 54), (('G', False), 1), (('G', True), 102)]; register [(('A', True), 140), (('B', False), 1), (('B', True), 70), (('C', True), 54), (('G', False), 1), (('G', True), 102)]; EQUAL
+2. the closure laws themselves (rule sign, every term, both lanes)
+   laws holding on every term / laws predicted by the rules: A 140 of 140, B 70 of 70, C 54 of 54, G 102 of 102   [register: A 140, B 70, G 102, C 54, all hold]
+3. histogram of nonzero terms matched before the first failure, absent-prime combinations (10 = 10 or more)
+   same-function pairs: mine {0: 205, 1: 161, 2: 19, 3: 8, 4: 7, 5: 2, 6: 2, 7: 1, 9: 1, 10: 3}; register {0: 205, 1: 161, 2: 19, 3: 8, 4: 7, 5: 2, 6: 2, 7: 1, 9: 1, 10: 3}; EQUAL
+   cross pairs: mine {0: 301, 1: 188, 2: 13, 3: 9, 6: 1}; register {0: 301, 1: 188, 2: 13, 3: 9, 6: 1}; EQUAL
+4. enrichment of same-function pairs among the matched ones: exact hypergeometric tails
+   nz >= 2: exact tail to 8 significant digits, rounded 3.5275247e-4, cut off 3.5275247e-4; register prints 3.5275e-4
+   nz >= 2: combinations, same-function, tail cut off at 5 digits: mine (66, 43, '3.5275e-4'); register (66, 43, '3.5275e-4'); EQUAL
+      (rounded at 5 digits: 3.5275e-4; equal to the register's digits: True)
+   nz >= 3: exact tail to 8 significant digits, rounded 1.5360716e-3, cut off 1.5360715e-3; register prints 1.5360e-3
+   nz >= 3: combinations, same-function, tail cut off at 5 digits: mine (34, 24, '1.5360e-3'); register (34, 24, '1.5360e-3'); EQUAL
+      (rounded at 5 digits: 1.5361e-3; equal to the register's digits: False)
+   nz >= 4: exact tail to 8 significant digits, rounded 1.9476549e-5, cut off 1.9476549e-5; register prints 1.9476e-5
+   nz >= 4: combinations, same-function, tail cut off at 5 digits: mine (17, 16, '1.9476e-5'); register (17, 16, '1.9476e-5'); EQUAL
+      (rounded at 5 digits: 1.9477e-5; equal to the register's digits: False)
+   nz >= 5: exact tail to 8 significant digits, rounded 3.8694700e-3, cut off 3.8694700e-3; register prints 3.8694e-3
+   nz >= 5: combinations, same-function, tail cut off at 5 digits: mine (10, 9, '3.8694e-3'); register (10, 9, '3.8694e-3'); EQUAL
+      (rounded at 5 digits: 3.8695e-3; equal to the register's digits: False)
+   nz >= 6: exact tail to 8 significant digits, rounded 1.6286473e-2, cut off 1.6286473e-2; register prints 1.6286e-2
+   nz >= 6: combinations, same-function, tail cut off at 5 digits: mine (8, 7, '1.6286e-2'); register (8, 7, '1.6286e-2'); EQUAL
+      (rounded at 5 digits: 1.6286e-2; equal to the register's digits: True)
+   nz >= 8: exact tail to 8 significant digits, rounded 3.8574319e-2, cut off 3.8574318e-2; register prints 3.8574e-2
+   nz >= 8: combinations, same-function, tail cut off at 5 digits: mine (4, 4, '3.8574e-2'); register (4, 4, '3.8574e-2'); EQUAL
+      (rounded at 5 digits: 3.8574e-2; equal to the register's digits: True)
+5. the 17 combinations with at least 4 nonzero terms matched (l, pair, sign, first failing n or None, K, nz, difference lane 1, lane 2)
+   l= 53 G0->G1   sign -  break 54  K 498  nz 19  differences -2, -2   register ('-', 54, 498, 19, -2, -2)   EQUAL
+   l=179 χ1->χ1   sign +  break None  K 15  nz 14  differences None, None   register ('+', None, 15, 14, None, None)   EQUAL
+   l=179 F1->F1   sign +  break 21  K 44  nz 12  differences 1, 1   register ('+', 21, 44, 12, 1, 1)   EQUAL
+   l=251 G2->G2   sign +  break None  K 22  nz 9  differences None, None   register ('+', None, 22, 9, None, None)   EQUAL
+   l= 53 G2->G0   sign -  break 17  K 499  nz 7  differences -2, -2   register ('-', 17, 499, 7, -2, -2)   EQUAL
+   l= 29 F1->χ1   sign -  break 6  K 571  nz 6  differences -2, -2   register ('-', 6, 571, 6, -2, -2)   EQUAL
+   l= 53 G1->G2   sign +  break 16  K 499  nz 6  differences 2, 2   register ('+', 16, 499, 6, 2, 2)   EQUAL
+   l=251 χ1->χ1   sign -  break 6  K 7  nz 6  differences -3, -3   register ('-', 6, 7, 6, -3, -3)   EQUAL
+   l= 19 G2->G1   sign -  break 12  K 3878  nz 5  differences 2, 2   register ('-', 12, 3878, 5, 2, 2)   EQUAL
+   l=251 φ1->φ1   sign +  break 6  K 22  nz 5  differences 1, 1   register ('+', 6, 22, 5, 1, 1)   EQUAL
+   l=157 f0->f1   sign -  break 6  K 57  nz 4  differences 2, 2   register ('-', 6, 57, 4, 2, 2)   EQUAL
+   l=157 ψ0->ψ1   sign -  break 6  K 57  nz 4  differences -1, -1   register ('-', 6, 57, 4, -1, -1)   EQUAL
+   l=191 χ1->χ1   sign -  break 4  K 13  nz 4  differences -3, -3   register ('-', 4, 13, 4, -3, -3)   EQUAL
+   l=199 G0->G1   sign +  break 9  K 35  nz 4  differences -2, -2   register ('+', 9, 35, 4, -2, -2)   EQUAL
+   l=251 G1->G1   sign +  break 11  K 22  nz 4  differences -2, -2   register ('+', 11, 22, 4, -2, -2)   EQUAL
+   l=311 χ1->χ1   sign -  break 4  K 5  nz 4  differences -3, -3   register ('-', 4, 5, 4, -3, -3)   EQUAL
+   l=311 φ1->φ1   sign -  break 4  K 14  nz 4  differences -1, -1   register ('-', 4, 14, 4, -1, -1)   EQUAL
+   all 17 equal: True
+6. sign of the matched prefix against the L7 / L8 rule sign, same-function pairs at absent primes (pairs same/opposite; primes)
+   nz >= 2, order 5: mine (5, 20, [19, 31, 109, 229, 271], [41, 59, 71, 101, 149, 151, 157, 179, 191, 251, 269, 311]); register (5, 20, [19, 31, 109, 229, 271], [41, 59, 71, 101, 149, 151, 157, 179, 191, 251, 269, 311]); EQUAL
+   nz >= 2, order 7: mine (8, 8, [19, 47, 53, 193, 199, 311], [37, 59, 103, 109, 227, 251, 281]); register (8, 8, [19, 47, 53, 193, 199, 311], [37, 59, 103, 109, 227, 251, 281]); EQUAL
+   nz >= 3, order 5: mine (0, 14, [], [71, 151, 157, 179, 191, 251, 311]); register (0, 14, [], [71, 151, 157, 179, 191, 251, 311]); EQUAL
+   nz >= 3, order 7: mine (5, 3, [19, 53, 199], [109, 251]); register (5, 3, [19, 53, 199], [109, 251]); EQUAL
+   nz >= 4, order 5: mine (0, 7, [], [157, 179, 191, 251, 311]); register (0, 7, [], [157, 179, 191, 251, 311]); EQUAL
+   nz >= 4, order 7: mine (5, 2, [19, 53, 199], [251]); register (5, 2, [19, 53, 199], [251]); EQUAL
+   unified order-5 form -kappa eps5 (s/l) agrees with the observed sign at 14 of 14 pairs with at least 3 nonzero terms   [register: 14 of 14]
+7. the 75 characters on the order-7 set
+   discriminants that separate the nz >= 3 primes exactly: mine [-104, 12, 21, 88]; register [-104, 12, 21, 88]; EQUAL
+   agreement of those four on the 13 primes with nz >= 2: mine (13, [8, 8, 8, 9]); register (13, [8, 8, 8, 9]); EQUAL
+8. the order-3 clock on the 1.4M window (first failing M of Q:psi(l^2 M) = (-2/l) Q:psi(M); difference; Q:f for l = 1 mod 4), l = 5 .. 53
+   l =  5  K  56001  psi first failure M 6  difference -1, -1  f first failure 6   register: psi 6 difference -1, f 6   EQUAL
+   l =  7  K  28572  psi first failure M 9  difference 1, 1  f first failure None   register: psi 9 difference 1, f None   EQUAL
+   l = 11  K  11571  psi first failure M 21  difference 1, 1  f first failure None   register: psi 21 difference 1, f None   EQUAL
+   l = 13  K   8285  psi first failure M 29  difference 1, 1  f first failure 29   register: psi 29 difference 1, f 29   EQUAL
+   l = 17  K   4845  psi first failure M 49  difference 1, 1  f first failure 49   register: psi 49 difference 1, f 49   EQUAL
+   l = 19  K   3879  psi first failure M 61  difference 1, 1  f first failure None   register: psi 61 difference 1, f None   EQUAL
+   l = 23  K   2647  psi first failure M 89  difference 1, 1  f first failure None   register: psi 89 difference 1, f None   EQUAL
+   l = 29  K   1665  psi first failure M 141  difference 1, 1  f first failure 141   register: psi 141 difference 1, f 141   EQUAL
+   l = 31  K   1457  psi first failure M 161  difference 1, 1  f first failure None   register: psi 161 difference 1, f None   EQUAL
+   l = 37  K   1023  psi first failure M 229  difference 1, 1  f first failure 229   register: psi 229 difference 1, f 229   EQUAL
+   l = 41  K    833  psi first failure M 281  difference 1, 1  f first failure 281   register: psi 281 difference 1, f 281   EQUAL
+   l = 43  K    758  psi first failure M 309  difference 1, 1  f first failure None   register: psi 309 difference 1, f None   EQUAL
+   l = 47  K    634  psi first failure M 369  difference 1, 1  f first failure None   register: psi 369 difference 1, f None   EQUAL
+   l = 53  K    499  psi first failure M 469  difference 1, 1  f first failure 469   register: psi 469 difference 1, f 469   EQUAL
+
+ALL REPRODUCTION CHECKS EQUAL: True

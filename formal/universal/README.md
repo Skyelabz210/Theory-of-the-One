@@ -117,10 +117,13 @@ rank/crank specialization at eleven against cyclotomic calculations.
 | [PrimeObservableCenter](PrimeObservableCenter.lean) | 4 |
 | [PrimeObservableInvisibility](PrimeObservableInvisibility.lean) | 2 |
 | [PrimeObservableTie](PrimeObservableTie.lean) | 2 |
+| [SquaresStep](SquaresStep.lean) | 12 |
+| [ShellExhaustion](ShellExhaustion.lean) | 16 |
+| [LaneLock](LaneLock.lean) | 55 |
 | [UniversalKElimination](UniversalKElimination.lean) (imports only) | 0 |
-| **Total** | **498** |
+| **Total** | **581** |
 
-Counts from the 25 December 2026 run of `python3 check_proofs.py --lean lean`: 39 files, status PASS.
+Counts from the 26 December 2026 run of `python3 check_proofs.py --lean lean`: 42 files, status PASS.
 
 The original compiler receipt and log are retained in `../../evidence/historical/formal/`. Read the root architecture contract before interpreting proof variables as runtime state.
 

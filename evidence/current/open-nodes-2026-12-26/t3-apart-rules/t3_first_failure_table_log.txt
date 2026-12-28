@@ -1,0 +1,49 @@
+training laws (family A, tiers T1 and T2, together cells): 136 in 34 primes; first failing n: {0: 68, 1: 68}
+test laws (family A, tier T3, predicted-together cells): 228 in 57 primes; observed in the one-term window: fail 114, hold 114
+test cells: 57; observed laws failing per cell: {2: 57}  (cells by number of failing laws among 4)
+
+fit: first failing n as a function of (source, target, l mod m); conflicts = keys that carry both 0 and 1
+   m =   5: keys  16, conflicts  0; on the 228 test laws: {'right': 228}
+   m =   8: keys   8, conflicts  0; on the 228 test laws: {'right': 228}
+   m =  10: keys  16, conflicts  0; on the 228 test laws: {'right': 228}
+   m =  16: keys  16, conflicts  0; on the 228 test laws: {'right': 228}
+   m =  20: keys  16, conflicts  0; on the 228 test laws: {'right': 228}
+   m =  40: keys  16, conflicts  0; on the 228 test laws: {'right': 228}
+   m =  80: keys  32, conflicts  0; on the 228 test laws: {'right': 228}
+   m = 120: keys  32, conflicts  0; on the 228 test laws: {'right': 228}
+   m = 240: keys  64, conflicts  0; on the 228 test laws: {'right': 228}
+
+smallest m with no conflict in the fit: 5
+
+the fit at m = 5, in full: (source series -> target series, l mod 5) -> first failing n, with the number of training laws behind each entry
+   l = 1 mod 5:   f0 -> f0  : first failing n = 0  (7 laws)
+   l = 1 mod 5:   f1 -> f1  : first failing n = 1  (7 laws)
+   l = 1 mod 5: psi0 -> psi0: first failing n = 0  (7 laws)
+   l = 1 mod 5: psi1 -> psi1: first failing n = 1  (7 laws)
+   l = 2 mod 5:   f0 -> f1  : first failing n = 1  (9 laws)
+   l = 2 mod 5:   f1 -> f0  : first failing n = 0  (9 laws)
+   l = 2 mod 5: psi0 -> psi1: first failing n = 1  (9 laws)
+   l = 2 mod 5: psi1 -> psi0: first failing n = 0  (9 laws)
+   l = 3 mod 5:   f0 -> f1  : first failing n = 1  (8 laws)
+   l = 3 mod 5:   f1 -> f0  : first failing n = 0  (8 laws)
+   l = 3 mod 5: psi0 -> psi1: first failing n = 1  (8 laws)
+   l = 3 mod 5: psi1 -> psi0: first failing n = 0  (8 laws)
+   l = 4 mod 5:   f0 -> f0  : first failing n = 0  (10 laws)
+   l = 4 mod 5:   f1 -> f1  : first failing n = 1  (10 laws)
+   l = 4 mod 5: psi0 -> psi0: first failing n = 0  (10 laws)
+   l = 4 mod 5: psi1 -> psi1: first failing n = 1  (10 laws)
+training cells: 34; per cell, the first failing n of its four laws: {(0, 0, 1, 1): 34}
+training primes 379 to 1753; test primes 1811 to 4211; test primes below the largest training prime: 0
+lane 1 alone (does the law fail in the one-term window in this lane?), table of m = 5: right at 228 of 228 test laws
+lane 2 alone (does the law fail in the one-term window in this lane?), table of m = 5: right at 228 of 228 test laws
+
+2. THE SUBSCRIPT READING, family A, 4M window: first failing n = subscript of the target series (f0, psi0 -> 0; f1, psi1 -> 1)
+   tiers T1 and T2, together cells: first failing n equals the target subscript at 136 of 136 laws
+   tier T3, predicted-together cells (one term): the law fails in the window exactly when the target subscript is 0, at 228 of 228 laws
+
+3. THE SAME AT THE OLD PRIMES 5..337 ON THE 1,400,000 WINDOW (piece with its constant, first failing n of every failing law, recomputed from the arrays)
+   family A: laws 140, failing laws 52; first failing n -> laws: {0: 26, 1: 26}
+   family B: laws 70, failing laws 28; first failing n -> laws: {0: 28}
+   family G: laws 102, failing laws 54; first failing n -> laws: {0: 53, 1: 1}
+   family A failing laws whose first failing n differs from the target subscript: 0 of 52  
+   family B or G failing laws whose first failing n is not 0 (prime, family, source, target, first failing n, K): [(5, 'G', 'G2', 'G1', 1, 56000)]

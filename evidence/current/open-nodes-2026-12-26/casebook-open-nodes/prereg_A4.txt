@@ -1,0 +1,10 @@
+casebookT PREREGISTRATION ADDENDUM A4  (written 2026-12-26 after the T-7b result, before the T-7c cell; sha256 in prereg_A4_sha256.txt)
+Parents: prereg.txt, prereg_A1.txt, prereg_A2.txt, prereg_A2b.txt, prereg_A3.txt (sha256 b1c8e436d9784479e3faff81d1e911401801a7c9977793a01b67c3e01c26b3d5). Same rules R1 to R6.
+
+T-7c  (T-7 next node: the whole class +1 on the 300,000,000-entry tables)
+ Claim tested: a monic polynomial of degree d <= 5 in T(q^2) annihilates S = p mod l on the class +1 addresses (q^2 not dividing A, n <= len(T^d S)-1).
+ Cases: lane 5 with q = 7 (d <= 4), lane 7 with q = 5 (d <= 5), lane 13 with q = 5 (d <= 5) and q = 7 (d <= 4); tables of 300,000,000 entries (the same bytes as in T-6).
+ Method: per degree d the exact system T^d S + sum_{j<d} c_j T^j S = 0 mod l on all rows; status unique (rank d, consistent), underdetermined, or inconsistent. A degree is testable only if its rows >= d + 8 (chance of a consistent system l^-8 or smaller); otherwise it is printed as not testable.
+ Calibration: the same function on the 30,000,000-entry tables reproduces the E-2 row counts and statuses: lane 5 q 7 rows 239900, 4895, 100; lane 7 q 5 rows 493714, 19748, 791, 31; lane 13 q 5 rows 531691, 21269, 851, 33; lane 13 q 7 rows 276806, 5650, 115; all inconsistent.
+ Pass: a testable degree with status unique or underdetermined (a polynomial exists). Fail: every testable degree inconsistent; then the report states the largest testable degree and its rows per case.
+ Reading (Claude's, SPECULATIVE, not tested here): a class with no finite annihilating polynomial is what a sequence from a weakly holomorphic form (poles) would give, since the Hecke operators act on an infinite-dimensional space there.
