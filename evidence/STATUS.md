@@ -8,7 +8,7 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 ## 28 December 2026 — the December studies
 
-One record folder is added under `evidence/current/`: [the December studies](current/december-studies-2026-12-28/README.md) (lane 11, Stirling transport, monotone differentiation, checks of the Prime Family Compendium, the fluid paper's Theorem 9.1, and a line-pinned inventory of the three Navier–Stokes repositories). Fourteen exact Python checks were replayed from the new layout and reproduce their recorded outputs, and the lane-11 Rust tests pass 6 of 6. The two Lean files in the folder were not rebuilt on 28 December, and no file under `formal/` or `adapters/` changes. `evidence/PUBLICATION_SHA256SUMS.txt` is not refreshed.
+One record folder is added under `evidence/current/`: [the December studies](current/december-studies-2026-12-28/README.md) (lane 11, Stirling transport, monotone differentiation, checks of the Prime Family Compendium, the fluid paper's Theorem 9.1, and a line-pinned inventory of the three Navier–Stokes repositories). Fourteen exact Python checks were replayed from the new layout and reproduce their recorded outputs, and the lane-11 Rust tests pass 7 of 7. The two Lean files in the folder were not rebuilt on 28 December, and no file under `formal/` or `adapters/` changes. `evidence/PUBLICATION_SHA256SUMS.txt` is not refreshed.
 
 ## 27 December 2026 — the open nodes, one series for the seventeen, Ramanujan's solo equations and a first pass on the Dresden Codex
 

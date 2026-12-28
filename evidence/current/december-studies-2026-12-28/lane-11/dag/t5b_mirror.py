@@ -4,7 +4,8 @@ Mirror mode (axis plane i): densities (a at both sides, -2a on the axis), moment
 With background = 0 mod p (scale e >= 1) and a non-pole step, the update is homogeneous of degree 1:
    a' = a (1 + x - x^2)/2,   x' = b'/a' = -(1 + x + x^2)/(1 + x - x^2),   x = b/a.
 A pole (all three densities divisible by p) occurs exactly when 1 + x - x^2 = 0 mod p,
-i.e. x is a root of x^2 - x - 1 (the golden-ratio polynomial), which has roots iff p = +-1 mod 5."""
+i.e. x is a root of x^2 - x - 1 (the golden-ratio polynomial), which has roots
+iff p = +-1 mod 5 or p = 5 (at p = 5 the discriminant is 0 and x = 3 is a repeated root)."""
 import os, sys, importlib
 from collections import Counter
 def f(x,p):

@@ -70,7 +70,9 @@ pub fn winding(r: u64, s: u64, m: u64, a: u64) -> Result<(u64, u64), WindingErro
     if diff % d != 0 { return Err(WindingError::NotAuthentic); }
     if h == 1 { return Ok((0, 1)); }
     let inv = inv_mod((m / d) % h, h).ok_or(WindingError::Degenerate)?;
-    Ok((((diff / d) % h) * inv % h, h))
+    // Exact product: two values below h can multiply past u64, so form it in u128.
+    let k = ((diff / d) % h) as u128 * inv as u128 % h as u128;
+    Ok((k as u64, h))
 }
 
 #[cfg(test)]
@@ -179,5 +181,14 @@ mod tests {
         }
         // authenticity check catches a reading from a different source
         assert_eq!(winding(1, 2, m, 121), Err(WindingError::NotAuthentic));
+    }
+
+    /// Wide moduli: the product of the reduced difference and the public inverse
+    /// can exceed u64, so it is formed in u128 before reduction.
+    #[test]
+    fn t4_winding_exact_for_wide_moduli() {
+        let (m, a) = (2u64, (1u64 << 63) - 1);
+        let x = a - 1;
+        assert_eq!(winding(x % m, x % a, m, a), Ok(((1u64 << 62) - 1, a)));
     }
 }

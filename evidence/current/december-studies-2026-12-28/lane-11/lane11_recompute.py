@@ -60,7 +60,7 @@ for r in range(11):
     seen|=set(o); orbits.append(o)
 out("orbits of x4 on Z/11", orbits, None)
 nz_shadow={0,2,6,7,8,10}
-out("nonzero-shadow completion classes {0,2,6,7,8,10} = {0} + x4 orbit of 2", nz_shadow=={0}|set(orbits[2] if 2 in orbits[2] else []) or nz_shadow=={0,2,8,10,7,6}, True)
+out("nonzero-shadow completion classes {0,2,6,7,8,10} = {0} + x4 orbit of 2", nz_shadow=={0}|set(next(o for o in orbits if 2 in o)), True)
 out("shadow degree classes -r for r in {0,2,6,7,8,10}", sorted((-r)%11 for r in nz_shadow), [0,1,3,4,5,9])
 out("Legendre(-1/11) = (-1)^5", (-1)**5, -1); out("11 mod 4", 11%4, 3)
 print("== G. Master Compendium T-SHADOW S2,S3 ==")

@@ -22,7 +22,7 @@ Run from this layout with Python 3 and numpy. Fourteen scripts reproduce their r
 - `stirling/`: `stirling_transport.py`, `answer_bijection_check.py`, `prime-power-variant/stirling_prime_power.py`, `submission/verify_manuscript.py`
 - `monotone-differentiation/cantor_exact.py`, `prime-family-compendium/verify.py`, `prime-family-compendium/verify_sources.py`, `fluid-prime-power/verify_fluid_t91.py`
 
-`cargo test` in `lane-11/dag/rust` passes 6 of 6.
+`cargo test` in `lane-11/dag/rust` passes 7 of 7.
 
 Not replayed on 28 December; the recorded outputs are included as they were:
 
@@ -37,6 +37,7 @@ Not replayed on 28 December; the recorded outputs are included as they were:
 - Import and scratch paths follow each file's own place, and five loop bounds that used `** 0.5` use `math.isqrt`.
 - `Stirling.lean` and `StirlingSmoke.lean` are not duplicated; links go to `formal/universal`, where they are already on `main`. `lean_build_output.txt` is the receipt of the original 13 December build, so two helper lemmas appear there under their earlier names.
 - `lane-11/LANE-11-DOSSIER.md`, `prime-family-compendium/VERIFICATION.md`, `notes/cram-understanding.md` and the Stirling READMEs had workspace paths, links or audience notes adjusted. No result changed.
+- From the review of pull request 32: `winding` in `lane-11/dag/rust/src/lib.rs` forms its product in `u128`, with a wide-moduli test added; the ×4 orbit check in `lane11_recompute.py` compares only against the computed orbit; the golden-root note in `t5b_mirror.py` names the p = 5 repeated root. Recorded results are unchanged.
 
 ## Open points
 
