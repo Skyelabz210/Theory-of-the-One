@@ -104,13 +104,12 @@ class Config:
 
     def __init__(self, sisters, carried=(), extension=(), tower_rungs=0, signed=False):
         self.signed = bool(signed)
-        for v in list(sisters) + list(carried) + list(extension):
-            if not isinstance(v, int) or isinstance(v, bool) or v < 2:
-                raise ContractViolation(f"gate 1: modulus {v!r} is not an integer >= 2")
-
-        self.sisters = tuple(sisters)
+        self.sisters = tuple(sisters)  # [patch] stored before validation, so one-shot iterables are read once
         self.carried = tuple(carried)
         self.extension = tuple(extension)
+        for v in self.sisters + self.carried + self.extension:
+            if not isinstance(v, int) or isinstance(v, bool) or v < 2:
+                raise ContractViolation(f"gate 1: modulus {v!r} is not an integer >= 2")
 
         for p in self.extension:
             if not _is_prime(p) or p in S6:
@@ -471,9 +470,23 @@ class State:
             raise ContractViolation(first[1] + (f" [also fired: {', '.join(others)}]" if others else ""))
         return True
 
+    def _lifted(self):
+        """[patch] The same source on the next rung (P, P + 1), read from the admitted readings."""
+        self.admit()
+        c = self.cfg
+        cfg = Config(c.sisters, c.carried, c.extension, len(c.tower) + 1, c.signed)
+        a_t = cfg.tower[-1][1]
+        rungs = dict(self.tower_readings)
+        rungs[a_t] = Reading(a_t, self._window_rep(), self.source, self.event)
+        return State(cfg, self.lanes, self.g, self.sis, self.car, self.adj, rungs, self.source, self.event, self.ledger)
+
     def step_add(self, v, event):
         if not isinstance(v, int) or isinstance(v, bool):
             raise ContractViolation(f"gate 2 (A1): step_add requires an exact integer, got {v!r}")
+        # [patch] the tower lifts itself before the step passes the top rung (AGENTS.md, Update Law)
+        low, high = self._window_rep() + v, self.cfg.window_limit
+        if (2 * low >= high or 2 * low < -high) if self.cfg.signed else low >= high:
+            return self._lifted().step_add(v, event)
 
         def mv(r):
             return Reading(r.mod, r.val + v, r.source, event)
