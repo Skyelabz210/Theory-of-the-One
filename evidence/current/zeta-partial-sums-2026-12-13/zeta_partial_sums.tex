@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{mdframed}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\title{When is a Partial Sum of $\zeta$ an Integer?\\[4pt]\large A complete answer through the prime $2$}
+\author{Anthony Diaz (Acid)}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+
+\section*{Problem}
+For $n\ge 1$ let $\displaystyle \zeta_n(s):=\sum_{k=1}^{n}\frac{1}{k^{s}}$.
+Find all $m,n\in\NN$ with $\zeta_n(m)\in\NN$.
+
+\begin{mdframed}
+\textbf{Answer.} With $\NN=\{1,2,3,\dots\}$: exactly the pairs with $n=1$ (and $m$ arbitrary), where $\zeta_1(m)=1$.
+
+If one's convention puts $0\in\NN$, two trivial families join: $m=0$ gives $\zeta_n(0)=n$, and $n=0$ gives the empty sum $\zeta_0(m)=0$. For every $n\ge 2$ and $m\ge 1$, $\zeta_n(m)$ is \emph{not} an integer.
+\end{mdframed}
+
+We prove more than non-integrality: we compute the exact power of $2$ in the denominator.
+
+\section*{Notation}
+For a nonzero rational $x$, write $v_2(x)$ for the exponent of $2$ in $x$: if $x=2^{e}\,\frac{a}{b}$ with $a,b$ odd integers, then $v_2(x)=e$. An integer has $v_2\ge 0$, so a rational with $v_2(x)<0$ is never an integer. For $n\ge 1$ put
+\[
+a := \lfloor \log_2 n \rfloor, \qquad\text{so that}\qquad 2^{a}\le n<2^{a+1}.
+\]
+
+\section*{The key lemma}
+\begin{lemma}\label{lem:unique}
+Let $n\ge 1$. Among $1,2,\dots,n$, the number $2^{a}$ is the \emph{only} one with $v_2(k)\ge a$. Every other $k\le n$ satisfies $v_2(k)\le a-1$.
+\end{lemma}
+\begin{proof}
+If $v_2(k)\ge a$ then $2^{a}\mid k$, say $k=2^{a}j$ with $j\ge 1$. If $j\ge 2$ then $k\ge 2^{a+1}>n$, which is impossible. So $j=1$ and $k=2^{a}$.
+\end{proof}
+
+\section*{Main theorem}
+\begin{theorem}\label{thm:main}
+For all integers $n\ge 1$ and $m\ge 1$,
+\[
+v_2\bigl(\zeta_n(m)\bigr) \;=\; -\,m\,\lfloor \log_2 n\rfloor .
+\]
+Equivalently, in lowest terms the numerator of $\zeta_n(m)$ is odd and its denominator is divisible by $2^{m\lfloor\log_2 n\rfloor}$ and by no higher power of $2$.
+\end{theorem}
+
+\begin{proof}
+Following the hint, we add the fractions over a common denominator. Let
+\[
+L := \operatorname{lcm}(1^m,2^m,\dots,n^m)=\operatorname{lcm}(1,2,\dots,n)^m .
+\]
+By Lemma~\ref{lem:unique} the largest power of $2$ dividing any of $1,\dots,n$ is $2^{a}$, so $v_2(L)=am$. Write $L=2^{am}L'$ with $L'$ odd. Then
+\[
+\zeta_n(m)=\frac{N}{L},\qquad N:=\sum_{k=1}^{n}\frac{L}{k^m}\in\ZZ .
+\]
+We look at each term $L/k^m$ modulo $2$.
+
+\smallskip\noindent\emph{The term $k=2^{a}$.} Here $L/k^m=2^{am}L'/2^{am}=L'$, which is odd.
+
+\smallskip\noindent\emph{Every other term.} For $k\neq 2^{a}$, Lemma~\ref{lem:unique} gives $v_2(k)\le a-1$, so
+\[
+v_2\!\left(\frac{L}{k^m}\right)=am-m\,v_2(k)\;\ge\; am-m(a-1)=m\;\ge 1,
+\]
+and $L/k^m$ is even.
+
+\smallskip
+Hence $N$ is a sum of one odd number and $n-1$ even numbers, so $N$ is odd. Therefore
+\[
+v_2\bigl(\zeta_n(m)\bigr)=v_2(N)-v_2(L)=0-am=-m\lfloor\log_2 n\rfloor . \qedhere
+\]
+\end{proof}
+
+\begin{corollary}
+For $n\ge 2$ and $m\ge 1$, $\zeta_n(m)\notin\ZZ$. Consequently the solutions with $m,n\ge 1$ are exactly $n=1$.
+\end{corollary}
+\begin{proof}
+If $n\ge 2$ then $a\ge 1$, so $v_2(\zeta_n(m))=-am\le -1<0$, and no integer has negative $2$-adic exponent. For $n=1$, $\zeta_1(m)=1\in\NN$.
+\end{proof}
+
+\section*{Worked check}
+Exact values (lowest terms). In every row the numerator is odd and the power of $2$ in the denominator equals $m\lfloor\log_2 n\rfloor$, as Theorem~\ref{thm:main} predicts.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$m$ & $n$ & $\zeta_n(m)$ & $v_2(\text{denominator})=m\lfloor\log_2 n\rfloor$\\
+\midrule
+1 & 4 & $25/12$ & $2$\\
+1 & 8 & $761/280$ & $3$\\
+2 & 4 & $205/144$ & $4$\\
+2 & 8 & $1077749/705600$ & $6$\\
+3 & 3 & $251/216$ & $3$\\
+3 & 8 & $78708473/65856000$ & $9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These, and every case $2\le n\le 400$, $m\in\{1,2,3,5\}$, were confirmed in exact rational arithmetic.
+
+\section*{Remarks}
+\begin{remark}
+For $m=1$ this is the classical fact that the harmonic numbers $H_n$ ($n\ge2$) are never integers (Theisinger, 1915). The proof above handles every exponent $m\ge 1$ at once and gives the \emph{exact} $2$-adic size of the denominator, not just its existence.
+\end{remark}
+
+\begin{remark}
+A second route uses Bertrand's postulate: there is a prime $p$ with $n/2<p\le n$, it divides exactly one of $1,\dots,n$, and the same common-denominator argument run modulo $p$ shows $p$ survives in the denominator. That route needs Bertrand's theorem. The route through $2$ needs nothing beyond unique factorization, because Lemma~\ref{lem:unique} \emph{always} supplies a unique ``loudest'' term, namely $2^{a}$.
+\end{remark}
+
+\begin{remark}
+The obstruction sits entirely in the prime $2$: the odd part of $\zeta_n(m)$ plays no role at all, and the single term $1/2^{am}$ cannot be cancelled by any other term, since all the others are $2$-adically strictly smaller.
+\end{remark}
+
+\end{document}
