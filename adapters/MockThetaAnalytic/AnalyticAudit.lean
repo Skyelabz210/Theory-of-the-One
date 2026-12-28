@@ -43,6 +43,8 @@ import FORWatsonCharTwo
 import FORWatsonCharTwoEven
 import FORWatsonCharTwoExact
 import FORWatsonCharThree
+import FORPhiRate
+import FOROrder34Rate
 import ScheduleRadial
 import ShadowDirichlet
 import ShadowMellin
@@ -267,6 +269,25 @@ example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) :
     Tendsto (fun t : ℝ => radialF ((t : ℂ)*ζ) + radialB ((t : ℂ)*ζ))
       (𝓝[<] 1) (𝓝 (boundaryValue 17 ζ)) :=
   radialF_add_radialB_tendsto_order34 ζ hζ
+
+/- Node F5/D6: an explicit rate in the radial coordinate at order 34, for φ and for the compensated
+sum. The constant `phiRateConstant ζ` is a finite expression in the first 17 endpoint terms and the
+least endpoint gap; the weighted endpoint sum behind it is the same finite sum. -/
+example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) (t : ℝ) (ht : 0 < t) (ht' : t ≤ 1) :
+    ‖watsonPhi ((t : ℂ)*ζ) - watsonPhi ζ‖ ≤ phiRateConstant ζ * (1 - t) :=
+  watsonPhi_radial_rate ζ hζ t ht ht'
+
+example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) (t : ℝ) (ht : 0 < t) (ht' : t < 1) :
+    ‖radialF ((t : ℂ)*ζ) + radialB ((t : ℂ)*ζ) - boundaryValue 17 ζ‖ ≤
+      2 * phiRateConstant ζ * (1 - t) :=
+  radialF_add_radialB_rate_order34 ζ hζ t ht ht'
+
+example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) :
+    ∑' n : ℕ, (n : ℝ) * ((n : ℝ) + 1) * ‖watsonPhiTerm ζ n‖ =
+      ∑ r ∈ Finset.range 17, ‖watsonPhiTerm ζ r‖ * (2 * (r : ℝ)^2 + 70 * r + 1768) := by
+  have h := tsum_weighted_norm_watsonTerm (k := 17) (by decide) hζ (c := 2) (by decide)
+  norm_num at h
+  exact h
 
 /- With only the radial path supplied, the packet truncations converge to the shadow period formula. -/
 example (r : ℕ → ℝ) (hr : ∀ j, 0 < r j ∧ r j < 1)
@@ -578,7 +599,7 @@ run_cmd do
       `ShadowEndpointValue24, `FORPsiRadial, `FOROrder24, `FORWatsonTerms, `FKTYReflection,
       `FORFiniteTransform, `FORWatsonBoundary, `FORWatsonQuotient, `FOREvenRoot, `FORWatsonCongruence,
       `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharTwoEven, `FORWatsonCharTwoExact,
-      `FORWatsonCharThree,
+      `FORWatsonCharThree, `FORPhiRate, `FOROrder34Rate,
       `ScheduleRadial,
       `ShadowDirichlet, `ShadowMellin]
   let mut audited := #[]
@@ -833,6 +854,14 @@ run_cmd do
       ``MockThetaAnalytic.fPackets24_tendsto_boundary, ``MockThetaAnalytic.normalized_fPackets24_tendsto_averaged,
       ``MockThetaAnalytic.primitive_even_half_power, ``MockThetaAnalytic.watson_denominator_block,
       ``MockThetaAnalytic.norm_watsonTerm_radial_le, ``MockThetaAnalytic.watsonTerm_radial_limit,
+      ``MockThetaAnalytic.norm_one_add_le_two_mul_shrink, ``MockThetaAnalytic.norm_sub_le_of_ratio,
+      ``MockThetaAnalytic.norm_watsonTerm_radial_rate, ``MockThetaAnalytic.norm_watsonTerm_add_halfOrder,
+      ``MockThetaAnalytic.summable_pow_mul_norm_watsonTerm,
+      ``MockThetaAnalytic.tsum_weighted_norm_watsonTerm,
+      ``MockThetaAnalytic.norm_watsonTerm_tsum_radial_rate, ``MockThetaAnalytic.endpointGap34_pos,
+      ``MockThetaAnalytic.endpointGap34_le, ``MockThetaAnalytic.watsonPhi_radial_rate,
+      ``MockThetaAnalytic.two_mul_watsonPhi_eq_boundaryValue34,
+      ``MockThetaAnalytic.radialF_add_radialB_rate_order34,
       ``MockThetaAnalytic.watsonPhi_radial_limit_of_odd, ``MockThetaAnalytic.watsonPsi_radial_limit_of_even,
       ``MockThetaAnalytic.fNegPartial_reflection, ``MockThetaAnalytic.fktyPhi_reflected_boundary,
       ``MockThetaAnalytic.watsonFiniteBoundary_eq_of_certificate,
