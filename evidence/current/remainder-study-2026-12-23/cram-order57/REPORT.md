@@ -1,6 +1,6 @@
 # The order 5 and 7 results, run through CRAM (26 Dec 2026)
 
-Asked for on 26 Dec 2026 at 17:47 UTC, his words: "Run them through CRAM". Source of the results: Theory-of-the-One,
+Source of the results: Theory-of-the-One,
 branch claude/focused-maxwell-me2fw6, commit 92e32b38dde8b6793ee549b33cbf78b1048a2485
 (`evidence/current/remainder-study-2026-12-23/RESULT.md` sections R-1, R-5, R-6, and `order7-split-primes/RESULT.md`).
 Coefficient data from the same commit; every data file's SHA-256 matches `data/SHA256SUMS`.
@@ -24,8 +24,7 @@ Every result below was run on the tray engine, and the parity law, the l = 53 ce
 **Configuration (my choice, his to correct).**
 - Coefficient tray: S6 intact; sisters 1166 = 22·53 (phase-locked to lanes 2 and 11, reads K mod 53) and
   46410 = 2730·17 (phase-locked to 2, 3, 5, 7, 13, reads K mod 17); extension 17, 19; adjacent 30,031; signed read.
-  Coverage {2, 3, 5, 7, 11, 13}, hooks 2 and 11 on the 1166 sister. Built from his 17 Dec statement on sisters:
-  "You phase lock them to 2 and 11 with composite" moduli.
+  Coverage {2, 3, 5, 7, 11, 13}, hooks 2 and 11 on the 1166 sister, phase-locked with composite moduli.
 - Index tray (for the index sources N and n, where a locus l | N is read): S6 intact; one sister 22·l for every prime l
   the family needs (36 sisters for the seventh order, about 35 for each fifth order family), plus 46410. Primes 3, 11, 13
   are S6 lanes and are read directly.
