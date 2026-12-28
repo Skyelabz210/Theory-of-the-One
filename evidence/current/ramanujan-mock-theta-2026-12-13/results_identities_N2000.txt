@@ -1,0 +1,20 @@
+depth N = 2000
+[HOLDS] 2phi(-q) - f(q) = f(q) + 4psi(-q)  (q^0..q^2000, 2001 coefficients)  -- letter 1920
+[HOLDS] 2phi(-q) - f(q) = (1-2q+2q^4-...)/((1+q)(1+q^2)(1+q^3)...)  (q^0..q^2000, 2001 coefficients)  -- letter 1920
+[HOLDS] 4chi(q) - f(q) = 3 (1-2q^3+2q^12-...)^2/((1-q)(1-q^2)...)  (q^0..q^2000, 2001 coefficients)  -- letter 1920 (factor 3: see notes)
+[FAILS at q^0] [control] 4chi(q) - f(q) = (1-2q^3+2q^12-...)^2/((1-q)(1-q^2)...)  (no factor 3)  (q^0..q^2000, 2001 coefficients)  -- control: the reading without the 3
+[HOLDS] phi(-q) + chi(q) = 2F(q)  (q^0..q^2000, 2001 coefficients)  -- letter 1920, 5th order group 1
+[HOLDS] f(-q) + 2F(q^2) - 2 = phi(-q^2) + psi(-q)  (q^0..q^2000, 2001 coefficients)  -- letter 1920, 5th order group 1
+[HOLDS] 2phi(-q^2) - f(q) = (1-2q+2q^4-...)/((1-q)(1-q^4)(1-q^6)(1-q^9)...)  (q^0..q^2000, 2001 coefficients)  -- letter 1920, 5th order group 1
+[HOLDS] psi(q) - F(q^2) + 1 = q(1+q^2+q^6+q^12+...)/((1-q^8)(1-q^12)(1-q^28)(1-q^32)...)  (q^0..q^2000, 2001 coefficients)  -- letter 1920, 5th order group 1
+[HOLDS] [recovered] f(q) = phi(-q^2) - psi(-q)   (group 1)  (q^0..q^2000, 2001 coefficients)  -- recovered from coefficients (discover_relations.py)
+[HOLDS] [recovered] chi1(q) = 2F1(q) + q^-1 phi1(-q)      (analogue of phi(-q)+chi(q)=2F(q))  (q^0..q^2000, 2001 coefficients)  -- recovered from coefficients
+[HOLDS] [recovered] f1(-q) - 2q F1(q^2) = q^-1 phi1(-q^2) + psi1(-q)   (analogue of f(-q)+2F(q^2)-2 = phi(-q^2)+psi(-q))  (q^0..q^2000, 2001 coefficients)  -- recovered from coefficients
+[HOLDS] [recovered] q^-1 phi1(-q^2) + psi1(-q) = (1-2q+2q^4-...)/((1-q^2)(1-q^3)(1-q^7)(1-q^8)...)   (analogue of the theta relation)  (q^0..q^2000, 2001 coefficients)  -- recovered from coefficients
+[HOLDS] [recovered] psi1(q) - q F1(q^2) = (1+q^2+q^6+q^12+...)/((1-q^4)(1-q^16)(1-q^24)(1-q^36)...)   (analogue of psi(q)-F(q^2)+1 = ...)  (q^0..q^2000, 2001 coefficients)  -- recovered from coefficients
+[HOLDS] [recovered] f1(q) = psi1(-q) - q^-1 phi1(-q^2)   (group 2)  (q^0..q^2000, 2001 coefficients)  -- recovered from coefficients
+[HOLDS] (A) 1 + q/(1-q)^2 + q^4/((1-q)^2(1-q^2)^2) + ... = 1/((1-q)(1-q^2)...)  (q^0..q^2000, 2001 coefficients)  -- letter opening example (A)
+[HOLDS] (B) 1 + q/(1-q) + q^4/((1-q)(1-q^2)) + ... = 1/((1-q)(1-q^4)(1-q^6)(1-q^9)...)  (q^0..q^2000, 2001 coefficients)  -- letter opening example (B), Rogers-Ramanujan
+[HOLDS] f0(q) = -2q^2 M(1/5,q^10) + theta4(q^5) G(q)  (q^0..q^2000, 2001 coefficients)  -- lost notebook (Andrews-Garvan 1989 statement)
+[HOLDS] f1(q) = -2q^3 M(2/5,q^10) + theta4(q^5) H(q)  (q^0..q^2000, 2001 coefficients)  -- lost notebook (Andrews-Garvan 1989 statement)
+[HOLDS] [Watson] nu(-q) = q omega(q^2) + (q^4;q^4)^3/(q^2;q^2)^2  (q^0..q^2000, 2001 coefficients)  -- Watson 1936 (his addition)

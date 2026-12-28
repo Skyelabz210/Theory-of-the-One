@@ -1,0 +1,124 @@
+##### nine65_v7
+crates/exact_transcendentals/src/arrow_step.rs:212:/// Fermat inverses. Returns `None` when the matrix is singular mod p —
+crates/exact_transcendentals/src/arrow_step.rs:244:        let pinv = pow_mod(a[col * n + col], p - 2); // Fermat: p prime
+crates/nine65/tests/expanded_bootstrap.rs:192:            pow_mod((prefix % prime as u128) as u64, prime - 2, prime)
+crates/nine65/tests/prime_power_phase.rs:101:            pow_mod((prefix % prime as u128) as u64, prime - 2, prime)
+crates/nine65/tests/bootstrap_parameter_exploration.rs:352:        65537, // standard (Fermat F4)
+crates/nine65/tests/bootstrap_parameter_exploration.rs:1391:/// BFV typically uses t = 65537 (Fermat prime F4). Since Δ = round(Q/t),
+crates/nine65/tests/bootstrap_parameter_exploration.rs:1449:    println!("\nFor t=65537 (Fermat prime): Δ⁻¹ exists iff Δ mod 65537 ≠ 0.");
+crates/nine65/examples/native_cram_bootstrap_oracle.rs:39:/// Production prime: t = 65537 = 2^16 + 1 (Fermat prime)
+crates/nine65/tests/research/small_digit_convolution.rs:88:        let inverse_psi = mod_pow(psi, AUX - 2, AUX);
+crates/nine65/tests/research/small_digit_convolution.rs:89:        let inverse_n = mod_pow(n as u64, AUX - 2, AUX);
+crates/nine65/tests/expanded_phase1.rs:52:        let inverse = pow_mod((product % prime as u128) as u64, prime - 2, prime);
+crates/nine65/src/bin/nine65_bench.rs:63:            // Fermat inversion is used only for the public, validated prime basis.
+crates/nine65/src/arithmetic/persistent_montgomery.rs:6://! requests a field-only operation such as Fermat inversion.
+crates/nine65/src/arithmetic/persistent_montgomery.rs:124:    /// Field-only Fermat inversion.
+crates/nine65/src/arithmetic/k_elimination.rs:796:        // rather than by Fermat's little theorem, which would need a prime.
+crates/nine65/src/arithmetic/compare_bit.rs:167:            // (M/m_i) as full-width, then its inverse mod m_i via u128 Fermat
+crates/nine65/src/kiosk/inv8.rs:66:        65537,    // Fermat prime F4
+crates/nine65/src/params/primes.rs:280:        assert_eq!(mod_pow(7, 11, 13), 2); // Fermat's little theorem
+crates/nine65/src/ops/encrypted_k0_tests.rs:129:        let inv = pow_mod(a[row][c], t - 2, t);
+crates/nine65/src/ops/batch.rs:168:            t: 65537,     // Fermat prime
+crates/nine65/src/ops/public_refresh_slots_aux.rs:100:        let inverse_psi = mod_pow(psi, AUX - 2, AUX);
+crates/nine65/src/ops/public_refresh_slots_aux.rs:101:        let inverse_n = mod_pow(n as u64, AUX - 2, AUX);
+##### ns-3d-solver_n32-ntt6
+arena/crates/qedde_v3/src/substrate.rs:637:        let verify_mod = 65537; // Fermat prime for verification
+arena/crates/plmg_validator/src/lib.rs:56:    mod_pow(a, p - 2, p)
+arena/crates/qmnf_primitives/src/benchmark_kelim.rs:29:fn mod_inverse(a: u64, p: u64) -> u64 { mod_pow(a % p, p - 2, p) }
+arena/crates/qmnf_primitives/src/lib.rs:25:/// Modular inverse via Fermat's little theorem. Requires p prime.
+arena/crates/qmnf_primitives/src/lib.rs:28:    mod_pow(a, p - 2, p)
+arena/crates/ns_v5/src/lib.rs:114:        let scale_inv = mod_pow(SCALE % p, p - 2, p);
+arena/crates/ns_v5/src/lib.rs:124:        let scale_inv = mod_pow(SCALE % p, p - 2, p);
+arena/crates/ns_v5/src/lib.rs:218:        let resonance = mod_pow(6, p - 2, p);
+arena/crates/qmnf_primitives/src/cram_ops.rs:68:    /// Inv has degree p-2 (Fermat's little theorem) but is a point operation
+arena/crates/qmnf_primitives/src/cram_ops.rs:113:                let b_inv = mod_pow(b, p - 2, p);
+arena/crates/qmnf_primitives/src/cram_ops.rs:126:                Ok(mod_pow(a, p - 2, p))
+arena/crates/qmnf_primitives/src/cram3_grover.rs:34:fn mod_inverse(a: u64, p: u64) -> u64 { mod_pow(a % p, p - 2, p) }
+arena/crates/qmnf_primitives/src/nine65_mmbf.rs:68:    mod_pow(a % p, p - 2, p)
+arena/crates/qmnf_primitives/src/nine65_mmbf.rs:254:/// CLASS-F operations require prime moduli (Fermat inverse, NTT roots).
+arena/crates/qmnf_primitives/src/nine65_mmbf.rs:260:    /// Requires prime modulus (NTT, Fermat inverse)
+arena/crates/qmnf_primitives/src/nine65_mmbf.rs:269:        "ntt" | "fermat_inverse" | "primitive_root" => ModulusClass::ClassF,
+arena/crates/nsgrid3d/src/biot_savart_exact.rs:1219:                // m_safe⁻¹ mod p_anchor via Fermat
+arena/crates/quantum_continuum_torus/src/lib.rs:546:            CramOp::Div | CramOp::Inv => { /* p-2 by Fermat, but bounded */ 2 }
+arena/crates/quantum_continuum_torus/src/lib.rs:734:                let si = mod_pow(scale % p, p - 2, p);
+arena/crates/quantum_continuum_torus/src/lib.rs:1748:        let p_inv_q = mod_pow(self.p, self.q - 2, self.q);
+arena/crates/quantum_continuum_torus/src/lib.rs:1754:        let inv_11 = mod_pow(11, self.modulus - 2, self.modulus);
+arena/crates/hdv_crt/src/lib.rs:57:    mod_pow(a, p - 2, p)
+arena/crates/ramanujan_memory_lane/src/lib.rs:437:            let scale_inv = mod_pow(scale % p, p - 2, p);
+arena/crates/ramanujan_memory_lane/src/lib.rs:471:            let scale_inv = mod_pow(scale % p, p - 2, p);
+arena/crates/ramanujan_memory_lane/src/lib.rs:523:                let scale_inv = mod_pow(scale % p, p - 2, p);
+arena/crates/k_elim_period/src/lib.rs:259:                    // Order must divide p-1 (Fermat's little theorem)
+arena/crates/qcid_ns_bridge/src/winding_contraction.rs:44:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+arena/crates/qcid_ns_bridge/src/winding_contraction.rs:55:    let den_inv = modpow((c_diff_den % p_i) as u64, p - 2, p) as i128;
+arena/crates/qcid_ns_bridge/src/c_stretch.rs:314:        println!("     No bridge needed. Fermat's descent in reverse.");
+arena/crates/qcid_ns_bridge/src/fp2.rs:83:        let n_inv = Self::modpow(n, self.p - 2, self.p);
+arena/crates/qcid_ns_bridge/src/step_chimera.rs:135:        // This bounds at p-1 by Fermat's little theorem when the modulus is prime;
+arena/crates/qcid_ns_bridge/src/bootstrap_closure.rs:33:            let den_inv = modpow((c_diff_den % p) as u64, (p - 2) as u64, p as u64) as i128;
+arena/crates/qcid_ns_bridge/src/h2_closure.rs:304:    fn modinv(a: u64, p: u64) -> u64 { modpow(a, p-2, p) }
+arena/crates/qcid_ns_bridge/src/pipeline.rs:23:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+arena/crates/qcid_ns_bridge/src/stencil.rs:20:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+arena/crates/wassan_holographic/src/lib.rs:115:/// Modular inverse via Fermat's little theorem: a^(p-2) mod p
+arena/crates/wassan_holographic/src/lib.rs:119:    mod_pow(a, p - 2, p)
+##### ns-regularity
+consolidated/bridges/qcid_satellite/src/winding_contraction.rs:44:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+consolidated/bridges/qcid_satellite/src/winding_contraction.rs:55:    let den_inv = modpow((c_diff_den % p_i) as u64, p - 2, p) as i128;
+consolidated/bridges/qcid_satellite/src/c_stretch.rs:314:        println!("     No bridge needed. Fermat's descent in reverse.");
+consolidated/bridges/qcid_satellite/src/fp2.rs:83:        let n_inv = Self::modpow(n, self.p - 2, self.p);
+consolidated/bridges/qcid_satellite/src/step_chimera.rs:135:        // This bounds at p-1 by Fermat's little theorem when the modulus is prime;
+consolidated/bridges/qcid_satellite/src/bootstrap_closure.rs:33:            let den_inv = modpow((c_diff_den % p) as u64, (p - 2) as u64, p as u64) as i128;
+consolidated/bridges/qcid_satellite/src/h2_closure.rs:304:    fn modinv(a: u64, p: u64) -> u64 { modpow(a, p-2, p) }
+consolidated/bridges/qcid_satellite/src/pipeline.rs:23:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+consolidated/bridges/qcid_satellite/src/stencil.rs:20:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+fp2_nttns/ns3d_n32.rs:1067:        let m_inv_a = crate::ns3d::modpow(m % a, a - 2, a); // Fermat
+fp2_nttns/fp2_ns_prototype.py:106:        n_inv = pow(n, self.p - 2, self.p)  # Fermat's little theorem
+fp2_nttns/fp2_ns_prototype.py:550:        inv_eigenvalue = pow(eigenvalue, p - 2, p)
+fp2_nttns/k_elim_bsgs_chimera_unification.py:47:    return modpow(a, m - 2, m) if is_prime(m) else extended_gcd_inverse(a, m)
+gambit_cram/cram_universal_harness.py:47:    'D': lambda a, b, m: (a * pow(b, m-2, m)) % m if b % m != 0 else None,  # Division (Fermat inverse)
+gambit_cram/cram_universal_harness.py:136:        ns_inv = pow(ns, self.p - 2, self.p)
+gambit_cram/cram_universal_harness.py:396:        # mean = sum / dim (using Fermat inverse of dim)
+gambit_cram/cram_universal_harness.py:397:        dim_inv = pow(dim, p - 2, p)
+gambit_cram/edge_probe.py:160:            a_candidate = (pm_spins[1] * pow(pm_spins[0], G_test - 2, G_test)) % G_test
+recumbant_crt/cram_yukawa_schema.py:594:    # Example: for the Fermat quintic, Y ~ E4 * eta^{-8} (schematic)
+slingshot_grover/dense_toric_grover_lib.rs:68:/// Modular inverse via Fermat's little theorem: a^(p-2) mod p
+slingshot_grover/dense_toric_grover_lib.rs:70:    mod_pow(a % p, p - 2, p)
+NS_REGULARITY_COMPLETE (1)/crates/qedde_v3/src/substrate.rs:637:        let verify_mod = 65537; // Fermat prime for verification
+NS_REGULARITY_COMPLETE (1)/crates/plmg_validator/src/lib.rs:56:    mod_pow(a, p - 2, p)
+NS_REGULARITY_COMPLETE (1)/crates/k_elim_period/src/lib.rs:259:                    // Order must divide p-1 (Fermat's little theorem)
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/benchmark_kelim.rs:29:fn mod_inverse(a: u64, p: u64) -> u64 { mod_pow(a % p, p - 2, p) }
+NS_REGULARITY_COMPLETE (1)/crates/ns_v5/src/lib.rs:114:        let scale_inv = mod_pow(SCALE % p, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/ns_v5/src/lib.rs:124:        let scale_inv = mod_pow(SCALE % p, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/ns_v5/src/lib.rs:218:        let resonance = mod_pow(6, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/ramanujan_memory_lane/src/lib.rs:437:            let scale_inv = mod_pow(scale % p, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/ramanujan_memory_lane/src/lib.rs:471:            let scale_inv = mod_pow(scale % p, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/ramanujan_memory_lane/src/lib.rs:523:                let scale_inv = mod_pow(scale % p, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/qcid_ns_bridge/src/fp2.rs:83:        let n_inv = Self::modpow(n, self.p - 2, self.p);
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/lib.rs:25:/// Modular inverse via Fermat's little theorem. Requires p prime.
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/lib.rs:28:    mod_pow(a, p - 2, p)
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/lib.rs:378:                let inv_fermat = mod_inverse(a, p);
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/lib.rs:380:                assert_eq!(inv_fermat, inv_ext,
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/lib.rs:388:        // These fail with mod_inverse (Fermat) but work with ext
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/nine65_mmbf.rs:68:    mod_pow(a % p, p - 2, p)
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/nine65_mmbf.rs:254:/// CLASS-F operations require prime moduli (Fermat inverse, NTT roots).
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/nine65_mmbf.rs:260:    /// Requires prime modulus (NTT, Fermat inverse)
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/nine65_mmbf.rs:269:        "ntt" | "fermat_inverse" | "primitive_root" => ModulusClass::ClassF,
+NS_REGULARITY_COMPLETE (1)/crates/wassan_holographic/src/lib.rs:115:/// Modular inverse via Fermat's little theorem: a^(p-2) mod p
+NS_REGULARITY_COMPLETE (1)/crates/wassan_holographic/src/lib.rs:119:    mod_pow(a, p - 2, p)
+NS_REGULARITY_COMPLETE (1)/crates/qcid_ns_bridge/src/pipeline.rs:23:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/cram_ops.rs:68:    /// Inv has degree p-2 (Fermat's little theorem) but is a point operation
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/cram_ops.rs:113:                let b_inv = mod_pow(b, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/cram_ops.rs:126:                Ok(mod_pow(a, p - 2, p))
+NS_REGULARITY_COMPLETE (1)/crates/qmnf_primitives/src/cram3_grover.rs:34:fn mod_inverse(a: u64, p: u64) -> u64 { mod_pow(a % p, p - 2, p) }
+NS_REGULARITY_COMPLETE (1)/crates/qcid_ns_bridge/src/stencil.rs:20:fn modinv(a: u64, p: u64) -> u64 { modpow(a, p - 2, p) }
+NS_REGULARITY_COMPLETE (1)/crates/nsgrid3d/src/biot_savart_exact.rs:1219:                // m_safe⁻¹ mod p_anchor via Fermat
+NS_REGULARITY_COMPLETE (1)/crates/quantum_continuum_torus/src/lib.rs:546:            CramOp::Div | CramOp::Inv => { /* p-2 by Fermat, but bounded */ 2 }
+NS_REGULARITY_COMPLETE (1)/crates/quantum_continuum_torus/src/lib.rs:734:                let si = mod_pow(scale % p, p - 2, p);
+NS_REGULARITY_COMPLETE (1)/crates/quantum_continuum_torus/src/lib.rs:1748:        let p_inv_q = mod_pow(self.p, self.q - 2, self.q);
+NS_REGULARITY_COMPLETE (1)/crates/quantum_continuum_torus/src/lib.rs:1754:        let inv_11 = mod_pow(11, self.modulus - 2, self.modulus);
+NS_REGULARITY_COMPLETE (1)/crates/hdv_crt/src/lib.rs:57:    mod_pow(a, p - 2, p)
+##### cram-substrate
+cram_fhe/a2_suite.py:28:only — never pow(a, m-2, m), which is silently wrong on composite and anchor moduli.
+cram_fhe/a2_suite.py:56:    Never uses Fermat: pow(a, m-2, m) is valid only for prime m and returns a
+cram_fhe/__init__.py:5:construction (star family / adjacency) — never Fermat.
+cram_fhe/substrate.py:66:    Never pow(a, m-2, m): Fermat is silently wrong on composite moduli, and
+##### theory-of-the-one
+##### k-elimination-lean4
