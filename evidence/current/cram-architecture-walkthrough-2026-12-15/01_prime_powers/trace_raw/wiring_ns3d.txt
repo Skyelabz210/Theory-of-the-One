@@ -1,0 +1,168 @@
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: GarnerReconstruction
+  DEF arena/crates/qedde_v2/src/hydra_lens.rs:572 [struct, pub] pub struct GarnerReconstruction;
+  USE src                      own-file 1 lines; other files 0 lines in 0 files
+  USE src#cfg(test)            own-file 1 lines; other files 0 lines in 0 files
+  USE archived-copy            2 lines in 1 files (not listed)
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: b_l2_garner
+  DEF arena/crates/d024_probe/src/bin/crt_attractor.rs:399 [fn] fn b_l2_garner(b: &CRTVort3D) -> Option<u128> {
+  USE src                      own-file 4 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner
+  DEF arena/crates/qcid_ns_bridge/src/h2_closure.rs:1458 [fn, cfg(test)] fn garner(residues: &[i128], primes: &[u64]) -> i128 {
+  DEF arena/crates/qmnf_primitives/src/benchmark_kelim.rs:31 [fn] fn garner(residues: &[u64], moduli: &[u64]) -> u128 {
+  USE src                      own-file 5 lines; other files 5 lines in 3 files
+        arena/crates/plmg_validator/src/lib.rs:300
+        arena/crates/qedde_v2/src/hydra_lens.rs:579,591,598
+        arena/crates/qmnf_primitives/src/nine65_mmbf.rs:270
+  USE src#cfg(test)            own-file 3 lines; other files 2 lines in 1 files
+        arena/crates/qedde_v2/src/hydra_lens.rs:895,897
+  USE archived-copy            14 lines in 4 files (not listed)
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner4
+  DEF arena/crates/qcid_ns_bridge/src/h2_closure.rs:343 [fn, cfg(test)] fn garner4(r: [u64; 4]) -> i64 {
+  DEF arena/crates/ns_v5/src/ns3d_n16.rs:190 [fn, pub] pub fn garner4(r: [u64; 4]) -> i64 {
+  DEF arena/crates/ns_v5/src/ns3d_n32.rs:190 [fn, pub] pub fn garner4(r: [u64; 4]) -> i64 {
+  DEF arena/crates/ns_v5/src/ns3d.rs:335 [fn, pub] pub fn garner4(r: [u64; 4]) -> i64 {
+  USE src                      own-file 9 lines; other files 16 lines in 4 files
+        arena/crates/d024_probe/src/bin/corridor_probe_v3.rs:24,262,266,270
+        arena/crates/ns_v5/src/ns3d_n32_crt.rs:87,140,144,148
+        arena/crates/ns_v5/src/ns3d_n32_crt_v3.rs:42,265,269,273
+        arena/crates/ns_v5/src/ns3d_stencil_bs.rs:20,295,297,299
+  USE src#cfg(test)            own-file 8 lines; other files 11 lines in 3 files
+        arena/crates/ns_v5/src/ns3d_adversarial.rs:266
+        arena/crates/ns_v5/src/ns3d_n32_ntt6.rs:371,386,390,437,519
+        ns3d_n32_ntt6_P5B9A_prereqs.rs:363,378,382,429,511
+  USE archived-copy            19 lines in 5 files (not listed)
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner4_to_u128
+  DEF arena/crates/d024_probe/src/bin/corridor_probe_v3.rs:134 [fn] fn garner4_to_u128(r: &[u64]) -> u128 {
+  DEF arena/crates/ns_v5/src/cram_div.rs:360 [fn] fn garner4_to_u128(r: &[u64]) -> u128 {
+  DEF arena/crates/ns_v5/src/ns3d_n32_crt_v3.rs:97 [fn] fn garner4_to_u128(r: &[u64]) -> u128 {
+  DEF arena/crates/ns_v5/src/ns3d_n32_crt_v2.rs:168 [fn] fn garner4_to_u128(r: &[u64]) -> u128 {
+  USE src                      own-file 6 lines; other files 0 lines in 0 files
+  USE src#cfg(test)            own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner4_to_u128_local
+  DEF arena/crates/ns_v5/src/cram_div_u128.rs:225 [fn] fn garner4_to_u128_local(r: &[u128]) -> u128 {
+  DEF imports/cram_div_u128.rs:226 [fn] fn garner4_to_u128_local(r: &[u128]) -> u128 {
+  USE src                      own-file 4 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner6_centered_i128
+  DEF ns3d_n32_ntt6_P5B9A_prereqs.rs:214 [fn, pub] pub fn garner6_centered_i128(r: [u64; 6]) -> i128 {
+  DEF arena/crates/ns_v5/src/ns3d_n32_ntt6.rs:222 [fn, pub] pub fn garner6_centered_i128(r: [u64; 6]) -> i128 {
+  USE src#cfg(test)            own-file 6 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner6_matches_garner4
+  DEF ns3d_n32_ntt6_P5B9A_prereqs.rs:362 [fn, cfg(test)] fn garner6_matches_garner4() {
+  DEF arena/crates/ns_v5/src/ns3d_n32_ntt6.rs:370 [fn, cfg(test)] fn garner6_matches_garner4() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner6_near_corridor_edge
+  DEF ns3d_n32_ntt6_P5B9A_prereqs.rs:440 [fn, cfg(test)] fn garner6_near_corridor_edge() {
+  DEF arena/crates/ns_v5/src/ns3d_n32_ntt6.rs:448 [fn, cfg(test)] fn garner6_near_corridor_edge() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner6_roundtrip
+  DEF arena/crates/ns_v5/src/cram_div_ext.rs:391 [fn, cfg(test)] fn garner6_roundtrip() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner6_to_u128
+  DEF arena/crates/ns_v5/src/cram_div_ext.rs:92 [fn, pub] pub(crate) fn garner6_to_u128(r: &[u64; 6]) -> u128 {
+  USE src                      own-file 3 lines; other files 0 lines in 0 files
+  USE src#cfg(test)            own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_basic
+  DEF arena/crates/plmg_validator/src/lib.rs:386 [fn, cfg(test)] fn garner_basic() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_coefficients_correct
+  DEF ns3d_n32_ntt6_P5B9A_prereqs.rs:315 [fn, cfg(test)] fn garner_coefficients_correct() {
+  DEF arena/crates/ns_v5/src/ns3d_n32_ntt6.rs:323 [fn, cfg(test)] fn garner_coefficients_correct() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_constants_verified
+  DEF arena/crates/ns_v5/src/ns3d.rs:865 [fn, cfg(test)] fn garner_constants_verified() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_full
+  DEF arena/crates/qcid_ns_bridge/src/h2_closure.rs:1623 [fn, cfg(test)] fn garner_full(residues: &[i128], moduli: &[u64]) -> i128 {
+  USE src#cfg(test)            own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_g
+  DEF arena/crates/qcid_ns_bridge/src/h2_closure.rs:2199 [fn, cfg(test)] fn garner_g(residues: &[i128], moduli: &[u64]) -> i128 {
+  USE src#cfg(test)            own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_general
+  DEF arena/crates/qcid_ns_bridge/src/h2_closure.rs:1772 [fn, cfg(test)] fn garner_general(residues: &[i128], moduli: &[u64]) -> i128 {
+  DEF arena/crates/qcid_ns_bridge/src/h2_closure.rs:1983 [fn, cfg(test)] fn garner_general(residues: &[i128], moduli: &[u64]) -> i128 {
+  USE src#cfg(test)            own-file 3 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_large_primes
+  DEF arena/crates/plmg_validator/src/lib.rs:395 [fn, cfg(test)] fn garner_large_primes() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_n_centered_i128
+  DEF arena/crates/ns_v5/src/cram_div.rs:394 [fn, pub] pub fn garner_n_centered_i128(residues: &[u64], primes: &[u64]) -> i128 {
+  USE src                      own-file 2 lines; other files 0 lines in 0 files
+  USE src#cfg(test)            own-file 1 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_n_centered_matches_garner4
+  DEF arena/crates/ns_v5/src/cram_div.rs:783 [fn, cfg(test)] fn garner_n_centered_matches_garner4() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_reconstruct
+  DEF arena/crates/cram_explorer/src/k_elim.rs:49 [fn, pub] pub fn garner_reconstruct(residues: &[(i64, i64)]) -> i64 {
+  DEF arena/crates/qmnf_primitives/src/lib.rs:93 [fn, pub] pub fn garner_reconstruct(residues: &[u64], moduli: &[u64]) -> u128 {
+  DEF arena/crates/ns_v5/qmnf_crtbigint/src/lib.rs:209 [fn, pub] pub fn garner_reconstruct(&self) -> u128 {
+  DEF arena/crates/plmg_validator/src/lib.rs:100 [fn, pub] pub fn garner_reconstruct(residues: &[u64], moduli: &[u64]) -> u128 {
+  USE src                      own-file 5 lines; other files 6 lines in 4 files
+        arena/crates/d024_probe/src/bin/attractor_crt.rs:531
+        arena/crates/d024_probe/src/bin/crt_attractor.rs:408
+        arena/crates/d024_probe/src/bin/kill_tests.rs:128,129,131
+        arena/crates/sanity_crt/src/bin/sanity.rs:13
+  USE src#cfg(test)            own-file 4 lines; other files 0 lines in 0 files
+  USE archived-copy            7 lines in 4 files (not listed)
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_reconstruction
+  DEF arena/crates/ns_v5/src/ns3d_n16.rs:466 [fn, cfg(test)] fn garner_reconstruction() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_reconstruction_exact
+  DEF arena/crates/ns_v5/src/ns3d.rs:939 [fn, cfg(test)] fn garner_reconstruction_exact() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_reconstruction_n32
+  DEF arena/crates/ns_v5/src/ns3d_n32.rs:472 [fn, cfg(test)] fn garner_reconstruction_n32() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: garner_roundtrip_exhaustive_boundary
+  DEF arena/crates/ns_v5/src/ns3d_adversarial.rs:248 [fn, cfg(test)] fn garner_roundtrip_exhaustive_boundary() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: l_inf_garner
+  DEF arena/crates/ns_v5/src/ns3d_n32_crt.rs:159 [fn, pub] pub fn l_inf_garner(&self) -> i64 {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: p5_p6_seeding_from_garner4_forbidden
+  DEF ns3d_n32_ntt6_P5B9A_prereqs.rs:535 [fn, cfg(test)] fn p5_p6_seeding_from_garner4_forbidden() {
+  DEF arena/crates/ns_v5/src/ns3d_n32_ntt6.rs:543 [fn, cfg(test)] fn p5_p6_seeding_from_garner4_forbidden() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: test_d009_garner_overflow
+  DEF arena/crates/qmnf_primitives/src/gear_manifold.rs:512 [fn, cfg(test)] fn test_d009_garner_overflow() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: test_garner
+  DEF arena/crates/cram_explorer/src/k_elim.rs:105 [fn, cfg(test)] fn test_garner() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: test_garner_3way
+  DEF arena/crates/cram_explorer/src/k_elim.rs:112 [fn, cfg(test)] fn test_garner_3way() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: test_garner_reconstruction
+  DEF arena/crates/qmnf_primitives/src/gear_manifold.rs:276 [fn, cfg(test)] fn test_garner_reconstruction() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: test_posthoc_garner
+  DEF arena/crates/qedde_v2/src/hydra_lens.rs:894 [fn, cfg(test)] fn test_posthoc_garner() {
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: to_mixed_radix
+  DEF arena/crates/hydra_v3/src/lib.rs:312 [fn, pub] pub fn to_mixed_radix(&self, mut n: u64) -> Vec<u64> {
+  USE src                      own-file 4 lines; other files 0 lines in 0 files
+  USE archived-copy            8 lines in 2 files (not listed)
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: u128_garner_centered
+  DEF arena/crates/ns_v5/src/ns3d_n32_crt_v4.rs:259 [fn] fn u128_garner_centered(r: &[u128; 4]) -> i128 {
+  DEF imports/ns3d_n32_crt_v4.rs:259 [fn] fn u128_garner_centered(r: &[u128; 4]) -> i128 {
+  USE src                      own-file 6 lines; other files 0 lines in 0 files
+====================================================================================================
+ns-3d-solver_n32-ntt6 :: validate_garner
+  DEF arena/crates/plmg_validator/src/lib.rs:203 [fn, pub] pub fn validate_garner(value: u64, primes: &[u64]) -> bool {
+  USE src                      own-file 1 lines; other files 0 lines in 0 files
+  USE src#cfg(test)            own-file 5 lines; other files 0 lines in 0 files
+  USE archived-copy            6 lines in 1 files (not listed)

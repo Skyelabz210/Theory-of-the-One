@@ -1,0 +1,18 @@
+depth q^6000
+1. run's shape test vs published p^(4a+1)m^2 (p not dividing m): 21602 arguments, disagreements: 0
+   for 24n-1 the lone odd prime is always in class(es) mod 24: [23]  (Andrews-Garvan-Liang state p = 23 mod 24)
+   Wang Thm 5.5 c(F0;n)=c(psi0;2n) for n=1..6000: True;  c(F1;n)=c(psi1;2n+1) for n=0..6000: True
+2. f0 at odd index 2n+1: odd <=> 120n+59 shape : agrees 6001 of 6001
+   f1 at even index 2n  : odd <=> 120n+11 shape : agrees 6001 of 6001
+   other halves (no law of this shape): f0 even index even-valued 3024/6001, f1 odd index even-valued 2962/6001
+3. psi(q): c(n) = 2 mod 4 <=> 24n-1 = p1^(4a+1)p2^(4b+1)m^2 with (p1/p2) = -eps(p2): agrees 6000 of 6000; first misses []
+   psi(q) residues mod 4 for n=1..6000: {0: 2634, 1: 963, 2: 1438, 3: 965}
+4. psi0 (60n-1): values = 2 mod 4 off the two-prime shape: 0;  two-prime cases: 2871
+   split by Legendre symbol (p1/p2): {-1: {0: 446, 2: 974}, +1: {0: 971, 2: 480}}
+   classes (symbol, symbol, residues mod 60) with mixed values: 0 of 31
+4. psi1 (60n+11): values = 2 mod 4 off the two-prime shape: 0;  two-prime cases: 2839
+   split by Legendre symbol (p1/p2): {-1: {2: 997, 0: 450}, +1: {2: 461, 0: 931}}
+   classes (symbol, symbol, residues mod 60) with mixed values: 0 of 31
+4. psi (24n-1), as a control: values = 2 mod 4 off the two-prime shape: 0;  two-prime cases: 2816
+   split by Legendre symbol (p1/p2): {-1: {2: 970, 0: 464}, +1: {2: 468, 0: 914}}
+   classes (symbol, symbol, residues mod 24) with mixed values: 0 of 8
