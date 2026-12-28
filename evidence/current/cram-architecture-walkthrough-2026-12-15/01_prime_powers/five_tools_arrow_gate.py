@@ -1,11 +1,9 @@
 """
 five_tools_arrow_gate.py  (2026-12-15, kept by Claude for the walk-through)
 
-His answer (2026-12-15): the five tools are not used because they break the
-architecture: they break the reversibility of the compute, and with it the
-downstream processes such as transduction (lane-to-lane carry events).
-His note of 2026-12-09 gives the cause for prime powers: zero divisors break
-reversibility and uniformity.
+CRAM does not use the five tools because they break the reversibility of the
+compute, and with it the downstream processes such as transduction
+(lane-to-lane carry events). For prime powers the cause is zero divisors.
 
 This file applies HIS arrow gate (exact fiber census: fiber 1 = reversible,
 fiber L > 1 = L-to-1) to prime powers only. Garner / mixed radix, Fermat

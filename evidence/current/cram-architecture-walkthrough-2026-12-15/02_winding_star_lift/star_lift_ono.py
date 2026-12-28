@@ -1,10 +1,8 @@
 """
 star_lift_ono.py  (2026-12-15, kept by Claude for the walk-through)
 
-His direction (2026-12-15 12:33 PM): use the star lift; it is what makes the
-finite system unbounded and what attaches it to the mock theta functions and
-ports in Ono's q-series. Look from the residue side out, not from the analytic
-side in.
+The star lift attaches CRAM to the mock theta functions and ports in Ono's
+q-series, read from the residue side out.
 
 What this does, from the residue side only:
   Ono's finite series at a root of unity of even order 2k

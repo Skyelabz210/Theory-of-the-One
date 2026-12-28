@@ -3,7 +3,7 @@
 #   (Theory-of-the-One docs/reviews/2026-11-22-cram-even-roots.md, "Integer certificates":
 #    U = sum_{n<k} X^(n+1) * prod_{j=1..n} (1+X^j)^2 ; radial value at a primitive root of order 2k is -4*U_k)
 # and compares -4*U_k, reduced by the cyclotomic polynomial of order 2k, with the values
-# that the main chat's run of 2026-12-15 wrote into star_lift_ono_values.txt / its ledger.
+# that star_lift_ono.py wrote into star_lift_ono_values.txt.
 import sys
 def pmul(a, b):
     out = [0] * (len(a) + len(b) - 1)
@@ -39,8 +39,8 @@ def value(order):
 v36 = value(36)
 print("order 36: -4*U_18 reduced by Phi_36, constant term first:")
 print("   ", v36)
-ledger36 = [0, -4, 4, -4, 4, -8, 0, -4, -4, 8, -4, 0]
-print("    equals the value in the main chat's ledger of 2026-12-15:", v36 == ledger36)
+star36 = [0, -4, 4, -4, 4, -8, 0, -4, -4, 8, -4, 0]
+print("    equals the value read off the star tower by star_lift_ono.py:", v36 == star36)
 for order in (2, 4, 6, 8, 10, 12):
     print("order %2d: -4*U_%d reduced by Phi_%d = %s" % (order, order // 2, order, value(order)))
 # his integer certificate, stated in the same note: at X = -1 (order 2, k = 1) the value is -4*U_1(-1) = 4
