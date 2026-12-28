@@ -370,3 +370,62 @@ Use these in order. Each exercise should produce a short record containing the s
 - `CRRAM 2.zip` — discovery casebook, applied choices ledger, exact logs, Lean material, mock-theta compiler report, and application experiments.
 
 The uploaded walkthrough bundle is historical evidence and operator-framing material. The live repository is the current implementation/proof source. Read both; do not silently let an older walkthrough sentence override a later repository contract.
+
+
+---
+
+## 12. The Safe Basis as a product ring
+
+The fixed primary frame is not just a list of moduli. It is a concrete ring representation.
+
+Let
+`M = 2·3·5·7·11·13 = 30,030`. Since the six lane moduli are pairwise coprime, the Chinese remainder map is a ring isomorphism:
+
+[
+\mathbb Z/30030\mathbb Z
+\cong
+\mathbb F_2\times\mathbb F_3\times\mathbb F_5\times\mathbb F_7\times\mathbb F_{11}\times\mathbb F_{13}.
+]
+
+Each coordinate is a field. Their direct product is a commutative ring with zero divisors, not a field. For example, the nonzero primary classes represented by 15,015 and 2,002 multiply to zero modulo 30,030 because their prime factors collectively cover the full Safe Basis.
+
+This distinction controls the operator rules:
+
+- Addition, subtraction, and multiplication are exact coordinatewise ring operations.
+- Addition or subtraction by a fixed constant is a permutation of each lane.
+- Multiplication by a lane unit is invertible.
+- Multiplication by a nonunit can merge states. It remains a valid ring operation, but it is not automatically an admissible reversible state transition.
+- A division or inverse operator must carry its unit/nonzero precondition. A field-only operator must name its prime field and its partial domain.
+
+The primary address is one-to-one over a period of 30,030. That period is an address period, not a capacity limit on the source. The primary tuple remains intact; a declared sister or StarLift observation supplies additional winding resolution when a target requires it.
+
+### The 2730 × 11 foliation
+
+The permitted split
+[
+30030=2730\cdot11
+]
+is a description of the intact primary address, not removal of lane 11. Let `r0 = X mod 2730` and `s = X mod 11`. Since (2730\equiv2\pmod{11}) and (2^{-1}\equiv6\pmod{11}),
+
+[
+k=6(s-r_0)\pmod{11},\qquad
+X\bmod30030=(r_0+2730k)\bmod30030.
+]
+
+The reference test checks this identity at all 30,030 primary addresses.
+
+### Lane 1 is an event binding
+
+Lane 1 has only the residue (X\bmod1=0). It carries no arithmetic information and is not a seventh primary coordinate. Its operational role is the source/event/epoch binding shared by every authentic observation. Keep that metadata hook distinct from the six-lane Safe Basis.
+
+### B5 is a schema view, not a new basis
+
+When a declared degree-2 schema requires `B5 = {3,5,7,11,13}`, lane 2 is parked for that operation. The underlying S6 tuple is not rewritten, reordered, or reduced. The schema must declare why degree 2 is admissible, what the parked coordinate means, and how the operation preserves the full state contract.
+
+The corresponding DKAM schema and its complete domain tests must be cited before claiming that this operational restriction is implemented.
+
+### Safe Basis and the reversibility audit
+
+Do not equate “ring operation” with “bijective state update.” The ring multiplication law is valid on every lane, including multiplication by zero or another nonunit. A separate reversibility gate may reject such a multiplication as a state transition because it merges states.
+
+Therefore, the meaning and scope of `H_shadow=0` must be explicit. If it is a bijectivity requirement, identify whether it applies to every arithmetic operator or only to transitions/emissions that promise reversibility. Otherwise the gate conflicts with ordinary multiplication in the product ring.
