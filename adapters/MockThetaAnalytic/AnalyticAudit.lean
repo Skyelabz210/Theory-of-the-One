@@ -45,6 +45,7 @@ import FORWatsonCharTwoExact
 import FORWatsonCharThree
 import FORPhiRate
 import FOROrder34Rate
+import FORPhiRateExact
 import ScheduleRadial
 import ShadowDirichlet
 import ShadowMellin
@@ -286,6 +287,30 @@ example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) :
     ∑' n : ℕ, (n : ℝ) * ((n : ℝ) + 1) * ‖watsonPhiTerm ζ n‖ =
       ∑ r ∈ Finset.range 17, ‖watsonPhiTerm ζ r‖ * (2 * (r : ℝ)^2 + 70 * r + 1768) := by
   have h := tsum_weighted_norm_watsonTerm (k := 17) (by decide) hζ (c := 2) (by decide)
+  norm_num at h
+  exact h
+
+/- Node F5b-1: the same rates with the exact endpoint factor norms in the induction. The constant
+`phiRateConstantExact ζ` keeps `1/‖1+ζ^(2s+2)‖` for every factor instead of one lower bound, and is never
+larger than `phiRateConstant ζ`. -/
+example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) (t : ℝ) (ht : 0 < t) (ht' : t ≤ 1) :
+    ‖watsonPhi ((t : ℂ)*ζ) - watsonPhi ζ‖ ≤ phiRateConstantExact ζ * (1 - t) :=
+  watsonPhi_radial_rate_exact ζ hζ t ht ht'
+
+example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) (t : ℝ) (ht : 0 < t) (ht' : t < 1) :
+    ‖radialF ((t : ℂ)*ζ) + radialB ((t : ℂ)*ζ) - boundaryValue 17 ζ‖ ≤
+      2 * phiRateConstantExact ζ * (1 - t) :=
+  radialF_add_radialB_rate_order34_exact ζ hζ t ht ht'
+
+example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) : phiRateConstantExact ζ ≤ phiRateConstant ζ :=
+  phiRateConstantExact_le ζ hζ
+
+example (ζ : ℂ) (hζ : IsPrimitiveRoot ζ 34) :
+    ∑' n : ℕ, gapW ζ 2 n * ‖watsonPhiTerm ζ n‖ =
+      2 * ∑ r ∈ Finset.range 17, ‖watsonPhiTerm ζ r‖ *
+        (gapW ζ 2 r + 17 * gapS ζ 2 r + 17 * gapS ζ 2 17 + gapW ζ 2 17) := by
+  have h := tsum_gapW_mul_norm_watsonTerm (k := 17) (by decide) hζ (c := 2) (by decide)
+    (endpointGap34_pos ζ hζ) (endpointGap34_le ζ hζ)
   norm_num at h
   exact h
 
@@ -599,7 +624,7 @@ run_cmd do
       `ShadowEndpointValue24, `FORPsiRadial, `FOROrder24, `FORWatsonTerms, `FKTYReflection,
       `FORFiniteTransform, `FORWatsonBoundary, `FORWatsonQuotient, `FOREvenRoot, `FORWatsonCongruence,
       `FORWatsonMultiplicity, `FORWatsonCharTwo, `FORWatsonCharTwoEven, `FORWatsonCharTwoExact,
-      `FORWatsonCharThree, `FORPhiRate, `FOROrder34Rate,
+      `FORWatsonCharThree, `FORPhiRate, `FOROrder34Rate, `FORPhiRateExact,
       `ScheduleRadial,
       `ShadowDirichlet, `ShadowMellin]
   let mut audited := #[]
@@ -862,6 +887,11 @@ run_cmd do
       ``MockThetaAnalytic.endpointGap34_le, ``MockThetaAnalytic.watsonPhi_radial_rate,
       ``MockThetaAnalytic.two_mul_watsonPhi_eq_boundaryValue34,
       ``MockThetaAnalytic.radialF_add_radialB_rate_order34,
+      ``MockThetaAnalytic.watsonRatio_radial_step, ``MockThetaAnalytic.norm_sub_le_of_ratio_var,
+      ``MockThetaAnalytic.norm_watsonTerm_radial_rate_exact, ``MockThetaAnalytic.tsum_gapW_mul_norm_watsonTerm,
+      ``MockThetaAnalytic.norm_watsonTerm_tsum_radial_rate_exact,
+      ``MockThetaAnalytic.watsonPhi_radial_rate_exact, ``MockThetaAnalytic.phiRateConstantExact_le,
+      ``MockThetaAnalytic.radialF_add_radialB_rate_order34_exact,
       ``MockThetaAnalytic.watsonPhi_radial_limit_of_odd, ``MockThetaAnalytic.watsonPsi_radial_limit_of_even,
       ``MockThetaAnalytic.fNegPartial_reflection, ``MockThetaAnalytic.fktyPhi_reflected_boundary,
       ``MockThetaAnalytic.watsonFiniteBoundary_eq_of_certificate,

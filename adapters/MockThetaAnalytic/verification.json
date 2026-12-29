@@ -4,7 +4,7 @@
   "lean": "Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)",
   "lake": "Lake version 5.0.0-src+2fcce72 (Lean version 4.27.0-rc1)",
   "source_sha256": {
-    "AnalyticAudit.lean": "237769eddef2419247d2e886872a5068ff3be0cfa39f3e53b492617699b6e2ec",
+    "AnalyticAudit.lean": "980a0a21e2a7d467a7cd85a7880b5d91d0be14bd2ebe8365000aba702aa7df74",
     "BoundaryObservation34.lean": "73318ea3eb934774e0161e6110befe6ab3b8794ca33045eda40291c324d521c6",
     "BoundaryValues34.lean": "c66a4831ac0630cc459a6da9ae50c8583f360c6089e95d7015edb46bac269604",
     "CoefficientEvaluation.lean": "b2c60c60d2341f0477d6433cd1aae12627e5dcdad856d2ad232298f7572b410b",
@@ -39,7 +39,8 @@
     "FOROrder34Rate.lean": "8592706a2dbbbf32cacd147eae1270e86510ef89e9541be296d6b73b8aa719e4",
     "FORPhiProduct.lean": "3c3493d82af0a1c65f2973ad9d447c8940b8afa4e81129b0a12265d2c645223b",
     "FORPhiRadial.lean": "e69d42d42bb2af1dc319c9ae27ec0419adb0143e1832aa2f347e02cbee533522",
-    "FORPhiRate.lean": "4c5714996ad6b36c03492237a59049bc49d4a2258a55d45dfc2d5f4505f90f3c",
+    "FORPhiRate.lean": "75052cfadb650f14439b98a73d2a8439fac5636bc4e22ad5d00c7f63a598e129",
+    "FORPhiRateExact.lean": "739d35c63ebdf7a25eca24875fd48b76fd3109b3455e2c4da25606ed4fadab18",
     "FORPsiRadial.lean": "664627b5effa0df9310fc9084e24b301b096b3379d81f4603581e08a43ea5667",
     "FORRadialIdentity.lean": "560bdd6f1d1f3e4b6a6be547352f192ad108f3ceb9a891bbf10f5cc1d442d34f",
     "FORRadialProducts.lean": "e8a1dbf50740c22f7f6dde9bc24cae14ec4eca04ae0676dd065c0b32ef026081",
@@ -97,7 +98,7 @@
     "ThirdOrderRows.lean": "e4ab038de9d557b04d214e03034716ca66cb245bf5a5004a9c71f0100a93a339",
     "ThirdOrderTaylor.lean": "5aecf2287b8754df83ec5558f63b9de7b39aaa400affe08ce0ca2d2cc9f32466",
     "lake-manifest.json": "8d378ae8a3b5ddea4958ac94aed50eb575998f8e083c8d04aed4c52b0e5ce765",
-    "lakefile.toml": "0452b491971fc367bee217c157d83fc4065f7858ac1ad9c93b892cc941f64474",
+    "lakefile.toml": "e2edf9ad07939ba3cd0ddb1e15a5c86d044b86423ce47659bde53728080be0f3",
     "lean-toolchain": "194fcae7a59d3268baa175bd3e352dafab6954fe08a5b7caec13bedf36f80315",
     "verify_analytic.py": "bde7abd4e67bc96e97699f70d2df11e2ce6ac2e14fe050db5234896f19e501a3"
   },
@@ -416,12 +417,16 @@
       "declarations": 24
     },
     "FORPhiRate": {
-      "theorems": 30,
-      "declarations": 32
+      "theorems": 31,
+      "declarations": 33
     },
     "FOROrder34Rate": {
       "theorems": 2,
       "declarations": 2
+    },
+    "FORPhiRateExact": {
+      "theorems": 24,
+      "declarations": 28
     },
     "ScheduleRadial": {
       "theorems": 31,
@@ -9456,37 +9461,6 @@
         "Quot.sound",
         "propext"
       ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._proof_1_1": [
-        "Quot.sound",
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._proof_1_2": [
-        "Quot.sound",
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._simp_1_3": [
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._simp_1_4": [
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._simp_1_5": [
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._simp_1_6": [
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._simp_1_7": [
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._simp_1_8": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "MockThetaAnalytic.norm_watsonTerm_radial_rate._simp_1_9": [
-        "propext"
-      ],
       "MockThetaAnalytic.norm_watsonTerm_tsum_radial_rate": [
         "Classical.choice",
         "Quot.sound",
@@ -9533,6 +9507,42 @@
         "Classical.choice",
         "Quot.sound",
         "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._simp_1_3": [
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._simp_1_4": [
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._simp_1_5": [
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._simp_1_6": [
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._simp_1_7": [
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._simp_1_8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonRatio_radial_step._simp_1_9": [
+        "propext"
       ]
     },
     "FOROrder34Rate": {
@@ -9542,6 +9552,124 @@
         "propext"
       ],
       "MockThetaAnalytic.two_mul_watsonPhi_eq_boundaryValue34": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "FORPhiRateExact": {
+      "MockThetaAnalytic.gapInv_add_period": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapInv_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapInv_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapS.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapS_add_period": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapS_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapS_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapS_succ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapW.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapW_add_period": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapW_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapW_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.gapW_succ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.norm_sub_le_of_ratio_var": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.norm_watsonTerm_radial_rate_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.norm_watsonTerm_tsum_radial_rate_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.phiRateConstantExact._proof_1": [
+        "propext"
+      ],
+      "MockThetaAnalytic.phiRateConstantExact._proof_2": [
+        "propext"
+      ],
+      "MockThetaAnalytic.phiRateConstantExact_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.radialF_add_radialB_rate_order34_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.summable_gapS_mul_norm_watsonTerm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.summable_gapW_mul_norm_watsonTerm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.tsum_gapW_mul_norm_watsonTerm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MockThetaAnalytic.watsonPhi_radial_rate_exact": [
         "Classical.choice",
         "Quot.sound",
         "propext"

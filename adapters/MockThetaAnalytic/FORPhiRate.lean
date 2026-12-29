@@ -73,6 +73,92 @@ theorem norm_sub_le_of_ratio {u b f g : ℕ → ℂ} {E : ℝ} (hE : 0 ≤ E)
           rw [hb, norm_mul]; push_cast; ring
 
 
+/-- The per-factor step of the radial comparison at one index `n`, with a positive lower bound `m` for
+that one endpoint factor `‖1 + ζ^(2n+c)‖`. The ratio at radius `t` is dominated by the endpoint ratio and
+differs from it by at most `(n+1) 4(1-t)/m` times the endpoint ratio. -/
+theorem watsonRatio_radial_step {ζ : ℂ} {k : ℕ} (hk : 0 < k) (hζ : IsPrimitiveRoot ζ (2*k))
+    {c : ℕ} (hc : Odd (k+c)) (hc1 : 1 ≤ c) (hc2 : c ≤ 2)
+    {m : ℝ} (hm : 0 < m) (t : ℝ) (ht : 0 < t) (ht' : t ≤ 1) (n : ℕ)
+    (hBn : m ≤ ‖1 + ζ^(2*n+c)‖) :
+    ‖(-((t:ℂ)*ζ))^(2*n+1) / (1 + ((t:ℂ)*ζ)^(2*n+c))‖ ≤ ‖(-ζ)^(2*n+1) / (1 + ζ^(2*n+c))‖ ∧
+    ‖(-((t:ℂ)*ζ))^(2*n+1) / (1 + ((t:ℂ)*ζ)^(2*n+c)) - (-ζ)^(2*n+1) / (1 + ζ^(2*n+c))‖ ≤
+      ‖(-ζ)^(2*n+1) / (1 + ζ^(2*n+c))‖ * ((n+1) * (4*(1-t)/m)) := by
+  have hz : ‖ζ‖ = 1 := hζ.norm'_eq_one (by omega)
+  have hE : 0 ≤ 4*(1-t)/m := div_nonneg (by linarith) hm.le
+  have hv : ‖ζ^(2*n+c)‖ = 1 := by simp [hz]
+  have hw : ‖ζ^(2*n+1)‖ = 1 := by simp [hz]
+  have hB : (1 + ζ^(2*n+c)) ≠ 0 := watson_factor_ne_zero hk hζ hc n
+  have hBpos : 0 < ‖1 + ζ^(2*n+c)‖ := lt_of_lt_of_le hm hBn
+  have hs0 : 0 ≤ t^(2*n+c) := (pow_pos ht _).le
+  have hs1 : t^(2*n+c) ≤ 1 := pow_le_one₀ ht.le ht'
+  have hAn : ‖1 + ζ^(2*n+c)‖ ≤ 2 * ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ :=
+    norm_one_add_le_two_mul_shrink hs0 hs1 hv
+  have hApos : 0 < ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by linarith
+  have hA : (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) ≠ 0 := norm_pos_iff.mp hApos
+  have hq : ((t:ℂ)*ζ)^(2*n+c) = ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c) := by
+    rw [mul_pow]; simp
+  have hnum : (-((t:ℂ)*ζ))^(2*n+1) = -(((t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+1)) := by
+    rw [Odd.neg_pow (odd_two_mul_add_one n), mul_pow]; simp
+  have hnum1 : (-ζ)^(2*n+1) = -(ζ^(2*n+1)) := Odd.neg_pow (odd_two_mul_add_one n) ζ
+  rw [hq, hnum, hnum1]
+  have hdom : t^(2*n+1) * ‖1 + ζ^(2*n+c)‖ ≤ ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by
+    have ha : 0 < t^(2*n+c) := pow_pos ht _
+    have hs' := radialFactor_le (Real.sqrt (t^(2*n+c))) (ζ^(2*n+c)) hv
+    rw [show ((Real.sqrt (t^(2*n+c)) : ℝ) : ℂ)^2 = ((t^(2*n+c) : ℝ) : ℂ) by
+      rw [← ofReal_pow, Real.sq_sqrt ha.le]] at hs'
+    have hle : t^(2*n+1) ≤ Real.sqrt (t^(2*n+c)) := Real.le_sqrt_of_sq_le (by
+      rw [← pow_mul]
+      exact pow_le_pow_of_le_one ht.le ht' (by omega))
+    exact (mul_le_mul_of_nonneg_right hle (norm_nonneg _)).trans hs'
+  have hgn : ‖-(ζ^(2*n+1)) / (1 + ζ^(2*n+c))‖ = 1 / ‖1 + ζ^(2*n+c)‖ := by
+    rw [norm_div, norm_neg, hw]
+  have hfn : ‖-(((t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+1)) / (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c))‖ =
+      t^(2*n+1) / ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by
+    rw [norm_div, norm_neg, norm_mul, hw, mul_one, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (pow_nonneg ht.le _)]
+  constructor
+  · rw [hfn, hgn]
+    rw [div_le_div_iff₀ hApos hBpos]
+    linarith
+  · -- the difference of the two ratios
+    have hdiff : -(((t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+1)) / (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c))
+          - -(ζ^(2*n+1)) / (1 + ζ^(2*n+c)) =
+        ζ^(2*n+1) * ((1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) - ((t^(2*n+1) : ℝ) : ℂ) * (1 + ζ^(2*n+c))) /
+          ((1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) * (1 + ζ^(2*n+c))) := by
+      field_simp
+      ring
+    rw [hdiff, norm_div, norm_mul, norm_mul, hw, one_mul, hgn]
+    -- numerator bound
+    have hN : ‖(1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) - ((t^(2*n+1) : ℝ) : ℂ) * (1 + ζ^(2*n+c))‖
+        ≤ 2 * ((n:ℝ)+1) * (1 - t) := by
+      have e : (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) - ((t^(2*n+1) : ℝ) : ℂ) * (1 + ζ^(2*n+c)) =
+          ((1 - t^(2*n+1) : ℝ) : ℂ) + ((t^(2*n+c) - t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+c) := by
+        push_cast; ring
+      rw [e]
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_mul, hv, mul_one, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
+      have h1 : |1 - t^(2*n+1)| ≤ (2*n+1) * (1 - t) := by
+        rw [abs_of_nonneg (by linarith [pow_le_one₀ ht.le ht' (n := 2*n+1)])]
+        have := one_sub_pow_le_mul ht.le (2*n+1)
+        push_cast at this
+        exact this
+      have h2 : |t^(2*n+c) - t^(2*n+1)| ≤ 1 - t := by
+        rw [abs_sub_comm]; exact abs_pow_succ_sub_pow_le ht.le ht' n c hc1 hc2
+      nlinarith
+    rw [div_le_iff₀ (mul_pos hApos hBpos)]
+    have hfin : 1 / ‖1 + ζ^(2*n+c)‖ * (((n:ℝ)+1) * (4*(1-t)/m)) *
+        (‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ * ‖1 + ζ^(2*n+c)‖) =
+        ((n:ℝ)+1) * (4*(1-t)/m) * ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by
+      field_simp
+    rw [hfin]
+    have h3 : m / 2 ≤ ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by linarith
+    have h4 : 0 ≤ ((n:ℝ)+1) * (4*(1-t)/m) := by positivity
+    have h5 : ((n:ℝ)+1) * (4*(1-t)/m) * (m/2) = 2 * ((n:ℝ)+1) * (1-t) := by field_simp; ring
+    calc _ ≤ 2 * ((n:ℝ)+1) * (1-t) := hN
+      _ = ((n:ℝ)+1) * (4*(1-t)/m) * (m/2) := h5.symm
+      _ ≤ _ := mul_le_mul_of_nonneg_left h3 h4
+
+
 /-- Radial rate of one term: the ratio recursion gives `‖u_n - b_n‖ ≤ 2(1-t)/m · n(n+1) · ‖b_n‖`. -/
 theorem norm_watsonTerm_radial_rate {ζ : ℂ} {k : ℕ} (hk : 0 < k) (hζ : IsPrimitiveRoot ζ (2*k))
     {c : ℕ} (hc : Odd (k+c)) (hc1 : 1 ≤ c) (hc2 : c ≤ 2)
@@ -80,87 +166,8 @@ theorem norm_watsonTerm_radial_rate {ζ : ℂ} {k : ℕ} (hk : 0 < k) (hζ : IsP
     (t : ℝ) (ht : 0 < t) (ht' : t ≤ 1) (n : ℕ) :
     ‖watsonTerm c ((t:ℂ)*ζ) n - watsonTerm c ζ n‖ ≤
       (2*(1-t)/m) * ((n:ℝ)*(n+1)) * ‖watsonTerm c ζ n‖ := by
-  have hz : ‖ζ‖ = 1 := hζ.norm'_eq_one (by omega)
   have hE : 0 ≤ 4*(1-t)/m := div_nonneg (by linarith) hm.le
-  -- the per-index facts, for the ratio f at radius t and the endpoint ratio g
-  have hfg_hd : ∀ n : ℕ,
-      ‖(-((t:ℂ)*ζ))^(2*n+1) / (1 + ((t:ℂ)*ζ)^(2*n+c))‖ ≤ ‖(-ζ)^(2*n+1) / (1 + ζ^(2*n+c))‖ ∧
-      ‖(-((t:ℂ)*ζ))^(2*n+1) / (1 + ((t:ℂ)*ζ)^(2*n+c)) - (-ζ)^(2*n+1) / (1 + ζ^(2*n+c))‖ ≤
-        ‖(-ζ)^(2*n+1) / (1 + ζ^(2*n+c))‖ * ((n+1) * (4*(1-t)/m)) := by
-    intro n
-    have hv : ‖ζ^(2*n+c)‖ = 1 := by simp [hz]
-    have hw : ‖ζ^(2*n+1)‖ = 1 := by simp [hz]
-    have hB : (1 + ζ^(2*n+c)) ≠ 0 := watson_factor_ne_zero hk hζ hc n
-    have hBn : m ≤ ‖1 + ζ^(2*n+c)‖ := hmj n
-    have hBpos : 0 < ‖1 + ζ^(2*n+c)‖ := lt_of_lt_of_le hm hBn
-    have hs0 : 0 ≤ t^(2*n+c) := (pow_pos ht _).le
-    have hs1 : t^(2*n+c) ≤ 1 := pow_le_one₀ ht.le ht'
-    have hAn : ‖1 + ζ^(2*n+c)‖ ≤ 2 * ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ :=
-      norm_one_add_le_two_mul_shrink hs0 hs1 hv
-    have hApos : 0 < ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by linarith
-    have hA : (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) ≠ 0 := norm_pos_iff.mp hApos
-    have hq : ((t:ℂ)*ζ)^(2*n+c) = ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c) := by
-      rw [mul_pow]; simp
-    have hnum : (-((t:ℂ)*ζ))^(2*n+1) = -(((t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+1)) := by
-      rw [Odd.neg_pow (odd_two_mul_add_one n), mul_pow]; simp
-    have hnum1 : (-ζ)^(2*n+1) = -(ζ^(2*n+1)) := Odd.neg_pow (odd_two_mul_add_one n) ζ
-    rw [hq, hnum, hnum1]
-    have hdom : t^(2*n+1) * ‖1 + ζ^(2*n+c)‖ ≤ ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by
-      have ha : 0 < t^(2*n+c) := pow_pos ht _
-      have hs' := radialFactor_le (Real.sqrt (t^(2*n+c))) (ζ^(2*n+c)) hv
-      rw [show ((Real.sqrt (t^(2*n+c)) : ℝ) : ℂ)^2 = ((t^(2*n+c) : ℝ) : ℂ) by
-        rw [← ofReal_pow, Real.sq_sqrt ha.le]] at hs'
-      have hle : t^(2*n+1) ≤ Real.sqrt (t^(2*n+c)) := Real.le_sqrt_of_sq_le (by
-        rw [← pow_mul]
-        exact pow_le_pow_of_le_one ht.le ht' (by omega))
-      exact (mul_le_mul_of_nonneg_right hle (norm_nonneg _)).trans hs'
-    have hgn : ‖-(ζ^(2*n+1)) / (1 + ζ^(2*n+c))‖ = 1 / ‖1 + ζ^(2*n+c)‖ := by
-      rw [norm_div, norm_neg, hw]
-    have hfn : ‖-(((t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+1)) / (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c))‖ =
-        t^(2*n+1) / ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by
-      rw [norm_div, norm_neg, norm_mul, hw, mul_one, Complex.norm_real, Real.norm_eq_abs,
-        abs_of_nonneg (pow_nonneg ht.le _)]
-    constructor
-    · rw [hfn, hgn]
-      rw [div_le_div_iff₀ hApos hBpos]
-      linarith
-    · -- the difference of the two ratios
-      have hdiff : -(((t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+1)) / (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c))
-            - -(ζ^(2*n+1)) / (1 + ζ^(2*n+c)) =
-          ζ^(2*n+1) * ((1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) - ((t^(2*n+1) : ℝ) : ℂ) * (1 + ζ^(2*n+c))) /
-            ((1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) * (1 + ζ^(2*n+c))) := by
-        field_simp
-        ring
-      rw [hdiff, norm_div, norm_mul, norm_mul, hw, one_mul, hgn]
-      -- numerator bound
-      have hN : ‖(1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) - ((t^(2*n+1) : ℝ) : ℂ) * (1 + ζ^(2*n+c))‖
-          ≤ 2 * ((n:ℝ)+1) * (1 - t) := by
-        have e : (1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)) - ((t^(2*n+1) : ℝ) : ℂ) * (1 + ζ^(2*n+c)) =
-            ((1 - t^(2*n+1) : ℝ) : ℂ) + ((t^(2*n+c) - t^(2*n+1) : ℝ) : ℂ) * ζ^(2*n+c) := by
-          push_cast; ring
-        rw [e]
-        refine (norm_add_le _ _).trans ?_
-        rw [norm_mul, hv, mul_one, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
-        have h1 : |1 - t^(2*n+1)| ≤ (2*n+1) * (1 - t) := by
-          rw [abs_of_nonneg (by linarith [pow_le_one₀ ht.le ht' (n := 2*n+1)])]
-          have := one_sub_pow_le_mul ht.le (2*n+1)
-          push_cast at this
-          exact this
-        have h2 : |t^(2*n+c) - t^(2*n+1)| ≤ 1 - t := by
-          rw [abs_sub_comm]; exact abs_pow_succ_sub_pow_le ht.le ht' n c hc1 hc2
-        nlinarith
-      rw [div_le_iff₀ (mul_pos hApos hBpos)]
-      have hfin : 1 / ‖1 + ζ^(2*n+c)‖ * (((n:ℝ)+1) * (4*(1-t)/m)) *
-          (‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ * ‖1 + ζ^(2*n+c)‖) =
-          ((n:ℝ)+1) * (4*(1-t)/m) * ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by
-        field_simp
-      rw [hfin]
-      have h3 : m / 2 ≤ ‖1 + ((t^(2*n+c) : ℝ) : ℂ) * ζ^(2*n+c)‖ := by linarith
-      have h4 : 0 ≤ ((n:ℝ)+1) * (4*(1-t)/m) := by positivity
-      have h5 : ((n:ℝ)+1) * (4*(1-t)/m) * (m/2) = 2 * ((n:ℝ)+1) * (1-t) := by field_simp; ring
-      calc _ ≤ 2 * ((n:ℝ)+1) * (1-t) := hN
-        _ = ((n:ℝ)+1) * (4*(1-t)/m) * (m/2) := h5.symm
-        _ ≤ _ := mul_le_mul_of_nonneg_left h3 h4
+  have hfg_hd := fun n : ℕ => watsonRatio_radial_step hk hζ hc hc1 hc2 hm t ht ht' n (hmj n)
   have key := norm_sub_le_of_ratio (u := fun n => watsonTerm c ((t:ℂ)*ζ) n)
     (b := fun n => watsonTerm c ζ n)
     (f := fun n => (-((t:ℂ)*ζ))^(2*n+1) / (1 + ((t:ℂ)*ζ)^(2*n+c)))
