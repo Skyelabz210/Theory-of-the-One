@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "reference_contract": "AGENTS.md",
+  "contract_controls": {
+    "distinct primary tuples": 30030,
+    "T05 incompatible pair refused": true,
+    "T08b single-tray step refused": true,
+    "O8 foreign splice refused": true,
+    "T03f off-by-one caught": "4294/4294",
+    "oracle (transduction, boundary read)": "agree"
+  },
+  "adaptive_starlift": {
+    "source_cases": 11,
+    "step_updates": 8,
+    "largest_active_shell_decimal_digits": 9171,
+    "maximum_lifts_seen": 11,
+    "exact_boundary_readback": true,
+    "stored_K_field": false
+  },
+  "generalized_k_elimination_cases": 50000,
+  "fpd_arbitrary_target_cases": 100000,
+  "fpd_whole_primary_cases": 20000,
+  "two_sided_star_cases": 100000,
+  "recombinant_lcm": {
+    "reduced_sister_periods": [
+      2,
+      11
+    ],
+    "joint_lcm": 22,
+    "target_modulus": 484,
+    "cases": 100000,
+    "single_sister_alias_deltas_mod_484": [
+      44,
+      242
+    ]
+  },
+  "coprime_packing": {
+    "packed_moduli": [
+      6,
+      35,
+      143
+    ],
+    "period": 30030,
+    "distinct_addresses": 30030
+  },
+  "ramanujan_square_laws": {
+    "30_squares_multiplier_anchor": [
+      36,
+      37
+    ],
+    "30_squares_k1_mod_37": 3,
+    "22_squares_corrected_pair": [
+      1109416,
+      -944768
+    ],
+    "22_squares_k1_mod_21": 7
+  }
+}

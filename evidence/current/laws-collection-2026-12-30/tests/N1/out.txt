@@ -1,0 +1,348 @@
+N1 run. mode: RECORDED RUN
+windows: |W0| = 30030, |W1| = 1200 (fixed 28 + LCG 1172, seed 20261230), |W5| = 300 (fixed 20 + LCG 280, seed 20261231), |WL| = 6, |X4| = 90090
+W1 first 6 LCG values: [369771855, -273972344, 155932729, 221237245, -333777653, -387327503] | W5 first 6 LCG values: [-3010399, -87044710, -45520215, 55079941, 28592389, 53218143]
+
+====================================================================================================
+CRAM PREFLIGHT: setup and the four controls, one block per configuration used (before any data)
+====================================================================================================
+=== CRAM setup: N1 config A: six-sister schedule {260,365,584,819,242,1332} ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1332   d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 222
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 321520878122268
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['State.sheet11 (N1.4)', 'none else; lock/defect arithmetic through State.admit']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N1 config A5: five-sister schedule {260,365,584,819,242} (localization control: 1332 omitted) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['none; lock arithmetic through State.admit']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N1 config B: A plus coprime sisters 23, 37, 73 and extension lanes 17, 19 (Lane-1 binding tests) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1332   d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 222
+  sister 23     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 23
+  sister 37     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 37
+  sister 73     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 73
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2388578603570328972
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['none; admission only']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   14774/14774
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+====================================================================================================
+N1.0 (part 1) exact check of the CRT idempotents E_p (exhaustive over the six lanes)
+====================================================================================================
+E_p = {2: 15015, 3: 20020, 5: 6006, 7: 25740, 11: 16380, 13: 6930} | all satisfy E_p = 1 mod p and 0 mod every other lane: True
+
+====================================================================================================
+N1.1 T21 universal address collision (offline exact-integer section; exhaustive over W0 = [0, 30030) per dropped lane)
+====================================================================================================
+baseline, unbroken S6: distinct six-tuples = 30030 of 30030 addresses (injective: True)
+  drop  2: distinct tuples 15015 (source states 15015, 30030/p = 15015) | fibre sizes [2] | tuple(0) == tuple(15015): True | least positive x with tuple(x)=tuple(0): 15015 | independent count 15015 | ok
+  drop  3: distinct tuples 10010 (source states 10010, 30030/p = 10010) | fibre sizes [3] | tuple(0) == tuple(10010): True | least positive x with tuple(x)=tuple(0): 10010 | independent count 10010 | ok
+  drop  5: distinct tuples  6006 (source states  6006, 30030/p =  6006) | fibre sizes [5] | tuple(0) == tuple(6006): True | least positive x with tuple(x)=tuple(0): 6006 | independent count 6006 | ok
+  drop  7: distinct tuples  4290 (source states  4290, 30030/p =  4290) | fibre sizes [7] | tuple(0) == tuple(4290): True | least positive x with tuple(x)=tuple(0): 4290 | independent count 4290 | ok
+  drop 11: distinct tuples  2730 (source states  2730, 30030/p =  2730) | fibre sizes [11] | tuple(0) == tuple(2730): True | least positive x with tuple(x)=tuple(0): 2730 | independent count 2730 | ok
+  drop 13: distinct tuples  2310 (source states  2310, 30030/p =  2310) | fibre sizes [13] | tuple(0) == tuple(2310): True | least positive x with tuple(x)=tuple(0): 2310 | independent count 2310 | ok
+  drop  1 (Lane 1, x mod 1 = 0 carries no phase): distinct tuples 30030, fibre sizes [1] (recorded)
+  checks: 6 x 30030 = 180180 over S6, plus the Lane-1 row 30030 = 210210; the source states 210,210 checks in T21 (printed side by side: 210210 vs 210210)
+  mutant m1 (claim '30030 distinct tuples after dropping p') is false for all six p: True
+  mutant m2: two-lane drops (15 pairs): distinct tuples = 30030/(pq), fibre size pq; single-drop gate fails for all 15 pairs: True
+     [(2, 3, 5005, 6), (2, 5, 3003, 10), (2, 7, 2145, 14), (2, 11, 1365, 22), (2, 13, 1155, 26), (3, 5, 2002, 15), (3, 7, 1430, 21), (3, 11, 910, 33), (3, 13, 770, 39), (5, 7, 858, 35), (5, 11, 546, 55), (5, 13, 462, 65), (7, 11, 390, 77), (7, 13, 330, 91), (11, 13, 210, 143)]
+NODE N1.1: PASS | distinct tuples on S6 minus p: 2:15015, 3:10010, 5:6006, 7:4290, 11:2730, 13:2310; fibre size p; X=0 meets X=30030/p; baseline 30030; checks 180180 (+30030 Lane-1 = 210210) | t=1775 ms
+
+====================================================================================================
+N1.2a sister-lock collapse matrix by gcd (schedule {260,365,584,819,242,1332})
+====================================================================================================
+d = gcd(M, a): {260: 130, 365: 5, 584: 2, 819: 273, 242: 22, 1332: 6}
+  drop  2: sisters whose lock loses lane 2 = [242, 260, 584, 1332] | source says [242, 260, 584, 1332] | equal: True | lock d -> d/p: {242: (22, 11, ''), 260: (130, 65, ''), 584: (2, 1, 'VACUOUS'), 1332: (6, 3, '')}
+  drop  3: sisters whose lock loses lane 3 = [819, 1332] | source says [819, 1332] | equal: True | lock d -> d/p: {819: (273, 91, ''), 1332: (6, 2, '')}
+  drop  5: sisters whose lock loses lane 5 = [260, 365] | source says [260, 365] | equal: True | lock d -> d/p: {260: (130, 26, ''), 365: (5, 1, 'VACUOUS')}
+  drop  7: sisters whose lock loses lane 7 = [819] | source says [819] | equal: True | lock d -> d/p: {819: (273, 39, '')}
+  drop 11: sisters whose lock loses lane 11 = [242] | source says [242] | equal: True | lock d -> d/p: {242: (22, 2, '')}
+  drop 13: sisters whose lock loses lane 13 = [260, 819] | source says [260, 819] | equal: True | lock d -> d/p: {260: (130, 10, ''), 819: (273, 21, '')}
+pairwise sister gcds (sister-to-sister locks, which do not involve the primary tray): {(260, 365): 5, (260, 584): 4, (260, 819): 13, (260, 242): 2, (260, 1332): 4, (365, 584): 73, (365, 819): 1, (365, 242): 1, (365, 1332): 1, (584, 819): 1, (584, 242): 2, (584, 1332): 4, (819, 242): 1, (819, 1332): 9, (242, 1332): 2}
+  mod 9 occurs only for the pair: [(819, 1332)] ; the primary locks are mod gcd(M,a) = squarefree (mod 3 for 819 via 273, for 1332 via 6)
+  mutants (three wrong tables) compare unequal to the gcd result: True
+NODE N1.2a: PASS | gcd sets equal the source's six sets: 2:[242, 260, 584, 1332]; 3:[819, 1332]; 5:[260, 365]; 7:[819]; 11:[242]; 13:[260, 819]; wrong tables unequal 3 of 3 | t=1775 ms
+
+====================================================================================================
+N1.2b full-period exhaustive lock arithmetic (offline exact-integer section; numpy int64 arrays, checked against pure Python)
+====================================================================================================
+  sister  260: period lcm(M,a) =   60060, d = 130, swept (60060 X) x 35 faults x 2 lock variants | t=1799 ms
+  sister  365: period lcm(M,a) = 2192190, d =   5, swept (2192190 X) x 35 faults x 2 lock variants | t=3328 ms
+  sister  584: period lcm(M,a) = 8768760, d =   2, swept (8768760 X) x 35 faults x 2 lock variants | t=8822 ms
+  sister  819: period lcm(M,a) =   90090, d = 273, swept (90090 X) x 35 faults x 2 lock variants | t=8873 ms
+  sister  242: period lcm(M,a) =  330330, d =  22, swept (330330 X) x 35 faults x 2 lock variants | t=9015 ms
+  sister 1332: period lcm(M,a) = 6666660, d =   6, swept (6666660 X) x 35 faults x 2 lock variants | t=12357 ms
+  X swept in total: 18108090 (every authentic primary/sister pair once per sister); fault values per X: 35; lock evaluations per variant: 633783150
+  (source: T30 counts 1,051,050 = 35 x 30,030 single-lane faults over [0, 30,030); here each sister is swept over its whole period lcm(M,a))
+  partial cells (neither all nor none): []
+  sister  260 d=130 | lanes detected at ALL X: [2, 5, 13] | detections with lane p ignored: 0
+  sister  365 d=  5 | lanes detected at ALL X: [5] | detections with lane p ignored: 0
+  sister  584 d=  2 | lanes detected at ALL X: [2] | detections with lane p ignored: 0
+  sister  819 d=273 | lanes detected at ALL X: [3, 7, 13] | detections with lane p ignored: 0
+  sister  242 d= 22 | lanes detected at ALL X: [2, 11] | detections with lane p ignored: 0
+  sister 1332 d=  6 | lanes detected at ALL X: [2, 3] | detections with lane p ignored: 0
+  oracle: pure-Python recomputation for sister 260 (60060 X x 35 faults) equals the numpy counts: True
+  oracle: pure-Python recomputation for sister 819 (90090 X x 35 faults) equals the numpy counts: True
+  support equals the doc sets for every lane: True | lane-ignored lock detects 0 in every cell: True
+NODE N1.2b: PASS | full-period sweep: 18108090 X, 633783150 lock evaluations per variant, 0 partial cells (0), detected iff p | gcd(M,a), lane-ignored lock detections 0, oracle equal | t=13081 ms
+
+====================================================================================================
+N1.2c / N1.2d window W0 (every address, 35 F1 faults each), configuration A: module admit (lane present) and V1 (lane-p lock ignored, defect gate off)
+====================================================================================================
+genuine states admitted: 30030 of 30030
+lane          N   refused   T05-lock named-first named=pre sig==doc  V1-admitted
+2         30030     30030      30030       30030     30030    30030        30030
+3         60060     60060      60060       60060     60060    60060        60060
+5        120120    120120     120120      120120    120120   120120       120120
+7        180180    180180     180180      180180    180180   180180       180180
+11       300300    300300     300300      300300    300300   300300       300300
+13       360360    360360     360360      360360    360360   360360       360360
+all     1051050   1051050    1051050     1051050   1051050  1051050      1051050
+first failing instance in this sweep (None = no instance outside the prediction): None
+fault universe over W0: 35 x 30030 = 1051050 (source T30: 1,051,050 over [0, 30,030))
+module refusal strings per lane (first-failing-sister message only):
+   lane  2: {'gate 4 (T05): sister 260 out of lock mod 130': 30030}
+   lane  3: {'gate 4 (T05): sister 819 out of lock mod 273': 60060}
+   lane  5: {'gate 4 (T05): sister 260 out of lock mod 130': 120120}
+   lane  7: {'gate 4 (T05): sister 819 out of lock mod 273': 180180}
+   lane 11: {'gate 4 (T05): sister 242 out of lock mod 22': 300300}
+   lane 13: {'gate 4 (T05): sister 260 out of lock mod 130': 360360}
+
+====================================================================================================
+N1.2c / N1.2d window W1 (1,200 signed values, 35 F1 and 35 F2 faults each), configuration A: V0, V1, V2 on F1; V0, V3 on F2
+====================================================================================================
+genuine states admitted: 1200 of 1200
+lane     F1 N   refused  T05-lock     named sig==doc   V1 adm   V2 adm |    F2 N   refused   T05-lane   V3 adm
+2        1200      1200      1200      1200     1200     1200        0 |    1200      1200       1200     1200
+3        2400      2400      2400      2400     2400     2400        0 |    2400      2400       2400     2400
+5        4800      4800      4800      4800     4800     4800        0 |    4800      4800       4800     4800
+7        7200      7200      7200      7200     7200     7200        0 |    7200      7200       7200     7200
+11      12000     12000     12000     12000    12000    12000        0 |   12000     12000      12000    12000
+13      14400     14400     14400     14400    14400    14400        0 |   14400     14400      14400    14400
+all     42000     42000     42000     42000    42000    42000        0 |   42000     42000      42000    42000
+V2 (lane-p lock ignored, defect gate kept): outcome categories over 42000 faults: {'T03f': 42000}
+
+====================================================================================================
+N1.2d recorded only: lifted window WL (first star lift passed), configuration A, V0 / V1 / V2 on F1 faults
+====================================================================================================
+  states: 6 lifted values x 35 faults = 210; outcome categories: {'V0': {'T05-sister-lock': 210}, 'V1': {'T05-lifted': 210}, 'V2': {'T05-lifted': 210}}
+NODE N1.2c: PASS | lane present: module refuses every F1 fault at the sister-lock gate: W0 1051050 of 1051050, W1 42000 of 42000; named sister = first failing; failing set = doc set in all; genuine admitted 30030 of 30030 and 1200 of 1200 | t=30569 ms
+NODE N1.2d: PASS | lane removed from the admission: V1 (lock ignores lane p, defect off) admits W0 1051050 of 1051050 and W1 42000 of 42000 F1 faults while V0 refuses them all; V3 (lane register gate ignores p) admits 42000 of 42000 F2 faults while V0 refuses 42000 of 42000; recorded V2 (defect gate kept) admits 0 of 42000, all refused at gate T03f: True | t=30569 ms
+
+====================================================================================================
+N1.3 root orders dropped (offline exact-integer section; exhaustive over W0, per dropped lane q)
+====================================================================================================
+divisors of 30030: 64 (expected 64)
+  lost root orders per dropped lane (computed): {1: [], 2: [6, 10, 14, 22, 26], 3: [6], 5: [10], 7: [14], 11: [22], 13: [26]}
+  source says                                  : {1: [], 2: [6, 10, 14, 22, 26], 3: [6], 5: [10], 7: [14], 11: [22], 13: [26]}
+  equal: True | decoder errors on readable cells (all x): 0 | collision witnesses (x=0 vs x=30030/q) differ in x mod n on all lost cells: True
+  stuck-at-0 decoder wrong reads on lost cells (q, n, wrong, 30030*(q-1)/q): [(2, 6, 15015, 15015), (2, 10, 15015, 15015), (2, 14, 15015, 15015), (2, 22, 15015, 15015), (2, 26, 15015, 15015), (3, 6, 20020, 20020), (5, 10, 24024, 24024), (7, 14, 25740, 25740), (11, 22, 27300, 27300), (13, 26, 27720, 27720)]
+  all 64 divisors n, six lanes of S6: 384 cells, mismatches of 'readable iff q does not divide n': 0 | Lane-1 row readable for all 64: True
+  mutants (three wrong loss tables) unequal to the computed table: True
+NODE N1.3: PASS | lost root orders: drop2 [6, 10, 14, 22, 26], drop3 [6], drop5 [10], drop7 [14], drop11 [22], drop13 [26]; decoder errors 0; stuck-at-0 wrong reads 30030*(q-1)/q on every lost cell; 64-divisor rule 0 mismatches of 384 cells | t=31231 ms
+
+====================================================================================================
+N1.4 Lane 11 and the 2,730 x 11 foliation (CRAM section, configuration A)
+====================================================================================================
+  (a) (x mod 2730, x mod 11) over [0, 30030): 30030 distinct pairs of 30030 cells of Z/2730 x Z/11: bijection True
+  (b) sheet index on X4 (90090 signed x): module State.sheet11 vs literal 6*((x mod 11)-(x mod 2730)) mod 11: 0 mismatches; module vs (x mod 30030)//2730: 0; the two formulas: 0
+      2730*6 mod 11 = 1 (6 is the inverse of 2730 mod 11: True); module pow(2730,-1,11) = 6
+  (c) lane 11 removed: distinct tuples 2730, fibre sizes [11], fibres holding all eleven sheet indices 0..10: 2730 of 2730
+  (d) coverage gate on schedule A without sister 242: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] | names 11: True
+  recorded: State.admit with the lane-p register absent, per p: {(2, 'KeyError'): 1, (3, 'KeyError'): 1, (5, 'KeyError'): 1, (7, 'KeyError'): 1, (11, 'KeyError'): 1, (13, 'KeyError'): 1}
+  mutants: sheet formula with constant 2 disagrees with the module at 27300 of 30030 addresses; constant 5 at 27300
+NODE N1.4: PASS | x->(x mod 2730, x mod 11) bijection onto 30030 cells; sheet index module vs formulas 0 mismatches on 90090 x; lane 11 dropped leaves 2730 tuples, 2730 of 2730 fibres hold all 11 sheets; coverage gate without 242 names 11 | t=32421 ms
+
+====================================================================================================
+N1.5 Lane 1: SameSource / event binding (CRAM section, configuration B, window W5)
+====================================================================================================
+  instances: S-A 10500, S-B 10500, S-C 1500, S-D 2100, S-E 10500 | total 35100
+  value checks (value-identical splices equal the genuine reading, S-B differs): violations = 0
+  outcome table (counts by gate category; ADMITTED = the splice got through):
+    S-A V0 : {'O8': 10500}
+    S-A B1 : {'O8': 10500}
+    S-A B2 : {'ADMITTED': 10500}
+    S-A B3 : {'ADMITTED': 10500}
+    S-C V0 : {'O8': 1500}
+    S-C B1 : {'O8': 1500}
+    S-C B2 : {'ADMITTED': 1500}
+    S-C B3 : {'ADMITTED': 1500}
+    S-D V0 : {'O8': 2100}
+    S-D B1 : {'ADMITTED': 2100}
+    S-D B2 : {'O8': 2100}
+    S-D B3 : {'ADMITTED': 2100}
+    S-E V0 : {'O8': 10500}
+    S-E B1 : {'O8': 10500}
+    S-E B2 : {'O8': 10500}
+    S-E B3 : {'ADMITTED': 10500}
+    S-B V0 : {'O8': 10500}
+    S-B B1 : {'O8': 10500}
+    S-B B2 : {'T03f': 7500, 'T05-pairwise': 3000}
+    S-B B3 : {'T03f': 7500, 'T05-pairwise': 3000}
+  S-B with binding removed (B3): split by spliced reading:
+    adj30031 {'T03f': 1500}
+    lane17  {'T03f': 1500}
+    lane19  {'T03f': 1500}
+    low30029 {'T03f': 1500}
+    sis23   {'T03f': 1500}
+    sis37   {'T05-pairwise': 1500}
+    sis73   {'T05-pairwise': 1500}
+  defect check / pairwise lock alone catches the foreign-value splice (binding removed): 10500 of 10500 refused (T03f 7500, T05-pairwise 3000, other 0)
+NODE N1.5a: PASS | value-identical splices: contract refuses at O8 S-A 10500 of 10500, S-C 1500 of 1500, S-D 2100 of 2100, S-E 10500 of 10500; binding removed (B3) admits all of them | t=33687 ms
+NODE N1.5b: PASS | half bindings: source-only (B1) refuses S-A, S-C, S-E and admits S-D (2100 of 2100); event-only (B2) refuses S-D, S-E and admits S-A, S-C (10500 of 10500) | t=33687 ms
+NODE N1.5c: PASS | foreign-value splice (30,030 into a 0 event and kin): contract refuses 10500 of 10500 at O8; binding removed still refuses 10500 of 10500 (T03f 7500, T05 pairwise 3000), admitted 0 | t=33687 ms
+
+====================================================================================================
+N1.6 localization control: omit 1332, keep S6 (CRAM section, configurations A and A5, window W0)
+====================================================================================================
+A5 (without 1332): genuine states admitted 30030 of 30030; F1 faults N = 1051050, refused by module 1051050, at the sister-lock gate 1051050, failing set equals the gcd signature 1051050
+lane | signature with 1332 (observed over W0; gcd; source) | signature without 1332 (observed; gcd; typed)
+   2 | [[242, 260, 584, 1332]] ; [242, 260, 584, 1332] ; [242, 260, 584, 1332] | [[242, 260, 584]] ; [242, 260, 584] ; [242, 260, 584]
+   3 | [[819, 1332]] ; [819, 1332] ; [819, 1332] | [[819]] ; [819] ; [819]
+   5 | [[260, 365]] ; [260, 365] ; [260, 365] | [[260, 365]] ; [260, 365] ; [260, 365]
+   7 | [[819]] ; [819] ; [819] | [[819]] ; [819] ; [819]
+  11 | [[242]] ; [242] ; [242] | [[242]] ; [242] ; [242]
+  13 | [[260, 819]] ; [260, 819] ; [260, 819] | [[260, 819]] ; [260, 819] ; [260, 819]
+  pairs of lanes with equal signature: with 1332: [] (of 15); without 1332: [(3, 7)] (of 15)
+  every lane detectable (non-empty signature) in both schedules: True | lanes 3 and 7 on A5: 240240 instances, all observe exactly {819}: True
+  refusal strings (module stops at the first failing sister): A5 lane 3: {'gate 4 (T05): sister 819 out of lock mod 273': 60060} ; lane 7: {'gate 4 (T05): sister 819 out of lock mod 273': 180180} ; lanes 2/5/13 on A5: {'gate 4 (T05): sister 260 out of lock mod 130': 30030} / {'gate 4 (T05): sister 260 out of lock mod 130': 120120} / {'gate 4 (T05): sister 260 out of lock mod 130': 360360}
+                                                              A  lane 3: {'gate 4 (T05): sister 819 out of lock mod 273': 60060} ; lane 7: {'gate 4 (T05): sister 819 out of lock mod 273': 180180}
+  mutant claims: 'lanes 3 and 7 separable without 1332' is false: True ; 'lanes 3 and 7 not separable with 1332' is false: True
+  omit-one-sister table for schedule A (coverage gate of the contract, then coinciding lane pairs):
+    omit  260: config valid; coinciding lane pairs: [(7, 13)]
+    omit  365: config valid; coinciding lane pairs: []
+    omit  584: config valid; coinciding lane pairs: []
+    omit  819: contract refuses the configuration: gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [7]
+    omit  242: contract refuses the configuration: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+    omit 1332: config valid; coinciding lane pairs: [(3, 7)]
+NODE N1.6: PASS | with 1332 the six signatures are distinct (0 coinciding pairs of 15); without 1332 only lanes (3, 7) coincide, signature {819}, 240240 instances observe exactly {819}; all lanes detectable; omit-one table printed | t=44968 ms
+
+====================================================================================================
+N1.7 claims that cannot be tested here (BLOCKED, recorded): DKAM floor (lane 3), first Ramanujan lane (lane 5), central bridge (lane 7), weight-12 cusp seal (lane 13)
+====================================================================================================
+  git grep -il dkam (read only) rc=0: ['evidence/current/cram-research-cycle/cram-fluid-loop/session-bundle/CRAM-Fluid-Complete.zip']
+  archive scan (zipfile, read only, no extraction): 27 members mention DKAM:
+    CRAM-Fluid/notes/NS-Helical-Estimate-Review.md                                                  1 lines
+    CRAM-Fluid/prior/torus-lean/CLAUDE.md                                                           3 lines
+    CRAM-Fluid/prior/torus-lean/NSTorus/Axioms.lean                                                 1 lines
+    CRAM-Fluid/prior/torus-lean/NSTorus/DKAM.lean                                                   16 lines
+    CRAM-Fluid/prior/torus-lean/NSTorus/Definitions.lean                                            1 lines
+    CRAM-Fluid/prior/torus-lean/NSTorus/Lemmas.lean                                                 1 lines
+    CRAM-Fluid/prior/torus-lean/NSTorus.lean                                                        3 lines
+    CRAM-Fluid/source/n32/ns3d_n32.rs                                                               5 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/Continuum.lean                                           1 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/DKAM/DiffusionMaxPreserving.lean                         2 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/DKAM/Stretching.lean                                     5 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/DKAM/Winding.lean                                        3 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/DKAM.lean                                                5 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/GlobalRegularity.lean                                    7 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/GlobalRegularityGeneric.lean                             4 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/HSquared.lean                                            1 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/NS/AdvectionBound.lean                                   3 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/NS/FullStep.lean                                         1 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/NS/HStepSmallData.lean                                   1 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/NS/RefinedDiffusion.lean                                 2 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/NS/RoundedStep.lean                                      2 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/NonlinearPassage.lean                                    1 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity/ThreeStream.lean                                         1 lines
+    CRAM-Fluid/source/ns/lean/NSRegularity.lean                                                     1 lines
+    CRAM-Fluid/source/ns/lean/PROOF_DAG.md                                                          3 lines
+    CRAM-Fluid/source/ns/lean/blueprint.json                                                        4 lines
+    CRAM-Fluid/SHA256SUMS                                                                           5 lines
+  verbatim lines that define the DKAM quantities in that archive:
+    [DKAM.lean] NSTorus/DKAM.lean
+    [DKAM.lean] DKAM Subcriticality Theorem and D-030 Winding-Energy Bound
+    [DKAM.lean] Source: 15_dkam_subcriticality.md (Obsidian vault)
+    [DKAM.lean] DKAM: Discrete Kinetic-Algebraic Machine
+    [DKAM.lean] ## DKAM Parameters
+    [DKAM.lean] /-- Degree of the skew-advection operator S in the DKAM system -/
+    [Stretching.lean] # M2.c — Stretching is DKAM-subcritical (leaves L2.4–L2.6)
+    [Stretching.lean] namespace NSRegularity.DKAM.Stretching
+    [Stretching.lean] /-- L2.6 — DKAM subcriticality: deg < ρ. -/
+    [Stretching.lean] theorem dkam_subcritical : stretchingDegree < resonanceOrder := by
+    [Stretching.lean] The resonance order of the Safe Basis {7,11,13} is ρ = min{7,11,13} = 7 ≥ 3.
+    [Stretching.lean] def discPrimes : List Nat := [7, 11, 13]
+    [Stretching.lean] def resonanceOrder : Nat := discPrimes.foldl min 13
+    [Stretching.lean] /-- L2.5 — resonance order ≥ 3. -/
+    [Stretching.lean] theorem resonance_ge_three : resonanceOrder ≥ 3 := by
+    [Stretching.lean] theorem dkam_subcritical : stretchingDegree < resonanceOrder := by
+    [DKAM.lean] /-- Spectral radius exponent of the Biot-Savart operator B in the DKAM system -/
+    [DKAM.lean] def rhoBiotSavart : ℕ := 3
+    [DKAM.lean] def dkamSubcriticalityGap : ℕ := rhoBiotSavart - degS
+    [DKAM.lean] unfold dkamSubcriticalityGap rhoBiotSavart degS
+    [DKAM.lean] theorem dkam_subcriticality : degS < rhoBiotSavart := by
+    [DKAM.lean] unfold degS rhoBiotSavart
+  HYPOTHESIS R1 (definitional arithmetic only, not a test of the claim): rho(S) = min S on the odd subtray B5 = [3, 5, 7, 11, 13] gives rho = 3; after dropping lane p: {3: 5, 5: 3, 7: 3, 11: 3, 13: 3}
+  BLOCKED reasons: DKAM floor: no definition of rho on the lane set B5 in the repository (the archive's rho is a Biot-Savart exponent 3, or min{7,11,13} = 7); first Ramanujan lane: test P2; central bridge: an owner's role label, no arithmetic form here (P7); weight-12 cusp seal: test P3.
+NODE N1.7: BLOCKED | four lane-role claims not testable here; repository search for DKAM printed above | t=45331 ms
+
+====================================================================================================
+N1.0 harness faithfulness (my admit_variant with default switches against the module's State.admit as oracle)
+====================================================================================================
+  states compared: 389460, mismatches: 0, first mismatch: None
+NODE N1.0: PASS | variant equals module outcome on 389460 of 389460 compared states; E_p idempotents exact | t=45331 ms
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+N1.0   PASS     variant equals module outcome on 389460 of 389460 compared states; E_p idempotents exact
+N1.1   PASS     distinct tuples on S6 minus p: 2:15015, 3:10010, 5:6006, 7:4290, 11:2730, 13:2310; fibre size p; X=0 meets X=30030/p; baseline 30030; checks 180180 (+30030 Lane-1 = 210210)
+N1.2a  PASS     gcd sets equal the source's six sets: 2:[242, 260, 584, 1332]; 3:[819, 1332]; 5:[260, 365]; 7:[819]; 11:[242]; 13:[260, 819]; wrong tables unequal 3 of 3
+N1.2b  PASS     full-period sweep: 18108090 X, 633783150 lock evaluations per variant, 0 partial cells (0), detected iff p | gcd(M,a), lane-ignored lock detections 0, oracle equal
+N1.2c  PASS     lane present: module refuses every F1 fault at the sister-lock gate: W0 1051050 of 1051050, W1 42000 of 42000; named sister = first failing; failing set = doc set in all; genuine admitted 30030 of 30030 and 1200 of 1200
+N1.2d  PASS     lane removed from the admission: V1 (lock ignores lane p, defect off) admits W0 1051050 of 1051050 and W1 42000 of 42000 F1 faults while V0 refuses them all; V3 (lane register gate ignores p) admits 42000 of 42000 F2 faults while 
+N1.3   PASS     lost root orders: drop2 [6, 10, 14, 22, 26], drop3 [6], drop5 [10], drop7 [14], drop11 [22], drop13 [26]; decoder errors 0; stuck-at-0 wrong reads 30030*(q-1)/q on every lost cell; 64-divisor rule 0 mismatches of 384 cells
+N1.4   PASS     x->(x mod 2730, x mod 11) bijection onto 30030 cells; sheet index module vs formulas 0 mismatches on 90090 x; lane 11 dropped leaves 2730 tuples, 2730 of 2730 fibres hold all 11 sheets; coverage gate without 242 names 11
+N1.5a  PASS     value-identical splices: contract refuses at O8 S-A 10500 of 10500, S-C 1500 of 1500, S-D 2100 of 2100, S-E 10500 of 10500; binding removed (B3) admits all of them
+N1.5b  PASS     half bindings: source-only (B1) refuses S-A, S-C, S-E and admits S-D (2100 of 2100); event-only (B2) refuses S-D, S-E and admits S-A, S-C (10500 of 10500)
+N1.5c  PASS     foreign-value splice (30,030 into a 0 event and kin): contract refuses 10500 of 10500 at O8; binding removed still refuses 10500 of 10500 (T03f 7500, T05 pairwise 3000), admitted 0
+N1.6   PASS     with 1332 the six signatures are distinct (0 coinciding pairs of 15); without 1332 only lanes (3, 7) coincide, signature {819}, 240240 instances observe exactly {819}; all lanes detectable; omit-one table printed
+N1.7   BLOCKED  four lane-role claims not testable here; repository search for DKAM printed above
+nodes: 13, PASS 12, FAIL 0, BLOCKED 1 | total time 45331 ms

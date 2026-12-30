@@ -1,0 +1,140 @@
+N2 run.py: Phase 2, prime powers as a compute modulus (negative control) and as a dependent sister
+Part labels: PART 0 and N2.4 are a CRAM run; N2.1, N2.2, N2.3, N2.5, N2.6 are offline exact-integer batches (not a CRAM run).
+
+====================================================================================================
+PART 0 (CRAM run): contract preflight, four configurations, setup and the four controls before any data
+====================================================================================================
+=== CRAM setup: C_main = (260,365,584,819,242,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_121first = (121,260,365,584,819,242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_242first = (242,260,365,584,819,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 4      d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 2
+  sister 9      d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 3
+  sister 25     d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 5
+  sister 49     d = gcd(M, a) = 7     guards lanes [7]                reduced modulus a/d = 7
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 169    d = gcd(M, a) = 13    guards lanes [13]               reduced modulus a/d = 13
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 27081080996970
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(p^2) and K_overlap(p^2) for p in S6 (N2.4h)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+====================================================================================================
+N2.3 (Test 2B, Expected PASS for Depth Only): prime power as a dependent sister on an unbroken S6 [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  oracle setup: 30,030 distinct six-tuples over [0,30030); E_p (=1 mod p, =0 mod M/p, found by scanning) = {2: 15015, 3: 20020, 5: 6006, 7: 25740, 11: 16380, 13: 6930}
+  E_p oracle: True
+  N2.3a: d(121) = 11, a(121) = 11; d(242) = 22, a(242) = 11; prime factors of 121 = [11], of 242 = [2, 11] (inside S6)
+  N2.3d: trials 1,051,050 (= 30,030 x 35); table-lookup r' differs from arithmetic r' in 0 trials; detection differs from [p | gcd(M,A)] in 0 (sister, trial) pairs over 13 sisters
+  N2.3b A = 242 (d = 22, a = 11): detected by lane  2: 30,030/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360; total 330,330/1,051,050, missed 720,720
+  N2.3b A = 121 (d = 11, a = 11): detected by lane  2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360; total 300,300/1,051,050, missed 750,750
+        stated in the source for A = 11 (T30): 750,750 of 1,051,050 missed; observed for A = 11: 750,750 missed (detects lane 11 only: 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360)
+  N2.3c A = 121: K_hat = K on 330,330/330,330; distinct (X mod M, X mod A) pairs over [0,330,330): 330,330; distinct readings over the K-orbit for every r in [0,30030): [11]
+  N2.3c A = 242: K_hat = K on 330,330/330,330; distinct (X mod M, X mod A) pairs over [0,330,330): 330,330; distinct readings over the K-orbit for every r in [0,30030): [11]
+  N2.3c control A = 11 (a = 1, duplicates the existing lane): distinct pairs over [0,330,330): 30,030 (only 30,030); distinct readings per r: [1] (zero added depth)
+  N2.3c control A = 22 (a = 1, duplicates the existing lane): distinct pairs over [0,330,330): 30,030 (only 30,030); distinct readings per r: [1] (zero added depth)
+  N2.3e(i) sister 289 coprime to M (d = 1): detected 0/1,051,050 (guards no lane; ADMITTED BY THE LOCK: 1,051,050)
+  N2.3e(i) sister 30031 coprime to M (d = 1): detected 0/1,051,050 (guards no lane; ADMITTED BY THE LOCK: 1,051,050)
+  N2.3e(i) sister 30029 coprime to M (d = 1): detected 0/1,051,050 (guards no lane; ADMITTED BY THE LOCK: 1,051,050)
+  N2.3e(i) note: 289 = 17^2 adds the new prime 17 outside S6 with depth a = 289; 121 and 242 add depth 11 with no new prime
+  N2.3e(ii) sister 30,030 (d = M): detected 1,051,050/1,051,050
+  N2.3e(iii) sister 726 = 2*3*11^2 (d = 66): detected 390,390/1,051,050 on lanes 2: 30,030/30,030, 3: 60,060/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360
+  N2.3e(iii) pattern predicted for 242 {2,11} is refused by sister 726 at lanes [3]; pattern predicted for 121 {11} is refused by sister 242 at lanes [2]
+  N2.3e(iv) clean addresses X in [0,330,330) for A = 121: correct lock (mod d) false alarms 0/330,330; MUTANT lock mod A false alarms 300,300/330,330
+  N2.3e(iv) clean addresses X in [0,330,330) for A = 242: correct lock (mod d) false alarms 0/330,330; MUTANT lock mod A false alarms 300,300/330,330
+  N2.3e recorded: lock-mod-A mutant on [0,30030) detects (A = 121) 1,041,810 and (A = 242) 1,041,810 of 1,051,050 faults
+  N2.3f schedule (260,365,584,819,242): detected by at least one sister 1,051,050/1,051,050; with 242 dropped 750,750/1,051,050 (lane 11: 0 of 300,300); with 121 in place of 242 1,051,050/1,051,050; with 121 added 1,051,050/1,051,050
+  N2.3g A = 242 over X in [0,330,330) (11,561,550 trials): detected by lane 2: 330,330/330,330, 3: 0/660,660, 5: 0/1,321,320, 7: 0/1,981,980, 11: 3,303,300/3,303,300, 13: 0/3,963,960; total 3,633,630/11,561,550
+  N2.3g A = 121 over X in [0,330,330) (11,561,550 trials): detected by lane 2: 0/330,330, 3: 0/660,660, 5: 0/1,321,320, 7: 0/1,981,980, 11: 3,303,300/3,303,300, 13: 0/3,963,960; total 3,303,300/11,561,550
+  N2.3g periodicity: both readings have period lcm(M,A) = 330,330 (lcm(30030,121) = 330330, lcm(30030,242) = 330330), so the window covers every integer X, signed included
+  GATE N2.3a PASS: d(121) = 11, a = 11; d(242) = 22, a = 11; primes inside S6; guarded lanes = primes of d
+  GATE N2.3b PASS: 242: lane 2 30,030/30,030, lane 11 300,300/300,300, others 0, total 330,330/1,051,050; 121: lane 11 only, 300,300/1,051,050
+  GATE N2.3c PASS: depth: K_hat = K on 330,330/330,330, 330,330 distinct pairs, 11 readings per r for 121 and 242; controls 11 and 22 add nothing
+  GATE N2.3d PASS: oracle: table-lookup r' = arithmetic r' on 1,051,050 trials; detection = [p | gcd(M,A)] on every (sister, trial) pair
+  GATE N2.3e PASS: controls: coprime sisters 0 detected; 30,030 detects all; 726 detects 2, 3, 11 (patterns for 242 and 121 refused); lock-mod-A mutant 300,300 false alarms
+  GATE N2.3f PASS: schedule level: full; without 242 -> 750,750 and lane 11 0/300,300; 121 instead of 242 and 121 added -> full
+  GATE N2.3g PASS: window [0,330,330): counts equal 11 x those of [0,30,030)
+  [N2.3 elapsed 7591 ms]
+
+====================================================================================================
+NODE TABLE (PASS = every gate of the node observed exactly; for N2.1 and N2.2 the predicted failure of the prime-power compute lane)
+====================================================================================================
+  N2.1 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.2 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.3 PASS 7/7 gates  (offline exact-integer batch, 7591 ms)
+  N2.4 NOT_RUN 0/0 gates  (CRAM run, - ms)
+  N2.5 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.6 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  preflights passed: {'C_main = (260,365,584,819,242,121)': True, 'C_121first = (121,260,365,584,819,242)': True, 'C_242first = (242,260,365,584,819,121)': True, 'C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister': True}
+  total run time 8542 ms
+  OVERALL: at least one gate failed (read the witness lines above)

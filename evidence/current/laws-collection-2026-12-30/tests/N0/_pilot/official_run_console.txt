@@ -1,0 +1,27 @@
+ran N0 rc 0 ms 79735
+defect witness fires   30030 | T08b stale-sister lock mismatch at lane p: sisters [242, 260, 584] at 30030 of 30030 addresses | (O8) 0
+   FIVE lane  3: faults   60060 | (T05)   60060 | defect witness fires   60060 | T08b stale-sister lock mismatch at lane p: sisters [819] at 30030 of 30030 addresses | (O8) 0
+   FIVE lane  5: faults  120120 | (T05)  120120 | defect witness fires  120120 | T08b stale-sister lock mismatch at lane p: sisters [260, 365] at 30030 of 30030 addresses | (O8) 0
+   FIVE lane  7: faults  180180 | (T05)  180180 | defect witness fires  180180 | T08b stale-sister lock mismatch at lane p: sisters [819] at 30030 of 30030 addresses | (O8) 0
+   FIVE lane 11: faults  300300 | (T05)  300300 | defect witness fires  300300 | T08b stale-sister lock mismatch at lane p: sisters [242] at 30030 of 30030 addresses | (O8) 0
+   FIVE lane 13: faults  360360 | (T05)  360360 | defect witness fires  360360 | T08b stale-sister lock mismatch at lane p: sisters [260, 819] at 30030 of 30030 addresses | (O8) 0
+GATE N0.7a-FIVE PASS: FIVE: for every lane (T05) refuses 1051050 of 1051050 lane faults, the defect witness fires for 1051050 of 1051050, the stale-sister lock mismatch set equals the signature at 180180 of 180180 addresses per lane, (O8) fires for 0 lane faults
+RECORD N0.7 FIVE lane 2: histogram of the number of nonzero defect views (of 6: 5 sisters + the 30029 reading) over its 30030 faults: {6: 30030}
+RECORD N0.7 FIVE lane 3: histogram of the number of nonzero defect views (of 6: 5 sisters + the 30029 reading) over its 60060 faults: {6: 60060}
+RECORD N0.7 FIVE lane 5: histogram of the number of nonzero defect views (of 6: 5 sisters + the 30029 reading) over its 120120 faults: {6: 120120}
+RECORD N0.7 FIVE lane 7: histogram of the number of nonzero defect views (of 6: 5 sisters + the 30029 reading) over its 180180 faults: {5: 60060, 6: 120120}
+RECORD N0.7 FIVE lane 11: histogram of the number of nonzero defect views (of 6: 5 sisters + the 30029 reading) over its 300300 faults: {5: 180180, 6: 120120}
+RECORD N0.7 FIVE lane 13: histogram of the number of nonzero defect views (of 6: 5 sisters + the 30029 reading) over its 360360 faults: {6: 360360}
+GATE N0.7b-FIVE PASS: FIVE: Lane 1 tag-only mutants 8680: refused at (O8) 8680; independent lock evaluation fires 0, defect evaluation fires 0; admitted on a copy with the binding guard off 8680
+GATE N0.7c PASS: Config refuses a declared modulus 1 (as a sister, as an extension lane): ['gate 1: modulus 1 is not an integer >= 2', 'gate 1: modulus 1 is not an integer >= 2']
+   [N0.7 finished in 4624 ms]
+=== SUMMARY (WINDOW MODE: FULL) ===
+NODE N0.1 PASS (4 gates: 4 pass, failing: [])
+NODE N0.2 PASS (12 gates: 12 pass, failing: [])
+NODE N0.3 PASS (16 gates: 16 pass, failing: [])
+NODE N0.4 PASS (15 gates: 15 pass, failing: [])
+NODE N0.5 PASS (14 gates: 14 pass, failing: [])
+NODE N0.6 PASS (13 gates: 13 pass, failing: [])
+NODE N0.7 PASS (5 gates: 5 pass, failing: [])
+TOTAL gates 79, failing 0, elapsed 79695 ms
+

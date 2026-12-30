@@ -1,0 +1,373 @@
+=== N4: Phase 4 mandatory fail-closed negative controls, including coverage failures (CRAM run) ===
+mode: SMOKE (debug only, reduced windows, results not valid)
+=== CRAM setup: N4 MAIN: six-sister schedule + coprime sisters 23, 37 + extension lanes 17, 19 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1332   d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 222
+  sister 23     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 23
+  sister 37     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 37
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2388578603570328972
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['contract-internal only: State.step_add reads K_signed on the active star pair and the transduction that lifts the pair', 'boundary_X() as the declared I/O-boundary readback (N4.0b); no other K read, no transduction to a target b']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   12678/12678
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+  >>> N4.0a PASS | preflight(MAIN) returned; text 'all four controls ran and passed' present: True
+
+--- windows (written states, source tag 'src', event 0) ---
+WA: x in [-1500, 1499] step 1: 50 states
+WB: integer LCG (6364136223846793005, 1442695040888963407, 2^64), seed 20261230, x = ((s >> 20) mod 900000001) - 450000000: 30 states
+WC: lift edges, P in (M, M(M+1), M(M+1)(M(M+1)+1)), k -3..3, e -1..1, both signs: 54 states
+WD: deep states, +-10^n (n = 9, 12, ..., 102): 8; +-(10^n + r_n) (n = 10, 13, ..., 100, LCG seed 7): 4
+WE: kappa-exhaustive, x = k*30031 + ((7919 k + 12345) mod 30031), k in [-15015, 15014]: 80 states
+main windows WA+WB+WC+WD: 146 written, 146 distinct after removing 0 duplicates; WE adds 80 states not already in the main windows
+
+--- sweeps over the main windows (all of N4.1, N4.3a, N4.3b, N4.3c, N4.1h) ---
+main windows processed: states admitted 146 (WA 50, WB 30, WC 54, WD 12), lifted 60 (WC 48, WD 12); authentic refused 0; readback mismatches 0
+--- sweep over WE (kappa-exhaustive, N4.2 population) ---
+WE processed: states admitted 80 (lifted 3); authentic refused so far 0; readback mismatches so far 0
+
+=== N4.1 (T08b) F1: advance exactly one tray by +1 / -1, the others stay (main windows: 146 states, 60 lifted) ===
+tray       d       +1 rejected/total      -1 rejected/total      labels (both signs, unlifted | lifted)
+sis:260    130     146/146                146/146                {'T05': 172} | {'T05': 120}   false_admit 0
+sis:365    5       146/146                146/146                {'T05': 172} | {'T05': 120}   false_admit 0
+sis:584    2       146/146                146/146                {'T05': 172} | {'T05': 120}   false_admit 0
+sis:819    273     146/146                146/146                {'T05': 172} | {'T05': 120}   false_admit 0
+sis:242    22      146/146                146/146                {'T05': 172} | {'T05': 120}   false_admit 0
+sis:1332   6       146/146                146/146                {'T05': 172} | {'T05': 120}   false_admit 0
+sis:23     1       146/146                146/146                {'T03f': 172} | {'T03f': 120}   false_admit 0
+sis:37     1       146/146                146/146                {'T05': 172} | {'T05': 120}   false_admit 0
+ext:17     1       146/146                146/146                {'T03f': 172} | {'T03f': 120}   false_admit 0
+ext:19     1       146/146                146/146                {'T03f': 172} | {'T03f': 120}   false_admit 0
+adj:30031  1       146/146                146/146                {'T03f': 172} | {'T05': 120}   false_admit 0
+low:30029  1       146/146                146/146                {'T03f': 172} | {'T03f': 120}   false_admit 0
+star0      -       60/60                  60/60                  {} | {'T05': 120}   false_admit 0
+star1      -       60/60                  60/60                  {} | {'T03f': 120}   false_admit 0
+star2      -       60/60                  60/60                  {} | {'T03f': 120}   false_admit 0
+F1 total mutants 3864, rejected 3864; formula 2 (12 n_states + 3 n_lifted) = 3864
+  >>> N4.1 PASS | F1 single-tray +-1 on 12 trays (+3 star at lifted states): rejected 3864/3864 over 146 states (60 lifted), formula total 3864, false_admit 0
+  N4.1a sis:260   exact message 'sister a out of lock mod d' matched 292/292
+  N4.1a sis:365   exact message 'sister a out of lock mod d' matched 292/292
+  N4.1a sis:584   exact message 'sister a out of lock mod d' matched 292/292
+  N4.1a sis:819   exact message 'sister a out of lock mod d' matched 292/292
+  N4.1a sis:242   exact message 'sister a out of lock mod d' matched 292/292
+  N4.1a sis:1332  exact message 'sister a out of lock mod d' matched 292/292
+  >>> N4.1a PASS | six overlapping sisters +-1 refused with exactly 'gate 4 (T05): sister a out of lock mod d': 1752/1752 (expected total 1752)
+  N4.1b predicted-label matches: sis:23 172/172; sis:37 172/172; ext:17 172/172; ext:19 172/172; low:30029 172/172; adj:30031 172/172; adj:30031 lifted 120/120
+  N4.1b recorded (not predicted) labels at lifted states: {'adj:30031': {'T05': 120}, 'low:30029': {'T03f': 120}, 'sis:23': {'T03f': 120}, 'sis:37': {'T05': 120}, 'ext:17': {'T03f': 120}, 'ext:19': {'T03f': 120}, 'star0': {'T05': 120}, 'star1': {'T03f': 120}, 'star2': {'T03f': 120}}
+  >>> N4.1b PASS | d = 1 readings at the predicted gate: 1152/1152 (expected 1152: 6 classes per unlifted state, 30031 at lifted); 23, 17, 19, 30029 T03f exact; 37 T05 pairwise with 1332 exact
+N4.1c no-op shifts (a, -a, 7a on every tray): admitted 5796/5796 (formula 5796), false_reject 0
+  >>> N4.1c PASS | shift by a multiple of the tray's own modulus admitted 5796/5796 (formula 5796), false_reject 0
+N4.1d (i) left-behind tray after step_add(+-1): refused 3852/3852 (star trays skipped because the rung changed: 30); exact T05 message for the six overlapping sisters 1752/1752
+N4.1d (ii) all-trays Update-Law step v in (+1, -1, M, -M, 12345): equals a fresh reading of x + v on every tray 730/730, boundary_X readback 730/730
+N4.1d (iii) tray left behind after a step by its own modulus: admitted 1914/1914
+  >>> N4.1d PASS | left-behind refused 3852/3852; exact T05 text on overlapping sisters 1752/1752; all-trays step equals fresh ingest 730/730 (readback 730/730); left behind after own-modulus step admitted 1914/1914
+N4.1e one tray alone with event 1: refused 3864/3864, exactly the O8 text 3864/3864 (formula 3864); all trays to event 1 by step_add: admitted and equal fresh 292/292
+  >>> N4.1e PASS | one tray alone on event 1 refused 3864/3864 with exactly the O8 text 3864/3864; all trays on event 1 admitted 292/292
+N4.1f lock-visible generator L per sister (first unlifted state; L = a means every nonzero shift is seen by a lock): {260: (260, 1), 365: (365, 1), 584: (292, 2), 819: (819, 1), 242: (22, 11), 1332: (1332, 1), 23: (1, 23), 37: (37, 1)}
+  N4.1f sister 584: lock-invisible shifts 146, refused with exactly the T03f text 146, admitted by the T05 gates alone 146, false_admit 0
+  N4.1f sister 242: lock-invisible shifts 1460, refused with exactly the T03f text 1460, admitted by the T05 gates alone 1460, false_admit 0
+  >>> N4.1f PASS | lock-invisible shifts on 584 and 242 (L = (292, 22)): 584: 146/146 refused by T03f, 146 admitted by T05 alone; 242: 1460/1460 refused by T03f, 1460 admitted by T05 alone; L from gcds {260: 260, 365: 365, 584: 292, 819: 819, 242: 22, 1332: 1332, 37: 37} (predicted {260: 260, 365: 365, 584: 292, 819: 819, 242: 22, 1332: 1332, 37: 37})
+N4.1g sensitivity: F1 +-1 mutants under gate-off replicas (main windows)
+  V1 (T05 sister-lock gates off, T03f on): refused 3744/3864, labels {'T03f': 3744}
+  V2 (T03f off, T05 on): refused 2284/3864, admitted 1580; labels {'T05': 2284}; gcd-model disagreements 0
+  V3 (T05 locks and T03f off; O8, lane-vs-shell kept): admitted 3864/3864
+  V4 (every gate off): admitted 3864/3864
+    sis:260    V2 admitted 0/292
+    sis:365    V2 admitted 0/292
+    sis:584    V2 admitted 0/292
+    sis:819    V2 admitted 0/292
+    sis:242    V2 admitted 0/292
+    sis:1332   V2 admitted 0/292
+    sis:23     V2 admitted 292/292
+    sis:37     V2 admitted 0/292
+    ext:17     V2 admitted 292/292
+    ext:19     V2 admitted 292/292
+    adj:30031  V2 admitted 172/292
+    low:30029  V2 admitted 292/292
+    star0      V2 admitted 0/120
+    star1      V2 admitted 120/120
+    star2      V2 admitted 120/120
+  >>> N4.1g FAIL | gate-off replicas on 3864 single-tray mutants: V1 refused 3744 (labels {'T03f': 3744}); V2 admitted 1580 (gcd-model disagreements 0); V3 admitted 3864/3864; V4 admitted 3864/3864
+N4.1h g alone            refused 160/160, exact message 160/160
+N4.1h lane alone         refused 960/960, exact message 960/960
+N4.1h S6 stepped alone   refused 160/160, exact message 160/160
+  >>> N4.1h PASS | primary-side single-tray steps refused with the exact T05 text: g alone 160/160 exact; lane alone 960/960 exact; S6 stepped alone 160/160 exact
+
+=== N4.2 (T03f) off-by-one defect on every d = 1 reading and star reading (main windows + WE: 226 states) ===
+class      +1 caught/total          -1 caught/total          labels (unlifted | lifted)
+adj:30031  226/226                  226/226                  {'T03f': 326} | {'T05': 126}
+low:30029  226/226                  226/226                  {'T03f': 326} | {'T03f': 126}
+sis:23     226/226                  226/226                  {'T03f': 326} | {'T03f': 126}
+sis:37     226/226                  226/226                  {'T05': 326} | {'T05': 126}
+ext:17     226/226                  226/226                  {'T03f': 326} | {'T03f': 126}
+ext:19     226/226                  226/226                  {'T03f': 326} | {'T03f': 126}
+star0      63/63                    63/63                    {} | {'T05': 126}
+star1      63/63                    63/63                    {} | {'T03f': 126}
+star2      63/63                    63/63                    {} | {'T03f': 126}
+N4.2 total mutants 3090, caught 3090; formula 2 (6 n_states + 3 n_lifted) = 3090 with n_states 226, n_lifted 63
+  >>> N4.2 PASS | +-1 on 30031, 30029, 23, 37, 17, 19 and the star readings: caught 3090/3090 over 226 states (63 lifted), formula total 3090, false_admit 0
+N4.2a past the first lift (lifted states with |x| >= 10^9): caught 864/864; named magnitudes: +1*10^12 18/18; +1*10^30 18/18; +1*10^9 18/18; -1*10^12 18/18; -1*10^30 18/18; -1*10^9 18/18
+  >>> N4.2a FAIL | lifted states |x| >= 10^9: caught 864/864; named +1*10^12 18/18; +1*10^30 18/18; +1*10^9 18/18; -1*10^12 18/18; -1*10^30 18/18; -1*10^9 18/18
+N4.2b the contract's own list: 2062 states in range(-100000, 100000, 97) and 34 deep states (n = 9..57 step 3, both signs); 2*2062 + 5*34 = 4294
+N4.2b STD +1 only (the contract's enumeration): caught 129/129
+N4.2b STD +1 and -1: caught 258/258
+N4.2b MAIN +1 and -1 on the same list: caught 714/714 (formula 2 (6*2062 + 9*34) = 25356)
+=== CRAM setup: N4 baseline STD (260, 365, 584, 819, 242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: none (arithmetic checks only)
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+N4.2b preflight(STD) prints T03f off-by-one caught: T03f off-by-one caught                   4294/4294
+  >>> N4.2b PASS | STD +1 only 129/129 (contract prints 4294/4294); STD +-1 258/258; MAIN +-1 on the contract's list 714/714
+N4.2c sensitivity on the N4.2 population of the main windows:
+    adj:30031  T03f off: admitted 172/292 ; T05 and T03f off: admitted 292/292
+    low:30029  T03f off: admitted 292/292 ; T05 and T03f off: admitted 292/292
+    sis:23     T03f off: admitted 292/292 ; T05 and T03f off: admitted 292/292
+    sis:37     T03f off: admitted 0/292 ; T05 and T03f off: admitted 292/292
+    ext:17     T03f off: admitted 292/292 ; T05 and T03f off: admitted 292/292
+    ext:19     T03f off: admitted 292/292 ; T05 and T03f off: admitted 292/292
+    star0      T03f off: admitted 0/120 ; T05 and T03f off: admitted 120/120
+    star1      T03f off: admitted 120/120 ; T05 and T03f off: admitted 120/120
+    star2      T03f off: admitted 120/120 ; T05 and T03f off: admitted 120/120
+  T03f off: admitted 1580/2112 (gcd-model disagreements 0); T05 and T03f off: admitted 2112/2112
+  >>> N4.2c PASS | with T03f off 1580/2112 of the coprime and star +-1 mutants are admitted (gcd-model disagreements 0); with T05 and T03f off 2112/2112 admitted
+N4.2d toy tray (plain integers): (g, s) pairs realized 930 of 930; authentic D_a != 0 on 0 of 3720; wrong r_a refused 26040/26040 (930*(3+5+9+11) = 26040); mutant formula 'kappa sign-swapped' flags 2542 authentic readings, mutant 'kappa without the factor A' flags 930
+  >>> N4.2d PASS | toy tray M = 30, A = 31: wrong r_a refused 26040/26040, authentic D_a != 0 on 0 of 3720, 930 (g, s) pairs; defective formulas flag 2542 and 930 authentic readings
+N4.2e kappa-exhaustive WE (80 states beyond the main windows; 80 signed windings in all): adj:30031 160/160; low:30029 160/160
+  >>> N4.2e PASS | WE kappa-exhaustive (80 states of the 80 windings not already in the main windows): +-1 on 30031 and 30029 caught adj:30031 160/160; low:30029 160/160
+N4.2f label attribution at unlifted states (all windows): adj:30031 T03f 326/326; low:30029 T03f 326/326; sis:23 T03f 326/326; ext:17 T03f 326/326; ext:19 T03f 326/326; sis:37 T05 326/326
+  >>> N4.2f PASS | unlifted states, first refusing gate: adj:30031 T03f 326/326; low:30029 T03f 326/326; sis:23 T03f 326/326; ext:17 T03f 326/326; ext:19 T03f 326/326; sis:37 T05 326/326
+
+=== N4.3 (O8) foreign-source splice ===
+base: X = 0, source 'src', event 0, admitted; foreign: X' = 30030 (reads 30030 on 30031, 1 on 30029, 15 on 23, 23 on 37, 8 on 17, 10 on 19)
+  splice X'=30030 onto adj:30031  tag ('foreign', 0) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto adj:30031  tag ('src', 1)     -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto adj:30031  tag ('foreign', 1) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto low:30029  tag ('foreign', 0) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto low:30029  tag ('src', 1)     -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto low:30029  tag ('foreign', 1) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto sis:23     tag ('foreign', 0) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto sis:23     tag ('src', 1)     -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto sis:23     tag ('foreign', 1) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto sis:37     tag ('foreign', 0) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto sis:37     tag ('src', 1)     -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto sis:37     tag ('foreign', 1) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto ext:17     tag ('foreign', 0) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto ext:17     tag ('src', 1)     -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto ext:17     tag ('foreign', 1) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto ext:19     tag ('foreign', 0) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto ext:19     tag ('src', 1)     -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto ext:19     tag ('foreign', 1) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto all six at once, tag ('foreign', 0) -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto all six at once, tag ('src', 1)     -> gate 4 (O8): SameSource / event binding failed
+  splice X'=30030 onto all six at once, tag ('foreign', 1) -> gate 4 (O8): SameSource / event binding failed
+N4.3 base case: unspliced X = 0 admitted: True; refused 21/21, exactly the O8 text 21/21
+  >>> N4.3 PASS | X' = 30030 spliced into the 0 event on the six coprime trays x 3 tags + all six x 3 tags: refused 21/21 with exactly 'gate 4 (O8): SameSource / event binding failed' 21/21; unspliced X = 0 admitted: True
+N4.3a windows: foreign reading of x + 30030 on the coprime trays (+ star readings at lifted states) x 3 tags: refused 3168/3168, exact O8 text 3168/3168 (formula 3168)
+  >>> N4.3a PASS | main windows, X' = x + 30030 spliced on the coprime trays and star readings x 3 tags: refused 3168/3168, exact O8 text 3168/3168, formula 3168
+N4.3b provenance, not value: authentic value with a foreign tag refused (O8) 3168/3168 (formula 3168); authentic reading with the correct tag admitted 1056/1056 (formula 1056)
+  >>> N4.3b PASS | authentic value with a foreign tag refused by O8 3168/3168; authentic reading with the correct tag admitted 1056/1056
+N4.3c base 21 splices: O8 off (T03f, T05 on): refused 21/21; O8 and T03f off (T05 on): admitted 15, refused 6; O8, T03f and T05 off: admitted 21/21; gcd-model agrees: True
+N4.3c WA window (50 states x 6 trays x 3 tags = 900 splices): O8 off refused 900; O8 and T03f off admitted 750; all three off admitted 900; gcd-model disagreements 0
+  >>> N4.3c PASS | base 21 splices: O8 off refused 21/21; O8 and T03f off admitted 15, refused 6; all three off admitted 21/21; WA 900 splices: O8 off refused 900, O8 and T03f off admitted 750, all off admitted 900
+
+=== N4.4 incomplete coverage (gate 3); plain exact-integer set arithmetic compared with the contract's Config ===
+guard sets (Euclid gcd + trial division): 260:[2, 5, 13], 365:[5], 584:[2], 819:[3, 7, 13], 242:[2, 11], 1332:[2, 3]   cross-check with p | a and with math.gcd: True
+sched dropped   guarded union              Config    message / agreement
+STD   none      [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+STD   260       [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+STD   365       [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+STD   584       [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+STD   819       [2, 5, 11, 13]             REFUSED   gate 3 coverage: sisters guard [2, 5, 11, 13], missing [3, 7] | oracle==Config==prereg: True
+STD   242       [2, 3, 5, 7, 13]           REFUSED   gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] | oracle==Config==prereg: True
+SIX   none      [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+SIX   260       [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+SIX   365       [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+SIX   584       [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+SIX   819       [2, 3, 5, 11, 13]          REFUSED   gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [7] | oracle==Config==prereg: True
+SIX   242       [2, 3, 5, 7, 13]           REFUSED   gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] | oracle==Config==prereg: True
+SIX   1332      [2, 3, 5, 7, 11, 13]       covered   - | oracle==Config==prereg: True
+coverage-critical sisters of STD (removal breaks coverage): [(819, [3, 7]), (242, [11])] ; the others are not critical: [260, 365, 584]
+coverage-critical sisters of SIX (removal breaks coverage): [(819, [7]), (242, [11])] ; the others are not critical: [260, 365, 584, 1332]
+  >>> N4.4 PASS | single removals: Config verdict and message equal the oracle and the prereg on 13/13 rows; critical sisters STD [(819, [3, 7]), (242, [11])], SIX [(819, [7]), (242, [11])]
+N4.4a all sub-schedules (2^5 + 2^6 = 96, the empty one included): Config verdict and message equal the oracle on 96/96
+  covering sub-schedules: STD 6 of 32, SIX 12 of 64
+  minimal covering sub-schedules: STD [(260, 819, 242), (365, 819, 242)] ; SIX [(260, 819, 242), (365, 819, 242)]
+  >>> N4.4a PASS | all 96 sub-schedules: Config equals the oracle 96/96; covering 6 of 32 (STD) and 12 of 64 (SIX); minimal covers STD [(260, 819, 242), (365, 819, 242)], SIX [(260, 819, 242), (365, 819, 242)]
+  schedule guarding S6 minus a lane: sister 62790 guards [2, 3, 5, 7, 13] -> gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+  schedule guarding S6 minus a lane: sister 345345 guards [3, 5, 7, 11, 13] -> gate 3 coverage: sisters guard [3, 5, 7, 11, 13], missing [2]
+N4.4b 64 guard sets (one sister 23 prod(G) each): Config equals the oracle on 64/64; refused 63 (expected 63); messages containing 'not hooked': 0 of 174 recorded Config messages
+  extension lanes are not counted as guards: Config((260, 365, 584, 819), ext (242,)) -> gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+  >>> N4.4b PASS | 64 guard sets: Config equals the oracle 64/64, refused 63 (63 expected), 'not hooked' text seen 0 times in 174 Config messages (branch unreachable); extension lane 242 does not guard: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+N4.4c SIX lane -> guarding sisters: {2: [242, 260, 584, 1332], 3: [819, 1332], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} ; equals the agenda lists (:0093, :0097..0103): True ; pairwise distinct: True
+  STD lane -> guarding sisters: {2: [242, 260, 584], 3: [819], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} ; lanes 3 and 7 both -> [819] (localization control :0103)
+  >>> N4.4c PASS | SIX lane -> sisters {2: [242, 260, 584, 1332], 3: [819, 1332], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} equals the agenda lists, 6 distinct signatures: True; STD lanes 3 and 7 both -> [819]
+N4.4d wrong coverage rule (primes of a / gcd(M, a)) disagrees with Config on 86 of 96 sub-schedule rows
+  >>> N4.4d PASS | the deliberately wrong coverage rule disagrees with Config on 86 of 96 sub-schedule rows (the comparison can fail)
+
+=== N4.5 the contract's own run_controls on further configurations (preflight prints setup and the four controls) ===
+N4.5 STD                        four controls passed: True; T03f total 4294/4294; formula 2062 c + 34 (c + 3) with c = 2 gives 4294; OK
+=== CRAM setup: N4.5 STD + extension (17, 19) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2806790368472772
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: none (arithmetic checks only)
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+N4.5 STD + extension (17, 19)   four controls passed: True; T03f total 8486/8486; formula 2062 c + 34 (c + 3) with c = 4 gives 8486; OK
+=== CRAM setup: N4.5 STD + sisters 23, 37 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 23     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 23
+  sister 37     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 37
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 7394980196812164
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: none (arithmetic checks only)
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+N4.5 STD + sisters 23, 37       four controls passed: True; T03f total 8486/8486; formula 2062 c + 34 (c + 3) with c = 4 gives 8486; OK
+=== CRAM setup: N4.5 STD + 11960 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 11960  d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 92
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 199864329643572
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: none (arithmetic checks only)
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+N4.5 STD + 11960                four controls passed: True; T03f total 4294/4294; formula 2062 c + 34 (c + 3) with c = 2 gives 4294; OK
+=== CRAM setup: N4.5 MAIN ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1332   d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 222
+  sister 23     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 23
+  sister 37     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 37
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2388578603570328972
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: none (arithmetic checks only)
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   12678/12678
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+N4.5 MAIN                       four controls passed: True; T03f total 12678/12678; formula 2062 c + 34 (c + 3) with c = 6 gives 12678; OK
+  >>> N4.5 PASS | run_controls via preflight on 5 configurations, 5 of 5 pass with T03f totals equal to the formula: STD: T03f 4294/4294 (formula 4294); STD + extension (17, 19): T03f 8486/8486 (formula 8486); STD + sisters 23, 37: T03f 8486/8486 (formula 8486); STD + 11960: T03f 4294/4294 (formula 4294); MAIN: T03f 12678/12678 (formula 12678)
+
+=== N4.0 preconditions and fidelity ===
+N4.0b authentic states admitted by State.ingest: 226 admitted, 0 refused, readback boundary_X() == x mismatches 0 (windows WA..WE)
+  >>> N4.0b PASS | authentic states admitted 226, refused 0, boundary_X readback mismatches 0
+N4.0c replica (all gates on) vs State.admit on the F1 mutants: 0 disagreements of 3864; oracle vs contract: false_admit 0, false_reject 0 (by section {'LOCKINV': 0, 'F2_star_skipped_rung_changed': 0} | {})
+  >>> N4.0c PASS | replica vs contract disagreements 0 of 3864 mutants; oracle vs contract false_admit 0, false_reject 0
+
+coverage of the claimed total: 226 distinct authentic states of the first rung's 901830930 (integer parts per million: 0); WE covers all 80 signed windings kappa; rungs above |x| = 10^102 and states between the sampled magnitudes are not observed
+
+=== NODES (judged by the gates of the registered prereg.md) ===
+NODE N4.0a PASS | preflight(MAIN) returned; text 'all four controls ran and passed' present: True
+NODE N4.0b PASS | authentic states admitted 226, refused 0, boundary_X readback mismatches 0
+NODE N4.0c PASS | replica vs contract disagreements 0 of 3864 mutants; oracle vs contract false_admit 0, false_reject 0
+NODE N4.1 PASS | F1 single-tray +-1 on 12 trays (+3 star at lifted states): rejected 3864/3864 over 146 states (60 lifted), formula total 3864, false_admit 0
+NODE N4.1a PASS | six overlapping sisters +-1 refused with exactly 'gate 4 (T05): sister a out of lock mod d': 1752/1752 (expected total 1752)
+NODE N4.1b PASS | d = 1 readings at the predicted gate: 1152/1152 (expected 1152: 6 classes per unlifted state, 30031 at lifted); 23, 17, 19, 30029 T03f exact; 37 T05 pairwise with 1332 exact
+NODE N4.1c PASS | shift by a multiple of the tray's own modulus admitted 5796/5796 (formula 5796), false_reject 0
+NODE N4.1d PASS | left-behind refused 3852/3852; exact T05 text on overlapping sisters 1752/1752; all-trays step equals fresh ingest 730/730 (readback 730/730); left behind after own-modulus step admitted 1914/1914
+NODE N4.1e PASS | one tray alone on event 1 refused 3864/3864 with exactly the O8 text 3864/3864; all trays on event 1 admitted 292/292
+NODE N4.1f PASS | lock-invisible shifts on 584 and 242 (L = (292, 22)): 584: 146/146 refused by T03f, 146 admitted by T05 alone; 242: 1460/1460 refused by T03f, 1460 admitted by T05 alone; L from gcds {260: 260, 365: 365, 584: 292, 819: 819, 242: 22, 1332: 1332, 37: 37} (predicted {260: 260, 365: 365, 584: 292, 819: 819, 242: 22, 1332: 1332, 37: 37})
+NODE N4.1g FAIL | gate-off replicas on 3864 single-tray mutants: V1 refused 3744 (labels {'T03f': 3744}); V2 admitted 1580 (gcd-model disagreements 0); V3 admitted 3864/3864; V4 admitted 3864/3864
+NODE N4.1h PASS | primary-side single-tray steps refused with the exact T05 text: g alone 160/160 exact; lane alone 960/960 exact; S6 stepped alone 160/160 exact
+NODE N4.2 PASS | +-1 on 30031, 30029, 23, 37, 17, 19 and the star readings: caught 3090/3090 over 226 states (63 lifted), formula total 3090, false_admit 0
+NODE N4.2a FAIL | lifted states |x| >= 10^9: caught 864/864; named +1*10^12 18/18; +1*10^30 18/18; +1*10^9 18/18; -1*10^12 18/18; -1*10^30 18/18; -1*10^9 18/18
+NODE N4.2b PASS | STD +1 only 129/129 (contract prints 4294/4294); STD +-1 258/258; MAIN +-1 on the contract's list 714/714
+NODE N4.2c PASS | with T03f off 1580/2112 of the coprime and star +-1 mutants are admitted (gcd-model disagreements 0); with T05 and T03f off 2112/2112 admitted
+NODE N4.2d PASS | toy tray M = 30, A = 31: wrong r_a refused 26040/26040, authentic D_a != 0 on 0 of 3720, 930 (g, s) pairs; defective formulas flag 2542 and 930 authentic readings
+NODE N4.2e PASS | WE kappa-exhaustive (80 states of the 80 windings not already in the main windows): +-1 on 30031 and 30029 caught adj:30031 160/160; low:30029 160/160
+NODE N4.2f PASS | unlifted states, first refusing gate: adj:30031 T03f 326/326; low:30029 T03f 326/326; sis:23 T03f 326/326; ext:17 T03f 326/326; ext:19 T03f 326/326; sis:37 T05 326/326
+NODE N4.3 PASS | X' = 30030 spliced into the 0 event on the six coprime trays x 3 tags + all six x 3 tags: refused 21/21 with exactly 'gate 4 (O8): SameSource / event binding failed' 21/21; unspliced X = 0 admitted: True
+NODE N4.3a PASS | main windows, X' = x + 30030 spliced on the coprime trays and star readings x 3 tags: refused 3168/3168, exact O8 text 3168/3168, formula 3168
+NODE N4.3b PASS | authentic value with a foreign tag refused by O8 3168/3168; authentic reading with the correct tag admitted 1056/1056
+NODE N4.3c PASS | base 21 splices: O8 off refused 21/21; O8 and T03f off admitted 15, refused 6; all three off admitted 21/21; WA 900 splices: O8 off refused 900, O8 and T03f off admitted 750, all off admitted 900
+NODE N4.4 PASS | single removals: Config verdict and message equal the oracle and the prereg on 13/13 rows; critical sisters STD [(819, [3, 7]), (242, [11])], SIX [(819, [7]), (242, [11])]
+NODE N4.4a PASS | all 96 sub-schedules: Config equals the oracle 96/96; covering 6 of 32 (STD) and 12 of 64 (SIX); minimal covers STD [(260, 819, 242), (365, 819, 242)], SIX [(260, 819, 242), (365, 819, 242)]
+NODE N4.4b PASS | 64 guard sets: Config equals the oracle 64/64, refused 63 (63 expected), 'not hooked' text seen 0 times in 174 Config messages (branch unreachable); extension lane 242 does not guard: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+NODE N4.4c PASS | SIX lane -> sisters {2: [242, 260, 584, 1332], 3: [819, 1332], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} equals the agenda lists, 6 distinct signatures: True; STD lanes 3 and 7 both -> [819]
+NODE N4.4d PASS | the deliberately wrong coverage rule disagrees with Config on 86 of 96 sub-schedule rows (the comparison can fail)
+NODE N4.5 PASS | run_controls via preflight on 5 configurations, 5 of 5 pass with T03f totals equal to the formula: STD: T03f 4294/4294 (formula 4294); STD + extension (17, 19): T03f 8486/8486 (formula 8486); STD + sisters 23, 37: T03f 8486/8486 (formula 8486); STD + 11960: T03f 4294/4294 (formula 4294); MAIN: T03f 12678/12678 (formula 12678)
+SUMMARY: PASS 27 FAIL 2 NOT_RUN 0 of 29 nodes

@@ -1,0 +1,55 @@
+{
+ "title": "Regenerate the 1.4M-term series for both register primes and replay the closure laws (n11)",
+ "run_kind": "offline exact-integer batch",
+ "criteria": [
+  {
+   "id": "R27.1",
+   "claim": "Both generated files exist with size 23 * 1,400,001 * 4 bytes",
+   "status": "PASS",
+   "window": "primes 2147145001 and 2147024881, N = 1,400,000 (gen_q_series.c, gcc -O3 -march=native)",
+   "observed": "size 128800092 expected 128800092 for both primes",
+   "note": null
+  },
+  {
+   "id": "R27.2",
+   "claim": "sha256 of both generated files are listed in shared-series-arrays-sha256.txt",
+   "status": "PASS",
+   "window": "the two generated files",
+   "observed": "2147145001: f398bb1d7341b37b9bd50c3e694c3bec4791c9964efe9bcc5de0f660546b15a5; 2147024881: a43080278cc1c9e4e0a94fc987a7189c4f1f1765f7459e9ebe3881311ba1dd75; both listed",
+   "note": null
+  },
+  {
+   "id": "R27.3",
+   "claim": "Every regenerated row equals the stored array term by term",
+   "status": "PASS",
+   "window": "rows f0, f1, psi0, psi1, F0, F1, chi0, chi1, G0, G1, G2 for both primes, 1,400,001 terms each",
+   "observed": "22 of 22 rows equal (11 rows x 2 primes) against data1400k/<row>.P1.u32 and .P2.u32",
+   "note": "The row (q;q) has no stored array and was not compared (printed 'no stored array of that name (not compared)')."
+  },
+  {
+   "id": "R27.4",
+   "claim": "n11_laws_on_the_long_window.py exits 0 and its printed output equals logs/laws_long_window_log.txt line for line, except time lines",
+   "status": "PASS",
+   "window": "full 1.4M window, 67 output lines",
+   "observed": "n11 rc 0 lines out 67 recorded 67 non-time line differences 0; recorded log sha256 10577a5de812bf536bcb6f1786e3064b53dffef074f96650b2ed558fcddbefc8",
+   "note": null
+  }
+ ],
+ "connections": [],
+ "dag": [
+  {
+   "id": "R27-D1",
+   "claim": "The (q;q) row, which has no stored array, is also reproduced",
+   "test": "compare the regenerated (q;q) row with a pentagonal-number-theorem expansion computed exactly",
+   "inputs": "regenerated series file row 0; exact pentagonal expansion",
+   "gate": "pass: 1,400,001 terms equal for both primes; fail: first differing index",
+   "status": "PENDING",
+   "next": "run as test R27b (new preregistration) if the owner wants the twelfth row covered"
+  }
+ ],
+ "frictions": [
+  "The 12th row (q;q) has no stored array in data1400k, so R27.3 covers 11 of 12 rows (22 of 24 row-prime pairs); the first row is covered indirectly by the n11 replay (R27.4)."
+ ],
+ "tid": "R27",
+ "prereg_sha256": "a6645d01c8bd730490e296b54858626fa0308570ff70240e63dff278b37b2bcc"
+}

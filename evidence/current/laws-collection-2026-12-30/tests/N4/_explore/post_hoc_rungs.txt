@@ -1,0 +1,10 @@
+rung t: P_t mod 19 (recurrence P' = P(P+1)), and gcd of P_t - 1 with each view modulus > 1:
+  t=0  P_t mod 19 = 10   shared factors of P_t - 1 with views: {30029: 30029}
+  t=1  P_t mod 19 = 15   shared factors of P_t - 1 with views: {}
+  t=2  P_t mod 19 = 12   shared factors of P_t - 1 with views: {}
+  t=3  P_t mod 19 = 4   shared factors of P_t - 1 with views: {}
+  t=4  P_t mod 19 = 1   shared factors of P_t - 1 with views: {19: 19}
+  t=5  P_t mod 19 = 2   shared factors of P_t - 1 with views: {}
+states per rung (WC+WD, all of them): {0: 18, 1: 48, 2: 72, 3: 72, 4: 42}
+lifted states (rung >= 1): 234
+lifted states at rungs where 19 | P_t - 1: 42 states -> 84 single-tray +-1 mutants of ext:19 and 84 of star2 expected under T05 labels (observed in out.txt: 84 and 84)

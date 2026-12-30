@@ -1,0 +1,60 @@
+{
+ "tid": "L2b",
+ "title": "Cross-module resolution of the printed #print axioms names of L2, and axiom sets of the L1 constants outside check_proofs.py's query",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "945f640798222e5c377c289f7c292cdaeb8203600c8c77d8746948d7f5b289ec",
+ "criteria": [
+  {
+   "id": "L2b.1",
+   "claim": "Each printed `#print axioms` output in the 65 compile logs names a declaration audited (in its own unit or in the owning unit or L1 module) with exactly the printed axiom set.",
+   "rids": [],
+   "status": "PASS",
+   "window": "artifacts of test L2 pinned by sha256 (out.txt 72c6225e..., data.json 8a48263d...): 65 compile logs, 65 unit audit logs, 42 L1 audit logs, 5352 audit rows (2627 non-auxiliary); no Lean process started",
+   "observed": "printed outputs 504: OWN_EQUAL 431, OWN_DIFF 0, OTHER_EQUAL 73, OTHER_DIFF 0, NOWHERE 0; the 73 cross-module outputs by number of owners: 1 owner 32, 2 owners 26, 3 owners 15; printed by 9 files (p04-rank-specializations/Audit.lean 18, c05-literal-crank/Audit.lean 15, remaining-loops/LoopAudit.lean 10, a05, m01-m03, m02-m04 OriginalCoefficientAudit 6 each, c01-c02-p01/CrankRankAudit 6, a03-f01/FiberAudit 4, m01-m03/SquaredFactorAudit 2)",
+   "note": "Resolves the L2.4 / O6 registered-gate flaw: the 73 names are declarations of imported modules. 37 distinct names have two or more owners; for 15 of them the owners are same-named modules with different bytes (the c05-literal-crank and n02-live-crank variants of CrankParityProduct, CrankParitySectors, CrankParitySummation and the formal/universal L1 module), and their audited axiom sets are equal in every copy."
+  },
+  {
+   "id": "L2b.2",
+   "claim": "Every user-level theorem constant of the 42 L1 modules that is not one of the 581 receipt rows depends only on {propext, Classical.choice, Quot.sound}.",
+   "rids": [],
+   "status": "PASS",
+   "window": "the 42 L1 modules' audits from test L2 (LEAN_PATH = the L1 build)",
+   "observed": "|E| = 152 (private 88, auto-generated 40, other 24); constants with an axiom outside the three 0; axiom-set histogram of E {\"Classical.choice,Quot.sound,propext\": 48, \"NONE\": 55, \"Quot.sound,propext\": 35, \"propext\": 14}",
+   "note": "The 581 receipt rows were reproduced exactly by L2 (O5). The owner still decides whether check_proofs.py should query private theorems."
+  },
+  {
+   "id": "L2b.3",
+   "claim": "The gates of L2b.1 and L2b.2 fail on four mutants (K1 drop one printed axiom, K2 rename one printed name, K3 delete the owning audit rows of one cross-module name, K4 add sorryAx to one constant of E).",
+   "rids": [],
+   "status": "PASS",
+   "window": "in-memory copies of the same data",
+   "observed": "mutants caught 4 of 4; unmutated gates PASS / PASS; K1 OWN_DIFF 1; K2 NOWHERE 1; K3 NOWHERE 2; K4 outside-the-three 1",
+   "note": null
+  },
+  {
+   "id": "L2b.4",
+   "claim": "This analysis reproduces L2's own printed counts.",
+   "rids": [],
+   "status": "PASS",
+   "window": "L2 out.txt lines of O6 and O5",
+   "observed": "printed 504 = 504; own hits 431 = 504 - 73; differing 0 = 0; |E| 152 = 152; private 88 = 88",
+   "note": null
+  }
+ ],
+ "connections": [],
+ "dag": [
+  {
+   "id": "L2b-d1",
+   "claim": "check_proofs.py would give the same verdict if it also queried the 152 private/generated theorem constants of the L1 modules (all 152 are within the three allowed axioms; 55 have an empty axiom set).",
+   "test": "extend its theorem pattern to private theorems and lemmas in a scratch copy and rerun (L1b)",
+   "inputs": "formal/universal/check_proofs.py (read only), the L1 build",
+   "gate": "pass: exit 0 and no new axiom outside the three; fail: the declaration",
+   "status": "PENDING",
+   "next": "owner decides whether to extend the repo gate; the measured axiom sets already say PASS"
+  }
+ ],
+ "frictions": [
+  "The registered L2 gate for L2.4/O6 compared printed names with the audit of the same file; 73 of 504 names belong to imported modules. L2b compares with the owning audits (431 own + 73 cross-module, 0 differing, 0 nowhere). L2's registered FAIL statuses are not changed.",
+  "Same-named modules with different bytes (c05-literal-crank, n02-live-crank/prerequisites, formal/universal) own 15 of the 37 multi-owner printed names; their audited axiom sets are equal across the copies, so the copies cannot be told apart by this check."
+ ]
+}

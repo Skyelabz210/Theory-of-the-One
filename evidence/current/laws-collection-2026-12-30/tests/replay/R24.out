@@ -1,0 +1,11 @@
+A1 self-gate on this file: PASS; source sha256: 85e4c64fcce02bf13aa180b6d01c068e609e9f7b45165a35f1484c956b5bcf7c
+module: 15231 bytes; sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea; expected 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea; match: True
+static inspection: imports ['math']; calls to open/eval/exec/compile/__import__ (name: lines) {}
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/replay_contract_controls.py", line 144, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/replay_contract_controls.py", line 106, in main
+    K = importlib.util.module_from_spec(spec)
+  File "<frozen importlib._bootstrap>", line 810, in module_from_spec
+AttributeError: 'NoneType' object has no attribute 'loader'

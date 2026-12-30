@@ -1,0 +1,217 @@
+N0 run: CRAM run (contract preflight first, then data).  WINDOW MODE: REDUCED (debug, not an official run)  (address window 812 of 30030)
+=== CRAM setup: N0 SIX = (260, 365, 584, 819, 242, 1332) ===
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1332   d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 222
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 321520878122268
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_signed / boundary_X at declared readouts', 'no transduction']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N0 FIVE = (260, 365, 584, 819, 242) ===
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_signed / boundary_X at declared readouts', 'no transduction']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+preflight done for both schedules; all four controls passed on each; data section begins at 456 ms
+--- N0.1 T21 baseline (offline exact-integer arithmetic over residues; the contract's own tuple check was printed by the preflight) ---
+GATE N0.1a PASS: 30030 distinct six-tuples of x in [0, 30030); product set Z/2 x Z/3 x Z/5 x Z/7 x Z/11 x Z/13 has 30030 elements and equals it: True
+GATE N0.1b PASS: 63 non-empty lane subsets, every residue pattern occurs exactly 30030/prod(T) times; (subset, pattern) pairs checked = 96767 (prod(1+p)-1 = 96767); subsets violating: 0
+GATE N0.1c PASS: Lane 1: with x mod 1 prepended 30030 distinct tuples; x mod 1 = 0 and x // 1 = x for all 60060 x in [-30030, 30030): True; each six-tuple occurs exactly twice on that window: True (30030 tuples)
+   drop lane  2: distinct tuples  15015 (expected 15015), fibre sizes [2], x = 0 and x = 15015 in one fibre: True, distinctness gate returns FAIL
+   drop lane  3: distinct tuples  10010 (expected 10010), fibre sizes [3], x = 0 and x = 10010 in one fibre: True, distinctness gate returns FAIL
+   drop lane  5: distinct tuples   6006 (expected 6006), fibre sizes [5], x = 0 and x = 6006 in one fibre: True, distinctness gate returns FAIL
+   drop lane  7: distinct tuples   4290 (expected 4290), fibre sizes [7], x = 0 and x = 4290 in one fibre: True, distinctness gate returns FAIL
+   drop lane 11: distinct tuples   2730 (expected 2730), fibre sizes [11], x = 0 and x = 2730 in one fibre: True, distinctness gate returns FAIL
+   drop lane 13: distinct tuples   2310 (expected 2310), fibre sizes [13], x = 0 and x = 2310 in one fibre: True, distinctness gate returns FAIL
+GATE N0.1d PASS: drop-one-lane mutants: distinct tuples [15015, 10010, 6006, 4290, 2730, 2310] for p = 2, 3, 5, 7, 11, 13; distinctness gate FAIL for 6 of 6 mutants (unmutated gate PASS: True)
+RECORD N0.1e: seven passes (six prime drops + the drop of Lane 1 -> 30030 distinct, no collapse) x 30030 addresses = 210210 evaluations; six prime passes alone = 180180; the source states 210,210 (U03-fifth-operator:0011 notes 180,180 versus 210,210)
+   [N0.1 finished in 1218 ms]
+--- N0.2 the four mandatory controls, SIX and FIVE; the controls can fail (CRAM run) ---
+GATE N0.2a-SIX PASS: SIX: run_controls report holds ['T05', 'T08b', 'O8', 'T03f']; T03f off-by-one caught 4294/4294 (predicted 4294/4294: yes); other entries {'distinct primary tuples': 30030, 'T05 incompatible pair refused': True, 'T08b single-tray step refused': True, 'O8 foreign splice refused': True, 'oracle (transduction, boundary read)': 'agree'}
+GATE N0.2a-FIVE PASS: FIVE: run_controls report holds ['T05', 'T08b', 'O8', 'T03f']; T03f off-by-one caught 4294/4294 (predicted 4294/4294: yes); other entries {'distinct primary tuples': 30030, 'T05 incompatible pair refused': True, 'T08b single-tray step refused': True, 'O8 foreign splice refused': True, 'oracle (transduction, boundary read)': 'agree'}
+   SIX class P reading +1     lifted=True  refused at (T05)    : 34
+   SIX class P+1 reading +1   lifted=True  refused at (T03f)   : 34
+   SIX class P-1 reading +1   lifted=True  refused at (T03f)   : 34
+   SIX class adj+1            lifted=False refused at (T03f)   : 2062
+   SIX class adj+1            lifted=True  refused at (T05)    : 34
+   SIX class low+1            lifted=False refused at (T03f)   : 2062
+   SIX class low+1            lifted=True  refused at (T03f)   : 34
+GATE N0.2b-SIX PASS: SIX: 2096 states (2062 plain + 34 lifted); class counts equal the prediction; mutants admitted: 0
+   FIVE class P reading +1     lifted=True  refused at (T05)    : 34
+   FIVE class P+1 reading +1   lifted=True  refused at (T03f)   : 34
+   FIVE class P-1 reading +1   lifted=True  refused at (T03f)   : 34
+   FIVE class adj+1            lifted=False refused at (T03f)   : 2062
+   FIVE class adj+1            lifted=True  refused at (T05)    : 34
+   FIVE class low+1            lifted=False refused at (T03f)   : 2062
+   FIVE class low+1            lifted=True  refused at (T03f)   : 34
+GATE N0.2b-FIVE PASS: FIVE: 2096 states (2062 plain + 34 lifted); class counts equal the prediction; mutants admitted: 0
+GATE N0.2c1-SIX PASS: SIX: binding guard off -> run_controls: control O8 failed
+GATE N0.2c2-SIX PASS: SIX: primary + pairwise + lifted-shell locks off -> run_controls: control T05 failed: mismatched sister admitted
+GATE N0.2c3-SIX PASS: SIX: defect guard off -> run_controls: control T03f failed: 4226 of 4294 mutants admitted
+GATE N0.2c4-SIX PASS: SIX: locks off, T08b mutant (stale sister after a +1 step, event unchanged) over 310 states x 6 sisters: refused at (T03f) 1860 of 1860, at (T05) 0
+RECORD N0.2c table SIX: guard binding        off alone -> control O8 failed
+RECORD N0.2c table SIX: guard lane_vs_shell  off alone -> controls all pass
+RECORD N0.2c table SIX: guard primary_lock   off alone -> controls all pass
+RECORD N0.2c table SIX: guard pairwise_lock  off alone -> controls all pass
+RECORD N0.2c table SIX: guard lifted_lock    off alone -> control T03f failed: 34 of 4294 mutants admitted
+RECORD N0.2c table SIX: guard defect         off alone -> control T03f failed: 4226 of 4294 mutants admitted
+RECORD N0.2c table SIX: primary_lock + pairwise_lock + lifted_lock off -> control T05 failed: mismatched sister admitted
+GATE N0.2c1-FIVE PASS: FIVE: binding guard off -> run_controls: control O8 failed
+GATE N0.2c2-FIVE PASS: FIVE: primary + pairwise + lifted-shell locks off -> run_controls: control T05 failed: mismatched sister admitted
+GATE N0.2c3-FIVE PASS: FIVE: defect guard off -> run_controls: control T03f failed: 4226 of 4294 mutants admitted
+GATE N0.2c4-FIVE PASS: FIVE: locks off, T08b mutant (stale sister after a +1 step, event unchanged) over 310 states x 5 sisters: refused at (T03f) 1550 of 1550, at (T05) 0
+RECORD N0.2c table FIVE: guard binding        off alone -> control O8 failed
+RECORD N0.2c table FIVE: guard lane_vs_shell  off alone -> controls all pass
+RECORD N0.2c table FIVE: guard primary_lock   off alone -> controls all pass
+RECORD N0.2c table FIVE: guard pairwise_lock  off alone -> controls all pass
+RECORD N0.2c table FIVE: guard lifted_lock    off alone -> control T03f failed: 34 of 4294 mutants admitted
+RECORD N0.2c table FIVE: guard defect         off alone -> control T03f failed: 4226 of 4294 mutants admitted
+RECORD N0.2c table FIVE: primary_lock + pairwise_lock + lifted_lock off -> control T05 failed: mismatched sister admitted
+   [N0.2 finished in 2014 ms]
+--- N0.3 single-lane fault signatures: gcd route, injection route, contract route (CRAM run for the contract route) ---
+   faults per schedule: 812 addresses x (1+2+4+6+10+12) = 28420; per lane [812, 1624, 3248, 4872, 8120, 9744]
+   SIX signatures by gcd(M, A): {2: [242, 260, 584, 1332], 3: [819, 1332], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]}
+GATE N0.3a-SIX PASS: SIX: gcd route and A mod p route equal the stated sets: True; pairwise-distinct pairs 15 of 15; coinciding pairs []
+   SIX injection: distinct failing sets per lane {2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1}
+GATE N0.3b-SIX PASS: SIX: 28420 faults, confinement violations 0; failing set equals the stated set for 28420 of 28420; per-lane counts [812, 1624, 3248, 4872, 8120, 9744]; one distinct set per lane: True; {e_p u} = {(M/p) w} for all lanes: True
+   SIX contract route first refusals: {2: ': sister 260 out of lock mod 130', 3: ': sister 819 out of lock mod 273', 5: ': sister 260 out of lock mod 130', 7: ': sister 819 out of lock mod 273', 11: ': sister 242 out of lock mod 22', 13: ': sister 260 out of lock mod 130'}
+GATE N0.3c-SIX PASS: SIX: State.admit() refuses 28420 of 28420 faults at (T05) naming the first guarded sister (lane 2 -> 260 mod 130, 3 -> 819 mod 273, 5 -> 260 mod 130, 7 -> 819 mod 273, 11 -> 242 mod 22, 13 -> 260 mod 130); other outcomes 0
+GATE N0.3d-SIX PASS: SIX: no-fault control u = 0: empty failing set at 812 of 812 addresses; State.admit() returns True for 812 of 812
+GATE N0.3e-SIX PASS: SIX: decoder unique and correct for 28420 of 28420 faults; ambiguous 0 (by lane {}); wrong 0
+GATE N0.3f-SIX PASS: SIX: double-lane faults: failing set equals the union of the two single signatures for 5082 of 5082 (5082 expected); lane pairs whose union equals a single-lane signature {(2, 11): 2, (3, 7): 3, (7, 13): 13}; pairs sharing a union with another pair 5 of 15
+   FIVE signatures by gcd(M, A): {2: [242, 260, 584], 3: [819], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]}
+GATE N0.3a-FIVE PASS: FIVE: gcd route and A mod p route equal the stated sets: True; pairwise-distinct pairs 14 of 15; coinciding pairs [(3, 7)]
+   FIVE injection: distinct failing sets per lane {2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1}
+GATE N0.3b-FIVE PASS: FIVE: 28420 faults, confinement violations 0; failing set equals the stated set for 28420 of 28420; per-lane counts [812, 1624, 3248, 4872, 8120, 9744]; one distinct set per lane: True; {e_p u} = {(M/p) w} for all lanes: True
+   FIVE contract route first refusals: {2: ': sister 260 out of lock mod 130', 3: ': sister 819 out of lock mod 273', 5: ': sister 260 out of lock mod 130', 7: ': sister 819 out of lock mod 273', 11: ': sister 242 out of lock mod 22', 13: ': sister 260 out of lock mod 130'}
+GATE N0.3c-FIVE PASS: FIVE: State.admit() refuses 28420 of 28420 faults at (T05) naming the first guarded sister (lane 2 -> 260 mod 130, 3 -> 819 mod 273, 5 -> 260 mod 130, 7 -> 819 mod 273, 11 -> 242 mod 22, 13 -> 260 mod 130); other outcomes 0
+GATE N0.3d-FIVE PASS: FIVE: no-fault control u = 0: empty failing set at 812 of 812 addresses; State.admit() returns True for 812 of 812
+GATE N0.3e-FIVE PASS: FIVE: decoder unique and correct for 21924 of 28420 faults; ambiguous 6496 (by lane {3: 1624, 7: 4872}); wrong 0
+GATE N0.3f-FIVE PASS: FIVE: double-lane faults: failing set equals the union of the two single signatures for 5082 of 5082 (5082 expected); lane pairs whose union equals a single-lane signature {(2, 11): 2, (3, 7): 7, (3, 13): 13, (7, 13): 13}; pairs sharing a union with another pair 10 of 15
+GATE N0.3m-swap_lanes_3_and_7 PASS: mutated stated table (swap lanes 3 and 7): faults matched on altered lanes [3, 7] = [0, 0], on unaltered lanes all (21924 of 21924)
+GATE N0.3m-1332_added_to_lane_13 PASS: mutated stated table (1332 added to lane 13): faults matched on altered lanes [13] = [0], on unaltered lanes all (18676 of 18676)
+GATE N0.3m-819_added_to_lane_11 PASS: mutated stated table (819 added to lane 11): faults matched on altered lanes [11] = [0], on unaltered lanes all (20300 of 20300)
+GATE N0.3cal PASS: calibration: a single check sister A = 11 under the lock rule detects 8120 faults (lane 11 only) and misses 20300 of 28420; the source states 750,750 of 1,051,050 missed (T30)
+   [N0.3 finished in 316 ms]
+--- N0.4 coverage gate, capacity, mutants, what a missing guard lets through (CRAM run for the Config calls) ---
+GATE N0.4a-SIX PASS: SIX: Config accepted; independent union of primes of gcd(M, A) = [2, 3, 5, 7, 11, 13]; lanes 2 and 11 in it; guards per lane {2: [260, 584, 242, 1332], 3: [819, 1332], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} (only one guard: {7: 819, 11: 242})
+GATE N0.4b-SIX PASS: SIX: R = lcm(A/d_A) = 356532 by math.lcm, 356532 by prime exponents, least t with M*t returning every reading to 0 = 356532; L = M*R = 10706655960; lcm(M, A_i) = 10706655960
+GATE N0.4c-SIX PASS: SIX: two different R: source R = 356532; Config.R = 321520878122268 = 356532 * 30031 * 30029 (30031 = 59 x 509, 30029 prime)
+GATE N0.4a-FIVE PASS: FIVE: Config accepted; independent union of primes of gcd(M, A) = [2, 3, 5, 7, 11, 13]; lanes 2 and 11 in it; guards per lane {2: [260, 584, 242], 3: [819], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} (only one guard: {3: 819, 7: 819, 11: 242})
+GATE N0.4b-FIVE PASS: FIVE: R = lcm(A/d_A) = 9636 by math.lcm, 9636 by prime exponents, least t with M*t returning every reading to 0 = 9636; L = M*R = 289369080; lcm(M, A_i) = 289369080
+GATE N0.4c-FIVE PASS: FIVE: two different R: source R = 9636; Config.R = 8689753462764 = 9636 * 30031 * 30029 (30031 = 59 x 509, 30029 prime)
+   FIVE without 242: contract: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+   FIVE without 819: contract: gate 3 coverage: sisters guard [2, 5, 11, 13], missing [3, 7]
+   SIX without 242: contract: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+   SIX without 819: contract: gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [7]
+   FIVE swap 260 -> 263: coverage kept (oracle missing [])
+   FIVE swap 365 -> 367: coverage kept (oracle missing [])
+   FIVE swap 584 -> 587: coverage kept (oracle missing [])
+   FIVE swap 819 -> 821: gate 3 coverage: sisters guard [2, 5, 11, 13], missing [3, 7] (oracle missing [3, 7])
+   FIVE swap 242 -> 251: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] (oracle missing [11])
+   SIX swap 260 -> 263: coverage kept (oracle missing [])
+   SIX swap 365 -> 367: coverage kept (oracle missing [])
+   SIX swap 584 -> 587: coverage kept (oracle missing [])
+   SIX swap 819 -> 821: gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [7] (oracle missing [7])
+   SIX swap 242 -> 251: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] (oracle missing [11])
+   SIX swap 1332 -> 1333: coverage kept (oracle missing [])
+GATE N0.4d PASS: coverage mutants as predicted for 15 of 15 named cases; 64 subsets of SIX: contract equals oracle for 64 of 64; 12 of 64 pass (subsets with 242, 819 and one of 260, 365: 12); 'lane not hooked' occurs 0 times
+GATE N0.4e-FIVE_minus_242 PASS: FIVE minus 242: unguarded lanes [11] (8120 faults): refused at (T05) 0, refused end-to-end at (T03f) 8120; guarded-lane faults refused at (T05) 20300 of 20300
+GATE N0.4f-FIVE_minus_242 PASS: FIVE minus 242 with the defect guard also off: unguarded-lane faults ADMITTED 8120 of 8120; guarded-lane faults refused at (T05) 20300 of 20300
+GATE N0.4e-FIVE_minus_819 PASS: FIVE minus 819: unguarded lanes [3, 7] (6496 faults): refused at (T05) 0, refused end-to-end at (T03f) 6496; guarded-lane faults refused at (T05) 21924 of 21924
+GATE N0.4f-FIVE_minus_819 PASS: FIVE minus 819 with the defect guard also off: unguarded-lane faults ADMITTED 6496 of 6496; guarded-lane faults refused at (T05) 21924 of 21924
+GATE N0.4e-SIX_minus_819 PASS: SIX minus 819: unguarded lanes [7] (4872 faults): refused at (T05) 0, refused end-to-end at (T03f) 4872; guarded-lane faults refused at (T05) 23548 of 23548
+GATE N0.4f-SIX_minus_819 PASS: SIX minus 819 with the defect guard also off: unguarded-lane faults ADMITTED 4872 of 4872; guarded-lane faults refused at (T05) 23548 of 23548
+GATE N0.4f-complete-SIX PASS: SIX complete schedule, defect guard off: the lock gate alone refuses 28420 of 28420 faults at (T05)
+GATE N0.4f-complete-FIVE PASS: FIVE complete schedule, defect guard off: the lock gate alone refuses 28420 of 28420 faults at (T05)
+   pairwise gcd table of SIX: {'260,365': 5, '260,584': 4, '260,819': 13, '260,242': 2, '260,1332': 4, '365,584': 73, '365,819': 1, '365,242': 1, '365,1332': 1, '584,819': 1, '584,242': 2, '584,1332': 4, '819,242': 1, '819,1332': 9, '242,1332': 2}
+   Lambda per sister (SIX): {260: 260, 365: 365, 584: 292, 819: 819, 242: 22, 1332: 36} ; (FIVE): {260: 260, 365: 365, 584: 292, 819: 273, 242: 22}
+RECORD N0.4 leave-one-out (R, L) for SIX: {260: (356532, 10706655960), 365: (356532, 10706655960), 584: (178266, 5353327980), 819: (356532, 10706655960), 242: (32412, 973332360), 1332: (9636, 289369080)}
+RECORD N0.4 leave-one-out (R, L) for FIVE: {260: (9636, 289369080), 365: (9636, 289369080), 584: (4818, 144684540), 819: (3212, 96456360), 242: (876, 26306280)}
+   [N0.4 finished in 1119 ms]
+--- N0.5 zero violations on clean states and under the Update Law (CRAM run) ---
+GATE N0.5a-SIX PASS: SIX: State.ingest raised for 0 of 812 clean addresses; boundary_X() != x or K_signed() != 0 for 0
+GATE N0.5c-SIX PASS: SIX: step_add admitted 7308 of 7308 address steps (v in [1, -1, 2, 30030, 30031, -30030, 450915465, 901830930, 1000000000000]), boundary_X() == x + v for 7308 of 7308
+GATE N0.5b-SIX PASS: SIX: signed list 206 states, ingest violations 0, boundary_X mismatches 0; edge window 63 states, ingest violations 0, mismatches 0
+GATE N0.5d-SIX PASS: SIX: edge steps v in (1, -1, 30030, -30030): 252 of 252 admitted with boundary_X() == x + v
+GATE N0.5e-SIX PASS: SIX: plain/lifted boundary [(450900449, False), (450900450, True), (-450870420, False), (-450870421, True)]
+GATE N0.5f-SIX PASS: SIX: four chains of 500 steps (v = 1, -7, 30030, 450915465): 2000 of 2000 steps admitted, oracle mismatches/refusals 0
+GATE N0.5g-SIX PASS: SIX: canary, sister 260 wrong by +1 at x = 0 (mod 1001): refused at (T05) for 30 of 30
+GATE N0.5a-FIVE PASS: FIVE: State.ingest raised for 0 of 812 clean addresses; boundary_X() != x or K_signed() != 0 for 0
+GATE N0.5c-FIVE PASS: FIVE: step_add admitted 2436 of 2436 address steps (v in [1, 30030, 901830930]), boundary_X() == x + v for 2436 of 2436
+GATE N0.5b-FIVE PASS: FIVE: signed list 206 states, ingest violations 0, boundary_X mismatches 0; edge window 63 states, ingest violations 0, mismatches 0
+GATE N0.5d-FIVE PASS: FIVE: edge steps v in (1, -1, 30030, -30030): 252 of 252 admitted with boundary_X() == x + v
+GATE N0.5e-FIVE PASS: FIVE: plain/lifted boundary [(450900449, False), (450900450, True), (-450870420, False), (-450870421, True)]
+GATE N0.5f-FIVE PASS: FIVE: four chains of 500 steps (v = 1, -7, 30030, 450915465): 2000 of 2000 steps admitted, oracle mismatches/refusals 0
+GATE N0.5g-FIVE PASS: FIVE: canary, sister 260 wrong by +1 at x = 0 (mod 1001): refused at (T05) for 30 of 30
+RECORD N0.5 address steps in all: 9744 (SIX 7308 + FIVE 2436)
+   [N0.5 finished in 188 ms]
+--- N0.6 the doc's literal control forms, tray by tray (CRAM run; f is an offline exact-integer toy count) ---
+GATE N0.6a-SIX-plain PASS: SIX plain (100 states): sister +delta sweep T05 354900, T03f 4700, admitted 0 (total 359600); rule mismatches 0; prediction T05 354900, T03f 4700
+GATE N0.6a-SIX-lifted PASS: SIX lifted (12 states): sister +delta sweep T05 42588, T03f 564, admitted 0 (total 43152); rule mismatches 0; prediction T05 42588, T03f 564
+GATE N0.6b-SIX PASS: SIX (20 states): T08b sweep T05 70980, T03f 940, admitted 120 (total 72040); rule mismatches 0; prediction (70980, 940, 120)
+GATE N0.6c-SIX PASS: SIX: foreign splices refused at (O8) 2480 of 2480; forged binding: refused at (T03f) 1860 (value differs), admitted 620 (value equals the genuine reading); stale event refused at (O8) 620 of 620; event-advanced stale sister refused at (O8) 1860 of 1860; literal case (event 0, foreign 30030): adj (O8), low (O8), both (O8), relabelled adj (T03f), relabelled low (T03f)
+GATE N0.6d-SIX PASS: SIX: +-1 mutants over 2062 states: sister T05 24744, 30031 reading T03f 4124, 30029 reading T03f 4124, lane readings T05 24744, shell T05 4124, admitted 0; independent defect function: validated (clean no fire 2062 of 2062, +1 on 30031 and 30029 fires 2062 and 2062 of 2062), fires on sister 24744, 30031 4124, 30029 4124, shell 4124; on lane readings 0 of 24744 (recorded)
+GATE N0.6e-SIX PASS: SIX: lane-versus-shell guard off on a private copy: prime-lane +-1 mutants ADMITTED 24744 of 24744 (genuine contract refuses 24744 of 24744 at (T05)); run_controls on the copy: controls all pass
+GATE N0.6a-FIVE-plain PASS: FIVE plain (100 states): sister +delta sweep T05 225200, T03f 1300, admitted 0 (total 226500); rule mismatches 0; prediction T05 225200, T03f 1300
+GATE N0.6a-FIVE-lifted PASS: FIVE lifted (12 states): sister +delta sweep T05 27024, T03f 156, admitted 0 (total 27180); rule mismatches 0; prediction T05 27024, T03f 156
+GATE N0.6b-FIVE PASS: FIVE (20 states): T08b sweep T05 45040, T03f 260, admitted 100 (total 45400); rule mismatches 0; prediction (45040, 260, 100)
+GATE N0.6c-FIVE PASS: FIVE: foreign splices refused at (O8) 2480 of 2480; forged binding: refused at (T03f) 1860 (value differs), admitted 620 (value equals the genuine reading); stale event refused at (O8) 620 of 620; event-advanced stale sister refused at (O8) 1550 of 1550; literal case (event 0, foreign 30030): adj (O8), low (O8), both (O8), relabelled adj (T03f), relabelled low (T03f)
+GATE N0.6d-FIVE PASS: FIVE: +-1 mutants over 2062 states: sister T05 20620, 30031 reading T03f 4124, 30029 reading T03f 4124, lane readings T05 24744, shell T05 4124, admitted 0; independent defect function: validated (clean no fire 2062 of 2062, +1 on 30031 and 30029 fires 2062 and 2062 of 2062), fires on sister 20620, 30031 4124, 30029 4124, shell 4124; on lane readings 0 of 24744 (recorded)
+GATE N0.6e-FIVE PASS: FIVE: lane-versus-shell guard off on a private copy: prime-lane +-1 mutants ADMITTED 24744 of 24744 (genuine contract refuses 24744 of 24744 at (T05)); run_controls on the copy: controls all pass
+GATE N0.6f PASS: toy ring (M = 30, A = 31, a in (4, 6, 10, 12), offline exact-integer): authentic readings with D_a != 0: 0; pairs (g, s) realized 930; wrong r_a refused 26040 of 26040 (= 930 * 28); +-1 subset refused 7440 of 7440
+   [N0.6 finished in 6349 ms]
+--- N0.7 lane -> controls it activates (CRAM run) ---
+   SIX lane  2: faults     812 | (T05)     812 | defect witness fires     812 | T08b stale-sister lock mismatch at lane p: sisters [242, 260, 584, 1332] at 812 of 812 addresses | (O8) 0
+   SIX lane  3: faults    1624 | (T05)    1624 | defect witness fires    1624 | T08b stale-sister lock mismatch at lane p: sisters [819, 1332] at 812 of 812 addresses | (O8) 0
+   SIX lane  5: faults    3248 | (T05)    3248 | defect witness fires    3248 | T08b stale-sister lock mismatch at lane p: sisters [260, 365] at 812 of 812 addresses | (O8) 0
+   SIX lane  7: faults    4872 | (T05)    4872 | defect witness fires    4872 | T08b stale-sister lock mismatch at lane p: sisters [819] at 812 of 812 addresses | (O8) 0
+   SIX lane 11: faults    8120 | (T05)    8120 | defect witness fires    8120 | T08b stale-sister lock mismatch at lane p: sisters [242] at 812 of 812 addresses | (O8) 0
+   SIX lane 13: faults    9744 | (T05)    9744 | defect witness fires    9744 | T08b stale-sister lock mismatch at lane p: sisters [260, 819] at 812 of 812 addresses | (O8) 0
+GATE N0.7a-SIX PASS: SIX: for every lane (T05) refuses 28420 of 28420 lane faults, the defect witness fires for 28420 of 28420, the stale-sister lock mismatch set equals the signature at 4872 of 4872 addresses per lane, (O8) fires for 0 lane faults
+GATE N0.7b-SIX PASS: SIX: Lane 1 tag-only mutants 9300: refused at (O8) 9300; independent lock evaluation fires 0, defect evaluation fires 0; admitted on a copy with the binding guard off 9300
+   FIVE lane  2: faults     812 | (T05)     812 | defect witness fires     812 | T08b stale-sister lock mismatch at lane p: sisters [242, 260, 584] at 812 of 812 addresses | (O8) 0
+   FIVE lane  3: faults    1624 | (T05)    1624 | defect witness fires    1624 | T08b stale-sister lock mismatch at lane p: sisters [819] at 812 of 812 addresses | (O8) 0
+   FIVE lane  5: faults    3248 | (T05)    3248 | defect witness fires    3248 | T08b stale-sister lock mismatch at lane p: sisters [260, 365] at 812 of 812 addresses | (O8) 0
+   FIVE lane  7: faults    4872 | (T05)    4872 | defect witness fires    4872 | T08b stale-sister lock mismatch at lane p: sisters [819] at 812 of 812 addresses | (O8) 0
+   FIVE lane 11: faults    8120 | (T05)    8120 | defect witness fires    8120 | T08b stale-sister lock mismatch at lane p: sisters [242] at 812 of 812 addresses | (O8) 0
+   FIVE lane 13: faults    9744 | (T05)    9744 | defect witness fires    9744 | T08b stale-sister lock mismatch at lane p: sisters [260, 819] at 812 of 812 addresses | (O8) 0
+GATE N0.7a-FIVE PASS: FIVE: for every lane (T05) refuses 28420 of 28420 lane faults, the defect witness fires for 28420 of 28420, the stale-sister lock mismatch set equals the signature at 4872 of 4872 addresses per lane, (O8) fires for 0 lane faults
+GATE N0.7b-FIVE PASS: FIVE: Lane 1 tag-only mutants 8680: refused at (O8) 8680; independent lock evaluation fires 0, defect evaluation fires 0; admitted on a copy with the binding guard off 8680
+GATE N0.7c PASS: Config refuses a declared modulus 1 (as a sister, as an extension lane): ['gate 1: modulus 1 is not an integer >= 2', 'gate 1: modulus 1 is not an integer >= 2']
+   [N0.7 finished in 368 ms]
+=== SUMMARY (WINDOW MODE: REDUCED) ===
+NODE N0.1 PASS (4 gates: 4 pass, failing: [])
+NODE N0.2 PASS (12 gates: 12 pass, failing: [])
+NODE N0.3 PASS (16 gates: 16 pass, failing: [])
+NODE N0.4 PASS (15 gates: 15 pass, failing: [])
+NODE N0.5 PASS (14 gates: 14 pass, failing: [])
+NODE N0.6 PASS (13 gates: 13 pass, failing: [])
+NODE N0.7 PASS (5 gates: 5 pass, failing: [])
+TOTAL gates 79, failing 0, elapsed 12028 ms

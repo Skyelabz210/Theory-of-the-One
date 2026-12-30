@@ -1,0 +1,24 @@
+ran N1 rc 0 ms 45572
+===================================================================
+  states compared: 389460, mismatches: 0, first mismatch: None
+NODE N1.0: PASS | variant equals module outcome on 389460 of 389460 compared states; E_p idempotents exact | t=45331 ms
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+N1.0   PASS     variant equals module outcome on 389460 of 389460 compared states; E_p idempotents exact
+N1.1   PASS     distinct tuples on S6 minus p: 2:15015, 3:10010, 5:6006, 7:4290, 11:2730, 13:2310; fibre size p; X=0 meets X=30030/p; baseline 30030; checks 180180 (+30030 Lane-1 = 210210)
+N1.2a  PASS     gcd sets equal the source's six sets: 2:[242, 260, 584, 1332]; 3:[819, 1332]; 5:[260, 365]; 7:[819]; 11:[242]; 13:[260, 819]; wrong tables unequal 3 of 3
+N1.2b  PASS     full-period sweep: 18108090 X, 633783150 lock evaluations per variant, 0 partial cells (0), detected iff p | gcd(M,a), lane-ignored lock detections 0, oracle equal
+N1.2c  PASS     lane present: module refuses every F1 fault at the sister-lock gate: W0 1051050 of 1051050, W1 42000 of 42000; named sister = first failing; failing set = doc set in all; genuine admitted 30030 of 30030 and 1200 of 1200
+N1.2d  PASS     lane removed from the admission: V1 (lock ignores lane p, defect off) admits W0 1051050 of 1051050 and W1 42000 of 42000 F1 faults while V0 refuses them all; V3 (lane register gate ignores p) admits 42000 of 42000 F2 faults while 
+N1.3   PASS     lost root orders: drop2 [6, 10, 14, 22, 26], drop3 [6], drop5 [10], drop7 [14], drop11 [22], drop13 [26]; decoder errors 0; stuck-at-0 wrong reads 30030*(q-1)/q on every lost cell; 64-divisor rule 0 mismatches of 384 cells
+N1.4   PASS     x->(x mod 2730, x mod 11) bijection onto 30030 cells; sheet index module vs formulas 0 mismatches on 90090 x; lane 11 dropped leaves 2730 tuples, 2730 of 2730 fibres hold all 11 sheets; coverage gate without 242 names 11
+N1.5a  PASS     value-identical splices: contract refuses at O8 S-A 10500 of 10500, S-C 1500 of 1500, S-D 2100 of 2100, S-E 10500 of 10500; binding removed (B3) admits all of them
+N1.5b  PASS     half bindings: source-only (B1) refuses S-A, S-C, S-E and admits S-D (2100 of 2100); event-only (B2) refuses S-D, S-E and admits S-A, S-C (10500 of 10500)
+N1.5c  PASS     foreign-value splice (30,030 into a 0 event and kin): contract refuses 10500 of 10500 at O8; binding removed still refuses 10500 of 10500 (T03f 7500, T05 pairwise 3000), admitted 0
+N1.6   PASS     with 1332 the six signatures are distinct (0 coinciding pairs of 15); without 1332 only lanes (3, 7) coincide, signature {819}, 240240 instances observe exactly {819}; all lanes detectable; omit-one table printed
+N1.7   BLOCKED  four lane-role claims not testable here; repository search for DKAM printed above
+nodes: 13, PASS 12, FAIL 0, BLOCKED 1 | total time 45331 ms
+
+runner rc=0

@@ -1,0 +1,32 @@
+ran N2 rc 0 ms 123738
+recomputed (5760, 45, 128, 1)
+  MUTANT N2.6e tray 121    (units, right on): file (110, 10), recomputed (110, 10); (units, images, largest fiber, right on): file (110, 110, 1, 10), recomputed (110, 110, 1, 10)
+  MUTANT N2.6e tray 30031  (units, right on): file (29464, 4), recomputed (29464, 4); (units, images, largest fiber, right on): file (29464, 29464, 1, 4), recomputed (29464, 29464, 1, 4)
+  MUTANT N2.6e tray 60061  (units, right on): file (56512, 16), recomputed (56512, 16); (units, images, largest fiber, right on): file None, recomputed (56512, 56512, 1, 16)  [images and fiber of 60061 are not stated in the files: recorded]
+  MUTANT N2.6e recorded, not gated: tray 37 file row (36, 36), recomputed (36, 36)
+  MUTANT N2.6e recorded, not gated: tray 1333 file row (1260, 36), recomputed (1260, 36)
+  MUTANT N2.6e run_output.txt block S1: 11 lanes parsed ([4, 8, 9, 11, 13, 25, 27, 49, 121, 169, 1331]), each 'right on p-1 of p^(k-1)(p-1)' equal to the recomputation: True
+  N2.6f ledger row U04-prime-family:0122: ord_11(2), ord_11(4), ord_121(4), ord_121(81) = (10, 5, 55, 5) (stated 10, 5, 55, 5)
+  N2.6 altered-number control: 61/61 comparisons repeated with the stated number raised by 1 are all flagged unequal
+  GATE N2.6a PASS: 12 census Fermat rows (units, mismatches, collisions) equal the file, the register text and the recomputation (MUTANT)
+  GATE N2.6b PASS: Z/121 has 10 nonzero nilpotents 11..110; none on the primes
+  GATE N2.6c PASS: H1 110 collisions; H2 injective with inverse 61x; H4 726 pairs, 11 outputs, 715 collisions; reduced periods 2 and 11
+  GATE N2.6d PASS: repo blocks Z1 (16 rows), Z2 (5 rows), C1 (8 rows) equal the census and the depth recomputed here
+  GATE N2.6e PASS: CODE_TRACE and item1_checks numbers on trays 484, 65536, 36, 30030, 121, 30031, 60061 and run_output S1 equal the recomputation (MUTANT)
+  GATE N2.6f PASS: ord_11(2) = 10, ord_11(4) = 5, ord_121(4) = 55, ord_121(81) = 5
+  GATE N2.6g PASS: altered-number controls all flagged
+  [N2.6 elapsed 240 ms]
+
+====================================================================================================
+NODE TABLE (PASS = every gate of the node observed exactly; for N2.1 and N2.2 the predicted failure of the prime-power compute lane)
+====================================================================================================
+  N2.1 PASS 6/6 gates  (offline exact-integer batch, 10 ms)
+  N2.2 PASS 8/8 gates  (offline exact-integer batch, 2 ms)
+  N2.3 PASS 7/7 gates  (offline exact-integer batch, 5121 ms)
+  N2.4 PASS 9/9 gates  (CRAM run, 113851 ms)
+  N2.5 PASS 5/5 gates  (offline exact-integer batch, 3845 ms)
+  N2.6 PASS 7/7 gates  (offline exact-integer batch, 240 ms)
+  preflights passed: {'C_main = (260,365,584,819,242,121)': True, 'C_121first = (121,260,365,584,819,242)': True, 'C_242first = (242,260,365,584,819,121)': True, 'C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister': True}
+  total run time 123700 ms
+  OVERALL: every gate passed
+

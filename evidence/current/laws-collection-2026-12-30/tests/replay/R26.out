@@ -1,0 +1,11 @@
+PASS: python3 check_proofs.py --lean lean
+PASS: python3 -I ../../tools/check_crank_parity.py
+PASS: lake build
+PASS: lake env lean ClosureSmoke.lean
+PASS: lake env lean MockThetaSmoke.lean
+PASS: lake env lean FifthZeroSmoke.lean
+PASS: lake env lean FifthOneSmoke.lean
+PASS: lake env lean SeventhSmoke.lean
+PASS: lake env lean MockThetaShadowSmoke.lean
+PASS: lake env lean QuantumRadialSmoke.lean
+PASS: lake env lean CrankShadowSmoke.lean

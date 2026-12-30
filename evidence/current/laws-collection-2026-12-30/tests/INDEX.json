@@ -1,0 +1,695 @@
+{
+ "tests": {
+  "L1": {
+   "title": "The repository's own Lean proof checker on formal/universal, Lean 4.27.0-rc1 (pinned)",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "6c3186006a50741d9c0f4637ed6b78062e410ef1795376b0b2294bf8ea73f71b",
+   "criteria": [
+    {
+     "id": "L1.1",
+     "claim": "check_proofs.py exits with status 0",
+     "status": "PASS",
+     "window": "formal/universal, fresh temporary build, bundled Std (no Mathlib), Lean 4.27.0-rc1 commit 2fcce7258eeb6e324366bc25f9058293b04b7547",
+     "observed": "exit status 0; elapsed ms 60817",
+     "note": null
+    },
+    {
+     "id": "L1.2",
+     "claim": "No printed line contains sorry, error or an axiom outside {propext, Classical.choice, Quot.sound}",
+     "status": "PASS",
+     "window": "all printed lines of the checker",
+     "observed": "suspicious lines: 0",
+     "note": null
+    },
+    {
+     "id": "L1.3",
+     "claim": "The number of modules reported equals the number of modules in the script's MODULES list (42)",
+     "status": "PASS",
+     "window": "module_theorem_counts of the receipt",
+     "observed": "42 modules, 581 theorem declarations audited",
+     "note": "UniversalKElimination is an import-only umbrella module with no declaration of its own (count 0), listed among the 42."
+    }
+   ],
+   "connections": 0,
+   "dag": 2,
+   "frictions": [
+    "The audited count 581 is a subset of the 664 theorem+lemma declarations found by mechanical extraction (83 helper lemmas are not queried by check_proofs.py); L1-D2 turns this into a test."
+   ]
+  },
+  "R27": {
+   "title": "Regenerate the 1.4M-term series for both register primes and replay the closure laws (n11)",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "a6645d01c8bd730490e296b54858626fa0308570ff70240e63dff278b37b2bcc",
+   "criteria": [
+    {
+     "id": "R27.1",
+     "claim": "Both generated files exist with size 23 * 1,400,001 * 4 bytes",
+     "status": "PASS",
+     "window": "primes 2147145001 and 2147024881, N = 1,400,000 (gen_q_series.c, gcc -O3 -march=native)",
+     "observed": "size 128800092 expected 128800092 for both primes",
+     "note": null
+    },
+    {
+     "id": "R27.2",
+     "claim": "sha256 of both generated files are listed in shared-series-arrays-sha256.txt",
+     "status": "PASS",
+     "window": "the two generated files",
+     "observed": "2147145001: f398bb1d7341b37b9bd50c3e694c3bec4791c9964efe9bcc5de0f660546b15a5; 2147024881: a43080278cc1c9e4e0a94fc987a7189c4f1f1765f7459e9ebe3881311ba1dd75; both listed",
+     "note": null
+    },
+    {
+     "id": "R27.3",
+     "claim": "Every regenerated row equals the stored array term by term",
+     "status": "PASS",
+     "window": "rows f0, f1, psi0, psi1, F0, F1, chi0, chi1, G0, G1, G2 for both primes, 1,400,001 terms each",
+     "observed": "22 of 22 rows equal (11 rows x 2 primes) against data1400k/<row>.P1.u32 and .P2.u32",
+     "note": "The row (q;q) has no stored array and was not compared (printed 'no stored array of that name (not compared)')."
+    },
+    {
+     "id": "R27.4",
+     "claim": "n11_laws_on_the_long_window.py exits 0 and its printed output equals logs/laws_long_window_log.txt line for line, except time lines",
+     "status": "PASS",
+     "window": "full 1.4M window, 67 output lines",
+     "observed": "n11 rc 0 lines out 67 recorded 67 non-time line differences 0; recorded log sha256 10577a5de812bf536bcb6f1786e3064b53dffef074f96650b2ed558fcddbefc8",
+     "note": null
+    }
+   ],
+   "connections": 0,
+   "dag": 1,
+   "frictions": [
+    "The 12th row (q;q) has no stored array in data1400k, so R27.3 covers 11 of 12 rows (22 of 24 row-prime pairs); the first row is covered indirectly by the n11 replay (R27.4)."
+   ]
+  },
+  "R28": {
+   "title": "Replay of the 28 Dec 2026 emission-census package against the repository's AGENTS.md",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "cd5b49bff3151efe5f4d6b75f822e4666300a90edbb4c26c82d09ca048a9c22c",
+   "criteria": [
+    {
+     "id": "R28.1",
+     "claim": "check_mandatory_controls.py on HEAD AGENTS.md prints the recorded RED result (line 1 FAIL, line 2 PASS with controls_passed absent)",
+     "status": "PASS",
+     "window": "AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea (commit 4f1ea61)",
+     "observed": "1 FAIL: real data entered a fresh configuration with every gate disabled; no control ran / 2 PASS ... controls_passed=attribute absent; equals recorded RED after normalizing times",
+     "note": null
+    },
+    {
+     "id": "R28.2",
+     "claim": "mandatory_controls.patch applies cleanly to HEAD AGENTS.md and the patched copy prints the recorded GREEN result",
+     "status": "PASS",
+     "window": "patch made from main 67f008f; applied to 4f1ea61; patched sha256 c64a94c6e6308048cf54e1d405c65678c2b0ea34016914398aaaffe1f90e253b",
+     "observed": "patch --dry-run rc 0; 1 PASS: refused before any data: control T05 failed: mismatched sister admitted; 2 PASS ... controls_passed=True; HEAD output differs from GREEN output (mutant check)",
+     "note": "The repository file was not changed; the patch was applied to a copy."
+    },
+    {
+     "id": "R28.3",
+     "claim": "tools/check_instance_contract.py prints the same PASS lines on HEAD and on the patched copy",
+     "status": "PASS",
+     "window": "6 configurations, 2062 off-by-one cases on sister 23, 361709 signed sources",
+     "observed": "HEAD and patched trees both rc 0 with PASS 1, 2, 3, 3b, 4, 5 lines equal after normalization (PASS 1 all four controls run on 6 of 6 configurations)",
+     "note": null
+    },
+    {
+     "id": "R28.4",
+     "claim": "compendium_checks.py output equals compendium_checks_output.txt byte for byte",
+     "status": "PASS",
+     "window": "13 lines",
+     "observed": "13 lines, byte for byte equal",
+     "note": null
+    },
+    {
+     "id": "R28.5",
+     "claim": "ieee754_baseline.py (BASELINE ONLY) output equals ieee754_output.txt",
+     "status": "BLOCKED(the script imports a2_arrow_suite from NINE65_v7/scripts, a repository outside this session's scope)",
+     "window": "not run past its import",
+     "observed": "ModuleNotFoundError: No module named 'a2_arrow_suite' (line 21 of ieee754_baseline.py); 5 lines out against 29 recorded",
+     "note": "My preregistration predicted this script was self-contained. That prediction was wrong; it is recorded as such and is not a failure of the package."
+    },
+    {
+     "id": "R28.6",
+     "claim": "census.py needs NINE65_SCRIPTS (the NINE65_v7 repository) and is BLOCKED without it",
+     "status": "BLOCKED(NINE65_v7 scripts not available)",
+     "window": "not run past its import",
+     "observed": "ModuleNotFoundError: No module named 'a2_arrow_suite' (line 18 of census.py); prediction held",
+     "note": null
+    }
+   ],
+   "connections": 0,
+   "dag": 2,
+   "frictions": [
+    "AGENTS.md at the base commit lacks the 28 Dec patch (no cfg.controls_passed; the first ingest does not run the four controls), which the package's own checker reports as the recorded RED result.",
+    "The patch header names main 67f008f; it still applies cleanly to 4f1ea61."
+   ]
+  }
+ },
+ "replay": [
+  {
+   "id": "R02",
+   "script": "tools/check_winding_engine.py",
+   "args": [],
+   "rc": 0,
+   "ms": 78,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "256 six-lane updates; 512 on-demand target readings agree with a separate integer oracle.",
+    "A coprime sister for the wrong source can survive the gcd check and change the output.",
+    "77/143 pullback: 1001 compatible pairs; shared increment preserves every pair.",
+    "One-lane increment and incompatible 6/10 assignments rejected.",
+    "1080 signed star-frame queries: local and pooled admit (++-); primary also admits (+++).",
+    "18 N=32 pointwise transitions: ABC 4->5 and 8->9 match roots 12 and 131 mod 143."
+   ]
+  },
+  {
+   "id": "R04",
+   "script": "tools/check_generalized_k_target_transport.py",
+   "args": [],
+   "rc": 0,
+   "ms": 28,
+   "status": "PASS",
+   "pass_lines": 1,
+   "first_fail_line": null,
+   "tail": [
+    "PASS generalized K/target transport: 6604 target-specific checks; 508 target moduli; 1859 existing-anchor projections; 8463 total projections; 143 individually readable; 365 need another same-source observation."
+   ]
+  },
+  {
+   "id": "R05",
+   "script": "tools/check_continuum_lift_fpd.py",
+   "args": [],
+   "rc": 0,
+   "ms": 1865,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "      1109416,",
+    "      -944768",
+    "    ],",
+    "    \"22_squares_k1_mod_21\": 7",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "id": "R06",
+   "script": "tools/check_continuum_3sat_observability.py",
+   "args": [],
+   "rc": 0,
+   "ms": 23,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "  \"boundary_check\": {",
+    "    \"lane\": 13,",
+    "    \"additional_fiber_splits\": 0",
+    "  },",
+    "  \"scope\": \"Exact solution-fiber observability on a finite fixture. This probe enumerates 2^10 assignments; it is not a general SAT complexity or runtime-speedup result.\"",
+    "}"
+   ]
+  },
+  {
+   "id": "R07",
+   "script": "tools/check_crank_composition.py",
+   "args": [],
+   "rc": 0,
+   "ms": 136,
+   "status": "PASS",
+   "pass_lines": 1,
+   "first_fail_line": null,
+   "tail": [
+    "PASS 3360 finite-ring evaluations, including 2112 nonzero q and 13 trivial-ring cases",
+    "CONTROLS wrong d=1 sign at (D,L,q)=(2,8,2) gives 7 in place of 3; dropping nilpotence fails at (1,5,2)"
+   ]
+  },
+  {
+   "id": "R08",
+   "script": "tools/check_crank_parity.py",
+   "args": [],
+   "rc": 0,
+   "ms": 303,
+   "status": "PASS",
+   "pass_lines": 9,
+   "first_fail_line": null,
+   "tail": [
+    "PASS insufficient product cutoff: degree 1, cutoff 0 gives 0, stabilized value -3",
+    "PASS 21 nilpotent tests in Z/(b^m), b in {4,9,11}, 1 <= m <= 7",
+    "PASS Euler-square weighted crank vs signed square modes: degrees 0..100",
+    "PASS divisor recurrence at every positive degree through 4096; 105 nonzero shadow coefficients including the constant",
+    "PASS even-divisor omission first fails at n=2 (10 vs 14); singleton omission at n=1 (-3 vs -5)",
+    "corrected coefficients 0..10: [1, -3, 2, -1, 5, -5, 3, -5, 6, -10, 10]"
+   ]
+  },
+  {
+   "id": "R09",
+   "script": "tools/check_crank_quintuple.py",
+   "args": [],
+   "rc": 0,
+   "ms": 787,
+   "status": "PASS",
+   "pass_lines": 4,
+   "first_fail_line": null,
+   "tail": [
+    "PASS 3 independent Laurent products and sums, degrees 0..320",
+    "PASS JK charge-by-charge, residual E(q\u00b2), constant jet and linear jet",
+    "PASS 11732 literal ordinary partitions at n=0..26; singleton -1 -> -3",
+    "PASS E(q)\u00b2 corrected ordinary vs literal signed square at all 321 degrees",
+    "CONTROLS d=1,c=2 omitted partner leaves +1; omitting E(q\u00b2) first fails at d=2 (-6 vs -7); dropping sign gives +5 vs -5 at d=1"
+   ]
+  },
+  {
+   "id": "R03",
+   "script": "tools/check_sister_schedule.py",
+   "args": [],
+   "rc": 0,
+   "ms": 4130,
+   "status": "PASS",
+   "pass_lines": 1,
+   "first_fail_line": null,
+   "tail": [
+    "Lane phases with weights (1, 2, 1, 6, 6, 3): 30030 addresses, each sum equals x/30030 modulo 1, all distinct, spacing exactly 1/30030.",
+    "Nine signed sources: winding is the integer part, shell the fractional part; the phase keeps the shell.",
+    "Readback: 140 readings inside half a grid step return the signed source. At the midpoint two sources are equally near.",
+    "Stage roots: 17 covered even orders have an exact primitive root among the powers of the stage root.",
+    "Order 34 is among them at refined stage 2 and at no power of the primary.",
+    "PASS sister-schedule controls"
+   ]
+  },
+  {
+   "id": "R10",
+   "script": "tools/check_analytic_shadow.py",
+   "args": [
+    "--receipt",
+    "/tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R10.json"
+   ],
+   "rc": 0,
+   "ms": 1372,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "        \"same_class_negative_control_separation\": \"3.41854399661293372\",",
+    "        \"status\": \"PASS\"",
+    "      }",
+    "    ]",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "id": "R12",
+   "script": "tools/check_phi_radial_rate.py",
+   "args": [],
+   "rc": 1,
+   "ms": 50,
+   "status": "FAIL",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "Traceback (most recent call last):",
+    "  File \"/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/check_phi_radial_rate.py\", line 60, in <module>",
+    "    from flint import acb, arb, ctx",
+    "ModuleNotFoundError: No module named 'flint'"
+   ]
+  },
+  {
+   "id": "R01",
+   "script": "tools/check_instance_contract.py",
+   "args": [],
+   "rc": 0,
+   "ms": 8796,
+   "status": "PASS",
+   "pass_lines": 6,
+   "first_fail_line": null,
+   "tail": [
+    "PASS 1  all four controls run on 6 of 6 configurations, with and without a coprime sister",
+    "PASS 2  off-by-one on sister 23 refused 2062 of 2062",
+    "PASS 3  off-by-one on lane 17 refused 2062 of 2062, on lane 19 2062 of 2062",
+    "PASS 3b wrong star readings refused 744 of 744, on every configuration, before and after the lift",
+    "PASS 4  signed read exact on 361709 sources from -1803661860 to 1803661860, 84 at the lift edges, 174 out to 10^196, and 8 of 8 steps",
+    "PASS 5  132 targets readable and exact; the other 869 each exact through the one sister named (11960: 184)"
+   ]
+  },
+  {
+   "id": "R14",
+   "script": "tools/check_quantum_transport34.py",
+   "args": [],
+   "rc": 0,
+   "ms": 2216,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "  \"controls_absolute_residual\": {",
+    "    \"psi_minus_one\": \"78.8656430175794266462719806702951018177046\",",
+    "    \"opposite_integral_sqrt\": \"7.73119181781456350707729287344325085777536\"",
+    "  },",
+    "  \"scope\": \"Numerical agreement for one group element and one cusp pair. The Gaussian tail estimates exclude roundoff; quadrature is checked by order and precision replication.\"",
+    "}"
+   ]
+  },
+  {
+   "id": "R15",
+   "script": "tools/check_square_class_certificate.py",
+   "args": [
+    "--receipt",
+    "/tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R15.json"
+   ],
+   "rc": 0,
+   "ms": 2396,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "   1816 of 1816 moduli certified; not certified: 0",
+    "   certified at the smallest suitable prime l (count per l, first ten): {2: 610, 3: 303, 13: 66, 17: 46, 19: 39, 23: 29, 29: 24, 31: 20, 37: 17, 41: 14}",
+    "   largest N needed over this family: 11659",
+    "   squarefree M <= 3000 with every prime in {5, 7, 11} (not part of this test): [5, 7, 11, 35, 55, 77, 385]",
+    "SUMMARY: G0 to G4 PASS; 48 of 48 scan moduli certified for all n (conditional on H1); 1816 of 1816 squarefree M <= 3000 certified, 0 not",
+    "receipt written: ../../tests/replay/receipts/R15.json"
+   ]
+  },
+  {
+   "id": "R13",
+   "script": "tools/check_quantum_radial.py",
+   "args": [],
+   "rc": 0,
+   "ms": 10066,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "        \"integral_high_t_tail_bound\": \"5.560528789494633122063e-63\",",
+    "        \"eta_series_integrated_tail_bound\": \"3.561836416692763841443e-139\"",
+    "      }",
+    "    ]",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "id": "R11",
+   "script": "tools/check_compendium_claims.py",
+   "args": [
+    "--receipt",
+    "/tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R11.json"
+   ],
+   "rc": 0,
+   "ms": 14460,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "         stated  : not a polynomial over Z/pZ",
+    "         computed: {'odd_primes_below_80_checked': 21, 'interpolating_polynomial_fails_to_reproduce_carry_at': [], 'degree_is_p_minus_1_with_top_coefficient_(p+1)/2_for_all': True, 'exceptions': []}",
+    "         note    : every function on Z/pZ is a polynomial of degree at most p - 1 (Lagrange); here the degree is exactly p - 1 and the top coefficient is -(p-1)/2, so the carry bit IS a polynomial, of maximal degree.  What holds is that it is not additive or multiplicative and not of low degree.  Corrected scope, not a refusal of 6.1: the separation theorem (A13a to A13d) does not use the sentence",
+    "",
+    "SUMMARY: 66 nodes, 59 match the stated value, 7 differ (see notes)",
+    "receipt written: /tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R11.json"
+   ]
+  },
+  {
+   "id": "R16",
+   "script": "tools/check_squarefree_lifting_followup.py",
+   "args": [
+    "--receipt",
+    "/tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R16.json"
+   ],
+   "rc": 0,
+   "ms": 10674,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "  n = 0 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None",
+    "  n = 1 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None",
+    "  n = 2 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None",
+    "  n = 3 (mod 5): 21 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): None",
+    "  n = 4 (mod 5): 20 terms with 2875 n + 3474 <= 300000; first n with p(2875 n + 3474) != 0 (mod 23): 4",
+    "receipt written: /tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R16.json"
+   ]
+  },
+  {
+   "id": "R19",
+   "script": "tools/check_watson_char_two_even_reduction.py",
+   "args": [],
+   "rc": 0,
+   "ms": 495,
+   "status": "PASS",
+   "pass_lines": 1,
+   "first_fail_line": null,
+   "tail": [
+    "mutation 'drop +1' caught at 10 of 10 even k in 2..20",
+    "mutation 'shift P range' caught at 10 of 10 even k in 2..20",
+    "mutation 'E without P_k S term' caught at 19 of 19 k in 2..20",
+    "PASS: (B),(D),(E) for all k in 1..96; (A),(C) for the 48 even k among them"
+   ]
+  },
+  {
+   "id": "R20",
+   "script": "tools/check_watson_even_roots.py",
+   "args": [],
+   "rc": 0,
+   "ms": 5131,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "      \"available_resolution\": 4,",
+    "      \"phase_recovers\": true,",
+    "      \"signed_pairs\": 24",
+    "    }",
+    "  ]",
+    "}"
+   ]
+  },
+  {
+   "id": "R21",
+   "script": "tools/check_watson_exceptional_characteristics.py",
+   "args": [],
+   "rc": 1,
+   "ms": 38,
+   "status": "FAIL",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "Traceback (most recent call last):",
+    "  File \"/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/check_watson_exceptional_characteristics.py\", line 16, in <module>",
+    "    from check_watson_even_roots import (divide_x_power_plus_one, finite_values,",
+    "                                         require, scaled_boundary_row, watson_head)",
+    "ModuleNotFoundError: No module named 'check_watson_even_roots'"
+   ]
+  },
+  {
+   "id": "R22",
+   "script": "tools/check_watson_radial24.py",
+   "args": [],
+   "rc": 1,
+   "ms": 84,
+   "status": "FAIL",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "Traceback (most recent call last):",
+    "  File \"/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/check_watson_radial24.py\", line 17, in <module>",
+    "    from check_quantum_radial import crank_product, rank_series, require",
+    "ModuleNotFoundError: No module named 'check_quantum_radial'"
+   ]
+  },
+  {
+   "id": "R17",
+   "script": "tools/check_squarefree_lifting_scan.py",
+   "args": [
+    "--receipt",
+    "/tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R17.json"
+   ],
+   "rc": 0,
+   "ms": 15383,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "  recalled p(17303 n + 237) = 0 (mod 13), 17303 = 11^3*13: observed for n < 17",
+    "  recalled p(14375 n + 3474) = 0 (mod 23), 14375 = 5^4*23: observed for n < 20",
+    "== summary",
+    "G3 oracle PASS; G4 mutation PASS; G2 positive controls PASS; G1 core PASS: no survivor; G1x no survivor",
+    "SUMMARY: 12 core and 36 extension squarefree moduli scanned (N up to 1000), 0 with a survivor; 135 boundary moduli scanned, 2 with a full congruence",
+    "receipt written: /tmp/claude-0/s/331309591101/scratchpad/tests/replay/receipts/R17.json"
+   ]
+  },
+  {
+   "id": "R24",
+   "script": "tools/replay_contract_controls.py",
+   "args": [
+    "--module",
+    "AGENTS.md",
+    "--sha256",
+    "8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea"
+   ],
+   "rc": 1,
+   "ms": 53,
+   "status": "FAIL",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "    sys.exit(main())",
+    "             ~~~~^^",
+    "  File \"/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/replay_contract_controls.py\", line 106, in main",
+    "    K = importlib.util.module_from_spec(spec)",
+    "  File \"<frozen importlib._bootstrap>\", line 810, in module_from_spec",
+    "AttributeError: 'NoneType' object has no attribute 'loader'"
+   ]
+  },
+  {
+   "id": "R18",
+   "script": "tools/check_watson_char_two_5b_identity.py",
+   "args": [],
+   "rc": 0,
+   "ms": 11664,
+   "status": "PASS",
+   "pass_lines": 2,
+   "first_fail_line": null,
+   "tail": [
+    "exactness symmetry_quotients_exact: all 40 values of k",
+    "exact multiplicity of the root -1 of Delta_k = 2^(v2(k)+1): all k in 1..200",
+    "exact quotient data (A(1)=1, B(1)=0, C(1)=1, a_n recursion): even k in 2..80",
+    "integer lift: B_Z(1) = -2^k for k in 2..30; k = 1 gives -1 (outside the proof's range)",
+    "PASS: node 5b identity and node 5a symmetry lemma replayed for k in 1..200",
+    "PASS: node D8b exactness replayed (multiplicity k <= 200, quotients even k <= 80, lift k <= 30)"
+   ]
+  },
+  {
+   "id": "R25",
+   "script": "tools/run_reference_checks.py",
+   "args": [],
+   "rc": 0,
+   "ms": 532,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "    \"floating_point_literals\": 0,",
+    "    \"true_division_ast_nodes\": 0",
+    "  },",
+    "  \"script_sha256\": \"74e7f299d2a4bc10004d0f20f5c986e2ec2b5258fc4ba20be93e028d570dd270\",",
+    "  \"failures\": []",
+    "}"
+   ]
+  },
+  {
+   "id": "R23",
+   "script": "tools/check_watson_radial34.py",
+   "args": [],
+   "rc": 0,
+   "ms": 35185,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "          }",
+    "        }",
+    "      ]",
+    "    }",
+    "  ]",
+    "}"
+   ]
+  },
+  {
+   "id": "R12b",
+   "script": "tools/check_phi_radial_rate.py",
+   "rc": 0,
+   "ms": 50523,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "        \"A/E\": \"699.60\"",
+    "      }",
+    "    }",
+    "  ],",
+    "  \"all_pass\": true",
+    "}"
+   ]
+  },
+  {
+   "id": "R26",
+   "script": "tools/verify_profinite_mock_theta.py",
+   "args": [
+    "--lean",
+    "/tmp/claude-0/s/331309591101/scratchpad/lean_toolchain/lean-4.27.0-rc1-linux/bin/lean"
+   ],
+   "rc": 0,
+   "ms": 118046,
+   "status": "PASS",
+   "pass_lines": 11,
+   "first_fail_line": null,
+   "tail": [
+    "PASS: lake env lean FifthZeroSmoke.lean",
+    "PASS: lake env lean FifthOneSmoke.lean",
+    "PASS: lake env lean SeventhSmoke.lean",
+    "PASS: lake env lean MockThetaShadowSmoke.lean",
+    "PASS: lake env lean QuantumRadialSmoke.lean",
+    "PASS: lake env lean CrankShadowSmoke.lean"
+   ]
+  },
+  {
+   "id": "R21b",
+   "script": "tools/check_watson_exceptional_characteristics.py",
+   "rc": 0,
+   "ms": 25647,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "      \"k\": 4,",
+    "      \"generic_formula\": 4,",
+    "      \"observed\": 8",
+    "    }",
+    "  ]",
+    "}"
+   ]
+  },
+  {
+   "id": "R22b",
+   "script": "tools/check_watson_radial24.py",
+   "rc": 0,
+   "ms": 18408,
+   "status": "PASS",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "      \"distance_to_boundary\": \"0.00188060732290930258\",",
+    "      \"stable_tail_bound\": \"5.36668706688e-42\",",
+    "      \"stable_precision_change\": \"4.27873803782e-68\"",
+    "    }",
+    "  ]",
+    "}"
+   ]
+  },
+  {
+   "id": "R24b",
+   "script": "tools/replay_contract_controls.py",
+   "rc": 1,
+   "ms": 58,
+   "status": "FAIL",
+   "pass_lines": 0,
+   "first_fail_line": null,
+   "tail": [
+    "  File \"/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/replay_contract_controls.py\", line 144, in <module>",
+    "    sys.exit(main())",
+    "             ~~~~^^",
+    "  File \"/tmp/claude-0/s/331309591101/scratchpad/replay/repo/tools/replay_contract_controls.py\", line 109, in main",
+    "    cfg = K.Config(sisters=SISTERS, carried=CARRIED, extension=EXTENSION)",
+    "TypeError: Config.__init__() got an unexpected keyword argument 'carried'"
+   ]
+  }
+ ],
+ "totals": {
+  "PASS": 11,
+  "FAIL": 0,
+  "BLOCKED": 2,
+  "NOT_RUN": 0
+ }
+}

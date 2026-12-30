@@ -1,0 +1,110 @@
+T-CERT square-class certificate for the squarefree lifting statement (plain integer arithmetic, not a CRAM run)
+  python 3.13.18   source sha256 e30fa91ed0a3ff16b27473f697d292505d3e257bba99301a48e172ba683924b9
+  preregistered text sha256 1c4e38c5385bbb109b8f97dc47b3b25c6a0536f4bb9a1f5c298a4cbedc89d03d
+  scan source sha256 65ca690dff7db18556ad7942b821a13010caf72b8de17cdc7bc3f493a6a225a2 (verified)
+  configuration: LE = 30000, F = 3000 -> as preregistered
+  H1 (Radu 2012, Thm 5.4, as quoted in ABR23 Thm 3.1 and AB25 Thm 2.1) is a hypothesis of every certificate below; its primary text is not read
+== G0 A1 self-gate PASS; scan receipt sha256 1bd4d182264937147399b62ff32ae9a9393441d82982d4ca9e4124dd7b278780, its source_sha256 matches
+== G1 oracle: exact partition numbers to 30000 (implementation B), checked against the scan's modular table and a coin-change DP
+   coin-change DP agrees for m <= 1000: True
+   table modulo 223092870 agrees at every m <= 30000: True
+   Ramanujan's three congruences hold at every index: True
+   recalled p(100) = 190569292: equal (reported, not gated)
+   recalled p(200) = 3972999029388: equal (reported, not gated)
+   recalled p(1000) = 24061467864032622473692149727991: equal (reported, not gated)
+   G1: PASS
+== G2 orbit definition against the published examples
+   (a) m =    78 =       2*3*13: brute-force orbits equal the signature classes (3 classes): True
+   (a) m =   143 =        11*13: brute-force orbits equal the signature classes (9 classes): True
+   (a) m =   210 =      2*3*5*7: brute-force orbits equal the signature classes (9 classes): True
+   (a) m =   221 =        13*17: brute-force orbits equal the signature classes (9 classes): True
+   (a) m =   286 =      2*11*13: brute-force orbits equal the signature classes (9 classes): True
+   (a) m =   385 =       5*7*11: brute-force orbits equal the signature classes (27 classes): True
+   (a) m =  1155 =     3*5*7*11: brute-force orbits equal the signature classes (27 classes): True
+   (a) m =  4199 =     13*17*19: brute-force orbits equal the signature classes (27 classes): True
+   (b) orbit of 237 in Z/17303: 30 elements; equals Raum's 30 B: True; equals the scan's survivors: True
+       all orbits of Z/17303: 21 orbits, sizes (largest first) [3630, 3630, 3630, 3630, 605, 605, 330, 330] ...
+   (c) survivors of the scan at 14375: [3474, 6349, 9224, 12099]; orbits [[3474, 12099], [6349, 9224]]: True
+   G2: PASS
+== G3 positive controls: the uncovered classes must be found where congruences are known
+   (a) M =     5 = 5 *   1, l =  5: uncovered classes 1, classes with s_l = 0: 1, equal: True
+   (a) M =    65 = 5 *  13, l =  5: uncovered classes 3, classes with s_l = 0: 3, equal: True
+   (a) M =    85 = 5 *  17, l =  5: uncovered classes 3, classes with s_l = 0: 3, equal: True
+   (a) M =  1105 = 5 * 221, l =  5: uncovered classes 9, classes with s_l = 0: 9, equal: True
+   (a) M =  2185 = 5 * 437, l =  5: uncovered classes 9, classes with s_l = 0: 9, equal: True
+   (a) M =     7 = 7 *   1, l =  7: uncovered classes 1, classes with s_l = 0: 1, equal: True
+   (a) M =    91 = 7 *  13, l =  7: uncovered classes 3, classes with s_l = 0: 3, equal: True
+   (a) M =   119 = 7 *  17, l =  7: uncovered classes 3, classes with s_l = 0: 3, equal: True
+   (a) M =  1547 = 7 * 221, l =  7: uncovered classes 9, classes with s_l = 0: 9, equal: True
+   (a) M =  3059 = 7 * 437, l =  7: uncovered classes 9, classes with s_l = 0: 9, equal: True
+   (a) M =    11 = 11 *   1, l = 11: uncovered classes 1, classes with s_l = 0: 1, equal: True
+   (a) M =   143 = 11 *  13, l = 11: uncovered classes 3, classes with s_l = 0: 3, equal: True
+   (a) M =   187 = 11 *  17, l = 11: uncovered classes 3, classes with s_l = 0: 3, equal: True
+   (a) M =  2431 = 11 * 221, l = 11: uncovered classes 9, classes with s_l = 0: 9, equal: True
+   (a) M =  4807 = 11 * 437, l = 11: uncovered classes 9, classes with s_l = 0: 9, equal: True
+   (b) m = 17303, l = 13: 1 uncovered orbits; the orbit of 237 is uncovered: True
+   (c) m = 14375, l = 23: 2 uncovered orbits; the two orbits of the scan's survivors are uncovered: True
+   G3: PASS
+== G4 mutation sensitivity: each corrupted definition must break at least one control
+   mutant no_square    : some control fails: True
+   mutant beta_not_24b : some control fails: True
+   mutant zero_merged  : some control fails: True
+   G4: PASS
+== G5a the 48 squarefree moduli of the T-LIFT scan
+   M =     2 =              2    1 classes  certified at l = 2     last class first covered at N = 0
+   M =     3 =              3    1 classes  certified at l = 3     last class first covered at N = 0
+   M =    10 =            2*5    3 classes  certified at l = 2     last class first covered at N = 4
+   M =    13 =             13    3 classes  certified at l = 13    last class first covered at N = 6
+   M =    14 =            2*7    3 classes  certified at l = 2     last class first covered at N = 5
+   M =    15 =            3*5    3 classes  certified at l = 3     last class first covered at N = 4
+   M =    17 =             17    3 classes  certified at l = 17    last class first covered at N = 5
+   M =    19 =             19    3 classes  certified at l = 19    last class first covered at N = 4
+   M =    21 =            3*7    3 classes  certified at l = 3     last class first covered at N = 5
+   M =    22 =           2*11    3 classes  certified at l = 2     last class first covered at N = 6
+   M =    23 =             23    3 classes  certified at l = 23    last class first covered at N = 2
+   M =    33 =           3*11    3 classes  certified at l = 3     last class first covered at N = 6
+   M =    65 =           5*13    9 classes  certified at l = 13    last class first covered at N = 45
+   M =    70 =          2*5*7    9 classes  certified at l = 2     last class first covered at N = 54
+   M =    85 =           5*17    9 classes  certified at l = 17    last class first covered at N = 39
+   M =    91 =           7*13    9 classes  certified at l = 13    last class first covered at N = 32
+   M =    95 =           5*19    9 classes  certified at l = 19    last class first covered at N = 42
+   M =   105 =          3*5*7    9 classes  certified at l = 3     last class first covered at N = 34
+   M =   110 =         2*5*11    9 classes  certified at l = 2     last class first covered at N = 83
+   M =   115 =           5*23    9 classes  certified at l = 23    last class first covered at N = 70
+   M =   119 =           7*17    9 classes  certified at l = 17    last class first covered at N = 56
+   M =   133 =           7*19    9 classes  certified at l = 19    last class first covered at N = 61
+   M =   143 =          11*13    9 classes  certified at l = 13    last class first covered at N = 61
+   M =   154 =         2*7*11    9 classes  certified at l = 2     last class first covered at N = 61
+   M =   161 =           7*23    9 classes  certified at l = 23    last class first covered at N = 70
+   M =   165 =         3*5*11    9 classes  certified at l = 3     last class first covered at N = 94
+   M =   187 =          11*17    9 classes  certified at l = 17    last class first covered at N = 39
+   M =   209 =          11*19    9 classes  certified at l = 19    last class first covered at N = 61
+   M =   231 =         3*7*11    9 classes  certified at l = 3     last class first covered at N = 215
+   M =   253 =          11*23    9 classes  certified at l = 23    last class first covered at N = 116
+   M =   455 =         5*7*13   27 classes  certified at l = 13    last class first covered at N = 214
+   M =   595 =         5*7*17   27 classes  certified at l = 17    last class first covered at N = 362
+   M =   665 =         5*7*19   27 classes  certified at l = 19    last class first covered at N = 460
+   M =   715 =        5*11*13   27 classes  certified at l = 13    last class first covered at N = 435
+   M =   770 =       2*5*7*11   27 classes  certified at l = 2     last class first covered at N = 369
+   M =   805 =         5*7*23   27 classes  certified at l = 23    last class first covered at N = 369
+   M =   935 =        5*11*17   27 classes  certified at l = 17    last class first covered at N = 600
+   M =  1001 =        7*11*13   27 classes  certified at l = 13    last class first covered at N = 435
+   M =  1045 =        5*11*19   27 classes  certified at l = 19    last class first covered at N = 479
+   M =  1155 =       3*5*7*11   27 classes  certified at l = 3     last class first covered at N = 754
+   M =  1265 =        5*11*23   27 classes  certified at l = 23    last class first covered at N = 875
+   M =  1309 =        7*11*17   27 classes  certified at l = 17    last class first covered at N = 600
+   M =  1463 =        7*11*19   27 classes  certified at l = 19    last class first covered at N = 688
+   M =  1771 =        7*11*23   27 classes  certified at l = 23    last class first covered at N = 622
+   M =  5005 =      5*7*11*13   81 classes  certified at l = 13    last class first covered at N = 2294
+   M =  6545 =      5*7*11*17   81 classes  certified at l = 17    last class first covered at N = 4527
+   M =  7315 =      5*7*11*19   81 classes  certified at l = 19    last class first covered at N = 4450
+   M =  8855 =      5*7*11*23   81 classes  certified at l = 23    last class first covered at N = 5199
+   48 of 48 certified; the largest N needed to cover the last class is 5199 (range LE = 30000)
+   G5a: PASS
+== G5b (reported) every squarefree M <= 3000 with a prime factor outside {5, 7, 11}
+   1816 of 1816 moduli certified; not certified: 0
+   certified at the smallest suitable prime l (count per l, first ten): {2: 610, 3: 303, 13: 66, 17: 46, 19: 39, 23: 29, 29: 24, 31: 20, 37: 17, 41: 14}
+   largest N needed over this family: 11659
+   squarefree M <= 3000 with every prime in {5, 7, 11} (not part of this test): [5, 7, 11, 35, 55, 77, 385]
+SUMMARY: G0 to G4 PASS; 48 of 48 scan moduli certified for all n (conditional on H1); 1816 of 1816 squarefree M <= 3000 certified, 0 not
+receipt written: ../../tests/replay/receipts/R15.json

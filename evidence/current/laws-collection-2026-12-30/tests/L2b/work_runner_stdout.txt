@@ -1,0 +1,39 @@
+ran L2b rc 0 ms 52
+7, 'HM02Coefficients': 8, 'LaneLock': 2, 'MockTheta': 1, 'MockThetaChi': 1, 'MockThetaSeventh': 4, 'ProfiniteObservations': 9, 'ResidueAlgorithms': 8, 'ResiduePrimitives': 9, 'RingReadout': 5, 'UniversalLift': 4}
+constants of E with an axiom outside {propext, Classical.choice, Quot.sound}: 0
+constants of E with an empty axiom set: 55
+L2b.2 -> PASS  (|E| 152 (private 88, auto-generated 40, other 24); outside the three 0)
+
+====================================================================================================
+L2b.3 mutant controls (in-memory copies; the gates must fail on them)
+====================================================================================================
+K1 printed set of CRAMMockThetaBridge.nat_dvd_mul_iff_period_dvd in BridgeArithmetic.lean loses its first element: OWN_DIFF 1, OTHER_DIFF 0 -> caught
+K2 first printed name gets the suffix _x: NOWHERE 1 -> caught
+K3 every audit row of KElimination.ExactObservation.recoverable_iff deleted: NOWHERE 2 -> caught
+K4 first constant of E (KElimination.UniversalLift.AddMap.map_add) gets sorryAx: outside-the-three 1 -> caught
+unmutated data: L2b.1 PASS, L2b.2 PASS
+L2b.3 -> PASS  (mutants caught 4 of 4; unmutated gates PASS / PASS)
+
+====================================================================================================
+L2b.4 reconciliation with the numbers printed by L2 (read from L2's out.txt)
+====================================================================================================
+L2 out.txt: printed 504, missing in own audit 73, differing 0; extra theorem constants 152 of which private 88
+L2b: printed 504, own-audit hits 431 (= 504 - 73 expected), differing 0, |E| 152, private 88
+L2b.4 -> PASS  (printed 504 = 504; own hits 431 = 504 - 73; differing 0 = 0; |E| 152 = 152; private 88 = 88)
+
+====================================================================================================
+Predictions of the preregistration, checked
+====================================================================================================
+  P1 504 printed; 431 own equal; 73 other equal (1 owner 32, 2 owners 26, 3 owners 15); no diff, no nowhere -> holds
+  P2 |E| 152 (88 private, 40 auto-generated, 24 other), all within the three -> holds
+  P3 all four mutants caught -> holds
+  P4 all four reconciliation numbers reproduce -> holds
+
+====================================================================================================
+VERDICTS
+====================================================================================================
+VERDICT L2b.1 PASS :: printed 504: own equal 431, other-owner equal 73 (1 owner 32, 2 owners 26, 3 owners 15), own diff 0, other diff 0, nowhere 0
+VERDICT L2b.2 PASS :: |E| 152 (private 88, auto-generated 40, other 24); outside the three 0
+VERDICT L2b.3 PASS :: mutants caught 4 of 4; unmutated gates PASS / PASS
+VERDICT L2b.4 PASS :: printed 504 = 504; own hits 431 = 504 - 73; differing 0 = 0; |E| 152 = 152; private 88 = 88
+
