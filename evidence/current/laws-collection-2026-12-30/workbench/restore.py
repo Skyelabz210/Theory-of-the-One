@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild the scratch layout of the laws collection from the checkpoint folder, in a fresh container.
 
-Usage:  python3 -I restore.py --scratch DIR [--package PKGDIR]
+Usage:  python3 -I restore.py --scratch DIR [--package PKGDIR] [--repo REPO_CHECKOUT_PATH]
   DIR      the new scratch directory (created if missing); every path in the restored scripts and records is rewritten to it
+  REPO_CHECKOUT_PATH  where the repository is checked out in the new container, if not /home/user/Theory-of-the-One (paths in records are rewritten to it)
   PKGDIR   the checkpoint folder (default: the folder that holds this script's parent, i.e. evidence/current/laws-collection-2026-12-30)
 
 It copies workbench/ -> DIR/work, collect/ -> DIR/collect, tests/ -> DIR/tests, connections/ -> DIR/connections, register/ -> DIR/register
@@ -13,6 +14,7 @@ the Python virtual environment and the replay clone of the repository.  Exact in
 import os, shutil, subprocess, sys
 
 OLD = "/tmp/claude-0/s/331309591101/scratchpad"
+OLD_REPO = "/home/user/Theory-of-the-One"
 TEXT = {".py", ".js", ".md", ".tsv", ".txt", ".json", ".jsonl", ".files", ".sh", ".sha256", ".log", ".out", ""}
 
 
@@ -40,9 +42,13 @@ def main():
     print("copied", n, "files into", new)
     vt = os.path.join(new, "work", "virtual.tar.zst")
     if os.path.exists(vt):
-        subprocess.run("zstd -d -c %s | tar -x -C %s" % (vt, new), shell=True, check=False)
+        r = subprocess.run(["bash", "-c", 'set -o pipefail; zstd -d -c "$0" | tar -x -C "$1"', vt, new], capture_output=True, text=True)
+        if r.returncode != 0 or not os.path.isdir(os.path.join(new, "virtual")):
+            print("ERROR: could not unpack work/virtual.tar.zst (is zstd installed? apt-get install zstd): " + (r.stderr or "")[-300:])
+            sys.exit(1)
         print("unpacked virtual/ ->", os.path.join(new, "virtual"))
-    if new != OLD:
+    repo_new = os.path.abspath(a[a.index("--repo") + 1]) if "--repo" in a else OLD_REPO
+    if new != OLD or repo_new != OLD_REPO:
         m = 0
         for sub in ("work", "collect", "tests", "connections", "register", "virtual"):
             for root, dirs, files in os.walk(os.path.join(new, sub)):
@@ -55,9 +61,10 @@ def main():
                         b = open(p, "rb").read()
                     except OSError:
                         continue
-                    if OLD.encode() in b:
-                        open(p, "wb").write(b.replace(OLD.encode(), new.encode())); m += 1
-        print("rewrote the old scratch path in", m, "files")
+                    b2 = b.replace(OLD.encode(), new.encode()).replace(OLD_REPO.encode(), repo_new.encode())
+                    if b2 != b:
+                        open(p, "wb").write(b2); m += 1
+        print("rewrote the old scratch path / repository path in", m, "files")
     print("done. Next: RESUME.md section 3 (inputs that are not pushed), then section 4 (resume the stages).")
 
 

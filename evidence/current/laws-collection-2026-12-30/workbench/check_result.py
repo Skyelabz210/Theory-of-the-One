@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checker for a test directory S/tests/<TID>/: prints OK or NOT OK with reasons. Exact integers only.
 Usage: python3 -I check_result.py <TID> [<TID> ...]"""
-import hashlib, json, os, re, sys
+import ast, hashlib, json, os, re, sys
 
 S = "/tmp/claude-0/s/331309591101/scratchpad"
 T = S + "/tests"
@@ -82,6 +82,14 @@ def check(tid):
     body = "\n".join(l for l in src.splitlines() if not l.lstrip().startswith("#"))
     if re.search(r"\bfloat\(|\bmath\.(sqrt|log|exp|sin|cos|floor|ceil)|np\.float|dtype=float|\bimport\s+random\b", body):
         errs.append("run.py uses a float/math/random call (A1): label it baseline in prereg or remove it")
+    try:
+        tree = ast.parse(src)
+        fl = sorted({n.lineno for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, float)})
+        baseline = "BASELINE ONLY" in (ast.get_docstring(tree) or "") or bool(re.search(r"^\s*#\s*BASELINE ONLY\b", src, re.M))
+    except SyntaxError:
+        fl, baseline = [], False
+    if fl and not baseline:
+        errs.append("run.py has float literals on lines %s (A1): use integers or Fractions, or declare the script a baseline with a comment line '# BASELINE ONLY' or 'BASELINE ONLY' in its docstring (and say so in prereg.md)" % fl[:8])
     if re.search(r"pow\([^()]*,\s*[^()]*-\s*2\s*,", body) and "MUTANT" not in body.upper():
         errs.append("run.py contains a Fermat inverse pow(x, m-2, m) outside a clearly named MUTANT control")
     if re.search(r"\bgarner\b|\bmixed_radix\b|\bdyncrt\b", body, re.I) and "NEGATIVE" not in body.upper():

@@ -1,0 +1,175 @@
+N2 run.py: Phase 2, prime powers as a compute modulus (negative control) and as a dependent sister
+Part labels: PART 0 and N2.4 are a CRAM run; N2.1, N2.2, N2.3, N2.5, N2.6 are offline exact-integer batches (not a CRAM run).
+
+====================================================================================================
+PART 0 (CRAM run): contract preflight, four configurations, setup and the four controls before any data
+====================================================================================================
+=== CRAM setup: C_main = (260,365,584,819,242,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_121first = (121,260,365,584,819,242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_242first = (242,260,365,584,819,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 4      d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 2
+  sister 9      d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 3
+  sister 25     d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 5
+  sister 49     d = gcd(M, a) = 7     guards lanes [7]                reduced modulus a/d = 7
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 169    d = gcd(M, a) = 13    guards lanes [13]               reduced modulus a/d = 13
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 27081080996970
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(p^2) and K_overlap(p^2) for p in S6 (N2.4h)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+====================================================================================================
+N2.1 (Test 2A, Expected FAIL): prime power as a compute modulus collapses fibers, traps iteration in the ideal [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  Window: m in {4,9,25,49,121}; all u in [0,m), all x in [0,m): 17,764 evaluations of u*x mod m; orbits of every non-unit u and x0, t = 1..m
+  H_shadow(u) > 0 is read as fiber size > 1 (log2 f > 0 iff f > 1); no logarithm is computed.
+  m = 4   = 2^2: units 2 (stated phi 2), non-units 2 = multiples of 2; u=p*t: fiber 2, image 2 = p^(k-1); u=0: fiber 4, image {0}
+      orbits 8 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 3/4, u=p*t -> 1/2 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 1 (recorded; (p-1)^2 = 1)
+      mutants: field-assumption classifier mislabels 1 nonzero non-units (p-1 = 1); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 8 (u,x0) pairs
+  m = 9   = 3^2: units 6 (stated phi 6), non-units 3 = multiples of 3; u=p*t: fiber 3, image 3 = p^(k-1); u=0: fiber 9, image {0}
+      orbits 27 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 8/9, u=p*t -> 2/3 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 4 (recorded; (p-1)^2 = 4)
+      mutants: field-assumption classifier mislabels 2 nonzero non-units (p-1 = 2); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 27 (u,x0) pairs
+  m = 25  = 5^2: units 20 (stated phi 20), non-units 5 = multiples of 5; u=p*t: fiber 5, image 5 = p^(k-1); u=0: fiber 25, image {0}
+      orbits 125 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 24/25, u=p*t -> 4/5 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 16 (recorded; (p-1)^2 = 16)
+      mutants: field-assumption classifier mislabels 4 nonzero non-units (p-1 = 4); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 125 (u,x0) pairs
+  m = 49  = 7^2: units 42 (stated phi 42), non-units 7 = multiples of 7; u=p*t: fiber 7, image 7 = p^(k-1); u=0: fiber 49, image {0}
+      orbits 343 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 48/49, u=p*t -> 6/7 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 36 (recorded; (p-1)^2 = 36)
+      mutants: field-assumption classifier mislabels 6 nonzero non-units (p-1 = 6); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 343 (u,x0) pairs
+  m = 121 = 11^2: units 110 (stated phi 110), non-units 11 = multiples of 11; u=p*t: fiber 11, image 11 = p^(k-1); u=0: fiber 121, image {0}
+      orbits 1331 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 120/121, u=p*t -> 10/11 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 100 (recorded; (p-1)^2 = 100)
+      mutants: field-assumption classifier mislabels 10 nonzero non-units (p-1 = 10); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 1331 (u,x0) pairs
+  controls: prime lanes 2,3,5,7,11,13: only non-unit 0, all fibers of every u in [1,p-1] have size 1, no nonzero zero divisor: True
+  GATE N2.1a PASS: units: search = gcd-criterion = fiber-1 set, counts phi = 2, 6, 20, 42, 110
+  GATE N2.1b PASS: fiber law: every fiber of f_u has size gcd(u,m), image m/gcd(u,m), for every u in [0,m)
+  GATE N2.1c PASS: non-units are the multiples of p; u = p*t: fiber p > 1 (H_shadow > 0), image pZ/mZ of size p^(k-1); u = 0: fiber m, image {0}
+  GATE N2.1d PASS: trap: 1,834 orbits of 1..m iterates stay non-units; ideal closed under *, +, -; 7*7 = 0 mod 49
+  GATE N2.1e PASS: prime lanes are fields (only non-unit 0, fibers 1, no zero divisor)
+  GATE N2.1f PASS: mutants refused: field-assumption classifier mislabels p-1 > 0; gcd(u,p) predictor disagrees at u = 0 only; affine map returns to a unit
+  [N2.1 elapsed 10 ms]
+
+====================================================================================================
+N2.2: the Fermat-inverse MUTANT a^(m-2) mod m against extended Euclid [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  MUTANT lines below measure the Fermat power as a mutant; it is not used as an inverse anywhere in this script.
+  MUTANT m = 9   = 3^2: wrong inverse on 4 of 6 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 3 non-units); formula (p-1)(p^(k-1)-1) = 4
+  MUTANT m = 25  = 5^2: wrong inverse on 16 of 20 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 5 non-units); formula (p-1)(p^(k-1)-1) = 16
+  MUTANT m = 49  = 7^2: wrong inverse on 36 of 42 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 7 non-units); formula (p-1)(p^(k-1)-1) = 36
+  MUTANT m = 121 = 11^2: wrong inverse on 100 of 110 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 11 non-units); formula (p-1)(p^(k-1)-1) = 100
+  MUTANT m = 4   = 2^2: wrong inverse on 1 of 2 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 2 non-units); formula (p-1)(p^(k-1)-1) = 1
+  MUTANT m = 8   = 2^3: wrong inverse on 3 of 4 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 4 non-units); formula (p-1)(p^(k-1)-1) = 3
+  MUTANT m = 16  = 2^4: wrong inverse on 7 of 8 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 8 non-units); formula (p-1)(p^(k-1)-1) = 7
+  MUTANT m = 27  = 3^3: wrong inverse on 16 of 18 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 9 non-units); formula (p-1)(p^(k-1)-1) = 16
+  MUTANT m = 125 = 5^3: wrong inverse on 96 of 100 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 25 non-units); formula (p-1)(p^(k-1)-1) = 96
+  MUTANT controls: prime moduli 2,3,5,7,11,13,101: Fermat power is a correct inverse on every unit (W = 0): True
+  MUTANT brief counts (stated / observed): 4 of 6 / 4/6; 16 of 20 / 16/20; 36 of 42 / 36/42; 100 of 110 / 100/110
+  MUTANT second list (stated by the closed form / observed): m = 4, 8, 16, 27, 125: 1/2, 3/4, 7/8, 16/18, 96/100
+  formula mutant (p-1)p^(k-1) - 1       disagrees with the exhaustive MUTANT counts on 6 of 9 moduli ([9, 25, 49, 121, 27, 125])
+  formula mutant (p-1)(p^(k-1)-1) + 1   disagrees with the exhaustive MUTANT counts on 9 of 9 moduli ([9, 25, 49, 121, 4, 8, 16, 27, 125])
+  formula mutant p^(k-1) - 1            disagrees with the exhaustive MUTANT counts on 6 of 9 moduli ([9, 25, 49, 121, 27, 125])
+  MUTANT recorded m = 9: good units (Fermat power happens to be the inverse) [1, 8]; MUTANT map is a bijection of the units: True; max unit order 6 of phi 6 (cyclic: True)
+  MUTANT recorded m = 25: good units (Fermat power happens to be the inverse) [1, 7, 18, 24]; MUTANT map is a bijection of the units: True; max unit order 20 of phi 20 (cyclic: True)
+  MUTANT recorded m = 49: good units (Fermat power happens to be the inverse) [1, 18, 19, 30, 31, 48]; MUTANT map is a bijection of the units: True; max unit order 42 of phi 42 (cyclic: True)
+  MUTANT recorded m = 121: good units (Fermat power happens to be the inverse) [1, 3, 9, 27, 40, 81, 94, 112, 118, 120]; MUTANT map is a bijection of the units: True; max unit order 110 of phi 110 (cyclic: True)
+  MUTANT recorded m = 4: MUTANT map is a bijection of the units: False; max unit order 2 of phi 2 (cyclic: True)
+  MUTANT recorded m = 8: MUTANT map is a bijection of the units: False; max unit order 2 of phi 4 (cyclic: False)
+  MUTANT recorded m = 16: MUTANT map is a bijection of the units: False; max unit order 4 of phi 8 (cyclic: False)
+  MUTANT recorded m = 27: MUTANT map is a bijection of the units: True; max unit order 18 of phi 18 (cyclic: True)
+  MUTANT recorded m = 125: MUTANT map is a bijection of the units: True; max unit order 100 of phi 100 (cyclic: True)
+  GATE N2.2a PASS: the brief's four counts W = 4/6, 16/20, 36/42, 100/110 (MUTANT)
+  GATE N2.2b PASS: closed form on 4, 8, 16, 27, 125: 1/2, 3/4, 7/8, 16/18, 96/100 and (p-1)(p^(k-1)-1) on all nine (MUTANT)
+  GATE N2.2c PASS: three wrongness criteria (mutant != Euclid; a*mutant != 1; a^(m-1) != 1) give the same unit set on every unit of every modulus (MUTANT)
+  GATE N2.2d PASS: good units = {ord(a) | p-1}, p-1 of them, gcd(m-1, phi(m)) = p-1 (MUTANT)
+  GATE N2.2e PASS: extended Euclid = brute-force inverse on every unit; prime control moduli W = 0 (MUTANT)
+  GATE N2.2f PASS: three formula mutants disagree with the exhaustive counts
+  GATE N2.2g PASS: silence: MUTANT raises nothing on [0,m); extended Euclid raises ValueError exactly on the p^(k-1) non-units
+  GATE N2.2h PASS: order statements hold (a^phi(m) = 1 on all units; a^(p-1) != 1 exactly on the MUTANT failures)
+  [N2.2 elapsed 1 ms]
+
+====================================================================================================
+NODE TABLE (PASS = every gate of the node observed exactly; for N2.1 and N2.2 the predicted failure of the prime-power compute lane)
+====================================================================================================
+  N2.1 PASS 6/6 gates  (offline exact-integer batch, 10 ms)
+  N2.2 PASS 8/8 gates  (offline exact-integer batch, 1 ms)
+  N2.3 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.4 NOT_RUN 0/0 gates  (CRAM run, - ms)
+  N2.5 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.6 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  preflights passed: {'C_main = (260,365,584,819,242,121)': True, 'C_121first = (121,260,365,584,819,242)': True, 'C_242first = (242,260,365,584,819,121)': True, 'C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister': True}
+  total run time 646 ms
+  OVERALL: at least one gate failed (read the witness lines above)

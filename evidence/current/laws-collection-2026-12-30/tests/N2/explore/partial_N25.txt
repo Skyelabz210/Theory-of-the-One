@@ -1,0 +1,158 @@
+N2 run.py: Phase 2, prime powers as a compute modulus (negative control) and as a dependent sister
+Part labels: PART 0 and N2.4 are a CRAM run; N2.1, N2.2, N2.3, N2.5, N2.6 are offline exact-integer batches (not a CRAM run).
+
+====================================================================================================
+PART 0 (CRAM run): contract preflight, four configurations, setup and the four controls before any data
+====================================================================================================
+=== CRAM setup: C_main = (260,365,584,819,242,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_121first = (121,260,365,584,819,242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_242first = (242,260,365,584,819,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 4      d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 2
+  sister 9      d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 3
+  sister 25     d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 5
+  sister 49     d = gcd(M, a) = 7     guards lanes [7]                reduced modulus a/d = 7
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 169    d = gcd(M, a) = 13    guards lanes [13]               reduced modulus a/d = 13
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 27081080996970
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(p^2) and K_overlap(p^2) for p in S6 (N2.4h)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+====================================================================================================
+N2.5: the same laws on the other prime powers of the lanes [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  N2.5a Test 2A law on 27 moduli p^k <= 3,200 (k >= 2): [4, 8, 9, 16, 25, 27, 32, 49, 64, 81, 121, 125, 128, 169, 243, 256, 343, 512, 625, 729, 1024, 1331, 2048, 2187, 2197, 2401, 3125]
+      m = 4     = 2^2  fiber/image law holds; non-units = multiples of p (2); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 2 non-units
+      m = 8     = 2^3  fiber/image law holds; non-units = multiples of p (4); mutant 'image size p^(k-1) for every non-unit' fails for 2 of 4 non-units
+      m = 9     = 3^2  fiber/image law holds; non-units = multiples of p (3); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 3 non-units
+      m = 16    = 2^4  fiber/image law holds; non-units = multiples of p (8); mutant 'image size p^(k-1) for every non-unit' fails for 4 of 8 non-units
+      m = 25    = 5^2  fiber/image law holds; non-units = multiples of p (5); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 5 non-units
+      m = 27    = 3^3  fiber/image law holds; non-units = multiples of p (9); mutant 'image size p^(k-1) for every non-unit' fails for 3 of 9 non-units
+      m = 32    = 2^5  fiber/image law holds; non-units = multiples of p (16); mutant 'image size p^(k-1) for every non-unit' fails for 8 of 16 non-units
+      m = 49    = 7^2  fiber/image law holds; non-units = multiples of p (7); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 7 non-units
+      m = 64    = 2^6  fiber/image law holds; non-units = multiples of p (32); mutant 'image size p^(k-1) for every non-unit' fails for 16 of 32 non-units
+      m = 81    = 3^4  fiber/image law holds; non-units = multiples of p (27); mutant 'image size p^(k-1) for every non-unit' fails for 9 of 27 non-units
+      m = 121   = 11^2  fiber/image law holds; non-units = multiples of p (11); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 11 non-units
+      m = 125   = 5^3  fiber/image law holds; non-units = multiples of p (25); mutant 'image size p^(k-1) for every non-unit' fails for 5 of 25 non-units
+      m = 128   = 2^7  fiber/image law holds; non-units = multiples of p (64); mutant 'image size p^(k-1) for every non-unit' fails for 32 of 64 non-units
+      m = 169   = 13^2  fiber/image law holds; non-units = multiples of p (13); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 13 non-units
+      m = 243   = 3^5  fiber/image law holds; non-units = multiples of p (81); mutant 'image size p^(k-1) for every non-unit' fails for 27 of 81 non-units
+      m = 256   = 2^8  fiber/image law holds; non-units = multiples of p (128); mutant 'image size p^(k-1) for every non-unit' fails for 64 of 128 non-units
+      m = 343   = 7^3  fiber/image law holds; non-units = multiples of p (49); mutant 'image size p^(k-1) for every non-unit' fails for 7 of 49 non-units
+      m = 512   = 2^9  fiber/image law holds; non-units = multiples of p (256); mutant 'image size p^(k-1) for every non-unit' fails for 128 of 256 non-units
+      m = 625   = 5^4  fiber/image law holds; non-units = multiples of p (125); mutant 'image size p^(k-1) for every non-unit' fails for 25 of 125 non-units
+      m = 729   = 3^6  fiber/image law holds; non-units = multiples of p (243); mutant 'image size p^(k-1) for every non-unit' fails for 81 of 243 non-units
+      m = 1024  = 2^10 fiber/image law holds; non-units = multiples of p (512); mutant 'image size p^(k-1) for every non-unit' fails for 256 of 512 non-units
+      m = 1331  = 11^3  fiber/image law holds; non-units = multiples of p (121); mutant 'image size p^(k-1) for every non-unit' fails for 11 of 121 non-units
+      m = 2048  = 2^11 fiber/image law holds; non-units = multiples of p (1024); mutant 'image size p^(k-1) for every non-unit' fails for 512 of 1024 non-units
+      m = 2187  = 3^7  fiber/image law holds; non-units = multiples of p (729); mutant 'image size p^(k-1) for every non-unit' fails for 243 of 729 non-units
+      m = 2197  = 13^3  fiber/image law holds; non-units = multiples of p (169); mutant 'image size p^(k-1) for every non-unit' fails for 13 of 169 non-units
+      m = 2401  = 7^4  fiber/image law holds; non-units = multiples of p (343); mutant 'image size p^(k-1) for every non-unit' fails for 49 of 343 non-units
+      m = 3125  = 5^5  fiber/image law holds; non-units = multiples of p (625); mutant 'image size p^(k-1) for every non-unit' fails for 125 of 625 non-units
+  N2.5a mutant 'image of size p^(k-1) for every non-unit' fails on every one of the 27 moduli: True
+  N2.5b Lemma 7.2 on 36 moduli p^k <= 30,030 (k >= 2): kernel of x -> p*x = {j p^(k-1)} of size p, image = pZ/mZ of size p^(k-1), p-to-one: True
+  MUTANT N2.5c closed form W = (p-1)(p^(k-1)-1) for the Fermat MUTANT on 42 moduli p^k <= 30,030 (k >= 1): holds on all True; 36 moduli with W > 0 (the 36 with k >= 2), the 6 primes give 0
+      sister 4     = 2^2: d = 2, a = 2, depth readings per r [2]; detection by lane 2: 30,030/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 9     = 3^2: d = 3, a = 3, depth readings per r [3]; detection by lane 2: 0/30,030, 3: 60,060/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 25    = 5^2: d = 5, a = 5, depth readings per r [5]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 120,120/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 49    = 7^2: d = 7, a = 7, depth readings per r [7]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 180,180/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 169   = 13^2: d = 13, a = 13, depth readings per r [13]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 360,360/360,360 -> holds
+      sister 8     = 2^3: d = 2, a = 4, depth readings per r [4]; detection by lane 2: 30,030/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 27    = 3^3: d = 3, a = 9, depth readings per r [9]; detection by lane 2: 0/30,030, 3: 60,060/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 125   = 5^3: d = 5, a = 25, depth readings per r [25]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 120,120/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 343   = 7^3: d = 7, a = 49, depth readings per r [49]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 180,180/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 1331  = 11^3: d = 11, a = 121, depth readings per r [121]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360 -> holds
+      sister 2197  = 13^3: d = 13, a = 169, depth readings per r [169]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 360,360/360,360 -> holds
+  N2.5e capacity of sister 121 on P = 30,030 / 9,699,690 / 881,790: [11, 11, 121] (predicted [11, 11, 121])
+  N2.5e capacity of sister 1331 on P = 30,030 / 9,699,690 / 881,790: [121, 121, 1331] (predicted [121, 121, 1331])
+  N2.5e: 9,699,690 = 2*3*5*7*11*13*17*19 contains 11 once, so the 121-sister has capacity 11 there, not 121 (U04-prime-family:0076 friction); the 11-free payload 881,790 gives 121
+  GATE N2.5a PASS: Test 2A law on 27 prime powers <= 3,200; mutant (image p^(k-1) for every non-unit) fails on every modulus
+  GATE N2.5b PASS: Lemma 7.2 on 36 prime powers <= 30,030
+  GATE N2.5c PASS: closed form W on 42 moduli (MUTANT)
+  GATE N2.5d PASS: dependent sisters 4, 9, 25, 49, 169, 8, 27, 125, 343, 1331, 2197: d = p, a = p^(k-1), 100% on lane p, 0% on the other five, depth a
+  GATE N2.5e PASS: capacity of 121 and 1331 on P = 30,030, 9,699,690, 881,790
+  [N2.5 elapsed 7076 ms]
+
+====================================================================================================
+NODE TABLE (PASS = every gate of the node observed exactly; for N2.1 and N2.2 the predicted failure of the prime-power compute lane)
+====================================================================================================
+  N2.1 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.2 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.3 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.4 NOT_RUN 0/0 gates  (CRAM run, - ms)
+  N2.5 PASS 5/5 gates  (offline exact-integer batch, 7076 ms)
+  N2.6 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  preflights passed: {'C_main = (260,365,584,819,242,121)': True, 'C_121first = (121,260,365,584,819,242)': True, 'C_242first = (242,260,365,584,819,121)': True, 'C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister': True}
+  total run time 8192 ms
+  OVERALL: at least one gate failed (read the witness lines above)

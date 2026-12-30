@@ -52,12 +52,26 @@ for k, r in enumerate(recs, 1):
         errs.append("%s: %s" % (tag, e))
     f = (r.get("source") or {}).get("file")
     per[f] = per.get(f, 0) + 1
+fix_counts = "--fix-counts" in sys.argv
+counts_fixed = 0
 for f, r in seen.items():
     n = per.get(f, 0)
+    if r.get("records") != n:
+        if fix_counts:
+            r["records"] = n; counts_fixed += 1
+        else:
+            warns.append("ledger %s declares records=%r but %d record(s) cite it (python3 -I check_shard.py %s --fix-counts, when no collector is writing)" % (os.path.basename(f), r.get("records"), n, shard))
     if r.get("yield") == "laws" and n == 0:
         errs.append("ledger: yield laws but no record cites %s" % os.path.basename(f))
     if r.get("yield") == "none" and n > 0:
         errs.append("ledger: yield none but %d records cite %s" % (n, os.path.basename(f)))
+if counts_fixed:
+    _p = "%s/%s.ledger.jsonl" % (L.C, shard); _t = _p + ".tmp%d" % os.getpid()
+    with open(_t, "w", encoding="utf-8") as fh:
+        for r in led:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(_t, _p)
+    print("fixed %d ledger record counts" % counts_fixed)
 lean_files = [f for f in files if f.endswith(".lean")]
 if lean_files:
     notes = load("lean_notes")

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Second attempt for the four replay scripts whose first run failed for harness reasons (documented in the report):
 R12 needed python-flint, R21/R22 import sibling scripts (so the script directory must be on sys.path: no -I), R24 needs a .py module path."""
-import hashlib, json, subprocess, time
+import hashlib, json, os, shutil, subprocess, time
 S = "/tmp/claude-0/s/331309591101/scratchpad"; REPO = S + "/replay/repo"; PY = S + "/replay/venv/bin/python"; OUT = S + "/tests/replay"
-mod = S + "/replay/contract_module.py"; sha = hashlib.sha256(open(mod, "rb").read()).hexdigest()
+mod = S + "/replay/contract_module.py"
+if not os.path.exists(mod):
+    shutil.copy(REPO + "/AGENTS.md", mod)   # the replay tool needs a .py path; the copy is the checkout's AGENTS.md unchanged
+sha = hashlib.sha256(open(mod, "rb").read()).hexdigest()
 CMDS = [("R12b", ["-I", "tools/check_phi_radial_rate.py"]), ("R21b", ["-E", "-s", "tools/check_watson_exceptional_characteristics.py"]),
         ("R22b", ["-E", "-s", "tools/check_watson_radial24.py"]), ("R24b", ["-I", "tools/replay_contract_controls.py", "--module", mod, "--sha256", sha])]
 for rid, args in CMDS:

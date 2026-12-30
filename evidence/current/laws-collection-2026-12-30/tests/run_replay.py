@@ -40,7 +40,8 @@ def run(item):
         f.write(json.dumps(rec) + "\n")
     return rec
 open(OUT + "/results.jsonl", "w").close()
-with ThreadPoolExecutor(3) as ex:
+WORKERS = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 2   # the documented budget is two processes; the first R01-R26 run used 3 (recorded in results.jsonl), see REPORT frictions
+with ThreadPoolExecutor(WORKERS) as ex:
     res = list(ex.map(run, CMDS))
 print("replay done:", sum(r["status"] == "PASS" for r in res), "PASS of", len(res))
 for r in res:

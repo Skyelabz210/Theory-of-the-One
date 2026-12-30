@@ -14,6 +14,8 @@ if cmd == "register":
     h = sha(pre)
     rows = [l.split("\t") for l in open(LOG)] if os.path.exists(LOG) else []
     if any(r[1] == tid and r[2].strip() == h for r in rows): print("already registered", tid, h); sys.exit(0)
+    same = [r for r in rows if r[1] == tid]
+    if same: sys.exit("REFUSED: %s is already registered with a different prereg.md (registered sha256 %s). A registered preregistration is never edited: restore the registered text, or make a new test id %sb with its own prereg.md and say why in its result.json." % (tid, same[-1][2].strip()[:16], tid))
     open(LOG, "a").write("%s\t%s\t%s\n" % (utc(), tid, h)); print("registered", tid, h)
 elif cmd == "run":
     h = sha(pre); rows = [l.rstrip("\n").split("\t") for l in open(LOG)] if os.path.exists(LOG) else []
