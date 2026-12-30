@@ -29,6 +29,8 @@ root; `workbench/restore.py` rewrites it, so any directory works.
    `python3 -I work/restore_inputs.py --uploads <that folder>` rebuilds `<scratch>/uploads_txt/` (`pdftotext -layout`; `pandoc -t plain --wrap=none`; files are matched
    by sha256, so their names do not matter) and `<scratch>/emission_census_zip/`, and compares every file with the recorded sha256 (`workbench/inputs_manifest.tsv`,
    `workbench/inputs_emission_census_MANIFEST.sha256`); it prints OK, MISMATCH or MISSING per file. `python3 -I work/restore_inputs.py --check` repeats the comparison.
+   `restore.py` also runs `work/make_refs.py`, which recreates `work/refs/SKILL_*.md` (copies of the two plugin skills the engineers read, not pushed) from the
+   plugin directory and compares them with `work/refs/refs_manifest.sha256`.
    Also needed: the Lean 4.27.0-rc1 linux toolchain from the lean4 GitHub release and a Python venv with mpmath 1.3.0, numpy and python-flint 0.8.0 (tests with
    `# venv` on the first line of `run.py`);
    make a scratch clone of the repository at the base commit under `<scratch>/replay/repo` (the replay tests run scripts only there, never in the real repo).
@@ -48,6 +50,7 @@ root; `workbench/restore.py` rewrites it, so any directory works.
   `tests/prereg.py register <TID>` refuses a changed `prereg.md` under an id that is already registered.
   Rules: `work/TESTSPEC.md`. Briefs: `work/briefs/`. Checker: `python3 -I work/check_result.py <TID>` (it rejects float literals in `run.py` unless the script
   declares itself a baseline with the comment line `# BASELINE ONLY` or those words in its docstring).
+- `work/wf_connect.js` (not yet launched) is resume-aware: each engineer first runs `check_connections.py` and keeps accepted lines, and a failed first pass still gets the retry stage.
 - The replay runner uses 2 worker processes by default (`tests/run_replay.py --workers N` to change it).
 - A usage limit stops every worker at once and loses only what was in flight. Relaunch with the scripts above; finished work is not repeated.
 - Checkpoint now: `python3 -I work/ckpt.py --once` (commits and pushes this folder to the branch); `--loop 900` repeats every 15 minutes.
