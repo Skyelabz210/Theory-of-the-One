@@ -42,15 +42,15 @@ dag = [
   "status": "PASS", "next": "register N7b with the +d and coprime mutants as the gated mutants, keeping +1 with d > 1 as a recorded lock check"},
  {"id": "N7-D2", "claim": "The two upload texts (5th_operator_dec_30, 5th_2) contain the names of N7.3.1 the stated number of times.",
   "test": "N7.3.1", "inputs": "uploads_txt/2b252e83-5th_operator_dec_30.txt, uploads_txt/d55a71ce-5th_2.txt (missing in this container)",
-  "gate": "pass: occurrence counts printed from the texts; fail: a file is unreadable", "status": "BLOCKED", "next": "re-attach the two PDFs (matched by sha256 by work/restore_inputs.py) and rerun task greps (N7_ONLY=greps)"},
+  "gate": "pass: occurrence counts printed from the texts; fail: a file is unreadable", "status": "PASS", "next": "done in the second registered run (both PDFs re-attached, sha256 b92eb28c... and 64faced7... equal to the original uploads): 16 of the 18 names occur only in the two texts (RETAIN_K 4, T-X- 15, nnp_arrow_scale 4, E-X1..E-X7 2 to 5 each); project_with_lift and check_continuum_lift_fpd are in the repository"},
  {"id": "N7-D3", "claim": "The ledger ids T01..T49 (T06, T06i, T07s, T03a-e, T29, T-X-*, T-ODC, T31) map onto the statements tested here.", "test": "N7 (all)",
   "inputs": "CRAM_Developer_Architect_Guide_v9_1.md", "gate": "pass: each ledger row's count equals the count printed here; fail: a count differs", "status": "BLOCKED", "next": "obtain the ledger"},
 ]
 fr = [
  "The ledger ids T01..T49 belong to a notebook ledger that is not in the repository; each statement was tested instead (prereg).",
- "The two upload texts 5th_operator_dec_30 and 5th_2 are not in this container (searched: his Drive by title, this project's folders, the other channels). The name counts of N7.3.1 read the two repository trees in full and print the upload part as BLOCKED(input missing). run.py was patched for this after registration (the registered prereg is unchanged): t_greps reports the missing files instead of raising FileNotFoundError.",
+ "The two upload texts 5th_operator_dec_30 and 5th_2 were missing in the first run of this session (20:31 UTC; its out.txt, run_meta.json and result.json are kept in _first_run_inputs_missing/). run.py was patched after registration (prereg unchanged) so that t_greps reports a missing file instead of raising FileNotFoundError. The owner re-attached both PDFs; their sha256 equal the recorded originals and the extracted texts equal the manifest; this second registered run reads them. Every line of out.txt other than the 18 name-count lines and the timings is identical between the two runs.",
  "N7.3.3m: the preregistered +1 mutant at a derived view with d > 1 is refused at T05 every time but cannot propagate, so the gate's propagation half reads 0 of 600; the +d and coprime +1 variants propagate 600 of 600 (DAG N7-D1).",
- "Rerun by a later session: the earlier session's run (19:08 to about 19:38 UTC) stopped at its usage limit before out.txt was written; its progress log is kept as _progress_prev_session.txt. This run: 420,712 ms, 2 processes.",
+ "Rerun by a later session: the earlier session's run (19:08 to about 19:38 UTC) stopped at its usage limit before out.txt was written; its progress log is kept as _progress_prev_session.txt. Second run of this session: 356,932 ms, 2 processes.",
 ]
 r = {"tid": "N7", "title": "Phase 7: fifth operator (transduction) across lanes, rungs and trays", "run_kind": "CRAM run",
      "prereg_sha256": hashlib.sha256(open(D + "/prereg.md", "rb").read()).hexdigest(), "criteria": crit, "connections": conn, "dag": dag, "frictions": fr}
