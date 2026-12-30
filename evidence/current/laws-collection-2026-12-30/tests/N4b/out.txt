@@ -1,0 +1,150 @@
+=== N4b: corrected V1 and the single-gate guard map, follow-up of N4.1g (CRAM run) ===
+mode: FULL (registered windows)
+=== CRAM setup: N4b MAIN: six-sister schedule + coprime sisters 23, 37 + extension lanes 17, 19 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1332   d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 222
+  sister 23     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 23
+  sister 37     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 37
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2388578603570328972
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['contract-internal only: State.ingest binds the rung (the lift law); boundary_X() as the declared I/O-boundary readback (N4b.0b)', 'no step_add, no transduction to a target b, no other K read']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   12678/12678
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+  >>> N4b.0a PASS | preflight(MAIN) returned; text 'all four controls ran and passed' present: True; T03f off-by-one caught line: ['12678/12678']
+
+--- windows (written states, source tag 'src', event 0), all fresh relative to N4 ---
+XA: integer LCG (6364136223846793005, 1442695040888963407, 2^64), seed 424242, x = ((s >> 20) mod 1800000001) - 900000000: 1500 states
+XB: deep, +-10^n and +-(10^n + r_n), r_n = LCG seed 99 mod 10^9, n in [9, 12, 15, 18, 21, 27, 33, 40, 50, 60, 70, 80, 100, 120, 140, 150, 200, 250, 280, 300, 400, 500, 570, 600, 800, 1000, 1140, 1200, 1500, 2000, 2280]: 124 states
+XC: lift edges of rungs 3, 4, 5, x = sign (P_t (P_t // 2 + k) + e), k -2..2, e -1..1: 90 states
+distinct states 1714 (written 1714, duplicates removed 0)
+
+--- sweeps ---
+authentic states admitted 1714 (rung 0: 719, lifted: 995), refused 0, boundary_X readback mismatches 0
+states per rung (all windows): {0: 719, 1: 793, 2: 16, 3: 28, 4: 46, 5: 46, 6: 34, 7: 16, 8: 16} ; XB states per rung: {1: 12, 2: 16, 3: 16, 4: 16, 5: 16, 6: 16, 7: 16, 8: 16}
+lift-law check: contract star[0].mod equals P_t (P' = P (P + 1)) at lifted states per rung: {1: 793, 2: 16, 3: 28, 4: 46, 5: 46, 6: 34, 7: 16, 8: 16} of {1: 793, 2: 16, 3: 28, 4: 46, 5: 46, 6: 34, 7: 16, 8: 16}
+  >>> N4b.0b PASS | authentic states admitted 1714, refused 0, boundary_X readback mismatches 0
+  >>> N4b.0c PASS | replica (all gates on) vs State.admit disagreements 0 of 47106 single-tray mutants; oracle vs contract false_admit 0, false_reject 0
+  >>> N4b.0d PASS | XB states per rung 1..8: [12, 16, 16, 16, 16, 16, 16, 16] (each at least 4: True; predicted [12, 16, 16, 16, 16, 16, 16, 16]: equal True)
+
+=== N4b.1 corrected V1: gates A, B, C off, F (T03f) on; single-tray +-1 mutants admitted / total, unlifted | lifted ===
+  sis:260         0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  sis:365         0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  sis:584         0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  sis:819         0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  sis:242         0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  sis:1332        0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  sis:23          0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  sis:37          0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  ext:17          0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  ext:19          0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  adj:30031       0/1438   |   1990/1990     labels of refusals: {'T03f': 1438}
+  low:30029       0/1438   |      0/1990     labels of refusals: {'T03f': 3428}
+  star0           0/0      |      0/1990     labels of refusals: {'T03f': 1990}
+  star1           0/0      |      0/1990     labels of refusals: {'T03f': 1990}
+  star2           0/0      |      0/1990     labels of refusals: {'T03f': 1990}
+V1' total: admitted 1990 of 47106; admitted cells [('adj:30031', True, 1990, 1990)]; predicted admitted 2 n_lifted = 1990; labels of the refusals {'T03f': 45116}
+  >>> N4b.1 PASS | gates A, B, C off: admitted 1990 of 47106 single-tray mutants, predicted 2 n_lifted = 1990, admitted set = [('adj:30031', 'lifted', 1990, 1990)], labels of refusals {'T03f': 45116}
+
+=== N4b.2 single-gate map: for each gate G, alone_G (only G on among A, B, C, F) refused / model vis_G; disagreements ===
+  tray       A: unl refused/model | lift refused/model   B: unl refused/model | lift refused/model   C: unl refused/model | lift refused/model   F: unl refused/model | lift refused/model
+  sis:260    1438/1438 | 1990/1990   1438/1438 | 1990/1990   0/0 | 0/0   1438/1438 | 1990/1990
+  sis:365    1438/1438 | 1990/1990   1438/1438 | 1990/1990   0/0 | 0/0   1438/1438 | 1990/1990
+  sis:584    1438/1438 | 1990/1990   1438/1438 | 1990/1990   0/0 | 0/0   1438/1438 | 1990/1990
+  sis:819    1438/1438 | 1990/1990   1438/1438 | 1990/1990   0/0 | 0/0   1438/1438 | 1990/1990
+  sis:242    1438/1438 | 1990/1990   1438/1438 | 1990/1990   0/0 | 0/0   1438/1438 | 1990/1990
+  sis:1332   1438/1438 | 1990/1990   1438/1438 | 1990/1990   0/0 | 0/0   1438/1438 | 1990/1990
+  sis:23     0/0 | 0/0   0/0 | 0/0   0/0 | 0/0   1438/1438 | 1990/1990
+  sis:37     0/0 | 0/0   1438/1438 | 1990/1990   0/0 | 0/0   1438/1438 | 1990/1990
+  ext:17     0/0 | 0/0   0/0 | 0/0   0/0 | 0/0   1438/1438 | 1990/1990
+  ext:19     0/0 | 0/0   0/0 | 124/124   0/0 | 0/0   1438/1438 | 1990/1990
+  adj:30031  0/0 | 0/0   0/0 | 0/0   0/0 | 1990/1990   1438/1438 | 0/0
+  low:30029  0/0 | 0/0   0/0 | 0/0   0/0 | 0/0   1438/1438 | 1990/1990
+  star0      0/0 | 0/0   0/0 | 0/0   0/0 | 1990/1990   0/0 | 1990/1990
+  star1      0/0 | 0/0   0/0 | 0/0   0/0 | 0/0   0/0 | 1990/1990
+  star2      0/0 | 0/0   0/0 | 124/124   0/0 | 0/0   0/0 | 1990/1990
+alone_G vs vis_G: disagreements per gate {'A': 0, 'B': 0, 'C': 0, 'F': 0} of {'A': 47106, 'B': 47106, 'C': 47106, 'F': 47106} mutants each
+
+  without_G (G off, the other three on): mutants admitted = mutants whose only refusing gate is G; cells with admissions (class, lifted, rung in 4/8):
+   without_A: 0 cells with admissions (all-admitted cells 0, partial cells 0)
+   without_B: 0 cells with admissions (all-admitted cells 0, partial cells 0)
+   without_C: 2 cells with admissions (all-admitted cells 2, partial cells 0)
+      adj:30031  lifted 1866/1866; lifted rung4/8 124/124
+   without_F: 15 cells with admissions (all-admitted cells 15, partial cells 0)
+      sis:23     unlifted 1438/1438; lifted 1866/1866; lifted rung4/8 124/124
+      ext:17     unlifted 1438/1438; lifted 1866/1866; lifted rung4/8 124/124
+      ext:19     unlifted 1438/1438; lifted 1866/1866
+      adj:30031  unlifted 1438/1438
+      low:30029  unlifted 1438/1438; lifted 1866/1866; lifted rung4/8 124/124
+      star1      lifted 1866/1866; lifted rung4/8 124/124
+      star2      lifted 1866/1866
+  without_G vs model sole-guard predicate: disagreements 0
+  classes admitted by without_F: ['adj:30031', 'ext:17', 'ext:19', 'low:30029', 'sis:23', 'star1', 'star2'] (predicted ['adj:30031', 'ext:17', 'ext:19', 'low:30029', 'sis:23', 'star1', 'star2']); cell violations of the rung/lifted rules: []; all admitted cells 100%: True
+  classes admitted by without_C: ['adj:30031'] (predicted ['adj:30031']); without_A: [] (predicted none); without_B: [] (predicted none)
+  >>> N4b.2 PASS | alone_G vs vis_G disagreements {'A': 0, 'B': 0, 'C': 0, 'F': 0}; without_F admits classes ['adj:30031', 'ext:17', 'ext:19', 'low:30029', 'sis:23', 'star1', 'star2']; without_C admits ['adj:30031']; without_A admits []; without_B admits []; sole-guard predicate disagreements 0
+
+=== N4b.3 first refusing gate and exact text predicted from the moduli, for every single-tray +-1 mutant of the full contract ===
+  sis:260    predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  sis:365    predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  sis:584    predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  sis:819    predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  sis:242    predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  sis:1332   predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  sis:23     predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  sis:37     predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  ext:17     predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  ext:19     predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  adj:30031  predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  low:30029  predicted text matches 1438/1438 unlifted | 1990/1990 lifted
+  star0      predicted text matches 0/0 unlifted | 1990/1990 lifted
+  star1      predicted text matches 0/0 unlifted | 1990/1990 lifted
+  star2      predicted text matches 0/0 unlifted | 1990/1990 lifted
+text match: 47106/47106
+  rung 1: labels ext:19 {'T03f': 1586} | star2 {'T03f': 1586}
+  rung 2: labels ext:19 {'T03f': 32} | star2 {'T03f': 32}
+  rung 3: labels ext:19 {'T03f': 56} | star2 {'T03f': 56}
+  rung 4: labels ext:19 {'T05': 92} | star2 {'T05': 92}
+  rung 5: labels ext:19 {'T03f': 92} | star2 {'T03f': 92}
+  rung 6: labels ext:19 {'T03f': 68} | star2 {'T03f': 68}
+  rung 7: labels ext:19 {'T03f': 32} | star2 {'T03f': 32}
+  rung 8: labels ext:19 {'T05': 32} | star2 {'T05': 32}
+(t, m) pairs with gcd(m, P_t - 1) > 1 found by the run's own gcd loop, t in 1..8: [(4, 19, 19), (8, 19, 19)] (predicted [(4, 19), (8, 19)])
+ext:19 and star2 labels exactly T05 at rungs 4 and 8 and T03f elsewhere: True
+  >>> N4b.3 PASS | predicted text equals observed on 47106/47106 mutants; (t, m) pairs with a shared factor [(4, 19), (8, 19)]; ext:19 and star2 labels T05 exactly at rungs 4 and 8: True
+
+=== N4b.4 sole guards beyond value shifts (XA states) ===
+tag-only mutants (authentic value, tag foreign/0) on every tray: refused with exactly the O8 text 20343/20343; admitted when only the binding gate is off 20343/20343
+S6 lane +-1 (6 lanes x 2 signs per state): refused with exactly the lane text 18000/18000; admitted when only the lanes-vs-shell gate is off 18000/18000
+  >>> N4b.4 PASS | tag-only mutants refused by O8 20343/20343, admitted with O8 off 20343/20343; S6 lane +-1 refused 18000/18000, admitted with the lanes gate off 18000/18000
+
+=== N4b.5 power of the comparison: mutants of my own model must disagree with the contract ===
+W1 (model without vis_C): disagrees with alone_C on 3980 mutants (the adj and star0 mutants at lifted states: 1990 + 1990)
+W2 (model with vis_F(adj, lifted) = True, the N4.1g assumption): disagrees with alone_F on 1990 mutants; 2 n_lifted = 1990
+W3 (model view list without star[2]): disagrees with the contract's text on 248 of 248 ext:19 and star[2] mutants at rung-4 and rung-8 states
+  >>> N4b.5 PASS | W1 disagreements 3980 (> 0); W2 disagreements 1990, 2 n_lifted = 1990; W3 disagreements 248 of 248
+
+=== NODES (judged by the gates of the registered prereg.md) ===
+NODE N4b.0a PASS | preflight(MAIN) returned; text 'all four controls ran and passed' present: True; T03f off-by-one caught line: ['12678/12678']
+NODE N4b.0b PASS | authentic states admitted 1714, refused 0, boundary_X readback mismatches 0
+NODE N4b.0c PASS | replica (all gates on) vs State.admit disagreements 0 of 47106 single-tray mutants; oracle vs contract false_admit 0, false_reject 0
+NODE N4b.0d PASS | XB states per rung 1..8: [12, 16, 16, 16, 16, 16, 16, 16] (each at least 4: True; predicted [12, 16, 16, 16, 16, 16, 16, 16]: equal True)
+NODE N4b.1 PASS | gates A, B, C off: admitted 1990 of 47106 single-tray mutants, predicted 2 n_lifted = 1990, admitted set = [('adj:30031', 'lifted', 1990, 1990)], labels of refusals {'T03f': 45116}
+NODE N4b.2 PASS | alone_G vs vis_G disagreements {'A': 0, 'B': 0, 'C': 0, 'F': 0}; without_F admits classes ['adj:30031', 'ext:17', 'ext:19', 'low:30029', 'sis:23', 'star1', 'star2']; without_C admits ['adj:30031']; without_A admits []; without_B admits []; sole-guard predicate disagreements 0
+NODE N4b.3 PASS | predicted text equals observed on 47106/47106 mutants; (t, m) pairs with a shared factor [(4, 19), (8, 19)]; ext:19 and star2 labels T05 exactly at rungs 4 and 8: True
+NODE N4b.4 PASS | tag-only mutants refused by O8 20343/20343, admitted with O8 off 20343/20343; S6 lane +-1 refused 18000/18000, admitted with the lanes gate off 18000/18000
+NODE N4b.5 PASS | W1 disagreements 3980 (> 0); W2 disagreements 1990, 2 n_lifted = 1990; W3 disagreements 248 of 248
+SUMMARY: PASS 9 FAIL 0 NOT_RUN 0 of 9 nodes

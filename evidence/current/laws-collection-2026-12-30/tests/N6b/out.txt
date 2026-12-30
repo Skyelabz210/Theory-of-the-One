@@ -1,0 +1,29 @@
+N6b run: repair of the N6.2c truncated-signature mutant; offline exact-integer batch (not a CRAM run).
+
+== N6b.1 [offline exact-integer batch] ==
+   window: S_k = {0..k-1} for k in 1,2,3,4; M_11 = multiples of 11 below 1,001 (91 pairs); the full set; all 5,929 x 20,449 = 121,242,121 map pairs by exact class grouping
+   gate  affine maps of Z/77, Z/143 and pairs                             got (5,929, 20,449, 121,242,121) | want (5,929, 20,449, 121,242,121) | OK
+   gate  a. count(full) (the N6.2c value) and signature vectors on the 77 side got (1,002,001, 121) | want (1,002,001, 121) | OK
+   gate  size of M_11 (multiples of 11 below 1,001)                       got 91 | want 91 | OK
+   gate  b. MUTANT S_1: count and signature vectors (77 side, 143 side)   got (11,022,011, 11, 11) | want (11,022,011, 11, 11) | OK
+   gate  b. MUTANT M_11: count and signature vectors (77 side, 143 side)  got (11,022,011, 11, 11) | want (11,022,011, 11, 11) | OK
+   gate  b. both mutants are refused: counts exceed 1,002,001             OK 
+   gate  closed form 11 * 539 * 1,859 (539 = 7*77 maps of Z/77, 1,859 = 13*143 maps of Z/143 per intercept class) got 11,022,011 | want 11,022,011 | OK
+   gate  c. equivalent mutant S_2: count and signature vectors (77 side, 143 side) got (1,002,001, 121, 121) | want (1,002,001, 121, 121) | OK
+   gate  c. equivalent mutant S_3: count and signature vectors (77 side, 143 side) got (1,002,001, 121, 121) | want (1,002,001, 121, 121) | OK
+   gate  c. equivalent mutant S_4: count and signature vectors (77 side, 143 side) got (1,002,001, 121, 121) | want (1,002,001, 121, 121) | OK
+   elapsed_ms 2,630
+RESULT N6b.1 PASS
+
+== N6b.2 [offline exact-integer batch] ==
+   window: slice: f over all 5,929 affine maps of Z/77 x g over 285 maps of Z/143 = 1,689,765 pairs; D2 restricted to S_k, literal with early exit
+   gate  S_1: literal count and grouping count over the slice (285 maps of 143, 1,689,765 pairs) got (153,615, 153,615) | want (153,615, 153,615) | OK
+   gate  S_2: literal count and grouping count over the slice (285 maps of 143, 1,689,765 pairs) got (13,965, 13,965) | want (13,965, 13,965) | OK
+   gate  S_3: literal count and grouping count over the slice (285 maps of 143, 1,689,765 pairs) got (13,965, 13,965) | want (13,965, 13,965) | OK
+   gate  285 * 539 and 285 * 49                                           got (153,615, 13,965) | want (153,615, 13,965) | OK
+   elapsed_ms 863
+RESULT N6b.2 PASS
+
+== SUMMARY ==
+  N6b.1    PASS
+  N6b.2    PASS

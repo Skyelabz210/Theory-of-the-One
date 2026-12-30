@@ -1,0 +1,27 @@
+ran N4b rc 0 ms 4764
+d 8 and T03f elsewhere: True
+  >>> N4b.3 PASS | predicted text equals observed on 47106/47106 mutants; (t, m) pairs with a shared factor [(4, 19), (8, 19)]; ext:19 and star2 labels T05 exactly at rungs 4 and 8: True
+
+=== N4b.4 sole guards beyond value shifts (XA states) ===
+tag-only mutants (authentic value, tag foreign/0) on every tray: refused with exactly the O8 text 20343/20343; admitted when only the binding gate is off 20343/20343
+S6 lane +-1 (6 lanes x 2 signs per state): refused with exactly the lane text 18000/18000; admitted when only the lanes-vs-shell gate is off 18000/18000
+  >>> N4b.4 PASS | tag-only mutants refused by O8 20343/20343, admitted with O8 off 20343/20343; S6 lane +-1 refused 18000/18000, admitted with the lanes gate off 18000/18000
+
+=== N4b.5 power of the comparison: mutants of my own model must disagree with the contract ===
+W1 (model without vis_C): disagrees with alone_C on 3980 mutants (the adj and star0 mutants at lifted states: 1990 + 1990)
+W2 (model with vis_F(adj, lifted) = True, the N4.1g assumption): disagrees with alone_F on 1990 mutants; 2 n_lifted = 1990
+W3 (model view list without star[2]): disagrees with the contract's text on 248 of 248 ext:19 and star[2] mutants at rung-4 and rung-8 states
+  >>> N4b.5 PASS | W1 disagreements 3980 (> 0); W2 disagreements 1990, 2 n_lifted = 1990; W3 disagreements 248 of 248
+
+=== NODES (judged by the gates of the registered prereg.md) ===
+NODE N4b.0a PASS | preflight(MAIN) returned; text 'all four controls ran and passed' present: True; T03f off-by-one caught line: ['12678/12678']
+NODE N4b.0b PASS | authentic states admitted 1714, refused 0, boundary_X readback mismatches 0
+NODE N4b.0c PASS | replica (all gates on) vs State.admit disagreements 0 of 47106 single-tray mutants; oracle vs contract false_admit 0, false_reject 0
+NODE N4b.0d PASS | XB states per rung 1..8: [12, 16, 16, 16, 16, 16, 16, 16] (each at least 4: True; predicted [12, 16, 16, 16, 16, 16, 16, 16]: equal True)
+NODE N4b.1 PASS | gates A, B, C off: admitted 1990 of 47106 single-tray mutants, predicted 2 n_lifted = 1990, admitted set = [('adj:30031', 'lifted', 1990, 1990)], labels of refusals {'T03f': 45116}
+NODE N4b.2 PASS | alone_G vs vis_G disagreements {'A': 0, 'B': 0, 'C': 0, 'F': 0}; without_F admits classes ['adj:30031', 'ext:17', 'ext:19', 'low:30029', 'sis:23', 'star1', 'star2']; without_C admits ['adj:30031']; without_A admits []; without_B admits []; sole-guard predicate disagreements 0
+NODE N4b.3 PASS | predicted text equals observed on 47106/47106 mutants; (t, m) pairs with a shared factor [(4, 19), (8, 19)]; ext:19 and star2 labels T05 exactly at rungs 4 and 8: True
+NODE N4b.4 PASS | tag-only mutants refused by O8 20343/20343, admitted with O8 off 20343/20343; S6 lane +-1 refused 18000/18000, admitted with the lanes gate off 18000/18000
+NODE N4b.5 PASS | W1 disagreements 3980 (> 0); W2 disagreements 1990, 2 n_lifted = 1990; W3 disagreements 248 of 248
+SUMMARY: PASS 9 FAIL 0 NOT_RUN 0 of 9 nodes
+

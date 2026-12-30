@@ -1,0 +1,429 @@
+N6 run: part 'CRAM run' = contract preflight and N6.6; every other node is an 'offline exact-integer batch' part (not a CRAM run).
+=== CRAM setup: N6 STD config (sisters 260, 365, 584, 819, 242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: none (arithmetic checks only)
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N6 PAIR config (sisters 77, 143, 260, 819) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 77     d = gcd(M, a) = 77    guards lanes [7, 11]            reduced modulus a/d = 1
+  sister 143    d = gcd(M, a) = 143   guards lanes [11, 13]           reduced modulus a/d = 1
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 5410805394
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: none (arithmetic checks only)
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+== N6.1 [offline exact-integer batch] ==
+   window: ALL 256 maps f of Z/4 x ALL 46,656 maps g of Z/6 = 11,943,936 pairs, literal enumeration
+   gate  number of f, g, pairs (stated 11,943,936 pairs)              got (256, 46,656, 11,943,936) | want (256, 46,656, 11,943,936) | OK
+   gate  compatible set {x = y mod 2} equals CRT image of Z/12, size 12 OK 
+   gate  n(D1 descend + agree) (stated 46,656 preserving)             got 46,656 | want 46,656 | OK
+   gate  n(D2 preserves every compatible pair)                        got 46,656 | want 46,656 | OK
+   gate  n(D3 a joint update on Z/12 exists)                          got 46,656 | want 46,656 | OK
+   gate  pairs where D1, D2, D3 disagree                              got 0 | want 0 | OK
+   gate  class grouping by signature vector over the 12 compatible pairs got 46,656 | want 46,656 | OK
+   recorded signature vectors seen on f side / g side / both         (16, 64, 4)
+   gate  sum over the 4 maps h of Z/2 of (#f inducing h) * (#g inducing h) got 46,656 | want 46,656 | OK
+   gate  #f inducing each h (4 maps) / #g inducing each h             got ((16, 16, 16, 16), (729, 729, 729, 729)) | want ((16, 16, 16, 16), (729, 729, 729, 729)) | OK
+   gate  closed form 2^2 * 2^4 * 3^6                                  got 46,656 | want 46,656 | OK
+   gate  fraction preserving / all pairs (Fraction)                   got 1/256 | want 1/256 | OK
+   recorded arithmetic observation only: 46,656 = 6^6 = 36^3         (46,656, 46,656, True)
+   -- mutants and controls (each must NOT equal 46,656 unless stated) --
+   gate  #f descending / #g descending (each descends, no agreement)  got (64, 2,916) | want (64, 2,916) | OK
+   gate  MUTANT WEAK (agreement clause dropped) count                 got 186,624 | want 186,624 | OK
+   gate  MUTANT WEAK differs from the stated 46,656                   OK 
+   gate  MUTANT PW (pointwise parity on x = 0..3) count               got 746,496 | want 746,496 | OK
+   gate  MUTANT PW differs from the stated 46,656                     OK 
+   gate  WEAK minus D3                                                got 139,968 | want 139,968 | OK
+   gate  D2 pairs that are not WEAK                                   got 0 | want 0 | OK
+   gate  coprime control Z/4 x Z/3 (d = 1): preserving / all pairs    got (6,912, 6,912) | want (6,912, 6,912) | OK
+   gate  Z/4 x Z/2: preserving / all pairs / WEAK                     got (64, 1,024, 256) | want (64, 1,024, 256) | OK
+   elapsed_ms 8,744
+RESULT N6.1 PASS
+
+== N6.2a [offline exact-integer batch] ==
+   window: git grep (read only) of the repository at its HEAD, the uploads text, and a rerun of the clone's copy of the probe
+   recorded repository HEAD / clone HEAD                             (4f1ea6198712233ea602472cf4925887bbb9adc7, 4f1ea6198712233ea602472cf4925887bbb9adc7)
+   recorded tracked files named dependent_sister_probe.py            (foundations/profinite_bridge/2026-11-20/github_arbitrary_verification/dependent_sister_probe.py)
+   gate  probe file found in the repository                           OK 
+   recorded files whose text mentions dependent_sister_probe         6
+      mention: foundations/profinite_bridge/2026-11-20/README.md
+      mention: foundations/profinite_bridge/2026-11-20/github_arbitrary_verification/dependent_sister_probe.py
+      mention: foundations/profinite_bridge/2026-11-20/github_arbitrary_verification/manifest.json
+      mention: foundations/profinite_bridge/2026-11-20/manifest.json
+      mention: foundations/profinite_bridge/2026-11-20/whitepaper/Arbitrary_Moduli_in_CRAM.md
+      mention: foundations/profinite_bridge/2026-11-20/whitepaper/package_reproduction.py
+   recorded repo hits of the pattern '20,000 [affine|map] pairs' (predicted 0) 0
+   recorded repo hits of the pattern '1,001 compatible'              10
+   recorded files with '1,001 compatible'                            (evidence/current/cram-research-cycle/remaining-loops/PROOF.md, evidence/current/cram-research-cycle/remaining-loops/check_exact.py, evidence/current/cram-research-cycle/remaining-loops/receipts/exact.log, evidence/current/sister-schedule/README.md, evidence/current/sister-schedule/audit.txt, evidence/current/winding-engine/audit.txt, foundations/profinite_bridge/2026-11-20/README.md, foundations/profinite_bridge/2026-11-20/whitepaper/Arbitrary_Moduli_in_CRAM.md, foundations/profinite_bridge/2026-11-20/whitepaper/package_reproduction.py, tools/check_winding_engine.py)
+      hit1001: evidence/current/cram-research-cycle/remaining-loops/PROOF.md:31:For moduli 77 and 143 a pair is compatible exactly when it agrees modulo 11. Each of the 11 shared residues permits seven values on the
+      hit1001: evidence/current/cram-research-cycle/remaining-loops/check_exact.py:95:    print('F04: 1,001 compatible pairs of 11,011; four equal-value foreign contexts refused by reference identity check')
+      hit1001: evidence/current/cram-research-cycle/remaining-loops/receipts/exact.log:2:F04: 1,001 compatible pairs of 11,011; four equal-value foreign contexts refused by reference identity check
+      hit1001: evidence/current/sister-schedule/README.md:15:| Existing integer controls | 30,030 primary tuples; 140 signed source/target cases; 60 star cases; 512 on-demand reads across 256 updates; 1,001 compatib
+      hit1001: evidence/current/sister-schedule/audit.txt:1238:77/143 pullback: 1001 compatible pairs; shared increment preserves every pair.
+      hit1001: evidence/current/winding-engine/audit.txt:312:77/143 pullback: 1001 compatible pairs; shared increment preserves every pair.
+      hit1001: foundations/profinite_bridge/2026-11-20/README.md:47:| Dependent sister example | All 11,011 pairs at moduli 77 and 143 checked; 1,001 compatible pairs and common-polynomial updates | The example does
+      hit1001: foundations/profinite_bridge/2026-11-20/whitepaper/Arbitrary_Moduli_in_CRAM.md:367:The pinned arbitrary-moduli witness separately passes 50,000 sampled projections without coprimality filtering, 48 st
+      hit1001: foundations/profinite_bridge/2026-11-20/whitepaper/package_reproduction.py:85:finds 1,001 compatible pairs, checks 1,001 common-polynomial updates, and rejects
+      hit1001: tools/check_winding_engine.py:215:    print("77/143 pullback: 1001 compatible pairs; shared increment preserves every pair.")
+   recorded uploads files read / files with '20,000 ... pairs' text  (10, {2b252e83: 1})
+      upload 2b252e83: ...bZ/4 times mathbbZ/6 (T08: 11,943,936 pairs, 46,656 preserving) and affine pairs on mathbbZ/77 times mathbbZ/143 (T08b: 20,000 pairs, 1,001 compatible, plus F(x) = x² + 3x + 7 in dependent_sister_probe.py), confirming compatibility holds iff maps agree
+   recorded uploads files mentioning T08b (file prefix: count)       {2b252e83: 3, 4c4150a3: 1, 8471fae9: 3, b8bfee48: 1}
+   gate  probe rerun exit code                                        got 0 | want 0 | OK
+   gate  probe stderr empty                                           got  | want  | OK
+   gate  rerun status                                                 got PASS | want PASS | OK
+   gate  fiber_product carrier_moduli / shared_modulus / joint_period got ((77, 143), 11, 1,001) | want ((77, 143), 11, 1,001) | OK
+   gate  fiber_product all / compatible / incompatible pairs          got (11,011, 1,001, 10,010) | want (11,011, 1,001, 10,010) | OK
+   recorded phase_preservation operator / inputs checked / matches oracle / negative control (F(x) = x^2 + 3*x + 7, 1,001, True, {before: (0, 0), after: (0, 1), rejected: True})
+   gate  rerun JSON equals the recorded JSON in every field except reproducibility.python OK 
+   recorded python: recorded / rerun                                 (3.12.14, 3.13.18)
+   gate  script sha256 (clone copy, repo copy) equals recorded script_sha256 OK d284d0e8cfbc4f41
+   gate  MUTANT compatible_pairs 1001 -> 1002 is flagged by the comparator OK 
+   gate  MUTANT operator text changed is flagged by the comparator    OK 
+   note: the manifest.json next to the probe names the source repository of the recorded run (Skyelabz210/NINE65_v7, a commit that is not this repository)
+   elapsed_ms 686
+RESULT N6.2a PASS
+
+== N6.2b [offline exact-integer batch] ==
+   window: all 11,011 state pairs of Z/77 x Z/143; 220 residues for the descent of F; all 1,001 compatible pairs; delta in [0,143); (a,b,c) in [0,11)^3
+   gate  state pairs / compatible / incompatible                      got (11,011, 1,001, 10,010) | want (11,011, 1,001, 10,010) | OK
+   gate  compatible set equals the CRT image of Z/1001 and W -> pair is injective OK 
+   gate  F descends consistently to Z/11 from Z/77 (77 checks) and Z/143 (143 checks) OK (220 checks)
+   gate  F: outputs compatible, of 1,001 inputs                       got 1,001 | want 1,001 | OK
+   gate  F: outputs equal the reading of F(W) of the CRT source W     got 1,001 | want 1,001 | OK
+   gate  F: distinct outputs / collisions (census U07-emission-census:0054 states 168 and 833) got (168, 833) | want (168, 833) | OK
+   gate  168 = product of (p + 1)/2 over p = 7, 11, 13                got 168 | want 168 | OK
+   gate  census L1 shared +1: outputs agreeing mod 11 / distinct outputs got (1,001, 1,001) | want (1,001, 1,001) | OK
+   gate  census L2 +1 on 77 alone: agreeing / distinct                got (0, 1,001) | want (0, 1,001) | OK
+   gate  census L3 F on both: agreeing / distinct                     got (1,001, 168) | want (1,001, 168) | OK
+   gate  census L4 x^2 on 77 vs x^2 + 1 on 143: agreeing / distinct   got (0, 168) | want (0, 168) | OK
+   gate  T08b: compatible pairs whose single-tray image (a + 1, b) is NOT compatible (Off_by_one 5.2: caught 1,001/1,001) got (1,001, 1,001) | want (1,001, 1,001) | OK
+   gate  F on 77, F + delta on 143: preserved deltas                  got (0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121, 132) | want (0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121, 132) | OK
+   gate  number of preserving deltas / refused deltas                 got (13, 130) | want (13, 130) | OK
+   gate  for delta != 0 the two trays carry different functions       OK 
+   gate  quadratic family: same polynomial on both trays preserves all 1,001 pairs (polynomials) got 1,331 | want 1,331 | OK
+   gate  quadratic family with delta: preserving (polynomial, delta) cases of 190,333 got (17,303, 190,333) | want (17,303, 190,333) | OK
+   gate  MUTANT +1 on tray 77 alone: outputs compatible of 1,001      got 0 | want 0 | OK
+   gate  MUTANT F on 77 with F + 1 on 143: compatible of 1,001        got 0 | want 0 | OK
+   elapsed_ms 2,108
+RESULT N6.2b PASS
+
+== N6.2c [offline exact-integer batch] ==
+   window: all 5,929 affine maps of Z/77 x all 20,449 of Z/143 (121,242,121 pairs) by exact class grouping; literal enumerations of analogues and of a 285-map slice
+   gate  affine maps of Z/77, Z/143, all pairs (= 11,011^2)           got (5,929, 20,449, 121,242,121) | want (5,929, 20,449, 121,242,121) | OK
+   gate  (i) direct-definition grouping: sum over signatures of c77 * c143 got 1,002,001 | want 1,002,001 | OK
+   gate  every affine map of Z/77 and of Z/143 descends to Z/11       OK 
+   gate  (ii) descent grouping: sum over induced maps of c77 * c143   got 1,002,001 | want 1,002,001 | OK
+   gate  (iii) closed form (77 * 143)^2 / 11^2 = 1001^2               got 1,002,001 | want 1,002,001 | OK
+   gate  induced-map classes / maps of Z/77 per class / maps of Z/143 per class got (121, (49), (169)) | want (121, (49), (169)) | OK
+   gate  121 * 49 * 169                                               got 1,002,001 | want 1,002,001 | OK
+   gate  signature classes and induced-map classes coincide (each signature is one induced map, same on both trays, 121 classes) OK 
+   gate  fraction compatible / all pairs (Fraction)                   got 1/121 | want 1/121 | OK
+   -- literal validation of the grouping method on analogues (full pair enumeration, D2 element by element) --
+   gate  Z/6 x Z/9: pairs, literal D2 count, grouping count, (AB)^2/d^2 got (2,916, 324, 324, 324) | want (2,916, 324, 324, 324) | OK
+   gate  Z/10 x Z/15: pairs, literal D2 count, grouping count, (AB)^2/d^2 got (22,500, 900, 900, 900) | want (22,500, 900, 900, 900) | OK
+   gate  Z/14 x Z/21: pairs, literal D2 count, grouping count, (AB)^2/d^2 got (86,436, 1,764, 1,764, 1,764) | want (86,436, 1,764, 1,764, 1,764) | OK
+   gate  Z/15 x Z/21: pairs, literal D2 count, grouping count, (AB)^2/d^2 got (99,225, 11,025, 11,025, 11,025) | want (99,225, 11,025, 11,025, 11,025) | OK
+   gate  literal slice: maps of 143 in the slice / pairs / literal D2 count got (285, 1,689,765, 13,965) | want (285, 1,689,765, 13,965) | OK
+   gate  literal slice count equals the descent count sum over g of #f inducing h(g) got 13,965 | want 13,965 | OK
+   -- mutants (each must differ from 1,002,001) --
+   gate  MUTANT agreement on the slope only (intercept ignored)       got 11,022,011 | want 11,022,011 | OK
+   gate  MUTANT no lock (d = 1): every pair counted                   got 121,242,121 | want 121,242,121 | OK
+   gate  MUTANT signature truncated to its first 3 compatible pairs exceeds 1,002,001 FAILED count 1,002,001
+   recorded truncated-signature count                                1,002,001
+   elapsed_ms 5,376
+RESULT N6.2c FAIL
+
+== N6.2d [offline exact-integer batch] ==
+   window: exact statistics of the stated experiment and the compatible counts of the natural candidate families
+   recorded expectation of compatible among 20,000 uniform affine pairs (Fraction) = 165 + 35/121 (20000/121, 165, 35/121)
+   recorded variance (Fraction)                                      2400000/14641
+   gate  integer part of z^2 for 1,001 observed / isqrt of it (floor of z) got (4,260, 65) | want (4,260, 65) | OK
+   recorded Chebyshev bound 1/z^2 (Fraction, numerator/denominator digits) (6, 10)
+   gate  digits of C(20,000, 1,001) and of 121^1,001                  got (1,724, 2,085) | want (1,724, 2,085) | OK
+   gate  union bound C(20,000, 1,001) / 121^1,001 is below 10^-360    OK 
+   recorded translation pairs x -> x + b1 (Z/77), y -> y + b2 (Z/143): compatible of 11,011 (1,001, 11,011)
+   recorded unit scalings: compatible of 60 * 120 pairs              (720, 7,200)
+   recorded state pairs (a, b): compatible of 11,011                 (1,001, 11,011)
+   recorded same-slope slice (a1 = a2 mod 11 fixed): compatible (b1, b2) of 11,011 1,001
+   reading: 1,001 reproduces as the compatible count of the 11,011 state pairs, of the 11,011 translation pairs and of any same-slope slice, i.e. as lcm(77, 143) = 1,001;
+   as a count among 20,000 uniformly drawn affine pairs it would be about 65 standard deviations above the mean. HYPOTHESIS until the T08b ledger line or the owner's generator is seen.
+   repo hits of '20,000 [affine|map] pairs' (from N6.2a): 0; uploads text hits of '20,000 ... pairs' (numbers only, no generator): 1
+   elapsed_ms 182
+RESULT N6.2d BLOCKED(experiment undefined: no generator for the 20,000 pairs in the repository or the uploads; the T08b ledger is not in scope)
+
+== N6.3a [offline exact-integer batch] ==
+   window: all pairs of full maps for (A,B) in 14 tray pairs up to Z/4 x Z/6 (11,943,936 pairs); D1 vs D2 vs D3 pair by pair
+   gate  Z/2 x Z/2 (d = 2): pairs, D1, D2, D3, closed form, disagreements got (16, 4, 4, 4, 4, 0) | want (16, 4, 4, 4, 4, 0) | OK
+   gate  Z/3 x Z/3 (d = 3): pairs, D1, D2, D3, closed form, disagreements got (729, 27, 27, 27, 27, 0) | want (729, 27, 27, 27, 27, 0) | OK
+   gate  Z/4 x Z/4 (d = 4): pairs, D1, D2, D3, closed form, disagreements got (65,536, 256, 256, 256, 256, 0) | want (65,536, 256, 256, 256, 256, 0) | OK
+   gate  Z/2 x Z/4 (d = 2): pairs, D1, D2, D3, closed form, disagreements got (1,024, 64, 64, 64, 64, 0) | want (1,024, 64, 64, 64, 64, 0) | OK
+   gate  Z/4 x Z/2 (d = 2): pairs, D1, D2, D3, closed form, disagreements got (1,024, 64, 64, 64, 64, 0) | want (1,024, 64, 64, 64, 64, 0) | OK
+   gate  Z/2 x Z/3 (d = 1): pairs, D1, D2, D3, closed form, disagreements got (108, 108, 108, 108, 108, 0) | want (108, 108, 108, 108, 108, 0) | OK
+   gate  Z/3 x Z/4 (d = 1): pairs, D1, D2, D3, closed form, disagreements got (6,912, 6,912, 6,912, 6,912, 6,912, 0) | want (6,912, 6,912, 6,912, 6,912, 6,912, 0) | OK
+   gate  Z/4 x Z/3 (d = 1): pairs, D1, D2, D3, closed form, disagreements got (6,912, 6,912, 6,912, 6,912, 6,912, 0) | want (6,912, 6,912, 6,912, 6,912, 6,912, 0) | OK
+   gate  Z/2 x Z/6 (d = 2): pairs, D1, D2, D3, closed form, disagreements got (186,624, 2,916, 2,916, 2,916, 2,916, 0) | want (186,624, 2,916, 2,916, 2,916, 2,916, 0) | OK
+   gate  Z/6 x Z/2 (d = 2): pairs, D1, D2, D3, closed form, disagreements got (186,624, 2,916, 2,916, 2,916, 2,916, 0) | want (186,624, 2,916, 2,916, 2,916, 2,916, 0) | OK
+   gate  Z/3 x Z/6 (d = 3): pairs, D1, D2, D3, closed form, disagreements got (1,259,712, 1,728, 1,728, 1,728, 1,728, 0) | want (1,259,712, 1,728, 1,728, 1,728, 1,728, 0) | OK
+   gate  Z/6 x Z/3 (d = 3): pairs, D1, D2, D3, closed form, disagreements got (1,259,712, 1,728, 1,728, 1,728, 1,728, 0) | want (1,259,712, 1,728, 1,728, 1,728, 1,728, 0) | OK
+   gate  Z/4 x Z/6 (d = 2): pairs, D1, D2, D3, closed form, disagreements got (11,943,936, 46,656, 46,656, 46,656, 46,656, 0) | want (11,943,936, 46,656, 46,656, 46,656, 46,656, 0) | OK
+   gate  Z/6 x Z/4 (d = 2): pairs, D1, D2, D3, closed form, disagreements got (11,943,936, 46,656, 46,656, 46,656, 46,656, 0) | want (11,943,936, 46,656, 46,656, 46,656, 46,656, 0) | OK
+   recorded total pairs enumerated over the 14 tray pairs (the (4,6) pass is the one of N6.1) 26,862,805
+   gate  MUTANT WEAK differs from D3 on exactly 186,624 - 46,656 pairs of Z/4 x Z/6 got 139,968 | want 139,968 | OK
+   recorded MUTANT PW differs from D3 on this many pairs of Z/4 x Z/6 699,840
+   gate  MUTANT PW differs from D3                                    OK 
+   gate  spot values (6,3): 1,728 of 1,259,712; (2,6): 2,916 of 186,624; (4,4): 256 of 65,536; (2,4): 64 of 1,024; (2,3): 108 of 108 got ((1,728, 1,259,712), (2,916, 186,624), (256, 65,536), (64, 1,024), (108, 108)) | want ((1,728, 1,259,712), (2,916, 186,624), (256, 65,536), (64, 1,024), (108, 108)) | OK
+   elapsed_ms 10,188
+RESULT N6.3a PASS
+
+== N6.3b [offline exact-integer batch] ==
+   window: all 100 affine maps of Z/10 x all 225 of Z/15 = 22,500 pairs (d = 5, L = 30)
+   gate  all 100 + 225 maps descend to Z/5                            OK 
+   gate  pairs / D1 / D2 / D3 / disagreements                         got (22,500, 900, 900, 900, 0) | want (22,500, 900, 900, 900, 0) | OK
+   gate  count equals (AB)^2 / d^2                                    got 900 | want 900 | OK
+   gate  compatible pairs whose joint update is the affine map W -> A W + B with unique A, B in [0,30) got 900 | want 900 | OK
+   gate  other pairs for which no affine (A, B) lifting both maps exists got 21,600 | want 21,600 | OK
+   -- single-tray step mutants (x + s on one tray, identity on the other), literal D2 and D3 --
+   gate  (x + s on Z/10, identity on Z/15) preserved shifts by D2 and by D3 got ((0, 5), (0, 5)) | want ((0, 5), (0, 5)) | OK
+   gate  MUTANT 'any step is fine (d ignored)' disagrees with the literal verdict on shifts got 8 | want 8 | OK
+   gate  (identity on Z/10, y + s on Z/15) preserved shifts by D2 and by D3 got ((0, 5, 10), (0, 5, 10)) | want ((0, 5, 10), (0, 5, 10)) | OK
+   gate  MUTANT 'any step is fine (d ignored)' disagrees with the literal verdict on shifts got 12 | want 12 | OK
+   elapsed_ms 90
+RESULT N6.3b PASS
+
+== N6.3c [offline exact-integer batch] ==
+   window: (A,B) in [2,36]^2, all shifts s of the A-shift and of the B-shift (46,550 triples); shared increments on [2,24]^2; mismatched increments on 5 tray pairs
+   gate  A-shift triples / non-compatible / disagreements with 'non-compatible iff s != 0 mod d' got (23,275, 6,612, 0) | want (23,275, 6,612, 0) | OK
+   gate  B-shift triples / non-compatible / disagreements with 'non-compatible iff s != 0 mod d' got (23,275, 6,612, 0) | want (23,275, 6,612, 0) | OK
+   gate  triples in all / non-compatible in all                       got (46,550, 13,224) | want (46,550, 13,224) | OK
+   gate  MUTANT predicate 'non-compatible iff s != 0' (d ignored): disagreements (A-shift, B-shift, total) got (15,438, 15,438, 30,876) | want (15,438, 15,438, 30,876) | OK
+   gate  shared increments on [2,24]^2: cases / not compatible        got (64,065, 0) | want (64,065, 0) | OK
+   gate  mismatched increments (s on 4, s' on 6): compatible (A*B/d) / disagreements with s = s' mod d got (12, 0) | want (12, 0) | OK
+   gate  mismatched increments (s on 10, s' on 15): compatible (A*B/d) / disagreements with s = s' mod d got (30, 0) | want (30, 0) | OK
+   gate  mismatched increments (s on 6, s' on 9): compatible (A*B/d) / disagreements with s = s' mod d got (18, 0) | want (18, 0) | OK
+   gate  mismatched increments (s on 12, s' on 18): compatible (A*B/d) / disagreements with s = s' mod d got (36, 0) | want (36, 0) | OK
+   gate  mismatched increments (s on 77, s' on 143): compatible (A*B/d) / disagreements with s = s' mod d got (1,001, 0) | want (1,001, 0) | OK
+   elapsed_ms 1,690
+RESULT N6.3c PASS
+
+== N6.3d [offline exact-integer batch] ==
+   window: all affine map triples on the tray triples (4,6,10), (6,10,15), (4,6,9)
+   gate  trays (4, 6, 10) (lcm 60): triples, joint updates (D3k), all-pairs agreement, disagreements got (57,600, 3,600, 3,600, 0) | want (57,600, 3,600, 3,600, 0) | OK
+   gate  MUTANT check only the pair (1,2): admitted / wrongly admitted got (14,400, 10,800) | want (14,400, 10,800) | OK
+   gate  trays (6, 10, 15) (lcm 30): triples, joint updates (D3k), all-pairs agreement, disagreements got (810,000, 900, 900, 0) | want (810,000, 900, 900, 0) | OK
+   gate  MUTANT check only the pair (1,2): admitted / wrongly admitted got (202,500, 201,600) | want (202,500, 201,600) | OK
+   gate  trays (4, 6, 9) (lcm 36): triples, joint updates (D3k), all-pairs agreement, disagreements got (46,656, 1,296, 1,296, 0) | want (46,656, 1,296, 1,296, 0) | OK
+   gate  MUTANT check only the pair (1,2): admitted / wrongly admitted got (11,664, 10,368) | want (11,664, 10,368) | OK
+   elapsed_ms 362
+RESULT N6.3d PASS
+
+== N6.4a [offline exact-integer batch] ==
+   window: the six trays {35, 55, 77, 260, 385, 819}
+   gate  lcm by math.lcm (stated 180,180)                             got 180,180 | want 180,180 | OK
+   gate  smallest t >= 1 divisible by every tray, found by scanning   got 180,180 | want 180,180 | OK
+   gate  prime factorization of 180,180 / 180,180 = 6 * 30,030        got ({2: 2, 3: 2, 5: 1, 7: 1, 11: 1, 13: 1}, True) | want ({2: 2, 3: 2, 5: 1, 7: 1, 11: 1, 13: 1}, True) | OK
+   gate  primes dividing some tray equal S6                           got (2, 3, 5, 7, 11, 13) | want (2, 3, 5, 7, 11, 13) | OK
+   gcd table (tray pair: gcd, S6 lanes of the gcd):
+      (35, 55): g = 5, lanes [5]
+      (35, 77): g = 7, lanes [7]
+      (35, 260): g = 5, lanes [5]
+      (35, 385): g = 35, lanes [5, 7]
+      (35, 819): g = 7, lanes [7]
+      (55, 77): g = 11, lanes [11]
+      (55, 260): g = 5, lanes [5]
+      (55, 385): g = 55, lanes [5, 11]
+      (55, 819): g = 1, lanes []
+      (77, 260): g = 1, lanes []
+      (77, 385): g = 77, lanes [7, 11]
+      (77, 819): g = 7, lanes [7]
+      (260, 385): g = 5, lanes [5]
+      (260, 819): g = 13, lanes [13]
+      (385, 819): g = 7, lanes [7]
+   gate  product of the six trays / product divided by lcm (remainder) got (12,151,767,127,500, 67,442,375, 0) | want (12,151,767,127,500, 67,442,375, 0) | OK
+   elapsed_ms 25
+RESULT N6.4a PASS
+
+== N6.4b [offline exact-integer batch] ==
+   window: git grep -l (read only) for the five named functions and neighbours; uploads text count
+   recorded synchronize_shell_barrier: repo files / uploads (file prefix: count) (0, {2b252e83: 1})
+   recorded heal_shared_factor_phase_slip: repo files / uploads (file prefix: count) (0, {2b252e83: 1})
+   recorded OnlineTopologyGuard: repo files / uploads (file prefix: count) (0, {2b252e83: 1})
+   recorded check_sparse_labeled_lumpability: repo files / uploads (file prefix: count) (0, {2b252e83: 1, d55a71ce: 1})
+   recorded SparseCollisionWitness: repo files / uploads (file prefix: count) (0, {2b252e83: 1})
+   recorded quotient_transition_exists_iff: repo files / uploads (file prefix: count) (0, {2b252e83: 1})
+   recorded nnp_arrow: repo files / uploads (file prefix: count)     (0, {2b252e83: 3, d55a71ce: 6})
+   gate  repo files that contain any of the names                     got 0 | want 0 | OK
+   elapsed_ms 593
+RESULT N6.4b BLOCKED(source not in repo: the five named functions and nnp_arrow_scale.py are not in this repository; the natural claims are tested in N6.4c, N6.4d, N6.4e and N6.5)
+
+== N6.4c [offline exact-integer batch] ==
+   window: depth-first enumeration of pairwise-locked 6-tuples; CRT image of Z/180,180; joint-step orbits; 1,081,080 single-tray steps
+   gate  partial locked counts after 1..6 trays                       got (35, 385, 385, 20,020, 20,020, 180,180) | want (35, 385, 385, 20,020, 20,020, 180,180) | OK
+   gate  final locked count equals lcm                                got 180,180 | want 180,180 | OK
+   gate  CRT image: distinct tuples / equals the locked set           got (180,180, True) | want (180,180, True) | OK
+   gate  W = 180,180 gives the tuple of W = 0                         got (0, 0, 0, 0, 0, 0) | want (0, 0, 0, 0, 0, 0) | OK
+   gate  joint step from the zero tuple: first return / distinct states / all locked / equals locked set got (180,180, 180,180, True, True) | want (180,180, 180,180, True, True) | OK
+   gate  unlocked start (1,0,0,0,0,0): first return / distinct states / locked states among them got (180,180, 180,180, 0) | want (180,180, 180,180, 0) | OK
+   gate  array of CRT-image tuples is entirely locked                 OK 
+   gate  single-tray +1 steps (6 trays x 180,180 locked states = 1,081,080): still locked afterwards got (1,081,080, 0) | want (1,081,080, 0) | OK
+   gate  MUTANT lock modulus lcm(a_i, a_j) instead of gcd: admitted valid states / rejected valid states got (35, 180,145) | want (35, 180,145) | OK
+   gate  MUTANT admits 35, which differs from 180,180                 OK 
+   elapsed_ms 1,573
+RESULT N6.4c PASS
+
+== N6.4d [offline exact-integer batch] ==
+   window: 6 trays, all slips delta in [1, a_i), all 180,180 locked bases: 292,792,500 slip cases (numpy int64), pure-Python cross-check on 1,001 bases
+   gate  bases in the cross-check subset W = 0, 180, ..., 180,000     got 1,001 | want 1,001 | OK
+   gate  slip cases: sum of (a_i - 1) times 180,180                   got 292,792,500 | want 292,792,500 | OK
+   gate  G_i = lcm over partners of gcd(a_i, a_j)                     got (35, 55, 77, 65, 385, 91) | want (35, 55, 77, 65, 385, 91) | OK
+   gate  mismatches between the computed detection and the predicate 'exists partner with delta != 0 mod gcd' over all 292,792,500 cases got 0 | want 0 | OK
+   gate  detected slips in all / undetected in all                    got (290,810,520, 1,981,980) | want (290,810,520, 1,981,980) | OK
+   gate  undetected delta values per tray (35, 55, 77, 260, 385, 819) got ((), (), (), (65, 130, 195), (), (91, 182, 273, 364, 455, 546, 637, 728)) | want ((), (), (), (65, 130, 195), (), (91, 182, 273, 364, 455, 546, 637, 728)) | OK
+   gate  undetected cases tray 260 / tray 819                         got (540,540, 1,441,440) | want (540,540, 1,441,440) | OK
+   gate  detected cases per tray                                      got (6,126,120, 9,729,720, 13,693,680, 46,126,080, 69,189,120, 145,945,800) | want (6,126,120, 9,729,720, 13,693,680, 46,126,080, 69,189,120, 145,945,800) | OK
+   gate  pure-Python vs numpy differences on the 1,001-base subset (1,625 * 1,001 cases) got (0, 1,626,625) | want (0, 1,626,625) | OK
+   gate  false alarms on the unslipped locked states                  got 0 | want 0 | OK
+   -- mutants --
+   gate  MUTANT no locks: mismatches with the predicate (equals the detected cases) got 290,810,520 | want 290,810,520 | OK
+   recorded MUTANT first partner with gcd > 1 only: mismatches with the predicate 34,594,560
+   gate  MUTANT first-partner-only mismatches the predicate           OK 
+   recorded MUTANT lock modulus lcm: false alarms on unslipped locked states 180,145
+   -- variant with the primary tray M = 30,030 as one more partner (bases W, s_M = W mod 30,030) --
+   gate  variant: mismatches with its predicate (exists partner incl. M with delta != 0 mod gcd) got 0 | want 0 | OK
+   gate  variant: undetected cases in all / detected in all           got (540,540, 292,251,960) | want (540,540, 292,251,960) | OK
+   recorded variant: undetected cases per tray                       (0, 0, 0, 180,180, 0, 360,360)
+   reading: the undetected slips are the multiples of G_i; they move only the 2^2 part of tray 260 and the 3^2 part of tray 819 (no partner holds a lock on the second power).
+   elapsed_ms 13,831
+RESULT N6.4d PASS
+
+== N6.4e [offline exact-integer batch] ==
+   window: 6 trays, all 180,180 locked bases, candidate sets C = {c in Z/a_i : tuple with s_i replaced by c is locked} by testing every c
+   gate  |C| over all bases per tray (a_i / G_i)                      got ((1), (1), (1), (4), (1), (9)) | want ((1), (1), (1), (4), (1), (9)) | OK
+   gate  true value inside C on every base / pure-Python differences on the subset (counted together) got 0 | want 0 | OK
+   gate  smallest-candidate rule restores the true value: bases per tray got (180,180, 180,180, 180,180, 45,045, 180,180, 20,020) | want (180,180, 180,180, 180,180, 45,045, 180,180, 20,020) | OK
+   gate  sum over bases of (a_i - |C|) per tray                       got (6,126,120, 9,729,720, 13,693,680, 46,126,080, 69,189,120, 145,945,800) | want (6,126,120, 9,729,720, 13,693,680, 46,126,080, 69,189,120, 145,945,800) | OK
+   gate  consistency: equals the detected slips per tray of N6.4d     got (6,126,120, 9,729,720, 13,693,680, 46,126,080, 69,189,120, 145,945,800) | want (6,126,120, 9,729,720, 13,693,680, 46,126,080, 69,189,120, 145,945,800) | OK
+   gate  46,126,080 = 256 * 180,180 (tray 260) and 145,945,800 = 810 * 180,180 (tray 819) got (46,126,080, 145,945,800) | want (46,126,080, 145,945,800) | OK
+   recorded MUTANT heal with the single partner of largest gcd: |C'| per tray (1, 1, 1, 20, 5, 63)
+   gate  MUTANT single-partner heal is ambiguous (|C'| > 1) for tray 385, where the full lock set gives 1 OK 
+   elapsed_ms 10,154
+RESULT N6.4e PASS
+
+== N6.5 [offline exact-integer batch] ==
+   window: all 1,332 states of the (36, 37) chart; partitions by r, a, q, r mod m, a mod m; all 11,943,936 map pairs of Z/4 x Z/6 for the Update Law link
+   gate  U from (0,0): first return / distinct states (a single cycle) got (1,332, 1,332) | want (1,332, 1,332) | OK
+   gate  q(U(s)) = (q(s) + [r = 35]) mod 37 and r(U(s)) = (r + 1) mod 36 for all 1,332 states OK 
+   gate  witness pairs for the partition by r / by a                  got (0, 0) | want (0, 0) | OK
+   gate  witness pairs for q at unit cadence (35 per q class * 37 classes) got 1,295 | want 1,295 | OK
+   gate  the source's pair (0,0), (35,35): equal q, successors (1,1) and (0,36 mod 37) have q = 0 and q = 1 OK 
+   gate  MUTANT 'q alone predicts the next q at unit cadence' is refused by its witnesses got True | want True | OK
+   gate  r mod m lumpable exactly for m dividing 36 (count in [1,36]) got ((1, 2, 3, 4, 6, 9, 12, 18, 36), 9) | want ((1, 2, 3, 4, 6, 9, 12, 18, 36), 9) | OK
+   gate  a mod m lumpable exactly for m dividing 37 (count in [1,37]) got ((1, 37), 2) | want ((1, 37), 2) | OK
+   gate  MUTANT r mod 5 (5 does not divide 36) is refused             got True | want True | OK
+   gate  closed-shell cadence: U^36(0, a) = (0, a - 1) and q advances by +1, for all 37 values of a OK 
+   gate  q is injective on the r = 0 slice (37 values)                got 37 | want 37 | OK
+   gate  q changes along the 1,332-cycle exactly at the r = 35 -> 0 steps got 37 | want 37 | OK
+   gate  pairs, lumpable for the (x mod 2, y mod 2) partition, lumpable with diagonal blocks to diagonal blocks got (11,943,936, 186,624, 46,656) | want (11,943,936, 186,624, 46,656) | OK
+   gate  lumpable but not preserving                                  got 139,968 | want 139,968 | OK
+   gate  single-tray step (x + 1 on Z/4, identity on Z/6): (lumpable, diagonal preserved) got (True, False) | want (True, False) | OK
+   elapsed_ms 6,653
+RESULT N6.5 PASS
+
+== N6.6 [CRAM run: corrected contract module, unchanged] ==
+   window: STD (260,365,584,819,242) and PAIR (77,143,260,819); 7 base states; v in [1,a) for every sister; shared steps 19 x 17; shared affine maps; heterogeneous maps
+   ---- configuration STD: sisters (260, 365, 584, 819, 242) ----
+      sister 260: d = gcd(M, a) = 130 lanes [2, 5, 13] ; lock modulus L_a at the unlifted states = 260 lanes [2, 5, 13]
+      sister 365: d = gcd(M, a) = 5 lanes [5] ; lock modulus L_a at the unlifted states = 365 lanes [5]
+      sister 584: d = gcd(M, a) = 2 lanes [2] ; lock modulus L_a at the unlifted states = 292 lanes [2]
+      sister 819: d = gcd(M, a) = 273 lanes [3, 7, 13] ; lock modulus L_a at the unlifted states = 273 lanes [3, 7, 13]
+      sister 242: d = gcd(M, a) = 22 lanes [2, 11] ; lock modulus L_a at the unlifted states = 22 lanes [2, 11]
+   gate  STD shared step_add: combinations / failures (admitted and boundary_X = x0 + v) got (323, 0) | want (323, 0) | OK
+   gate  STD displacement cases (7 bases x sum of (a - 1))            got 15,855 | want 15,855 | OK
+   gate  STD verdicts: case-by-case disagreements with the prediction (T05 iff v != 0 mod L_a, else T03f) got 0 | want 0 | OK
+   gate  STD replica of admit (both guards on) vs the real admit: disagreements got 0 | want 0 | OK
+   gate  STD refused by T05 / by T03f / admitted (7 bases)            got (15,764, 91, 0) | want (15,764, 91, 0) | OK
+   gate     STD sister 260 per base (T05, T03f): over 7 bases / 7     got (1,813, 0) | want (1,813, 0) | OK
+   gate     STD sister 365 per base (T05, T03f): over 7 bases / 7     got (2,548, 0) | want (2,548, 0) | OK
+   gate     STD sister 584 per base (T05, T03f): over 7 bases / 7     got (4,074, 7) | want (4,074, 7) | OK
+   gate     STD sister 819 per base (T05, T03f): over 7 bases / 7     got (5,712, 14) | want (5,712, 14) | OK
+   gate     STD sister 242 per base (T05, T03f): over 7 bases / 7     got (1,617, 70) | want (1,617, 70) | OK
+   gate  STD expected-admitted control: v in {0, a, 2a, -a} admitted  got (140, 140) | want (140, 140) | OK
+   gate  STD guard removed (both T05 and T03f off): admitted / displaced cases got (15,855, 15,855) | want (15,855, 15,855) | OK
+   gate  STD T05 off, T03f on: refused by T03f / admitted             got (15,855, 0) | want (15,855, 0) | OK
+   gate  STD T03f off, T05 on: admitted (v = 0 mod L_a) / refused by T05 got (91, 15,764) | want (91, 15,764) | OK
+   gate  STD shared affine map (c, b) on every tray: states / failures got (53,833, 0) | want (53,833, 0) | OK
+   gate  STD heterogeneous affine map on one sister: cases / disagreements with the formula got (48,581, 0) | want (48,581, 0) | OK
+   recorded STD heterogeneous grid verdict totals                    {ADMIT: 996, T05: 46,421, T03f: 1,164}
+   ---- configuration PAIR: sisters (77, 143, 260, 819) ----
+      sister 77: d = gcd(M, a) = 77 lanes [7, 11] ; lock modulus L_a at the unlifted states = 77 lanes [7, 11]
+      sister 143: d = gcd(M, a) = 143 lanes [11, 13] ; lock modulus L_a at the unlifted states = 143 lanes [11, 13]
+      sister 260: d = gcd(M, a) = 130 lanes [2, 5, 13] ; lock modulus L_a at the unlifted states = 130 lanes [2, 5, 13]
+      sister 819: d = gcd(M, a) = 273 lanes [3, 7, 13] ; lock modulus L_a at the unlifted states = 273 lanes [3, 7, 13]
+   gate  PAIR shared step_add: combinations / failures (admitted and boundary_X = x0 + v) got (323, 0) | want (323, 0) | OK
+   gate  PAIR displacement cases (7 bases x sum of (a - 1))           got 9,065 | want 9,065 | OK
+   gate  PAIR verdicts: case-by-case disagreements with the prediction (T05 iff v != 0 mod L_a, else T03f) got 0 | want 0 | OK
+   gate  PAIR replica of admit (both guards on) vs the real admit: disagreements got 0 | want 0 | OK
+   gate  PAIR refused by T05 / by T03f / admitted (7 bases)           got (9,044, 21, 0) | want (9,044, 21, 0) | OK
+   gate     PAIR sister 77 per base (T05, T03f): over 7 bases / 7     got (532, 0) | want (532, 0) | OK
+   gate     PAIR sister 143 per base (T05, T03f): over 7 bases / 7    got (994, 0) | want (994, 0) | OK
+   gate     PAIR sister 260 per base (T05, T03f): over 7 bases / 7    got (1,806, 7) | want (1,806, 7) | OK
+   gate     PAIR sister 819 per base (T05, T03f): over 7 bases / 7    got (5,712, 14) | want (5,712, 14) | OK
+   gate  PAIR expected-admitted control: v in {0, a, 2a, -a} admitted got (112, 112) | want (112, 112) | OK
+   gate  PAIR guard removed (both T05 and T03f off): admitted / displaced cases got (9,065, 9,065) | want (9,065, 9,065) | OK
+   gate  PAIR T05 off, T03f on: refused by T03f / admitted            got (9,065, 0) | want (9,065, 0) | OK
+   gate  PAIR T03f off, T05 on: admitted (v = 0 mod L_a) / refused by T05 got (21, 9,044) | want (21, 9,044) | OK
+   gate  PAIR shared affine map (c, b) on every tray: states / failures got (53,833, 0) | want (53,833, 0) | OK
+   gate  PAIR heterogeneous affine map on one sister: cases / disagreements with the formula got (36,562, 0) | want (36,562, 0) | OK
+   recorded PAIR heterogeneous grid verdict totals                   {ADMIT: 845, T05: 35,214, T03f: 503}
+   gate  PAIR x = 0: shared +1 step admitted, readings on trays (77, 143) got (1, 1) | want (1, 1) | OK
+   gate  PAIR +1 on tray 77 alone: readings (77, 143) / verdict       got ((1, 0), T05) | want ((1, 0), T05) | OK
+   gate  PAIR +1 on tray 143 alone: readings (77, 143) / verdict      got ((0, 1), T05) | want ((0, 1), T05) | OK
+      gate text (77 alone): gate 4 (T05): sister 143 out of lock mod 143
+      gate text (143 alone): gate 4 (T05): sister 77 out of lock mod 77
+   elapsed_ms 2,172
+RESULT N6.6 PASS
+
+== SUMMARY ==
+  N6.1    PASS
+  N6.2a   PASS
+  N6.2b   PASS
+  N6.2c   FAIL
+  N6.2d   BLOCKED(experiment undefined: no generator for the 20,000 pairs in the repository or the uploads; the T08b ledger is not in scope)
+  N6.3a   PASS
+  N6.3b   PASS
+  N6.3c   PASS
+  N6.3d   PASS
+  N6.4a   PASS
+  N6.4b   BLOCKED(source not in repo: the five named functions and nnp_arrow_scale.py are not in this repository; the natural claims are tested in N6.4c, N6.4d, N6.4e and N6.5)
+  N6.4c   PASS
+  N6.4d   PASS
+  N6.4e   PASS
+  N6.5    PASS
+  N6.6    PASS
+total elapsed_ms 64,908
