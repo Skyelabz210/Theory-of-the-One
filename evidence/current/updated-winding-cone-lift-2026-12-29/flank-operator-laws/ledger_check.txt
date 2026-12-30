@@ -1,0 +1,37 @@
+$ python3 -I scripts/ledger.py check LEDGER.jsonl   (exit 0)
+16 cards, 13 nodes; problems: 0
+
+$ python3 -I scripts/ledger.py table LEDGER.jsonl   (exit 0)
+| id | title | classes | flank relation | status | whose | open nodes |
+|---|---|---|---|---|---|---|
+| L-flank-inverse-2 | On the flanks of any shell multiple the inverse of M is c (lower, cM - 1) and -c (upper, cM + 1); the winding is read as c(s - g) and c(g - s) | composition, observation | own-flanks | PROVED | other-agent | 0 |
+| L-arrow-factor-2 | The arrow factor: B^2 - 1 vanishes on both flanks B - 1 and B + 1 of the base B; at a shell multiple the base is cM | boundary, invariant | own-flanks | PROVED | claude | 0 |
+| L-null-cone-2 | The flank reads are the null coordinates of the cone: u = g + K, v = g - K inside the window; the interval is u v = g^2 - K^2 | composition, boundary | cone | PROVED | other-agent | 0 |
+| L-descartes-2 | The Descartes form (sum k)^2 - n sum k^2 has signature (1, n + 1); Apollonian quadruples are its null vectors and its reflections preserve it | invariant, composition | other | AUDITED | other-agent | 1 |
+| L-box-flux-2 | Gauss's law on residue lanes: the box flux of the mean-zero potential is 1 - |B|/V through every box; the boundary-edge count is a product over lanes | boundary, invariant | other | AUDITED | other-agent | 2 |
+| L-carry-source-2 | The source of the winding is the carry wrap: (U + U^-1 - U^M - U^-M) K = [g = M - 1] - [g = 0] | lift, boundary | own-flanks | PROVED | other-agent | 0 |
+| L-winding-sign-2 | The winding sum needs its sign: (2 - U - U^-1)^k [0, d] = sum_w (-1)^(d + wN) C(2k, k + d + wN) | infinite, cyclic | other | AUDITED | other-agent | 1 |
+| L-hop-flank-2 | The hop in phase equals the hop in winding on flank fields (c = 1): U^M + U^-M = U + U^-1 on Z/(M - 1) and Z/(M + 1) | cyclic, composition | own-flanks | PROVED | other-agent | 1 |
+| L-coin-walk-2 | The Pythagorean coin walk (4/5, 3/5) is exactly orthogonal; W + W^T = (4/5)(U + U^-1) x I_2; the uniform mode turns with tangent 3/4 | composition, invariant | other | PROVED | other-agent | 1 |
+| L-carry-current-2 | The carry chain's current: zero for n = 2, 3; at n = 4 the single cycle 0 -> 2 -> 3 -> 1 -> 0 at rate (b^2 - 1)/(144 b^3), every base | cyclic, boundary, invariant | own-flanks | PROVED | other-agent | 3 |
+| L-shadow-vs-current-2 | Dropping the carry is exactly n-to-1 (his shadow entropy, log2 n bits); the current is a different exact measure | observation, boundary | other | CHECKED | his | 0 |
+| L-screened-2 | Screened and unscreened ring operators: invertibility by the rational root theorem, inertia, the square torus, Niven's integer spectrum, the screened modes | boundary, invariant | cyclotomic | AUDITED | other-agent | 1 |
+| L-op-congruence-2 | Report 2's operator congruence with the sign corrected: M(L -+ cI) = ML - I mod (cM -+ 1) on both flanks | composition | own-flanks | PROVED | other-agent | 0 |
+| L-flank-coprime-2 | The two flanks are one tray c^2 M^2 - 1 exactly when cM is even (always at the Safe Basis) | composition, boundary | own-flanks | PROVED | claude | 0 |
+| L-patch-readings-2 | Report 1's readings: the flank signs as a Lorentzian signature, 1^T L = 0 as a discrete Bianchi identity, the shell as the Archimedean place, gravity 'not a force' | observation | other | HYPOTHESIS | other-agent | 1 |
+| L-open-lanes-2 | On the Safe Basis torus a box's boundary is counted by its open lanes: E(r) = 2 d_u (2r+1)^(d_u - 1) prod_(p <= 2r+1) p, d_u = #{p > 2r + 1} | boundary, observation | other | PROVED | claude | 2 |
+
+$ python3 -I scripts/ledger.py dag LEDGER.jsonl   (exit 0)
+- DS-1 [OPEN] (L-descartes-2) needs -: an exact map from Safe Basis readings to Descartes curvatures (report 1's 'discrete coordinates')
+- FS-1 [OPEN] (L-carry-current-2) needs -: the n = 4 current in Lean (the counts as polynomials in b)
+- FS-2 [OPEN] (L-screened-2) needs -: the inertia and determinant statements in core Lean (circulant structure, Chebyshev product)
+- FS-3 [OPEN] (L-hop-flank-2) needs -: the c >= 2 hop law with step 1/c on Z/(cM -+ 1) as a wave law
+- FS-4 [OPEN] (L-carry-current-2) needs -: an exact relation between the shadow entropy log2 n of the dropped carry and the current
+- FS-5 [OPEN] (L-carry-current-2) needs -: the vanishing on both flanks for every n, in Lean: the count matrix is the identity mod b - 1 and the reversal mod b + 1 (his record), so J = 0 there by the Eulerian symmetry whenever n! is prime to the flank
+- FS-6 [OPEN] (L-winding-sign-2) needs -: the signed winding sum in Lean (own binomial, the line identity and its periodization)
+- FX-1 [OPEN] (L-box-flux-2) needs -: the exact potential G on the 30030-site Safe Basis torus (a structured solver: lanes 2 and 3 have integer spectra and split exactly; the rest by lane reflections), so that S1 can be read at points
+- OL-1 [OPEN] (L-open-lanes-2) needs -: the open-lane count on the tower: lanes 17 and 19 riding on top of the Safe Basis, r = 0..9
+- OL-2 [OPEN] (L-open-lanes-2) needs FX-1: the pointwise boundary field against the open-lane exponent (does each edge's field follow (2r+1)^-(d_u - 1) up to a lane factor?)
+- S1 [OPEN] (L-box-flux-2) needs FX-1: his record's distance law at points: the field on the boundary edge by edge
+- S2-S6 [OPEN] (L-patch-readings-2) needs -: his record's nodes S2 to S6 (a source of one sign, a responding cone, the Schrodinger limit's error bound, the arrow's entropy production, scale)
+- S4 [OPEN] (L-coin-walk-2) needs -: his record's Schrodinger-limit error bound for the coin walk: a bound on the distance between the walk and the Schrodinger evolution with mass 3/4, past the exact leading error -(19/54) theta^4 of the band

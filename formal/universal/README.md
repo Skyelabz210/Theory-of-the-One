@@ -120,10 +120,13 @@ rank/crank specialization at eleven against cyclotomic calculations.
 | [SquaresStep](SquaresStep.lean) | 12 |
 | [ShellExhaustion](ShellExhaustion.lean) | 16 |
 | [LaneLock](LaneLock.lean) | 55 |
+| [FlankSpacetime](FlankSpacetime.lean) | 38 |
 | [UniversalKElimination](UniversalKElimination.lean) (imports only) | 0 |
-| **Total** | **581** |
+| **Total** | **619** |
 
-Counts from the 26 December 2026 run of `python3 check_proofs.py --lean lean`: 42 files, status PASS.
+Counts from the 29 December 2026 run of `python3 check_proofs.py --lean lean`: 43 files, status PASS (581 in 42 files on 26 December, before `FlankSpacetime`).
+
+`FlankSpacetime` holds the flank operator laws: the inverse of the shell on both flanks of any multiple and the one-subtraction reads; the two flank readings as the coordinates `g + K` and `g - K` inside the window; the wave law on flank fields; the carry wrap as the source of the winding, for every positive shell and every signed source; the ring potential, scaled to integers; the divergence theorem on the line; the coin walk with coin (4/5, 3/5), scaled by 5; the carry chain's complement-invariant circulations for three and four summands; and where `M^2 - 1` vanishes on the flanks of a multiple. [Record and checks](../../evidence/current/updated-winding-cone-lift-2026-12-29/flank-operator-laws/REPORT.md)
 
 The original compiler receipt and log are retained in `../../evidence/historical/formal/`. Read the root architecture contract before interpreting proof variables as runtime state.
 

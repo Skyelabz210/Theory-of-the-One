@@ -1,0 +1,57 @@
+PREREGISTERED (29 Dec 2026, written before the run). Extra checks for the formalized report; new code from the equations.
+X1. Report 1's two remaining stress tests (quantum, entropy) run as given, in isolation (its gravity test stops the script before them): both pass. Checks: the report's own functions, unchanged.
+X2. Report 1's arrow theorem flank by flank, for M >= 2 and c >= 1: the lower flank cM - 1 divides M^2 - 1 exactly when c = 1 or c = M; the upper flank cM + 1 exactly when c = 1; so the statement as written holds exactly when c = 1. Proof: M^2 - 1 = (cM + 1) q gives q + 1 = M (M - c q), so q >= M - 1, and c >= 2 would give M^2 - 1 >= (2M + 1)(M - 1), i.e. M^2 <= M; M^2 - 1 = (cM - 1) q gives q - 1 = M (c q - M) with c q - M >= 0: if it is 0 then q = 1 and c = M, otherwise q >= M + 1 and c >= 2 would give M^2 <= -M. Checks: every M = 2..200, c = 1..200, computed sets against predicted sets.
+X3. The Safe Basis torus itself (Z/2 x Z/3 x Z/5 x Z/7 x Z/11 x Z/13, 30030 sites as residue tuples, steps +-e_p): it is connected, so ker L = the constants (b_0 = 1) and rank L = V - 1; the divergence theorem holds for a random integer field on every L-infinity box around 4 centres, r = 0..6; |B| and the boundary-edge count E(r) equal prod_p l_p and sum_p [l_p < p] 2 prod_(q != p) l_q with l_p = min(2r + 1, p); so Gauss's law flux = 1 - |B|/30030 holds through every box containing the source. Proof: f^T L f is minus the sum of squared differences over the edges, so L f = 0 forces f constant on each component; the divergence theorem is summation by parts; Gauss's law is the divergence theorem applied to L G = delta - 1/V.
+X4. The open lanes: E(r) = 2 d_u (2r + 1)^(d_u - 1) prod_(p <= 2r + 1) p with d_u = #{p : p > 2r + 1}, the lanes longer than the box, d_u = 6, 4, 3, 2, 2, 1, 0 for r = 0..6. Proof: a lane with p <= 2r + 1 is wrapped (l_p = p) and has no boundary edges; each open lane has 2 boundary edges per line, and the lines number (2r + 1)^(d_u - 1) prod over the wrapped lanes.
+X5. The ring past V = 120: L_+ - (1/V) I has negative index 1 for V <= 39, 3 for 40 <= V <= 157, 5 for 158 <= V <= 355 and 7 for 356 <= V <= 400; the index rises exactly at V = 40, 158, 356. Proof: the eigenvalues are 4 sin^2(pi k/V) - 1/V; mode k (with V - k) joins the negative side when 4 V sin^2(pi k/V) < 1, decided by pi in (333/106, 355/113) and x - x^3/6 <= sin x <= x. Checks: enclosures for every V = 2..400; exact congruence (LDL^T over Q) at V = 39, 40, 157, 158, 355, 356.
+X6. The spectral gap of the Safe Basis torus: its smallest nonzero eigenvalue is 4 sin^2(pi/13) >= 16/169 > 1/30030, so lam = 1/V lies in the gap there; on the plain ring Z/30030 (steps +-1) it does not. Proof: the eigenvalues are sums over the lanes of 4 sin^2(pi k_p/p), and Jordan's inequality sin x >= 2x/pi on [0, pi/2]; on the ring 4 sin^2(pi/V) <= 4 pi^2/V^2 < 1/V since 4 pi^2 < V.
+X7. The coin walk's dispersion: W orthogonal with W + W^-1 = (4/5)(U + U^-1) x I_2 gives cos(omega) = (4/5) cos(theta) in every mode theta = 2 pi k/N, so the characteristic polynomial of W on Z/N is prod_k (x^2 - (8/5) cos(2 pi k/N) x + 1). Proof: W commutes with U; in mode k, W is a 2 x 2 matrix with trace (8/5) cos(2 pi k/N) and determinant 1. Checks: exact characteristic polynomials (Faddeev-LeVerrier over Q) for N = 3, 4, 6, where every cos(2 pi k/N) is rational. Mutants (the massless walk, cos(omega) = cos(theta)) must fail.
+X8. The coin walk's Schrodinger limit: near theta = 0 its band is omega(theta) = omega_0 + (2/3) theta^2 - (19/54) theta^4 + O(theta^6) with cos(omega_0) = 4/5, so the walk's Schrodinger effective mass is exactly 3/4 = tan(omega_0) (his record's 'mass 3/4', record node S4) and the leading error of the Schrodinger approximation is -(19/54) theta^4; for every Pythagorean coin (a, s) the effective mass is s/a. Proof: put omega = omega_0 + sum_k d_k theta^(2k) into cos(omega) = a cos(theta) and match powers of theta^2: -s d_1 = -a/2, then -s d_2 - a d_1^2/2 = a/24. Checks: the exact power series over Q to theta^8 with every order matched; the coins (4/5, 3/5), (3/5, 4/5), (12/13, 5/13), (5/13, 12/13), (15/17, 8/17). Mutants (effective mass = sin(omega_0) = 3/5) must fail.
+KILL: one exact check off its claim; a computed set different from its predicted set; an enclosure that cannot decide; a mutant passing.
+seed: 1941504190
+sha256 of preregistration: 8224be00fa7e7ef0d435855ff15380d4e6ae098a9efa90b5ea7af18e3c145e53
+
+== X1 report 1's quantum and entropy tests, as given, in isolation ==
+exit 0
+  PASS: Quantum amplitude is exact integer winding sum
+  PASS: Entropy production is exact algebraic defect
+== X2 report 1's arrow theorem, flank by flank ==
+window M = 2..200, c = 1..200 (39800 pairs): the lower flank cM - 1 divides M^2 - 1 on 398; computed set = predicted set (c = 1 or c = M): True
+the upper flank cM + 1 divides M^2 - 1 on 199; computed set = predicted set (c = 1): True
+both (report 1's statement as written): 199 pairs, exactly the c = 1 pairs: True; (M, c) = (2, 2): lower flank 3 divides 3: True, upper flank 5 divides 3: False
+== X3 the Safe Basis torus itself: 30030 sites as residue tuples ==
+V = 30030 sites, 12 steps each (lane 2's steps +1 and -1 are two parallel edges); connected: True, so ker L = the constants (b_0 = 1) and rank L = V - 1 = 30029; sum of L f over the torus: 0
+centres [(0, 0, 0, 0, 0, 0), (1, 1, 2, 6, 5, 11), (1, 2, 4, 5, 9, 2), (1, 0, 3, 4, 3, 7)]
+divergence theorem (sum of L f over B = sum of f(out) - f(in) over the boundary edges): 28 of 28 boxes; |B| = prod l_p: 28 of 28; E = sum_p [l_p < p] 2 prod_(q != p) l_q: 28 of 28
+== X4 Gauss's law and the open lanes, the box around the source (the zero tuple) ==
+r = 0: open lanes [2, 3, 5, 7, 11, 13] (d_u = 6), |B| = 1, E = 12 = 2 d_u (2r+1)^(d_u-1) x 1: True; flux of G = 1 - |B|/V = 30029/30030; mean outward field flux/E = 30029/360360
+r = 1: open lanes [5, 7, 11, 13] (d_u = 4), |B| = 486, E = 1296 = 2 d_u (2r+1)^(d_u-1) x 6: True; flux of G = 1 - |B|/V = 4924/5005; mean outward field flux/E = 1231/1621620
+r = 2: open lanes [7, 11, 13] (d_u = 3), |B| = 3750, E = 4500 = 2 d_u (2r+1)^(d_u-1) x 30: True; flux of G = 1 - |B|/V = 876/1001; mean outward field flux/E = 73/375375
+r = 3: open lanes [11, 13] (d_u = 2), |B| = 10290, E = 5880 = 2 d_u (2r+1)^(d_u-1) x 210: True; flux of G = 1 - |B|/V = 94/143; mean outward field flux/E = 47/420420
+r = 4: open lanes [11, 13] (d_u = 2), |B| = 17010, E = 7560 = 2 d_u (2r+1)^(d_u-1) x 210: True; flux of G = 1 - |B|/V = 62/143; mean outward field flux/E = 31/540540
+r = 5: open lanes [13] (d_u = 1), |B| = 25410, E = 4620 = 2 d_u (2r+1)^(d_u-1) x 2310: True; flux of G = 1 - |B|/V = 2/13; mean outward field flux/E = 1/30030
+r = 6: open lanes [] (d_u = 0), |B| = 30030, E = 0 = 2 d_u (2r+1)^(d_u-1) x 30030: True; flux of G = 1 - |B|/V = 0; mean outward field flux/E = None
+(1068 ms)
+== X5 the ring past V = 120: inertia of L_+ - (1/V) I ==
+enclosures (pi in (333/106, 355/113), x - x^3/6 <= sin x <= x) for V = 2..400: undecided []; the index rises at V = [40, 158, 356]; 1 / 3 / 5 / 7 on V <= 39 / 40..157 / 158..355 / 356..400: True
+V = 39: exact congruence (LDL^T over Q) negative index 1; enclosure count 1
+V = 40: exact congruence (LDL^T over Q) negative index 3; enclosure count 3
+V = 157: exact congruence (LDL^T over Q) negative index 3; enclosure count 3
+V = 158: exact congruence (LDL^T over Q) negative index 5; enclosure count 5
+V = 355: exact congruence (LDL^T over Q) negative index 5; enclosure count 5
+V = 356: exact congruence (LDL^T over Q) negative index 7; enclosure count 7
+(115 ms)
+== X6 the spectral gap of the Safe Basis torus ==
+smallest nonzero eigenvalue 4 sin^2(pi/13) >= 4 (2/13)^2 = 16/169 (Jordan, pi/13 in [0, pi/2]); 16/169 > 1/30030: True
+plain ring Z/30030: 4 sin^2(pi/30030) <= 4 (355/113/30030)^2 < 1/30030: True (there 1/V is above the first mode)
+== X7 the coin walk's dispersion cos(omega) = (4/5) cos(theta) ==
+N = 3: W^T W = I: True; characteristic polynomial = prod_k (x^2 - (8/5) cos(2 pi k/N) x + 1): True; massless mutant prod_k (x^2 - 2 cos x + 1) equal: False
+N = 4: W^T W = I: True; characteristic polynomial = prod_k (x^2 - (8/5) cos(2 pi k/N) x + 1): True; massless mutant prod_k (x^2 - 2 cos x + 1) equal: False
+N = 6: W^T W = I: True; characteristic polynomial = prod_k (x^2 - (8/5) cos(2 pi k/N) x + 1): True; massless mutant prod_k (x^2 - 2 cos x + 1) equal: False
+== X8 the coin walk's Schrodinger limit: the band near theta = 0 ==
+coin (4/5, 3/5): omega(theta) - omega_0 = sum d_k theta^(2k) with d_1..d_4 = ['2/3', '-19/54', '1769/4860', '-1159393/2449440']; every order to theta^8 matched: True
+effective mass 1/(2 d_1) = 3/4 = tan(omega_0) = (3/5)/(4/5): True; leading error of the Schrodinger approximation d_2 theta^4 with d_2 = -19/54: True; mutant 'mass = sin(omega_0) = 3/5': False
+other coins: (4/5, 3/5): mass 3/4 = s/a True; (3/5, 4/5): mass 4/3 = s/a True; (12/13, 5/13): mass 5/12 = s/a True; (5/13, 12/13): mass 12/5 = s/a True; (15/17, 8/17): mass 8/15 = s/a True
+
+KILL conditions hit: 0 []   (1279 ms)
+sha256 of this output (all lines above): befc214a4bd4c2a473e48e008ea807adf71cd470da0f611e297cf9a41f510fd0

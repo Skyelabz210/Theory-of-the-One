@@ -1,0 +1,25 @@
+RERUN OF THE ATTACHED PACKAGE (29 Dec 2026). Each script is run as received with python3 -I from an empty folder;
+its output is compared line for line with the attached output. Timings are masked; the output hash includes them, so it is set aside.
+
+identity of the files
+FlankSpacetime.lean sha256 215bf79b12d3594f (the package's report and its receipt say 215bf79b12d3594f)
+report 1's script as I received it on 29 Dec (record folder, scripts_received): sha256 eeb3a69e58a6dad3 (the package ran eeb3a69e58a6dad3)
+report 2's script as I received it: sha256 11236f34434d494f (the package ran 1eddfcbe19fefa45)
+
+verify_patches.py --seed 3081855710: exit 0; KILL conditions hit: 0 []   (ms)
+   against the attached output: 123 lines here, 123 attached; equal line for line (timings and the output hash set aside): True; differing lines: 0
+verify_patches.py --seed 2644483625: exit 0; KILL conditions hit: 0 []   (ms)
+   against the attached output: 123 lines here, 123 attached; equal line for line (timings and the output hash set aside): True; differing lines: 0
+verify_patches.py at a new seed of this run (seed: 2914022842): exit 0; KILL conditions hit: 0 []   (ms)
+
+extra_checks.py --seed 2652757557 --as-given <report 1's script>: exit 0; KILL conditions hit: 0 []   (ms)
+   against the attached output: 56 lines here, 56 attached; equal line for line (timings and the output hash set aside): True; differing lines: 0
+extra_checks.py at a new seed of this run (seed: 1941504190): exit 0; KILL conditions hit: 0 []   (ms)
+
+next_phase_stress_tests_corrected.py: exit 0
+   against the attached output: 3 lines here, 3 attached; equal line for line (timings and the output hash set aside): True; differing lines: 0
+
+his skill's ledger.py check on the attached LEDGER.jsonl: exit 0; 16 cards, 13 nodes; problems: 0  (attached: 16 cards, 13 nodes; problems: 0)
+
+runs that did not reproduce: 0 []
+(24 s)

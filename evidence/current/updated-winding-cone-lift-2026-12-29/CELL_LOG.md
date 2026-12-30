@@ -96,6 +96,11 @@ Opening `notebook.ipynb` in JupyterLab, or following a link or path in it or in 
        wrote results/OP2_winding_report.md
 20:06  cell 55 · Python · 4.5 s — Spot check of the files being committed: rerun four of the extracted cell files in an empty folder and compare their …
        (the kernel had been replaced before this cell: earlier variables were gone)
+20:18  cell 56 · Python · 24 s — Rerun the attached flank-operator-laws scripts as received and compare with their attached outputs
+       (the kernel had been replaced before this cell: earlier variables were gone)
+20:23  cell 57 · Python · 43 s — Exact potential on the Safe Basis torus (30030 residue tuples): Gauss's law, lane marginals, the field edge by edge, …
+20:28  cell 58 · Python · 0.0 s — Write section 33 of the running report from the two new logs (the report file only; no computing)
+       wrote results/OP2_winding_report.md
 ```
 
 <!--

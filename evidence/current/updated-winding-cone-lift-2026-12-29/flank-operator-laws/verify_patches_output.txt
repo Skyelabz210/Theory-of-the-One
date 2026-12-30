@@ -1,0 +1,125 @@
+$ python3 -I verify_patches.py   (exit 0)
+PREREGISTERED (29 Dec 2026, written before the run). Audit of two pasted reports by new code written from the equations, a new seed, full windows, other shells, computed sets and a short proof per claim.
+F1. On the flank trays of any shell multiple, M c = 1 mod (cM - 1) and M (-c) = 1 mod (cM + 1): the inverse of M is c on the lower flank and -c on the upper (report 1 section 1 and its Lean theorem flank_lorentzian_signature; report 2 Test 5a). Proof: cM - (cM - 1) = 1 and -cM - (-(cM + 1)) = 1. Checks: every shell M = 2..200 with c = 1..12; M = 30030 with c = 1..50
+F2. The two flanks are coprime exactly when cM is even, so together they are the one tray c^2 M^2 - 1 exactly then (report 1, deep pattern 3, stated without the condition). Proof: gcd(cM - 1, cM + 1) divides their difference 2, and both are odd iff cM is even. Checks: computed set against predicted set on M = 2..200, c = 1..12
+F3. Report 2's modular operator congruence, corrected sign: M (L - cI) = ML - I mod (cM - 1) AND M (L + cI) = ML - I mod (cM + 1); the printed upper-flank form ML + I is off by the sign of I. Proof: Mc = cM = +1 on the lower flank; Mc = cM = -1 on the upper, so M(L + cI) = ML + cM I = ML - I. Checks: 40 random 5 x 5 integer matrices from the seed, M in {36, 30030}, c = 1..5 Mutants (the printed form M(L + cI) = ML + I) must fail.
+F4. Report 1's Lean theorem arrow_inter_flank_shear ((M^2 - 1) = 0 in ZMod (cM - 1) and in ZMod (cM + 1)) holds for c = 1 and fails for c >= 2 except where (cM - 1) and (cM + 1) both divide c^2 - 1; the corrected statement for every c uses B = cM: B^2 - 1 = 0 mod (B - 1) and mod (B + 1). Proof: on the lower flank M = 1/c, so M^2 - 1 = (1 - c^2)/c^2, zero iff (cM - 1) | (c^2 - 1); the same on the upper flank; B^2 - 1 = (B - 1)(B + 1). Checks: computed set against predicted set on M = 2..60, c = 1..60; the corrected statement on the same window
+C1. The flank reads are the null coordinates of the cone (report 1 section 1, corrected): for X = g + MK inside the window 0 <= K <= g <= M - 2 - K, u = X mod (M - 1) = g + K and v = X mod (M + 1) = g - K, so the interval is u v = g^2 - K^2 (not the shell M), and g = (u + v)/2, K = (u - v)/2. Proof: X = (g + K) + K (M - 1) = (g - K) + K (M + 1), with 0 <= g + K <= M - 2 and 0 <= g - K <= M. Checks: every (g, K) of every shell M = 3..60, both parities; 20000 window points at M = 30030; outside the window the two failure sets {g + K >= M - 1} and {g < K} computed as sets Mutants (the interval equal to the shell M) must fail.
+C2. The Descartes form Q_n(k) = (sum k)^2 - n sum k^2 on n + 2 curvatures has signature (1, n + 1) (report 1 section 1); Apollonian quadruples are its null vectors. Proof: Q_n = J - n I with J the all-ones matrix: eigenvalue (n + 2) - n = 2 on the all-ones vector, -n on its (n + 1)-dimensional complement; the Apollonian reflection k_i -> 2 sum_(j != i) k_j - k_i is the other root of Q_2 = 0 in k_i. Checks: exact inertia for n = 1..12; 2000 quadruples reached from (-1, 2, 2, 3) by random reflections from the seed Mutants (the reflection k_i -> sum_(j != i) k_j - k_i) must fail.
+A1. Report 1's gravity stress test fails as written because its box B = {-3..3} is not reduced mod V: the sites -1, -2, -3 are never seen as inside, so five interior edges are counted as boundary; their sum telescopes to G(1) - G(0) = (V - 1)/(2V), so the printed flux is 1 - 7/37 + 18/37 = 48/37. With B reduced mod V the flux is 1 - |B|/V on every centred box of every ring. Proof: the spurious terms are (G36 - G0) + (G35 - G36) + (G34 - G35) + (G36 - G35) + (G35 - G34) = G36 - G0 = G(1) - G(0). Checks: the report's code line, then every centred box on every ring V = 2..80
+A2. On the lanewise torus of the shell 210 (lanes 2, 3, 5, 7, steps +-e_p) the discrete divergence theorem holds for EVERY field f: the sum over a box of L f equals the sum of f(out) - f(in) over its boundary edges. Proof: L f(x) is the sum of f(y) - f(x) over the edges at x; an edge with both ends in the box appears once with each sign. Checks: a random integer field from the seed, every centre, every L-infinity radius 0..3, and 200 random sets
+A3. Patch A's 'Euler characteristic defect' is the zero-mode obstruction of the Fredholm alternative: the columns of L sum to 0, so L phi = delta has no solution; rank L = V - 1, the zero modes are the constants (one component, b_0 = 1); the mean-zero source delta - 1/V (background density 1/V) has the potential G, and the box flux is 1 - |B|/V. Proof: 1^T L = 0; the torus is connected; Gauss's law is A2 applied to G. Checks: the shell 210: rank by a large-prime rank certificate, G by a solver on the orbits of the lane reflections checked at every site, the flux through every box around the source
+A4. The boundary-edge count of an L-infinity box on the lane torus is sum_p [l_p < p] 2 prod_(q != p) l_q with l_p = min(2r + 1, p); report 1's 2d(2r + 1)^(d - 1) is the case where no lane wraps, which on the Safe Basis is only r = 0. Proof: an arc of l < p cells has two boundary edges per line in its own direction and none when it is the whole lane. Checks: direct counts on the shells 210 and 30030, r = 0..7
+A5. Pointwise, the field on the boundary is not uniform: the inverse-power reading holds as the mean over the boundary edges, flux/E, exactly, not edge by edge (his record's open node S1, the distance law at points). Proof: the mean is flux/E by definition; uniformity is a separate claim. Checks: the box r = 1 around the source on the shell 210: mean, minimum, maximum, number of distinct values
+A6. The source is the carry wrap: (U + U^-1 - U^M - U^-M) K = [g = M - 1] - [g = 0] with K = floor(X/M), g = X mod M. Proof: K(X +- M) = K(X) +- 1, K(X + 1) - K(X) = [g = M - 1], K(X) - K(X - 1) = [g = 0]. Checks: every X in [-3M, 3M) at M = 30030; every X in [-5M, 5M) at every shell M = 2..80 Mutants ([g = M - 1] + [g = 0]) must fail.
+Q1. Patch B's winding sum needs its sign: (2 - U - U^-1)^k [0, d] = sum_w (-1)^(d + wN) C(2k, k + d + wN) on Z/N. Report 1's test omits the sign and passes only because N = 8 and d = 4 are both even; the unsigned sum is right exactly on the computed set where every contributing d + wN is even. Proof: 2 - U - U^-1 = -(U^(1/2) - U^(-1/2))^2, so on the line its k-th power has coefficient (-1)^d C(2k, k + d) at U^d; on Z/N add the windings d + wN. Checks: every N = 2..14, k = 0..14, every d Mutants (the unsigned sum, compared as a set) must fail.
+Q2. Patch B's 'Schrodinger equation' (U + U^-1)^k = (U^M + U^-M)^k holds on flank fields only: as matrices on Z/(M - 1) and Z/(M + 1); not on Z/M or Z/(M + 2); on the flanks of a multiple c >= 2 the winding hop is U^(+-1/c), so the equality holds exactly at c = 1. Proof: U^M = U^1 on Z/(M - 1) and U^-1 on Z/(M + 1); on Z/(cM -+ 1), M = +-1/c. Checks: matrices for M = 3..40; exponent sets for c = 1..6 Mutants (the shell itself and the next tray M + 2) must fail.
+Q3. The coined walk with the Pythagorean coin (4/5, 3/5) is exactly orthogonal over Q, and W + W^T = (4/5)(U + U^-1) x I_2; the uniform mode turns by the angle with cosine 4/5 and sine 3/5 (tan 3/4, his record's 'mass 3/4', node S4). Its continuum limit is the Dirac equation (each component Klein-Gordon), not Proca (report 1, deep pattern 3). Proof: W = S C with S = diag(U, U^-1), C a rotation; W^-1 = C^T S^-1, and the 2 x 2 blocks of W + W^-1 are a(U + U^-1) on the diagonal and 0 off it. Checks: every ring N = 3..24 Mutants (the coin (1/2, 1/2)) must fail.
+Q4. The wave law's solution space on the tray M^2 - 1 has dimension 2M - gcd(M - 1, M + 1): 2M - 1 for even M, where it is exactly the flank fields F(u) + H(v), and 2M - 2 for odd M. Proof: in mode k the symbol is -z^(-Mk)(z^((M-1)k) - 1)(z^((M+1)k) - 1); count the k that kill a factor. Checks: exact rank for M = 3..8; random flank fields from the seed
+E1. Patch C's carry chain (n numbers added in base b, carry 0..n-1): the stationary law is Eulerian/n! in every base; the current J_ij = pi_i P_ij - pi_j P_ji vanishes for n = 2, 3 and is nonzero from n = 4; for n = 4 it is one 4-cycle 0 -> 2 -> 3 -> 1 -> 0 carrying (b^2 - 1)/(144 b^3), for every base b >= 2. Proof: pi P = pi is Holte's theorem; for b >= n each count is a polynomial in b of degree <= n (the closed form, checked against direct counts), so agreement at 5 bases b >= 4 proves the n = 4 formula for all b >= 4; b = 2, 3 directly. Checks: direct counts for n = 2..6, b = 2..40; the closed form against direct counts for b = n..30
+E2. Report 1's formula J_ij = (M^2 - 1) q_ij(M)/(n! M^(n-1)) holds with q_ij a polynomial of degree <= n - 3 with RATIONAL coefficients (n = 4: q = +-1/6 or 0). Proof: for b >= n, J n! b^n is a polynomial of degree <= n; divide exactly by b^3 - b. Checks: interpolation on n + 1 bases, checked on the rest up to 40, n = 4, 5, 6
+E3. 'n = 4 is the threshold' (report 1, garbled as 'the dimension of the circulation space'): the circulations invariant under the complement symmetry i -> n - 1 - i form a space of dimension d_n = (C(n - 1, 2) + 1 - ceil(n/2))/2: 0 for n = 2, 3 and 1 at n = 4. Proof: the symmetry acts on the cycle space with trace 1 - ceil(n/2) (each pair edge {i, n-1-i} reverses; the vertex part removes 1 - (n mod 2)). Checks: exact rank for n = 2..10; the actual currents lie in that space, n = 4..6
+E4. 'The current vanishes on the flanks' holds on the base's own flanks b - 1, b + 1 whenever n! is prime to that flank (his record's condition, missing in the report): there J_ij is defined mod the flank and is 0. Where the condition fails it can be nonzero. Proof: J (n! b^(n-1) den(q)) = (b^2 - 1) times an integer, and the denominator is a unit mod b -+ 1 when n! is. Checks: n = 4..6, b = 2..40, both flanks; M = 30030
+E5. Report 1's 'entropy production is log2 of the fiber size of the dropped carry' is his shadow entropy, a different quantity from the carry chain's current: dropping the carry X -> X mod b on the carry window [0, n b) is exactly n-to-1 (H_shadow = log2 n bits), while the current measures the chain's departure from detailed balance. Proof: the window holds g, g + b, ..., g + (n - 1) b for every residue g. Checks: n = 2..6, b = 2..20
+S1. Report 2 Test 3: L -+ (1/V) I is invertible on every ring (rational root theorem: L is an integer matrix, so a rational eigenvalue is an integer). Proof: the characteristic polynomial is monic with integer coefficients. Checks: det by the Chebyshev product for V = 2..200, both signs; Gaussian determinant for V = 2..25 as the second route
+S2. Report 2 Test 3, corrected: L_+ - (1/V) I is indefinite for EVERY V >= 2 (the constant mode gives -1/V); at V = 40 the modes k = +-1 join it, so its negative index goes from 1 to 3 (the next rise is at V = 158). The screened form L_- - lam I is negative definite. Proof: mu_k = 4 sin^2(pi k/V); 4 V sin^2(pi/V) decreases through 1 between V = 39 and 40, decided by rational enclosures of sin and pi. Checks: exact inertia for V = 2..60 and 80, 100, 120 against the enclosure count
+S3. Report 2 Test 3, 2D: on the square torus R x R, L_+ - (1/R^2) I has exactly one negative eigenvalue for every R >= 2. Proof: Jordan's inequality sin x >= 2x/pi on [0, pi/2] gives mu_min = 4 sin^2(pi/R) >= 16/R^2 > 1/R^2. Checks: exact inertia for R = 2..10
+S4. Report 2 Test 5: for integer lam, L_- - lam I is singular on Z/V exactly when lam = 0, or lam = -4 and 2 | V, lam = -3 and 3 | V, lam = -2 and 4 | V, lam = -1 and 6 | V. Proof: the eigenvalues are 2 cos(2 pi k/V) - 2, rational only at orders 1, 2, 3, 4, 6 (Niven). Checks: the Chebyshev determinant for V = 2..200, lam = -6..2; exact rank for V = 2..20 as the second route
+S5. Report 2 Test 4 (its formulas were lost in the paste), reconstructed: with psi = phi - mean(phi), (L_- - lam) psi = L_- G, i.e. every nonzero mode of psi is G's mode times mu/(mu + lam); mean(phi) = -1/(V lam); psi != G for lam > 0. Proof: (L_- - lam)(phi - mean) = delta + lam mean = delta - 1/V = L_- G. Checks: rings V = 5..24, lam in {1/V, 1/100, 2}
+KILL: one exact check off its claim; a computed set different from its predicted set; a mutant passing everywhere it is tried; an enclosure that cannot decide
+seed: 3081855710
+sha256 of preregistration: 3a4ba8541ab38b13d0c710cbc71466b6024df9ebf81a59a936b3fbbecd676da4
+
+== F1 flank inverses ==
+4876 flank cases (M = 2..200 with c = 1..12; M = 30030 with c = 1..50): M c = 1 on cM - 1 and M (-c) = 1 on cM + 1 off on 0
+
+== F2 coprime flanks exactly when cM is even ==
+coprime pairs 1794 of 2388; equal to the set with cM even: True; M = 30030 always even: every c coprime
+
+== F3 the operator congruence, corrected sign ==
+M(L - cI) = ML - I mod (cM - 1) and M(L + cI) = ML - I mod (cM + 1): 20000 of 20000 entries; printed form ML + I on the upper flank: holds on 0 of 2000 diagonal entries
+
+== F4 the arrow factor on the flanks of a multiple ==
+report 1's statement holds on 59 of 3540 (M, c); computed set = predicted set: True; it holds for c >= 2 at: []; first failure (2, 2): (2^2 - 1) mod 5 = 3
+corrected statement (B = cM): B^2 - 1 = 0 mod (B - 1) and mod (B + 1) on every (M, c): True
+
+== C1 flank reads as null coordinates; the interval ==
+window points of every shell 3..60: 18444; u = g + K, v = g - K, uv = g^2 - K^2, g = (u+v)/2, K = (u-v)/2 on 18444; M = 30030: 20000 of 20000
+outside the window: u misses exactly on {g + K >= M - 1}: True; v misses exactly on {g < K}: True; mutant 'interval = M' true on 38 of 18444
+
+== C2 the Descartes form: signature and its null vectors ==
+signature (1, n + 1) with eigenvectors 1 (eigenvalue 2) and e_0 - e_1 (eigenvalue -n), n = 1..12: 12 of 12
+2000 Apollonian quadruples from (-1, 2, 2, 3): Q_2 = 0 on 2000; mutant reflection keeps Q_2 = 0 on 429 (it is an involution, so walks whose mutant steps cancel return to a null vector)
+
+== A1 report 1's flux test, as written and corrected ==
+as written: flux = 48/37; target 1 - 7/37 = 30/37; interior edges counted as boundary [(34, 35), (35, 34), (35, 36), (36, 35), (0, 36)]; their sum 18/37 = G(1) - G(0) = 18/37
+corrected (B reduced mod V): every centred box of every ring V = 2..80: flux = 1 - |B|/V on 1600 of 1600
+
+== A2 to A5 the lanewise torus of the shell 210 ==
+divergence theorem for a random field: 1040 of 1040 boxes and sets (every centre, radii 0..3, 200 random sets)
+columns of L sum to 0: True; rank L = 209 over GF(1000003), so 209 over Q (at least that, at most V - 1 = 209); orbit solver: 48 orbits; L G = delta - 1/210 at every site: True; sum G = 0
+Gauss's law through the boxes around the source: r = 0: flux 209/210 = 1 - |B|/210 True; r = 1: flux 26/35 = 1 - |B|/210 True; r = 2: flux 2/7 = 1 - |B|/210 True; r = 3: flux 0 = 1 - |B|/210 True
+shell 30030, r = 0: boundary edges direct 12, product formula 12, 2d(2r+1)^(d-1) = 12
+shell 30030, r = 1: boundary edges direct 1296, product formula 1296, 2d(2r+1)^(d-1) = 2916
+shell 30030, r = 2: boundary edges direct 4500, product formula 4500, 2d(2r+1)^(d-1) = 37500
+shell 30030, r = 6: boundary edges direct 0, product formula 0, 2d(2r+1)^(d-1) = 4455516
+product formula = direct count on 16 of 16 (shells 210 and 30030, r = 0..7); report 1's count agrees only at [(7, 0), (13, 0)] (shell's last lane, r)
+box r = 1 around the source (|B| = 54): 72 boundary edges; mean outward difference 13/1260 = flux/E True; distinct values 16; floor(10^6 x min, mean, max) = [5059, 10317, 29078]
+(1424 ms)
+
+== A6 the carry wrap is the source ==
+(U + U^-1 - U^M - U^-M) K = [g = M - 1] - [g = 0] on 212570 of 212570 (shells 2..80 on [-5M, 5M), 30030 on [-3M, 3M)); mutant '+' on 211774
+
+== Q1 the winding sum and its sign ==
+signed winding sum = (2 - U - U^-1)^k [0, d] on 1560 of 1560 (N = 2..14, k = 0..14, every d)
+the unsigned sum agrees on 722 cases; equal to the predicted set (every contributing d + wN even): True; report 1's case (N, k, d) = (8, 10, 4) in it: True; (7, 10, 3) in it: False
+
+== Q2 the hop equality lives on flank fields ==
+U^M + U^-M = U + U^-1 as matrices on Z/(M - 1) and Z/(M + 1), M = 3..40: 75 of 75; on Z/M: 0 of 38; on Z/(M + 2): 0 of 38
+flanks of the multiples c = 1..6: the equality holds exactly at c = 1: True
+
+== Q3 the Pythagorean coin walk ==
+W^T W = I and W + W^T = (4/5)(U + U^-1) x I_2 on every ring N = 3..24: 22 of 22; mutant coin (1/2, 1/2) orthogonal on 0 of 22
+uniform mode: (1, 0) -> (Fraction(4, 5), Fraction(3, 5)): cosine 4/5, sine 3/5, tangent 3/4
+
+== Q4 the wave law's solution space on the tray M^2 - 1 ==
+M = 3: nullity 4 (predicted 4); M = 4: nullity 7 (predicted 7); M = 5: nullity 8 (predicted 8); M = 6: nullity 11 (predicted 11); M = 7: nullity 12 (predicted 12); M = 8: nullity 15 (predicted 15); flank fields killed every time; all equal: True
+(1901 ms)
+
+== E1 the carry chain: stationary law, currents, the n = 4 cycle ==
+pi P = pi with pi = Eulerian/n!: 195 of 195; current zero for n = 2, 3: 78 of 78; nonzero for n = 4..6: 117 of 117
+n = 4: J_02 = (b^2 - 1)/(144 b^3) on 39 of 39 bases; the whole current is the 4-cycle 0 -> 2 -> 3 -> 1 -> 0 at that rate on 39 of 39
+closed form (Diaconis-Fulman, Holte) = direct count on 2350 of 2350 entries (n = 2..6, b = n..30)
+
+== E2 the rational polynomials q_ij ==
+n = 4: polynomial of degree <= n, divisible by b^3 - b, q of degree <= n - 3 on every (i, j): True; coefficient denominators [1, 6]; n = 5: polynomial of degree <= n, divisible by b^3 - b, q of degree <= n - 3 on every (i, j): True; coefficient denominators [1, 2, 4]; n = 6: polynomial of degree <= n, divisible by b^3 - b, q of degree <= n - 3 on every (i, j): True; coefficient denominators [1, 6, 12, 15, 24, 30, 40, 120]
+n = 4: q_02 = [Fraction(1, 6)], q_01 = [Fraction(-1, 6)], q_03 = [Fraction(0, 1)]; n = 5: q_01 = [Fraction(-1, 2), Fraction(-1, 4)]; n = 6: q_01 = [Fraction(-16, 15), Fraction(-11, 12), Fraction(-23, 120)]
+
+== E3 complement-invariant circulations ==
+dimension computed (predicted): n = 2: 0 (0), n = 3: 0 (0), n = 4: 1 (1), n = 5: 2 (2), n = 6: 4 (4), n = 7: 6 (6), n = 8: 9 (9), n = 9: 12 (12), n = 10: 16 (16); actual currents invariant, n = 4..6, b = 10: True
+
+== E4 the current on the base's own flanks ==
+where n! is prime to the flank: J defined and 0 on 1559, not on 0; where it is not: undefined on 1728, defined but nonzero on 872; e.g. ['n = 4, b = 7, flank 8, J_01 = -1/1029: residue 3', 'n = 4, b = 7, flank 8, J_02 = 1/1029: residue 5']
+M = 30030 (flanks 30029 prime and 30031 = 59 x 509): every J_ij of n = 4..6 is 0 on both flanks: True (77 entries)
+
+== E5 the dropped carry is n-to-1 ==
+X -> X mod b on the carry window [0, n b): every fiber has exactly n points, n = 2..6, b = 2..20: True; shadow entropy log2 n bits per dropped carry, while the current (E1) is a separate measure, zero for n = 2, 3 although the fiber is n there too
+(2139 ms)
+
+== S1 rational root: L -+ (1/V) I is invertible ==
+det(L_- -+ (1/V) I) != 0 for V = 2..200, both signs: True; Chebyshev product = Gaussian determinant for V = 2..25: True
+
+== S2 inertia of L_+ - (1/V) I on the ring ==
+negative index = enclosure count on 62 of 62: V = 2: negatives 1 (predicted 1); V = 39: negatives 1 (predicted 1); V = 40: negatives 3 (predicted 3); V = 41: negatives 3 (predicted 3); V = 60: negatives 3 (predicted 3); V = 120: negatives 3 (predicted 3); screened L_- - (1/V) I negative definite, V = 2..30: True
+
+== S3 the square torus R x R ==
+L_+ - (1/R^2) I has exactly one negative eigenvalue for R = 2..10: 9 of 9
+
+== S4 integer lambda: singular exactly by Niven's rule ==
+singular (V, lam) for V = 2..200, lam = -6..2: 448; equal to Niven's rule: True; exact rank agrees for V = 2..20: True
+
+== S5 Test 4 reconstructed: the screened modes ==
+(L_- - lam) psi = L_- G, mean phi = -1/(V lam), psi != G on 60 of 60 (V = 5..24, lam = 1/V, 1/100, 2)
+
+KILL conditions hit: 0 []   (5456 ms)
+sha256 of this output (all lines above): 38ba78bbb1a706edc7afb21d56b3ac4b64d68a684522edbe0be8a18f00ccbdf8

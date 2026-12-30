@@ -2,7 +2,7 @@
 
 Record of one working session, 27 to 29 December 2026 (Anthony Diaz with Claude). It began as a search for where gravity lives in the machine and ended with a chain that joins the winding, the cone, the carry and the arrow.
 
-Everything here is exact integer or exact rational arithmetic. Decimals are printed from integers. No Garner, no mixed radix, no stored K: every K is one modular subtraction at the read. The one floating-point expression in the compute cells is `int(n**0.5)` as the upper bound of a trial-division loop in cells 10 and 12; it enters no result. Nothing in this folder is Lean-checked; proofs are written out in `REPORT.md` and each is checked by an exact run.
+Everything here is exact integer or exact rational arithmetic. Decimals are printed from integers. No Garner, no mixed radix, no stored K: every K is one modular subtraction at the read. The one floating-point expression in the compute cells is `int(n**0.5)` as the upper bound of a trial-division loop in cells 10 and 12; it enters no result. Lean checks one part of it: the 38 theorems of [`formal/universal/FlankSpacetime.lean`](../../../formal/universal/FlankSpacetime.lean), listed against this record in section 33.2 of `REPORT.md`. Everything else rests on proofs written out in `REPORT.md`, each checked by an exact run.
 
 Working name for the lift with both neighbours held together: **Ramanujan cone lift** (the name is the author's to set).
 
@@ -52,13 +52,25 @@ Standing words: **proved** (a written proof in the report, checked by an exact r
 
 **Open:** the rule that sets the flanks' coupling from the carry's potential; a wave law for light whose cone tilts; a scale; point values on larger tori; the nodes listed in sections 30.8, 31.5 and 32.7 of the report.
 
+### Added the evening of 29 December: the Lean check and the Safe Basis torus (section 33)
+
+- **Lean.** `FlankSpacetime.lean` compiles inside `formal/universal/check_proofs.py` on this branch: PASS, 619 theorem declarations in 43 modules, 38 of them new. Proved there for every integer c and M: the two flank reads. Proved for every shell: the readings g + K and g - K inside the window, the wave law on flank fields, the carry as the source for every signed source, the ring potential and its mean, the exact inverse of the coin walk, and that three summands admit no complement-invariant current while four admit one cycle.
+- **The exact potential on the Safe Basis torus** (one direction per lane, 30,030 residue tuples): L G = delta_0 - 1/V on 30,030 of 30,030 sites, sum 0; the flux through 27 boxes read from G itself.
+- **Lane marginal law (proved).** Summed over the other five lanes, the potential is each lane's ring potential t(p - t)/(2p) - (p^2 - 1)/(12p), the same closed form as the carry's on the shell: 41 of 41 lane positions. The whole wall between x_p = r and r + 1 carries (p - 2r - 1)/(2p).
+- **Sub-torus law (proved).** Summed over any set of lanes, the potential is that of the remaining lanes' torus: 1001 of 1001 sites for lanes 7, 11, 13 and 143 of 143 for 11, 13. A lane shorter than the box drops out exactly; at radius 2 the Safe Basis box and the 5 x 5 x 5 box on 7 x 11 x 13 carry the same flux lane by lane.
+- **The field at points (measured).** On a lane's faces the field takes 32 to 288 distinct values, so no law with one value per lane fits the edges; the greatest is at the face centre and a longer lane carries more. Three predictions of mine, all held.
+- **The tower (measured).** With lanes 17 and 19 on top, the box and boundary counts match the open-lane formula at 10 of 10 radii; three lanes are open at radius 5 (13, 17, 19), against radius 2 on the Safe Basis alone (7, 11, 13).
+
+Cell 56 reruns the package (`logs/log_flank_package_rerun.txt`); cell 57 is the torus run (`logs/log_safe_basis_torus_potential.txt`, about 45 s, needs numpy for the count on 9,699,690 sites).
+
 ## What is here
 
 | Path | What it is |
 |---|---|
 | `REPORT.md` | The running report, sections 0 to 32, with every run's exact output and log |
 | `WHITE_PAPER.md` | "The updated winding: white paper", exported from the working document. One drawn figure is carried only by its caption line |
-| `logs/` | 38 run logs, each beginning with its preregistration and its sha256 |
+| `logs/` | 40 run logs, each beginning with its preregistration and its sha256 |
+| `flank-operator-laws/` | The package received from another session on the evening of 29 December (its report, check scripts, outputs, ledger and proof receipt), with this session's reruns; its own `README.md` says whose each file is |
 | `cells/` | Every code cell that ran in the cloud workspace, one file each, with `INDEX.md` |
 | `notebook.ipynb`, `CELL_LOG.md` | The same cells with their outputs, and the run log, as the compute service recorded them |
 | `scripts_received/` | The two verification scripts from another session that section 32.4 ran: as received, and the second with its one-line repair |
