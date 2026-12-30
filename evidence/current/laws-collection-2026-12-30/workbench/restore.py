@@ -7,7 +7,8 @@ Usage:  python3 -I restore.py --scratch DIR [--package PKGDIR] [--repo REPO_CHEC
   PKGDIR   the checkpoint folder (default: the folder that holds this script's parent, i.e. evidence/current/laws-collection-2026-12-30)
 
 It copies workbench/ -> DIR/work, collect/ -> DIR/collect, tests/ -> DIR/tests, connections/ -> DIR/connections, register/ -> DIR/register
-(when present), unpacks workbench/virtual.tar.zst -> DIR/virtual, and rewrites the old scratch path inside text files.
+(when present), unpacks workbench/virtual.tar.zst -> DIR/virtual, and rewrites the old scratch path inside text files
+(except prereg.md: those are hash-bound by tests/PREREG_LOG.tsv).
 It does NOT restore what was never pushed (see RESUME.md section 3): the uploaded documents, the extracted census archive, the Lean toolchain,
 the Python virtual environment and the replay clone of the repository.  Exact integers only; no network access.
 """
@@ -56,6 +57,8 @@ def main():
                     p = os.path.join(root, fn)
                     ext = os.path.splitext(fn)[1].lower()
                     if ext not in TEXT and not fn.endswith(".meta.txt"):
+                        continue
+                    if fn == "prereg.md":          # a registered preregistration is bound by its sha256: never rewrite it
                         continue
                     try:
                         b = open(p, "rb").read()

@@ -1,0 +1,1771 @@
+{
+ "tid": "P2",
+ "title": "Ramanujan congruences p(5n+4), p(7n+5), p(11n+6) and the completeness of {5,7,11} in the tested window",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "431e8b05217274e7c459b992ec78f4ba4a6e8398aea1214264ebe3843928656b",
+ "criteria": [
+  {
+   "id": "P2.1a",
+   "claim": "Gate (PASS needs all): len(T) = N_eff + 1; T[0..10] = [1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42]; T[100] = 190,569,292 (brief; repository oeis_compare_log). Printed, not gated (the repository's own scan also reports these ungated): p(200) = 3,972,999,029,388, p(300) = 9,253,082,936,723,602, p(1000) = 24,061,467,864,032,622,473,692,149,727,991 with match flags; digits and bit length of p(N_eff); sha256",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 3, mismatches 0 | N_eff = 1100006, p(100) = 190569292, p(N_eff) has 1162 digits",
+   "note": ""
+  },
+  {
+   "id": "P2.1b",
+   "claim": "Second method, exact: partitions into parts (dp[s] += dp[s - part], parts 1..300) for every n <= 300, equal to T on 301 of 301 values.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 301 of 301 equal: True",
+   "note": ""
+  },
+  {
+   "id": "P2.1c",
+   "claim": "Third method, exact: Euler's identity n p(n) = sum_{k=1}^{n} sigma(k) p(n - k) (sigma from an exact sieve), equality (not division) at every n in [1, 3000] and at the 33 points j * (N_eff // 32) (j = 1..32) and N_eff. An error at any index below n changes the right side by sigma >= 1 times the error, so passing at the last point certifies the whole prefix against a second identity that does not us",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 2, mismatches 0 | 0 disagreements at 3000 + 33 points: True; last point n = 1100006",
+   "note": ""
+  },
+  {
+   "id": "P2.1d",
+   "claim": "Sanity: T[n+1] >= T[n] for all n, strictly for n >= 1; T[n] >= 1.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 1100006 consecutive comparisons hold",
+   "note": ""
+  },
+  {
+   "id": "P2.1e",
+   "claim": "Mutants that must be caught (the oracle can fail): (i) all signs plus, (ii) only the k(3k-1)/2 family, (iii) alternating every term instead of every pair, (iv) p(0) = 2; each built for n <= 300 and compared with the dp table; the first disagreeing n is printed; gate: all four disagree at some n <= 300. (v) Single-entry corruption: copy T, add 1 at m0 = N_eff // 2 + 4; the identity of P2.1c at n = ",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 5, mismatches 0 | 5 of 5 mutants caught",
+   "note": ""
+  },
+  {
+   "id": "P2.2a",
+   "claim": "Instrument oracle (precondition): the class statistics (count, hits, first failing n) by the slice method used for the big run equal, for all 1,161 classes, a direct double loop (for m in range, m % l == delta, T[m] % l == 0) on the window m <= 20,000; and the instrument reproduces the repository's A08 figures of P2.2e and P2.2g exactly.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 2, mismatches 0 | 1161 of 1161 classes agree",
+   "note": ""
+  },
+  {
+   "id": "P2.2b",
+   "claim": "Headline gate: over all 1,161 classes of the window N_eff, the set {(l, delta) : r = 1} equals {(5,4), (7,5), (11,6)} exactly.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | rate-1 classes [(5, 4), (7, 5), (11, 6)] of 1161",
+   "note": ""
+  },
+  {
+   "id": "P2.2c",
+   "claim": "The three classes: (i) count in the window = (N_eff - delta) // l + 1 for each (predicted at N_eff = N: 220,001, 157,144, 100,001) and hits = count; (ii) the sub-window m <= 300,000 of the repository's scan: counts 60,000, 42,857, 27,273 each with hits = count; (iii) the first 100,001 values of each class (n = 0..100,000, needs N_eff >= 1,100,006): hits = 100,001 each.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 4, mismatches 0 | counts [220001, 157144, 100001], all hits",
+   "note": ""
+  },
+  {
+   "id": "P2.2d",
+   "claim": "First failing index for every class outside the three (1,158 classes): each has a failing n inside the window (gate). Recorded: n_f = first failing n (progression index) and m_f = l n_f + delta: the maximum over l > 11 and over l <= 11 with the class that attains it, the number of classes failing at n = 0, 1, 2, >= 3. This is the \"kill window\": the smallest window that excludes every class with l ",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | l > 11: largest first failing n = 1 at [(29, 26), (41, 35), (43, 27), (43, 38), (53, 52), (59, 54), (67, 47), (71, 43), (71, 55), (71, 64), (73, 46), (83, 29), (89, 25), (97, 44), (97, 70), (101, 13)] ; l <= 11: largest first failing n = 1 at [(11, 8)]",
+   "note": ""
+  },
+  {
+   "id": "P2.2e",
+   "claim": "The repository's figures for l = 13, reproduced exactly from this table: (i) class (13, 6), n = 0..199 (200 values): 21 hits (the \"21/200 = 10.5%\" of A08c); (ii) hits of each delta in [0, 13) over n = 0..99 equal {0: 2, 1: 7, 2: 6, 3: 8, 4: 3, 5: 8, 6: 13, 7: 5, 8: 10, 9: 5, 10: 9, 11: 10, 12: 10} and the best shift is delta = 6 with 13 of 100 (A08d); (iii) T[6] = 11 and 11 is not 0 mod 13 (U04-pr",
+   "rids": [
+    "U04-prime-family:0027",
+    "U04-prime-family:0026"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 3, mismatches 0 | 21 of 200 at delta 6; best of 100 is delta 6 with 13",
+   "note": ""
+  },
+  {
+   "id": "P2.2f",
+   "claim": "Window dependence of the \"10.5%\": gate PASS iff the best-delta rate for l = 13 over the full window N_eff lies in [209/2000, 211/2000) (it rounds to 10.5%).",
+   "rids": [
+    "U04-prime-family:0026",
+    "U05-fifth2-offbyone:0019"
+   ],
+   "status": "FAIL",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches ['in [209/2000, 211/2000)'] | best delta [6], rate 0.096624",
+   "note": "Predicted FAIL in the prereg: the 10.5% is a small-window figure (21 of the first 200 values); in the full window the best delta at l = 13 is still delta 6, at 9.66%."
+  },
+  {
+   "id": "P2.2g",
+   "claim": "\"23 and 73 give 0%\", reproduced at its window: the classes (23, 1) and (73, 70) over n = 0..19 (20 values each, A08e) have 0 hits each.",
+   "rids": [
+    "U04-prime-family:0026"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 0 and 0 hits",
+   "note": ""
+  },
+  {
+   "id": "P2.2h",
+   "claim": "Window dependence of the \"0%\": gate PASS iff both full-window rates of (23, 1) and (73, 70) are exactly 0.",
+   "rids": [
+    "U04-prime-family:0026"
+   ],
+   "status": "FAIL",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches ['rates (23,1), (73,70)'] | (23,1): 2364 of 47827 = 0.049428; (73,70): 205 of 15068 = 0.013604",
+   "note": "Predicted FAIL in the prereg: the 0% is the value over the first 20 values; over the full window the classes have 2,364 and 205 hits."
+  },
+  {
+   "id": "P2.2i",
+   "claim": "The maximum non-1 rate over l > 11 and its distribution (the \"what is not observed\" statement; NOT a proof of completeness).",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | largest rate 0.096624 at (13, 6) over 1133 classes",
+   "note": ""
+  },
+  {
+   "id": "P2.2j",
+   "claim": "Mutants of the classifier, each must fail to look Ramanujan: (i) the six shifted classes p(l n + delta + s), s = +1, -1, for (5,4), (7,5), (11,6) (literal m = l n + delta + s <= N_eff, n >= 0): all six rates < 1; (ii) the three classes tested modulo l + 1 instead of l: all three rates < 1; (iii) single-entry corruption: for each of the three classes add 1 to T[m] at the first member of the class a",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 13, mismatches 0 | 13 mutant checks made",
+   "note": ""
+  },
+  {
+   "id": "P2.2k",
+   "claim": "Extension of the primes (beyond the brief): for every prime l in (101, 10,000] (about 1,200 primes) and every delta in [0, l) find a failing index n with l n + delta <= N_eff by the first-failure search (a class is excluded by one failing n).",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 2, mismatches 0 | 1203 primes, 5735235 classes searched, 0 survivors, largest first failing n = (2, (1193, 718))",
+   "note": ""
+  },
+  {
+   "id": "P2.3a",
+   "claim": "Gate: the primes of S6 that have a class with r = 1 are exactly {5, 7, 11}; lanes 2, 3, 13 have none; the extension lanes 17, 19 and the outer rim 23 have none. Printed table over S6 and 17, 19, 23: lane, l, rule delta (24 delta = 1; none for 2 and 3), best delta (all ties) and its exact rate, the rate of every delta for l = 2 and l = 3, the rate at the rule delta, status (\"Ramanujan class in wind",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 2, mismatches 0 | lanes with a rate-1 class: [5, 7, 11]",
+   "note": ""
+  },
+  {
+   "id": "P2.3b",
+   "claim": "Tiers and pairs, computed from the statuses of P2.3a (not from the sources): gate: the measurement tier {5,7,11} equals the Ramanujan lanes; the fabric tier {2,3} and the boundary tier {13} contain none; the transport core {3,7,11,13} contains exactly {7, 11}; the parking lanes {2, 5} exactly {5}. Pair statuses printed: twin (5,7) both, cousin (7,11) both, twin (11,13) exactly 11, twin (3,5) exact",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 5, mismatches 0 | measurement tier = rate-1 lanes; transport core holds 7 and 11; parking holds 5",
+   "note": ""
+  },
+  {
+   "id": "P2.4a",
+   "claim": "Gate: for l in {5, 7, 11, 13} the computed (l mod 4, is -1 a quadratic residue) equals the skill's table {5: (1, yes), 7: (3, no), 11: (3, no), 13: (1, yes)}; for every odd prime l <= 101 the three computations (nt.jacobi(-1, l), brute force \"some x with x^2 = -1 mod l\", and (-1)^((l-1)/2)) agree and give +1 exactly for l = 1 (mod 4). l = 2 (-1 is 1 mod 2, Kronecker (-1/2) = 1, 2 mod 4 = 2) is pri",
+   "rids": [
+    "U04-prime-family:0021"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 2, mismatches 0 | 25 odd primes agree by three routes; l = 2 is degenerate (Kronecker (-1/2) = 1)",
+   "note": ""
+  },
+  {
+   "id": "P2.4b",
+   "claim": "The relation as observed over the primes 5 <= l <= 101 (24 primes, 12 in each class mod 4): the 2 x 2 table [[Ramanujan and 3 mod 4, Ramanujan and 1 mod 4], [not Ramanujan and 3 mod 4, not Ramanujan and 1 mod 4]], with the exact two-sided Fisher p-value (nt.fisher_two_sided).",
+   "rids": [
+    "U04-prime-family:0021"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | table [[2, 1], [10, 11]], exact two-sided Fisher p = 1/1; three positives give almost no power",
+   "note": ""
+  },
+  {
+   "id": "P2.4c",
+   "claim": "The \"pattern\" is not a rule: gate PASS iff there is a Ramanujan prime with l = 1 (mod 4) (5) and a non-Ramanujan prime with l = 3 (mod 4) (the smallest is 3, the smallest above 11 is 19). Printed: the primes l <= 101 with l = 3 (mod 4) that are not Ramanujan (expected 3, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83), and those with l = 1 (mod 4) that are not Ramanujan (expected 13, 17, 29, 37, 41, 53, 6",
+   "rids": [
+    "U04-prime-family:0021"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 3, mismatches 0 | both lists as registered; 5 = 1 mod 4 has a rate-1 class",
+   "note": ""
+  },
+  {
+   "id": "P2.4d",
+   "claim": "The Kronecker link, computed: the identity (1 - 24 delta | l) = (-1 | l) (24 delta - 1 | l) for every odd prime 5 <= l <= 101 and every delta (gate; the two conventions for the quadratic class of delta differ exactly by the mod-4 character). Recorded, not predicted: for each such l the rate and rho of the class e = 0 (delta = delta_rule, one class), and the pooled rate and rho of the (l-1)/2 class",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 0 exceptions in 1156 pairs",
+   "note": ""
+  },
+  {
+   "id": "P2.4e",
+   "claim": "Mutant rule \"(-1 | l) = +1 iff l = 3 (mod 4)\": must disagree with the computed table at some l (gate; predicted at l = 5). ### P2.5 Prime-power forms (brief P2.5; information only, never a requirement) - **P2.5a**",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 25 disagreements",
+   "note": ""
+  },
+  {
+   "id": "P2.5a",
+   "claim": "Gate: p(25 n + 24) = 0 mod 25, p(49 n + 47) = 0 mod 49, p(121 n + 116) = 0 mod 121 for every n in the window (counts at N: 44,000; 22,449; 9,091 values).",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 3, mismatches 0 | counts [44000, 22449, 9091] all hits",
+   "note": ""
+  },
+  {
+   "id": "P2.5b",
+   "claim": "The tower of register record U06-briefing-cascade:0040 for l in {5, 7, 11}, a = 1..4, with delta_a = 24^-1 mod l^a (pow(24, -1, l^a)): for each the count, the minimum l-adic valuation of p over the class, and the rate of \"= 0 mod l^e\" for e = a (the printed form) and e = a for l = 5, 11 and floor(a/2) + 1 for l = 7 (the form the register's own friction note gives as Watson's modulus).",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 12, mismatches 0 | 12 of 12 classes checked",
+   "note": ""
+  },
+  {
+   "id": "P2.5c",
+   "claim": "The printed form (modulus l^a) for all 12 classes: gate PASS iff all 12 have rate 1.",
+   "rids": [
+    "U05-fifth2-offbyone:0025",
+    "U05-fifth2-offbyone:0026"
+   ],
+   "status": "FAIL",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches ['classes where it does not hold'] | holds at 10 of 12; not at [(7, 3), (7, 4)]",
+   "note": "Predicted FAIL in the prereg at (7,3) and (7,4): the 7-power congruence holds with exponent floor(a/2)+1 (P2.5b passes), not a."
+  },
+  {
+   "id": "P2.5d",
+   "claim": "Mutants: the shifted classes delta_2 +- 1 for 25, 49, 121 and the modulus l^3 for the three a = 2 classes (p(25n+24) mod 125, p(49n+47) mod 343, p(121n+116) mod 1331): all must have rate < 1. ### P2.6 The rule 24 delta = 1 (mod l) (brief P2.6) - **P2.6a** Exact identities (gate): 24*4 = 96 = 1 mod 5; 24*5 = 120 = 1 mod 7; 24*6 = 144 = 1 mod 11 and mod 13 (144 = 143 + 1 = 11*13 + 1); delta_rule(l) ",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 9, mismatches 0 | 9 of 9 checked",
+   "note": ""
+  },
+  {
+   "id": "P2.6a",
+   "claim": "Exact identities (gate): 24*4 = 96 = 1 mod 5; 24*5 = 120 = 1 mod 7; 24*6 = 144 = 1 mod 11 and mod 13 (144 = 143 + 1 = 11*13 + 1); delta_rule(l) from pow(24, -1, l) equals the brute-force search for every prime 5 <= l <= 101; 24 has no inverse mod 2, 3. - **P2.6b** Necessity in the window (gate): every class with r = 1 (l >= 5, from P2.2b) has 24 delta = 1 mod l.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 3, mismatches 0 | 144 = 11*13 + 1 gives delta 6 for both 11 and 13",
+   "note": ""
+  },
+  {
+   "id": "P2.6b",
+   "claim": "Necessity in the window (gate): every class with r = 1 (l >= 5, from P2.2b) has 24 delta = 1 mod l.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 3 of 3",
+   "note": ""
+  },
+  {
+   "id": "P2.6c",
+   "claim": "Sufficiency fails in the window (gate): for every prime 13 <= l <= 101 the class delta_rule(l) has r < 1.",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 0 of 21",
+   "note": ""
+  },
+  {
+   "id": "P2.6d",
+   "claim": "Table (gate: complete): for every prime l <= 101 (l >= 5 has a rule delta): l, delta_rule, rate of that class, rank of its rate among the l classes (1 + number of classes with strictly larger rate), whether it is the unique best delta, whether it is among the best. Recorded, not predicted. - **P2.6e** For l = 13: gate PASS iff the set of best deltas over the full window is {6} (the rule delta is t",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 24 rows; rule class is the unique best at l = [5, 7, 11, 13, 17, 19, 23]",
+   "note": ""
+  },
+  {
+   "id": "P2.6e",
+   "claim": "For l = 13: gate PASS iff the set of best deltas over the full window is {6} (the rule delta is the unique best delta). Not predicted (the repository's A08d has delta = 6 best at n < 100; the casebook's 30,000,000-entry figure suggests the class is above chance, but nothing here is assumed). - **P2.6f** Mutants of the rule: delta' = -24^-1 mod l and delta' = 12^-1 mod l for l = 5, 7, 11 (classes (",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | best [6]",
+   "note": ""
+  },
+  {
+   "id": "P2.6f",
+   "claim": "Mutants of the rule: delta' = -24^-1 mod l and delta' = 12^-1 mod l for l = 5, 7, 11 (classes (5,1), (7,2), (11,5) and (5,3), (7,3), (11,1)): all six rates < 1 (gate). ### P2.7 The composite package 385 = 5 * 7 * 11 (beyond the brief; register U04-prime-family:0033 \"PROVED by CRT\", U05-fifth2-offbyone:0031; 385 divides M with M / 385 = 78 = 2 * 3 * 13) - **P2.7a**",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 6, mismatches 0 | 6 of 6 checked",
+   "note": ""
+  },
+  {
+   "id": "P2.7a",
+   "claim": "Gate: the CRT offsets Delta in [0, M) with Delta = 4 (5), 5 (7), 6 (11) over the factors of M in {35, 55, 77, 385} are 19, 39, 61, 369 (brute-force search); p(M n + Delta) = 0 mod M for every n in the window (counts printed).",
+   "rids": [
+    "U04-prime-family:0033",
+    "U05-fifth2-offbyone:0031"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 8, mismatches 0 | offsets [19, 39, 61, 369], counts [31429, 20000, 14286, 2857], all hits",
+   "note": ""
+  },
+  {
+   "id": "P2.7b",
+   "claim": "Mutants (gate: all < 1): Delta +- 1 for M = 385; the modulus 5,005 = 385 * 13 for the class (385, 369). - **P2.7c** The failure of the 13-composites is carried by lane 13 (recorded + gate): for the classes (65, 19), (65, 24), (91, 19): the hits of p = 0 mod 65 (resp. 91) equal the hits of p = 0 mod 13 over the same class exactly (the other factor is Ramanujan: 24 = 4 mod 5, 19 = 5 mod 7), and all ",
+   "rids": [
+    "U04-prime-family:0033"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 3, mismatches 0 | 3 of 3 checked",
+   "note": ""
+  },
+  {
+   "id": "P2.7c",
+   "claim": "The failure of the 13-composites is carried by lane 13 (recorded + gate): for the classes (65, 19), (65, 24), (91, 19): the hits of p = 0 mod 65 (resp. 91) equal the hits of p = 0 mod 13 over the same class exactly (the other factor is Ramanujan: 24 = 4 mod 5, 19 = 5 mod 7), and all three have rate < 1. The repository's A08i prints 8/50 for (65, 24) and (91, 19): reproduced over n = 0..49 and comp",
+   "rids": [
+    "U04-prime-family:0033"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 4, mismatches 0 | hits mod 65 / 91 equal hits mod 13 in all three classes",
+   "note": ""
+  },
+  {
+   "id": "P2.8a",
+   "claim": "Gate: among primes 5 <= l <= 101 the set {l : dim S_{l-1}(SL2(Z)) = 0} equals {l : some class has r = 1} = {5, 7, 11} (an observed equality of two finite sets, not a mechanism). Recorded: for l = 2, 3 (weights 1, 2, outside the theory's l >= 5) dim S = 0 and no class has r = 1: the equivalence is not claimed there. - **P2.8b** Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if ",
+   "rids": [
+    "U04-prime-family:0020",
+    "U04-prime-family:0118",
+    "U03-fifth-operator:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | both sets are [5, 7, 11]; l = 2, 3 have dim 0 and no rate-1 class (outside l >= 5)",
+   "note": ""
+  },
+  {
+   "id": "P2.8b",
+   "claim": "Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if k = 2 mod 12 else floor(k/12); k odd or k = 2: 0) equals max(0, #{(a, b) : 4a + 6b = k} - 1) (monomials E4^a E6^b) for every k <= 100 (gate). - **P2.8c** Mutant formula \"floor(k/12)\" for all k >= 4 disagrees with the oracle at some k (gate). ## 3. What is recorded and not predicted Every rate other than the three and the pooled",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | 0 disagreements",
+   "note": ""
+  },
+  {
+   "id": "P2.8c",
+   "claim": "Mutant formula \"floor(k/12)\" for all k >= 4 disagrees with the oracle at some k (gate). ## 3. What is recorded and not predicted Every rate other than the three and the pooled/class statistics of P2.2i, P2.4d, P2.6d, P2.6e; the best deltas; the first-failure statistics; the 30,000,000-entry comparison of P2.2f; the pair statuses are computed from them. The run prints each number it records. No rec",
+   "rids": [
+    "U04-prime-family:0015",
+    "U04-prime-family:0016",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "m <= N_eff = 1,100,006 (full table)",
+   "observed": "gates 1, mismatches 0 | first disagreement k = 14",
+   "note": ""
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1a",
+   "result": "holds in the window: gates 3, mismatches 0 | N_eff = 1100006, p(100) = 190569292, p(N_eff) has 1162 digits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1a",
+   "result": "holds in the window: gates 3, mismatches 0 | N_eff = 1100006, p(100) = 190569292, p(N_eff) has 1162 digits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1a",
+   "result": "holds in the window: gates 3, mismatches 0 | N_eff = 1100006, p(100) = 190569292, p(N_eff) has 1162 digits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | 301 of 301 equal: True",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | 301 of 301 equal: True",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | 301 of 301 equal: True",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 disagreements at 3000 + 33 points: True; last point n = 1100006",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 disagreements at 3000 + 33 points: True; last point n = 1100006",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 disagreements at 3000 + 33 points: True; last point n = 1100006",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1d",
+   "result": "holds in the window: gates 1, mismatches 0 | 1100006 consecutive comparisons hold",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1d",
+   "result": "holds in the window: gates 1, mismatches 0 | 1100006 consecutive comparisons hold",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1d",
+   "result": "holds in the window: gates 1, mismatches 0 | 1100006 consecutive comparisons hold",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1e",
+   "result": "holds in the window: gates 5, mismatches 0 | 5 of 5 mutants caught",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1e",
+   "result": "holds in the window: gates 5, mismatches 0 | 5 of 5 mutants caught",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.1e",
+   "result": "holds in the window: gates 5, mismatches 0 | 5 of 5 mutants caught",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | 1161 of 1161 classes agree",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | 1161 of 1161 classes agree",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | 1161 of 1161 classes agree",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2b",
+   "result": "holds in the window: gates 1, mismatches 0 | rate-1 classes [(5, 4), (7, 5), (11, 6)] of 1161",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2b",
+   "result": "holds in the window: gates 1, mismatches 0 | rate-1 classes [(5, 4), (7, 5), (11, 6)] of 1161",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2b",
+   "result": "holds in the window: gates 1, mismatches 0 | rate-1 classes [(5, 4), (7, 5), (11, 6)] of 1161",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2c",
+   "result": "holds in the window: gates 4, mismatches 0 | counts [220001, 157144, 100001], all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2c",
+   "result": "holds in the window: gates 4, mismatches 0 | counts [220001, 157144, 100001], all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2c",
+   "result": "holds in the window: gates 4, mismatches 0 | counts [220001, 157144, 100001], all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2d",
+   "result": "holds in the window: gates 1, mismatches 0 | l > 11: largest first failing n = 1 at [(29, 26), (41, 35), (43, 27), (43, 38), (53, 52), (59, 54), (67, 47), (71, 43), (71, 55), (71, 64), (73, 46), (83, 29), (89, 25), (97, 44), (97, 70), (101, 13)] ; l <= 11: largest first failing n = 1 at [(11, 8)]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2d",
+   "result": "holds in the window: gates 1, mismatches 0 | l > 11: largest first failing n = 1 at [(29, 26), (41, 35), (43, 27), (43, 38), (53, 52), (59, 54), (67, 47), (71, 43), (71, 55), (71, 64), (73, 46), (83, 29), (89, 25), (97, 44), (97, 70), (101, 13)] ; l <= 11: largest first failing n = 1 at [(11, 8)]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2d",
+   "result": "holds in the window: gates 1, mismatches 0 | l > 11: largest first failing n = 1 at [(29, 26), (41, 35), (43, 27), (43, 38), (53, 52), (59, 54), (67, 47), (71, 43), (71, 55), (71, 64), (73, 46), (83, 29), (89, 25), (97, 44), (97, 70), (101, 13)] ; l <= 11: largest first failing n = 1 at [(11, 8)]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0027",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2e",
+   "result": "holds in the window: gates 3, mismatches 0 | 21 of 200 at delta 6; best of 100 is delta 6 with 13",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0026",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2e",
+   "result": "holds in the window: gates 3, mismatches 0 | 21 of 200 at delta 6; best of 100 is delta 6 with 13",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0026",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P2.2f",
+   "result": "status FAIL: gates 1, mismatches ['in [209/2000, 211/2000)'] | best delta [6], rate 0.096624",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0019",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P2.2f",
+   "result": "status FAIL: gates 1, mismatches ['in [209/2000, 211/2000)'] | best delta [6], rate 0.096624",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0026",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2g",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 and 0 hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0026",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P2.2h",
+   "result": "status FAIL: gates 1, mismatches ['rates (23,1), (73,70)'] | (23,1): 2364 of 47827 = 0.049428; (73,70): 205 of 15068 = 0.013604",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2i",
+   "result": "holds in the window: gates 1, mismatches 0 | largest rate 0.096624 at (13, 6) over 1133 classes",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2i",
+   "result": "holds in the window: gates 1, mismatches 0 | largest rate 0.096624 at (13, 6) over 1133 classes",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2i",
+   "result": "holds in the window: gates 1, mismatches 0 | largest rate 0.096624 at (13, 6) over 1133 classes",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2j",
+   "result": "holds in the window: gates 13, mismatches 0 | 13 mutant checks made",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2j",
+   "result": "holds in the window: gates 13, mismatches 0 | 13 mutant checks made",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2j",
+   "result": "holds in the window: gates 13, mismatches 0 | 13 mutant checks made",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2k",
+   "result": "holds in the window: gates 2, mismatches 0 | 1203 primes, 5735235 classes searched, 0 survivors, largest first failing n = (2, (1193, 718))",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2k",
+   "result": "holds in the window: gates 2, mismatches 0 | 1203 primes, 5735235 classes searched, 0 survivors, largest first failing n = (2, (1193, 718))",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.2k",
+   "result": "holds in the window: gates 2, mismatches 0 | 1203 primes, 5735235 classes searched, 0 survivors, largest first failing n = (2, (1193, 718))",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | lanes with a rate-1 class: [5, 7, 11]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | lanes with a rate-1 class: [5, 7, 11]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | lanes with a rate-1 class: [5, 7, 11]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.3b",
+   "result": "holds in the window: gates 5, mismatches 0 | measurement tier = rate-1 lanes; transport core holds 7 and 11; parking holds 5",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.3b",
+   "result": "holds in the window: gates 5, mismatches 0 | measurement tier = rate-1 lanes; transport core holds 7 and 11; parking holds 5",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.3b",
+   "result": "holds in the window: gates 5, mismatches 0 | measurement tier = rate-1 lanes; transport core holds 7 and 11; parking holds 5",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0021",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4a",
+   "result": "holds in the window: gates 2, mismatches 0 | 25 odd primes agree by three routes; l = 2 is degenerate (Kronecker (-1/2) = 1)",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0021",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4b",
+   "result": "holds in the window: gates 1, mismatches 0 | table [[2, 1], [10, 11]], exact two-sided Fisher p = 1/1; three positives give almost no power",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0021",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4c",
+   "result": "holds in the window: gates 3, mismatches 0 | both lists as registered; 5 = 1 mod 4 has a rate-1 class",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4d",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 exceptions in 1156 pairs",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4d",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 exceptions in 1156 pairs",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4d",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 exceptions in 1156 pairs",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4e",
+   "result": "holds in the window: gates 1, mismatches 0 | 25 disagreements",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4e",
+   "result": "holds in the window: gates 1, mismatches 0 | 25 disagreements",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.4e",
+   "result": "holds in the window: gates 1, mismatches 0 | 25 disagreements",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | counts [44000, 22449, 9091] all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | counts [44000, 22449, 9091] all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | counts [44000, 22449, 9091] all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5b",
+   "result": "holds in the window: gates 12, mismatches 0 | 12 of 12 classes checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5b",
+   "result": "holds in the window: gates 12, mismatches 0 | 12 of 12 classes checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5b",
+   "result": "holds in the window: gates 12, mismatches 0 | 12 of 12 classes checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0025",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "STATED",
+   "test": "P2.5c",
+   "result": "status FAIL: gates 1, mismatches ['classes where it does not hold'] | holds at 10 of 12; not at [(7, 3), (7, 4)]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0026",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "STATED",
+   "test": "P2.5c",
+   "result": "status FAIL: gates 1, mismatches ['classes where it does not hold'] | holds at 10 of 12; not at [(7, 3), (7, 4)]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5d",
+   "result": "holds in the window: gates 9, mismatches 0 | 9 of 9 checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5d",
+   "result": "holds in the window: gates 9, mismatches 0 | 9 of 9 checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.5d",
+   "result": "holds in the window: gates 9, mismatches 0 | 9 of 9 checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6a",
+   "result": "holds in the window: gates 3, mismatches 0 | 144 = 11*13 + 1 gives delta 6 for both 11 and 13",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6a",
+   "result": "holds in the window: gates 3, mismatches 0 | 144 = 11*13 + 1 gives delta 6 for both 11 and 13",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6a",
+   "result": "holds in the window: gates 3, mismatches 0 | 144 = 11*13 + 1 gives delta 6 for both 11 and 13",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6b",
+   "result": "holds in the window: gates 1, mismatches 0 | 3 of 3",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6b",
+   "result": "holds in the window: gates 1, mismatches 0 | 3 of 3",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6b",
+   "result": "holds in the window: gates 1, mismatches 0 | 3 of 3",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6c",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 of 21",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6c",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 of 21",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6c",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 of 21",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6d",
+   "result": "holds in the window: gates 1, mismatches 0 | 24 rows; rule class is the unique best at l = [5, 7, 11, 13, 17, 19, 23]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6d",
+   "result": "holds in the window: gates 1, mismatches 0 | 24 rows; rule class is the unique best at l = [5, 7, 11, 13, 17, 19, 23]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6d",
+   "result": "holds in the window: gates 1, mismatches 0 | 24 rows; rule class is the unique best at l = [5, 7, 11, 13, 17, 19, 23]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6e",
+   "result": "holds in the window: gates 1, mismatches 0 | best [6]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6e",
+   "result": "holds in the window: gates 1, mismatches 0 | best [6]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6e",
+   "result": "holds in the window: gates 1, mismatches 0 | best [6]",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6f",
+   "result": "holds in the window: gates 6, mismatches 0 | 6 of 6 checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6f",
+   "result": "holds in the window: gates 6, mismatches 0 | 6 of 6 checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.6f",
+   "result": "holds in the window: gates 6, mismatches 0 | 6 of 6 checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0033",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.7a",
+   "result": "holds in the window: gates 8, mismatches 0 | offsets [19, 39, 61, 369], counts [31429, 20000, 14286, 2857], all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0031",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.7a",
+   "result": "holds in the window: gates 8, mismatches 0 | offsets [19, 39, 61, 369], counts [31429, 20000, 14286, 2857], all hits",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0033",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.7b",
+   "result": "holds in the window: gates 3, mismatches 0 | 3 of 3 checked",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0033",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P2.7c",
+   "result": "holds in the window: gates 4, mismatches 0 | hits mod 65 / 91 equal hits mod 13 in all three classes",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0020",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8a",
+   "result": "holds in the window: gates 1, mismatches 0 | both sets are [5, 7, 11]; l = 2, 3 have dim 0 and no rate-1 class (outside l >= 5)",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0118",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8a",
+   "result": "holds in the window: gates 1, mismatches 0 | both sets are [5, 7, 11]; l = 2, 3 have dim 0 and no rate-1 class (outside l >= 5)",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U03-fifth-operator:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8a",
+   "result": "holds in the window: gates 1, mismatches 0 | both sets are [5, 7, 11]; l = 2, 3 have dim 0 and no rate-1 class (outside l >= 5)",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8b",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8b",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8b",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0015",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8c",
+   "result": "holds in the window: gates 1, mismatches 0 | first disagreement k = 14",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U04-prime-family:0016",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8c",
+   "result": "holds in the window: gates 1, mismatches 0 | first disagreement k = 14",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "family": "partition congruences"
+   },
+   "basis": "COMPUTED",
+   "test": "P2.8c",
+   "result": "holds in the window: gates 1, mismatches 0 | first disagreement k = 14",
+   "window": "m <= N_eff = 1,100,006 (full table)"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P2-D1",
+   "claim": "{5,7,11} are the only primes with a first-order rate-1 class, for every l and every n.",
+   "test": "P2.2b, P2.2k",
+   "inputs": "longer table; l > 10,000",
+   "gate": "pass: 0 survivors in each extended window",
+   "status": "PASS",
+   "next": "extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here)"
+  },
+  {
+   "id": "P2-D2",
+   "claim": "The skill's 'proved computationally'.",
+   "test": "P2.2",
+   "inputs": "this window",
+   "gate": "a finite window is a witness, not a proof",
+   "status": "PASS",
+   "next": "state the window with the claim (m <= 1,100,006 here)"
+  },
+  {
+   "id": "P2-D3",
+   "claim": "Rate-1 status is associated with l mod 4.",
+   "test": "P2.4b",
+   "inputs": "primes 5 to 101",
+   "gate": "exact Fisher test",
+   "status": "PASS",
+   "next": "three positives give almost no power (p = 1); no further test defined"
+  },
+  {
+   "id": "P2-D4",
+   "claim": "The rule class delta = 24^-1 mod l sits above chance for l >= 13.",
+   "test": "P2.2f, P2.2i, P2.6d",
+   "inputs": "full table",
+   "gate": "z^2 of the class against chance",
+   "status": "PENDING",
+   "next": "observed: (13,6) rho 1.2561 with z^2 462.55 and (23,1) rho 1.1368 with z^2 40.71 are the two largest z^2 of 1,133 classes; a longer table and a preregistered test of the rule class for l = 13..101 is next"
+  },
+  {
+   "id": "P2-D5",
+   "claim": "Lanes 2 and 3 in the l >= 5 theory.",
+   "test": "none defined",
+   "inputs": "-",
+   "gate": "-",
+   "status": "PENDING",
+   "next": "define a test with Acid's reading of lanes 2 and 3"
+  },
+  {
+   "id": "P2-D6",
+   "claim": "5 is an exception because it ramifies in Q(sqrt 5).",
+   "test": "none defined (MENTIONED)",
+   "inputs": "-",
+   "gate": "-",
+   "status": "PENDING",
+   "next": "state the mechanism, then preregister"
+  }
+ ],
+ "frictions": [
+  "The skill's 'best delta gives 10.5%' is the rate of delta 6 over its first 200 values and 'best shift' is 13 of 100; the skill gives no window (P2.2e reproduces both; P2.2f records the window dependence).",
+  "P2.2g reproduces the repository's '23 and 73 give 0%' over n = 0..19; P2.2h records the full-window hits.",
+  "P2.5c replicates the register's note that p(243) has 7-adic valuation 2.",
+  "Run deviations, stated here and not affecting any gate: the P2.1a fingerprint hashes p(n) in hexadecimal (not decimal), and the printed numbers carry no thousands separators."
+ ]
+}

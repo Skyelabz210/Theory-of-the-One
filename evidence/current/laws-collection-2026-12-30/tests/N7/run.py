@@ -1812,10 +1812,13 @@ def main():
     try:
         other = q.get(timeout=3000)
     except Exception as e:
-        other = {}
-        print("WORKER RESULT MISSING: %r" % (e,))
+        w.terminate()
+        sys.exit("N7 INCOMPLETE: worker returned no result (%r); no node verdict is reported" % (e,))
     w.join(timeout=60)
     res.update(other)
+    lost = [t[0] for t in sel if t[0] not in res]
+    if lost or w.exitcode != 0:
+        sys.exit("N7 INCOMPLETE: missing tasks %s, worker exit code %r; no node verdict is reported" % (lost, w.exitcode))
     verdicts = []
     for key in ORDER:
         if key == "POST_MUT":
