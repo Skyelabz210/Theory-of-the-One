@@ -1,0 +1,42 @@
+control caught at 20 k values: c = P_k instead of 1 + P_k (S6 fails)
+control caught at 19 k values: wrong coefficient (1+z^(j+1)) in the cyclic relation (S2 fails)
+control caught at 20 k values: exponent q^nn instead of q^(nn+1) in the unrolled terms (S5 fails)
+control caught at 19 k values: (x^(2i)+1) instead of (x^(2i)-1) in the integer form
+control caught at 10 k values: x^n instead of x^(n^2) in the symmetry lemma (even k)
+control caught at 10 k values: symmetry lemma fails at odd k (evenness is needed), odd k in 3..21
+step S1_relation_exact: all 200 values of k in 1..200
+step S2_cyclic_relation: all 200 values of k in 1..200
+step S3_a0_zero: all 200 values of k in 1..200
+step S3_recursion: all 200 values of k in 1..200
+step S4_unrolled_sum: all 200 values of k in 1..200
+step S5_reflection: all 200 values of k in 1..200
+step S5_terms: all 200 values of k in 1..200
+step S6_E_equals_V_plus_cU: all 200 values of k in 1..200
+step S6_E_zero: all 200 values of k in 1..200
+step S6_V_equals_cU: all 200 values of k in 1..200
+Delta_k = 0 in R_k (from the definition): all 200 values of k in 1..200
+symmetry lemma q^(n^2) S_n = P_(k-n), all n: 100 even k in 2..200
+integer identity in Z[x]/(x^(2k)-1): all k in 1..60
+control caught at 20 k values: multiplicity 2^v2(k) instead of 2^(v2(k)+1)
+control caught at 20 k values: multiplicity 2^(v2(k)+2) instead of 2^(v2(k)+1)
+control caught at 10 k values: recursion with P_(k-n) instead of P_(k-n-1)
+control caught at 10 k values: sum of the quotients without the last term n = k-1 (A(1) would be 0)
+control caught at 29 k values: claim B_Z(1) = -2^k + 1 instead of -2^k (k = 2..lift-last)
+control caught at 1 k values: claim B_Z(1) = -2^k also at k = 1 (it is -1, not -2)
+exactness A_equals_sum_a: all 40 values of k
+exactness A_exact_quotient: all 40 values of k
+exactness A_value_one: all 40 values of k
+exactness B_exact_quotient: all 40 values of k
+exactness B_value_zero: all 40 values of k
+exactness C_equals_A_plus_B: all 40 values of k
+exactness C_value_one: all 40 values of k
+exactness Delta_equals_M_C: all 40 values of k
+exactness a_recursion: all 40 values of k
+exactness a_values: all 40 values of k
+exactness multiplicity_exact: all 200 values of k
+exactness symmetry_quotients_exact: all 40 values of k
+exact multiplicity of the root -1 of Delta_k = 2^(v2(k)+1): all k in 1..200
+exact quotient data (A(1)=1, B(1)=0, C(1)=1, a_n recursion): even k in 2..80
+integer lift: B_Z(1) = -2^k for k in 2..30; k = 1 gives -1 (outside the proof's range)
+PASS: node 5b identity and node 5a symmetry lemma replayed for k in 1..200
+PASS: node D8b exactness replayed (multiplicity k <= 200, quotients even k <= 80, lift k <= 30)

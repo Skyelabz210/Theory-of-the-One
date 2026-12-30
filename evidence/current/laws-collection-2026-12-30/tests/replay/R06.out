@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "formula": {
+    "variables": 10,
+    "clauses": 22,
+    "candidate_assignments": 1024,
+    "satisfying_assignments": 107,
+    "unsatisfying_assignments": 917
+  },
+  "primary_square_packet": {
+    "lanes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "distinct_fibers": 94,
+    "collision_fibers": 13,
+    "rows_in_collision_fibers": 26,
+    "singleton_rows_needing_no_shadow": 81,
+    "targets_observable_before_shadow": []
+  },
+  "shadow_refinement": {
+    "lane": 11,
+    "lazy_reads": 26,
+    "refined_fibers": 107,
+    "targets_observable_after_shadow": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "boundary_check": {
+    "lane": 13,
+    "additional_fiber_splits": 0
+  },
+  "scope": "Exact solution-fiber observability on a finite fixture. This probe enumerates 2^10 assignments; it is not a general SAT complexity or runtime-speedup result."
+}

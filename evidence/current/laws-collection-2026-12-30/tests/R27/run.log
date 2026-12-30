@@ -1,0 +1,37 @@
+ran R27 rc 0 ms 56213
+$ gcc -O3 -march=native -o /tmp/claude-0/s/331309591101/scratchpad/tests/R27/work/gen_q /tmp/claude-0/s/331309591101/scratchpad/replay/repo/evidence/current/one-series-for-the-seventeen-2026-12-26/scripts/gen_q_series.c -> 0 (832 ms)
+$ /tmp/claude-0/s/331309591101/scratchpad/tests/R27/work/gen_q 2147145001 1400000 /tmp/claude-0/s/331309591101/scratchpad/tests/R27/work/ser_2147145001.bin -> 0 (26432 ms)
+R27.1 prime 2147145001: size 128800092 expected 128800092 -> PASS
+   sha256 f398bb1d7341b37b9bd50c3e694c3bec4791c9964efe9bcc5de0f660546b15a5
+$ /tmp/claude-0/s/331309591101/scratchpad/tests/R27/work/gen_q 2147024881 1400000 /tmp/claude-0/s/331309591101/scratchpad/tests/R27/work/ser_2147024881.bin -> 0 (26822 ms)
+R27.1 prime 2147024881: size 128800092 expected 128800092 -> PASS
+   sha256 a43080278cc1c9e4e0a94fc987a7189c4f1f1765f7459e9ebe3881311ba1dd75
+R27.2 prime 2147145001 sha256 listed in shared-series-arrays-sha256.txt: PASS
+R27.2 prime 2147024881 sha256 listed in shared-series-arrays-sha256.txt: PASS
+stored arrays: 34 ['F0.P1.u32', 'F0.P2.u32', 'F1.P1.u32', 'F1.P2.u32', 'G0.P1.u32', 'G0.P2.u32'] ...
+R27.3 P1 row qq  : no stored array of that name (not compared)
+R27.3 P1 row f0   (index  1) vs f0.P1.u32: PASS
+R27.3 P1 row f1   (index  2) vs f1.P1.u32: PASS
+R27.3 P1 row psi0 (index  3) vs psi0.P1.u32: PASS
+R27.3 P1 row psi1 (index  4) vs psi1.P1.u32: PASS
+R27.3 P1 row F0   (index  5) vs F0.P1.u32: PASS
+R27.3 P1 row F1   (index  6) vs F1.P1.u32: PASS
+R27.3 P1 row chi0 (index  7) vs chi0.P1.u32: PASS
+R27.3 P1 row chi1 (index  8) vs chi1.P1.u32: PASS
+R27.3 P1 row G0   (index  9) vs G0.P1.u32: PASS
+R27.3 P1 row G1   (index 10) vs G1.P1.u32: PASS
+R27.3 P1 row G2   (index 11) vs G2.P1.u32: PASS
+R27.3 P2 row qq  : no stored array of that name (not compared)
+R27.3 P2 row f0   (index  1) vs f0.P2.u32: PASS
+R27.3 P2 row f1   (index  2) vs f1.P2.u32: PASS
+R27.3 P2 row psi0 (index  3) vs psi0.P2.u32: PASS
+R27.3 P2 row psi1 (index  4) vs psi1.P2.u32: PASS
+R27.3 P2 row F0   (index  5) vs F0.P2.u32: PASS
+R27.3 P2 row F1   (index  6) vs F1.P2.u32: PASS
+R27.3 P2 row chi0 (index  7) vs chi0.P2.u32: PASS
+R27.3 P2 row chi1 (index  8) vs chi1.P2.u32: PASS
+R27.3 P2 row G0   (index  9) vs G0.P2.u32: PASS
+R27.3 P2 row G1   (index 10) vs G1.P2.u32: PASS
+R27.3 P2 row G2   (index 11) vs G2.P2.u32: PASS
+R27.4 n11 rc 0 lines out 67 recorded 67 non-time line differences 0 -> PASS
+

@@ -1,0 +1,56 @@
+HEAD AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+--- R28.1 HEAD output (rc 1):
+1 FAIL: real data entered a fresh configuration with every gate disabled; no control ran
+2 PASS: valid data admitted and read back exactly (first ingest took 0 ms, controls_passed=attribute absent)
+  second ingest on the same configuration took 0 ms
+
+R28.1 HEAD output equals recorded RED (normalized): PASS
+--- R28.2 patch --dry-run rc 0:
+checking file AGENTS.md
+
+patching file AGENTS.md
+
+patched AGENTS.md sha256 c64a94c6e6308048cf54e1d405c65678c2b0ea34016914398aaaffe1f90e253b
+--- R28.2 patched output (rc 0):
+1 PASS: refused before any data: control T05 failed: mismatched sister admitted
+2 PASS: valid data admitted and read back exactly (first ingest took 280 ms, controls_passed=True)
+  second ingest on the same configuration took 0 ms
+
+R28.2 patch applies cleanly and patched output equals recorded GREEN (normalized): PASS
+mutant check: HEAD output differs from GREEN output: yes (as it must)
+--- R28.3 HEAD tree rc 0, patched tree rc 0
+HEAD: PASS 1  all four controls run on 6 of 6 configurations, with and without a coprime sister
+PASS 2  off-by-one on sister 23 refused 2062 of 2062
+PASS 3  off-by-one on lane 17 refused 2062 of 2062, on lane 19 2062 of 2062
+PASS 3b wrong star readings refused 744 of 744, on every configuration, before and after the lift
+PASS 4  signed read exact on 361709 sources from -1803661860 to 1803661860, 84 at the lift edges, 174 out to 10^196, and 8 of 8 steps
+PASS 5  132 targets readable and exact; the other 869 each exact through the one sister named (11960: 184)
+
+PATCHED: PASS 1  all four controls run on 6 of 6 configurations, with and without a coprime sister
+PASS 2  off-by-one on sister 23 refused 2062 of 2062
+PASS 3  off-by-one on lane 17 refused 2062 of 2062, on lane 19 2062 of 2062
+PASS 3b wrong star readings refused 744 of 744, on every configuration, before and after the lift
+PASS 4  signed read exact on 361709 sources from -1803661860 to 1803661860, 84 at the lift edges, 174 out to 10^196, and 8 of 8 steps
+PASS 5  132 targets readable and exact; the other 869 each exact through the one sister named (11960: 184)
+
+R28.3 contract checker output HEAD vs patched equal after normalization: PASS
+--- R28.4 compendium rc 0 lines 13 vs recorded 13
+R28.4 compendium output equals recorded byte for byte: PASS
+--- R28.5 BASELINE ONLY ieee754_baseline.py rc 1
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/331309591101/scratchpad/emission_census_zip/emission-census-2026-12-28/float-baseline/ieee754_baseline.py", line 21, in <module>
+    from a2_arrow_suite import audit_construct  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'a2_arrow_suite'
+
+R28.5 baseline output equals recorded: DIFFERENT: lines 5 vs 29
+  line 1 OUT: Traceback (most recent call last):
+  line 1 REC: FL1   G1=FAIL G2=PASS G3=FAIL G4=FAIL G5=FAIL | the 2,048 integers 2^53 - 1024 ... 2^53 + 1023 written as binary64
+--- R28.6 census.py rc 1
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/331309591101/scratchpad/emission_census_zip/emission-census-2026-12-28/census/census.py", line 18, in <module>
+    from a2_arrow_suite import audit_construct  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'a2_arrow_suite'
+
+R28.6 census.py: BLOCKED(NINE65_v7 scripts not available)
