@@ -25,7 +25,7 @@ so that the record is honest. NO rule hit of the scanner defined below was count
    `stage // order` and `(P // p) * Fraction(x, P)`). This is the basis of the one prediction of N9a.2 (section 5).
  - Reading of the repository's own gates: evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py (+ its log and the README "Lint notes" numbers),
    d9-codex-numbers/D9_rules_check.py, working-laws-2026-12-22/cram_harness/preflight.py (LINT block) and cram_harness/v3_1/cram_contract_v3_4.py (check_static_compliance).
-   `git grep -n FloorDiv` finds 0 files at the pinned commit and `git grep -n "isinstance([^)]*complex" -- '*.py'` finds 0 lines; `ast.Div` is referenced in 20 lines of tracked
+   `git grep -n FloorDiv` finds 0 files at the pinned commit and `git grep -n "isinstance([^)]*complex" -- '*.py'` finds 0 lines; `ast.Div` is referenced in 16 lines of 14 tracked
    scripts. This is the basis of the prediction of N9a.11.
  - `git grep -n -i -E` counts (lines / files) of the A2 words per non-Python extension at the pinned commit (tracked files 2,458): .sh 15 files, all words 0/0; .rs 0 files;
    .js 3 files: epoch 2/1; .cjs 120 files: epoch 2/1; .mjs 2 files: 0; .c 12 files: garner 2/2, mixed.?radix 2/2, fermat 3/3, prime.?power 1/1, pow(..,-1 1/1;
@@ -112,7 +112,7 @@ Function-level scopes (per hit): baseline scope = an enclosing def or class whos
 Hit classes of a CODE hit (R1, R2, R3, R4, R5c, R6): ALLOWED (file role BASELINE, ANALYTIC, DISPLAY or NEG_CONTROL; or baseline scope; or control scope: "allowed by role", with the
 sub-label printed); else CANDIDATE if the file role is KERNEL or CRAM_PATH ("violation candidate": syntactic, operand types not read); else ATTENTION if STATED_EXACT (the file
 states an exact discipline); else OWNER if UNSTATED (no stated role: the owner decides). Text-layer R5 matches are class TEXT.
-Scopes of counting: A = KERNEL + CRAM_PATH units; B = A + STATED_EXACT units; C = all 536 units. A_strict = KERNEL units + units whose source matches the contract markers above.
+Scopes of counting: A = KERNEL + CRAM_PATH units; B = A + STATED_EXACT units; C = all 536 units. A_strict = KERNEL units + units whose source matches the source regex of the CRAM_PATH rule (ContractViolation|cram_contract|instance_contract|AGENTS\.md|run_controls|cram_preflight).
 The gate of N9a.5 is on scope A, class CANDIDATE.
 
 ### 2.7 Non-Python sources
@@ -137,7 +137,8 @@ the sum of the per-file rule counts. Recorded, not predicted: all counts.
 ### N9a.2 The four named files (the brief's N9a.2)
 Claim: AGENTS.md (parsed from its text), tools/check_instance_contract.py, tools/check_winding_engine.py and tools/check_sister_schedule.py have zero hits of R1-R6 except words in
 comments, docstrings or strings and words in controls. Test: the full scan on these four units; print every hit of every rule and every context row with file:line and source text,
-and the table unit x rule. Gate PASS iff R1 = R2 = R3 = R4 = R5c = R6 = 0 in all four units (R5t listed, not counted). Context rows (R3x, R4x, Cfl, Cm, Cn, Cp) are listed, not gated.
+and the table unit x rule. Gate PASS iff the number of CANDIDATE hits of R1, R2, R3, R4, R5c and R6 in the four units is 0 (hits inside a baseline scope or a control scope are class ALLOWED, listed apart with their
+sub-label; R5t is listed, not counted: these are the brief's "words in comments or in controls"). Context rows (R3x, R4x, Cfl, Cm, Cn, Cp) are listed, not gated.
 
 ### N9a.3 Mutation test of the scanner (the brief's N9a.3)
 Claim: the scanner flags what it should flag and nothing else. Test: tables of section 4: B1-B8 (bad, the brief's eight), G1-G8 (clean, one near-miss sibling of each), the extended
@@ -145,7 +146,7 @@ bad variants X1-X33 and clean variants Y1-Y14, the scanner-mutants SM1-SM8 (a ru
 and the planted-in-real-file tests P1-P8 (each bad snippet appended to a copy of the real AGENTS.md text: the count of its rule rises by exactly the planted count and no other claim
 rule changes). Gate PASS iff all of: B 8/8 flagged by the intended rule; G 0/8 flagged by any claim rule; every X flagged exactly as expected and every Y not flagged as expected (the
 expectation of each is in section 4); SM 8/8 detected (the broken scanner fails the expectation it breaks); P 8/8 as stated. A failure that is a scanner bug is fixed in run.py and the
-run repeated (prereg unchanged); the first-run failures, if any, are kept in out.txt of the first run and named in result.json.
+run repeated (prereg unchanged); the output of the first run is then kept as out_run1.txt and the failures it showed are named in result.json.
 
 ### N9a.4 Lint recipe cross-check (the brief's N9a.4)
 Claim: the grep recipes of the skill (leads, not verdicts) and the AST scan agree on what they see; every difference has a reason. The three recipes, exactly as written in the skill
@@ -160,7 +161,7 @@ A1: code:float-literal, code:call-float, code:math-attr, code:np-float, code:dty
 text:comment, text:docstring, text:string, other. A2: code:identifier, code:pow-neg1, text:comment, text:docstring, text:string, other. Every AST/token-side hit line of R1, R2, R5c and R6
 that the matching recipe did not report is classified into the closed list: R1: starts-with-dot, ends-with-dot, uppercase-E-exponent, exponent-plus-sign, dot-then-exponent, other;
 R2: complex-literal-not-targeted; R5c: mrc-adjacent-underscore-or-digit (the recipe's \bmrc\b does not see mrc_x), other; R6: fermat-form-without-keyword. Gate PASS iff (a) grep and re
-agree exactly on every run (4 recipe runs + 1 extension); (b) `other` = 0 in the hit classification; (c) `other` = 0 in the miss classification; (d) the planted-difference control
+agree exactly on every one of the 5 runs (3 recipes + 2 labelled extensions); (b) `other` = 0 in the hit classification; (c) `other` = 0 in the miss classification; (d) the planted-difference control
 works (a copy of the comparison fed one recipe line fewer reports exactly 1 unexplained; a temp file with `.5`, `1E5`, `1e+5`, `5.`, `1.e5` and `def mrc_x()` is classified into the
 expected reasons with 0 unexplained). Recorded: counts per recipe, per alternative and per category; the AST R3/R4 line counts that no recipe targets; the number of .py hit lines that
 are only text.
@@ -187,8 +188,9 @@ listed per category, not gated; (c) the oracle is also run on every snippet of s
 536/536 units and the Name-restricted R5 equal on 536/536, and (c) agrees on all snippets. Disagreements are listed unit by unit; a disagreement is first treated as a bug of run.py.
 
 ### N9a.8 Sensitivity to the definition of "Fraction function"
-Claim: whether the claim holds does not depend on how "Fraction function" is operationalised, or the dependence is shown. Test: counts of R3 and R4 in scope A and scope C under F1, narrow, S3', S4, S5,
-and the outcome of the N9a.5 gate under each. Gate PASS iff inclusion sanity holds for every hit (2.5). Recorded: all counts; whether the N9a.5 outcome is the same under all five.
+Claim: the verdict of N9a.5 does not depend on how "Fraction function" is operationalised. Test: counts of R3 and R4 in scope A and scope C under F1, narrow, S3', S4, S5, and the outcome of the N9a.5 gate
+(zero CANDIDATE hits of R1+R2+R3+R4+R5c+R6 in scope A, with R3 and R4 taken under the variant) under each. Gate PASS iff inclusion sanity holds for every hit (2.5) AND the N9a.5 outcome is the same under all five
+definitions. If the outcomes differ the status is FAIL and out.txt names the definitions on each side (the dependence is then the finding). Recorded: all counts.
 
 ### N9a.9 Shell sources and the Python inside them
 Claim: the tracked shell scripts contain no R5 word and no Fermat pattern on a code line, and the Python they embed has no R1-R6 candidate. Test: section 2.7 on all tracked .sh files and their

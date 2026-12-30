@@ -800,7 +800,7 @@
   },
   {
    "id": "N3-D7",
-   "claim": "The document's R = 9,636 and L = 289,369,080 and the contract's cfg.R describe the same capacity.",
+   "claim": "The document's R = 9,636 and L = 289,369,080 and the contract's cfg.R differ only by the two star readings 30,031 and 30,029.",
    "test": "Compare the five-sister lcm with cfg.R of CFG-A (N3.7).",
    "inputs": "R(five) = 9,636; cfg.R = 8,689,753,462,764",
    "gate": "pass: cfg.R = 9,636 x 30,031 x 30,029 exactly; fail: any other relation",
@@ -809,7 +809,7 @@
   },
   {
    "id": "N3-D8",
-   "claim": "The baseline configuration of rid 0090 (A_ADJ = 30,031 only) is the configuration the contract runs (which also carries A_LOW = 30,029).",
+   "claim": "The contract runs both star readings A_ADJ = 30,031 and A_LOW = 30,029, while the baseline text of rid 0090 names A_ADJ only.",
    "test": "Read cfg.R and the preflight R of every configuration (N3.7, N3.9).",
    "inputs": "CFG-A R = 8,689,753,462,764; CFG-T1 R = 901,800,899 = 30,031 x 30,029",
    "gate": "pass: every configuration's R contains both 30,031 and 30,029; fail: a configuration without one of them",

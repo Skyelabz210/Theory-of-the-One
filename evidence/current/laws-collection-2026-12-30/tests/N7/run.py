@@ -406,6 +406,10 @@ def t_classify():
 def t_guards():
     L, V = [], []
     base = {b for b in T426 if CFG1.readable(b)}
+    readings = list(SCHED) + [A_ADJ, A_LOW]
+    anyc = {a: [b for b in T426 if b // gcd(M, b) > 1 and (a // gcd(M, a)) % (b // gcd(M, b)) == 0] for a in readings}
+    sole = {a: [b for b in anyc[a] if all(o == a or (o // gcd(M, o)) % (b // gcd(M, b)) for o in readings)] for a in readings}
+    first = {a: [b for b in T426 if b // gcd(M, b) > 1 and CFG1.covering(b) == a] for a in readings}
     refused_drops = []
     for A in SCHED:
         rest = tuple(a for a in SCHED if a != A)
@@ -429,16 +433,12 @@ def t_guards():
                 refused_n += "gate 3 readability" in str(e)
         L.append("N7.1.6 drop %d (guards %s): coverage gate accepts; targets that lose every single reading: %d %s ; independent set equal=%s ; transduce refuses them %d of %d  [NEGATIVE CONTROL]" % (
             A, sorted(p for p in C.S6 if gcd(M, A) % p == 0), len(lost), lost[:40], lost == lost_ind, refused_n, len(lost)))
-        V.append(("N7.1.6", "drop %d lost-set independent" % A, lost == lost_ind and refused_n == len(lost)))
+        V.append(("N7.1.6", "drop %d lost-set independent and equal to the sole-cover set" % A, lost == lost_ind and lost == sole[A] and refused_n == len(lost)))
     L.append("N7.1.6 coverage gate refused exactly the drops %s (prediction: [819, 242])" % refused_drops)
     V.append(("N7.1.6", "coverage refusals = [819, 242]", sorted(refused_drops) == [242, 819]))
-    cov = {}
-    for b in T426:
-        c_ = CFG1.covering(b)
-        if c_ is not None and b // gcd(M, b) > 1:
-            cov.setdefault(c_, []).append(b)
-    for A in sorted(cov, key=lambda a: (a not in SCHED, a)):
-        L.append("N7.1.6 sister %s makes readable (h_b > 1, first covering reading) %d targets" % (A, len(cov[A])))
+    for a in readings:
+        L.append("N7.1.6 reading %d (reduced modulus %d): covers %d targets with h_b > 1 ; is the ONLY covering reading for %d of them %s ; is the first covering reading (the one transduce uses) for %d" % (
+            a, a // gcd(M, a), len(anyc[a]), len(sole[a]), sole[a][:24], len(first[a])))
     for extra in (60061, 391, 184):
         cf = C.Config(SCHED + (extra,))
         gain = [b for b in T426 if cf.readable(b) and not CFG1.readable(b)]
@@ -564,10 +564,67 @@ def t_w_anchor():
     return task_result(r1["lines"] + r2["lines"] + ["N7.1.2 " + share], r1["verdicts"] + r2["verdicts"], {"acc1": r1["data"]["acc"], "acc2": r2["data"]["acc"]})
 
 
+def t_share():
+    """N7.1.2: exact share of the 30031 period P_1 = M * 30031 covered by windows (b) to (f) and the anchor K-slices (classes x mod P_1 = (x mod M, x mod 30031))."""
+    L, V = [], []
+    A0 = M + 1
+    seen = set()
+    cnt = {}
+    def add(name, it):
+        n = 0
+        for x in it:
+            seen.add(x % P1)
+            n += 1
+        cnt[name] = n
+    add("(b) dense", xs_dense())
+    add("(c) K-slices", xs_kslice())
+    hi = 60061 if not QUICK else 200
+    add("(c') anchor K-slices", (g0 + M * K for g0 in (0, 12345, M - 1) for K in range(hi)))
+    ks = (0, -1, 15014, -15014, 15015, -15015, 30030, 30031)
+    gr = range(M) if not QUICK else range(0, M, 150)
+    add("(d) g-slices", (g + M * K for K in ks for g in gr))
+    for nm, c in LIFT_CENTERS:
+        add("(e) " + nm, range(c - 3000, c + 3000) if not QUICK else range(c - 150, c + 150))
+    add("(f) samples seed 700003", samples(700003, 0, Q(240000, 800), 200))
+    kc = {}
+    gc = set()
+    for x in seen:
+        gc.add(x % M)
+        kc[x % A0] = 1
+    tot = sum(cnt.values())
+    L.append("N7.1.2 share of the 30031 period P_1 = M*30031 = %d (classes (x mod M, x mod 30031)) covered by windows (b) to (f) and the anchor K-slices, for the targets read by 30031: states generated %d, distinct classes %d = %s of P_1 ; distinct g classes %d of %d ; distinct winding classes mod 30031 %d of %d. NOT a full period; reported as such. Per window: %s" % (
+        P1, tot, len(seen), pct(len(seen), P1), len(gc), M, len(kc), A0, ", ".join("%s %d" % kv for kv in cnt.items())))
+    V.append(("N7.1.2", "share of the 30031 period printed", len(seen) > 0 and len(seen) <= P1))
+    # the same for the 60061 reading of C2 (period M * 60061), windows of N7.1.5
+    Pc2 = M * 60061
+    seen2 = set()
+    cnt2 = {}
+    def add2(name, it):
+        n = 0
+        for x in it:
+            seen2.add(x % Pc2)
+            n += 1
+        cnt2[name] = n
+    add2("dense", xs_dense())
+    add2("K-slices", xs_kslice())
+    add2("anchor K-slices", (g0 + M * K for g0 in (0, 12345, M - 1) for K in range(hi)))
+    add2("g-slices", (g + M * K for K in ks for g in gr))
+    for nm, c in LIFT_CENTERS:
+        add2("lift " + nm, range(c - 3000, c + 3000) if not QUICK else range(c - 150, c + 150))
+    add2("samples seed 700003 (first 40000)", samples(700003, 0, Q(40000, 400), 200))
+    L.append("N7.1.5 share of the 60061 period M*60061 = %d (classes (x mod M, x mod 60061)) covered by the C2 windows (dense, K-slices, anchor K-slices, g-slices, six lift windows, 40000 samples): states generated %d, distinct classes %d = %s of the period. NOT a full period; reported as such. Per window: %s" % (
+        Pc2, sum(cnt2.values()), len(seen2), pct(len(seen2), Pc2), ", ".join("%s %d" % kv for kv in cnt2.items())))
+    V.append(("N7.1.5", "share of the 60061 period printed", 0 < len(seen2) <= Pc2))
+    return task_result(L, V)
+
+
 def t_w_c2():
     L, V = [], []
     acc = None
-    wins = [("dense [-65000,65000)", xs_dense()), ("K-slices", xs_kslice())]
+    ks8 = (0, -1, 15014, -15014, 15015, -15015, 30030, 30031)
+    gr8 = range(M) if not QUICK else range(0, M, 150)
+    wins = [("dense [-65000,65000)", xs_dense()), ("K-slices", xs_kslice()),
+            ("g-slices every g in [0,M) at K in %s" % (list(ks8),), (g + M * K for K in ks8 for g in gr8))]
     for nm, c in LIFT_CENTERS:
         wins.append(("lift " + nm, range(c - 3000, c + 3000) if not QUICK else range(c - 150, c + 150)))
     wins.append(("samples seed 700003 40000", samples(700003, 0, Q(40000, 400), 200)))
@@ -847,12 +904,36 @@ def t_tower():
             L.append("N7.2.1 (c) t=%d %-22s digits(x)=%d pair moduli digits=(%d,%d) expected rung %d: %s star readings equal oracle=%s boundary_X()==x: %s" % (
                 t, nm, len(str(abs(x))), len(str(G.mod)), len(str(Ad.mod)), rung, "match" if (G.mod, Ad.mod) == exp_mod else "MISMATCH", star_ok, st.boundary_X() == x))
     V.append(("N7.2.1", "(c) rung binding", ok_c))
-    # mutants
+    # (d) held star readings of ingested states equal the oracle for t = 1..5: LCG states inside each rung window
+    gd = LCG(700005 + 13)
+    dbad = {}
+    dn = {}
+    for t in range(1, 6):
+        lo_mag = (P[t - 1] // 2) * P[t - 1]                  # first |x| outside rung t-1
+        hi_mag = (P[t] // 2 - 1) * P[t]                      # last |x| inside rung t, both signs
+        nb = 0
+        cnt = 0
+        for _ in range(Q(200, 10)):
+            mag = lo_mag + gd.bits(P[t].bit_length() + 64) % (hi_mag - lo_mag)
+            x = -mag if gd.below(2) else mag
+            st = C.State.ingest(CFG1, x, "N7", 0)
+            G, Ad = st.pair()
+            ok_ = ((G.mod, Ad.mod) == (P[t], A[t]) and len(st.star) == 3 and all(r.val == x % r.mod for r in st.star)
+                   and [r.mod for r in st.star] == [P[t], A[t], P[t] - 1] and st.boundary_X() == x
+                   and st.K_star(C.Reading(A[t], x, "N7", 0), P[t] // M, 1) == (x // M) % A[t])
+            nb += not ok_
+            cnt += 1
+        dbad[t] = nb
+        dn[t] = cnt
+    L.append("N7.2.1 (d) held star readings (P_t, P_t + 1, P_t - 1) of ingested states inside rung t equal the oracle, pair moduli (P_t, A_t), boundary_X()==x, K_star exact: LCG states per rung %s (seed 700005 + 13 stream), mismatches per rung %s" % (dn, dbad))
+    V.append(("N7.2.1", "(d) held star readings equal the oracle for t = 1..5", sum(dbad.values()) == 0 and all(v > 0 for v in dn.values())))
+    # mutants (per rung)
     refused_e = refused_c = att_e = att_c = 0
-    dis_e = dis_c = dis_w = n_m = 0
+    dis_e, dis_c, dis_w, dis_sh, n_m = {}, {}, {}, {}, {}
     gen = LCG(700005 + 7)
     for t in range(6):
-        for _ in range(Q(40, 5)):
+        dis_e[t] = dis_c[t] = dis_w[t] = dis_sh[t] = n_m[t] = 0
+        for _ in range(Q(40, 8)):
             x = gen.sample(200)
             st = C.State.ingest(CFG1, x, "N7", 0)
             r = C.Reading(A[t], x, "N7", 0)
@@ -868,15 +949,19 @@ def t_tower():
                     st.K_star(r, 1, 1)
                 except C.ContractViolation as e:
                     refused_c += "gate 5" in str(e)
-            n_m += 1
-            dis_e += ((-(P[t] // M) * (st.g.val - r.val)) % A[t]) != K
+            n_m[t] += 1
+            dis_e[t] += ((-(P[t] // M) * (st.g.val - r.val)) % A[t]) != K                  # MUTANT: e = -1, gate bypassed
             if t >= 1:
-                dis_c += ((1 * (st.g.val - r.val)) % A[t]) != K
+                dis_c[t] += ((1 * (st.g.val - r.val)) % A[t]) != K                           # MUTANT: c = 1, gate bypassed
             wr = C.Reading(A[(t + 1) % 6], x, "N7", 0)
-            dis_w += ((P[t] // M) * (st.g.val - wr.val)) % A[t] != K
-    L.append("N7.2.1 mutants: sign flip e=-1 refused with 'gate 5': %d of %d ; c replaced by 1 (t>=1) refused with 'gate 5': %d of %d ; gate bypassed: e=-1 formula disagrees on %d of %d, c=1 formula disagrees on %d of %d (t>=1), reading from the wrong anchor disagrees on %d of %d" % (
-        refused_e, att_e, refused_c, att_c, dis_e, n_m, dis_c, att_c, dis_w, n_m))
-    V.append(("N7.2.1", "mutants refused and disagree", refused_e == att_e and refused_c == att_c and dis_e > 0 and dis_c > 0 and dis_w > 0))
+            dis_w[t] += ((P[t] // M) * (st.g.val - wr.val)) % A[t] != K                      # MUTANT: the anchor reading of another rung
+            tp = 1 if t != 1 else 2
+            dis_sh[t] += ((P[t] // M) * ((x % P[tp]) - r.val)) % A[t] != K                   # MUTANT: the shell reading x mod P_t' of another rung
+    L.append("N7.2.1 mutants: sign flip e=-1 refused with 'gate 5': %d of %d attempts (t = 0..5) ; c replaced by 1 refused with 'gate 5': %d of %d (t = 1..5) ; gate bypassed, disagreements with the oracle per rung t=0..5: e=-1 %s of %s, c=1 (t>=1) %s, anchor of another rung %s, shell of another rung %s" % (
+        refused_e, att_e, refused_c, att_c, list(dis_e.values()), list(n_m.values()), [dis_c[t] for t in range(1, 6)], list(dis_w.values()), list(dis_sh.values())))
+    V.append(("N7.2.1", "mutants refused at gate 5 and disagree with the oracle at every required rung",
+              refused_e == att_e and refused_c == att_c and all(dis_e[t] > 0 for t in range(6)) and all(dis_c[t] > 0 for t in range(1, 6))
+              and all(dis_w[t] > 0 for t in range(6)) and all(dis_sh[t] > 0 for t in range(6))))
     # drop-star control
     agree = disagree = 0
     split_ok = True
@@ -897,7 +982,7 @@ def t_tower():
         agree += same
         disagree += not same
         if lifted:
-            split_ok = split_ok and (same == (abs(K0) <= 15015) if True else True)
+            split_ok = split_ok and (same == (abs(K0) <= 15015))
         else:
             split_ok = split_ok and same and abs(K0) <= 15014
     L.append("N7.2.1 drop-star control (State.but(star=()) then boundary_X()): states=%d lifted=%d ; agree=%d disagree=%d ; exact split 'agree iff |K_0| <= 15015' holds for every state: %s" % (len(pts), nl, agree, disagree, split_ok))
@@ -1169,18 +1254,23 @@ def t_hot():
             foreign_wrong += 1
         elif (c_[0], ((x + 1) % 584) % 73) != (x % 72, x % 73):
             foreign_wrong += 1
-    flip_ref = flip_wrong = 0
+    foreign4_wrong = 0
     for x in range(5256):
+        c4 = pick(x % 36, (x + 4) % 584, 8)                  # observation of x + 4: agrees with x mod 4, differs mod 8, so exactly one candidate matches
+        foreign4_wrong += (len(c4) != 1) or (c4[0], ((x + 4) % 584) % 73) != (x % 72, x % 73)
+    flip_ref = flip_wrong = flip_n = 0
+    for x in range(-20000, 20000):
+        flip_n += 1
         flip_ref += gtrans(72, x % 72, 71, x % 71, 584) is None
         q = (((x % 71) - (x % 72)) * pow(72, -1, 71)) % 71        # MUTANT: gate bypassed, K read from the (72, 71) pair
         flip_wrong += ((x % 72) % 584 + (72 % 584) * q) % 584 != x % 584
-    L.append("N7.2.5 mutants: observation from another source refused by the SameSource tag %d of 5256 attempts (same-source control admitted and exact on %d of 5256) ; with the tag ignored (observation of x+1) wrong or unmatched lifts %d of 5256 (of which no candidate matches: %d) ; sign-flipped frame (72, 71) for target 584: refused by the gate %d of 5256, gate bypassed wrong on %d of 5256" % (
-        refused_src, same_ok, foreign_wrong, foreign_none, flip_ref, flip_wrong))
+    L.append("N7.2.5 mutants: observation from another source refused by the SameSource tag %d of 5256 attempts (same-source control admitted and exact on %d of 5256) ; with the tag ignored: observation of x+1 gives wrong or unmatched lifts %d of 5256 (of which no candidate matches: %d), observation of x+4 (same mod 4, different mod 8) gives wrong lifts %d of 5256 ; sign-flipped frame (72, 71) for target 584 over x in [-20000,20000): refused by the gate %d of %d, gate bypassed wrong on %d of %d" % (
+        refused_src, same_ok, foreign_wrong, foreign_none, foreign4_wrong, flip_ref, flip_n, flip_wrong, flip_n))
     # gtrans agrees with State.transduce at shell M (already N7.0 (i)); recompute quickly here
     stx = C.State.ingest(CFG1, 123456789, "N7", 0)
     agree_M = all(gtrans(M, stx.g.val, 584, stx.sis[584].val, b) == stx.transduce(b) for b in (8, 24, 292, 2920, 37960))
     L.append("N7.2.5 (e) gtrans with shell M and sister 584 equals State.transduce for targets 8, 24, 292, 2920, 37960 at x=123456789: %s" % agree_M)
-    ok_m = foreign_wrong > 0 and flip_ref == 5256 and flip_wrong > 0 and refused_src == 5256 and same_ok == 5256 and agree_M
+    ok_m = foreign_wrong > 0 and foreign4_wrong > 0 and flip_ref == flip_n and flip_wrong > 0 and refused_src == 5256 and same_ok == 5256 and agree_M
     V.append(("N7.2.5", "hot lift (a)-(e) and mutants", ok_a and ok_b and flight_bad == 0 and ok_d and ok_m))
     return task_result(L, V)
 
@@ -1637,7 +1727,8 @@ TASKS = [
     ("w_samp_pos2", t_w_samp_pos, (1,), 20),
     ("w_gslice", t_w_gslice, (), 35),
     ("w_anchor", t_w_anchor, (), 14),
-    ("w_c2", t_w_c2, (), 50),
+    ("share", t_share, (), 14),
+    ("w_c2", t_w_c2, (), 75),
     ("bypass", t_bypass, (), 25),
     ("unreadable", t_unreadable, (), 3),
     ("joint_bf", t_joint_bf, (), 12),
@@ -1654,7 +1745,7 @@ TASKS = [
     ("chain", t_chain, (), 110),
 ]
 ORDER = ["oracle", "fibre", "classify", "sw260", "sw819", "sw242", "sw365", "sw584a", "sw584b", "xlate", "w_dense", "w_kslice", "w_gslice", "w_lift",
-         "w_samp_mut", "w_samp_pos1", "w_samp_pos2", "w_anchor", "POST_MUT", "bypass", "unreadable", "joint_bf", "repair", "repair_full", "w_c2", "guards",
+         "w_samp_mut", "w_samp_pos1", "w_samp_pos2", "w_anchor", "share", "POST_MUT", "bypass", "unreadable", "joint_bf", "repair", "repair_full", "w_c2", "guards",
          "tower", "epoch", "hot", "star", "clock", "greps", "replay", "chain", "analogues"]
 
 

@@ -155,6 +155,8 @@ def _checkpoint(with_register=False, dry=False, note=""):
     # REPORT.md is regenerated from the files of the run before the root documents are copied; a failure only logs
     # and the previous REPORT.md stays (so the pushed package is always a coherent snapshot)
     try:
+        rc_i, out_i = run([sys.executable, "-I", S + "/work/index_tests.py"], cwd=S, timeout=300)   # tests/INDEX.md and INDEX.json first
+        log("test index rc %d: %s" % (rc_i, out_i.strip().splitlines()[-1][:200] if out_i.strip() else ""))
         rc_r, out_r = run([sys.executable, "-I", S + "/work/make_report.py"], cwd=S, timeout=300)
         log("report generator rc %d: %s" % (rc_r, out_r.strip().splitlines()[-1][:200] if out_r.strip() else ""))
     except Exception as e:

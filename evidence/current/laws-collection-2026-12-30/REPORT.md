@@ -169,11 +169,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**30 of 64 shards started, 20 ledger-complete; 10203 records; 608 ledger lines of 2543 assigned files.**
+**30 of 64 shards started, 20 ledger-complete; 10367 records; 643 ledger lines of 2543 assigned files.**
 
-Records by kind: result 2675, observation 1217, test_node 1058, definition 980, rule 969, theorem 813, identity 382, law 377, control 291, correction 255, decision 237, open_question 219, gate 206, lemma 204, ...
+Records by kind: result 2710, observation 1235, test_node 1080, definition 1000, rule 981, theorem 820, identity 386, law 379, control 307, correction 258, decision 243, open_question 224, gate 215, lemma 207, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10203 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10367 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -205,7 +205,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | docs-reviews-01 | 31 | 19 | 939 | in progress |
 | docs-root-01 | 26 | 26 | 773 | complete |
 | engines-01 | 37 | 37 | 409 | complete |
-| evmisc-01 | 61 | 0 | 55 | not started |
+| evmisc-01 | 61 | 0 | 115 | not started |
 | evmisc-02 | 25 | 0 | 0 | not started |
 | foundations-01 | 46 | 46 | 702 | complete |
 | foundations-02 | 3 | 3 | 42 | complete |
@@ -237,12 +237,12 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | rcp-06 | 1 | 0 | 0 | not started |
 | remainder-01 | 56 | 0 | 37 | not started |
 | remainder-02 | 24 | 0 | 0 | not started |
-| rmt-01 | 156 | 56 | 528 | in progress |
+| rmt-01 | 156 | 72 | 539 | in progress |
 | rmt-02 | 16 | 16 | 144 | complete |
-| rsc-01 | 34 | 2 | 339 | in progress |
-| rsc-02 | 11 | 6 | 42 | in progress |
+| rsc-01 | 34 | 18 | 360 | in progress |
+| rsc-02 | 11 | 7 | 63 | in progress |
 | skills-01 | 43 | 43 | 587 | complete |
-| tools-01 | 34 | 20 | 587 | in progress |
+| tools-01 | 34 | 22 | 638 | in progress |
 
 </details>
 
@@ -432,8 +432,8 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | N6-D6 | N6 | Heal restores a slipped tray uniquely iff a_i = G_i (natural reading). | confirm against heal_shared_factor_phase_slip (N6-D2) |
 | N6-D7 (was PASS in N6) | N6b | A truncated-signature mutant on N6.2c merges classes when it keeps 1 compatible pair and is equivalent when it keeps 2 or more. | none for this item; N6.2c itself stays FAIL as registered (its one failed gate was the equivalent mutant) |
 | N3-D4 | N3 | The pairwise T05 lock gate is redundant with the T03f defect gate for single-reading constant shifts, and the blind-spot shifts are caught only by T03f. | two-reading joint shifts (two sisters moved so that every pairwise lock still holds) are not tested; next test N3c if wanted |
-| N3-D7 | N3 | The document's R = 9,636 and L = 289,369,080 and the contract's cfg.R describe the same capacity. | state in the report which R the Phase 3 text means (sisters alone: 9,636); the contract's number also folds in the star readings A_ADJ and A_LOW |
-| N3-D8 | N3 | The baseline configuration of rid 0090 (A_ADJ = 30,031 only) is the configuration the contract runs (which also carries A_LOW = 30,029). | name A_LOW in the baseline description if the owner wants the two texts to match |
+| N3-D7 | N3 | The document's R = 9,636 and L = 289,369,080 and the contract's cfg.R differ only by the two star readings 30,031 and 30,029. | state in the report which R the Phase 3 text means (sisters alone: 9,636); the contract's number also folds in the star readings A_ADJ and A_LOW |
+| N3-D8 | N3 | The contract runs both star readings A_ADJ = 30,031 and A_LOW = 30,029, while the baseline text of rid 0090 names A_ADJ only. | name A_LOW in the baseline description if the owner wants the two texts to match |
 | N4b.D1 | N4b | Corrected V1: with the T05 gates off T03f refuses every single-tray +-1 mutant except 30031 at lifted states | closes N4.D1a of N4 |
 | N4b.D2 | N4b | Sole-guard table of the corrected contract (which gate alone refuses which reading) | hand the table to the owner; T03f is a single guard for several readings |
 | N4b.D3 | N4b | The pairwise lock refuses ext:19 and star[2] exactly at the rungs where 19 divides P_t - 1 (t = 4, 8) | closes N4.D8 of N4 |
@@ -649,7 +649,7 @@ Points of tension and friction found while collecting and testing. Each is state
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 20 of 64 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10203 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10367 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 6 of 19 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
