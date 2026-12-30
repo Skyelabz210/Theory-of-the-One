@@ -178,3 +178,85 @@ N2.4 (CRAM run): the same sisters through the contract module (State.ingest, adm
   N2.4g sample: seed 20261230, 2,000 LCG integers (0..192 bits, either sign) + 8 boundary values = 2008 integers, 1708 of them past the first rung (lifted); failures under C_121only 0, C_242only 0, C_main 0
   GATE N2.4g PASS: 2,008 large and lifted integers: admitted, transduce/K_overlap exact, boundary_X = X under all three configs
   N2.4h prime-power sister schedule C_pp = (4,9,25,49,121,169): fault sweeps
+   subset all six p^2            T05 sister lock 1,051,050/1,051,050, T05 pairwise 0, T03f 0/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+   subset without 4              T05 sister lock 1,021,020/1,051,050, T05 pairwise 0, T03f 30,030/1,051,050, ADMITTED 0
+       lane 2: T05-lock 0/30,030, T03f 30,030/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {2: {9: 30030}}
+   subset without 9              T05 sister lock 990,990/1,051,050, T05 pairwise 0, T03f 60,060/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 0/60,060, T03f 60,060/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {3: {4: 60060}}
+   subset without 25             T05 sister lock 930,930/1,051,050, T05 pairwise 0, T03f 120,120/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 0/120,120, T03f 120,120/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {5: {4: 60060, 9: 60060}}
+   subset without 49             T05 sister lock 870,870/1,051,050, T05 pairwise 0, T03f 180,180/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 0/180,180, T03f 180,180/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {7: {4: 120120, 9: 60060}}
+   subset without 121            T05 sister lock 750,750/1,051,050, T05 pairwise 0, T03f 300,300/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 0/300,300, T03f 300,300/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {11: {4: 180180, 9: 120120}}
+   subset without 169            T05 sister lock 690,690/1,051,050, T05 pairwise 0, T03f 360,360/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 0/360,360, T03f 360,360/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {13: {4: 180180, 9: 120120, 25: 60060}}
+  N2.4h T05 lock totals for the drop-one subsets (without 4/9/25/49/121/169): 1,021,020 / 990,990 / 930,930 / 870,870 / 750,750 / 690,690 (predicted 1,021,020 / 990,990 / 930,930 / 870,870 / 750,750 / 690,690)
+  N2.4h transduce(p^2) = X mod p^2 and K_overlap(p^2) = K mod p over X in [0, M*p) for p in S6: 1,231,230 X, wrong 0, K_overlap wrong 0; joint capacity lcm(a_i) = 30,030
+  GATE N2.4h PASS: C_pp: 1,051,050/1,051,050 locked, first flags 4, 9, 25, 49, 121, 169; drop-one T05 totals as predicted; ADMITTED 0; transduce(p^2) exact; capacity 30,030
+  N2.4i joint capacity lcm(a_i): (260,365,584,819,242) = 9636, M x that = 289,369,080; with 121 appended = 9636; 121 in place of 242 = 9636; 11 in place of 242 = 876 (the factor 11 is lost)
+  N2.4i Config.R printed by the module for C_main, C_121first, C_242first: [8689753462764, 8689753462764, 8689753462764]; 9,636 x 30,031 x 30,029 = 8,689,753,462,764
+  GATE N2.4i PASS: depth only: lcm(a_i) = 9,636 and L = 289,369,080 unchanged by 121; 876 with 11; Config.R = 9,636 x 30,031 x 30,029
+  [N2.4 elapsed 112442 ms]
+
+====================================================================================================
+NODE TABLE (PASS = every gate of the node observed exactly; for N2.1 and N2.2 the predicted failure of the prime-power compute lane)
+====================================================================================================
+  N2.1 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.2 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.3 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.4 PASS 9/9 gates  (CRAM run, 112442 ms)
+  N2.5 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  N2.6 NOT_RUN 0/0 gates  (offline exact-integer batch, - ms)
+  preflights passed: {'C_main = (260,365,584,819,242,121)': True, 'C_121first = (121,260,365,584,819,242)': True, 'C_242first = (242,260,365,584,819,121)': True, 'C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister': True}
+  total run time 113578 ms
+  OVERALL: at least one gate failed (read the witness lines above)

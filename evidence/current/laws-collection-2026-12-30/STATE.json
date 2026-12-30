@@ -1,8 +1,8 @@
 {
  "files": 2543,
- "ledger_lines": 454,
- "note": "Fixes from the automated review of the first checkpoint: contract path, restore failure, prereg re-registration, float literals, replay workers, ledger counts.",
- "records": 7736,
+ "ledger_lines": 487,
+ "note": "Missing inputs are reported, not crashed on: restore_inputs.py, check_shard and shardlib handle absent uploads.",
+ "records": 8261,
  "shards": {
   "U01-register-I-IV": {
    "files": 1,
@@ -41,8 +41,8 @@
   },
   "core-laws-01": {
    "files": 44,
-   "ledger_lines": 40,
-   "records": 541
+   "ledger_lines": 41,
+   "records": 585
   },
   "crc-01": {
    "files": 104,
@@ -121,8 +121,8 @@
   },
   "docs-reviews-01": {
    "files": 31,
-   "ledger_lines": 13,
-   "records": 663
+   "ledger_lines": 14,
+   "records": 703
   },
   "docs-root-01": {
    "files": 26,
@@ -131,8 +131,8 @@
   },
   "engines-01": {
    "files": 37,
-   "ledger_lines": 27,
-   "records": 341
+   "ledger_lines": 33,
+   "records": 386
   },
   "evmisc-01": {
    "files": 61,
@@ -146,8 +146,8 @@
   },
   "foundations-01": {
    "files": 46,
-   "ledger_lines": 34,
-   "records": 397
+   "ledger_lines": 41,
+   "records": 529
   },
   "foundations-02": {
    "files": 3,
@@ -296,8 +296,8 @@
   },
   "rmt-01": {
    "files": 156,
-   "ledger_lines": 0,
-   "records": 50
+   "ledger_lines": 4,
+   "records": 178
   },
   "rmt-02": {
    "files": 16,
@@ -316,13 +316,13 @@
   },
   "skills-01": {
    "files": 43,
-   "ledger_lines": 10,
-   "records": 227
+   "ledger_lines": 21,
+   "records": 320
   },
   "tools-01": {
    "files": 34,
-   "ledger_lines": 11,
-   "records": 316
+   "ledger_lines": 14,
+   "records": 359
   }
  },
  "shards_ledger_complete": 15,
@@ -335,14 +335,14 @@
    "result": true
   },
   "L2": {
-   "out": false,
+   "out": true,
    "prereg": true,
-   "result": false
+   "result": true
   },
   "N0": {
    "out": true,
    "prereg": true,
-   "result": false
+   "result": true
   },
   "N1": {
    "out": true,
@@ -350,23 +350,23 @@
    "result": false
   },
   "N2": {
-   "out": false,
+   "out": true,
    "prereg": true,
    "result": false
   },
   "N3": {
    "out": false,
-   "prereg": false,
+   "prereg": true,
    "result": false
   },
   "N4": {
-   "out": false,
+   "out": true,
    "prereg": true,
    "result": false
   },
   "N5": {
    "out": false,
-   "prereg": false,
+   "prereg": true,
    "result": false
   },
   "N6": {
@@ -390,5 +390,5 @@
    "result": true
   }
  },
- "time_utc": "2026-12-30T18:58:10Z"
+ "time_utc": "2026-12-30T19:03:30Z"
 }

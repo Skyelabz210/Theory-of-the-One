@@ -28,7 +28,11 @@ def norm(t):
 def text_views(path):
     if path in _cache:
         return _cache[path]
-    raw = open(path, encoding="utf-8", errors="replace").read()
+    try:
+        raw = open(path, encoding="utf-8", errors="replace").read()
+    except FileNotFoundError:
+        _cache[path] = None                  # an input that is not restored in this container: reported by the checkers, never guessed
+        return None
     views = [norm(raw)]
     if path.endswith((".json", ".jsonl")) or '\\"' in raw[:200000]:
         un = raw.replace('\\"', '"').replace("\\n", " ").replace("\\t", " ").replace("\\\\", "\\")
@@ -60,7 +64,8 @@ def text_views(path):
 
 def contains(path, needle):
     n = norm(needle)
-    return len(n) < 3 or any(n in v for v in text_views(path)[0])
+    tv = text_views(path)
+    return tv is not None and (len(n) < 3 or any(n in v for v in tv[0]))
 
 
 def validate_record(r, shard, files, ranges):
@@ -88,7 +93,11 @@ def validate_record(r, shard, files, ranges):
     if f not in files:
         errs.append("source.file is not one of the shard's files: %r" % f)
         return errs
-    views, nl = text_views(f)
+    tv = text_views(f)
+    if tv is None:
+        errs.append("input missing: %s" % f)
+        return errs
+    views, nl = tv
     ln = src.get("line")
     if not isinstance(ln, int) or ln < 1 or ln > nl:
         errs.append("source.line must be an int in 1..%d, got %r" % (nl, ln))

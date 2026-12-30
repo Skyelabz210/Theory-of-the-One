@@ -1,0 +1,1601 @@
+{
+ "tid": "L2",
+ "title": "Lean sweep of every tracked .lean file outside the L1 modules (Lean 4.27.0-rc1, no Mathlib): imports, compile, axiom audit, static policy scan",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "6a77a31e6a302a4071098d9943b7fe03b94d50a153748cb1ed983b3e0db86bde",
+ "criteria": [
+  {
+   "id": "L2.1",
+   "claim": "Every import edge of the 92 scope-A files falls in exactly one class (core / project with where-kind / external / unresolved); the parsed import lists equal Lean's own (`lean --deps`) for all 251 tracked files; MockCompletion, ShadowConvergence, FOREvenRoot and Order34Source are tracked files of adapters/MockThetaAnalytic (none unresolved).",
+   "rids": [],
+   "status": "PASS",
+   "window": "251 tracked .lean files of /home/user/Theory-of-the-One @ 4f1ea6198712233ea602472cf4925887bbb9adc7; scope A = 92 files (251 - 42 L1 modules - 117 adapters/**); Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547), -j1, 300 s limit, at most 2 processes, no Mathlib",
+   "observed": "parse-vs-lean-deps mismatches 0 of 251 files; scope-A import edges 231 = core 11 + external 17 + project 203 + unresolved 0; project edges by where-kind {\"adapters\": 82, \"formal_universal[L1 set]\": 30, \"prerequisites\": 3, \"same_dir\": 46, \"same_dir[L1 set]\": 15, \"same_research_tree\": 27}; unresolved import edges over all 251 files 0; MockCompletion, ShadowConvergence, FOREvenRoot, Order34Source each resolve to adapters/MockThetaAnalytic (imported by 4, 1, 3, 2 scope-A files), so they are project edges into Mathlib-dependent files, not unresolved",
+   "note": "6 project edges have a non-identical same-named alternative (c05-literal-crank vs n02-live-crank/prerequisites vs formal/universal CrankParity*); resolution used the registered nearest-first order; no closure conflict arose (O7)."
+  },
+  {
+   "id": "L2.2",
+   "claim": "Every compile-eligible scope-A file compiles (exit 0, zero error lines, <= 300 s) under Lean 4.27.0-rc1 -j1.",
+   "rids": [],
+   "status": "PASS",
+   "window": "251 tracked .lean files of /home/user/Theory-of-the-One @ 4f1ea6198712233ea602472cf4925887bbb9adc7; scope A = 92 files (251 - 42 L1 modules - 117 adapters/**); Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547), -j1, 300 s limit, at most 2 processes, no Mathlib",
+   "observed": "eligible 62: COMPILED_PASS 62, COMPILED_FAIL 0, NOT_ATTEMPTED 0 (scope A); the 3 compile-eligible adapters files (extension) also COMPILED_PASS; all 65 units exit 0 with 0 error lines, 0 warnings and 0 `declaration uses sorry`; slowest UniversalCascade.lean 15476 ms; compile phase wall ms 63119; whole run ms 169699",
+   "note": "62 of 92 scope-A files are compile-eligible; the other 30 are BLOCKED(external import Mathlib...) and are counted in L2.5, not here."
+  },
+  {
+   "id": "L2.3",
+   "claim": "After comment stripping, the 92 scope-A files contain zero sorry, admit, unsafe and zero axiom/constant/opaque declarations (the six tokens check_proofs.py rejects), under both the repo's stripper (A) and a string-literal-aware stripper (C).",
+   "rids": [],
+   "status": "FAIL",
+   "window": "92 scope-A files; comment-stripped text; word-boundary counts plus the repo's line-start declaration regex; strippers A (the repo's own without_comments, exec'd from its source) and C (string-aware)",
+   "observed": "stripper A: 1 hit, formal/universal/QuantumRadialSmoke.lean:76 `expect s!\"overlapping anchors admit order {L}\"` (the English word admit inside a string literal); stripper C: 0 hits; sorry 0, unsafe 0, axiom 0, constant 0, opaque 0, axiom/constant/opaque declarations 0 under A and C; recorded: native_decide 14 (all in universal-cascade-2026-12-27/lean/UniversalCascade.lean, lines 142-153 and 156-157), decide 194, partial 0, implemented_by 0, ofReduceBool 0",
+   "note": "Gate failed as registered (A counts 1). The hit is a false positive of a word-level rule on a string literal: the file COMPILED_PASS with 0 warnings, string-aware C counts 0, and the line contains no tactic or declaration. Not a sorry/admit use. Prediction P3 part (a) did not hold. See DAG L2-d7."
+  },
+  {
+   "id": "L2.4",
+   "claim": "Every one of the 92 scope-A files has exactly one valid status; both TSV tables are written; every theorem name printed by a file's own `#print axioms` appears in that file's audit with the same axiom set.",
+   "rids": [],
+   "status": "FAIL",
+   "window": "92 scope-A rows; S/tests/L2/lean_sweep_table.tsv (209 rows incl. adapters) and lean_axioms.tsv (1421 declaration rows); 504 `#print axioms` outputs in the 65 compile logs",
+   "observed": "92 valid status rows (invalid 0), both tables written; `#print axioms` outputs 504: found in the same file's audit with equal axiom set 431, differing axiom set 0, not in that file's own audit 73 -> registered gate (0 missing) FAILS; compiled scope-A totals: extracted declarations 1030, #print axioms outputs 501, olean user-level theorems 779; files where extracted theorem names and olean theorem names differ 15 (olean-only generated constants such as sizeOf_spec, inj, injEq, congr_simp, ctorIdx; none extracted-only)",
+   "note": "The 73 names are declared in imported modules and printed by audit-style files (p04-rank-specializations/Audit.lean 18, c05-literal-crank/Audit.lean 15, remaining-loops/LoopAudit.lean 10, a05/OriginalCoefficientAudit 6, c01-c02-p01/CrankRankAudit 6, m01-m03/OriginalCoefficientAudit 6, m02-m04/OriginalCoefficientAudit 6, a03-f01/FiberAudit 4, m01-m03/SquaredFactorAudit 2); my audit walks only the unit's own module, and the registered gate said 'that file'. This is a flaw in the registered gate, not in the data; the corrected claim (printed name vs the audit of its owning module) is tested in L2b with its own preregistration."
+  },
+  {
+   "id": "L2.5",
+   "claim": "The six totals (files in scope, compiled pass, compiled fail, blocked by external import, blocked by unresolved module, not attempted) add up and equal the sweep-table row counts.",
+   "rids": [],
+   "status": "PASS",
+   "window": "92 scope-A files",
+   "observed": "files in scope 92; compiled pass 62; compiled fail 0; blocked by external import 30; blocked by unresolved module 0; not attempted 0; 62 + 0 + 30 + 0 + 0 = 92; table rows PASS 62, EXT 30",
+   "note": "All 30 blocked files have root Mathlib (7 with a direct Mathlib import line, 23 through a chain of project imports)."
+  },
+  {
+   "id": "L2.6",
+   "claim": "The 10 axiom and 14 sorry found earlier are only in archive members of CRAM-Fluid-Complete.zip; no tracked file has one.",
+   "rids": [],
+   "status": "PASS",
+   "window": "251 tracked files and 105 archive members S/virtual/**/*.lean (text only), strippers A and C",
+   "observed": "tracked files: sorry 0 (A) 0 (C), axiom/constant/opaque declarations 0 (A) 0 (C); archive rescan: axiom declarations 10, sorry 14 in 9 members, all in CRAM-Fluid-Complete.zip, per-file counts equal to S/work/lean_files.tsv (Axioms 6, BiotSavart 3, BiotSavartBound 1; Compactness 4, DKAM 2, Lemmas 3, Stretching 1, HSquared 2, ThreeStream 2)",
+   "note": "Archive members are not compiled (most need Mathlib; DAG L2-d5)."
+  },
+  {
+   "id": "L2.7",
+   "claim": "Every audited declaration of every COMPILED_PASS unit, and every `#print axioms` result, depends only on {propext, Classical.choice, Quot.sound}.",
+   "rids": [],
+   "status": "FAIL",
+   "window": "65 COMPILED_PASS units (62 scope A + 3 adapters extension); meta-level walk of each olean's own constants (public and private), auxiliary names skipped",
+   "observed": "audited declarations 1421 (theorems 786) in 65 units; flagged 14 in 1 unit (universal-cascade-2026-12-27/lean/UniversalCascade.lean): all 14 have axiom set [Lean.ofReduceBool, Lean.trustCompiler, propext]; sorryAx 0; other offending axiom names 0; `#print axioms` outputs outside the three 0; axiom-set histogram {\"Classical.choice\": 1, \"Classical.choice,Quot.sound,propext\": 288, \"Classical.choice,propext\": 1, \"Lean.ofReduceBool,Lean.trustCompiler,propext\": 14, \"NONE\": 634, \"Quot.sound\": 3, \"Quot.sound,propext\": 368, \"propext\": 112}",
+   "note": "Policy observation about one file (14 theorems closed by native_decide, flagged by name: thm8_17_0, thm5_s17, thm5_s11, u17_values, cor71_s17, thm6_cases, thm9_s15, thm9_s11, prop1_N30, thm8_9_11, thm7_s15, u11_values, thm7_s13, thm7_s17), not a statement about the mathematics. Under 4.27.0-rc1 native_decide also brings Lean.trustCompiler. Prediction P6 held. DAG L2-d3."
+  },
+  {
+   "id": "L2.8",
+   "claim": "Instrument validation: O1..O8 and controls C1..C8 behave as registered.",
+   "rids": [],
+   "status": "FAIL",
+   "window": "O1-O8 on the repo, the L1 build/receipt and the compile logs; C1-C8 on mutants under S/tests/L2/work/mutants/",
+   "observed": "O1 PASS (HEAD equals the commit; 251 files; 0 blob mismatches); O2 PASS (52 formal/universal files equal the L1 build copy; 42 sha prefixes equal modules.txt; 43 oleans exist); O3 PASS (stripper A equals B on 251 + 105 texts, 0 differences; C differs from A on 1 file); O4 PASS (0 of 251 import lists differ from lean --deps); O5 PASS (audit tool reproduces 581 of 581 L1 receipt rows, missing 0, differing 0); O6 FAIL (504 printed names compared, differing axiom set 0, 73 not in the same file's audit: gate flaw, see L2.4); O7 PASS (closure conflicts 0); O8 PASS (18 byte-identical files compile with 0 warnings and reproduce the L1 receipt axiom sets); controls C1-C8 all behave as stated (C1 rc=1 errors=1; C2 sorry warning 1, static 1, audit [sorryAx]; C3 native_decide 1, audit has Lean.ofReduceBool; C4 comments-only sorry: 0, 0; C5 unresolved + unknown module prefix; C6 real copy rc=0, with false theorem rc=1; C7 axiom decl 1, audit flags l2_bad; C8 Lean warns 1, repo stripper A counts 0, string-aware C counts 1)",
+   "note": "Failing item: O6 only, for the registered-gate reason given in L2.4 (every compared name had an equal axiom set). Prediction P8 part 1 (581 rows) held; part 2 held for the 431 comparable names and was not testable per file for the other 73 (L2b)."
+  },
+  {
+   "id": "L2.9",
+   "claim": "All 117 files of adapters/** are BLOCKED(external import Mathlib...) (the brief's assumption).",
+   "rids": [],
+   "status": "FAIL",
+   "window": "117 tracked files under adapters/** (113 MockThetaAnalytic, 4 CRAMMockThetaBridge)",
+   "observed": "adapters 117: BLOCKED by Mathlib 111 (55 with a direct Mathlib import line, 56 through a chain); compile-eligible 3 (BridgeArithmetic, checks/Order34Readout, checks/Order34Query), all 3 COMPILED_PASS with 0 errors, 0 warnings, axioms within the three; BLOCKED by external package KElimination 3 (MockThetaAdapter at line 2, BridgeAudit and BridgeSmoke through it); 6 of 117 are not Mathlib-blocked",
+   "note": "Predicted FAIL (P2). The three KElimination files need the git package NINE65_v7 @ 64c1c89b191093dc12cf81b87da5fb1a02c46dc1 (subDir lean4/CRAMUniversal), not Mathlib (DAG L2-d2)."
+  }
+ ],
+ "recorded": {
+  "toolchain": "Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)",
+  "scope": {
+   "tracked": 251,
+   "L1 modules": 42,
+   "scope A": 92,
+   "scope B adapters": 117,
+   "archive members scanned": 105
+  },
+  "static_A": {
+   "files": 92,
+   "eligible": 62,
+   "blocked_external": 30,
+   "blocked_unresolved": 0,
+   "direct_external": 7,
+   "roots": {
+    "Mathlib": 30
+   }
+  },
+  "static_B": {
+   "files": 117,
+   "eligible": 3,
+   "blocked_external": 114,
+   "blocked_unresolved": 0,
+   "direct_external": 56,
+   "roots": {
+    "KElimination": 3,
+    "Mathlib": 111
+   }
+  },
+  "edge_classes": {
+   "project": 203,
+   "core": 11,
+   "external": 17
+  },
+  "edge_where": {
+   "same_research_tree": 27,
+   "adapters": 82,
+   "formal_universal[L1 set]": 30,
+   "same_dir": 46,
+   "prerequisites": 3,
+   "same_dir[L1 set]": 15
+  },
+  "totals_A": {
+   "files in scope": 92,
+   "compiled pass": 62,
+   "compiled fail": 0,
+   "blocked by external import": 30,
+   "blocked by unresolved module": 0,
+   "not attempted": 0
+  },
+  "scan_totals_A": {
+   "sorry": 0,
+   "admit": 1,
+   "unsafe": 0,
+   "axiom": 0,
+   "constant": 0,
+   "opaque": 0,
+   "native_decide": 14,
+   "decide": 194,
+   "partial": 0,
+   "implemented_by": 0,
+   "ofReduceBool": 0,
+   "axiom_decl": 0,
+   "axiom_decl_mod": 0
+  },
+  "scan_totals_C": {
+   "sorry": 0,
+   "admit": 0,
+   "unsafe": 0,
+   "axiom": 0,
+   "constant": 0,
+   "opaque": 0,
+   "native_decide": 14,
+   "decide": 194,
+   "partial": 0,
+   "implemented_by": 0,
+   "ofReduceBool": 0,
+   "axiom_decl": 0,
+   "axiom_decl_mod": 0
+  },
+  "audit": {
+   "declarations": 1421,
+   "theorems": 786,
+   "units": 65,
+   "histogram": {
+    "propext": 112,
+    "Quot.sound,propext": 368,
+    "NONE": 634,
+    "Classical.choice,Quot.sound,propext": 288,
+    "Classical.choice": 1,
+    "Quot.sound": 3,
+    "Classical.choice,propext": 1,
+    "Lean.ofReduceBool,Lean.trustCompiler,propext": 14
+   },
+   "flagged": 14
+  },
+  "o5": {
+   "total": 581,
+   "equal": 581,
+   "missing": 0,
+   "diff": 0,
+   "extra_thm": 152,
+   "extra_priv": 88
+  },
+  "o6": {
+   "total": 504,
+   "missing": 73,
+   "diff": 0
+  },
+  "timing_ms": {
+   "compile_wall": 63119,
+   "audit_wall": 58063,
+   "l1_audit_wall": 34784,
+   "total": 169592
+  },
+  "run_ms": 169699,
+  "predictions": {
+   "P1 scope-A unresolved edges = 0": true,
+   "P2 scope A: 62 eligible / 30 blocked (7 direct, 23 chain), 0 unresolved": true,
+   "P2 scope B: 3 eligible / 111 Mathlib (55 direct) / 3 KElimination": true,
+   "P3 gate tokens 0; native_decide=14 in exactly 1 file (UniversalCascade); partial=implemented_by=ofReduceBool=0": false,
+   "P4 18 identical / 5 variants; the 18 reproduce the L1 receipt": true,
+   "P5 10 Smoke files and UniversalCascade compile": true,
+   "P6 exactly one violating unit (UniversalCascade) with 14 ofReduceBool theorems; no sorryAx": true,
+   "P7 archive rescan 10 axioms / 14 sorry in 9 members": true,
+   "P8 audit reproduces 581 receipt rows; #print axioms == collectAxioms": false
+  },
+  "identical_to_L1": 18,
+  "variants_of_L1": 5,
+  "artifacts": {
+   "table": "S/tests/L2/lean_sweep_table.tsv",
+   "axioms": "S/tests/L2/lean_axioms.tsv",
+   "data": "S/tests/L2/work/data.json",
+   "logs": "S/tests/L2/work/logs/"
+  }
+ },
+ "connections": [
+  {
+   "rid": "lean:adapters/MockThetaAnalytic/checks/Order34Readout.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 10 extracted declarations in S/work/lean_decls.jsonl; numerals none; moduli 30030 x7, 60061 x5; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:adapters/MockThetaAnalytic/checks/Order34Readout.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a01-a02/CrankFiniteAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 3 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x4, 3 x5, 7 x4, 11 x2; moduli 24 x1; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a01-a02/CrankFiniteAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a03-f01/CuspAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 5 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x2, 3 x1; moduli none; file status BLOCKED(external import Mathlib.Algebra.Ring.GrindInstances via CuspAudit -> FOREvenRoot -> FOROrder34 -> FORGaussLimit -> FORRadialProducts -> QuantumRadialLimit)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a03-f01/FiberAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 9 extracted declarations in S/work/lean_decls.jsonl; numerals none; moduli 30030 x3; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a03-f01/FiberAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a04/CrankDerivative.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 6 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x3, 3 x1; moduli none; file status BLOCKED(external import Mathlib.Algebra.Ring.GrindInstances via CrankDerivative -> FORRadialProducts -> QuantumRadialLimit)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a04/NamedAudit.lean",
+   "edge": {
+    "lanes": [
+     "5"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 1 extracted declarations in S/work/lean_decls.jsonl; numerals 5 x1; moduli none; file status BLOCKED(external import Mathlib.Algebra.Ring.GrindInstances via NamedAudit -> FOREvenRoot -> FOROrder34 -> FORGaussLimit -> FORRadialProducts -> QuantumRadialLimit)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a05/ShadowPacketAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 19 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x6, 3 x1, 5 x2, 11 x5; moduli none; file status BLOCKED(external import Mathlib.Data.ZMod.Basic via ShadowPacketAudit -> ShadowPeriod -> ShadowReconstruction -> ShadowHecke -> ShadowReadings)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a05/SignedCoefficientAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 11 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x4; moduli 30030 x1; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/a05/SignedCoefficientAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c01-c02-p01/CrankRankAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 11 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x2, 5 x3, 7 x1, 11 x3; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c01-c02-p01/CrankRankAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c01-c02-p01/PentagonalBridge.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 11 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x3, 3 x3, 5 x1, 7 x1; moduli none; file status BLOCKED(external import Mathlib.Algebra.BigOperators.Intervals via PentagonalBridge -> ShadowPentagonal -> FranklinRows)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-all-degree/files/CrankComposeFinal.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 5 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x5, 5 x1; moduli 24 x1; file status BLOCKED(external import Mathlib.Data.Int.Interval via CrankComposeFinal -> CrankComposeJet -> CrankComposeProducts -> CrankComposeSeries -> CrankQuintuple)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-all-degree/files/CrankComposeJet.lean",
+   "edge": {
+    "lanes": [
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 7 extracted declarations in S/work/lean_decls.jsonl; numerals 3 x1; moduli none; file status BLOCKED(external import Mathlib.Data.Int.Interval via CrankComposeJet -> CrankComposeProducts -> CrankComposeSeries -> CrankQuintuple)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-all-degree/files/CrankComposeProducts.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 11 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x14, 3 x1; moduli none; file status BLOCKED(external import Mathlib.Data.Int.Interval via CrankComposeProducts -> CrankComposeSeries -> CrankQuintuple)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-all-degree/files/CrankComposeSeries.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 17 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x8, 3 x3; moduli none; file status BLOCKED(external import Mathlib.Data.Int.Interval via CrankComposeSeries -> CrankQuintuple)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 49 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x8, 3 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 32 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x17, 3 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 15 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x1, 11 x11; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 13 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x1, 3 x1, 5 x1, 7 x2, 11 x17, 13 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 18 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x2, 11 x4; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 36 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x1, 3 x1, 5 x1, 7 x1, 11 x1, 13 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 30 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x8, 11 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/cram-fluid-d3q19/CRAMFluidReciprocal.lean",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 7 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x4; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/cram-fluid-d3q19/CRAMFluidReciprocal.lean",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/cram-fluid-loop/reflected-block-lean/ReflectedBlockSquareZero.lean",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 11 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x3; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/cram-fluid-loop/reflected-block-lean/ReflectedBlockSquareZero.lean",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/dirichlet-22/Compare22.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 2 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x1, 11 x2; moduli none; file status BLOCKED(external import Mathlib.Algebra.Ring.GrindInstances via Compare22 -> MockCompletion -> MockHolomorphic -> QuantumRadialLimit)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/dirichlet-22/Gauss22.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 18 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x18, 3 x8, 5 x7, 7 x5, 11 x18, 13 x1; moduli none; file status BLOCKED(external import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/dirichlet-22/RedTeam22.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 3 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x3, 3 x5, 5 x3, 11 x1; moduli none; file status BLOCKED(external import Mathlib.Algebra.Ring.GrindInstances via RedTeam22 -> Compare22 -> MockCompletion -> MockHolomorphic -> QuantumRadialLimit)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/dirichlet-22/Route22.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 15 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x6, 5 x2, 11 x13; moduli 2730 x2, 30030 x3; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/dirichlet-22/Route22.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/dirichlet-34/DirichletReadout34.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 13 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x2; moduli 30030 x2, 30031 x3; file status BLOCKED(external import Mathlib.Algebra.Ring.GrindInstances via DirichletReadout34 -> Order34Source -> QuantumTransport34 -> BoundaryObservation34)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/f05/PrimaryFaultDetection.lean",
+   "edge": {
+    "lanes": [
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 30 extracted declarations in S/work/lean_decls.jsonl; numerals 13 x2; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/f05/PrimaryFaultDetection.lean",
+   "edge": {
+    "lanes": [
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/f06-squarefree-unity/SquarefreeUnity.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 16 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x12, 3 x1, 5 x1, 7 x1; moduli 143 x2, 30030 x1; file status BLOCKED(external import Mathlib.Data.Nat.Squarefree)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/m01-m03/SquaredFactorAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 10 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x12, 3 x2, 5 x1, 7 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/m01-m03/SquaredFactorAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/m02-m04/RootPacketAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 12 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x9, 3 x4; moduli 30030 x9, 60061 x5; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/m02-m04/RootPacketAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/m02-m04/SignedCoefficientAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 11 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x4; moduli 30030 x1; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/m02-m04/SignedCoefficientAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/n02-finite-order34/N02Finite.lean",
+   "edge": {
+    "lanes": [
+     "5"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 5 extracted declarations in S/work/lean_decls.jsonl; numerals 5 x2; moduli none; file status BLOCKED(external import Mathlib.Data.ZMod.Basic via N02Finite -> ShadowPacketAudit -> ShadowPeriod -> ShadowReconstruction -> ShadowHecke -> ShadowReadings)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/n02-live-crank/N02CrankLive.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "5"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 6 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x1, 5 x2; moduli none; file status BLOCKED(external import Mathlib.Data.Int.Interval via N02CrankLive -> CrankComposeFinal -> CrankComposeJet -> CrankComposeProducts -> CrankComposeSeries -> CrankQuintuple)",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 49 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x8, 3 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 32 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x17, 3 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p02-p03/PartitionLanes.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 15 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x4, 3 x3, 7 x1; moduli 143 x1; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p02-p03/PartitionLanes.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p02-p03/PartitionRecovery.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 12 extracted declarations in S/work/lean_decls.jsonl; numerals none; moduli 143 x1, 30030 x2; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p02-p03/PartitionRecovery.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p04-rank-specializations/RankHooks.lean",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 25 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p04-rank-specializations/RankHooks.lean",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "11"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 21 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x10, 3 x3, 11 x3; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/prime-observables/pressure-two-axis/PrimeObservablePressure.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 7 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x7, 3 x7; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/prime-observables/pressure-two-axis/PrimeObservablePressure.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/remaining-loops/LoopAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 3 extracted declarations in S/work/lean_decls.jsonl; numerals none; moduli 143 x1, 1001 x1, 30030 x3; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/cram-research-cycle/remaining-loops/LoopAudit.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 72 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x10, 3 x1, 5 x2, 7 x2; moduli 24 x8; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 17 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x6, 3 x2, 5 x2, 7 x2, 11 x2, 13 x2; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/SquaresStep.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 12 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x9, 3 x4, 5 x5, 7 x2, 11 x3, 13 x3; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/SquaresStep.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:evidence/current/universal-cascade-2026-12-27/lean/UniversalCascade.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 40 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x1, 3 x1, 5 x1, 7 x2, 11 x5, 13 x2; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:evidence/current/universal-cascade-2026-12-27/lean/UniversalCascade.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel; 14 theorems of this file depend on Lean.ofReduceBool (L2.7 FAIL)",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:formal/controls/OrderTest.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 23 extracted declarations in S/work/lean_decls.jsonl; numerals 2 x4, 3 x1, 5 x1, 7 x1; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:formal/controls/OrderTest.lean",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  },
+  {
+   "rid": "lean:formal/universal/MockThetaSmoke.lean",
+   "edge": {
+    "lanes": [
+     "5"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "L2.4",
+   "result": "untested",
+   "window": "sig fields of 18 extracted declarations in S/work/lean_decls.jsonl; numerals 5 x2; moduli none; file status COMPILED_PASS",
+   "note": "numeral occurrence in a signature only; its role as a lane is not interpreted"
+  },
+  {
+   "rid": "lean:formal/universal/MockThetaSmoke.lean",
+   "edge": {
+    "lanes": [
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "L2.2",
+   "result": "holds",
+   "window": "Lean 4.27.0-rc1 -j1: COMPILED_PASS, 0 errors, 0 warnings; declarations naming these lanes are accepted by the kernel",
+   "note": "computed fact is the compile result of the file's own statements; the lane role of the numerals is not computed"
+  }
+ ],
+ "dag": [
+  {
+   "id": "L2-d1",
+   "claim": "The 30 scope-A files and 111 adapters files that depend on Mathlib compile and stay within the three allowed axioms.",
+   "test": "Build Mathlib at rev 3bdc7047b97538f795b725dc0713c28c0f53ed10 (adapters/MockThetaAnalytic/lakefile.toml), then compile each file in topological order with lean -o and run the same meta-level axiom audit (S/tests/L2/run.py staging and audit code).",
+   "inputs": "Mathlib source or a reachable cache host (none available here); the pinned toolchain; the 141 files named in S/tests/L2/lean_sweep_table.tsv with BLOCKED(external import Mathlib...)",
+   "gate": "pass: exit 0 and every audited declaration within {propext, Classical.choice, Quot.sound}; fail: first error line verbatim with a likely cause",
+   "status": "BLOCKED",
+   "next": "owner allows the Mathlib cache host for this environment or supplies an offline Mathlib mirror; then run as test L2c reusing run.py"
+  },
+  {
+   "id": "L2-d2",
+   "claim": "The 3 CRAMMockThetaBridge files MockThetaAdapter, BridgeAudit, BridgeSmoke compile against package KElimination (NINE65_v7 @ 64c1c89b191093dc12cf81b87da5fb1a02c46dc1, subDir lean4/CRAMUniversal).",
+   "test": "Fetch the package, compile with the L2 staging code, audit axioms.",
+   "inputs": "the git package (outside the repo; no network here); adapters/CRAMMockThetaBridge/lakefile.toml and lake-manifest.json",
+   "gate": "pass: exit 0 and axioms within the three; fail: first error line",
+   "status": "BLOCKED",
+   "next": "owner supplies the package source or allows the host; then rerun"
+  },
+  {
+   "id": "L2-d3",
+   "claim": "UniversalCascade.lean closes 14 theorems with native_decide, so they depend on Lean.ofReduceBool and Lean.trustCompiler (axiom set [Lean.ofReduceBool, Lean.trustCompiler, propext]), outside the repo's allowed set.",
+   "test": "Either declare the trust (extend ALLOWED_AXIOMS with both names for this file) or re-prove the 14 statements with kernel-only tactics (decide with maxRecDepth, rfl, or structured proofs) and rerun L2.7.",
+   "inputs": "evidence/current/universal-cascade-2026-12-27/lean/UniversalCascade.lean lines 142-153 and 156-157; the 14 flagged names in lean_axioms.tsv",
+   "gate": "pass: every audited declaration of the file within the three allowed axioms (or an explicit owner declaration of the trust); fail: the declaration and its axioms",
+   "status": "PENDING",
+   "next": "owner decision: declare trust in native_decide for this file, or request a kernel-only re-proof; then rerun L2.7"
+  },
+  {
+   "id": "L2-d4",
+   "claim": "The five same-named variants of L1 modules (c05-literal-crank CrankParityProduct, CrankParitySectors, CrankParitySummation; n02-live-crank/prerequisites/CrankParityProduct; open-nodes SquaresStep) compile.",
+   "test": "L2.2 rows for the five files; on failure diff against the L1 file and find the first changed declaration",
+   "inputs": "lean_sweep_table.tsv rows with l1_same_name = DIFFERENT",
+   "gate": "pass: all five COMPILED_PASS; fail: first error and the diff",
+   "status": "PASS",
+   "next": "none for compilation (5 of 5 COMPILED_PASS, 0 warnings); what changed relative to the L1 file is a diff task not run here"
+  },
+  {
+   "id": "L2-d5",
+   "claim": "The 105 archive Lean members (9 with the 10 axioms and 14 sorry) are not compiled; they are only scanned as text.",
+   "test": "Compile the members that do not need Mathlib after extracting them to scratch; the 9 flagged members are Lean files of CRAM-Fluid-Complete.zip",
+   "inputs": "S/virtual/**/*.lean; Mathlib for most",
+   "gate": "pass: compile exit 0 and the sorry/axiom set equals the static rescan; fail: first error",
+   "status": "BLOCKED",
+   "next": "blocked on Mathlib (L2-d1); the static counts stand meanwhile"
+  },
+  {
+   "id": "L2-d6",
+   "claim": "check_proofs.py queries axioms only for lines starting with `theorem`; the audit here finds 152 further user-level theorem constants in the 42 L1 modules that the 581-row receipt does not list (88 private, 40 auto-generated sizeOf_spec/inj/injEq, 24 structure-field projections or other generated constants).",
+   "test": "Read their axiom sets from the L1 audit logs (S/tests/L2/work/logs/l1_*.audit.log); L2b does it",
+   "inputs": "the L1 audit logs of this run",
+   "gate": "pass: all 152 within the three allowed axioms; fail: the declaration and its axioms",
+   "status": "PENDING",
+   "next": "L2b reports the axiom sets; owner decides whether to extend the check_proofs.py gate to private theorems"
+  },
+  {
+   "id": "L2-d7",
+   "claim": "QuantumRadialSmoke.lean line 76 contains the word admit inside an English string literal, which the repo's word rule (string-unaware) would count if this file were in check_proofs.py MODULES.",
+   "test": "Rerun L2.3 after rephrasing the string (admits does not match the word rule) or after making the gate string-aware",
+   "inputs": "formal/universal/QuantumRadialSmoke.lean:76; strippers A and C in S/tests/L2/run.py",
+   "gate": "pass: 0 gate tokens under A and under C; fail: any admit/sorry/unsafe outside a string or comment",
+   "status": "PENDING",
+   "next": "owner chooses: reword the message string, or extend check_proofs.py without_comments to skip string literals (its control C8 shows the limit)"
+  },
+  {
+   "id": "L2-d8",
+   "claim": "The 73 printed `#print axioms` names not found in their own file's audit are declarations of imported modules and agree with the audit of their owning module.",
+   "test": "L2b: match every printed name against the audits of all 65 units and all 42 L1 modules; mutants must be caught",
+   "inputs": "S/tests/L2/work/logs/*.compile.log and *.audit.log",
+   "gate": "pass: all 73 found in an owner audit with identical axiom sets; fail: the name and the sets",
+   "status": "PENDING",
+   "next": "run L2b (prereg first)"
+  }
+ ],
+ "frictions": [
+  "The brief says evidence/current/cram-research-cycle holds 63 files; git ls-files finds 73 (scope A = 92 is consistent with 73: 73 + 10 Smoke + OrderTest + 4 open-nodes + 4 universal-cascade).",
+  "The brief's assumption that every adapters/** file needs Mathlib is false for 6 of 117: BridgeArithmetic, checks/Order34Readout and checks/Order34Query compile with the bundled toolchain (COMPILED_PASS); MockThetaAdapter, BridgeAudit and BridgeSmoke need the git package KElimination, not Mathlib.",
+  "The brief's examples of unresolved imports (MockCompletion, ShadowConvergence, FOREvenRoot, Order34Source) are tracked files of adapters/MockThetaAnalytic; they are project imports into Mathlib-dependent files, so the importing files are BLOCKED(external import Mathlib), not BLOCKED(unresolved module). Unresolved import edges over all 251 files: 0.",
+  "check_proofs.py without_comments is not string-literal aware: after a \"--\" inside a string it drops the rest of the line, so a sorry placed after it would pass the static gate (Lean would still warn). Control C8 shows A counts 0 and a string-aware stripper counts 1. No tracked file triggers it.",
+  "The word rule on comment-stripped text gives one false positive in scope A: formal/universal/QuantumRadialSmoke.lean:76, the English word admit inside the string \"overlapping anchors admit order {L}\" (string-aware count 0; file compiles with 0 warnings). That Smoke file is not in check_proofs.py MODULES, so the repo gate never sees it.",
+  "My registered gate for L2.4/O6 compared printed `#print axioms` names with the audit of the same file; 73 of 504 names belong to imported modules (audit-style files such as c05-literal-crank/Audit.lean and p04-rank-specializations/Audit.lean print theorems of other modules). Correct comparison is against the owning module; done in L2b. Registered statuses (L2.4, L2.8 FAIL) are left as registered.",
+  "Under Lean 4.27.0-rc1 native_decide leaves two axioms, Lean.ofReduceBool and Lean.trustCompiler; any allow-list that rejects native_decide must name both. UniversalCascade.lean (not in check_proofs.py MODULES; its header says closed by native_decide) has 14 such theorems.",
+  "Same module name, different bytes: c05-literal-crank/{CrankParityProduct, CrankParitySectors, CrankParitySummation}, n02-live-crank/prerequisites/CrankParityProduct and open-nodes SquaresStep differ from the formal/universal L1 modules of the same name; 6 import edges have a non-identical alternative. Resolution follows the registered nearest-first order; no stage ever held two non-identical providers (closure conflicts 0).",
+  "check_proofs.py audits only lines starting with theorem: the audit finds 152 further user-level theorem constants in the 42 L1 modules (88 private theorem constants; the rest auto-generated sizeOf_spec/inj/injEq or structure-field projections). The 581 rows are all reproduced exactly (581 of 581).",
+  "No Lean declaration has a record id in S/register/records.jsonl (no record has a .lean source); connections use the pseudo rid lean:<repo-relative file> (S/connections/L2.jsonl).",
+  "S/work/lean_decls.jsonl holds 4,326 declarations in 302 files, 3,790 in 221 tracked files; for the 65 compiled units the extraction and the olean agree on every extracted theorem name (0 extracted-only); the olean has extra generated theorem constants in 15 files (sizeOf_spec, inj, injEq, congr_simp, ctorIdx, projections)."
+ ]
+}

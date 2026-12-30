@@ -43,15 +43,21 @@ for f in files:
         errs.append("ledger: MISSING file %s" % f)
 per = {}
 rids = set()
+missing_inputs = set()
 for k, r in enumerate(recs, 1):
     tag = "record %d (%s)" % (k, r.get("rid"))
     if not str(r.get("rid", "")).startswith(shard + ":") or r.get("rid") in rids:
         errs.append("%s: bad or duplicate rid" % tag)
     rids.add(r.get("rid"))
     for e in L.validate_record(r, shard, files, ranges):
-        errs.append("%s: %s" % (tag, e))
+        if e.startswith("input missing: "):
+            missing_inputs.add(e[len("input missing: "):])
+        else:
+            errs.append("%s: %s" % (tag, e))
     f = (r.get("source") or {}).get("file")
     per[f] = per.get(f, 0) + 1
+for p in sorted(missing_inputs):
+    errs.append("input file missing in this container (an upload or the census archive: python3 -I work/restore_inputs.py --uploads DIR; a repository file: check out commit 4f1ea61 at that path): %s" % p)
 fix_counts = "--fix-counts" in sys.argv
 counts_fixed = 0
 for f, r in seen.items():

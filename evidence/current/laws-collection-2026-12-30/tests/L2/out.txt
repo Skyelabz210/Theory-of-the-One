@@ -1,0 +1,818 @@
+
+====================================================================================================
+L2 Lean sweep: offline exact-integer batch (NOT a CRAM run); smoke mode: off
+====================================================================================================
+Lean: Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)
+Lean libdir: /tmp/claude-0/s/331309591101/scratchpad/lean_toolchain/lean-4.27.0-rc1-linux/lib/lean
+repo HEAD: 4f1ea6198712233ea602472cf4925887bbb9adc7
+tracked *.lean files: 251 (brief says 251)
+O1 repo identity: HEAD==commit True; 251 files True; working-tree blob hash != index for 0 files -> PASS
+L1 module list in check_proofs.py MODULES: 42 (L1 file says 42); all tracked: True
+scope A (brief's in-scope): 92 files; scope B (adapters/**): 117 files; L1: 42; sum 251
+scope A composition: {'cram-research-cycle': 73, 'formal/controls': 1, 'formal/universal Smoke': 10, 'open-nodes-2026-12-26': 4, 'universal-cascade-2026-12-27': 4}
+FRICTION: brief says 63 files under cram-research-cycle; tracked count is 73
+O2 L1 provenance: formal/universal files checked 52, differing from S/lean_build copy 0; sha16 mismatches vs L1 modules.txt 0; oleans missing 0 (of 43); receipt module rows 42 -> PASS
+L1 receipt: 581 theorem rows in 42 modules (L1 claims 581 theorem declarations)
+
+====================================================================================================
+O3 stripper checks: repo function A vs re-implementation B on every tracked file and every archive member; string-aware variant C
+====================================================================================================
+texts compared: tracked 251 + archive members 105 = 356; A != B on 0; unclosed-comment exceptions (A) on 0; synthetic edge cases differing: 0
+O3 -> PASS
+files where the string-aware variant C and the repo stripper A count differently: 1
+  C-vs-A formal/universal/QuantumRadialSmoke.lean: {'admit': (1, 0)}
+      line 76 [admit] expect s!"overlapping anchors admit order {L}"
+
+====================================================================================================
+L2.1 import graph
+====================================================================================================
+O4 / L2.1 oracle: `lean --deps` (stub oleans) run on 251 files; parsed import list != Lean's list on 0 files
+scope A: 92 files, 231 import edges. classes: {'core': 11, 'external': 17, 'project': 203}
+project edges by where-kind: {'adapters': 82, 'formal_universal[L1 set]': 30, 'prerequisites': 3, 'same_dir': 46, 'same_dir[L1 set]': 15, 'same_research_tree': 27}
+project edges with other tracked files of the same module path: 63 (of which 6 have a non-identical alternative)
+  NON-IDENTICAL ALT: e/cram-research-cycle/c05-literal-crank/Audit.lean imports CrankParityProduct -> e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean ; differs from ['e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean', 'formal/universal/CrankParityProduct.lean']
+  NON-IDENTICAL ALT: e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean imports CrankParitySectors -> e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean ; differs from ['e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean', 'formal/universal/CrankParitySectors.lean']
+  NON-IDENTICAL ALT: e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean imports CrankParitySummation -> e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean ; differs from ['e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean', 'formal/universal/CrankParitySummation.lean']
+  NON-IDENTICAL ALT: e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean imports CrankParitySectors -> e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean ; differs from ['e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean']
+  NON-IDENTICAL ALT: e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean imports CrankParitySummation -> e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean ; differs from ['e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean']
+  NON-IDENTICAL ALT: e/cram-research-cycle/n02-live-crank/prerequisites/CrankShadowRecurrence.lean imports CrankParityProduct -> e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean ; differs from ['e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean', 'formal/universal/CrankParityProduct.lean']
+
+per-file import lists, scope A (class[where:provider]):
+  I e/cram-research-cycle/a01-a02/CrankFiniteAudit.lean | QuantumRadial[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean]
+  I e/cram-research-cycle/a01-a02/NamedAudit.lean | MockCompletion[adapters:adapters/MockThetaAnalytic/MockCompletion.lean]
+  I e/cram-research-cycle/a01-a02/PeriodOne.lean | MockCompletion[adapters:adapters/MockThetaAnalytic/MockCompletion.lean]
+  I e/cram-research-cycle/a01-a02/UnionAudit.lean | Lean[core]; ShadowConvergence[adapters:adapters/MockThetaAnalytic/ShadowConvergence.lean]; ShadowOperator[adapters:adapters/MockThetaAnalytic/ShadowOperator.lean]; ShadowProjection[adapters:adapters/MockThetaAnalytic/ShadowProjection.lean]; ShadowMode[adapters:adapters/MockThetaAnalytic/ShadowMode.lean]; QuantumRadialLimit[adapters:adapters/MockThetaAnalytic/QuantumRadialLimit.lean]; QuantumStrange[adapters:adapters/MockThetaAnalytic/QuantumStrange.lean]; ShadowGaussian[adapters:adapters/MockThetaAnalytic/ShadowGaussian.lean]; ShadowBounds[adapters:adapters/MockThetaAnalytic/ShadowBounds.lean]; ShadowInfinite[adapters:adapters/MockThetaAnalytic/ShadowInfinite.lean]; MockHolomorphic[adapters:adapters/MockThetaAnalytic/MockHolomorphic.lean]; ShadowSectors[adapters:adapters/MockThetaAnalytic/ShadowSectors.lean]; MockCompletion[adapters:adapters/MockThetaAnalytic/MockCompletion.lean]; BoundaryObservation34[adapters:adapters/MockThetaAnalytic/BoundaryObservation34.lean]; BoundaryValues34[adapters:adapters/MockThetaAnalytic/BoundaryValues34.lean]; FKTYTheta[adapters:adapters/MockThetaAnalytic/FKTYTheta.lean]; QuantumTransport34[adapters:adapters/MockThetaAnalytic/QuantumTransport34.lean]; Order34Source[adapters:adapters/MockThetaAnalytic/Order34Source.lean]; GaussianPairIntegrable[adapters:adapters/MockThetaAnalytic/GaussianPairIntegrable.lean]; FKTYCuspModes[adapters:adapters/MockThetaAnalytic/FKTYCuspModes.lean]; FKTYPeriodRegularity[adapters:adapters/MockThetaAnalytic/FKTYPeriodRegularity.lean]; CoefficientEvaluation[adapters:adapters/MockThetaAnalytic/CoefficientEvaluation.lean]; FifthSeventhHolomorphic[adapters:adapters/MockThetaAnalytic/FifthSeventhHolomorphic.lean]; FKTYCuspMoments[adapters:adapters/MockThetaAnalytic/FKTYCuspMoments.lean]; ThirdOrderRows[adapters:adapters/MockThetaAnalytic/ThirdOrderRows.lean]; ThirdOrderTaylor[adapters:adapters/MockThetaAnalytic/ThirdOrderTaylor.lean]; PeriodicSmoothing[adapters:adapters/MockThetaAnalytic/PeriodicSmoothing.lean]; EichlerProfile[adapters:adapters/MockThetaAnalytic/EichlerProfile.lean]; EichlerCuspLimit[adapters:adapters/MockThetaAnalytic/EichlerCuspLimit.lean]; EichlerBoundaryValues[adapters:adapters/MockThetaAnalytic/EichlerBoundaryValues.lean]; FKTYThetaTransform[adapters:adapters/MockThetaAnalytic/FKTYThetaTransform.lean]; EichlerPrimitive[adapters:adapters/MockThetaAnalytic/EichlerPrimitive.lean]; EichlerHorizontal[adapters:adapters/MockThetaAnalytic/EichlerHorizontal.lean]; EichlerTransportPath[adapters:adapters/MockThetaAnalytic/EichlerTransportPath.lean]; EichlerEndpointFTC[adapters:adapters/MockThetaAnalytic/EichlerEndpointFTC.lean]; EichlerPathLimits[adapters:adapters/MockThetaAnalytic/EichlerPathLimits.lean]; EichlerBridge[adapters:adapters/MockThetaAnalytic/EichlerBridge.lean]; Order34QuantumPackets[adapters:adapters/MockThetaAnalytic/Order34QuantumPackets.lean]; FORRadialProducts[adapters:adapters/MockThetaAnalytic/FORRadialProducts.lean]; FORCyclotomicBlock[adapters:adapters/MockThetaAnalytic/FORCyclotomicBlock.lean]; FORPhiRadial[adapters:adapters/MockThetaAnalytic/FORPhiRadial.lean]; FineRank[adapters:adapters/MockThetaAnalytic/FineRank.lean]; FORGaussFinite[adapters:adapters/MockThetaAnalytic/FORGaussFinite.lean]; FORRadialIdentity[adapters:adapters/MockThetaAnalytic/FORRadialIdentity.lean]; FORPhiProduct[adapters:adapters/MockThetaAnalytic/FORPhiProduct.lean]; FORRankProduct[adapters:adapters/MockThetaAnalytic/FORRankProduct.lean]; FORGaussLimit[adapters:adapters/MockThetaAnalytic/FORGaussLimit.lean]; FOROrder34[adapters:adapters/MockThetaAnalytic/FOROrder34.lean]; ShadowReadings[adapters:adapters/MockThetaAnalytic/ShadowReadings.lean]; ShadowParity[adapters:adapters/MockThetaAnalytic/ShadowParity.lean]; FranklinRows[adapters:adapters/MockThetaAnalytic/FranklinRows.lean]; ShadowPentagonal[adapters:adapters/MockThetaAnalytic/ShadowPentagonal.lean]; ShadowHecke[adapters:adapters/MockThetaAnalytic/ShadowHecke.lean]; ShadowReconstruction[adapters:adapters/MockThetaAnalytic/ShadowReconstruction.lean]; ShadowPeriod[adapters:adapters/MockThetaAnalytic/ShadowPeriod.lean]; GaussianEndpoint[adapters:adapters/MockThetaAnalytic/GaussianEndpoint.lean]; ShadowEndpoint[adapters:adapters/MockThetaAnalytic/ShadowEndpoint.lean]; ShadowEndpointValue24[adapters:adapters/MockThetaAnalytic/ShadowEndpointValue24.lean]; FORPsiRadial[adapters:adapters/MockThetaAnalytic/FORPsiRadial.lean]; FOROrder24[adapters:adapters/MockThetaAnalytic/FOROrder24.lean]; FORWatsonTerms[adapters:adapters/MockThetaAnalytic/FORWatsonTerms.lean]; FKTYReflection[adapters:adapters/MockThetaAnalytic/FKTYReflection.lean]; FORFiniteTransform[adapters:adapters/MockThetaAnalytic/FORFiniteTransform.lean]; FORWatsonBoundary[adapters:adapters/MockThetaAnalytic/FORWatsonBoundary.lean]; FORWatsonQuotient[adapters:adapters/MockThetaAnalytic/FORWatsonQuotient.lean]; FOREvenRoot[adapters:adapters/MockThetaAnalytic/FOREvenRoot.lean]; FORWatsonCongruence[adapters:adapters/MockThetaAnalytic/FORWatsonCongruence.lean]; FORWatsonMultiplicity[adapters:adapters/MockThetaAnalytic/FORWatsonMultiplicity.lean]
+  I e/cram-research-cycle/a03-f01/CuspAudit.lean | FOREvenRoot[adapters:adapters/MockThetaAnalytic/FOREvenRoot.lean]
+  I e/cram-research-cycle/a03-f01/FiberAudit.lean | ProfiniteObservations[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean]
+  I e/cram-research-cycle/a04/CrankDerivative.lean | FORRadialProducts[adapters:adapters/MockThetaAnalytic/FORRadialProducts.lean]; QuantumRadial[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean]; Mathlib.Analysis.Calculus.Deriv.ZPow[external]; Mathlib.Analysis.Calculus.SmoothSeries[external]; Mathlib.Analysis.Complex.Convex[external]
+  I e/cram-research-cycle/a04/NamedAudit.lean | FOREvenRoot[adapters:adapters/MockThetaAnalytic/FOREvenRoot.lean]; checks.Order34Kernel[adapters:adapters/MockThetaAnalytic/checks/Order34Kernel.lean]
+  I e/cram-research-cycle/a05/OriginalCoefficientAudit.lean | MockThetaPhi[formal_universal:formal/universal/MockThetaPhi.lean,L1]; MockThetaPsi[formal_universal:formal/universal/MockThetaPsi.lean,L1]; MockThetaChi[formal_universal:formal/universal/MockThetaChi.lean,L1]; MockThetaFifthZero[formal_universal:formal/universal/MockThetaFifthZero.lean,L1]; MockThetaFifthOne[formal_universal:formal/universal/MockThetaFifthOne.lean,L1]; MockThetaSeventh[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean]
+  I e/cram-research-cycle/a05/ShadowPacketAudit.lean | ShadowPeriod[adapters:adapters/MockThetaAnalytic/ShadowPeriod.lean]; SignedCoefficientAudit[same_dir:e/cram-research-cycle/a05/SignedCoefficientAudit.lean]
+  I e/cram-research-cycle/a05/SignedCoefficientAudit.lean | OriginalCoefficientAudit[same_dir:e/cram-research-cycle/a05/OriginalCoefficientAudit.lean]; IntegerSpecialization[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean]
+  I e/cram-research-cycle/c01-c02-p01/CrankRankAudit.lean | QuantumRadial[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean]
+  I e/cram-research-cycle/c01-c02-p01/PentagonalBridge.lean | ShadowPentagonal[adapters:adapters/MockThetaAnalytic/ShadowPentagonal.lean]
+  I e/cram-research-cycle/c05-all-degree/files/CrankComposeAudit.lean | CrankComposeFinal[same_dir:e/cram-research-cycle/c05-all-degree/files/CrankComposeFinal.lean]
+  I e/cram-research-cycle/c05-all-degree/files/CrankComposeFinal.lean | CrankComposeJet[same_dir:e/cram-research-cycle/c05-all-degree/files/CrankComposeJet.lean]
+  I e/cram-research-cycle/c05-all-degree/files/CrankComposeJet.lean | CrankComposeProducts[same_dir:e/cram-research-cycle/c05-all-degree/files/CrankComposeProducts.lean]
+  I e/cram-research-cycle/c05-all-degree/files/CrankComposeProducts.lean | CrankComposeSeries[same_dir:e/cram-research-cycle/c05-all-degree/files/CrankComposeSeries.lean]; Mathlib.Algebra.DualNumber[external]; Mathlib.Data.ZMod.Basic[external]
+  I e/cram-research-cycle/c05-all-degree/files/CrankComposeSeries.lean | CrankQuintuple[adapters:adapters/MockThetaAnalytic/CrankQuintuple.lean]; CrankJacobiRectangle[adapters:adapters/MockThetaAnalytic/CrankJacobiRectangle.lean]; CrankWeightedEuler[formal_universal:formal/universal/CrankWeightedEuler.lean,L1]
+  I e/cram-research-cycle/c05-literal-crank/Audit.lean | CrankParityProduct[same_dir:e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean]
+  I e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean | CrankParitySectors[same_dir:e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean]; CrankParitySummation[same_dir:e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean]; QuantumRadial[prerequisites:e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean]
+  I e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean | PartitionCrank11[prerequisites:e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean]; MockTheta[prerequisites:e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean]
+  I e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean | Std[core]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/CoefficientObservations.lean | ResidueSeries[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/ResidueSeries.lean]; ProfiniteObservations[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean | Std[core]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean | CrankShadow11[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean]; PartitionCrank11[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean]; MockThetaSeventh[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean | IntegerSpecialization[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean]; ProfiniteObservations[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/ExactObservation.lean | Std[core]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/FifthOrderSeries.lean | MockTheta[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean | Std[core]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean | CoefficientObservations[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/CoefficientObservations.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean | FifthOrderSeries[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/FifthOrderSeries.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean | Std[core]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean | CoupledAnchors[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean]; ExactObservation[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/ExactObservation.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean | MockTheta[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean]; CrankCharacter11[same_dir:e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean]
+  I e/cram-research-cycle/c05-literal-crank/prerequisites/ResidueSeries.lean | Std[core]
+  I e/cram-research-cycle/cram-fluid-d3q19/CRAMFluidReciprocal.lean | Std[core]
+  I e/cram-research-cycle/cram-fluid-loop/reflected-block-lean/ReflectedBlockSquareZero.lean | Std[core]
+  I e/cram-research-cycle/dirichlet-22/Audit22.lean | RedTeam22[same_dir:e/cram-research-cycle/dirichlet-22/RedTeam22.lean]
+  I e/cram-research-cycle/dirichlet-22/Compare22.lean | MockCompletion[adapters:adapters/MockThetaAnalytic/MockCompletion.lean]; Gauss22[same_dir:e/cram-research-cycle/dirichlet-22/Gauss22.lean]
+  I e/cram-research-cycle/dirichlet-22/Gauss22.lean | Route22[same_dir:e/cram-research-cycle/dirichlet-22/Route22.lean]; Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots[external]; Mathlib.Tactic.NormNum.LegendreSymbol[external]; Mathlib.Tactic.IntervalCases[external]; Mathlib.Tactic.Ring[external]
+  I e/cram-research-cycle/dirichlet-22/RedTeam22.lean | Compare22[same_dir:e/cram-research-cycle/dirichlet-22/Compare22.lean]
+  I e/cram-research-cycle/dirichlet-22/Route22.lean | WindingEngine[formal_universal:formal/universal/WindingEngine.lean,L1]; MockThetaShadow[formal_universal:formal/universal/MockThetaShadow.lean,L1]
+  I e/cram-research-cycle/dirichlet-34/DirichletReadout34.lean | Order34Source[adapters:adapters/MockThetaAnalytic/Order34Source.lean]
+  I e/cram-research-cycle/f05/PrimaryFaultDetection.lean | CoupledAnchors[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean]
+  I e/cram-research-cycle/f06-squarefree-unity/Audit.lean | SquarefreeUnity[same_dir:e/cram-research-cycle/f06-squarefree-unity/SquarefreeUnity.lean]
+  I e/cram-research-cycle/f06-squarefree-unity/SquarefreeUnity.lean | Mathlib.Data.Nat.Squarefree[external]; Mathlib.Data.Nat.GCD.BigOperators[external]; Mathlib.NumberTheory.LegendreSymbol.Basic[external]; Mathlib.SetTheory.Cardinal.Finite[external]
+  I e/cram-research-cycle/m01-m03/OriginalCoefficientAudit.lean | MockThetaPhi[formal_universal:formal/universal/MockThetaPhi.lean,L1]; MockThetaPsi[formal_universal:formal/universal/MockThetaPsi.lean,L1]; MockThetaChi[formal_universal:formal/universal/MockThetaChi.lean,L1]; MockThetaFifthZero[formal_universal:formal/universal/MockThetaFifthZero.lean,L1]; MockThetaFifthOne[formal_universal:formal/universal/MockThetaFifthOne.lean,L1]; MockThetaSeventh[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean]
+  I e/cram-research-cycle/m01-m03/RunCoefficients.lean | OriginalCoefficientAudit[same_dir:e/cram-research-cycle/m01-m03/OriginalCoefficientAudit.lean]
+  I e/cram-research-cycle/m01-m03/SquaredFactorAudit.lean | MockTheta[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean]
+  I e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean | MockThetaPhi[formal_universal:formal/universal/MockThetaPhi.lean,L1]; MockThetaPsi[formal_universal:formal/universal/MockThetaPsi.lean,L1]; MockThetaChi[formal_universal:formal/universal/MockThetaChi.lean,L1]; MockThetaFifthZero[formal_universal:formal/universal/MockThetaFifthZero.lean,L1]; MockThetaFifthOne[formal_universal:formal/universal/MockThetaFifthOne.lean,L1]; MockThetaSeventh[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean]
+  I e/cram-research-cycle/m02-m04/RootPacketAudit.lean | OriginalCoefficientAudit[same_dir:e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean]
+  I e/cram-research-cycle/m02-m04/RunCoefficients.lean | OriginalCoefficientAudit[same_dir:e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean]
+  I e/cram-research-cycle/m02-m04/RunPackets.lean | RootPacketAudit[same_dir:e/cram-research-cycle/m02-m04/RootPacketAudit.lean]
+  I e/cram-research-cycle/m02-m04/SignedCoefficientAudit.lean | OriginalCoefficientAudit[same_dir:e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean]; IntegerSpecialization[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean]
+  I e/cram-research-cycle/n02-finite-order34/N02Finite.lean | ShadowPacketAudit[same_research_tree:e/cram-research-cycle/a05/ShadowPacketAudit.lean]; checks.Order34Native[adapters:adapters/MockThetaAnalytic/checks/Order34Native.lean]
+  I e/cram-research-cycle/n02-live-crank/Audit.lean | N02CrankLive[same_dir:e/cram-research-cycle/n02-live-crank/N02CrankLive.lean]
+  I e/cram-research-cycle/n02-live-crank/N02CrankLive.lean | CrankComposeFinal[same_research_tree:e/cram-research-cycle/c05-all-degree/files/CrankComposeFinal.lean]; N02Finite[same_research_tree:e/cram-research-cycle/n02-finite-order34/N02Finite.lean]
+  I e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean | CrankParitySectors[same_dir:e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean]; CrankParitySummation[same_dir:e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean]; QuantumRadial[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean]
+  I e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean | PartitionCrank11[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean]; MockTheta[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean]
+  I e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean | Std[core]
+  I e/cram-research-cycle/n02-live-crank/prerequisites/CrankShadowRecurrence.lean | CrankParityProduct[same_dir:e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean]; MockThetaShadow[formal_universal:formal/universal/MockThetaShadow.lean,L1]
+  I e/cram-research-cycle/p02-p03/PartitionLanes.lean | PartitionCrank11[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean]
+  I e/cram-research-cycle/p02-p03/PartitionRecovery.lean | CoupledAnchors[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean]; PartitionLanes[same_dir:e/cram-research-cycle/p02-p03/PartitionLanes.lean]
+  I e/cram-research-cycle/p04-rank-specializations/Audit.lean | RankSpecializations[same_dir:e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean]
+  I e/cram-research-cycle/p04-rank-specializations/RankHooks.lean | PartitionCrank11[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean]
+  I e/cram-research-cycle/p04-rank-specializations/RankProfiles.lean | RankHooks[same_dir:e/cram-research-cycle/p04-rank-specializations/RankHooks.lean]; MockTheta[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean]
+  I e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean | RankProfiles[same_dir:e/cram-research-cycle/p04-rank-specializations/RankProfiles.lean]; PartitionLanes[same_research_tree:e/cram-research-cycle/p02-p03/PartitionLanes.lean]
+  I e/cram-research-cycle/prime-observables/pressure-two-axis/PrimeObservablePressure.lean | Std[core]
+  I e/cram-research-cycle/remaining-loops/LoopAudit.lean | CrankCharacter11[same_research_tree:e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean]; WindingEngine[formal_universal:formal/universal/WindingEngine.lean,L1]; StarLift[formal_universal:formal/universal/StarLift.lean,L1]; RankSpecializations[same_research_tree:e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean]
+  I e/cram-research-cycle/remaining-loops/PartitionEuler.lean | PentagonalBridge[same_research_tree:e/cram-research-cycle/c01-c02-p01/PentagonalBridge.lean]; RankSpecializations[same_research_tree:e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean]; Mathlib.Algebra.BigOperators.Group.Finset.Powerset[external]
+  I e/cram-research-cycle/remaining-loops/RootSampling.lean | Mathlib.Algebra.Polynomial.Roots[external]
+  I e/cram-research-cycle/shadow-dirichlet-six/AuditShadowL.lean | ShadowDirichlet[adapters:adapters/MockThetaAnalytic/ShadowDirichlet.lean]
+  I e/cram-research-cycle/shadow-mellin/AuditShadowMellin.lean | ShadowMellin[adapters:adapters/MockThetaAnalytic/ShadowMellin.lean]
+  I e/open-nodes-2026-12-26/lean-d5-d16-squares-step/checks/PentEncodingCheck.lean | LaneLock[same_research_tree:e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean]
+  I e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean | FifthOrderSeries[formal_universal:formal/universal/FifthOrderSeries.lean,L1]; Stirling[formal_universal:formal/universal/Stirling.lean,L1]
+  I e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean | (no import lines: Init only)
+  I e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/SquaresStep.lean | WindingEngine[formal_universal:formal/universal/WindingEngine.lean,L1]
+  I e/universal-cascade-2026-12-27/lean/UniversalCascade.lean | (no import lines: Init only)
+  I e/universal-cascade-2026-12-27/lean/general/Axioms.lean | UniversalCascadeGeneral.Basic[same_dir:e/universal-cascade-2026-12-27/lean/general/UniversalCascadeGeneral/Basic.lean]
+  I e/universal-cascade-2026-12-27/lean/general/UniversalCascadeGeneral.lean | UniversalCascadeGeneral.Basic[same_dir:e/universal-cascade-2026-12-27/lean/general/UniversalCascadeGeneral/Basic.lean]
+  I e/universal-cascade-2026-12-27/lean/general/UniversalCascadeGeneral/Basic.lean | Mathlib.RingTheory.PowerSeries.Basic[external]; Mathlib.LinearAlgebra.Matrix.Block[external]
+  I formal/controls/OrderTest.lean | MockThetaPhi[formal_universal:formal/universal/MockThetaPhi.lean,L1]; MockThetaPsi[formal_universal:formal/universal/MockThetaPsi.lean,L1]; MockThetaChi[formal_universal:formal/universal/MockThetaChi.lean,L1]; MockThetaFifthZero[formal_universal:formal/universal/MockThetaFifthZero.lean,L1]; MockThetaFifthOne[formal_universal:formal/universal/MockThetaFifthOne.lean,L1]; MockThetaSeventh[formal_universal:formal/universal/MockThetaSeventh.lean,L1]
+  I formal/universal/ClosureSmoke.lean | ResiduePrimitives[same_dir:formal/universal/ResiduePrimitives.lean,L1]
+  I formal/universal/CrankShadowSmoke.lean | CrankCharacter11[same_dir:formal/universal/CrankCharacter11.lean,L1]; CrankShadow11[same_dir:formal/universal/CrankShadow11.lean,L1]
+  I formal/universal/FifthOneSmoke.lean | FifthOrderSmokeCommon[same_dir:formal/universal/FifthOrderSmokeCommon.lean]; MockThetaFifthOne[same_dir:formal/universal/MockThetaFifthOne.lean,L1]
+  I formal/universal/FifthOrderSmokeCommon.lean | CoefficientObservations[same_dir:formal/universal/CoefficientObservations.lean,L1]
+  I formal/universal/FifthZeroSmoke.lean | FifthOrderSmokeCommon[same_dir:formal/universal/FifthOrderSmokeCommon.lean]; MockThetaFifthZero[same_dir:formal/universal/MockThetaFifthZero.lean,L1]
+  I formal/universal/MockThetaShadowSmoke.lean | MockThetaShadow[same_dir:formal/universal/MockThetaShadow.lean,L1]; PartitionCrank11[same_dir:formal/universal/PartitionCrank11.lean,L1]
+  I formal/universal/MockThetaSmoke.lean | MockThetaPhi[same_dir:formal/universal/MockThetaPhi.lean,L1]; MockThetaPsi[same_dir:formal/universal/MockThetaPsi.lean,L1]; MockThetaChi[same_dir:formal/universal/MockThetaChi.lean,L1]
+  I formal/universal/QuantumRadialSmoke.lean | QuantumRadial[same_dir:formal/universal/QuantumRadial.lean,L1]; MockTheta[same_dir:formal/universal/MockTheta.lean,L1]
+  I formal/universal/SeventhSmoke.lean | MockThetaSeventh[same_dir:formal/universal/MockThetaSeventh.lean,L1]; FifthOrderSmokeCommon[same_dir:formal/universal/FifthOrderSmokeCommon.lean]
+  I formal/universal/StirlingSmoke.lean | Stirling[same_dir:formal/universal/Stirling.lean,L1]
+unresolved import edges over all 251 files: 0 []
+brief's example 'MockCompletion': imported by 4 scope-A file(s); resolves to ['adapters/MockThetaAnalytic/MockCompletion.lean'] -> project (adapters; Mathlib-dependent), NOT unresolved
+brief's example 'ShadowConvergence': imported by 1 scope-A file(s); resolves to ['adapters/MockThetaAnalytic/ShadowConvergence.lean'] -> project (adapters; Mathlib-dependent), NOT unresolved
+brief's example 'FOREvenRoot': imported by 3 scope-A file(s); resolves to ['adapters/MockThetaAnalytic/FOREvenRoot.lean'] -> project (adapters; Mathlib-dependent), NOT unresolved
+brief's example 'Order34Source': imported by 2 scope-A file(s); resolves to ['adapters/MockThetaAnalytic/Order34Source.lean'] -> project (adapters; Mathlib-dependent), NOT unresolved
+
+static status scope A: 92 files: compile-eligible 62, blocked by external import 30 (roots {'Mathlib': 30}; 7 with a direct external import line, 23 via a chain), blocked by unresolved module 0
+static status scope B: 117 files: compile-eligible 3, blocked by external import 114 (roots {'KElimination': 3, 'Mathlib': 111}; 56 with a direct external import line, 58 via a chain), blocked by unresolved module 0
+  B compile-eligible: adapters/CRAMMockThetaBridge/BridgeArithmetic.lean
+  B blocked, root KElimination: adapters/CRAMMockThetaBridge/BridgeAudit.lean
+  B blocked, root KElimination: adapters/CRAMMockThetaBridge/BridgeSmoke.lean
+  B blocked, root KElimination: adapters/CRAMMockThetaBridge/MockThetaAdapter.lean
+  B compile-eligible: adapters/MockThetaAnalytic/checks/Order34Query.lean
+  B compile-eligible: adapters/MockThetaAnalytic/checks/Order34Readout.lean
+scope-A files sharing a module file name with an L1 module: 23; byte-identical 18; different 5
+  variant (differs from the L1 file): e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean
+  variant (differs from the L1 file): e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean
+  variant (differs from the L1 file): e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean
+  variant (differs from the L1 file): e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean
+  variant (differs from the L1 file): e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/SquaresStep.lean
+L2.1 -> PASS  (parse-vs-lean-deps mismatches 0 of 251 files; scope-A edges 231 classified ({'core': 11, 'external': 17, 'project': 203}); examples resolve True)
+
+====================================================================================================
+L2.2 compile sweep (Lean -j1, 300 s timeout, at most 2 processes)
+====================================================================================================
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=29 conflicts=0   1457 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/ResidueSeries.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=19 conflicts=0   1050 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=9 conflicts=0    459 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/ExactObservation.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=21 conflicts=0    929 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=4 conflicts=0    532 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CoefficientObservations.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=24 conflicts=0   1745 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=28 conflicts=0   2042 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=9 conflicts=0    871 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=11 conflicts=0   1474 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=7 conflicts=0    897 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/FifthOrderSeries.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=17 conflicts=0   1251 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=10 conflicts=0   1537 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=20 conflicts=0   2209 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=3 conflicts=0    712 ms  e/cram-research-cycle/a01-a02/CrankFiniteAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=9 conflicts=0    676 ms  e/cram-research-cycle/a03-f01/FiberAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=11 conflicts=0   1267 ms  e/cram-research-cycle/a05/OriginalCoefficientAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=8 conflicts=0   1493 ms  e/cram-research-cycle/a05/SignedCoefficientAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=11 conflicts=0    960 ms  e/cram-research-cycle/c01-c02-p01/CrankRankAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   1351 ms  e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    880 ms  e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   4952 ms  e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=15 conflicts=0    965 ms  e/cram-research-cycle/c05-literal-crank/Audit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=6 conflicts=0   1209 ms  e/cram-research-cycle/cram-fluid-d3q19/CRAMFluidReciprocal.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=4 conflicts=0    976 ms  e/cram-research-cycle/cram-fluid-loop/reflected-block-lean/ReflectedBlockSquareZero.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    910 ms  e/cram-research-cycle/dirichlet-22/Route22.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=12 conflicts=0   3432 ms  e/cram-research-cycle/f05/PrimaryFaultDetection.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=11 conflicts=0   1457 ms  e/cram-research-cycle/m01-m03/OriginalCoefficientAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    479 ms  e/cram-research-cycle/m01-m03/RunCoefficients.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=9 conflicts=0   1043 ms  e/cram-research-cycle/m01-m03/SquaredFactorAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=11 conflicts=0   1210 ms  e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=9 conflicts=0    839 ms  e/cram-research-cycle/m02-m04/RootPacketAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    425 ms  e/cram-research-cycle/m02-m04/RunCoefficients.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    483 ms  e/cram-research-cycle/m02-m04/RunPackets.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=8 conflicts=0   1339 ms  e/cram-research-cycle/m02-m04/SignedCoefficientAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=10 conflicts=0   1761 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=2 conflicts=0   1195 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=5 conflicts=0   5666 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=7 conflicts=0   3463 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankShadowRecurrence.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=7 conflicts=0   1502 ms  e/cram-research-cycle/p02-p03/PartitionLanes.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=7 conflicts=0    590 ms  e/cram-research-cycle/p02-p03/PartitionRecovery.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   1322 ms  e/cram-research-cycle/p04-rank-specializations/RankHooks.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   2383 ms  e/cram-research-cycle/p04-rank-specializations/RankProfiles.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   1056 ms  e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=18 conflicts=0    924 ms  e/cram-research-cycle/p04-rank-specializations/Audit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=6 conflicts=0   1165 ms  e/cram-research-cycle/prime-observables/pressure-two-axis/PrimeObservablePressure.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=13 conflicts=0    984 ms  e/cram-research-cycle/remaining-loops/LoopAudit.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=55 conflicts=0   5434 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    528 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/checks/PentEncodingCheck.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=16 conflicts=0   3277 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=8 conflicts=0   1048 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/SquaresStep.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0  15476 ms  e/universal-cascade-2026-12-27/lean/UniversalCascade.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=12 conflicts=0   2436 ms  formal/controls/OrderTest.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    933 ms  formal/universal/ClosureSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   4947 ms  formal/universal/CrankShadowSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   1029 ms  formal/universal/FifthOrderSmokeCommon.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    725 ms  formal/universal/FifthOneSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    681 ms  formal/universal/FifthZeroSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0  10003 ms  formal/universal/MockThetaShadowSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   7743 ms  formal/universal/MockThetaSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   1276 ms  formal/universal/QuantumRadialSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0   1480 ms  formal/universal/SeventhSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    519 ms  formal/universal/StirlingSmoke.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=3 conflicts=0    565 ms  adapters/CRAMMockThetaBridge/BridgeArithmetic.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    867 ms  adapters/MockThetaAnalytic/checks/Order34Readout.lean
+C COMPILED_PASS  rc=0 err=0 warn=0 sorryw=0 printed=0 conflicts=0    476 ms  adapters/MockThetaAnalytic/checks/Order34Query.lean
+warning kinds over all compiled units (message with quoted parts replaced by _): none
+compile phase: 65 units attempted/classified; COMPILED_PASS 65; wall ms 63119
+
+====================================================================================================
+L2.7 axiom audit of every COMPILED_PASS unit (meta-level walk of the olean's own constants)
+====================================================================================================
+A OK        rc=0 err=0 thm=29 other=3 aux_skipped=21 flagged=0   1937 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/ResidueSeries.lean
+A OK        rc=0 err=0 thm=19 other=2 aux_skipped=22 flagged=0   1865 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean
+A OK        rc=0 err=0 thm=9 other=4 aux_skipped=1 flagged=0   1536 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/ExactObservation.lean
+A OK        rc=0 err=0 thm=30 other=33 aux_skipped=25 flagged=0   1800 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean
+A OK        rc=0 err=0 thm=4 other=1 aux_skipped=0 flagged=0   1468 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CoefficientObservations.lean
+A OK        rc=0 err=0 thm=25 other=14 aux_skipped=33 flagged=0   2696 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean
+A OK        rc=0 err=0 thm=28 other=5 aux_skipped=14 flagged=0   2769 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean
+A OK        rc=0 err=0 thm=9 other=4 aux_skipped=3 flagged=0   1834 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean
+A OK        rc=0 err=0 thm=11 other=8 aux_skipped=44 flagged=0   2223 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean
+A OK        rc=0 err=0 thm=14 other=28 aux_skipped=29 flagged=0   2408 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/FifthOrderSeries.lean
+A OK        rc=0 err=0 thm=21 other=32 aux_skipped=25 flagged=0   4296 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean
+A OK        rc=0 err=0 thm=10 other=5 aux_skipped=25 flagged=0   3688 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean
+A OK        rc=0 err=0 thm=20 other=10 aux_skipped=49 flagged=0   3954 ms  e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean
+A OK        rc=0 err=0 thm=3 other=0 aux_skipped=5 flagged=0   2511 ms  e/cram-research-cycle/a01-a02/CrankFiniteAudit.lean
+A OK        rc=0 err=0 thm=5 other=4 aux_skipped=1 flagged=0   2012 ms  e/cram-research-cycle/a03-f01/FiberAudit.lean
+A OK        rc=0 err=0 thm=20 other=31 aux_skipped=31 flagged=0   1894 ms  e/cram-research-cycle/a05/OriginalCoefficientAudit.lean
+A OK        rc=0 err=0 thm=8 other=3 aux_skipped=10 flagged=0   1601 ms  e/cram-research-cycle/a05/SignedCoefficientAudit.lean
+A OK        rc=0 err=0 thm=8 other=3 aux_skipped=6 flagged=0   1298 ms  e/cram-research-cycle/c01-c02-p01/CrankRankAudit.lean
+A OK        rc=0 err=0 thm=23 other=9 aux_skipped=41 flagged=0   1859 ms  e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean
+A OK        rc=0 err=0 thm=4 other=2 aux_skipped=27 flagged=0   1835 ms  e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean
+A OK        rc=0 err=0 thm=42 other=9 aux_skipped=148 flagged=0   3106 ms  e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean
+A OK        rc=0 err=0 thm=0 other=0 aux_skipped=0 flagged=0   1261 ms  e/cram-research-cycle/c05-literal-crank/Audit.lean
+A OK        rc=0 err=0 thm=6 other=1 aux_skipped=16 flagged=0   1230 ms  e/cram-research-cycle/cram-fluid-d3q19/CRAMFluidReciprocal.lean
+A OK        rc=0 err=0 thm=7 other=4 aux_skipped=29 flagged=0   1336 ms  e/cram-research-cycle/cram-fluid-loop/reflected-block-lean/ReflectedBlockSquareZero.lean
+A OK        rc=0 err=0 thm=9 other=6 aux_skipped=11 flagged=0   1157 ms  e/cram-research-cycle/dirichlet-22/Route22.lean
+A OK        rc=0 err=0 thm=24 other=36 aux_skipped=51 flagged=0   1711 ms  e/cram-research-cycle/f05/PrimaryFaultDetection.lean
+A OK        rc=0 err=0 thm=20 other=31 aux_skipped=31 flagged=0   1632 ms  e/cram-research-cycle/m01-m03/OriginalCoefficientAudit.lean
+A OK        rc=0 err=0 thm=0 other=1 aux_skipped=1 flagged=0   1561 ms  e/cram-research-cycle/m01-m03/RunCoefficients.lean
+A OK        rc=0 err=0 thm=9 other=2 aux_skipped=10 flagged=0   1374 ms  e/cram-research-cycle/m01-m03/SquaredFactorAudit.lean
+A OK        rc=0 err=0 thm=20 other=31 aux_skipped=31 flagged=0   1831 ms  e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean
+A OK        rc=0 err=0 thm=9 other=3 aux_skipped=3 flagged=0   1554 ms  e/cram-research-cycle/m02-m04/RootPacketAudit.lean
+A OK        rc=0 err=0 thm=0 other=1 aux_skipped=1 flagged=0   1444 ms  e/cram-research-cycle/m02-m04/RunCoefficients.lean
+A OK        rc=0 err=0 thm=0 other=1 aux_skipped=1 flagged=0   1551 ms  e/cram-research-cycle/m02-m04/RunPackets.lean
+A OK        rc=0 err=0 thm=8 other=3 aux_skipped=10 flagged=0   1982 ms  e/cram-research-cycle/m02-m04/SignedCoefficientAudit.lean
+A OK        rc=0 err=0 thm=23 other=9 aux_skipped=41 flagged=0   2278 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean
+A OK        rc=0 err=0 thm=4 other=2 aux_skipped=27 flagged=0   1324 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean
+A OK        rc=0 err=0 thm=42 other=9 aux_skipped=148 flagged=0   2828 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean
+A OK        rc=0 err=0 thm=37 other=30 aux_skipped=104 flagged=0   2372 ms  e/cram-research-cycle/n02-live-crank/prerequisites/CrankShadowRecurrence.lean
+A OK        rc=0 err=0 thm=9 other=6 aux_skipped=30 flagged=0   1320 ms  e/cram-research-cycle/p02-p03/PartitionLanes.lean
+A OK        rc=0 err=0 thm=9 other=4 aux_skipped=11 flagged=0   1295 ms  e/cram-research-cycle/p02-p03/PartitionRecovery.lean
+A OK        rc=0 err=0 thm=18 other=7 aux_skipped=60 flagged=0   1291 ms  e/cram-research-cycle/p04-rank-specializations/RankHooks.lean
+A OK        rc=0 err=0 thm=15 other=6 aux_skipped=64 flagged=0   1310 ms  e/cram-research-cycle/p04-rank-specializations/RankProfiles.lean
+A OK        rc=0 err=0 thm=17 other=4 aux_skipped=35 flagged=0   2731 ms  e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean
+A OK        rc=0 err=0 thm=0 other=0 aux_skipped=0 flagged=0   1876 ms  e/cram-research-cycle/p04-rank-specializations/Audit.lean
+A OK        rc=0 err=0 thm=6 other=1 aux_skipped=18 flagged=0   1369 ms  e/cram-research-cycle/prime-observables/pressure-two-axis/PrimeObservablePressure.lean
+A OK        rc=0 err=0 thm=3 other=0 aux_skipped=8 flagged=0   1279 ms  e/cram-research-cycle/remaining-loops/LoopAudit.lean
+A OK        rc=0 err=0 thm=57 other=35 aux_skipped=93 flagged=0   2531 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean
+A OK        rc=0 err=0 thm=0 other=0 aux_skipped=0 flagged=0   1042 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/checks/PentEncodingCheck.lean
+A OK        rc=0 err=0 thm=16 other=1 aux_skipped=4 flagged=0   1117 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean
+A OK        rc=0 err=0 thm=12 other=0 aux_skipped=2 flagged=0   1467 ms  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/SquaresStep.lean
+A OK        rc=0 err=0 thm=14 other=26 aux_skipped=31 flagged=14   1578 ms  e/universal-cascade-2026-12-27/lean/UniversalCascade.lean
+A OK        rc=0 err=0 thm=37 other=59 aux_skipped=56 flagged=0   2316 ms  formal/controls/OrderTest.lean
+A OK        rc=0 err=0 thm=0 other=3 aux_skipped=3 flagged=0   1105 ms  formal/universal/ClosureSmoke.lean
+A OK        rc=0 err=0 thm=0 other=8 aux_skipped=4 flagged=0   1461 ms  formal/universal/CrankShadowSmoke.lean
+A OK        rc=0 err=0 thm=3 other=26 aux_skipped=5 flagged=0   1060 ms  formal/universal/FifthOrderSmokeCommon.lean
+A OK        rc=0 err=0 thm=0 other=2 aux_skipped=2 flagged=0   1168 ms  formal/universal/FifthOneSmoke.lean
+A OK        rc=0 err=0 thm=0 other=2 aux_skipped=2 flagged=0   1223 ms  formal/universal/FifthZeroSmoke.lean
+A OK        rc=0 err=0 thm=0 other=10 aux_skipped=4 flagged=0   1337 ms  formal/universal/MockThetaShadowSmoke.lean
+A OK        rc=0 err=0 thm=0 other=18 aux_skipped=5 flagged=0   1206 ms  formal/universal/MockThetaSmoke.lean
+A OK        rc=0 err=0 thm=3 other=23 aux_skipped=6 flagged=0   1429 ms  formal/universal/QuantumRadialSmoke.lean
+A OK        rc=0 err=0 thm=0 other=6 aux_skipped=3 flagged=0   1354 ms  formal/universal/SeventhSmoke.lean
+A OK        rc=0 err=0 thm=0 other=0 aux_skipped=0 flagged=0   1110 ms  formal/universal/StirlingSmoke.lean
+A OK        rc=0 err=0 thm=3 other=0 aux_skipped=2 flagged=0   1099 ms  adapters/CRAMMockThetaBridge/BridgeArithmetic.lean
+A OK        rc=0 err=0 thm=4 other=6 aux_skipped=3 flagged=0   1307 ms  adapters/MockThetaAnalytic/checks/Order34Readout.lean
+A OK        rc=0 err=0 thm=0 other=2 aux_skipped=7 flagged=0   1204 ms  adapters/MockThetaAnalytic/checks/Order34Query.lean
+audit phase wall ms 58063
+audited declarations (non-auxiliary) over 65 compiled units: 1421 (theorems 786); axiom-set histogram:
+      634  []
+      368  [Quot.sound, propext]
+      288  [Classical.choice, Quot.sound, propext]
+      112  [propext]
+       14  [Lean.ofReduceBool, Lean.trustCompiler, propext]
+        3  [Quot.sound]
+        1  [Classical.choice]
+        1  [Classical.choice, propext]
+flagged declarations (axioms outside {propext, Classical.choice, Quot.sound}): 14 in 1 units
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm8_17_0 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm5_s17 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm5_s11 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.u17_values :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.cor71_s17 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm6_cases :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm9_s15 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm9_s11 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.prop1_N30 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm8_9_11 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm7_s15 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.u11_values :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm7_s13 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+   FLAG OFREDUCEBOOL,TRUSTCOMPILER     e/universal-cascade-2026-12-27/lean/UniversalCascade.lean :: UC.thm7_s17 :: ['Lean.ofReduceBool', 'Lean.trustCompiler', 'propext']
+O6 `#print axioms` outputs in compile logs: 504; missing in audit 73; differing axiom set 0 -> FAIL
+   (O6 examples: showing the first 8 of 73; the full list is in work/data.json)
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a03-f01/FiberAudit.lean', 'KElimination.ExactObservation.recoverable_iff')
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a03-f01/FiberAudit.lean', 'KElimination.ExactObservation.refined_observation_suffices')
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a03-f01/FiberAudit.lean', 'KElimination.ExactObservation.collision_obstructs_query')
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a03-f01/FiberAudit.lean', 'KElimination.ProfiniteObservations.combined_target_recoverable_iff')
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a05/OriginalCoefficientAudit.lean', 'KElimination.MockThetaPsi.psiSummand_at_square')
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a05/OriginalCoefficientAudit.lean', 'KElimination.MockThetaChi.trinomial_factorization')
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a05/OriginalCoefficientAudit.lean', 'KElimination.MockThetaFifthOne.chi_summand_at_index_zero')
+   O6 example: ('missing', 'evidence/current/cram-research-cycle/a05/OriginalCoefficientAudit.lean', 'KElimination.MockThetaFifthOne.bigF_summand_at_index_zero')
+
+====================================================================================================
+O5 audit tool vs the L1 receipt (581 theorem rows of check_proofs.py), all 42 L1 modules, LEAN_PATH = the L1 build
+====================================================================================================
+L1 audits run: 42 modules (wall ms 34784); receipt rows compared 581; equal 581; missing 0; differing 0
+audit finds 152 further user-level theorem constants in the L1 modules that the receipt does not list (private or non-`theorem`-line declarations: 88 private)
+   by module (extra, of which private): {'UniversalLift': (4, 0), 'RingReadout': (5, 0), 'CostedReadout': (12, 0), 'ResidueAlgorithms': (8, 0), 'ResiduePrimitives': (9, 0), 'ProfiniteObservations': (9, 0), 'MockTheta': (1, 0), 'MockThetaChi': (1, 0), 'FifthOrderSeries': (7, 0), 'MockThetaSeventh': (4, 0), 'CrankParitySectors': (13, 13), 'CrankParitySummation': (2, 2), 'CrankParityProduct': (35, 35), 'CrankShadowRecurrence': (30, 29), 'CrankWeightedEuler': (2, 2), 'HM02Coefficients': (8, 7), 'LaneLock': (2, 0)}
+   by cause (L2-d6: user-level theorem constants that check_proofs.py never queries): {'not in lean_decls extraction (structure field projection or other generated constant)': 24, 'auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)': 40, 'private theorem': 88}
+      extra UniversalLift :: KElimination.UniversalLift.AddMap.map_add :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra UniversalLift :: KElimination.UniversalLift.AddMap.mk.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra UniversalLift :: KElimination.UniversalLift.AddMap.mk.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra UniversalLift :: KElimination.UniversalLift.AddMap.mk.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra RingReadout :: KElimination.RingReadout.Observation.mk.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra RingReadout :: KElimination.RingReadout.Observation.map_add :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra RingReadout :: KElimination.RingReadout.Observation.mk.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra RingReadout :: KElimination.RingReadout.Observation.mk.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra RingReadout :: KElimination.RingReadout.Observation.map_mul :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.constant.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.sub.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.sub.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.brecOn.eq :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.mul.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.constant.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.mul.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.constant.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.source.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.chart.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.mul.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CostedReadout :: KElimination.CostedReadout.Expr.sub.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Correct.less_eq :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Correct.isZero_eq :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Ops.mk.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Correct.subtract_eq :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Correct.zero_eq :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Correct.increment_eq :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Ops.mk.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResidueAlgorithms :: KElimination.ResidueAlgorithms.Ops.mk.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.Frame.inverse_ok :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.State.mk.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.State.mk.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.State.mk.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.Frame.mk.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.Frame.mk.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.Frame.positiveA :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.Frame.mk.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ResiduePrimitives :: KElimination.ResiduePrimitives.Frame.positiveM :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.ResiduePoint.mk.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.PeriodFamily.mk.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.ResiduePoint.bound :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.ResiduePoint.coherent :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.PeriodFamily.mk.injEq :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.ResiduePoint.mk.inj :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.PeriodFamily.mk.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.ResiduePoint.mk.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra ProfiniteObservations :: KElimination.ProfiniteObservations.PeriodFamily.positive :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra MockTheta :: KElimination.MockTheta.divideBinomial.congr_simp :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra MockThetaChi :: KElimination.MockThetaChi.divideTrinomial.congr_simp :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra FifthOrderSeries :: KElimination.FifthOrderSeries.Family.phi.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra FifthOrderSeries :: KElimination.FifthOrderSeries.Family.ofNat_ctorIdx :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra FifthOrderSeries :: KElimination.FifthOrderSeries.reciprocalProduct.congr_simp :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra FifthOrderSeries :: KElimination.FifthOrderSeries.Family.bigF.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra FifthOrderSeries :: KElimination.FifthOrderSeries.Family.psi.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra FifthOrderSeries :: KElimination.FifthOrderSeries.Family.chi.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra FifthOrderSeries :: KElimination.FifthOrderSeries.Family.f.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra MockThetaSeventh :: KElimination.MockThetaSeventh.Family.ofNat_ctorIdx :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra MockThetaSeventh :: KElimination.MockThetaSeventh.Family.f1.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra MockThetaSeventh :: KElimination.MockThetaSeventh.Family.f2.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra MockThetaSeventh :: KElimination.MockThetaSeventh.Family.f0.sizeOf_spec :: auto-generated by a structure/inductive declaration (sizeOf_spec, inj, injEq)
+      extra CrankParitySectors :: KElimination.CrankParitySectors.count_big_ones :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.map_sum_add :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.parity_succ :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.lift_plain :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.reconstruct :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.accumulate :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.total_append :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.count_le_sum :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.with_part :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.cap_stable :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.max_sign :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.total_head :: private theorem
+      extra CrankParitySectors :: KElimination.CrankParitySectors.one_bound :: private theorem
+      extra CrankParitySummation :: KElimination.CrankParitySummation.pow_mul :: private theorem
+      extra CrankParitySummation :: KElimination.CrankParitySummation.partialSum_zero :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_mul :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.repo_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.sign_pow :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.factor_stable :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.factor_step :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.recover :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.sectors_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_add :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.divfactor_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.modfactor_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_top :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_shift_plus :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.euler_double :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.geometric_clears :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_repo_eq :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.prod_succ :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.fin_cast_in_window :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.shifted_minus :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.sign_neg :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.positive_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.sign_nat :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.zero_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_atom :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.power_mul :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.clean_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_stable :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_diff :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.sectorSum_list :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_zero :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ev_single :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.corrected_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.ordinary_eval :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.factors_plus :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.factors_zero :: private theorem
+      extra CrankParityProduct :: KElimination.CrankParityProduct.prod_cancel :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.Factor.positive :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.multiples_succ :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.divisor_stable :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.Factor.mk.injEq :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.square_prefix :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.Factor.mk.congr_simp :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.shift_swap :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.unary_zero :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.Factor.mk.inj :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.shift_mul :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.square_chain :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.div_prefix :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.logs_kernel :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.chain_log :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.weighted_zero :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.lam_mul :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.mul_add :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.crank_chain :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.lam_prior :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.log_mul :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.lam.congr_simp :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.div_mul :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.mul_scale :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.logs_append :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.leibniz :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.mul_prefix :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.mul_swap :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.chain_append :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.sum_front :: private theorem
+      extra CrankShadowRecurrence :: KElimination.CrankShadowRecurrence.Factor.mk.sizeOf_spec :: private theorem
+      extra CrankWeightedEuler :: KElimination.CrankWeightedEuler.ev_sub :: private theorem
+      extra CrankWeightedEuler :: KElimination.CrankWeightedEuler.ev_factor :: private theorem
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.rootGcd_square :: private theorem
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.Factorization.brecOn :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.prime_divisor :: private theorem
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.rootGcd_dvd :: private theorem
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.prime_square :: private theorem
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.product_dvd :: private theorem
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.coeff_scaled_square :: private theorem
+      extra HM02Coefficients :: MockThetaAnalytic.HM02.strip_prime :: private theorem
+      extra LaneLock :: KElimination.LaneLock.IsLin.smul :: not in lean_decls extraction (structure field projection or other generated constant)
+      extra LaneLock :: KElimination.LaneLock.IsLin.add :: not in lean_decls extraction (structure field projection or other generated constant)
+O5 -> PASS
+
+====================================================================================================
+P4 / O8 byte-identical copies of L1 modules: compile result and audited theorem -> axioms map vs the L1 receipt
+====================================================================================================
+  e/cram-research-cycle/c05-literal-crank/prerequisites/CoefficientObservations.lean : OK pass; receipt names 4, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean : OK pass; receipt names 19, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean : OK pass; receipt names 10, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean : OK pass; receipt names 9, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/ExactObservation.lean : OK pass; receipt names 9, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/FifthOrderSeries.lean : OK pass; receipt names 7, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean : OK pass; receipt names 28, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean : OK pass; receipt names 24, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean : OK pass; receipt names 17, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean : OK pass; receipt names 11, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean : OK pass; receipt names 21, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean : OK pass; receipt names 20, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/c05-literal-crank/prerequisites/ResidueSeries.lean : OK pass; receipt names 29, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean : OK pass; receipt names 10, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean : OK pass; receipt names 2, missing 0, axiom sets differ 0; warnings 0
+  e/cram-research-cycle/n02-live-crank/prerequisites/CrankShadowRecurrence.lean : OK pass; receipt names 7, missing 0, axiom sets differ 0; warnings 0
+  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean : OK pass; receipt names 55, missing 0, axiom sets differ 0; warnings 0
+  e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean : OK pass; receipt names 16, missing 0, axiom sets differ 0; warnings 0
+O8/P4 -> PASS (18 identical files)
+
+====================================================================================================
+L2.3 static policy scan, comment-stripped (A = repo function, C = string-aware), scope A (92 files)
+====================================================================================================
+file | sorry admit unsafe axiom constant opaque native_decide decide partial implemented_by ofReduceBool | axiom_decl(repo regex) axiom_decl_mod | C-variant gate total
+  S e/cram-research-cycle/a01-a02/CrankFiniteAudit.lean | 0 0 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a01-a02/NamedAudit.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a01-a02/PeriodOne.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a01-a02/UnionAudit.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a03-f01/CuspAudit.lean | 0 0 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a03-f01/FiberAudit.lean | 0 0 0 0 0 0 0 8 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a04/CrankDerivative.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a04/NamedAudit.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a05/OriginalCoefficientAudit.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a05/ShadowPacketAudit.lean | 0 0 0 0 0 0 0 6 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/a05/SignedCoefficientAudit.lean | 0 0 0 0 0 0 0 4 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c01-c02-p01/CrankRankAudit.lean | 0 0 0 0 0 0 0 7 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c01-c02-p01/PentagonalBridge.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-all-degree/files/CrankComposeAudit.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-all-degree/files/CrankComposeFinal.lean | 0 0 0 0 0 0 0 7 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-all-degree/files/CrankComposeJet.lean | 0 0 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-all-degree/files/CrankComposeProducts.lean | 0 0 0 0 0 0 0 5 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-all-degree/files/CrankComposeSeries.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/Audit.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean | 0 0 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/CoefficientObservations.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/CrankShadow11.lean | 0 0 0 0 0 0 0 7 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/ExactObservation.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/FifthOrderSeries.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean | 0 0 0 0 0 0 0 7 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/c05-literal-crank/prerequisites/ResidueSeries.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/cram-fluid-d3q19/CRAMFluidReciprocal.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/cram-fluid-loop/reflected-block-lean/ReflectedBlockSquareZero.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/dirichlet-22/Audit22.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/dirichlet-22/Compare22.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/dirichlet-22/Gauss22.lean | 0 0 0 0 0 0 0 15 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/dirichlet-22/RedTeam22.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/dirichlet-22/Route22.lean | 0 0 0 0 0 0 0 7 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/dirichlet-34/DirichletReadout34.lean | 0 0 0 0 0 0 0 5 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/f05/PrimaryFaultDetection.lean | 0 0 0 0 0 0 0 8 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/f06-squarefree-unity/Audit.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/f06-squarefree-unity/SquarefreeUnity.lean | 0 0 0 0 0 0 0 12 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m01-m03/OriginalCoefficientAudit.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m01-m03/RunCoefficients.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m01-m03/SquaredFactorAudit.lean | 0 0 0 0 0 0 0 4 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m02-m04/RootPacketAudit.lean | 0 0 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m02-m04/RunCoefficients.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m02-m04/RunPackets.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/m02-m04/SignedCoefficientAudit.lean | 0 0 0 0 0 0 0 4 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/n02-finite-order34/N02Finite.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/n02-live-crank/Audit.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/n02-live-crank/N02CrankLive.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean | 0 0 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/n02-live-crank/prerequisites/CrankShadowRecurrence.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/p02-p03/PartitionLanes.lean | 0 0 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/p02-p03/PartitionRecovery.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/p04-rank-specializations/Audit.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/p04-rank-specializations/RankHooks.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/p04-rank-specializations/RankProfiles.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/prime-observables/pressure-two-axis/PrimeObservablePressure.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/remaining-loops/LoopAudit.lean | 0 0 0 0 0 0 0 1 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/remaining-loops/PartitionEuler.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/remaining-loops/RootSampling.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/shadow-dirichlet-six/AuditShadowL.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/cram-research-cycle/shadow-mellin/AuditShadowMellin.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/open-nodes-2026-12-26/lean-d5-d16-squares-step/checks/PentEncodingCheck.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean | 0 0 0 0 0 0 0 5 0 0 0 | 0 0 | 0
+  S e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean | 0 0 0 0 0 0 0 10 0 0 0 | 0 0 | 0
+  S e/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/SquaresStep.lean | 0 0 0 0 0 0 0 9 0 0 0 | 0 0 | 0
+  S e/universal-cascade-2026-12-27/lean/UniversalCascade.lean | 0 0 0 0 0 0 14 0 0 0 0 | 0 0 | 0
+  S e/universal-cascade-2026-12-27/lean/general/Axioms.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/universal-cascade-2026-12-27/lean/general/UniversalCascadeGeneral.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S e/universal-cascade-2026-12-27/lean/general/UniversalCascadeGeneral/Basic.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S formal/controls/OrderTest.lean | 0 0 0 0 0 0 0 7 0 0 0 | 0 0 | 0
+  S formal/universal/ClosureSmoke.lean | 0 0 0 0 0 0 0 5 0 0 0 | 0 0 | 0
+  S formal/universal/CrankShadowSmoke.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S formal/universal/FifthOneSmoke.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S formal/universal/FifthOrderSmokeCommon.lean | 0 0 0 0 0 0 0 2 0 0 0 | 0 0 | 0
+  S formal/universal/FifthZeroSmoke.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S formal/universal/MockThetaShadowSmoke.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S formal/universal/MockThetaSmoke.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S formal/universal/QuantumRadialSmoke.lean | 0 1 0 0 0 0 0 3 0 0 0 | 0 0 | 0
+  S formal/universal/SeventhSmoke.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+  S formal/universal/StirlingSmoke.lean | 0 0 0 0 0 0 0 0 0 0 0 | 0 0 | 0
+TOTALS scope A (stripper A): sorry=0, admit=1, unsafe=0, axiom=0, constant=0, opaque=0, native_decide=14, decide=194, partial=0, implemented_by=0, ofReduceBool=0, axiom_decl=0, axiom_decl_mod=0
+TOTALS scope A (stripper C): sorry=0, admit=0, unsafe=0, axiom=0, constant=0, opaque=0, native_decide=14, decide=194, partial=0, implemented_by=0, ofReduceBool=0, axiom_decl=0, axiom_decl_mod=0
+gate tokens (sorry, admit, unsafe, axiom/constant/opaque declarations) nonzero in scope A: 1 file/token pairs
+   GATE HIT ('formal/universal/QuantumRadialSmoke.lean', 'admit', 1, 0)
+hit lists (file:line), stripper A: every gate token (sorry, admit, unsafe, axiom, constant, opaque) and native_decide, scope A:
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:142 [native_decide] theorem prop1_N30 : checkProp1 30 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:143 [native_decide] theorem thm5_s11 : checkThm5 12 8 11 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:144 [native_decide] theorem thm5_s17 : checkThm5 12 8 17 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:145 [native_decide] theorem thm6_cases : checkThm6 10 7 [-5, -1, 0, 6, 9, 11, 13, 15, 17, 41] = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:146 [native_decide] theorem thm7_s13 : checkThm7 10 6 13 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:147 [native_decide] theorem thm7_s15 : checkThm7 10 6 15 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:148 [native_decide] theorem thm7_s17 : checkThm7 10 6 17 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:149 [native_decide] theorem cor71_s17 : checkCor71 10 6 17 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:150 [native_decide] theorem thm8_9_11 : checkThm8 10 6 11 9 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:151 [native_decide] theorem thm8_17_0 : checkThm8 10 6 0 17 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:152 [native_decide] theorem thm9_s11 : checkThm9 14 2 12 11 6144 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:153 [native_decide] theorem thm9_s15 : checkThm9 14 3 12 15 7 = true := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:156 [native_decide] theorem u17_values : uvec 10 6 17 = [1, -44, -32, -5056, -227266, -10662760] := by native_decide
+   HIT(A) e/universal-cascade-2026-12-27/lean/UniversalCascade.lean:157 [native_decide] theorem u11_values : uvec 10 8 11 = [1, -20, -248, -7904, -315770, -14138936, -678476272, -34111822528] := by native_decide
+   HIT(A) formal/universal/QuantumRadialSmoke.lean:76 [admit] expect s!"overlapping anchors admit order {L}"
+hit lines listed: stripper A 15 (gate tokens and native_decide), stripper C 0 (gate tokens); files with native_decide hits: {'UniversalCascade.lean': 14}
+L2.3 -> FAIL  (gate-token hits: stripper A 1 ['QuantumRadialSmoke.lean:76[admit]'], stripper C 0 []; native_decide=14 in 1 file(s); partial=0 implemented_by=0 ofReduceBool=0)
+
+====================================================================================================
+L2.6 archive members versus tracked files (static, text only)
+====================================================================================================
+all 251 tracked files: sorry 0 (A) 0 (C); axiom/constant/opaque declarations 0 (A, with modifiers) 0 (C); repo-regex axiom declarations 0
+word `axiom` (any use) in comment-stripped text over all 251 tracked files: A 0, C 0; word `sorry`: A 0, C 0; word `admit`: A 1, C 0; word `unsafe`: A 0, C 0
+archive members scanned: 105 (lean_files.tsv lists 97 virtual rows). rescan: axiom declarations 10, sorry 14
+   archive CRAM-Fluid/prior/torus-lean/NSTorus/Axioms.lean              zip=CRAM-Fluid-Complete.zip axioms 6 (tsv 6) sorry 0 (tsv 0) equal
+   archive CRAM-Fluid/prior/torus-lean/NSTorus/Compactness.lean         zip=CRAM-Fluid-Complete.zip axioms 0 (tsv 0) sorry 4 (tsv 4) equal
+   archive CRAM-Fluid/prior/torus-lean/NSTorus/DKAM.lean                zip=CRAM-Fluid-Complete.zip axioms 0 (tsv 0) sorry 2 (tsv 2) equal
+   archive CRAM-Fluid/prior/torus-lean/NSTorus/Lemmas.lean              zip=CRAM-Fluid-Complete.zip axioms 0 (tsv 0) sorry 3 (tsv 3) equal
+   archive CRAM-Fluid/source/ns/lean/NSRegularity/DKAM/Stretching.lean  zip=CRAM-Fluid-Complete.zip axioms 0 (tsv 0) sorry 1 (tsv 1) equal
+   archive CRAM-Fluid/source/ns/lean/NSRegularity/HSquared.lean         zip=CRAM-Fluid-Complete.zip axioms 0 (tsv 0) sorry 2 (tsv 2) equal
+   archive CRAM-Fluid/source/ns/lean/NSRegularity/NS/BiotSavart.lean    zip=CRAM-Fluid-Complete.zip axioms 3 (tsv 3) sorry 0 (tsv 0) equal
+   archive CRAM-Fluid/source/ns/lean/NSRegularity/NS/BiotSavartBound.le zip=CRAM-Fluid-Complete.zip axioms 1 (tsv 1) sorry 0 (tsv 0) equal
+   archive CRAM-Fluid/source/ns/lean/NSRegularity/ThreeStream.lean      zip=CRAM-Fluid-Complete.zip axioms 0 (tsv 0) sorry 2 (tsv 2) equal
+lean_files.tsv totals (all 349 rows): axioms 10, sorry 14; archive rescan 10 / 14; rows with a hit: 9; all in CRAM-Fluid-Complete.zip: True
+L2.6 -> PASS  (tracked sorry 0/0 axiom-decl 0/0 (A/C); archive rescan axioms 10 sorry 14 in 9 members, all in CRAM-Fluid-Complete.zip: True; per-file equal to lean_files.tsv: True)
+
+====================================================================================================
+L2.8 controls C1..C8 (mutants in S/tests/L2/work/mutants/, never in the repo)
+====================================================================================================
+C1 behaves as stated  rc=1 errors=1 first=MutFalse.lean:2:35: error: Tactic `decide` proved that the proposition
+C2 behaves as stated  rc=0 sorry_warnings=1 static sorry A=1 C=1 audit axioms=['sorryAx']
+C3 behaves as stated  rc=0 static native_decide A=1 C=1 audit axioms=['Lean.ofReduceBool', 'Lean.trustCompiler']
+C4 behaves as stated  rc=0 sorry_warnings=0 static sorry A=0 C=0 (raw word count in the text: 6)
+C5 behaves as stated  classifier=unresolved rc=1 first=MutImport.lean:1:0: error: unknown module prefix 'NoSuchModuleXYZ'
+C6 behaves as stated  unmutated copy rc=0 errors=0; with false theorem appended rc=1 errors=1 first=MutRealFalse.lean:93:50: error: Tactic `decide` proved that the propos
+C7 behaves as stated  rc=0 static axiom decl=1 audit axioms of l2_use=['l2_bad']
+C8 behaves as stated  rc=0 Lean sorry warnings=1; repo stripper A counts sorry=0; string-aware C counts sorry=1
+O7 closure conflicts (one module name, two non-identical providers in a stage): 0 -> PASS
+
+====================================================================================================
+L2.2 / L2.4 / L2.5 / L2.7 / L2.9 summaries and tables
+====================================================================================================
+lean_decls.jsonl: 4326 declarations in 302 files (brief says 4,326); tracked-file declarations 3790 in 221 files
+wrote /tmp/claude-0/s/331309591101/scratchpad/tests/L2/lean_sweep_table.tsv (209 rows) and /tmp/claude-0/s/331309591101/scratchpad/tests/L2/lean_axioms.tsv (1421 declaration rows); axioms column: sorted comma list, NONE = axiom-free
+L2.2 scope A: eligible 62: COMPILED_PASS 62, COMPILED_FAIL 0, NOT_ATTEMPTED 0
+sum of per-file compile ms (scope A) 123057; slowest: [(15476, 'UniversalCascade.lean'), (10003, 'MockThetaShadowSmoke.lean'), (7743, 'MockThetaSmoke.lean'), (5666, 'CrankParityProduct.lean'), (5434, 'LaneLock.lean')]
+P5: all 10 Smoke files COMPILED_PASS: True; UniversalCascade.lean COMPILED_PASS: True
+scope-A compiled files with warnings: 0 []
+L2.2 -> PASS  (eligible 62: pass 62 fail 0 not attempted 0)
+L2.4: scope-A rows 92; invalid status strings 0; tables written; O6 printed-vs-audit: FAIL
+per compiled scope-A file: (file, extracted decls, #print axioms outputs, olean user-level theorems):
+   X ('ResidueSeries.lean', 32, 29, 29)
+   X ('CoupledAnchors.lean', 21, 19, 19)
+   X ('ExactObservation.lean', 13, 9, 9)
+   X ('ProfiniteObservations.lean', 36, 21, 30)
+   X ('CoefficientObservations.lean', 5, 4, 4)
+   X ('MockTheta.lean', 38, 24, 25)
+   X ('IntegerSpecialization.lean', 33, 28, 28)
+   X ('CrankShadow11.lean', 13, 9, 9)
+   X ('PartitionCrank11.lean', 18, 11, 11)
+   X ('FifthOrderSeries.lean', 12, 7, 14)
+   X ('MockThetaSeventh.lean', 30, 17, 21)
+   X ('CrankCharacter11.lean', 15, 10, 10)
+   X ('QuantumRadial.lean', 30, 20, 20)
+   X ('CrankFiniteAudit.lean', 3, 3, 3)
+   X ('FiberAudit.lean', 9, 9, 5)
+   X ('OriginalCoefficientAudit.lean', 13, 11, 20)
+   X ('SignedCoefficientAudit.lean', 11, 8, 8)
+   X ('CrankRankAudit.lean', 11, 11, 8)
+   X ('CrankParitySectors.lean', 32, 0, 23)
+   X ('CrankParitySummation.lean', 6, 0, 4)
+   X ('CrankParityProduct.lean', 49, 0, 42)
+   X ('Audit.lean', 0, 15, 0)
+   X ('CRAMFluidReciprocal.lean', 7, 6, 6)
+   X ('ReflectedBlockSquareZero.lean', 11, 4, 7)
+   X ('Route22.lean', 15, 0, 9)
+   X ('PrimaryFaultDetection.lean', 30, 12, 24)
+   X ('OriginalCoefficientAudit.lean', 13, 11, 20)
+   X ('RunCoefficients.lean', 1, 0, 0)
+   X ('SquaredFactorAudit.lean', 10, 9, 9)
+   X ('OriginalCoefficientAudit.lean', 13, 11, 20)
+   X ('RootPacketAudit.lean', 12, 9, 9)
+   X ('RunCoefficients.lean', 1, 0, 0)
+   X ('RunPackets.lean', 1, 0, 0)
+   X ('SignedCoefficientAudit.lean', 11, 8, 8)
+   X ('CrankParitySectors.lean', 32, 10, 23)
+   X ('CrankParitySummation.lean', 6, 2, 4)
+   X ('CrankParityProduct.lean', 49, 5, 42)
+   X ('CrankShadowRecurrence.lean', 50, 7, 37)
+   X ('PartitionLanes.lean', 15, 7, 9)
+   X ('PartitionRecovery.lean', 12, 7, 9)
+   X ('RankHooks.lean', 25, 0, 18)
+   X ('RankProfiles.lean', 20, 0, 15)
+   X ('RankSpecializations.lean', 21, 0, 17)
+   X ('Audit.lean', 0, 18, 0)
+   X ('PrimeObservablePressure.lean', 7, 6, 6)
+   X ('LoopAudit.lean', 3, 13, 3)
+   X ('LaneLock.lean', 72, 55, 57)
+   X ('PentEncodingCheck.lean', 0, 0, 0)
+   X ('ShellExhaustion.lean', 17, 16, 16)
+   X ('SquaresStep.lean', 12, 8, 12)
+   X ('UniversalCascade.lean', 40, 0, 14)
+   X ('OrderTest.lean', 23, 12, 37)
+   X ('ClosureSmoke.lean', 3, 0, 0)
+   X ('CrankShadowSmoke.lean', 8, 0, 0)
+   X ('FifthOrderSmokeCommon.lean', 11, 0, 3)
+   X ('FifthOneSmoke.lean', 2, 0, 0)
+   X ('FifthZeroSmoke.lean', 2, 0, 0)
+   X ('MockThetaShadowSmoke.lean', 10, 0, 0)
+   X ('MockThetaSmoke.lean', 18, 0, 0)
+   X ('QuantumRadialSmoke.lean', 11, 0, 3)
+   X ('SeventhSmoke.lean', 6, 0, 0)
+   X ('StirlingSmoke.lean', 0, 0, 0)
+compiled scope-A totals: extracted declarations 1030; #print axioms outputs 501; olean user-level theorems 779
+files where extracted theorem/lemma names and olean user-level theorem names differ: 15 (examples)
+   (extraction differences: showing the first 12 of 15; the full list is in work/data.json)
+   EXTR ('ProfiniteObservations.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.ProfiniteObservations.PeriodFamily.mk.inj', 'KElimination.ProfiniteObservations.PeriodFamily.mk.injEq', 'KElimination.ProfiniteObservations.PeriodFamily.mk.sizeOf_spec', 'KElimination.ProfiniteObservations.PeriodFamily.positive', 'KElimination.ProfiniteObservations.ResiduePoint.bound']})
+   EXTR ('MockTheta.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.MockTheta.divideBinomial.congr_simp']})
+   EXTR ('FifthOrderSeries.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.FifthOrderSeries.Family.bigF.sizeOf_spec', 'KElimination.FifthOrderSeries.Family.chi.sizeOf_spec', 'KElimination.FifthOrderSeries.Family.f.sizeOf_spec', 'KElimination.FifthOrderSeries.Family.ofNat_ctorIdx', 'KElimination.FifthOrderSeries.Family.phi.sizeOf_spec']})
+   EXTR ('MockThetaSeventh.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.MockThetaSeventh.Family.f0.sizeOf_spec', 'KElimination.MockThetaSeventh.Family.f1.sizeOf_spec', 'KElimination.MockThetaSeventh.Family.f2.sizeOf_spec', 'KElimination.MockThetaSeventh.Family.ofNat_ctorIdx']})
+   EXTR ('OriginalCoefficientAudit.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.OriginalCoefficientAudit.Original.chi.sizeOf_spec', 'KElimination.OriginalCoefficientAudit.Original.f.sizeOf_spec', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.inj', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.injEq', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.sizeOf_spec']})
+   EXTR ('PrimaryFaultDetection.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.PrimaryFaultDetection.Lane.eleven.sizeOf_spec', 'KElimination.PrimaryFaultDetection.Lane.five.sizeOf_spec', 'KElimination.PrimaryFaultDetection.Lane.ofNat_ctorIdx', 'KElimination.PrimaryFaultDetection.Lane.seven.sizeOf_spec', 'KElimination.PrimaryFaultDetection.Lane.thirteen.sizeOf_spec']})
+   EXTR ('OriginalCoefficientAudit.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.OriginalCoefficientAudit.Original.chi.sizeOf_spec', 'KElimination.OriginalCoefficientAudit.Original.f.sizeOf_spec', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.inj', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.injEq', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.sizeOf_spec']})
+   EXTR ('SquaredFactorAudit.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.SquaredFactorAudit.divideSquare.congr_simp']})
+   EXTR ('OriginalCoefficientAudit.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.OriginalCoefficientAudit.Original.chi.sizeOf_spec', 'KElimination.OriginalCoefficientAudit.Original.f.sizeOf_spec', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.inj', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.injEq', 'KElimination.OriginalCoefficientAudit.Original.fifthOne.sizeOf_spec']})
+   EXTR ('CrankShadowRecurrence.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.CrankShadowRecurrence.Factor.mk.congr_simp', 'KElimination.CrankShadowRecurrence.Factor.mk.inj', 'KElimination.CrankShadowRecurrence.Factor.mk.injEq', 'KElimination.CrankShadowRecurrence.Factor.mk.sizeOf_spec', 'KElimination.CrankShadowRecurrence.Factor.positive']})
+   EXTR ('RankProfiles.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.RankSeries.coins.congr_simp']})
+   EXTR ('LaneLock.lean', {'extracted_theorems_only_in_source': [], 'olean_not_extracted': ['KElimination.LaneLock.IsLin.add', 'KElimination.LaneLock.IsLin.smul']})
+L2.4 -> FAIL  (scope-A rows 92, invalid statuses 0, printed-vs-audit False)
+L2.5 totals (scope A): files in scope 92; compiled pass 62; compiled fail 0; blocked by external import 30; blocked by unresolved module 0; not attempted 0
+table row counts (scope A): {'PASS': 62, 'EXT': 30}; arithmetic closes: True
+L2.5 -> ('PASS', 'files in scope 92; compiled pass 62; compiled fail 0; blocked by external import 30; blocked by unresolved module 0; not attempted 0')
+L2.7: audited declarations 1421 (theorems 786) in 65 compiled units; flagged declarations 14 (with Lean.ofReduceBool 14, with sorryAx 0); offending axiom names {'Lean.ofReduceBool': 14, 'Lean.trustCompiler': 14}; offending units ['UniversalCascade.lean']; printed `#print axioms` outside the three: 0
+audit runs that failed to produce a complete listing: 0 []
+L2.7 -> FAIL  (audited 1421 declarations (786 theorems) in 65 units; flagged 14 (ofReduceBool 14, sorryAx 0) in units ['UniversalCascade.lean'])
+
+====================================================================================================
+L2.9 adapters/** (117 files): the brief's assumption that all need Mathlib
+====================================================================================================
+adapters/** classification by root cause: {'OK': 3, 'KElimination': 3, 'Mathlib': 111} (total 117)
+   adapters/CRAMMockThetaBridge/BridgeArithmetic.lean : compile-eligible
+   adapters/CRAMMockThetaBridge/BridgeAudit.lean : BLOCKED(external import KElimination.UniversalResearch.IntegerSpecialization via BridgeAudit -> MockThetaAdapter) at adapters/CRAMMockThetaBridge/MockThetaAdapter.lean:2
+   adapters/CRAMMockThetaBridge/BridgeSmoke.lean : BLOCKED(external import KElimination.UniversalResearch.IntegerSpecialization via BridgeSmoke -> MockThetaAdapter) at adapters/CRAMMockThetaBridge/MockThetaAdapter.lean:2
+   adapters/CRAMMockThetaBridge/MockThetaAdapter.lean : BLOCKED(external import KElimination.UniversalResearch.IntegerSpecialization) at adapters/CRAMMockThetaBridge/MockThetaAdapter.lean:2
+   adapters/MockThetaAnalytic/checks/Order34Query.lean : compile-eligible
+   adapters/MockThetaAnalytic/checks/Order34Readout.lean : compile-eligible
+   B compiled adapters/CRAMMockThetaBridge/BridgeArithmetic.lean: COMPILED_PASS rc=0 err=0 warn=0 printed=3 audit thm=3 flagged=0 ms=565
+   B compiled adapters/MockThetaAnalytic/checks/Order34Query.lean: COMPILED_PASS rc=0 err=0 warn=0 printed=0 audit thm=0 flagged=0 ms=476
+   B compiled adapters/MockThetaAnalytic/checks/Order34Readout.lean: COMPILED_PASS rc=0 err=0 warn=0 printed=0 audit thm=4 flagged=0 ms=867
+L2.9 -> FAIL  (adapters 117: Mathlib-blocked 111; compile-eligible 3; blocked by other roots {'KElimination': 3})
+L2.8 -> FAIL  (instrument checks {'O1': True, 'O2': True, 'O3': True, 'O4': True, 'O5': True, 'O6': False, 'O7': True, 'O8': True}; controls {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'C6': True, 'C7': True, 'C8': True})
+
+====================================================================================================
+Predictions of the preregistration, checked
+====================================================================================================
+  P3 parts: (a) all six policy tokens 0 under A and C: False; (b) native_decide = 14 in exactly UniversalCascade.lean: True; (c) partial = implemented_by = ofReduceBool = 0: True
+  P1 scope-A unresolved edges = 0 -> holds
+  P2 scope A: 62 eligible / 30 blocked (7 direct, 23 chain), 0 unresolved -> holds
+  P2 scope B: 3 eligible / 111 Mathlib (55 direct) / 3 KElimination -> holds
+  P3 gate tokens 0; native_decide=14 in exactly 1 file (UniversalCascade); partial=implemented_by=ofReduceBool=0 -> DOES NOT HOLD
+  P4 18 identical / 5 variants; the 18 reproduce the L1 receipt -> holds
+  P5 10 Smoke files and UniversalCascade compile -> holds
+  P6 exactly one violating unit (UniversalCascade) with 14 ofReduceBool theorems; no sorryAx -> holds
+  P7 archive rescan 10 axioms / 14 sorry in 9 members -> holds
+  P8 audit reproduces 581 receipt rows; #print axioms == collectAxioms -> DOES NOT HOLD
+
+====================================================================================================
+Mechanical MENTIONED edges: lanes named in declaration signatures (lean_decls.jsonl 'sig'), scope A plus compiled B
+====================================================================================================
+files with at least one S6 numeral or listed modulus in a declaration signature: 49 of 95 (decl rows used: 1229)
+files naming each lane numeral: {'2': 40, '3': 27, '5': 20, '7': 14, '11': 16, '13': 7}
+files naming M-related moduli: [('30030', 10), ('143', 4), ('24', 3), ('60061', 2), ('2730', 1), ('30031', 1), ('1001', 1)]
+
+====================================================================================================
+FRICTIONS recorded by this run (also in result.json)
+====================================================================================================
+FRICTION 1: Brief L2.md says evidence/current/cram-research-cycle holds 63 files; git ls-files finds 73 (scope A total 92 is consistent with 73).
+FRICTION 2: formal/universal/check_proofs.py without_comments is not string-literal aware: on a line such as `def s : String := "--" theorem t : 1 = 1 := by sorry` it drops the rest of the line, so a sorry after a "--" literal on the same line would pass its static gate (Lean still warns). Control C8 shows A=0, string-aware C=1. No tracked file triggers it (L2.3).
+FRICTION 3: Brief assumes adapters/** all need Mathlib: 6 of 117 files do not (compile-eligible with the pinned toolchain: ['BridgeArithmetic.lean', 'Order34Query.lean', 'Order34Readout.lean']; blocked by the external git package KElimination instead: 3 CRAMMockThetaBridge files).
+FRICTION 4: same module name, different bytes (resolution picked the nearest by the registered order; alternatives recorded): c05-literal-crank/Audit.lean imports CrankParityProduct; c05-literal-crank/CrankParityProduct.lean imports CrankParitySectors; c05-literal-crank/CrankParityProduct.lean imports CrankParitySummation; prerequisites/CrankParityProduct.lean imports CrankParitySectors; prerequisites/CrankParityProduct.lean imports CrankParitySummation; prerequisites/CrankShadowRecurrence.lean imports CrankParityProduct
+
+====================================================================================================
+VERDICTS
+====================================================================================================
+VERDICT L2.1 PASS :: parse-vs-lean-deps mismatches 0 of 251 files; scope-A edges 231 classified ({'core': 11, 'external': 17, 'project': 203}); examples resolve True
+VERDICT L2.2 PASS :: eligible 62: pass 62 fail 0 not attempted 0
+VERDICT L2.3 FAIL :: gate-token hits: stripper A 1 ['QuantumRadialSmoke.lean:76[admit]'], stripper C 0 []; native_decide=14 in 1 file(s); partial=0 implemented_by=0 ofReduceBool=0
+VERDICT L2.4 FAIL :: scope-A rows 92, invalid statuses 0, printed-vs-audit False
+VERDICT L2.5 PASS :: files in scope 92; compiled pass 62; compiled fail 0; blocked by external import 30; blocked by unresolved module 0; not attempted 0
+VERDICT L2.6 PASS :: tracked sorry 0/0 axiom-decl 0/0 (A/C); archive rescan axioms 10 sorry 14 in 9 members, all in CRAM-Fluid-Complete.zip: True; per-file equal to lean_files.tsv: True
+VERDICT L2.7 FAIL :: audited 1421 declarations (786 theorems) in 65 units; flagged 14 (ofReduceBool 14, sorryAx 0) in units ['UniversalCascade.lean']
+VERDICT L2.8 FAIL :: instrument checks {'O1': True, 'O2': True, 'O3': True, 'O4': True, 'O5': True, 'O6': False, 'O7': True, 'O8': True}; controls {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'C6': True, 'C7': True, 'C8': True}
+VERDICT L2.9 FAIL :: adapters 117: Mathlib-blocked 111; compile-eligible 3; blocked by other roots {'KElimination': 3}
+total wall ms 169598

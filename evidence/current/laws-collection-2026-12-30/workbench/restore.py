@@ -65,7 +65,11 @@ def main():
                     if b2 != b:
                         open(p, "wb").write(b2); m += 1
         print("rewrote the old scratch path / repository path in", m, "files")
-    print("done. Next: RESUME.md section 3 (inputs that are not pushed), then section 4 (resume the stages).")
+    ri = os.path.join(new, "work", "restore_inputs.py")
+    if os.path.exists(ri):
+        print("-- inputs that are not pushed (the owner's uploads and the census archive):")
+        subprocess.run([sys.executable, "-I", ri, "--check", "--scratch", new])
+    print("done. Next: RESUME.md section 2 step 3 (inputs that are not pushed), then section 3 (resume the stages).")
 
 
 if __name__ == "__main__":

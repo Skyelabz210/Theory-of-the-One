@@ -1,0 +1,467 @@
+N2 run.py: Phase 2, prime powers as a compute modulus (negative control) and as a dependent sister
+Part labels: PART 0 and N2.4 are a CRAM run; N2.1, N2.2, N2.3, N2.5, N2.6 are offline exact-integer batches (not a CRAM run).
+
+====================================================================================================
+PART 0 (CRAM run): contract preflight, four configurations, setup and the four controls before any data
+====================================================================================================
+=== CRAM setup: C_main = (260,365,584,819,242,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_121first = (121,260,365,584,819,242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_242first = (242,260,365,584,819,121) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap of sisters 121 and 242; transduce to targets 121 and 242 (N2.4f); boundary_X (N2.4g)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 4      d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 2
+  sister 9      d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 3
+  sister 25     d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 5
+  sister 49     d = gcd(M, a) = 7     guards lanes [7]                reduced modulus a/d = 7
+  sister 121    d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 11
+  sister 169    d = gcd(M, a) = 13    guards lanes [13]               reduced modulus a/d = 13
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 27081080996970
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(p^2) and K_overlap(p^2) for p in S6 (N2.4h)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+====================================================================================================
+N2.1 (Test 2A, Expected FAIL): prime power as a compute modulus collapses fibers, traps iteration in the ideal [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  Window: m in {4,9,25,49,121}; all u in [0,m), all x in [0,m): 17,764 evaluations of u*x mod m; orbits of every non-unit u and x0, t = 1..m
+  H_shadow(u) > 0 is read as fiber size > 1 (log2 f > 0 iff f > 1); no logarithm is computed.
+  m = 4   = 2^2: units 2 (stated phi 2), non-units 2 = multiples of 2; u=p*t: fiber 2, image 2 = p^(k-1); u=0: fiber 4, image {0}
+      orbits 8 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 3/4, u=p*t -> 1/2 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 1 (recorded; (p-1)^2 = 1)
+      mutants: field-assumption classifier mislabels 1 nonzero non-units (p-1 = 1); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 8 (u,x0) pairs
+  m = 9   = 3^2: units 6 (stated phi 6), non-units 3 = multiples of 3; u=p*t: fiber 3, image 3 = p^(k-1); u=0: fiber 9, image {0}
+      orbits 27 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 8/9, u=p*t -> 2/3 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 4 (recorded; (p-1)^2 = 4)
+      mutants: field-assumption classifier mislabels 2 nonzero non-units (p-1 = 2); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 27 (u,x0) pairs
+  m = 25  = 5^2: units 20 (stated phi 20), non-units 5 = multiples of 5; u=p*t: fiber 5, image 5 = p^(k-1); u=0: fiber 25, image {0}
+      orbits 125 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 24/25, u=p*t -> 4/5 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 16 (recorded; (p-1)^2 = 16)
+      mutants: field-assumption classifier mislabels 4 nonzero non-units (p-1 = 4); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 125 (u,x0) pairs
+  m = 49  = 7^2: units 42 (stated phi 42), non-units 7 = multiples of 7; u=p*t: fiber 7, image 7 = p^(k-1); u=0: fiber 49, image {0}
+      orbits 343 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 48/49, u=p*t -> 6/7 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 36 (recorded; (p-1)^2 = 36)
+      mutants: field-assumption classifier mislabels 6 nonzero non-units (p-1 = 6); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 343 (u,x0) pairs
+  m = 121 = 11^2: units 110 (stated phi 110), non-units 11 = multiples of 11; u=p*t: fiber 11, image 11 = p^(k-1); u=0: fiber 121, image {0}
+      orbits 1331 (non-unit u, x0), longest steps to reach 0 = 2 (recorded); TV distance from uniform: u=0 -> 120/121, u=p*t -> 10/11 (recorded, Fractions)
+      ordered pairs (a,b), both nonzero, a*b = 0: 100 (recorded; (p-1)^2 = 100)
+      mutants: field-assumption classifier mislabels 10 nonzero non-units (p-1 = 10); gcd(u,p) fiber predictor disagrees at 1 value(s); affine x -> u*x+1 returns to a unit for 1331 (u,x0) pairs
+  controls: prime lanes 2,3,5,7,11,13: only non-unit 0, all fibers of every u in [1,p-1] have size 1, no nonzero zero divisor: True
+  GATE N2.1a PASS: units: search = gcd-criterion = fiber-1 set, counts phi = 2, 6, 20, 42, 110
+  GATE N2.1b PASS: fiber law: every fiber of f_u has size gcd(u,m), image m/gcd(u,m), for every u in [0,m)
+  GATE N2.1c PASS: non-units are the multiples of p; u = p*t: fiber p > 1 (H_shadow > 0), image pZ/mZ of size p^(k-1); u = 0: fiber m, image {0}
+  GATE N2.1d PASS: trap: 1,834 orbits of 1..m iterates stay non-units; ideal closed under *, +, -; 7*7 = 0 mod 49
+  GATE N2.1e PASS: prime lanes are fields (only non-unit 0, fibers 1, no zero divisor)
+  GATE N2.1f PASS: mutants refused: field-assumption classifier mislabels p-1 > 0; gcd(u,p) predictor disagrees at u = 0 only; affine map returns to a unit
+  [N2.1 elapsed 10 ms]
+
+====================================================================================================
+N2.2: the Fermat-inverse MUTANT a^(m-2) mod m against extended Euclid [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  MUTANT lines below measure the Fermat power as a mutant; it is not used as an inverse anywhere in this script.
+  MUTANT m = 9   = 3^2: wrong inverse on 4 of 6 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 3 non-units); formula (p-1)(p^(k-1)-1) = 4
+  MUTANT m = 25  = 5^2: wrong inverse on 16 of 20 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 5 non-units); formula (p-1)(p^(k-1)-1) = 16
+  MUTANT m = 49  = 7^2: wrong inverse on 36 of 42 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 7 non-units); formula (p-1)(p^(k-1)-1) = 36
+  MUTANT m = 121 = 11^2: wrong inverse on 100 of 110 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 11 non-units); formula (p-1)(p^(k-1)-1) = 100
+  MUTANT m = 4   = 2^2: wrong inverse on 1 of 2 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 2 non-units); formula (p-1)(p^(k-1)-1) = 1
+  MUTANT m = 8   = 2^3: wrong inverse on 3 of 4 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 4 non-units); formula (p-1)(p^(k-1)-1) = 3
+  MUTANT m = 16  = 2^4: wrong inverse on 7 of 8 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 8 non-units); formula (p-1)(p^(k-1)-1) = 7
+  MUTANT m = 27  = 3^3: wrong inverse on 16 of 18 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 9 non-units); formula (p-1)(p^(k-1)-1) = 16
+  MUTANT m = 125 = 5^3: wrong inverse on 96 of 100 units (silent: MUTANT raised 0 exceptions on [0,m); extended Euclid raised ValueError on 25 non-units); formula (p-1)(p^(k-1)-1) = 96
+  MUTANT controls: prime moduli 2,3,5,7,11,13,101: Fermat power is a correct inverse on every unit (W = 0): True
+  MUTANT brief counts (stated / observed): 4 of 6 / 4/6; 16 of 20 / 16/20; 36 of 42 / 36/42; 100 of 110 / 100/110
+  MUTANT second list (stated by the closed form / observed): m = 4, 8, 16, 27, 125: 1/2, 3/4, 7/8, 16/18, 96/100
+  formula mutant (p-1)p^(k-1) - 1       disagrees with the exhaustive MUTANT counts on 6 of 9 moduli ([9, 25, 49, 121, 27, 125])
+  formula mutant (p-1)(p^(k-1)-1) + 1   disagrees with the exhaustive MUTANT counts on 9 of 9 moduli ([9, 25, 49, 121, 4, 8, 16, 27, 125])
+  formula mutant p^(k-1) - 1            disagrees with the exhaustive MUTANT counts on 6 of 9 moduli ([9, 25, 49, 121, 27, 125])
+  MUTANT recorded m = 9: good units (Fermat power happens to be the inverse) [1, 8]; MUTANT map is a bijection of the units: True; max unit order 6 of phi 6 (cyclic: True)
+  MUTANT recorded m = 25: good units (Fermat power happens to be the inverse) [1, 7, 18, 24]; MUTANT map is a bijection of the units: True; max unit order 20 of phi 20 (cyclic: True)
+  MUTANT recorded m = 49: good units (Fermat power happens to be the inverse) [1, 18, 19, 30, 31, 48]; MUTANT map is a bijection of the units: True; max unit order 42 of phi 42 (cyclic: True)
+  MUTANT recorded m = 121: good units (Fermat power happens to be the inverse) [1, 3, 9, 27, 40, 81, 94, 112, 118, 120]; MUTANT map is a bijection of the units: True; max unit order 110 of phi 110 (cyclic: True)
+  MUTANT recorded m = 4: MUTANT map is a bijection of the units: False; max unit order 2 of phi 2 (cyclic: True)
+  MUTANT recorded m = 8: MUTANT map is a bijection of the units: False; max unit order 2 of phi 4 (cyclic: False)
+  MUTANT recorded m = 16: MUTANT map is a bijection of the units: False; max unit order 4 of phi 8 (cyclic: False)
+  MUTANT recorded m = 27: MUTANT map is a bijection of the units: True; max unit order 18 of phi 18 (cyclic: True)
+  MUTANT recorded m = 125: MUTANT map is a bijection of the units: True; max unit order 100 of phi 100 (cyclic: True)
+  GATE N2.2a PASS: the brief's four counts W = 4/6, 16/20, 36/42, 100/110 (MUTANT)
+  GATE N2.2b PASS: closed form on 4, 8, 16, 27, 125: 1/2, 3/4, 7/8, 16/18, 96/100 and (p-1)(p^(k-1)-1) on all nine (MUTANT)
+  GATE N2.2c PASS: three wrongness criteria (mutant != Euclid; a*mutant != 1; a^(m-1) != 1) give the same unit set on every unit of every modulus (MUTANT)
+  GATE N2.2d PASS: good units = {ord(a) | p-1}, p-1 of them, gcd(m-1, phi(m)) = p-1 (MUTANT)
+  GATE N2.2e PASS: extended Euclid = brute-force inverse on every unit; prime control moduli W = 0 (MUTANT)
+  GATE N2.2f PASS: three formula mutants disagree with the exhaustive counts
+  GATE N2.2g PASS: silence: MUTANT raises nothing on [0,m); extended Euclid raises ValueError exactly on the p^(k-1) non-units
+  GATE N2.2h PASS: order statements hold (a^phi(m) = 1 on all units; a^(p-1) != 1 exactly on the MUTANT failures)
+  [N2.2 elapsed 2 ms]
+
+====================================================================================================
+N2.3 (Test 2B, Expected PASS for Depth Only): prime power as a dependent sister on an unbroken S6 [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  oracle setup: 30,030 distinct six-tuples over [0,30030); E_p (=1 mod p, =0 mod M/p, found by scanning) = {2: 15015, 3: 20020, 5: 6006, 7: 25740, 11: 16380, 13: 6930}
+  E_p oracle: True
+  N2.3a: d(121) = 11, a(121) = 11; d(242) = 22, a(242) = 11; prime factors of 121 = [11], of 242 = [2, 11] (inside S6)
+  N2.3d: trials 1,051,050 (= 30,030 x 35); table-lookup r' differs from arithmetic r' in 0 trials; detection differs from [p | gcd(M,A)] in 0 (sister, trial) pairs over 13 sisters
+  N2.3b A = 242 (d = 22, a = 11): detected by lane  2: 30,030/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360; total 330,330/1,051,050, missed 720,720
+  N2.3b A = 121 (d = 11, a = 11): detected by lane  2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360; total 300,300/1,051,050, missed 750,750
+        stated in the source for A = 11 (T30): 750,750 of 1,051,050 missed; observed for A = 11: 750,750 missed (detects lane 11 only: 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360)
+  N2.3c A = 121: K_hat = K on 330,330/330,330; distinct (X mod M, X mod A) pairs over [0,330,330): 330,330; distinct readings over the K-orbit for every r in [0,30030): [11]
+  N2.3c A = 242: K_hat = K on 330,330/330,330; distinct (X mod M, X mod A) pairs over [0,330,330): 330,330; distinct readings over the K-orbit for every r in [0,30030): [11]
+  N2.3c control A = 11 (a = 1, duplicates the existing lane): distinct pairs over [0,330,330): 30,030 (only 30,030); distinct readings per r: [1] (zero added depth)
+  N2.3c control A = 22 (a = 1, duplicates the existing lane): distinct pairs over [0,330,330): 30,030 (only 30,030); distinct readings per r: [1] (zero added depth)
+  N2.3e(i) sister 289 coprime to M (d = 1): detected 0/1,051,050 (guards no lane; ADMITTED BY THE LOCK: 1,051,050)
+  N2.3e(i) sister 30031 coprime to M (d = 1): detected 0/1,051,050 (guards no lane; ADMITTED BY THE LOCK: 1,051,050)
+  N2.3e(i) sister 30029 coprime to M (d = 1): detected 0/1,051,050 (guards no lane; ADMITTED BY THE LOCK: 1,051,050)
+  N2.3e(i) note: 289 = 17^2 adds the new prime 17 outside S6 with depth a = 289; 121 and 242 add depth 11 with no new prime
+  N2.3e(ii) sister 30,030 (d = M): detected 1,051,050/1,051,050
+  N2.3e(iii) sister 726 = 2*3*11^2 (d = 66): detected 390,390/1,051,050 on lanes 2: 30,030/30,030, 3: 60,060/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360
+  N2.3e(iii) pattern predicted for 242 {2,11} is refused by sister 726 at lanes [3]; pattern predicted for 121 {11} is refused by sister 242 at lanes [2]
+  N2.3e(iv) clean addresses X in [0,330,330) for A = 121: correct lock (mod d) false alarms 0/330,330; MUTANT lock mod A false alarms 300,300/330,330
+  N2.3e(iv) clean addresses X in [0,330,330) for A = 242: correct lock (mod d) false alarms 0/330,330; MUTANT lock mod A false alarms 300,300/330,330
+  N2.3e recorded: lock-mod-A mutant on [0,30030) detects (A = 121) 1,041,810 and (A = 242) 1,041,810 of 1,051,050 faults
+  N2.3f schedule (260,365,584,819,242): detected by at least one sister 1,051,050/1,051,050; with 242 dropped 750,750/1,051,050 (lane 11: 0 of 300,300); with 121 in place of 242 1,051,050/1,051,050; with 121 added 1,051,050/1,051,050
+  N2.3g A = 242 over X in [0,330,330) (11,561,550 trials): detected by lane 2: 330,330/330,330, 3: 0/660,660, 5: 0/1,321,320, 7: 0/1,981,980, 11: 3,303,300/3,303,300, 13: 0/3,963,960; total 3,633,630/11,561,550
+  N2.3g A = 121 over X in [0,330,330) (11,561,550 trials): detected by lane 2: 0/330,330, 3: 0/660,660, 5: 0/1,321,320, 7: 0/1,981,980, 11: 3,303,300/3,303,300, 13: 0/3,963,960; total 3,303,300/11,561,550
+  N2.3g periodicity: both readings have period lcm(M,A) = 330,330 (lcm(30030,121) = 330330, lcm(30030,242) = 330330), so the window covers every integer X, signed included
+  GATE N2.3a PASS: d(121) = 11, a = 11; d(242) = 22, a = 11; primes inside S6; guarded lanes = primes of d
+  GATE N2.3b PASS: 242: lane 2 30,030/30,030, lane 11 300,300/300,300, others 0, total 330,330/1,051,050; 121: lane 11 only, 300,300/1,051,050
+  GATE N2.3c PASS: depth: K_hat = K on 330,330/330,330, 330,330 distinct pairs, 11 readings per r for 121 and 242; controls 11 and 22 add nothing
+  GATE N2.3d PASS: oracle: table-lookup r' = arithmetic r' on 1,051,050 trials; detection = [p | gcd(M,A)] on every (sister, trial) pair
+  GATE N2.3e PASS: controls: coprime sisters 0 detected; 30,030 detects all; 726 detects 2, 3, 11 (patterns for 242 and 121 refused); lock-mod-A mutant 300,300 false alarms
+  GATE N2.3f PASS: schedule level: full; without 242 -> 750,750 and lane 11 0/300,300; 121 instead of 242 and 121 added -> full
+  GATE N2.3g PASS: window [0,330,330): counts equal 11 x those of [0,30,030)
+  [N2.3 elapsed 5121 ms]
+
+====================================================================================================
+N2.4 (CRAM run): the same sisters through the contract module (State.ingest, admit, transduce, K_overlap, boundary_X)
+====================================================================================================
+  GATE N2.4a PASS: four preflights completed without exception (C_main, C_121first, C_242first, C_pp); each printed its setup and the four controls above
+  N2.4b Config(260, 365, 584, 819) -> REFUSED: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+  N2.4b Config(121,) -> REFUSED: gate 3 coverage: sisters guard [11], missing [2, 3, 5, 7, 13]
+  N2.4b Config(242,) -> REFUSED: gate 3 coverage: sisters guard [2, 11], missing [3, 5, 7, 13]
+  N2.4b Config(260, 365, 584, 819, 121) -> ACCEPTED guarded [2, 3, 5, 7, 11, 13], lanes 2 and 11 hooked
+  N2.4b Config(260, 365, 584, 819, 242) -> ACCEPTED guarded [2, 3, 5, 7, 11, 13], lanes 2 and 11 hooked
+  N2.4b Config(260, 365, 584, 819, 11) -> ACCEPTED guarded [2, 3, 5, 7, 11, 13], lanes 2 and 11 hooked
+  N2.4b C_pp without 4 -> REFUSED: gate 3 coverage: sisters guard [3, 5, 7, 11, 13], missing [2]
+  N2.4b C_pp without 9 -> REFUSED: gate 3 coverage: sisters guard [2, 5, 7, 11, 13], missing [3]
+  N2.4b C_pp without 25 -> REFUSED: gate 3 coverage: sisters guard [2, 3, 7, 11, 13], missing [5]
+  N2.4b C_pp without 49 -> REFUSED: gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [7]
+  N2.4b C_pp without 121 -> REFUSED: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]
+  N2.4b C_pp without 169 -> REFUSED: gate 3 coverage: sisters guard [2, 3, 5, 7, 11], missing [13]
+  GATE N2.4b PASS: coverage-gate probes: (260,365,584,819) missing [11]; (121,) and (242,) refused; 121, 242, 11 completions accepted; C_pp drop-one refused naming that prime
+  N2.4c under C_main every X in [0,30030) is admitted: 30,030/30,030; S6 readings (g and six lanes) equal X mod M, X mod p and those of the state without 121: 30,030/30,030; sister readings equal X mod 121, X mod 242: 30,030/30,030
+  GATE N2.4c PASS: 30,030/30,030 admitted; attaching 121 changes no S6 reading (30,030/30,030)
+  N2.4d fault sweeps through admit(): 1,051,050 single-lane faults per subset, faulty primary consistent (g and six lanes of r'), true sisters, adjacent and low readings
+   subset {242}                  T05 sister lock 330,330/1,051,050, T05 pairwise 0, T03f 720,720/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 0/60,060, T03f 60,060/60,060, admitted 0, other 0
+       lane 5: T05-lock 0/120,120, T03f 120,120/120,120, admitted 0, other 0
+       lane 7: T05-lock 0/180,180, T03f 180,180/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 0/360,360, T03f 360,360/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {242: 30030}, 11: {242: 300300}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {3: {242: 60060}, 5: {242: 120120}, 7: {242: 180180}, 13: {242: 360360}}
+   subset {121}                  T05 sister lock 300,300/1,051,050, T05 pairwise 0, T03f 750,750/1,051,050, ADMITTED 0
+       lane 2: T05-lock 0/30,030, T03f 30,030/30,030, admitted 0, other 0
+       lane 3: T05-lock 0/60,060, T03f 60,060/60,060, admitted 0, other 0
+       lane 5: T05-lock 0/120,120, T03f 120,120/120,120, admitted 0, other 0
+       lane 7: T05-lock 0/180,180, T03f 180,180/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 0/360,360, T03f 360,360/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {11: {121: 300300}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {2: {121: 30030}, 3: {121: 60060}, 5: {121: 120120}, 7: {121: 180180}, 13: {121: 360360}}
+   subset all six                T05 sister lock 1,051,050/1,051,050, T05 pairwise 0, T03f 0/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {260: 30030}, 3: {819: 60060}, 5: {260: 120120}, 7: {819: 180180}, 11: {242: 300300}, 13: {260: 360360}}
+   subset six without 121        T05 sister lock 1,051,050/1,051,050, T05 pairwise 0, T03f 0/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {260: 30030}, 3: {819: 60060}, 5: {260: 120120}, 7: {819: 180180}, 11: {242: 300300}, 13: {260: 360360}}
+   subset six without 242        T05 sister lock 1,051,050/1,051,050, T05 pairwise 0, T03f 0/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {260: 30030}, 3: {819: 60060}, 5: {260: 120120}, 7: {819: 180180}, 11: {121: 300300}, 13: {260: 360360}}
+   subset six without both       T05 sister lock 750,750/1,051,050, T05 pairwise 0, T03f 300,300/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 0/300,300, T03f 300,300/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {260: 30030}, 3: {819: 60060}, 5: {260: 120120}, 7: {819: 180180}, 13: {260: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {11: {260: 180180, 365: 120120}}
+  N2.4d predicted T05 counts (offline N2.3): {242}: lanes 2 and 11 only (330,330); {121}: lane 11 only (300,300); six / without 121 / without 242: all 1,051,050; without both: lanes 2,3,5,7,13 (750,750), lane 11 0/300,300
+  N2.4d total ADMITTED over all six subsets: 0
+  GATE N2.4d PASS: T05 lock counts equal the offline counts for every subset; T05 pairwise, lane-shell, O8 = 0; ADMITTED = 0 (the lock misses are refused by T03f)
+  N2.4e sister-reading mutants at X = 97*i, i = 0..309 under C_main: 111,910 mutants (310 x 361); gate distribution {'LOCK': 105710, 'PAIR': 6200}; ADMITTED 0
+  N2.4e foreign-source splices of 121 / 242 refused at O8: 620/620; event-tag (Lane 1) mutants refused at O8: 620/620
+  GATE N2.4e PASS: 111,910 sister mutants: ADMITTED 0, T05 sister lock 105,710, T05 pairwise 6,200; splices and event-tag mutants 620/620 refused at O8
+  N2.4f C_121only window [0,330,330)    admitted 330,330; transduce(121), transduce(242) wrong in 0 of 660,660; K_overlap(121,) != K mod 11 in 0; omitted-K mutant wrong for target 121 in 300,300/330,330 and for 242 in 300,300/330,330; ingest refusals 0
+  N2.4f C_121only window [-330,330,0)   admitted 330,330; transduce(121), transduce(242) wrong in 0 of 660,660; K_overlap(121,) != K mod 11 in 0; omitted-K mutant wrong for target 121 in 300,300/330,330 and for 242 in 300,300/330,330; ingest refusals 0
+  N2.4f C_242only window [0,330,330)    admitted 330,330; transduce(121), transduce(242) wrong in 0 of 660,660; K_overlap(242,) != K mod 11 in 0; omitted-K mutant wrong for target 121 in 300,300/330,330 and for 242 in 300,300/330,330; ingest refusals 0
+  N2.4f C_242only window [-330,330,0)   admitted 330,330; transduce(121), transduce(242) wrong in 0 of 660,660; K_overlap(242,) != K mod 11 in 0; omitted-K mutant wrong for target 121 in 300,300/330,330 and for 242 in 300,300/330,330; ingest refusals 0
+  N2.4f C_main    window [0,330,330)    admitted 330,330; transduce(121), transduce(242) wrong in 0 of 660,660; K_overlap(121, 242) != K mod 11 in 0; omitted-K mutant wrong for target 121 in 300,300/330,330 and for 242 in 300,300/330,330; ingest refusals 0
+  N2.4f C_main    window [-330,330,0)   admitted 330,330; transduce(121), transduce(242) wrong in 0 of 660,660; K_overlap(121, 242) != K mod 11 in 0; omitted-K mutant wrong for target 121 in 300,300/330,330 and for 242 in 300,300/330,330; ingest refusals 0
+  N2.4f under (260,365,584,819,11): readable(121) = False, readable(242) = False, sister_for(242) = 121; transduce(242) -> gate 3 readability: no single sister resolves target 242 (h = 11); declare a sister at 121
+  N2.4f worked call of docs/WINDING_ENGINE.md line 38: X = 30,031, shell 1, sister 121 reads 23, K_overlap (1, 11), transduce(242) = 23 (stated: shell 1, 23, class 1, result 23)
+  GATE N2.4f PASS: signed window [-330,330, 330,330) under C_121only, C_242only, C_main: transduce and K_overlap exact; omitted-K wrong 300,300/330,330 per half; readability refusal; worked call reproduced
+  N2.4g sample: seed 20261230, 2,000 LCG integers (0..192 bits, either sign) + 8 boundary values = 2008 integers, 1708 of them past the first rung (lifted); failures under C_121only 0, C_242only 0, C_main 0
+  GATE N2.4g PASS: 2,008 large and lifted integers: admitted, transduce/K_overlap exact, boundary_X = X under all three configs
+  N2.4h prime-power sister schedule C_pp = (4,9,25,49,121,169): fault sweeps
+   subset all six p^2            T05 sister lock 1,051,050/1,051,050, T05 pairwise 0, T03f 0/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+   subset without 4              T05 sister lock 1,021,020/1,051,050, T05 pairwise 0, T03f 30,030/1,051,050, ADMITTED 0
+       lane 2: T05-lock 0/30,030, T03f 30,030/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {2: {9: 30030}}
+   subset without 9              T05 sister lock 990,990/1,051,050, T05 pairwise 0, T03f 60,060/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 0/60,060, T03f 60,060/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {3: {4: 60060}}
+   subset without 25             T05 sister lock 930,930/1,051,050, T05 pairwise 0, T03f 120,120/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 0/120,120, T03f 120,120/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 7: {49: 180180}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {5: {4: 60060, 9: 60060}}
+   subset without 49             T05 sister lock 870,870/1,051,050, T05 pairwise 0, T03f 180,180/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 0/180,180, T03f 180,180/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 11: {121: 300300}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {7: {4: 120120, 9: 60060}}
+   subset without 121            T05 sister lock 750,750/1,051,050, T05 pairwise 0, T03f 300,300/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 0/300,300, T03f 300,300/300,300, admitted 0, other 0
+       lane 13: T05-lock 360,360/360,360, T03f 0/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 13: {169: 360360}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {11: {4: 180180, 9: 120120}}
+   subset without 169            T05 sister lock 690,690/1,051,050, T05 pairwise 0, T03f 360,360/1,051,050, ADMITTED 0
+       lane 2: T05-lock 30,030/30,030, T03f 0/30,030, admitted 0, other 0
+       lane 3: T05-lock 60,060/60,060, T03f 0/60,060, admitted 0, other 0
+       lane 5: T05-lock 120,120/120,120, T03f 0/120,120, admitted 0, other 0
+       lane 7: T05-lock 180,180/180,180, T03f 0/180,180, admitted 0, other 0
+       lane 11: T05-lock 300,300/300,300, T03f 0/300,300, admitted 0, other 0
+       lane 13: T05-lock 0/360,360, T03f 360,360/360,360, admitted 0, other 0
+       recorded: first sister to flag the lock, by lane: {2: {4: 30030}, 3: {9: 60060}, 5: {25: 120120}, 7: {49: 180180}, 11: {121: 300300}}
+       recorded: first defect modulus flagged by T03f (top 3), by lane: {13: {4: 180180, 9: 120120, 25: 60060}}
+  N2.4h T05 lock totals for the drop-one subsets (without 4/9/25/49/121/169): 1,021,020 / 990,990 / 930,930 / 870,870 / 750,750 / 690,690 (predicted 1,021,020 / 990,990 / 930,930 / 870,870 / 750,750 / 690,690)
+  N2.4h transduce(p^2) = X mod p^2 and K_overlap(p^2) = K mod p over X in [0, M*p) for p in S6: 1,231,230 X, wrong 0, K_overlap wrong 0; joint capacity lcm(a_i) = 30,030
+  GATE N2.4h PASS: C_pp: 1,051,050/1,051,050 locked, first flags 4, 9, 25, 49, 121, 169; drop-one T05 totals as predicted; ADMITTED 0; transduce(p^2) exact; capacity 30,030
+  N2.4i joint capacity lcm(a_i): (260,365,584,819,242) = 9636, M x that = 289,369,080; with 121 appended = 9636; 121 in place of 242 = 9636; 11 in place of 242 = 876 (the factor 11 is lost)
+  N2.4i Config.R printed by the module for C_main, C_121first, C_242first: [8689753462764, 8689753462764, 8689753462764]; 9,636 x 30,031 x 30,029 = 8,689,753,462,764
+  GATE N2.4i PASS: depth only: lcm(a_i) = 9,636 and L = 289,369,080 unchanged by 121; 876 with 11; Config.R = 9,636 x 30,031 x 30,029
+  [N2.4 elapsed 113851 ms]
+
+====================================================================================================
+N2.5: the same laws on the other prime powers of the lanes [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  N2.5a Test 2A law on 27 moduli p^k <= 3,200 (k >= 2): [4, 8, 9, 16, 25, 27, 32, 49, 64, 81, 121, 125, 128, 169, 243, 256, 343, 512, 625, 729, 1024, 1331, 2048, 2187, 2197, 2401, 3125]
+      m = 4     = 2^2  fiber/image law holds; non-units = multiples of p (2); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 2 non-units
+      m = 8     = 2^3  fiber/image law holds; non-units = multiples of p (4); mutant 'image size p^(k-1) for every non-unit' fails for 2 of 4 non-units
+      m = 9     = 3^2  fiber/image law holds; non-units = multiples of p (3); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 3 non-units
+      m = 16    = 2^4  fiber/image law holds; non-units = multiples of p (8); mutant 'image size p^(k-1) for every non-unit' fails for 4 of 8 non-units
+      m = 25    = 5^2  fiber/image law holds; non-units = multiples of p (5); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 5 non-units
+      m = 27    = 3^3  fiber/image law holds; non-units = multiples of p (9); mutant 'image size p^(k-1) for every non-unit' fails for 3 of 9 non-units
+      m = 32    = 2^5  fiber/image law holds; non-units = multiples of p (16); mutant 'image size p^(k-1) for every non-unit' fails for 8 of 16 non-units
+      m = 49    = 7^2  fiber/image law holds; non-units = multiples of p (7); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 7 non-units
+      m = 64    = 2^6  fiber/image law holds; non-units = multiples of p (32); mutant 'image size p^(k-1) for every non-unit' fails for 16 of 32 non-units
+      m = 81    = 3^4  fiber/image law holds; non-units = multiples of p (27); mutant 'image size p^(k-1) for every non-unit' fails for 9 of 27 non-units
+      m = 121   = 11^2  fiber/image law holds; non-units = multiples of p (11); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 11 non-units
+      m = 125   = 5^3  fiber/image law holds; non-units = multiples of p (25); mutant 'image size p^(k-1) for every non-unit' fails for 5 of 25 non-units
+      m = 128   = 2^7  fiber/image law holds; non-units = multiples of p (64); mutant 'image size p^(k-1) for every non-unit' fails for 32 of 64 non-units
+      m = 169   = 13^2  fiber/image law holds; non-units = multiples of p (13); mutant 'image size p^(k-1) for every non-unit' fails for 1 of 13 non-units
+      m = 243   = 3^5  fiber/image law holds; non-units = multiples of p (81); mutant 'image size p^(k-1) for every non-unit' fails for 27 of 81 non-units
+      m = 256   = 2^8  fiber/image law holds; non-units = multiples of p (128); mutant 'image size p^(k-1) for every non-unit' fails for 64 of 128 non-units
+      m = 343   = 7^3  fiber/image law holds; non-units = multiples of p (49); mutant 'image size p^(k-1) for every non-unit' fails for 7 of 49 non-units
+      m = 512   = 2^9  fiber/image law holds; non-units = multiples of p (256); mutant 'image size p^(k-1) for every non-unit' fails for 128 of 256 non-units
+      m = 625   = 5^4  fiber/image law holds; non-units = multiples of p (125); mutant 'image size p^(k-1) for every non-unit' fails for 25 of 125 non-units
+      m = 729   = 3^6  fiber/image law holds; non-units = multiples of p (243); mutant 'image size p^(k-1) for every non-unit' fails for 81 of 243 non-units
+      m = 1024  = 2^10 fiber/image law holds; non-units = multiples of p (512); mutant 'image size p^(k-1) for every non-unit' fails for 256 of 512 non-units
+      m = 1331  = 11^3  fiber/image law holds; non-units = multiples of p (121); mutant 'image size p^(k-1) for every non-unit' fails for 11 of 121 non-units
+      m = 2048  = 2^11 fiber/image law holds; non-units = multiples of p (1024); mutant 'image size p^(k-1) for every non-unit' fails for 512 of 1024 non-units
+      m = 2187  = 3^7  fiber/image law holds; non-units = multiples of p (729); mutant 'image size p^(k-1) for every non-unit' fails for 243 of 729 non-units
+      m = 2197  = 13^3  fiber/image law holds; non-units = multiples of p (169); mutant 'image size p^(k-1) for every non-unit' fails for 13 of 169 non-units
+      m = 2401  = 7^4  fiber/image law holds; non-units = multiples of p (343); mutant 'image size p^(k-1) for every non-unit' fails for 49 of 343 non-units
+      m = 3125  = 5^5  fiber/image law holds; non-units = multiples of p (625); mutant 'image size p^(k-1) for every non-unit' fails for 125 of 625 non-units
+  N2.5a mutant 'image of size p^(k-1) for every non-unit' fails on every one of the 27 moduli: True
+  N2.5b Lemma 7.2 on 36 moduli p^k <= 30,030 (k >= 2): kernel of x -> p*x = {j p^(k-1)} of size p, image = pZ/mZ of size p^(k-1), p-to-one: True
+  MUTANT N2.5c closed form W = (p-1)(p^(k-1)-1) for the Fermat MUTANT on 42 moduli p^k <= 30,030 (k >= 1): holds on all True; 36 moduli with W > 0 (the 36 with k >= 2), the 6 primes give 0
+      sister 4     = 2^2: d = 2, a = 2, depth readings per r [2]; detection by lane 2: 30,030/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 9     = 3^2: d = 3, a = 3, depth readings per r [3]; detection by lane 2: 0/30,030, 3: 60,060/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 25    = 5^2: d = 5, a = 5, depth readings per r [5]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 120,120/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 49    = 7^2: d = 7, a = 7, depth readings per r [7]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 180,180/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 169   = 13^2: d = 13, a = 13, depth readings per r [13]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 360,360/360,360 -> holds
+      sister 8     = 2^3: d = 2, a = 4, depth readings per r [4]; detection by lane 2: 30,030/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 27    = 3^3: d = 3, a = 9, depth readings per r [9]; detection by lane 2: 0/30,030, 3: 60,060/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 125   = 5^3: d = 5, a = 25, depth readings per r [25]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 120,120/120,120, 7: 0/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 343   = 7^3: d = 7, a = 49, depth readings per r [49]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 180,180/180,180, 11: 0/300,300, 13: 0/360,360 -> holds
+      sister 1331  = 11^3: d = 11, a = 121, depth readings per r [121]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 300,300/300,300, 13: 0/360,360 -> holds
+      sister 2197  = 13^3: d = 13, a = 169, depth readings per r [169]; detection by lane 2: 0/30,030, 3: 0/60,060, 5: 0/120,120, 7: 0/180,180, 11: 0/300,300, 13: 360,360/360,360 -> holds
+  N2.5e capacity of sister 121 on P = 30,030 / 9,699,690 / 881,790: [11, 11, 121] (predicted [11, 11, 121])
+  N2.5e capacity of sister 1331 on P = 30,030 / 9,699,690 / 881,790: [121, 121, 1331] (predicted [121, 121, 1331])
+  N2.5e: 9,699,690 = 2*3*5*7*11*13*17*19 contains 11 once, so the 121-sister has capacity 11 there, not 121 (U04-prime-family:0076 friction); the 11-free payload 881,790 gives 121
+  GATE N2.5a PASS: Test 2A law on 27 prime powers <= 3,200; mutant (image p^(k-1) for every non-unit) fails on every modulus
+  GATE N2.5b PASS: Lemma 7.2 on 36 prime powers <= 30,030
+  GATE N2.5c PASS: closed form W on 42 moduli (MUTANT)
+  GATE N2.5d PASS: dependent sisters 4, 9, 25, 49, 169, 8, 27, 125, 343, 1331, 2197: d = p, a = p^(k-1), 100% on lane p, 0% on the other five, depth a
+  GATE N2.5e PASS: capacity of 121 and 1331 on P = 30,030, 9,699,690, 881,790
+  [N2.5 elapsed 3845 ms]
+
+====================================================================================================
+N2.6: cross-check against statements already in the register and the repository [offline exact-integer batch, not a CRAM run]
+====================================================================================================
+  MUTANT N2.6a lane 11     (units, mismatches, output collisions): census file (10, 0, 0), stated here (10, 0, 0), recomputed (10, 0, 0)
+  MUTANT N2.6a lane 13     (units, mismatches, output collisions): census file (12, 0, 0), stated here (12, 0, 0), recomputed (12, 0, 0)
+  MUTANT N2.6a lane 4      (units, mismatches, output collisions): census file (2, 1, 1), stated here (2, 1, 1), recomputed (2, 1, 1)
+  MUTANT N2.6a lane 8      (units, mismatches, output collisions): census file (4, 3, 3), stated here (4, 3, 3), recomputed (4, 3, 3)
+  MUTANT N2.6a lane 9      (units, mismatches, output collisions): census file (6, 4, 0), stated here (6, 4, 0), recomputed (6, 4, 0)
+  MUTANT N2.6a lane 25     (units, mismatches, output collisions): census file (20, 16, 0), stated here (20, 16, 0), recomputed (20, 16, 0)
+  MUTANT N2.6a lane 36     (units, mismatches, output collisions): census file (12, 11, 9), stated here (12, 11, 9), recomputed (12, 11, 9)
+  MUTANT N2.6a lane 121    (units, mismatches, output collisions): census file (110, 100, 0), stated here (110, 100, 0), recomputed (110, 100, 0)
+  MUTANT N2.6a lane 169    (units, mismatches, output collisions): census file (156, 144, 0), stated here (156, 144, 0), recomputed (156, 144, 0)
+  MUTANT N2.6a lane 484    (units, mismatches, output collisions): census file (220, 219, 165), stated here (220, 219, 165), recomputed (220, 219, 165)
+  MUTANT N2.6a lane 1332   (units, mismatches, output collisions): census file (432, 431, 378), stated here (432, 431, 378), recomputed (432, 431, 378)
+  MUTANT N2.6a lane 30031  (units, mismatches, output collisions): census file (29464, 29460, 0), stated here (29464, 29460, 0), recomputed (29464, 29460, 0)
+  N2.6b nonzero nilpotents of Z/121: 10 [11, 22, 33] ...; none for the primes 2,3,5,7,11,13: True
+  N2.6c lane 121 under x -> 11x: 121 inputs, 11 outputs, 110 collisions; x -> 2x injective with inverse 61x: True; sister 121 next to shell 66: 726 compatible pairs, 11 outputs K mod 11, 715 collisions; reduced periods 4 -> 2, 121 -> 11
+  N2.6d five_tools_run_output.txt: Z1 rows parsed 16, Z2 rows parsed 5, C1 rows parsed 8; Z1/Z2 equal the census recomputed for all 21 moduli: True
+  N2.6d C1 block (step s = M mod lane, values of the lane hit, windings per value) for lanes 4, 9, 25, 49, 121, 169, 1331, M+1 equals the depth recomputed (hit = A/gcd(M,A)): True
+  N2.6e sentences located verbatim in CODE_TRACE.md (7 stated): [True, True, True, True, True, True, True] -> 7 of 7
+  MUTANT N2.6e tray 484    (units, right on): file (220, 1), recomputed (220, 1); (units, images, largest fiber, right on): file (220, 55, 4, 1), recomputed (220, 55, 4, 1)
+  MUTANT N2.6e tray 65536  (units, right on): file (32768, 1), recomputed (32768, 1); (units, images, largest fiber, right on): file (32768, 8192, 4, 1), recomputed (32768, 8192, 4, 1)
+  MUTANT N2.6e tray 36     (units, right on): file (12, 1), recomputed (12, 1); (units, images, largest fiber, right on): file (12, 3, 4, 1), recomputed (12, 3, 4, 1)
+  MUTANT N2.6e tray 30030  (units, right on): file (5760, 1), recomputed (5760, 1); (units, images, largest fiber, right on): file (5760, 45, 128, 1), recomputed (5760, 45, 128, 1)
+  MUTANT N2.6e tray 121    (units, right on): file (110, 10), recomputed (110, 10); (units, images, largest fiber, right on): file (110, 110, 1, 10), recomputed (110, 110, 1, 10)
+  MUTANT N2.6e tray 30031  (units, right on): file (29464, 4), recomputed (29464, 4); (units, images, largest fiber, right on): file (29464, 29464, 1, 4), recomputed (29464, 29464, 1, 4)
+  MUTANT N2.6e tray 60061  (units, right on): file (56512, 16), recomputed (56512, 16); (units, images, largest fiber, right on): file None, recomputed (56512, 56512, 1, 16)  [images and fiber of 60061 are not stated in the files: recorded]
+  MUTANT N2.6e recorded, not gated: tray 37 file row (36, 36), recomputed (36, 36)
+  MUTANT N2.6e recorded, not gated: tray 1333 file row (1260, 36), recomputed (1260, 36)
+  MUTANT N2.6e run_output.txt block S1: 11 lanes parsed ([4, 8, 9, 11, 13, 25, 27, 49, 121, 169, 1331]), each 'right on p-1 of p^(k-1)(p-1)' equal to the recomputation: True
+  N2.6f ledger row U04-prime-family:0122: ord_11(2), ord_11(4), ord_121(4), ord_121(81) = (10, 5, 55, 5) (stated 10, 5, 55, 5)
+  N2.6 altered-number control: 61/61 comparisons repeated with the stated number raised by 1 are all flagged unequal
+  GATE N2.6a PASS: 12 census Fermat rows (units, mismatches, collisions) equal the file, the register text and the recomputation (MUTANT)
+  GATE N2.6b PASS: Z/121 has 10 nonzero nilpotents 11..110; none on the primes
+  GATE N2.6c PASS: H1 110 collisions; H2 injective with inverse 61x; H4 726 pairs, 11 outputs, 715 collisions; reduced periods 2 and 11
+  GATE N2.6d PASS: repo blocks Z1 (16 rows), Z2 (5 rows), C1 (8 rows) equal the census and the depth recomputed here
+  GATE N2.6e PASS: CODE_TRACE and item1_checks numbers on trays 484, 65536, 36, 30030, 121, 30031, 60061 and run_output S1 equal the recomputation (MUTANT)
+  GATE N2.6f PASS: ord_11(2) = 10, ord_11(4) = 5, ord_121(4) = 55, ord_121(81) = 5
+  GATE N2.6g PASS: altered-number controls all flagged
+  [N2.6 elapsed 240 ms]
+
+====================================================================================================
+NODE TABLE (PASS = every gate of the node observed exactly; for N2.1 and N2.2 the predicted failure of the prime-power compute lane)
+====================================================================================================
+  N2.1 PASS 6/6 gates  (offline exact-integer batch, 10 ms)
+  N2.2 PASS 8/8 gates  (offline exact-integer batch, 2 ms)
+  N2.3 PASS 7/7 gates  (offline exact-integer batch, 5121 ms)
+  N2.4 PASS 9/9 gates  (CRAM run, 113851 ms)
+  N2.5 PASS 5/5 gates  (offline exact-integer batch, 3845 ms)
+  N2.6 PASS 7/7 gates  (offline exact-integer batch, 240 ms)
+  preflights passed: {'C_main = (260,365,584,819,242,121)': True, 'C_121first = (121,260,365,584,819,242)': True, 'C_242first = (242,260,365,584,819,121)': True, 'C_pp = (4,9,25,49,121,169), every lane guarded by one prime-power sister': True}
+  total run time 123700 ms
+  OVERALL: every gate passed
