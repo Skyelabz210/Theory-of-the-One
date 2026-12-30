@@ -42,13 +42,14 @@ mutant controls; L2b.2 is a first look.
   read from out.txt by pattern) and |E| = 152 with 88 private (the numbers on L2's O5 lines).
 
 ## 4. Predictions (each can fail)
-- P1 L2b.1: printed 504; OWN_EQUAL 431; OTHER_EQUAL 73 (names with exactly 1 owner: 32; 2 owners: 26; 3 owners: 15); OWN_DIFF = OTHER_DIFF = NOWHERE = 0. The names with 2 or 3 owners are owned by byte-identical copies of one L1 module in the evidence tree.
+- P1 L2b.1: printed 504; OWN_EQUAL 431; OTHER_EQUAL 73 (printed outputs by number of owners: 1 owner 32, 2 owners 26, 3 owners 15); OWN_DIFF = OTHER_DIFF = NOWHERE = 0.
 - P2 L2b.2: |E| = 152 (88 private, 40 auto-generated, 24 other); all 152 within the three allowed axioms (PASS).
 - P3 L2b.3: all four mutants are caught.
 - P4 L2b.4: all four numbers reproduce.
 
 ## 5. Recorded, not predicted
-The axiom-set histogram of E; the number of E constants with an empty set; which L1 modules own the 73 names; per printing file the counts of OWN and OTHER names.
+The axiom-set histogram of E; the number of E constants with an empty set; which L1 modules and which units own the 73 names; per printing file the counts of OWN and OTHER names; for every OTHER name with
+two or more owners, whether the source files of all its owners are byte-identical (sha256 of S/lean_build/universal/<M>.lean for an L1 owner, of the repo file for a unit owner; the file of a unit is the key of data.json "units").
 
 ## 6. DAG nodes touched (created or closed in result.json)
 - L2-d8 (L2 result.json): closes iff L2b.1 PASS. L2-d6: L2b.2 supplies the axiom sets; the owner still decides whether to extend the check_proofs.py gate.

@@ -1,0 +1,91 @@
+
+====================================================================================================
+L2b: offline exact-integer batch (NOT a CRAM run); reads test L2's artifacts only, starts no Lean process
+====================================================================================================
+pinned L2 out.txt sha256 72c6225ee23c2a788fbf07b8ae4efa5261dfd0cf8c9eaa591f4b5eb637eddc8d -> equal
+pinned L2 data.json sha256 8a48263dc248361f3e3b8f387381cd6576ddb8b61e4788752bd8535fe12b41ff -> equal
+units 65 (compile logs), L1 modules 42 (audit logs)
+audit rows read: 5352 (non-auxiliary 2627) in 107 audits; printed outputs read: 504
+L1 receipt: 581 rows in 42 modules
+
+====================================================================================================
+L2b.1 printed `#print axioms` outputs against the audit of the file itself and, failing that, of the owning modules
+====================================================================================================
+printed outputs 504: OWN_EQUAL 431, OWN_DIFF 0, OTHER_EQUAL 73, OTHER_DIFF 0, NOWHERE 0
+OTHER outputs by number of owners: {1: 32, 2: 26, 3: 15}
+printing files with at least one OTHER output (OWN/OTHER/NOWHERE counts):
+   e/cram-research-cycle/a03-f01/FiberAudit.lean : OWN 5, OTHER 4, NOWHERE 0
+   e/cram-research-cycle/a05/OriginalCoefficientAudit.lean : OWN 5, OTHER 6, NOWHERE 0
+   e/cram-research-cycle/c01-c02-p01/CrankRankAudit.lean : OWN 5, OTHER 6, NOWHERE 0
+   e/cram-research-cycle/c05-literal-crank/Audit.lean : OWN 0, OTHER 15, NOWHERE 0
+   e/cram-research-cycle/m01-m03/OriginalCoefficientAudit.lean : OWN 5, OTHER 6, NOWHERE 0
+   e/cram-research-cycle/m01-m03/SquaredFactorAudit.lean : OWN 7, OTHER 2, NOWHERE 0
+   e/cram-research-cycle/m02-m04/OriginalCoefficientAudit.lean : OWN 5, OTHER 6, NOWHERE 0
+   e/cram-research-cycle/p04-rank-specializations/Audit.lean : OWN 0, OTHER 18, NOWHERE 0
+   e/cram-research-cycle/remaining-loops/LoopAudit.lean : OWN 3, OTHER 10, NOWHERE 0
+owner entries of OTHER outputs by kind: {'U': 74, 'L1': 55}
+owner entries per owning module or unit: {'L1:CoupledAnchors': 3, 'L1:CrankCharacter11': 2, 'L1:CrankParityProduct': 4, 'L1:CrankParitySectors': 9, 'L1:CrankParitySummation': 2, 'L1:ExactObservation': 3, 'L1:IntegerSpecialization': 3, 'L1:MockTheta': 2, 'L1:MockThetaChi': 3, 'L1:MockThetaFifthOne': 6, 'L1:MockThetaPsi': 3, 'L1:MockThetaSeventh': 6, 'L1:PartitionCrank11': 4, 'L1:ProfiniteObservations': 1, 'L1:QuantumRadial': 2, 'L1:WindingEngine': 2, 'U:e/cram-research-cycle/c05-literal-crank/CrankParityProduct.lean': 4, 'U:e/cram-research-cycle/c05-literal-crank/CrankParitySectors.lean': 9, 'U:e/cram-research-cycle/c05-literal-crank/CrankParitySummation.lean': 2, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/CoupledAnchors.lean': 3, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/CrankCharacter11.lean': 2, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/ExactObservation.lean': 3, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/IntegerSpecialization.lean': 3, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/MockTheta.lean': 2, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/MockThetaSeventh.lean': 6, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/PartitionCrank11.lean': 4, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/ProfiniteObservations.lean': 1, 'U:e/cram-research-cycle/c05-literal-crank/prerequisites/QuantumRadial.lean': 2, 'U:e/cram-research-cycle/n02-live-crank/prerequisites/CrankParityProduct.lean': 4, 'U:e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySectors.lean': 9, 'U:e/cram-research-cycle/n02-live-crank/prerequisites/CrankParitySummation.lean': 2, 'U:e/cram-research-cycle/p04-rank-specializations/RankHooks.lean': 4, 'U:e/cram-research-cycle/p04-rank-specializations/RankProfiles.lean': 3, 'U:e/cram-research-cycle/p04-rank-specializations/RankSpecializations.lean': 11}
+distinct names with two or more owners: 37; owner source files not byte-identical for 15 of them
+   NON-IDENTICAL OWNERS KElimination.CrankParityProduct.corrected_eq_crankEuler: ['U:u020_CrankParityProduct', 'U:u036_CrankParityProduct', 'L1:CrankParityProduct']
+   NON-IDENTICAL OWNERS KElimination.CrankParityProduct.corrected_eta_quotient: ['U:u020_CrankParityProduct', 'U:u036_CrankParityProduct', 'L1:CrankParityProduct']
+   NON-IDENTICAL OWNERS KElimination.CrankParityProduct.corrected_euler: ['U:u020_CrankParityProduct', 'U:u036_CrankParityProduct', 'L1:CrankParityProduct']
+   NON-IDENTICAL OWNERS KElimination.CrankParityProduct.ordinary_parity_product: ['U:u020_CrankParityProduct', 'U:u036_CrankParityProduct', 'L1:CrankParityProduct']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.clean_step: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.corrected_one: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.ordinary_at_cap: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.ordinary_eq_sectors: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.sector_base: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.sector_divide: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.sector_step: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.zero_base: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySectors.zero_step: ['U:u018_CrankParitySectors', 'U:u034_CrankParitySectors', 'L1:CrankParitySectors']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySummation.finite_product: ['U:u019_CrankParitySummation', 'U:u035_CrankParitySummation', 'L1:CrankParitySummation']
+   NON-IDENTICAL OWNERS KElimination.CrankParitySummation.finite_remainder: ['U:u019_CrankParitySummation', 'U:u035_CrankParitySummation', 'L1:CrankParitySummation']
+L2b.1 -> PASS  (printed 504: own equal 431, other-owner equal 73 (1 owner 32, 2 owners 26, 3 owners 15), own diff 0, other diff 0, nowhere 0)
+
+====================================================================================================
+L2b.2 axiom sets of the user-level theorem constants of the 42 L1 modules that are not among the 581 receipt rows (set E)
+====================================================================================================
+|E| = 152: {'other': 24, 'auto-generated': 40, 'private': 88}
+axiom-set histogram of E:
+     55  []
+     48  [Classical.choice, Quot.sound, propext]
+     35  [Quot.sound, propext]
+     14  [propext]
+E per module: {'CostedReadout': 12, 'CrankParityProduct': 35, 'CrankParitySectors': 13, 'CrankParitySummation': 2, 'CrankShadowRecurrence': 30, 'CrankWeightedEuler': 2, 'FifthOrderSeries': 7, 'HM02Coefficients': 8, 'LaneLock': 2, 'MockTheta': 1, 'MockThetaChi': 1, 'MockThetaSeventh': 4, 'ProfiniteObservations': 9, 'ResidueAlgorithms': 8, 'ResiduePrimitives': 9, 'RingReadout': 5, 'UniversalLift': 4}
+constants of E with an axiom outside {propext, Classical.choice, Quot.sound}: 0
+constants of E with an empty axiom set: 55
+L2b.2 -> PASS  (|E| 152 (private 88, auto-generated 40, other 24); outside the three 0)
+
+====================================================================================================
+L2b.3 mutant controls (in-memory copies; the gates must fail on them)
+====================================================================================================
+K1 printed set of CRAMMockThetaBridge.nat_dvd_mul_iff_period_dvd in BridgeArithmetic.lean loses its first element: OWN_DIFF 1, OTHER_DIFF 0 -> caught
+K2 first printed name gets the suffix _x: NOWHERE 1 -> caught
+K3 every audit row of KElimination.ExactObservation.recoverable_iff deleted: NOWHERE 2 -> caught
+K4 first constant of E (KElimination.UniversalLift.AddMap.map_add) gets sorryAx: outside-the-three 1 -> caught
+unmutated data: L2b.1 PASS, L2b.2 PASS
+L2b.3 -> PASS  (mutants caught 4 of 4; unmutated gates PASS / PASS)
+
+====================================================================================================
+L2b.4 reconciliation with the numbers printed by L2 (read from L2's out.txt)
+====================================================================================================
+L2 out.txt: printed 504, missing in own audit 73, differing 0; extra theorem constants 152 of which private 88
+L2b: printed 504, own-audit hits 431 (= 504 - 73 expected), differing 0, |E| 152, private 88
+L2b.4 -> PASS  (printed 504 = 504; own hits 431 = 504 - 73; differing 0 = 0; |E| 152 = 152; private 88 = 88)
+
+====================================================================================================
+Predictions of the preregistration, checked
+====================================================================================================
+  P1 504 printed; 431 own equal; 73 other equal (1 owner 32, 2 owners 26, 3 owners 15); no diff, no nowhere -> holds
+  P2 |E| 152 (88 private, 40 auto-generated, 24 other), all within the three -> holds
+  P3 all four mutants caught -> holds
+  P4 all four reconciliation numbers reproduce -> holds
+
+====================================================================================================
+VERDICTS
+====================================================================================================
+VERDICT L2b.1 PASS :: printed 504: own equal 431, other-owner equal 73 (1 owner 32, 2 owners 26, 3 owners 15), own diff 0, other diff 0, nowhere 0
+VERDICT L2b.2 PASS :: |E| 152 (private 88, auto-generated 40, other 24); outside the three 0
+VERDICT L2b.3 PASS :: mutants caught 4 of 4; unmutated gates PASS / PASS
+VERDICT L2b.4 PASS :: printed 504 = 504; own hits 431 = 504 - 73; differing 0 = 0; |E| 152 = 152; private 88 = 88

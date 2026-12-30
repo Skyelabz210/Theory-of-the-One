@@ -70,6 +70,11 @@ def main():
         print("-- inputs that are not pushed (the owner's uploads and the census archive):")
         sys.stdout.flush()
         subprocess.run([sys.executable, "-I", ri, "--check", "--scratch", new])
+    mr = os.path.join(new, "work", "make_refs.py")
+    if os.path.exists(mr):
+        print("-- reference copies of the two plugin skills (work/refs/SKILL_*.md):")
+        sys.stdout.flush()
+        subprocess.run([sys.executable, "-I", mr, "--scratch", new])
     print("done. Next: RESUME.md section 2 step 3 (inputs that are not pushed), then section 3 (resume the stages).")
 
 

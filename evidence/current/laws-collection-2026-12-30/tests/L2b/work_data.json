@@ -1,0 +1,56 @@
+{
+ "verdicts": {
+  "L2b.1": [
+   "PASS",
+   "printed 504: own equal 431, other-owner equal 73 (1 owner 32, 2 owners 26, 3 owners 15), own diff 0, other diff 0, nowhere 0"
+  ],
+  "L2b.2": [
+   "PASS",
+   "|E| 152 (private 88, auto-generated 40, other 24); outside the three 0"
+  ],
+  "L2b.3": [
+   "PASS",
+   "mutants caught 4 of 4; unmutated gates PASS / PASS"
+  ],
+  "L2b.4": [
+   "PASS",
+   "printed 504 = 504; own hits 431 = 504 - 73; differing 0 = 0; |E| 152 = 152; private 88 = 88"
+  ]
+ },
+ "counts": {
+  "OWN_EQUAL": 431,
+  "OTHER_EQUAL": 73
+ },
+ "by_owners": {
+  "2": 26,
+  "1": 32,
+  "3": 15
+ },
+ "E": 152,
+ "E_cat": {
+  "other": 24,
+  "auto-generated": 40,
+  "private": 88
+ },
+ "E_hist": {
+  "NONE": 55,
+  "propext": 14,
+  "Quot.sound,propext": 35,
+  "Classical.choice,Quot.sound,propext": 48
+ },
+ "E_outside": [],
+ "nonidentical_owner_names": 15,
+ "multi_owner_names": 37,
+ "controls": {
+  "K1 drop one axiom from one printed set": true,
+  "K2 rename one printed name": true,
+  "K3 delete the owning audit rows of one cross-module name": true,
+  "K4 add sorryAx to one constant of E": true
+ },
+ "predictions": {
+  "P1 504 printed; 431 own equal; 73 other equal (1 owner 32, 2 owners 26, 3 owners 15); no diff, no nowhere": true,
+  "P2 |E| 152 (88 private, 40 auto-generated, 24 other), all within the three": true,
+  "P3 all four mutants caught": true,
+  "P4 all four reconciliation numbers reproduce": true
+ }
+}

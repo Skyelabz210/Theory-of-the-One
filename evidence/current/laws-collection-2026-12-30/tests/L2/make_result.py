@@ -78,7 +78,7 @@ crit(4, "Every one of the 92 scope-A files has exactly one valid status; both TS
      "FAIL", "92 scope-A rows; S/tests/L2/lean_sweep_table.tsv (%d rows incl. adapters) and lean_axioms.tsv (%d declaration rows); %d `#print axioms` outputs in the 65 compile logs" % (n_rows, n_axrows, n_print),
      "92 valid status rows (invalid 0), both tables written; `#print axioms` outputs %d: found in the same file's audit with equal axiom set %d, differing axiom set 0, not in that file's own audit %d -> registered gate (0 missing) FAILS; compiled scope-A totals: extracted declarations 1030, #print axioms outputs 501, olean user-level theorems 779; files where extracted theorem names and olean theorem names differ 15 (olean-only generated constants such as sizeOf_spec, inj, injEq, congr_simp, ctorIdx; none extracted-only)"
      % (n_print, n_print - n_miss, n_miss),
-     "The %d names are declared in imported modules and printed by audit-style files (p04-rank-specializations/Audit.lean 18, c05-literal-crank/Audit.lean 15, remaining-loops/LoopAudit.lean 10, a05/OriginalCoefficientAudit 6, c01-c02-p01/CrankRankAudit 6, m01-m03/OriginalCoefficientAudit 6, m02-m04/OriginalCoefficientAudit 6, a03-f01/FiberAudit 4, m01-m03/SquaredFactorAudit 2); my audit walks only the unit's own module, and the registered gate said 'that file'. This is a flaw in the registered gate, not in the data; the corrected claim (printed name vs the audit of its owning module) is tested in L2b with its own preregistration."
+     "The %d names are declared in imported modules and printed by audit-style files (p04-rank-specializations/Audit.lean 18, c05-literal-crank/Audit.lean 15, remaining-loops/LoopAudit.lean 10, a05/OriginalCoefficientAudit 6, c01-c02-p01/CrankRankAudit 6, m01-m03/OriginalCoefficientAudit 6, m02-m04/OriginalCoefficientAudit 6, a03-f01/FiberAudit 4, m01-m03/SquaredFactorAudit 2); my audit walks only the unit's own module, and the registered gate said 'that file'. This is a flaw in the registered gate, not in the data; the corrected claim (printed name vs the audit of its owning module) is tested in L2b with its own preregistration. Outcome of L2b.1 (S/tests/L2b, PASS): 504 printed = 431 own + 73 cross-module (1 owner 32, 2 owners 26, 3 owners 15), 0 differing axiom sets, 0 not found anywhere; 4 of 4 mutants caught. The registered status of L2.4 stays FAIL."
      % n_miss)
 
 crit(5, "The six totals (files in scope, compiled pass, compiled fail, blocked by external import, blocked by unresolved module, not attempted) add up and equal the sweep-table row counts.",
@@ -106,7 +106,7 @@ crit(8, "Instrument validation: O1..O8 and controls C1..C8 behave as registered.
      "FAIL", "O1-O8 on the repo, the L1 build/receipt and the compile logs; C1-C8 on mutants under S/tests/L2/work/mutants/",
      "O1 PASS (HEAD equals the commit; 251 files; 0 blob mismatches); O2 PASS (52 formal/universal files equal the L1 build copy; 42 sha prefixes equal modules.txt; 43 oleans exist); O3 PASS (stripper A equals B on 251 + 105 texts, 0 differences; C differs from A on 1 file); O4 PASS (0 of 251 import lists differ from lean --deps); O5 PASS (audit tool reproduces %d of %d L1 receipt rows, missing 0, differing 0); O6 FAIL (%d printed names compared, differing axiom set 0, %d not in the same file's audit: gate flaw, see L2.4); O7 PASS (closure conflicts 0); O8 PASS (18 byte-identical files compile with 0 warnings and reproduce the L1 receipt axiom sets); controls C1-C8 all behave as stated (C1 rc=1 errors=1; C2 sorry warning 1, static 1, audit [sorryAx]; C3 native_decide 1, audit has Lean.ofReduceBool; C4 comments-only sorry: 0, 0; C5 unresolved + unknown module prefix; C6 real copy rc=0, with false theorem rc=1; C7 axiom decl 1, audit flags l2_bad; C8 Lean warns 1, repo stripper A counts 0, string-aware C counts 1)"
      % (o5["equal"], o5["total"], n_print, n_miss),
-     "Failing item: %s only, for the registered-gate reason given in L2.4 (every compared name had an equal axiom set). Prediction P8 part 1 (581 rows) held; part 2 held for the 431 comparable names and was not testable per file for the other 73 (L2b)." % ",".join(bad_inst))
+     "Failing item: %s only, for the registered-gate reason given in L2.4 (every compared name had an equal axiom set). Prediction P8 part 1 (581 rows) held; part 2 held for the 431 comparable names and, for the other 73, holds against the owning module's audit (L2b.1 PASS: 73 of 73 equal). Registered status stays FAIL." % ",".join(bad_inst))
 
 nB_m = sb["roots"].get("Mathlib", 0)
 crit(9, "All 117 files of adapters/** are BLOCKED(external import Mathlib...) (the brief's assumption).",
@@ -161,9 +161,9 @@ dag = [
      "inputs": "S/virtual/**/*.lean; Mathlib for most", "gate": "pass: compile exit 0 and the sorry/axiom set equals the static rescan; fail: first error",
      "status": "BLOCKED", "next": "blocked on Mathlib (L2-d1); the static counts stand meanwhile"},
     {"id": "L2-d6", "claim": "check_proofs.py queries axioms only for lines starting with `theorem`; the audit here finds %d further user-level theorem constants in the 42 L1 modules that the 581-row receipt does not list (%d private, 40 auto-generated sizeOf_spec/inj/injEq, 24 structure-field projections or other generated constants)." % (o5["extra_thm"], o5["extra_priv"]),
-     "test": "Read their axiom sets from the L1 audit logs (S/tests/L2/work/logs/l1_*.audit.log); L2b does it", "inputs": "the L1 audit logs of this run",
-     "gate": "pass: all %d within the three allowed axioms; fail: the declaration and its axioms" % o5["extra_thm"], "status": "PENDING",
-     "next": "L2b reports the axiom sets; owner decides whether to extend the check_proofs.py gate to private theorems"},
+     "test": "L2b.2: read their axiom sets from the L1 audit logs (S/tests/L2/work/logs/l1_*.audit.log)", "inputs": "the L1 audit logs of this run",
+     "gate": "pass: all %d within the three allowed axioms; fail: the declaration and its axioms" % o5["extra_thm"], "status": "PASS",
+     "next": "measured (L2b.2 PASS): all 152 within the three allowed axioms (55 with an empty set, 48 [Classical.choice, Quot.sound, propext], 35 [Quot.sound, propext], 14 [propext]); owner decides whether to extend the check_proofs.py gate to private theorems (L2b-d1)"},
     {"id": "L2-d7", "claim": "QuantumRadialSmoke.lean line 76 contains the word admit inside an English string literal, which the repo's word rule (string-unaware) would count if this file were in check_proofs.py MODULES.",
      "test": "Rerun L2.3 after rephrasing the string (admits does not match the word rule) or after making the gate string-aware",
      "inputs": "formal/universal/QuantumRadialSmoke.lean:76; strippers A and C in S/tests/L2/run.py",
@@ -171,7 +171,8 @@ dag = [
      "next": "owner chooses: reword the message string, or extend check_proofs.py without_comments to skip string literals (its control C8 shows the limit)"},
     {"id": "L2-d8", "claim": "The %d printed `#print axioms` names not found in their own file's audit are declarations of imported modules and agree with the audit of their owning module." % n_miss,
      "test": "L2b: match every printed name against the audits of all 65 units and all 42 L1 modules; mutants must be caught", "inputs": "S/tests/L2/work/logs/*.compile.log and *.audit.log",
-     "gate": "pass: all %d found in an owner audit with identical axiom sets; fail: the name and the sets" % n_miss, "status": "PENDING", "next": "run L2b (prereg first)"},
+     "gate": "pass: all %d found in an owner audit with identical axiom sets; fail: the name and the sets" % n_miss, "status": "PASS",
+     "next": "closed by L2b.1 (PASS): 73 of 73 found, 0 differing; if the gate is reused, compare printed names with the owning module's audit, not the printing file's"},
 ]
 
 frictions = [
@@ -198,6 +199,7 @@ recorded = {
     "timing_ms": tm, "run_ms": meta["ms"],
     "predictions": d["predictions"],
     "identical_to_L1": len(d["ident18"]), "variants_of_L1": len(d["variants5"]),
+    "follow_up": {"L2b": "S/tests/L2b/result.json: L2b.1 PASS (504 = 431 own + 73 cross-module, 0 differing, 0 nowhere), L2b.2 PASS (152 of 152 within the three), L2b.3 PASS (4 of 4 mutants), L2b.4 PASS"},
     "artifacts": {"table": "S/tests/L2/lean_sweep_table.tsv", "axioms": "S/tests/L2/lean_axioms.tsv", "data": "S/tests/L2/work/data.json", "logs": "S/tests/L2/work/logs/"},
 }
 
