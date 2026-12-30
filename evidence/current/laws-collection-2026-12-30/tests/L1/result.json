@@ -1,0 +1,65 @@
+{
+ "title": "The repository's own Lean proof checker on formal/universal, Lean 4.27.0-rc1 (pinned)",
+ "run_kind": "offline exact-integer batch",
+ "criteria": [
+  {
+   "id": "L1.1",
+   "claim": "check_proofs.py exits with status 0",
+   "status": "PASS",
+   "window": "formal/universal, fresh temporary build, bundled Std (no Mathlib), Lean 4.27.0-rc1 commit 2fcce7258eeb6e324366bc25f9058293b04b7547",
+   "observed": "exit status 0; elapsed ms 60817",
+   "note": null
+  },
+  {
+   "id": "L1.2",
+   "claim": "No printed line contains sorry, error or an axiom outside {propext, Classical.choice, Quot.sound}",
+   "status": "PASS",
+   "window": "all printed lines of the checker",
+   "observed": "suspicious lines: 0",
+   "note": null
+  },
+  {
+   "id": "L1.3",
+   "claim": "The number of modules reported equals the number of modules in the script's MODULES list (42)",
+   "status": "PASS",
+   "window": "module_theorem_counts of the receipt",
+   "observed": "42 modules, 581 theorem declarations audited",
+   "note": "UniversalKElimination is an import-only umbrella module with no declaration of its own (count 0), listed among the 42."
+  }
+ ],
+ "recorded": {
+  "axiom_profile_of_581": "238 x [propext, Classical.choice, Quot.sound]; 201 x [propext, Quot.sound]; 72 x [propext]; 64 x none; 3 x [Quot.sound]; 2 x [propext, Classical.choice]; 1 x [Classical.choice]",
+  "groups": "closure_and_starlift 52, profinite_mock_theta 207, crank_shadow 30, prior_universal_core 75, reused_observation 9, axiom_free 64",
+  "receipt_sha256": {
+   "verification.json": "86c9667da20c85028706dd003ac4f6b89bd297c7ceccc6b7e292a5871ce86d78",
+   "verification.log": "dfe2c1f6c284b7eec5e3f62bcf9dd56d795b705a6248fca727ebfd63defb8b56"
+  },
+  "outside_l1": "formal/universal has 664 theorem+lemma declarations by mechanical extraction; 83 have no #print axioms query in the audited run (helper lemmas compiled in the same build)"
+ },
+ "connections": [],
+ "dag": [
+  {
+   "id": "L1-D1",
+   "claim": "Lean files that import Mathlib (adapters/MockThetaAnalytic, universal-cascade lean/general, parts of the research cycle) compile and stay within the three allowed axioms",
+   "test": "lake build with Mathlib at the pinned revision, then #print axioms on every theorem",
+   "inputs": "Mathlib source or a reachable cache host; the pinned toolchain",
+   "gate": "pass: exit 0 and every theorem within the allowed axioms; fail: first error line verbatim",
+   "status": "BLOCKED",
+   "next": "owner allows the Mathlib cache host for this environment, or supplies an offline Mathlib mirror; sweep of the non-Mathlib files outside L1 is test L2"
+  },
+  {
+   "id": "L1-D2",
+   "claim": "The 83 helper lemmas of formal/universal without an axiom query are also within the allowed axioms",
+   "test": "append #print axioms for every theorem and lemma of formal/universal in a scratch copy and rebuild",
+   "inputs": "scratch copy of formal/universal; pinned toolchain",
+   "gate": "pass: all 664 declarations within the allowed axioms; fail: the declaration and its axiom list",
+   "status": "PENDING",
+   "next": "run as test L1b with its own preregistration"
+  }
+ ],
+ "frictions": [
+  "The audited count 581 is a subset of the 664 theorem+lemma declarations found by mechanical extraction (83 helper lemmas are not queried by check_proofs.py); L1-D2 turns this into a test."
+ ],
+ "tid": "L1",
+ "prereg_sha256": "6c3186006a50741d9c0f4637ed6b78062e410ef1795376b0b2294bf8ea73f71b"
+}
