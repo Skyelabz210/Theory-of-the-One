@@ -1,0 +1,29 @@
+PREREGISTERED (29 Dec 2026, night). FALLING TOWARD THE SLOWER CLOCK, on the two-flank walk of section 26 (S2). There the two flanks are coupled by a coin (cos, sin) = (4/5, 3/5); the walk is exactly unitary, stays inside the cone, and its rest frequency (its clock, radians per winding at rest) is the coin's angle. HYPOTHESIS UNDER TEST (the 'height clock' of the other session's notes; my construction of the test): let the coin's sine follow the carry's own potential, s(x) = min(7/10, 2/5 + (3/500) h(d)), h(d) = d (N - d)/(2N) the record's potential of the carry on a ring of N = 401 sites, d the distance from the carry. Coins are exact: sine = b/D, cosine = a/D with a^2 + b^2 = D^2, D = 5 x 13 x 17 x 29 x 37 = 1185665, b the largest leg not above D s(x). Amplitudes are Gaussian integers over D^K. Packet: both flank components equal to the binomial row C(256, 128 + offset) centred 40 sites from the carry (at rest: this is the coin's own eigenvector for every angle).
+F1 (exactness). Total probability is exactly 1 at every winding, in every run.
+F2 (control). With the same coin at every site the mean position does not move: exactly 0 at every recorded winding.
+F3 (the fall). With the coin following the potential the mean position moves toward the carry, more at each recorded winding from 20 to 120.
+F4 (both sides). The packet started 40 sites on the other side of the carry moves by exactly the opposite amount: toward the carry from both sides.
+F5 (sign control). With the profile reflected in value about the starting coin (clock faster toward the carry) the packet moves away from the carry.
+F6 (size). For a slowly varying coin the acceleration is s'/s (from cos w = cos(angle) cos k: rest frequency = angle, mass = tan(angle)), toward the smaller sine. At winding 40 the measured displacement is between 0.7 and 1.4 times (1/2)(s'/s) 40^2, with s'/s taken at the start.
+KILL: probability not exactly 1; the control moving; the mirror not exact; the packet moving away from the slower clock.
+sha256 of preregistration: f08fa788db001c4328e2c47e236fe2f95593f154f4bb82c28d43506c20bd8742
+
+D = 1185665: 242 legs (121 right triangles with this hypotenuse); smallest [7852, 12415, 26492], largest [1185369, 1185600, 1185639]
+coin following the potential: 57 different coins on the ring; sine at the carry 470844/1185665, at the start (40 away) 601953/1185665, far side 823368/1185665; sites where the coin changes from its neighbour: 112 of 401
+F1 total probability exactly 1 at every recorded winding: follows True, mirrored True, same coin True, clock faster toward the carry True
+winding | displacement toward the carry, coin follows the potential | mirrored start (its own sign) | same coin everywhere | clock faster toward the carry | share of probability within 15 sites of the carry (follows)
+    0   | 0.000 | 0.000 | 0.000 | 0.000 | 0.0000
+   20   | 0.958 | -0.958 | 0.000 | -0.961 | 0.0004
+   40   | 3.979 | -3.979 | 0.000 | -3.950 | 0.0097
+   60   | 8.706 | -8.706 | 0.000 | -8.556 | 0.0745
+   80   | 15.491 | -15.491 | 0.000 | -15.021 | 0.2611
+  100   | 23.939 | -23.939 | 0.000 | -23.056 | 0.4828
+  120   | 33.584 | -33.584 | 0.000 | -32.489 | 0.6044
+F2 control exactly 0 at every recorded winding: True
+F3 moves toward the carry, more at each recorded winding 20..120: True
+F4 mirrored start gives exactly the opposite displacement at every recorded winding: True
+F5 with the clock faster toward the carry the packet moves away: True
+F6 s at the start 5093/10025, slope s' = (3/500)(N - 2d)/(2N) = 963/401000, acceleration s'/s = 963/203720 = 0.004727 sites per winding^2; (1/2)(s'/s) 40^2 = 3.781 sites; measured at winding 40: 3.979; ratio 1.052; between 0.7 and 1.4: True
+   ratio of the measured displacement to (1/2)(s'/s) K^2 at windings 20..120: 20: 1.013, 40: 1.052, 60: 1.023, 80: 1.024, 100: 1.012, 120: 0.986
+
+claims failed: none   (0 s)

@@ -1,0 +1,48 @@
+PREREGISTERED (29 Dec 2026, evening). FIRST THERMODYNAMIC RUNG for his statement of 18:51 ('our work is the substrate of reality, time, gravity and thermodynamics'). Object: the carry chain of his record (n numbers added in base M, carry 0..n-1; stationary weights the Eulerian numbers A(n,i)/n!). Counts by convolution, exact integers and rationals, no floating point. Framing, predictions and proofs are mine.
+E0 (one polynomial). N[i][j](M) = F(j+1) - F(j), F(a) = sum over k <= a of (-1)^k C(n,k) C((a-k) M + n-1-i, n), for every M >= 1 (inclusion and exclusion; the terms with k > a are absent for every M, and a term with k <= a whose top is below n is 0 either way). So every count is one polynomial in M of degree at most n, and an identity between counts that holds at more values of M than its degree holds for every M. Checked against the convolution, n = 2..8, M = 1..60 and 30030.
+E1 (the arrow's affinity, n = 4). On the cycle 0 -> 2 -> 3 -> 1 -> 0 the product of forward step probabilities over the product of backward ones is R = rho^2, rho = (11 M^2 + 4 M - 36)/(11 M^2 - 4 M - 36), for every M >= 3; at M = 2 the step 2 -> 0 cannot happen and 0 -> 2 can. Proof: the digit complement d -> M-1-d sends carry i to 3-i, so N[i][j] = N[3-i][3-j] and R = (N02 N23/(N20 N32))^2; N20 = C(M+1,4), N23 = N10 = C(M+2,4), N32 = N01 = M(M+1)(M-1)(11M+18)/24, N02 = 11 N20 + C(M+1,3). Mutant: 35 in place of 36 must fail.
+E2 (entropy production, n = 4). sigma = J ln R per digit step, J = (M^2-1)/(144 M^3). With 2(R-1)/(R+1) < ln R < (R^2-1)/(2R), both ends of 99 M^2 sigma lie within 3/M^2 of 1 for M = 10..400 and 30030: the entropy production is 1/(99 M^2) to leading order while the current is 1/(144 M). Mutant: 98 in place of 99 must fail.
+E3 (n summands, measured). c_n = lim M^2 sigma_n = sum over pairs of d_ij^2/(A_i A_j), d_ij the coefficient of M^(n-1) in A_i N_ij - A_j N_ji (the M^n coefficient is 0). c_4 = 1/99 predicted; c_5..c_8 measured; at M = 30030 both ends of the exact bracket of M^2 sigma_n lie within one part in 1000 of c_n.
+E4 (one-way steps). A step i -> j can happen exactly when j M - i <= n (M-1) and (j+1) M - 1 - i >= 0. Predicted: computed support equals this set, n = 2..16, shells M = 2, 3, 5, 7, 11, 13; a shell M has a step that can happen one way and not back exactly when n >= M + 2 (M = 2 at n = 4, the n where the current first exists).
+E5 (which mirror reverses the arrow). The digit complement (X -> M^L - 1 - X) leaves every current unchanged: J[n-1-i][n-1-j] = J[i][j], n = 2..8, M = 2..40. Reading the digit positions from the high end reverses every current by definition. So the current's direction lies along the positions (carries go up), not along the successor.
+A claim that fails is listed; the run continues.
+sha256 of preregistration: c7a1af7fe484952217da5d9c59bf6a4ef62b24971c4d734409d651cd9148d589
+seed 3534464109
+
+== E0 every count is one polynomial in M ==
+closed form against the convolution, n = 2..8, M = 1..60 and 30030: 12383 entries, mismatches 0
+M = 1..400 (400 values, degree at most 4): n = 4 current (M^2 - 1)/(144 M^3) on 0->2, 2->3, 3->1, 1->0 and zero on the two other pairs: 400 of 400; n = 2 and 3 every current zero: 400 of 400
+with E0 these are identities between polynomials of degree at most 4 checked at 400 values, so they hold for every M: the current is zero for 2 and 3 summands and (M^2 - 1)/(144 M^3) on one cycle for 4, at every base
+
+== E1 the affinity of the cycle, n = 4 ==
+M = 3..400 and 30030: R = rho^2 with rho = (11 M^2 + 4 M - 36)/(11 M^2 - 4 M - 36), and the four closed forms: 399 of 399; mutant with 35: 0 of 399
+M = 2: N[0][2] = 1, N[2][0] = 0, N[3][1] = 1, N[1][3] = 0: the steps 0->2 and 3->1 happen and their reverses cannot; such a step occurs with probability 1/192 per digit step in the stationary chain
+rho at M = 3, 5, 7, 11, 13, 30030: ['25/17', '259/219', '531/475', '1339/1251', '1875/1771', '206665208/206660203']
+rho - 1 = 8M/((M - 2)(11M + 18)); rho = (a + 4M)/(a - 4M) with a = 11 M^2 - 36, so ln R = 4 artanh(4M/(11 M^2 - 36))
+
+== E2 entropy production per digit step, n = 4 ==
+M = 10..400 and 30030: both ends of 99 M^2 sigma within 3/M^2 of 1: 392 of 392; mutant with 98: 13 of 392
+  M = 3: J = 1/486; 99 M^2 sigma between 1.347921225382932 and 1.558543944636678; digit steps per nat of evidence about the direction between 571 and 662
+  M = 5: J = 1/750; 99 M^2 sigma between 1.096921124458893 and 1.128081553367252; digit steps per nat of evidence about the direction between 2193 and 2257
+  M = 7: J = 1/1029; 99 M^2 sigma between 1.046459122198011 and 1.059510550168324; digit steps per nat of evidence about the direction between 4578 and 4636
+  M = 11: J = 5/7986; 99 M^2 sigma between 1.018129664715261 and 1.022841956772076; digit steps per nat of evidence about the direction between 11711 and 11766
+  M = 13: J = 7/13182; 99 M^2 sigma between 1.012889529358247 and 1.016191418066596; digit steps per nat of evidence about the direction between 16464 and 16519
+  M = 30030: J = 901800899/3899675667888000; 99 M^2 sigma between 1.000000002373579 and 1.000000002960100; digit steps per nat of evidence about the direction between 89278288835 and 89278288889
+
+== E3 the constant for n summands ==
+  n = 4: c_n = 1/99 = 0.010101010101; pairs with a current 4 of 6 (at M = 30030: 4, one-way 0); M^2 sigma at M = 30030 between 0.010101010126 and 0.010101010127; within one part in 1000 of c_n: True; M^n coefficient zero: True
+  n = 5: c_n = 1/104 = 0.009615384615; pairs with a current 4 of 10 (at M = 30030: 8, one-way 0); M^2 sigma at M = 30030 between 0.009615384650 and 0.009615384654; within one part in 1000 of c_n: True; M^n coefficient zero: True
+  n = 6: c_n = 3617/516420 = 0.007003989001; pairs with a current 12 of 15 (at M = 30030: 12, one-way 0); M^2 sigma at M = 30030 between 0.007003989027 and 0.007003989032; within one part in 1000 of c_n: True; M^n coefficient zero: True
+  n = 7: c_n = 4057/803925 = 0.005046490655; pairs with a current 12 of 21 (at M = 30030: 18, one-way 0); M^2 sigma at M = 30030 between 0.005046490671 and 0.005046490676; within one part in 1000 of c_n: True; M^n coefficient zero: True
+  n = 8: c_n = 81662431/21469174545 = 0.003803706138; pairs with a current 24 of 28 (at M = 30030: 24, one-way 0); M^2 sigma at M = 30030 between 0.003803706149 and 0.003803706152; within one part in 1000 of c_n: True; M^n coefficient zero: True
+c_4 = 1/99: True
+
+== E4 one-way steps at shells 2, 3, 5, 7, 11, 13 ==
+support = predicted set for n = 2..16 on all six shells: True; one-way steps exist exactly when n >= M + 2: True
+(shell, first n with a one-way step, the steps): [(2, 4, [(0, 2), (3, 1)]), (3, 5, [(0, 3), (4, 1)]), (5, 7, [(0, 5), (6, 1)]), (7, 9, [(0, 7), (8, 1)]), (11, 13, [(0, 11), (12, 1)]), (13, 15, [(0, 13), (14, 1)])]
+
+== E5 which mirror reverses the current ==
+n = 2..8, M = 2..40 (273 cases): N[i][j] = N[n-1-i][n-1-j]: True; every current unchanged by the digit complement: True
+the n = 4 cycle [(0, 2), (2, 3), (3, 1), (1, 0)] goes to [(3, 1), (1, 0), (0, 2), (2, 3)]: the same four steps in the same direction: True; digit complement is X -> M^L - 1 - X on 2000 of 2000 draws (shell 30030, 6 digits)
+
+claims failed: none   (1 s)

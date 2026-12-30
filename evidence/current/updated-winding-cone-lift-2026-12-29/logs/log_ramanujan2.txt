@@ -1,0 +1,20 @@
+== R5. One lap sum for every order: W_h = sum_{m=0}^{h-1} z^(m+1) ((1+z)(1+z^2)...(1+z^m))^2 ==
+reflection (mine): for odd h, (1+z)...(1+z^(h-1)) = 1 gives 1/((1+z)...(1+z^n)) = z^(-m(m+1)/2) (1+z)...(1+z^m) with m = h-1-n, so the n-th term of T_h is z^(m+1) ((1+z)...(1+z^m))^2: T_h = W_h
+T_h (computed with inverses) equals W_h (products only) for h = 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 37, 73: True
+even order 2k: the full lap sum equals the half lap sum of the quoted theorem (terms vanish from m = k on), so compensated value = -4 W_2k; checked for 2k = 2, 4, 6, 12, 18, 36, 74, 146: True
+so on every root of unity of order h:  odd h: f(z) = (4/3) W_h (series converges on the circle);  even h: compensated radial value = -4 W_h
+W_3 = [2, 1]   coefficient sum 3, values used {1: 1, 2: 1}
+W_5 = [2, 1, 1, 2]   coefficient sum 6, values used {1: 2, 2: 2}
+W_7 = [3, 1, 0, 1, 1, 2]   coefficient sum 8, values used {0: 1, 1: 3, 2: 1, 3: 1}
+W_11 = [3, 2, 2, 2, 3, 2, 1, 3, 2, 3]   coefficient sum 23, values used {1: 1, 2: 5, 3: 4}
+W_13 = [3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3]   coefficient sum 14, values used {0: 3, 1: 6, 2: 1, 3: 2}
+W_17 = [3, 2, 3, 2, 2, 1, 2, 2, 3, 2, 3, 3, 0, 2, 2, 3]   coefficient sum 35, values used {0: 1, 1: 1, 2: 8, 3: 6}
+W_19 = [3, 1, 1, 0, 2, 1, 0, 0, 1, 1, 1, 1, 3, 1, 0, 1, 0, 3]   coefficient sum 20, values used {0: 5, 1: 9, 2: 1, 3: 3}
+W_36 = [0, 1, -1, 1, -1, 2, 0, 1, 1, -2, 1, 0]   coefficient sum 3, values used {-2: 1, -1: 2, 0: 3, 1: 5, 2: 1}
+W_37 = [3, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0, 1, 0, 1, 1, 1, 1, 3, 0, 0, 1, 3, 3]   coefficient sum 38, values used {0: 11, 1: 18, 2: 1, 3: 6}
+W_73 = [3, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1, 1, 1, 3, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 3, 3, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 3, 3, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 3, 1, 1, 0, 0, 1, 3, 1, 3, 0, 0, 3, 2, 3]   coefficient sum 74, values used {0: 23, 1: 36, 2: 1, 3: 12}
+order 37 inside the integers mod 149: 36 primitive roots; first lap of the series (modular inverses) equals W_37 evaluated there: 36 of 36; second lap times 4 equals the first lap: 36 of 36
+order 73 inside the integers mod 293: 72 primitive roots; first lap of the series (modular inverses) equals W_73 evaluated there: 72 of 72; second lap times 4 equals the first lap: 72 of 72
+order 13 inside the integers mod 53: 12 primitive roots; first lap of the series (modular inverses) equals W_13 evaluated there: 12 of 12; second lap times 4 equals the first lap: 12 of 12
+order 7 inside the integers mod 29: 6 primitive roots; first lap of the series (modular inverses) equals W_7 evaluated there: 6 of 6; second lap times 4 equals the first lap: 6 of 6
+product of W_36 over its 12 conjugates: [1358821, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 1358821 = 1358821; times 4^12 = 22797233422336

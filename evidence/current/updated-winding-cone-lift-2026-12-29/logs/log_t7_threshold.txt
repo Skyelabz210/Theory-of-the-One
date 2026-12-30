@@ -1,0 +1,67 @@
+PREREGISTERED (29 Dec 2026). Carry chain of n summands in base M; state = carry 0..n-1.
+C1 complement symmetry P[n-1-i][n-1-j] = P[i][j] for every M >= 2, n >= 2 (digit complement d -> M-1-d).
+C2 at n = 2 and 3 every current pi_i P_ij - pi_j P_ji is 0 for every M (forced by C1 plus stationarity).
+C3 at n = 4: J02 = J23 = +(M^2-1)/(144 M^3), J01 = J13 = -(M^2-1)/(144 M^3), J03 = J12 = 0, as an identity in M, every M >= 2.
+C4 for n = 4..10 some current is nonzero for every M >= 2 (one-signed shifted polynomial, plus direct values below M = n).
+C5 one-way edges (P_ij > 0 = P_ji) exist exactly when 2 <= M <= n-2.
+KILL: any M or n in range where an identity or certificate fails.
+sha256 of preregistration: 32b773fc0b3a20e885b258d5d0cb2edb3aae4974b4b6d6830cf2d7dbe7b1d241
+
+== C1 complement symmetry ==
+bijection check, every digit tuple and every carry-in, cases [(2, 4), (3, 4), (4, 3), (5, 3), (3, 5), (2, 7), (6, 3)] : tested 3714 failures 0
+counting check, n = 2..10, M = 2..20: 171 chains, symmetry failures 0 , stationarity (Eulerian law) failures 0
+proof: with carry-in c and digits d, s = c + sum d = c_out*M + rho, 0 <= rho < M. Complement digits and carry-in n-1-c give
+       nM - 1 - s = (n-1-c_out)*M + (M-1-rho), so the carry-out is n-1-c_out. The map is a bijection on digit tuples. QED for every M, n.
+
+== C2: currents allowed by complement symmetry plus stationarity ==
+free dimensions, n = 2..12: [0, 0, 1, 2, 4, 6, 9, 12, 16, 20, 25]
+n = 2, 3 have dimension 0: every current is forced to 0, for every M. n = 4 has dimension 1: one circulation.
+direct check n = 2, 3, M = 2..200: chains with a nonzero current: 0
+
+== polynomial form of the chain ==
+P[i][j]*M^n as a polynomial in M (inclusion-exclusion), against direct counting for n = 2..10, M = n..n+8: 81 chains, mismatching chains 0
+below M = n the polynomial is not the count (entries that differ, by (M, count)): {3: [(2, 0)], 4: [(2, 0), (3, 0)], 5: [(2, 0), (3, 0), (4, 0)], 6: [(2, 0), (3, 0), (4, 0), (5, 0)], 7: [(2, 0), (3, 0), (4, 0), (5, 0), (6, 0)], 8: [(2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0)], 9: [(2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0)], 10: [(2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0)]}
+
+== C3: n = 4, currents as polynomials (J = poly / (24 M^4)) ==
+  J01 * 24 M^4 = (1/6)*M + (-1/6)*M^3
+  J02 * 24 M^4 = (-1/6)*M + (1/6)*M^3
+  J03 * 24 M^4 = 0
+  J12 * 24 M^4 = 0
+  J13 * 24 M^4 = (1/6)*M + (-1/6)*M^3
+  J23 * 24 M^4 = (-1/6)*M + (1/6)*M^3
+identity with +-(M^2-1)/(144 M^3) and the two zeros, coefficient by coefficient (valid for M >= 4): True
+  M = 2 by direct counting: {'J01': '-1/384', 'J02': '1/384', 'J03': '0', 'J12': '0', 'J13': '-1/384', 'J23': '1/384'} | matches the formula: True
+  M = 3 by direct counting: {'J01': '-1/486', 'J02': '1/486', 'J03': '0', 'J12': '0', 'J13': '-1/486', 'J23': '1/486'} | matches the formula: True
+direct counting, M = 2..300: bases where the formula fails: 0
+in powers of 1/M: J02 = (1/144)(1/M - 1/M^3); the 1/M^2 term is absent. Cycle carrying it: 0 -> 2 -> 3 -> 1 -> 0.
+
+== C4: n = 4..10, a current that is nonzero for every M >= 2 ==
+n = 4: nonzero current edges (i<j) 4 of 6; free dimension 1, dimension used 1; every current divisible by (M^2-1): True
+   certificate edge (0,1): J*24*M^4 in x = M-4 has all coefficients < = 0: [-10, -47/6, -2, -1/6]
+   below M = n by direct counting (M, nonzero edges): [(2, 4), (3, 4)]; current polynomials also right there: True
+n = 5: nonzero current edges (i<j) 8 of 10; free dimension 2, dimension used 2; every current divisible by (M^2-1): True
+   certificate edge (0,1): J*120*M^5 in x = M-5 has all coefficients < = 0: [-210, -319/2, -179/4, -11/2, -1/4]
+   below M = n by direct counting (M, nonzero edges): [(2, 6), (3, 8), (4, 8)]; current polynomials also right there: True
+n = 6: nonzero current edges (i<j) 12 of 15; free dimension 4, dimension used 3; every current divisible by (M^2-1): True
+   certificate edge (0,1): J*720*M^6 in x = M-6 has all coefficients < = 0: [-2828, -63493/30, -3761/6, -735/8, -20/3, -23/120]
+   below M = n by direct counting (M, nonzero edges): [(2, 10), (3, 12), (4, 12), (5, 12)]; current polynomials also right there: True
+n = 7: nonzero current edges (i<j) 18 of 21; free dimension 6, dimension used 4; every current divisible by (M^2-1): True
+   certificate edge (0,1): J*5040*M^7 in x = M-7 has all coefficients < = 0: [-31248, -115994/5, -106786/15, -6937/6, -629/6, -151/30, -1/10]
+   below M = n by direct counting (M, nonzero edges): [(2, 14), (3, 16), (4, 18), (5, 18), (6, 18)]; current polynomials also right there: True
+n = 8: nonzero current edges (i<j) 24 of 28; free dimension 9, dimension used 5; every current divisible by (M^2-1): True
+   certificate edge (0,1): J*40320*M^8 in x = M-8 has all coefficients < = 0: [-309342, -95994779/420, -2876913/40, -249957/20, -20727/16, -6409/80, -219/80, -67/1680]
+   below M = n by direct counting (M, nonzero edges): [(2, 18), (3, 22), (4, 24), (5, 24), (6, 24), (7, 24)]; current polynomials also right there: True
+n = 9: nonzero current edges (i<j) 32 of 36; free dimension 12, dimension used 6; every current divisible by (M^2-1): True
+   certificate edge (0,1): J*362880*M^9 in x = M-9 has all coefficients < = 0: [-2861430, -177034289/84, -3405606907/5040, -9855619/80, -40239187/2880, -24229/24, -65363/1440, -1951/1680, -29/2240]
+   below M = n by direct counting (M, nonzero edges): [(2, 24), (3, 30), (4, 30), (5, 32), (6, 32), (7, 32), (8, 32)]; current polynomials also right there: True
+n = 10: nonzero current edges (i<j) 40 of 45; free dimension 16, dimension used 7; every current divisible by (M^2-1): True
+   certificate edge (0,1): J*3628800*M^10 in x = M-10 has all coefficients < = 0: [-25313002, -23438602277/1260, -290424535/48, -103728129947/90720, -398487527/2880, -192165943/17280, -170993/288, -1228177/60480, -1163/2880, -1291/362880]
+   below M = n by direct counting (M, nonzero edges): [(2, 30), (3, 36), (4, 38), (5, 40), (6, 40), (7, 40), (8, 40), (9, 40)]; current polynomials also right there: True
+C4 holds for n = 4..10: True
+
+== C5: one-way edges ==
+support formula against direct counting, n = 2..14, M = 2..18: mismatching chains 0
+bases with a one-way edge, by n: {2: [], 3: [], 4: [2], 5: [2, 3], 6: [2, 3, 4], 7: [2, 3, 4, 5], 8: [2, 3, 4, 5, 6], 9: [2, 3, 4, 5, 6, 7], 10: [2, 3, 4, 5, 6, 7, 8], 11: [2, 3, 4, 5, 6, 7, 8, 9], 12: [2, 3, 4, 5, 6, 7, 8, 9, 10], 13: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 14: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+equals {2, ..., n-2} for every n in range: True
+so the entropy production is infinite exactly for 2 <= M <= n-2 and finite for M >= n-1 (at M = n-1 the zeros come in two-way pairs).
+

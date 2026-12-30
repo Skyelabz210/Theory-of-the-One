@@ -1,0 +1,47 @@
+PREREGISTERED (29 Dec 2026, after the correction: the object is the space between the shell and its neighbour, not two trays).
+Carry chain of n summands in base M. N[i][j] = number of digit tuples taking carry i to carry j (an integer; P = N / M^n). F = complement flip (i -> n-1-i).
+G1 read on the upper neighbour: N = (-1)^n F  modulo M+1, whenever n! is prime to M+1.
+G2 read on the lower neighbour: N = identity  modulo M-1, whenever n! is prime to M-1.
+G3 so both neighbours see every current numerator A_i N_ij - A_j N_ji as 0: the current is not visible from either side; it sits in the shell, with size (M-1)(M+1) q / (n! M^(n-1)).
+Instances: M = 36 (neighbours 35, 37), M = 30030 (neighbours 30029, 30031), and every M = 2..60.
+MUTANTS that must fail: modulo M+2, modulo M-2, G1 with the wrong sign.
+KILL: one (M, n) inside the stated condition where the congruence fails.
+sha256 of preregistration: b9f5a48fea59632682d5bf2632ad39420ebf98a0df82ba0e5070969c5565e2db
+
+oracle: Holte formula against enumeration of every digit tuple: True
+
+== M = 36: neighbours 35 = 5 x 7 and 37 (prime) ==
+  n =  2: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: True (n! prime to 35: True); currents 0 mod 37: True; currents 0 mod 35: True; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n =  3: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: True (n! prime to 35: True); currents 0 mod 37: True; currents 0 mod 35: True; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n =  4: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: True (n! prime to 35: True); currents 0 mod 37: True; currents 0 mod 35: True; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n =  5: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: True; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n =  6: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: False; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n =  7: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: False; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n =  8: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: False; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n =  9: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: False; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n = 10: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: False; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n = 11: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: False; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n = 12: read mod 37 is (-1)^n flip: True (n! prime to 37: True); read mod 35 is identity: False (n! prime to 35: False); currents 0 mod 37: True; currents 0 mod 35: False; mutants (wrong sign, mod 38, mod 34): False, False, False
+  n = 4, the count matrix itself:
+      [82251, 804195, 734265, 58905]
+      [73815, 781551, 758205, 66045]
+      [66045, 758205, 781551, 73815]
+      [58905, 734265, 804195, 82251]
+  the same modulo 37: [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]]
+  the same modulo 35: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  current on 0 -> 2 at M = 36, n = 4: 1295/6718464 ; (36^2 - 1)/(144 * 36^3) = 1295/6718464 ; 36^2 - 1 = 1295 = 35 x 37 = {5: 1, 7: 1, 37: 1}
+
+== M = 30030 (the Safe Basis shell): neighbours 30029 and 30031 ==
+  30029 prime: True ; 30031 = {59: 1, 509: 1}
+  n = 2..58 (n! prime to both neighbours): read mod 30031 is (-1)^n flip: True; read mod 30029 is identity: True; every current numerator 0 mod both: True
+  first n outside the condition on the upper side, n = 59 (59 divides 30031): flip holds: False; identity mod 30029 still holds: True
+  current on 0 -> 2 at n = 4: (M^2-1)/(144 M^3) = 901800899/3899675667888000; numerator before reduction = 30029 x 30031 = 901800899
+
+== every shell M = 2..60, n = 2..12 ==
+  649 chains. Upper neighbour: 184 inside the condition, failures 0; outside it 465, of which the flip still holds at 0
+  Lower neighbour: 184 inside the condition, failures 0; outside it 465, of which the identity still holds at 0
+  current numerators not 0 on a neighbour inside its condition: 0
+  mutants that passed, of 649: wrong sign 0 ; modulo M+2 0 ; modulo M-2 0
+
+== the star line, from your June record, recomputed ==
+  star numbers S_1..S_6: [1, 13, 37, 73, 121, 181] ; gaps: [12, 24, 36, 48, 60] ; S_4 - S_3 = 36 ; 37 = 36 + 1, 73 = 2 x 36 + 1

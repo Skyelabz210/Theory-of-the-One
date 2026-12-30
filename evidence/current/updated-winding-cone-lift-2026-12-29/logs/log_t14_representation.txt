@@ -1,0 +1,85 @@
+PREREGISTERED (29 Dec 2026). Ring of N sites, H = J(2 - U - U^-1), tau = J t, d = x - y.
+R1 integer form: (H/J)^k [x,y] = sum over windings w of (-1)^(d+wN) C(2k, k+d+wN), for every N, k, d.
+R2 on the Safe Basis ring N = 30030 the same identity holds at orders where windings -1, 0, +1 all contribute.
+R3 each winding term is the line amplitude e^(-2i tau) i^m J_m(2 tau), m = d + wN (Bessel), as a power-series identity.
+R4 Taylor enclosure: |amplitude - S_K| <= (4 tau)^(K+1)/(K+1)! * (K+2)/(K+2-4 tau) for rational tau, K+2 > 4 tau.
+R5 Cayley: C_n = [(1 - i tau H'/2n)(1 + i tau H'/2n)^-1]^n is exactly unitary over Q(i) and every entry lies within 16 tau^3/(3 n^2) of the true amplitude; errors shrink by 4 per doubling.
+R6 sheet sum: amplitudes on the a-fold cover ring, summed over sheets, give the ring amplitude; the sheet is the winding K read by the sister.
+KILL: one mismatching coefficient, one entry outside its bound, or a non-shrinking enclosure.
+sha256 of preregistration: a7fe83ed2cbee679bcc194e1c3655b4c99f63a3e12aa3c8cda7131b46f1f8ba3
+
+== R1: integer form, exact ==
+N = 8: orders 0..60, 488 coefficients, mismatches 0, most windings in one coefficient 16; mutant without windings wrong on 440
+N = 30: orders 0..90, 2730 coefficients, mismatches 0, most windings in one coefficient 7; mutant without windings wrong on 2055
+N = 36: orders 0..120, 4356 coefficients, mismatches 0, most windings in one coefficient 7; mutant without windings wrong on 3384
+N = 37: orders 0..120, 4477 coefficients, mismatches 0, most windings in one coefficient 7; mutant without windings wrong on 3450
+N = 73: orders 0..180, 13213 coefficients, mismatches 0, most windings in one coefficient 5; mutant without windings wrong on 9216
+odd N: the winding w enters with sign (-1)^(wN), so on rings 37 and 73 successive windings alternate in sign; on even rings they add.
+
+== R2: Safe Basis ring N = 30030 (coefficients compared modulo two primes; integers only) ==
+iterated c -> 2c - shift(c) - shift^-1(c) for 31000 orders on 30030 sites, 15.1 s
+  order 15014: mismatches (mod 2^61-1, mod 2^31-1) = (0, 0); sites with 2+ windings 0, with 3 windings 0; line-only mutant wrong on (0, 0) sites
+  order 15015: mismatches (mod 2^61-1, mod 2^31-1) = (0, 0); sites with 2+ windings 1, with 3 windings 0; line-only mutant wrong on (1, 1) sites
+  order 20000: mismatches (mod 2^61-1, mod 2^31-1) = (0, 0); sites with 2+ windings 9971, with 3 windings 0; line-only mutant wrong on (9971, 9971) sites
+  order 30029: mismatches (mod 2^61-1, mod 2^31-1) = (0, 0); sites with 2+ windings 30029, with 3 windings 0; line-only mutant wrong on (30029, 30029) sites
+  order 30030: mismatches (mod 2^61-1, mod 2^31-1) = (0, 0); sites with 2+ windings 30030, with 3 windings 1; line-only mutant wrong on (30030, 30030) sites
+  order 30031: mismatches (mod 2^61-1, mod 2^31-1) = (0, 0); sites with 2+ windings 30030, with 3 windings 3; line-only mutant wrong on (30030, 30030) sites
+  order 31000: mismatches (mod 2^61-1, mod 2^31-1) = (0, 0); sites with 2+ windings 30030, with 3 windings 1941; line-only mutant wrong on (30030, 30030) sites
+R2 total: 420420 coefficient comparisons, mismatches 0
+the winding first enters at order k = N - |d|: order 15015 for the antipode, order 30030 for the return to the start.
+
+== R3: each winding term is e^(-2i tau) i^m J_m(2 tau) ==
+coefficient of tau^k, k = 0..60, m = 0..12: 793 Gaussian-rational comparisons, mismatches 0
+so amplitude(x,y;t) = sum over windings w of e^(-2i tau) i^m J_m(2 tau), m = d + wN, and |term| <= tau^|m|/|m|!.
+  N = 30030: N! has 121422 decimal digits, so at tau = 1 the first return winding is below 10^-121421; at the antipode (m = N/2) the bound is 1/(15015)!
+  N = 510510: N! has 2692285 decimal digits, so at tau = 1 the first return winding is below 10^-2692284; at the antipode (m = N/2) the bound is 1/(255255)!
+
+== R4, R5: N = 8, exact over Q(i) ==
+tau = 1: Taylor order 70, remainder bound 6.94096e-60
+   order 10: stated remainder 1.57614e-1, actual distance to the order-70 sum 1.70040e-2, inside: True
+   order 20: stated remainder 1.05212e-7, actual distance to the order-70 sum 1.13661e-8, inside: True
+   order 40: stated remainder 1.59770e-25, actual distance to the order-70 sum 1.80461e-26, inside: True
+   return amplitude [0,0] = -0.093189899372778963516520540759 + i*(-0.203623644982851660886730358964)  (+- 6.94096e-60)
+   total probability from the enclosure centre: 0.999999999999999999999999999999
+   n =  1: step exactly unitary True; largest entry error 5.50341e-1; bound 16 tau^3/(3 n^2) = 5.33333e+0; inside the bound True
+   n =  2: step exactly unitary True; largest entry error 2.51333e-1; bound 16 tau^3/(3 n^2) = 1.33333e+0; inside the bound True, error ratio to the previous step 2.189681
+   n =  4: step exactly unitary True; largest entry error 8.04246e-2; bound 16 tau^3/(3 n^2) = 3.33333e-1; inside the bound True, error ratio to the previous step 3.125088
+   n =  8: step exactly unitary True; largest entry error 2.16413e-2; bound 16 tau^3/(3 n^2) = 8.33333e-2; inside the bound True, error ratio to the previous step 3.716252
+   n = 16: step exactly unitary True; largest entry error 5.51556e-3; bound 16 tau^3/(3 n^2) = 2.08333e-2; inside the bound True, error ratio to the previous step 3.923678
+   n = 32: step exactly unitary True; largest entry error 1.38562e-3; bound 16 tau^3/(3 n^2) = 5.20833e-3; inside the bound True, error ratio to the previous step 3.980562
+   n = 64: step exactly unitary True; largest entry error 3.46829e-4; bound 16 tau^3/(3 n^2) = 1.30208e-3; inside the bound True, error ratio to the previous step 3.995118
+tau = 5/2: Taylor order 110, remainder bound 6.22841e-70
+   order 10: stated remainder 1.50312e+4, actual distance to the order-110 sum 3.33546e+2, inside: True
+   order 20: stated remainder 3.58837e+1, actual distance to the order-110 sum 2.40391e+0, inside: True
+   order 40: stated remainder 3.92347e-9, actual distance to the order-110 sum 3.65024e-10, inside: True
+   return amplitude [0,0] = -0.039935716779550371165943291475 + i*(-0.135003289858483597819787376725)  (+- 6.22841e-70)
+   total probability from the enclosure centre: 0.999999999999999999999999999999
+   n =  1: step exactly unitary True; largest entry error 6.68085e-1; bound 16 tau^3/(3 n^2) = 8.33333e+1; inside the bound True
+   n =  2: step exactly unitary True; largest entry error 6.05155e-1; bound 16 tau^3/(3 n^2) = 2.08333e+1; inside the bound True, error ratio to the previous step 1.103989
+   n =  4: step exactly unitary True; largest entry error 4.69179e-1; bound 16 tau^3/(3 n^2) = 5.20833e+0; inside the bound True, error ratio to the previous step 1.289817
+   n =  8: step exactly unitary True; largest entry error 2.14292e-1; bound 16 tau^3/(3 n^2) = 1.30208e+0; inside the bound True, error ratio to the previous step 2.189437
+   n = 16: step exactly unitary True; largest entry error 6.62562e-2; bound 16 tau^3/(3 n^2) = 3.25520e-1; inside the bound True, error ratio to the previous step 3.234293
+   n = 32: step exactly unitary True; largest entry error 1.75256e-2; bound 16 tau^3/(3 n^2) = 8.13802e-2; inside the bound True, error ratio to the previous step 3.780535
+   n = 64: step exactly unitary True; largest entry error 4.44432e-3; bound 16 tau^3/(3 n^2) = 2.03450e-2; inside the bound True, error ratio to the previous step 3.943370
+proof of the bound: on each eigenvalue lam of H' (0 <= lam <= 4) the Cayley phase is 2 arctan(a lam/2) against a lam, a = tau/n;
+   x - 2 arctan(x/2) has derivative (x^2/4)/(1 + x^2/4) <= x^2/4, so it lies in [0, x^3/12]; n steps give at most tau^3 lam^3/(12 n^2) <= 16 tau^3/(3 n^2);
+   both operators are functions of H', so the operator norm of the difference is the largest eigenvalue gap, and every entry is below it.
+
+== R6: sheets of the cover are windings ==
+ring 8, cover 24 (3 sheets): two separately iterated rings, 648 comparisons to order 80, mismatches 0
+ring 36, cover 1332 (37 sheets): two separately iterated rings, 7236 comparisons to order 1400, mismatches 0
+   sheet = K read by the anchor (r - s mod 37) on all 1332 cover sites: True
+   at order 1400, reading r = 5: sheets with a nonzero coefficient: 37 of 37
+   at order 40, reading r = 5: nonzero sheets and coefficients: [(0, -57900619847453606481440), (36, -231900297200)]
+which-winding at N = 8, 3 sheets, tau = 5/2 (enclosure width 6.22841e-70): sheet-summed amplitude equals the ring amplitude exactly: True
+   r | ring (windings add as amplitudes) | sister attached (windings add as probabilities) | difference
+   0 | 0.019820749747 | 0.032218122831 | -0.012397373084
+   1 | 0.140951989429 | 0.110187599546 | 0.030764389883
+   2 | 0.032071241533 | 0.019344243259 | 0.012726998274
+   3 | 0.010821492849 | 0.201296324250 | -0.190474831401
+   4 | 0.612489802628 | 0.306125543056 | 0.306364259571
+   5 | 0.010821492849 | 0.201296324250 | -0.190474831401
+   6 | 0.032071241533 | 0.019344243259 | 0.012726998274
+   7 | 0.140951989429 | 0.110187599546 | 0.030764389883
+   totals: 0.999999999999 and 0.999999999999
+

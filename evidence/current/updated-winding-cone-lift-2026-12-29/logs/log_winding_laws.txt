@@ -1,0 +1,52 @@
+PREREGISTERED (29 Dec 2026). The updated winding: shell M = 30030 with both flanks, seated as composite sisters 5 x (M-1) and 13 x (M+1).
+g = primary reading; u = lower flank reading (mod M-1); v = upper flank reading (mod M+1); K = floor(X/M).
+L1 subtraction: K = u - g (mod M-1) and K = g - v (mod M+1). No multiplier, no inverse.
+L2 midpoint: u holds g + K and v holds g - K. Exactly when K <= g <= M-2-K the two flanks alone give both: g = (u+v)/2, K = (u-v)/2.
+L3 null steps: stepping every tray by M+1 leaves v fixed (u moves 2); stepping by M-1 leaves u fixed (v moves -2).
+L4 wave law: for any whole-number tables F, H the field phi = F[u] + H[v] satisfies phi(X+1) + phi(X-1) = phi(X+M) + phi(X-M). A function of g alone does not.
+L5 operator identity in the winding step U: U + U^-1 - U^M - U^-M = - U^-M (U^(M-1) - 1)(U^(M+1) - 1), and the same with cM in place of M.
+L6 causal spread: a unit disturbance under phi[K+1](g) = phi[K](g+1) + phi[K](g-1) - phi[K-1](g) stays inside |g - g0| <= K, with fronts of size 1 moving one phase step per winding.
+L7 composition: multiplying two sources multiplies u and multiplies v; in (phase, winding) pairs that is (g1 g2 + K1 K2, g1 K2 + K1 g2), which keeps g^2 - K^2 multiplicative.
+MUTANTS that must fail: plus signs in L4 (the elliptic combination); L2 outside its window; L3 with step M.
+KILL: one source where a law fails inside its stated range.
+sha256 of preregistration: 8eaef4bb6635de8b1ef633c188ab9fccdd2fea3230011bb5f6d46ff274bfe53d
+
+== setup and controls (instance contract) ==
+primary S6 [2, 3, 5, 7, 11, 13] M 30030 ; sisters [34, 57, 115, 203, 341, 481, 584, 150145, 390403] ; d = [2, 3, 5, 7, 11, 13, 2, 5, 13] ; lanes guarded [2, 3, 5, 7, 11, 13] ; coprime sisters: 0
+valid sources accepted: 200000 of 200000 (each loaded at its own offset; steps act on readings, all trays together; K read at the boundary only)
+controls refused: tray 34 off by one 200000 ; lower flank tray stepped alone 200000 ; foreign reading on the lower flank tray (arithmetic only) 160055 ; lane 2 off by one 200000
+
+== L1 the winding by one modular subtraction, on each side ==
+lower: K = u - g mod 30029 : exact 200000 of 200000
+upper: K = g - v mod 30031 : exact 200000 of 200000
+straight from the composite tray readings, no reduction first: lower 200000 ; upper 200000
+
+== L2 midpoint: the two flanks alone give phase and winding ==
+sources with windings below 3000: 180063 inside K <= g <= M-2-K, 19937 outside
+inside: g = (u+v)/2 and K = (u-v)/2 on 180063 of 180063; outside (mutant): holds on 0 of 19937
+inside, u = g + K and v = g - K as whole numbers: True
+
+== L3 null steps ==
+step M+1: locks hold True ; v unchanged True ; u moves by 2 True
+step M-1: locks hold True ; u unchanged True ; v moves by -2 True
+mutant, step M: u unchanged on 0 ; v unchanged on 0 of 200000
+
+== L4 wave law ==
+phi = F[u] + H[v], random whole-number tables: phi(X+1) + phi(X-1) - phi(X+M) - phi(X-M) = 0 on 200000 of 200000
+mutant, plus signs (elliptic combination) = 0 on 41 of 200000; a function of the phase g alone gives 0 under the wave combination on 73 of 200000
+
+== L5 operator identity (exact whole-number polynomial arithmetic in U) ==
+  shell 30030: U + U^-1 - U^S - U^-S = -U^-S (U^(S-1) - 1)(U^(S+1) - 1): True
+  shell 60060: U + U^-1 - U^S - U^-S = -U^-S (U^(S-1) - 1)(U^(S+1) - 1): True
+  shell 120120: U + U^-1 - U^S - U^-S = -U^-S (U^(S-1) - 1)(U^(S+1) - 1): True
+  shell 240240: U + U^-1 - U^S - U^-S = -U^-S (U^(S-1) - 1)(U^(S+1) - 1): True
+  shell 810810: U + U^-1 - U^S - U^-S = -U^-S (U^(S-1) - 1)(U^(S+1) - 1): True
+  the elliptic operator U + U^-1 + U^M + U^-M - 4 at U^(M-1) = 1 (a function of the lower flank): reduces to {0: -4, 1: 2, 30028: 2} (not zero)
+
+== L6 causal spread on the phase ring, time = winding ==
+1000 windings from a unit disturbance at g0 = 15015: nothing outside |g - g0| <= K and both fronts equal 1 at every winding: True; the field is 1 on every second site inside the cone and 0 elsewhere: True
+
+== L7 composition ==
+product source passes every lock: True ; u(XY) = u(X) u(Y): True ; v(XY) = v(X) v(Y): True
+pair law: u(XY) = a + b and v(XY) = a - b with a = g1 g2 + K1 K2, b = g1 K2 + K1 g2: True
+(g1^2 - K1^2)(g2^2 - K2^2) = a^2 - b^2 on 2000 pairs, whole numbers: True ; b/a = (K1/g1 + K2/g2)/(1 + (K1/g1)(K2/g2)) as exact fractions: True

@@ -1,0 +1,37 @@
+PREREGISTERED (29 Dec 2026, afternoon). The pasted lead (Ramanujan's f in a cyclic algebra, transfer factor by phase order), run on the Safe Basis.
+N = 15015 (the odd lanes 3, 5, 7, 11, 13), M = 30030 (the unbroken Safe Basis). T_n = z^(n^2) / ((1+z)...(1+z^n))^2 is the n-th term of f.
+R1 (the lead's transfer law): at a phase z of odd order d dividing N, the product of (1+z^j)^-2 over j = 1..N equals 4^(-N/d), and T_(n+N) = T_n 4^(-N/d). All 32 orders d.
+R2 (laps are windings): over the unbroken shell M, T_n = T_g 4^(-(M/d) K) with g = n mod M and K read by one subtraction on a flank. Checked against direct stepping.
+R3 (one formula for every odd order): f(z) = (4/3) W_d(z) = 2 L(1/z), L the regularized false theta, on all 32 odd orders.
+R4 (even orders; a claim not yet tested anywhere in this work): at a phase of even order h the compensated value -4 W_h(z) also equals 2 L(1/z), with period 12h in place of 6h. Hand check at h = 2: both sides are 4. Tested on every even h to 200 and on the 32 even orders 2d of the Safe Basis.
+R5 (one element for the whole Safe Basis ring): the single sum 2 sum_{m=1..12M} chi(m) (1/2 - m/(12M)) U^(-(m^2-1)/24), reduced by U^M = 1, takes the value f(z) at every odd-order phase and the compensated value at every even-order phase: 64 orders.
+R6 (lane 2 is the pole lane): at a phase of order 2d the factor 1 + z^j is zero exactly at j = d, 3d, 5d, ...
+R7 (the other third-order functions of the letter, lap factor over N by order d): phi: 2^(-N/d); chi: 1 when 3 does not divide d and 4^(-N/d) when it does; psi: a zero factor (no value) at every odd order.
+MUTANTS: R3 and R4 with z in place of 1/z; R4 with period 6h.
+KILL: one order where a stated equality fails.
+sha256 of preregistration: 53d451b6ba4bbdbe5527268dd3e4abb60526b213fa0edbdd375eaa2d8e4a3c90
+
+field 1051051; phase generator of order 30030; odd orders d dividing 15015: 32
+== R1 transfer factor by phase order ==
+product over one lap of N equals 4^(-N/d): failures 0 of 32; T_(n+N) = T_n 4^(-N/d) at n = 1 and 17: failures 0 of 32
+
+== R2 laps are windings read by subtraction (shell M, both flanks) ==
+T_n = T_g 4^(-(M/d) K), K = g - v on the upper flank, against direct stepping: 1198 terms over 4 orders, failures 0; lower-flank read of K differs on 0  (1 s)
+for 20000 indices up to M(M-1) the two flank reads of the winding agree on 20000 (so the term is read without stepping through 30028 laps)
+
+== R3 one formula on every odd order of the Safe Basis ==
+(4/3) W_d(z) = 2 L(1/z): failures 0 of 32; mutant with z in place of 1/z fits 0
+
+== R4 even orders: the compensated value ==
+-4 W_h(z) = 2 L(1/z) with period 12h, every even h from 2 to 200: failures 0 of 100; mutants that fit: z in place of 1/z 0, period 6h 0
+the 32 even orders 2d of the Safe Basis ring: failures 0  (0 s)
+
+== R5 one element of the Safe Basis ring for all 64 orders ==
+the sum over m = 1..360360, reduced by U^M = 1: 3024 of 30030 coefficients are nonzero; value at each of the 64 orders equals f (odd) or the compensated value (even): failures 0 of 64  (0 s)
+whole-number coefficients (times 6M) at U^0, U^1, U^2, U^5, U^7: [400400, 0, 0, 0, 0] ; sum of all coefficients over 6M = 240240 / 180180 (the value at the phase 1, which is 4/3: True )
+
+== R6 lane 2 is the pole lane ==
+at a phase of order 2d the factor 1 + z^j is zero exactly at j = d, 3d, 5d (j up to 6d): failures 0 of 32; so the 15015 phases that move lane 2 are the poles and the 15015 that do not are where f has a value
+
+== R7 lap factors of the other third-order functions of the letter ==
+phi: lap factor 2^(-N/d): failures 0 of 32; chi: 1 when 3 does not divide d, 4^(-N/d) when it does: failures 0 of 32; psi: a zero factor at every odd order: failures 0 of 32

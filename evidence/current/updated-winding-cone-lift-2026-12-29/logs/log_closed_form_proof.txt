@@ -1,0 +1,30 @@
+PREREGISTERED (29 Dec 2026, afternoon). A proof route for the closed form of section 19, through Ramanujan's own partial theta identity.
+Notation: z a primitive root of unity of odd order h; W_h(z) = sum_{m<h} z^(m+1) ((1+z)...(1+z^m))^2; chi(m) = 0 for m even or divisible by 3, +1 for m = 1 mod 6, -1 for m = 5 mod 6.
+S1 (Ramanujan, lost notebook, the case a = -1 of his partial theta identity), as whole-number power series to q^2000:
+   sum_{n>=0} q^n / ((1+q)...(1+q^n))^2  =  2 sum_{n>=0} q^(n(3n+1)/2) (1 - q^(2n+1))  -  ((1-q)(1-q^3)(1-q^5)...)^2 sum_{n>=0} (-1)^n q^(n(n+1)/2),
+   and the first sum on the right equals 2 sum_{m>=1} chi(m) q^((m^2-1)/24).
+S2 as whole-number power series to q^2000: f(q) = sum q^(n^2)/((1+q)...(1+q^n))^2 = 1 + sum_{n>=1} (-1)^(n-1) q^n/((1+q)...(1+q^n)).
+S3 (elementary lemma, proved in the text by three cases of nu mod 3; checked here for every h prime to 6 up to 3001, every residue):
+   2 sum_{m=1..6h} chi(m) (1/2 - m/(6h)) z^(-(m^2-1)/24) = (2 sigma/3) sum_{|nu|<=(h-1)/2} (3[3|nu] - 1) z^((1-4nu^2)/24), sigma = +1 / -1 for h = 1 / 2 mod 3, as an identity of coefficients of powers of z.
+S4 (the statement the route proves, checked from the definition in fields above 10^6): for EVERY odd h, multiples of 3 included,
+   (4/3) W_h(z) = 2 sum_{m=1..6h} chi(m) (1/2 - m/(6h)) z^(-(m^2-1)/24).
+S5 (inside equals outside): for every odd h, 1 + (2/3) sum_{n=1..h} (-1)^(n-1) z^n/((1+z)...(1+z^n)) = (4/3) W_h(z).
+MUTANTS that must fail: S4 with exponent +(m^2-1)/24; S4 with weight (1/2 - m/(3h)); S4 with the character of period 12 (signs +,-,-,+ on m = 1,5,7,11).
+KILL: one coefficient in S1, S2, S3, or one order and root in S4, S5.
+sha256 of preregistration: e6b007577abb985a9b48a7fa4794aeeec3a7aa8da0cb04626f692a728727bd30
+
+== S1 Ramanujan partial theta identity at a = -1, power series to q^2000 ==
+coefficients compared: 2001; mismatches: 0; the first sum equals 2 sum chi(m) q^((m^2-1)/24): True; nonzero terms of that sum below q^2001: 73
+left side begins [1, 1, -1, 2, -4, 5, -6, 7, -10, 14, -16, 18] ; largest coefficient has 33 digits
+mutant (plus sign before the second term): mismatches 2001
+
+== S2 the alternating series for f, power series to q^2000 ==
+mismatches: 0; f begins [1, 1, -2, 3, -3, 3, -5, 7, -6, 6, -10, 12]  (1 s)
+
+== S3 the elementary lemma, every h prime to 6 up to 3001, every residue ==
+orders 1001; residues 1503001; coefficient mismatches 0; exponent mismatches 0; orders where the m coprime to 6 in 1..6h are not each used once: 0  (2 s)
+
+== S4 and S5 from the definition, every odd order to 301 and the flanks 30029, 30031 ==
+S4: 304 evaluations over 153 odd orders; failures 0; of these, orders divisible by 3: 100 evaluations, failures 0
+S5 (inside series equals (4/3) W): failures 0 of 304
+mutants that fit (of 302 evaluations with h > 1): exponent sign 0; weight 0; period-12 character 0  (0 s)

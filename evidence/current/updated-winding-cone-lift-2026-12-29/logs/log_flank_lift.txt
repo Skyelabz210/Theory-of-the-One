@@ -1,0 +1,87 @@
+PREREGISTERED (29 Dec 2026). FLANK LIFT (working name, mine): a shell and the space on both sides of it.
+Shell multiple cM of the Safe Basis shell M = 30030; lower flank cM - 1 (there M reads as +1/c), upper flank cM + 1 (there M reads as -1/c).
+Readings: g = X mod M (primary), s_lo, s_up on the two flank trays. K = floor(X / M).
+F1 two reads, one subtraction each, opposite signs, multiplier c only, no inverse: K = c (s_lo - g) mod (cM-1) ; K = c (g - s_up) mod (cM+1).
+F2 steps, all trays together: shell step (+M): g fixed, c*s_lo moves +1, c*s_up moves -1; engine step (+1): every reading +1.
+F3 inside the common window the two reads are equal; a fault d in the shell value moves them by -c d and +c d (their mean is K, half their difference is c d); a foreign or stale reading on one flank shows as a disagreement.
+F4 winding reversed (source g - K M): every tray's reading is reflected about the shell reading, s -> 2g - s; on the flanks s (2g - s) = g^2 - K^2, and M^2 = 1.
+F5 the same two reads hold on the space around larger multiples: c = 2, 8, 27, c = M^2 - 1 (the product of the three neighbours M-1, M, M+1) and the next one after it.
+F6 seating (the researcher's proposal of 08:10): each flank as a composite sister with a lane, lower with 5 and upper with 13, each its own tray. Claim: the read is unchanged (same subtraction, same sign, inverse still by inspection, -e c p), and each tray gains an arithmetic lock to its lane.
+MUTANTS that must fail: signs swapped; multiplier c+1; flank at distance 2.
+KILL: one inexact read; one control passing that must refuse; one mutant passing.
+sha256 of preregistration: 1047f480c1eadbedace06c8347a8ae25970903c34eb316a301f35a7f434f6457
+
+== setup, three seatings ==
+primary S6 = [2, 3, 5, 7, 11, 13] M = 30030 ; standard seven [34, 57, 115, 203, 341, 481, 584] ; flanks of cM for c = [1, 2, 8, 27]
+   c = 1: lower 30029 = {30029: 1}, upper 30031 = {59: 1, 509: 1}
+   c = 2: lower 60059 = {19: 1, 29: 1, 109: 1}, upper 60061 = {17: 1, 3533: 1}
+   c = 8: lower 240239 = {79: 1, 3041: 1}, upper 240241 = {37: 1, 43: 1, 151: 1}
+   c = 27: lower 810809 = {810809: 1}, upper 810811 = {29: 1, 73: 1, 383: 1}
+bare: flank trays (modulus, d) [(30029, 1), (30031, 1), (60059, 1), (60061, 1), (240239, 1), (240241, 1), (810809, 1), (810811, 1)]
+      lanes guarded [2, 3, 5, 7, 11, 13]; sisters coprime to M (need the source tag): 8; sister pairs sharing a factor: 8; R = lcm of reduced periods has 44 digits
+yours: flank trays (modulus, d) [(150145, 5), (390403, 13), (300295, 5), (780793, 13), (1201195, 5), (3123133, 13), (4054045, 5), (10540543, 13)]
+      lanes guarded [2, 3, 5, 7, 11, 13]; sisters coprime to M (need the source tag): 0; sister pairs sharing a factor: 27; R = lcm of reduced periods has 44 digits
+swapped: flank trays (modulus, d) [(390377, 13), (150155, 5), (780767, 13), (300305, 5), (3123107, 13), (1201205, 5), (10540517, 13), (4054055, 5)]
+      lanes guarded [2, 3, 5, 7, 11, 13]; sisters coprime to M (need the source tag): 0; sister pairs sharing a factor: 28; R = lcm of reduced periods has 44 digits
+
+== F6 first: is the read changed by the seating? (inverse by inspection against extended Euclid) ==
+yours: (M/p)^-1 mod flank = -e c p on all 8 trays: True; the contract's overlapping-sister read equals the one-subtraction read e c (g - s) on 200000 sources per tray: True
+swapped: (M/p)^-1 mod flank = -e c p on all 8 trays: True; the contract's overlapping-sister read equals the one-subtraction read e c (g - s) on 200000 sources per tray: True
+
+== mandatory negative controls, each seating (sources inside the common window) ==
+bare: valid accepted 200000 of 200000; the two flank reads agree on 200000
+   1 tray 34 off by one: refused 200000
+   2 sister 57 stepped alone: refused 200000
+   2b lower flank tray stepped alone by 1: gates refuse 0; flank reads disagree on 200000
+   3 foreign reading spliced onto the lower flank tray: with source tags, refused 200000; arithmetic alone refuses 0; flank reads disagree on 199994
+   3u the same on the upper flank tray: arithmetic alone refuses 0; flank reads disagree on 199994
+   4 lane 2 off by one: refused 200000
+yours: valid accepted 200000 of 200000; the two flank reads agree on 200000
+   1 tray 34 off by one: refused 200000
+   2 sister 57 stepped alone: refused 200000
+   2b lower flank tray stepped alone by 1: gates refuse 200000; flank reads disagree on 200000
+   2c lower flank tray stepped alone by its lane 5: gates refuse 0; flank reads disagree on 200000
+   3 foreign reading spliced onto the lower flank tray: with source tags, refused n/a (no coprime sister; arithmetic only); arithmetic alone refuses 160070; flank reads disagree on 199994
+   3u the same on the upper flank tray: arithmetic alone refuses 184560; flank reads disagree on 199994
+   4 lane 2 off by one: refused 200000
+swapped: valid accepted 200000 of 200000; the two flank reads agree on 200000
+   1 tray 34 off by one: refused 200000
+   2 sister 57 stepped alone: refused 200000
+   2b lower flank tray stepped alone by 1: gates refuse 200000; flank reads disagree on 200000
+   2c lower flank tray stepped alone by its lane 13: gates refuse 0; flank reads disagree on 200000
+   3 foreign reading spliced onto the lower flank tray: with source tags, refused n/a (no coprime sister; arithmetic only); arithmetic alone refuses 184560; flank reads disagree on 199994
+   3u the same on the upper flank tray: arithmetic alone refuses 160070; flank reads disagree on 199994
+   4 lane 2 off by one: refused 200000
+bare seating, the contract's defect formula with its sign as written (e = +1), valid sources passing per lane: upper flank {2: 200000, 3: 200000, 5: 200000, 7: 200000, 11: 200000, 13: 200000} ; lower flank {2: 200000, 3: 66488, 5: 40174, 7: 28573, 11: 18288, 13: 15350}
+   with the flank's own sign e the lower flank passes on every lane: True
+
+== F1 reads (seating: yours; the other two seatings give the same numbers, checked) ==
+  c =  1: lower read K = c (s - g) mod 30029: exact 200000 of 200000; upper read K = c (g - s) mod 30031: exact 200000 of 200000 | mutants exact: signs swapped (7, 4); multiplier c+1 (7, 4)
+  c =  2: lower read K = c (s - g) mod 60059: exact 200000 of 200000; upper read K = c (g - s) mod 60061: exact 200000 of 200000 | mutants exact: signs swapped (6, 6); multiplier c+1 (6, 6)
+  c =  8: lower read K = c (s - g) mod 240239: exact 200000 of 200000; upper read K = c (g - s) mod 240241: exact 200000 of 200000 | mutants exact: signs swapped (2, 0); multiplier c+1 (2, 0)
+  c = 27: lower read K = c (s - g) mod 810809: exact 200000 of 200000; upper read K = c (g - s) mod 810811: exact 200000 of 200000 | mutants exact: signs swapped (0, 0); multiplier c+1 (0, 0)
+  mutant flank at distance 2 (modulus M + 2, read g - s): exact 6 of 200000
+  F1 total exact reads 1600000 of 1600000; the three seatings give identical reads: True
+
+== F2 steps, all trays together ==
+shell step: locks hold and g unchanged: True; c*s moves +1 on every lower flank and -1 on every upper flank, and both reads of K go up by one: True (8 trays)
+engine step: locks hold and g + 1: True; every sister reading +1: True
+
+== F3 the two reads against each other ==
+(a) inside the common window X < M (M - 1): lower read = upper read = K on 200000 of 200000
+(b) a fault d in the shell value (lanes consistent with it), 200000 sources, any d: lower read = K - c d and upper read = K + c d on every flank: True; such a state is refused by the lane locks on 200000 of 200000
+    small faults (|d| <= 100) on small windings: mean of the two reads = K on 100000 of 100000; half their difference = d on 100000 of 100000
+(c) one lane wrong (all 35 single-lane faults), windings below 1000, decoded from the two flank reads alone: located and corrected 700000 of 700000; not unique 0
+
+== F4 winding reversed ==
+reversed sources g - K M pass every lock: True; their shell reading is unchanged: True; every sister reading is the reflection 2g - s: True (15 trays)
+both reads of K change sign on every flank: True; on the c = 1 flanks s (2g - s) = g^2 - K^2: True; M^2 mod (M-1) = 1, M^2 mod (M+1) = 1
+
+== F5 the space around larger multiples (whole-number sources; seating: yours) ==
+  c = M^2 - 1, shell (M-1) M (M+1): flanks have 14 digits; both reads exact on 20000 of 20000; lane locks hold on 20000; inverse by inspection (-e c p) equals extended Euclid: True
+  the next: shell P^3 - P with P = (M-1) M (M+1): flanks have 41 digits; both reads exact on 20000 of 20000; lane locks hold on 20000; inverse by inspection (-e c p) equals extended Euclid: True
+
+== at the place it was first seen: shell 36, neighbours 35 and 37, the whole window 35 x 36 x 37 ==
+window 46620: distinct triples 46620 (every fibre one state); both reads exact on the whole window: True
+fibre sizes when a flank is dropped: lower dropped {35}, upper dropped {37}, both dropped {1295} = 35 x 37
+seated on the Safe Basis: 35 = 5 x 7 lies inside lanes 5 and 7 (gcd with M = 35); 37 with 13 is 481 = {13: 1, 37: 1}, already one of the standard seven

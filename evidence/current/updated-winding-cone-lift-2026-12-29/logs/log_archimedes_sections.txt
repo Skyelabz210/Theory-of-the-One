@@ -1,0 +1,32 @@
+PREREGISTERED (29 Dec 2026, afternoon). The Archimedes lead: whole-number sections of the cone.
+A1 (cone in cylinder). In d open directions the sites a disturbance can reach in t windings are those within t steps (sum of the d coordinate distances). With A_t their number and the cylinder taken as the last section repeated: sum_{t=0..T} A_t / ((T+1) A_T) is (T+1)/(2T+1) for d = 1, (2T^2+4T+3)/(3(2T^2+2T+1)) for d = 2, and tends to 1/(d+1): one third at two open directions, as for Archimedes' cone in its cylinder.
+A2 (sphere = cylinder minus double cone, section by section). With square sections in two directions, cylinder (2T+1)^2 and double cone (2|t|+1)^2 for t = -T..T, the difference is 4 (T(T+1) - |t|(|t|+1)), the whole-number form of R^2 - z^2. The three totals tend to 1 : 2 : 3.
+A3 (the content of a steady source is a parabola). Under the wave law with a unit source switched on at winding 0, the total field at winding K is exactly K(K+1)/2 in 1, 2 and 3 open directions (weights 1; 1/2 each; 1/3 each), and 5 times that for a source of strength 5. Its running total over the enclosing rectangle is exactly (T+2)/(3(T+1)), which tends to one third.
+A4 (the trays). On the trays 36 x 37 x 73 and on the lanes 7 x 11 x 13 the sections equal the open-space sections until the first tray wraps: last equal winding 17 and 3; every site is reached at winding 72 and 14.
+A5 (the spiral). A source X is the point at angle g/M of a turn and radius K + g/M = X/M: radius grows one winding per turn. The sum of g^2 over one turn divided by M^3 is exactly (M-1)(2M-1)/(6 M^2), which tends to one third.
+KILL: one T, K or t where a stated equality fails.
+sha256 of preregistration: 639fb32baf4b03624fe5db6815ec1e9ec1df04f1f7d1aeaf5662a997342e6df2
+
+== A1 the cone inside its cylinder ==
+sections A_t for t = 0..6:  d = 1: [1, 3, 5, 7, 9, 11, 13]  d = 2: [1, 5, 13, 25, 41, 61, 85]  d = 3: [1, 7, 25, 63, 129, 231, 377]
+closed forms hold for T = 0..199: d = 1 True; d = 2 True
+   d = 1: cone over cylinder at T = 10, 100: ['11/21', '101/201'] ; millionths at T = 100: 502487 (limit 1/2)
+   d = 2: cone over cylinder at T = 10, 100: ['81/221', '6801/20201'] ; millionths at T = 100: 336666 (limit 1/3)
+   d = 3: cone over cylinder at T = 10, 100: ['451/1561', '343501/1353601'] ; millionths at T = 100: 253768 (limit 1/4)
+
+== A2 sphere = cylinder minus double cone, section by section ==
+section identity for every T up to 399 and every t: True; at T = 100: double cone / cylinder = 2747401/8120601 (338324 millionths), sphere / cylinder = 5373200/8120601 (661675 millionths)
+
+== A3 the content of a steady source ==
+d = 1, weights 1/1 each, 60 windings: total field = K(K+1)/2 at every winding: True; strength 5 gives 5 times that: True
+d = 2, weights 1/2 each, 40 windings: total field = K(K+1)/2 at every winding: True; strength 5 gives 5 times that: True
+d = 3, weights 1/3 each, 22 windings: total field = K(K+1)/2 at every winding: True; strength 5 gives 5 times that: True
+running total over the enclosing rectangle = (T+2)/(3(T+1)) for T = 1..499: True; at T = 100: 34/101 (336633 millionths)  (0 s)
+
+== A4 sections on the trays ==
+trays (36, 37, 73) (97236 sites): sections equal the open-space sections up to winding 17; first difference at 18: 8472 against 8473; every site reached at winding 72; sum of the sections up to the last open winding over the cylinder: 1956/7175
+trays (7, 11, 13) (1001 sites): sections equal the open-space sections up to winding 3; first difference at 4: 127 against 129; every site reached at winding 14; sum of the sections up to the last open winding over the cylinder: 8/21
+
+== A5 the spiral ==
+radius K + g/M equals X/M (as M K + g = X, with K read on the upper flank, sources taken modulo M(M+1)): 200000 of 200000
+sum of g^2 over one turn / M^3 = (M-1)(2M-1)/(6 M^2): True; value 1803511711/5410805400 = 333316683 billionths; M-1 = 30029 and 2M-1 = 60059 are the lower flanks of the shells M and 2M

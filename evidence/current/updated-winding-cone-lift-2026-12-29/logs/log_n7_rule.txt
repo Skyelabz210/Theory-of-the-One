@@ -1,0 +1,38 @@
+PREREGISTERED (29 Dec 2026), written after one hand computation at p = 5 and before any run on other primes.
+Object: W_p = sum_{m=0}^{p-1} z^(m+1) ((1+z)...(1+z^m))^2 at a primitive p-th root of unity z (Ramanujan's f(z) = (4/3) W_p), p prime >= 5.
+Write W_p = sum_i c_i z^i, the c_i fixed up to one common shift. Put A = 24 i - 1 (the address of the exponent), sigma = +1 if p = 1 mod 3, -1 if p = 2 mod 3.
+RULE (primary): with the shift that makes c_i = 1 wherever -A is a non-residue mod p,
+   c_i = 1 + sigma                    if p divides A,
+   c_i = 1 + sigma*(+2)               if -A = n^2 mod p and the least absolute root n (|n| < p/2) is divisible by 3,
+   c_i = 1 + sigma*(-1)               if -A = n^2 mod p and that root is not divisible by 3.
+Equivalent closed form: W_p = (sigma/2) * sum_{|n| <= (p-1)/2} (3*[3 divides n] - 1) * z^((1 - n^2)/24).
+Range: every prime 5 <= p < 3000. KILL: one coefficient at one prime off the rule.
+MUTANTS that must fail: root taken in [0, p) ; sigma fixed to +1 ; 'divisible by 3' replaced by 'divisible by 2', 'by 4', 'by 5' ; exponents scrambled.
+sha256 of preregistration: 343627a487682410c1dc7163ce914be85e997f0bbad49ad230650803756b6ea8
+
+== oracle fidelity: modular route against exact integers ==
+14 primes, exact against modular differences: primes that disagree 0
+p = 5 exact coefficients: [69, 68, 68, 69, 67] -> differences from the smallest: [2, 1, 1, 2, 0] (hand computation: [69, 68, 68, 69, 67])
+
+== the rule, every prime 5 <= p < 3000 ==
+428 primes, 593818 coefficients, 36.8 s
+two moduli give different small values at 0 primes; non-residue class constant at 428 of 428 primes
+RULE: mismatching coefficients 98968 of 593818 ; primes with a mismatch: [(7, 2), (11, 2), (13, 2), (17, 2), (19, 4), (23, 4), (29, 4), (31, 6), (37, 6), (41, 6)]
+by p mod 3: primes {1: 207, 2: 221} coefficients {1: 283899, 2: 309919}
+values seen, p = 1 mod 3: {0: 94564, 1: 141846, 2: 207, 3: 47282} | p = 2 mod 3: {-1: 51469, 0: 221, 1: 154849, 2: 103380}
+mutants (mismatching coefficients; primes where the mutant fails, of 428 ):
+   root in [0,p): 98968 coefficients, 427 primes
+   sigma = +1: 202460 coefficients, 428 primes
+   div 2: 148456 coefficients, 428 primes
+   div 4: 123711 coefficients, 427 primes
+   div 5: 118762 coefficients, 426 primes
+   scrambled: 363187 coefficients, 428 primes
+p = 5: measured c = [2, 1, 1, 2, 0] ; rule = [2, 1, 1, 2, 0]
+p = 7: measured c = [3, 1, 0, 1, 1, 2, 0] ; rule = [0, 1, 3, 1, 1, 2, 0]
+p = 11: measured c = [2, 1, 1, 1, 2, 1, 0, 2, 1, 2, -1] ; rule = [2, 1, 1, 1, 2, 1, 0, -1, 1, 2, 2]
+p = 13: measured c = [3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0] ; rule = [0, 0, 1, 1, 3, 1, 2, 1, 0, 1, 1, 3, 0]
+p = 37: exponents with c = 3: [0, 11, 22, 30, 34, 35]
+        (1 - n^2)/24 mod p for n = 3, 6, 9, ... <= (p-1)/2: [3, 9, 11, 12, 22, 34] ; equal: False; exponent with c = 2: 17 = 1/24 mod p = 17
+p = 73: exponents with c = 3: [0, 16, 20, 32, 33, 46, 47, 58, 64, 66, 69, 71]
+        (1 - n^2)/24 mod p for n = 3, 6, 9, ... <= (p-1)/2: [6, 15, 16, 20, 21, 24, 32, 46, 52, 64, 67, 69] ; equal: False; exponent with c = 2: 70 = 1/24 mod p = 70
+

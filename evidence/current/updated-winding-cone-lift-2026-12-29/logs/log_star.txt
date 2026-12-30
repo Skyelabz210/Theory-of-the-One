@@ -1,0 +1,76 @@
+== A. The 36/37/73 star lift dropped onto the Safe Basis as sister trays ==
+S_3 = 37, S_4 = 73, S_3 - 1 = 36, S_4 - S_3 = 36, 6^2 = 36, 8 + C(8,2) = 36, 2 x 36 + 1 = 73
+shell 30030, tray 17: shared factor 1, reads K mod 17; inverse of 30030 mod 17 is -2 = 15; star anchor 2 x 30030 + 1 = 60061 = 17 x 3533
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 210210 exact; mutant tray read one step late: 0 refused, 0 exact
+shell 30030, tray 36: shared factor 6, reads K mod 6; inverse of 5005 mod 6 is -5 = 1
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 1339340 exact; mutant tray read one step late: 4000000 refused, 0 exact
+shell 30030, tray 37: shared factor 1, reads K mod 37; inverse of 30030 mod 37 is -8 = 29; star anchor 8 x 30030 + 1 = 240241 = 37 x 6493
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 90090 exact; mutant tray read one step late: 0 refused, 0 exact
+shell 30030, tray 73: shared factor 1, reads K mod 73; inverse of 30030 mod 73 is -27 = 46; star anchor 27 x 30030 + 1 = 810811 = 73 x 11107
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 30030 exact; mutant tray read one step late: 0 refused, 0 exact
+shell 30030, tray 97236: shared factor 6, reads K mod 16206; inverse of 5005 mod 16206 is -5783 = 10423
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 30030 exact; mutant tray read one step late: 4000000 refused, 0 exact
+limit of tray 36: X0 = 123456789012 and X0 + 30030 x 6 have the same readings: True; their windings differ by 6
+limit of tray 37: X0 = 123456789012 and X0 + 30030 x 37 have the same readings: True; their windings differ by 37
+limit of tray 73: X0 = 123456789012 and X0 + 30030 x 73 have the same readings: True; their windings differ by 73
+limit of tray 97236: X0 = 123456789012 and X0 + 30030 x 16206 have the same readings: True; their windings differ by 16206
+the one composite tray 97236 = 36 x 37 x 73 gives the same classes as trays 36, 37, 73 read separately: True
+winding classes visible: Safe Basis alone K mod 1; with lane 17: K mod 17; with 36, 37, 73: K mod 16206; all four: K mod 275502; number-line window 30030 x 275502 = 8273325060
+-- the other shell: K36 = floor(X/36), read by the Safe Basis itself and by the anchors --
+shell 36, tray 30030: shared factor 6, reads K mod 5005; inverse of 6 mod 5005 is -834 = 4171
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 828 exact; mutant tray read one step late: 4000000 refused, 0 exact
+shell 36, tray 37: shared factor 1, reads K mod 37; inverse of 36 mod 37 is -1 = 36; star anchor 1 x 36 + 1 = 37 = 37 x 1
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 108108 exact; mutant tray read one step late: 0 refused, 0 exact
+shell 36, tray 73: shared factor 1, reads K mod 73; inverse of 36 mod 73 is -2 = 71; star anchor 2 x 36 + 1 = 73 = 73 x 1
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 54828 exact; mutant tray read one step late: 0 refused, 0 exact
+shell 36, tray 17: shared factor 1, reads K mod 17; inverse of 36 mod 17 is -8 = 9; star anchor 8 x 36 + 1 = 289 = 17 x 17
+     exact on the window [-2000000, 2000000): 4000000 of 4000000; exact on 2000000 random X in +-10^12: 2000000; mutant inverse sign flipped: 235280 exact; mutant tray read one step late: 0 refused, 0 exact
+K36 mod lcm(5005, 37, 73, 17) = 229814585; 36 x 229814585 = 8273325060; same window as above: True
+tray 36 corrupted by e = 1..35 on 2000 sources (70000 faults): refused by the shared factor 6: 60000; pass the check with a wrong K mod 6: 10000; of those caught by trays 260 (K mod 2) and 819 (K mod 3): 10000
+
+== B. K-read and eigenvectors: sister clock against shell step ==
+tray 17 (clock mod 17): shell step X -> X + 30030 moves the clock by exactly 1 on 2000000 of 2000000; engine step X -> X + 1 moves it only on the carry edge r = 30029: 2000000 of 2000000 (62 edge states in the sample); on 100000 edge states it moves by 1: 100000
+tray 36 (clock mod 6): shell step X -> X + 30030 moves the clock by exactly 1 on 2000000 of 2000000; engine step X -> X + 1 moves it only on the carry edge r = 30029: 2000000 of 2000000 (62 edge states in the sample); on 100000 edge states it moves by 1: 100000
+tray 37 (clock mod 37): shell step X -> X + 30030 moves the clock by exactly 1 on 2000000 of 2000000; engine step X -> X + 1 moves it only on the carry edge r = 30029: 2000000 of 2000000 (62 edge states in the sample); on 100000 edge states it moves by 1: 100000
+tray 73 (clock mod 73): shell step X -> X + 30030 moves the clock by exactly 1 on 2000000 of 2000000; engine step X -> X + 1 moves it only on the carry edge r = 30029: 2000000 of 2000000 (62 edge states in the sample); on 100000 edge states it moves by 1: 100000
+tray 97236 (clock mod 16206): shell step X -> X + 30030 moves the clock by exactly 1 on 2000000 of 2000000; engine step X -> X + 1 moves it only on the carry edge r = 30029: 2000000 of 2000000 (62 edge states in the sample); on 100000 edge states it moves by 1: 100000
+star pair (6, 7), ring Z_42: det(x - H_ring) = product over the 7 winding momenta of det(x - H_shell(kappa)), H_shell = the 6-ring with phase w^kappa on the carry edge; at every x mod 43 (w = 4): True; at every x mod 127 (w = 2): True
+same with the phase moved from the carry edge to the edge 2 -> 3: product equal: True; each of the 7 x 43 shell determinants unchanged: True
+
+== C. The attached generalized-modular-inverse proof set ==
+M K = B (mod A), M in [-24, 24], A in [1, 30], B in [-16, 16]: 48510 cases; solvable iff gcd divides B, failures: 0; number of solutions mod A equals the gcd, failures: 0; formula's full solution set equals brute force, failures: 0
+   mutant nodiv: 1874 of 48510 cases wrong
+   mutant badperiod: 6327 of 48510 cases wrong
+   mutant norefuse: 12648 of 48510 cases wrong
+winding form r + M K = s (mod A) with signed r, s in [-7, 7], M in [-12, 12], A in [1, 20]: 112500 cases, failures: 0
+exact period of K -> M K mod A equals A / gcd(M, A): 7260 cases, failures: 0
+several trays, moduli from 1..8 in sets of 2 and 3 (image = compatible tuples, one per class mod lcm; residues mod Q left open = Q/gcd(Q, lcm); one corrupted tray seen iff the error is nonzero mod the shared gcd): {'sets': 156, 'image_differs': 0, 'target_count_wrong': 0, 'detection_checks': 124252, 'detection_wrong': 0}
+the paper's six examples: 6K=3 mod 10 -> None | 6K=2 mod 10 -> (2, 5) [2, 7] | K=1 mod 4 and K=2 mod 6: [] | K=5 mod 12 seen mod 24: [5, 17] | {4,9,25} one-to-one on 900: True | {6,10,15} distinct tuples on 0..899: 30
+brute force over every state: sisters [17] beside the Safe Basis fix K mod Q exactly for Q in [17]; predicted (Q divides lcm of reduced periods = 17): [17]; agree: True
+brute force over every state: sisters [59] beside the Safe Basis fix K mod Q exactly for Q in [59]; predicted (Q divides lcm of reduced periods = 59): [59]; agree: True
+brute force over every state: sisters [36] beside the Safe Basis fix K mod Q exactly for Q in [2, 3, 6]; predicted (Q divides lcm of reduced periods = 6): [2, 3, 6]; agree: True
+brute force over every state: sisters [37] beside the Safe Basis fix K mod Q exactly for Q in [37]; predicted (Q divides lcm of reduced periods = 37): [37]; agree: True
+brute force over every state: sisters [260] beside the Safe Basis fix K mod Q exactly for Q in [2]; predicted (Q divides lcm of reduced periods = 2): [2]; agree: True
+brute force over every state: sisters [34, 819] beside the Safe Basis fix K mod Q exactly for Q in [3, 17, 51]; predicted (Q divides lcm of reduced periods = 51): [3, 17, 51]; agree: True
+brute force over every state: sisters [36, 37] beside the Safe Basis fix K mod Q exactly for Q in [2, 3, 6, 37, 222]; predicted (Q divides lcm of reduced periods = 222): [2, 3, 6, 37, 222]; agree: True
+
+== D. Six-lane 3-SAT paper: the gate algebra rebuilt from its section 3 ==
+census of the 256 formulas on 8 assignments: {'pairs': 2048, 'mismatches': 0, 'lane_violations': 0, 'fold_mismatches': 0, 'SAT': 255, 'UNSAT': 1}
+fixture (x or not y or z) and (not x or y or z): satisfying assignments xyz = ['000', '001', '011', '101', '110', '111']
+   mutant nosub: {'pairs': 2048, 'mismatches': 2016, 'lane_violations': 1935, 'fold_mismatches': 256, 'SAT': 0, 'UNSAT': 0}
+   mutant signflip: {'pairs': 2048, 'mismatches': 2032, 'lane_violations': 2032, 'fold_mismatches': 256, 'SAT': 0, 'UNSAT': 0}
+quotient stage on all 30030 six-tuples: distinct outputs 15015; each from exactly two inputs: True; distinct (output, remainder digit) pairs 30030; odd lanes recovered as 2q + r, failures: 0; each odd output lane uniform: True; lane 2 as a function of output lane 3: [(0, 0), (1, 1), (2, 0)]
+beyond the paper's windows: (r_2 - r_3) mod 3 = floor(X/2) mod 3 for every X in [-3000, 3000): True; odd-lane quotient = floor(X/2) mod p for every X in [-3000, 3000) and p in 3,5,7,11,13: True
+
+== E. Operator Atlas paper: its table of ten named schemas, a = 100, b = 7 on lanes 3,5,7,11,13 ==
+XXXXX: lane results [[1], [2], [2], [7], [9]] ; paper [1, 2, 2, 7, 9] : True ; integer with those readings below 15015: [5287] ; paper 5287 : True
+YYYYY: lane results [[1], [0], [0], [1], [7]] ; paper [1, 0, 0, 1, 7] : True ; integer with those readings below 15015: [9835] ; paper 9835 : True
+AAXXX: lane results [[2], [2], [2], [7], [9]] ; paper [2, 2, 2, 7, 9] : True ; integer with those readings below 15015: [10292] ; paper 10292 : True
+XXMMM: lane results [[1], [2], [0], [7], [11]] ; paper [1, 2, 0, 7, 11] : True ; integer with those readings below 15015: [12712] ; paper 12712 : True
+RRRRR: lane results [[1, 2], [0], [3, 4], [1, 10], [3, 10]] ; paper [1, 0, 4, 1, 3] : True ; integer with those readings below 15015: [10000] ; paper 10000 : True
+AARRR: lane results [[2], [2], [3, 4], [1, 10], [3, 10]] ; paper [2, 2, 4, 1, 3] : True ; integer with those readings below 15015: [12002] ; paper 12002 : True
+QQXXX: lane results [[1], [0], [2], [7], [9]] ; paper [1, 0, 2, 7, 9] : True ; integer with those readings below 15015: [8290] ; paper 8290 : True
+XYXYX: lane results [[1], [0], [2], [1], [9]] ; paper [1, 0, 2, 1, 9] : True ; integer with those readings below 15015: [100] ; paper 100 : True
+CXCXC: lane results [[0], [2], [0], [7], [1]] ; paper [0, 2, 0, 7, 1] : True ; integer with those readings below 15015: [13482] ; paper 13482 : True
+XAYMX: lane results [[1], [2], [0], [7], [9]] ; paper [1, 2, 0, 7, 9] : True ; integer with those readings below 15015: [13867] ; paper 13867 : True
+lane rows matching: 10 of 10; integers matching: 10 of 10; 12^5 = 248832

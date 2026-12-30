@@ -1,0 +1,56 @@
+PREREGISTERED (29 Dec 2026, night). THE PULL AT A POINT on the star torus 36 x 37 x 73 (97,236 sites): the link the record has carried as open since section 10 (my prediction T1b failed at boundary 12; node S1 / Q1). Route (the other session's diagonal form, with sizes added): the lanewise operator L = sum over the three directions of (2 - step - step back) is diagonal in the three ring modes, so the potential of one unit source with the uniform background (L G = source - 1/V, sum G = 0) is G(x) = (1/V) sum over modes of cos cos cos / level. Every cosine is enclosed between two whole numbers over 2^240 (pi by Machin's formula, cosine by its alternating series, whole-number arithmetic, every rounding outward), so every printed number is a proved two-sided bound. No floating point.
+J0 (the judge is tested first). On the ring of 73 the same pipeline must enclose the record's exact closed form G(d) = ((N^2-1)/12 - d(N-d)/2)/N at every d. On the star torus the summed pull out of the boxes of half-side 1..6 must enclose the flux law's exact value 1 - (2r+1)^3/V.
+P1. On each axis the pull F(r) = G(r) - G(r+1) is positive and falls with r for r = 0..15.
+P2 (inverse square at a point). For r = 3..8 on each of the three axes, 4 pi (r + 1/2)^2 F(r) lies between 0.92 and 1.10. Equivalently the pull on the axis is 6/pi times the box's mean pull 1/(6 (2r+1)^2), inside that band.
+P3 (same distance, different direction). The potential at the 9 sites (5,0,0), (0,5,0), (0,0,5), (3,4,0) and its arrangements differs by less than 3 per cent of 1/(4 pi 5).
+P4 (measured). Einstein's form (L + lambda) psi = source with lambda = 1/V along the 73 axis: how far its pull is from the background form's.
+P5 (measured). Far along the 73 axis, where only one direction is still open, the point pull against the one-direction mean pull (1 - (2r+1)/73)/(2 x 36 x 37).
+A claim that fails is listed; the run continues.
+sha256 of preregistration: e788f972a0d6e4efd46e70ef3aa1078ea52b6e727b735763844cafbd4cadf36b
+
+pi enclosed: 3.141592653589793238462643383279 (width 1 units of 2^-240)
+== J0a the judge on the ring of 73 against the exact closed form ==
+enclosure holds the exact value at 73 of 73 sites; widest enclosure 66436 units of 2^-240
+modes summed: 97235; potential at the source between 0.248796272583356 (three axis routes agree: True)   (0 s)
+potential enclosed at the 512 sites of the corner 0..7 in each direction   (1 s)
+the two routes (axis sums and corner sums) enclose common values on all three axes, r = 0..7: True
+
+== J0b the flux law at boxes of half-side 1..6, from the point values ==
+(half-side, boundary edges, exact 1 - (2r+1)^3/V, enclosed by the summed point pulls): [(1, 54, '10801/10804', True), (2, 150, '97111/97236', True), (3, 294, '96893/97236', True), (4, 486, '10723/10804', True), (5, 726, '95905/97236', True), (6, 1014, '95039/97236', True)]
+
+== P1, P2 the pull on each axis ==
+P1 positive and falling for r = 0..15 on all three axes: True
+  r | pull on axis 36 | 37 | 73 | 4 pi (r+1/2)^2 x pull on 36 | 37 | 73 | the same divided by 1 + 1/(r+1/2)^2 (axis 73) | box mean pull 1/(6(2r+1)^2) with background
+   0 | 0.166662768 | 0.166663162 | 0.166668926 | 0.523586 | 0.523587 | 0.523605 | 0.104721 | 97235/583416
+   1 | 0.043163293 | 0.043164480 | 0.043181780 | 1.220413 | 1.220446 | 1.220936 | 0.845263 | 10801/583416
+   2 | 0.015324494 | 0.015326480 | 0.015355343 | 1.203582 | 1.203738 | 1.206005 | 1.039660 | 97111/14585400
+   3 | 0.007228418 | 0.007231216 | 0.007271689 | 1.112728 | 1.113159 | 1.119389 | 1.034907 | 96893/28587384
+   4 | 0.004151508 | 0.004155139 | 0.004207293 | 1.056430 | 1.057354 | 1.070625 | 1.020243 | 10723/5250744
+   5 | 0.002691283 | 0.002695774 | 0.002759712 | 1.023044 | 1.024752 | 1.049057 | 1.015487 | 95905/70593336
+   6 | 0.001879980 | 0.001885369 | 0.001961232 | 0.998136 | 1.000997 | 1.041275 | 1.017199 | 95039/98597304
+   7 | 0.001378081 | 0.001384418 | 0.001472396 | 0.974108 | 0.978587 | 1.040775 | 1.022596 | 10429/14585400
+   8 | 0.001042993 | 0.001050342 | 0.001150688 | 0.946955 | 0.953627 | 1.044733 | 1.030471 | 92323/168607224
+   9 | 0.000805955 | 0.000814399 | 0.000927444 | 0.914046 | 0.923622 | 1.051828 | 1.040301 | 90377/210613176
+  10 | 0.000630229 | 0.000639876 | 0.000766047 | 0.873146 | 0.886511 | 1.061314 | 1.051774 | 9775/28587384
+  11 | 0.000494606 | 0.000505591 | 0.000645438 | 0.821986 | 0.840243 | 1.072655 | 1.064605 | 85069/308627064
+  12 | 0.000386055 | 0.000398552 | 0.000552777 | 0.758018 | 0.782556 | 1.085376 | 1.078474 | 81611/364635000
+  13 | 0.000296142 | 0.000310372 | 0.000479865 | 0.678230 | 0.710822 | 1.098999 | 1.093001 | 8617/47256696
+  14 | 0.000219129 | 0.000235375 | 0.000421263 | 0.578956 | 0.621880 | 1.113011 | 1.107742 | 72847/490652856
+  15 | 0.000150918 | 0.000169540 | 0.000373246 | 0.455634 | 0.511855 | 1.126858 | 1.122188 | 67445/560662776
+  16 | 0.000088416 | 0.000109877 | 0.000333199 | 0.302488 | 0.375911 | 1.139938 | 1.135767 | 6811/70593336
+P2 for r = 3..8 on all three axes, 4 pi (r+1/2)^2 x pull between 0.92 and 1.10: False
+
+== P3 same distance, different direction ==
+potential at distance 5: (5, 0, 0): 0.012265788, (0, 5, 0): 0.012255792, (0, 0, 5): 0.012111238, (3, 4, 0): 0.012054596, (4, 3, 0): 0.012057389, (3, 0, 4): 0.011962823, (4, 0, 3): 0.012006066, (0, 3, 4): 0.011959432, (0, 4, 3): 0.011999881
+largest minus smallest, as a share of 1/(4 pi 5): 0.019248; below 0.03: True
+  distance^2 = 9: (3, 0, 0): 0.023645715, (0, 0, 3): 0.023590221, (2, 2, 1): 0.022251174, (1, 2, 2): 0.022232754, (2, 1, 2): 0.022233926
+  distance^2 = 36: (6, 0, 0): 0.009574505, (0, 0, 6): 0.009351525, (4, 4, 2): 0.009390565, (2, 4, 4): 0.009317534, (4, 2, 4): 0.009322075
+  distance^2 = 49: (7, 0, 0): 0.007694524, (0, 0, 7): 0.007390293, (6, 3, 2): 0.007591117, (2, 3, 6): 0.007394628, (3, 6, 2): 0.007580386
+
+== P4 Einstein's form at lambda = 1/V, along the 73 axis ==
+pull of the background form minus pull of Einstein's form, r = 0..16: at most 1153 parts per million of the pull; at r = 0: 0.166668491 against 0.166668926
+
+== P5 far along the 73 axis: one open direction ==
+point pull over the one-direction mean pull (1 - (2r+1)/73)/2664: r = 10: 2.864898; r = 14: 1.861907; r = 18: 1.458443; r = 22: 1.269664; r = 26: 1.175019; r = 30: 1.127700; r = 34: 1.107837
+
+claims failed: ['P2']   (1 s)

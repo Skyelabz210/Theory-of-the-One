@@ -105,6 +105,20 @@ The core proof check passes **498 theorems in 39 files** (25 December 2026, `pyt
 
 The signed StarLift/fifth-operator endpoint now has a reproducible [local NINE65 producer-to-consumer path](docs/reviews/order34-execution.md), including the exact tolerance-1 certificate and an independent Lean/Arb replay. The producer binds the source event inside trusted plaintext Rust execution. See the [technical white paper](docs/reviews/order34-white-paper.md) for the proof, evidence, and scope; authenticated encrypted ingress is separate.
 
+## The updated winding: both neighbours of the shell, the cone, and the carry
+
+The adjacent read has two orientations, and held together they are one object. For a shell $M$, a multiple $c$ and $g=X\bmod M$, the winding is one subtraction on each neighbour, with no inverse: $K\equiv c(s_{\rm lo}-g)\pmod{cM-1}$ and $K\equiv c(g-s_{\rm up})\pmod{cM+1}$. Under the instance contract 1,600,000 of 1,600,000 reads were exact, and the two congruences hold at every source of every window for shells 2 to 120. The two reads check each other: a wrong shell value makes them disagree whenever $M(cM-1)\le\operatorname{lcm}(cM-1,cM+1)$, which fails only at $c=1$ with $M$ odd, on exactly $(M-1)^2$ pairs. On the Safe Basis 840,000 of 840,000 single-lane faults were located and corrected. [Record and reproduction](evidence/current/updated-winding-cone-lift-2026-12-29/README.md) · [Report](evidence/current/updated-winding-cone-lift-2026-12-29/REPORT.md) · [White paper](evidence/current/updated-winding-cone-lift-2026-12-29/WHITE_PAPER.md)
+
+At $c=1$ the two flank readings are $u=g+K$ and $v=g-K$ inside the window $K\le g\le M-2-K$. Every field $F[u]+H[v]$ satisfies $\varphi(X+1)+\varphi(X-1)=\varphi(X+M)+\varphi(X-M)$, which is the identity $U+U^{-1}-U^{M}-U^{-M}=-U^{-M}(U^{M-1}-1)(U^{M+1}-1)$ in the step $U$. A disturbance moves at most one phase step per winding, a whole-number energy is conserved, $g^2-K^2=uv$ is multiplicative, and $K/g$ composes by $(x+y)/(1+xy)$.
+
+The winding itself obeys that law with a source: $WK=[g=M-1]-[g=0]$, the carry, one unit per wrap (204,000 of 204,000 sources). On a closed ring a one-signed source has no field alone. Closure forces the uniform background $1/V$, and the carry's potential is $t(M-t)/(2M)$ with $t=(g+1)\bmod M$. The flux out of any box equals the source inside minus the box's share of the background, so the mean pull is inverse square in three open directions. On the $36\times37\times73$ torus, proved two-sided bounds put $4\pi(r+\tfrac12)^2$ times the pull at a point between 0.947 and 1.071 for $r=4,\dots,8$ on all three axes.
+
+The carry chain shows the same space between the neighbours. For $n$ summands in base $M$ its count matrix is the identity modulo $M-1$ and $(-1)^n$ times the reversal modulo $M+1$ when $n!$ is prime to that neighbour, so neither neighbour sees a current. Every current is zero for $n=2,3$. For $n=4$ it is $(M^2-1)/(144M^3)$ on one cycle at every base, because each count is one polynomial in $M$. Its entropy production is $\frac{M^2-1}{36M^3}\operatorname{artanh}\frac{4M}{11M^2-36}$, with leading term $1/(99M^2)$.
+
+For Ramanujan's third-order $f$ at a root of unity of odd order $h$, $(4/3)W_h(z)=2\sum_{m=1}^{6h}\chi(m)\left(\tfrac12-\tfrac{m}{6h}\right)z^{-(m^2-1)/24}$, with $\chi(m)=\pm1$ for $m\equiv1,5\pmod 6$ and $W_h$ one lap sum. It is derived from his lost-notebook identity and checked from the definition on 153 odd orders. The coefficient steps of his squares table (paper 18, Table VI) hold on every line from 18 to 64 squares at 192 later addresses, and the printed 22-squares line carries $2^{13}$ where $2^{11}$ belongs.
+
+These are exact integer and rational runs with written proofs in the report; none of this section is Lean-checked yet. One result is a hypothesis test: when the coupling of the two flanks follows the carry's potential, a packet at rest in the exactly unitary two-flank walk falls toward the carry at the rate $s'/s$, from both sides. The rule that would set that coupling from inside the machine, and a wave law for light whose cone tilts, are open. The working name for the two-sided lift is the Ramanujan cone lift.
+
 ## Read the project in four layers
 
 | Layer | Purpose | Start here |
@@ -122,6 +136,7 @@ This repository begins with the foundation and formal source package. Production
 - Editable thesis and its original figures and exact finite checker.
 - Standalone Lean source package pinned to `leanprover/lean4:v4.27.0-rc1`.
 - [Source reconciliation](docs/SOURCE_RECONCILIATION.md), publication hashes and separate historical/current evidence.
+- [The updated winding — 27 to 29 December 2026](evidence/current/updated-winding-cone-lift-2026-12-29/README.md): the running report with every run's exact output, the white paper, 38 logs, the notebook, and the code of all 55 cells.
 
 The [16 November 2026 deep review](docs/reviews/2026-11-16-deep-analysis.md) checked the complete 61-file source snapshot. Fresh pinned Lean verification passed all **130 theorem declarations**; the package build and **1,809 executable comparison/divmod/GCD pairs plus four controls** passed. The integer reference checker passed **821,881 assertions**. See [verification status](evidence/STATUS.md) and the [manuscript-to-Lean coverage map](docs/reviews/2026-11-16-formal-coverage.md) for the exact scope. These results cover the stated arithmetic contracts; application integration and performance have their own evidence requirements.
 

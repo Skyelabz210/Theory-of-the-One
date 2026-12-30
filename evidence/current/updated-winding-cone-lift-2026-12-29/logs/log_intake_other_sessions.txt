@@ -1,0 +1,87 @@
+PREREGISTERED (29 Dec 2026, 18:25). INTAKE of eight attachments from other sessions; the load-bearing claims rerun by the route (new code from the equations, a new printed seed, full windows, other shells, computed sets, a short reason per claim). Nothing is imported from those sessions.
+I1 (another Claude session; exact condition of the two-flank check). The check is complete exactly when the window M(cM - 1) does not exceed lcm(cM - 1, cM + 1). It fails only at c = 1 with M odd, on exactly (M - 1)^2 (source, wrong value) pairs, the pairs X and X +- (M^2 - 1)/2. Reason: agreeing reads give a number of the window equal to X modulo the lcm; the lcm is c^2 M^2 - 1 for cM even and half of that for cM odd; the half exceeds the window unless c = 1. Checks: every source and every wrong value at shells 2..40, c = 1..4, the accepted set against the predicted set; shell 15015 at c = 2 and 3.
+I2 (another agent, no run of its own; carry chain). The count matrix N of n summands in base M is the identity modulo M - 1 exactly when gcd(n!, M - 1) = 1, and (-1)^n times the reversal modulo M + 1 exactly when gcd(n!, M + 1) = 1. Checks: n = 2..8, M = 2..80, computed set against predicted set.
+I3 (the same agent). For n >= 4 and every M >= 2 the chain has a nonzero current: on the edge (0, M) with no way back when 2 <= M <= n - 2, on the edge (0, n - 2) when M >= n - 1; for n = 2, 3 every current is zero. The current on (0, n - 2) is (M^2 - 1) q(M) / (n! M^(n-1)) with q a polynomial of degree n - 4 whose leading coefficient is n (2^(n-2) (n - 5) + n + 1) / n!. Checks: n = 2..9, M = 2..n + 13.
+I4 (the same agent's cusp argument, restated in my terms). For odd s, J = floor((s-1)/4), m0 = s - 4J, the J coefficients of the line for 2s squares satisfy, for k' = 0..J-1, sum_j K_j (-1)^j 2^(2s-12j) [X^(k'-J+j)] psi^(2s-8j) phi4^(8j) = -4 e sum_(d | m) chi4(d) d^(s-1), m = m0 + 4k', e = (-1)^((s-1)/2), psi = sum X^(i(i+1)/2), phi4 = sum (-1)^i X^(i^2). Checks: every odd s from 9 to 101 against the judge of sections 27 and 28. I4b (measured, no kill): the same equations for k' = J..J+3 with the term D 2^(2s-1) [X^(k'-J)] psi^(2s) added. Mutants: K_J moved by 1; the sign e flipped.
+I5 (closed forms generated from I4, not fitted). With K_(J-k) = (-1)^(J-k) 2^(12(J-k)-2s) (-4e) P_k(s): P_k = sum_(d | m0+4k) chi4(d) d^(s-1) - sum_(i<k) P_i c_(i,k)(s). Expected: P_1, P_2, P_3 on s = 4n+1 equal the other session's fitted forms; in P_4 the coefficient of 17^(s-1) is 1 and of 13^(s-1) is 4s - 78 (the other agent's prediction); on s = 4n+3 the second-last coefficient is K_(n-1) = (-1)^n 2^(s-19) (7^(s-1) + (4s - 18) 3^(s-1) - 4s + 17) (mine, derived before this run). Every rung k = 0..6 equals the judge on every line that has it.
+I6 (exploration, no kill): the same sum on even s, searched for a divisor-sum form.
+I7 (another agent's stacking note, no run of its own, plus mine). Its arithmetic: 37, 71, 73, 107, 109 prime; 6^2, 27^2, 33^2 = -1 mod 37, 73, 109; 109 | 2M - 1 and 107M + 1, 71 | 24M + 1, 107 | 26M - 1; one-subtraction reads of K on those trays. Mine: a star number 6n(n-1) + 1 is 1 mod 36 exactly when n is not 2 mod 3, and then it is 36k + 1 with k a generalized pentagonal number and 24k + 1 = (2n - 1)^2; so 37 and 73 (k = 1, 2) are followed by 181 (k = 5), not 109 (k = 3). Reason: 6n(n-1)/36 = n(n-1)/6, an integer iff 3 | n(n-1); n = 3j gives j(3j-1)/2, n = 3j+1 gives j(3j+1)/2.
+I8 (mine, applying the closed-space obstruction to the record's source seam). On a closed ring the wave operator sums to zero, so a one-signed source alone has no field. With the uniform background, W h = carry - 1/M has the solution h(g) = t(M - t)/(2M), t = (g + 1) mod M, zero only at the wrap; the pull across an interval of half-side r around the wrap is 1 - (2r + 1)/M. Einstein's form on small shells: mean -1/(M lambda), flux 1 + lambda sum_B phi.
+A claim that fails is listed; the run continues.
+seed: 3912457162
+sha256 of preregistration: 9a9f453455b0498375f9054e9e590639ded4b703ecc11adf0e915aa0e6caec22
+
+== I1 the exact condition of the two-flank check ==
+shells 2..40, c = 1..4: 6417320 (source, wrong value) cases; accepted set = predicted set at every (shell, c): True
+(shell, c) with any accepted wrong value: exactly the odd shells at c = 1, with (M - 1)^2 pairs each: True; e.g. [(3, 1, 4), (5, 1, 16), (7, 1, 36), (9, 1, 64)]
+shell 15015 (lane 2 removed), c = 1: flanks 15014, 15016, gcd 2; shifts 7507, 7508 and a random one accepted on 49998 of 150000
+shell 15015 (lane 2 removed), c = 2: flanks 30029, 30031, gcd 1; shifts 7507, 7508 and a random one accepted on 0 of 150000
+shell 15015 (lane 2 removed), c = 3: flanks 45044, 45046, gcd 2; shifts 7507, 7508 and a random one accepted on 0 of 150000
+(1 s)
+
+== I2, I3 the carry chain: both flank reads and the currents ==
+n = 2..8, M = 2..80 (553 pairs): N = I mod (M - 1) exactly when gcd(n!, M - 1) = 1 on 553; N = (-1)^n reversal mod (M + 1) exactly when gcd(n!, M + 1) = 1 on 553; exceptions [] []
+Eulerian law stationary at every (n, M): True; n = 2, 3: every current zero: True
+n = 4..9, M = 2..n+13: the named edge carries a positive current on 111 of 111 (of them 21 one-way edges (0, M) with M <= n - 2): True
+current on (0, n-2) = (M^2 - 1) q(M)/(n! M^(n-1)) with q of degree n - 4: [True, True, True, True, True, True]; leading coefficient n(2^(n-2)(n-5) + n + 1)/n!: [True, True, True, True, True, True]
+(1 s)
+
+== I4 the squares lines read from the other end ==
+judge: the basis written as theta^(2s) x^j equals the product form of section 28 on 18, 30, 40, 46 squares: True; the recorded lines for 18, 22, 30 squares reproduced: True; later-address mismatches on lines 18..202 squares: 0
+odd s = 9..101 (47 lines, 18 to 202 squares): the J equations below the theta term: 623 of 623 hold: True; four more equations per line with the theta term (I4b): 188 of 188 hold
+mutants: last coefficient moved by 1 breaks the equations on 47 of 47 lines; sign e flipped breaks them on 47 of 47
+(1 s)
+
+== I5 every rung as a closed form, generated (not fitted) ==
+s = 4n+1: P_1 = (1) 5^(s-1) + (4 s - 5); equal to the other agent's formula: True
+P_2 = (1) 9^(s-1) + (4 s - 30) 5^(s-1) + (-1) 3^(s-1) + (8 s^2 - 112 s + 130); equal to the other session's fitted form: True
+P_3 = (1) 13^(s-1) + (4 s - 54) 9^(s-1) + (8 s^2 - 212 s + 1155) 5^(s-1) + (-4 s + 54) 3^(s-1) + (32/3 s^3 - 408 s^2 + 12604/3 s - 4756); equal to the other session's fitted form: True
+P_4 = (1) 17^(s-1) + (4 s - 78) 13^(s-1) + (8 s^2 - 308 s + 2727) 9^(s-1) + (32/3 s^3 - 608 s^2 + 31804/3 s - 50530) 5^(s-1) + (-8 s^2 + 308 s - 2727) 3^(s-1) + (32/3 s^4 - 2368/3 s^3 + 59992/3 s^2 - 543980/3 s + 202707)
+in P_4 the coefficient of 17^(s-1) is 1 and of 13^(s-1) is 4s - 78 (the other agent's prediction): True
+P_5 = (1) 21^(s-1) + (4 s - 102) 17^(s-1) + (8 s^2 - 404 s + 4875) 13^(s-1) + (32/3 s^3 - 800 s^2 + 57292/3 s - 139554) 9^(s-1) + (-1) 7^(s-1) + (32/3 s^4 - 1056 s^3 + 112192/3 s^2 - 539256 s + 2386905) 5^(s-1) + (-32/3 s^3 + 800 s^2 - 57292/3 s + 139553) 3^(s-1) + (128/15 s^5 - 3104/3 s^4 + 143296/3 s^3 - 3014344/3 s^2 + 127416632/15 s - 9424781)
+s = 4n+3: P_0 = (-1) 3^(s-1) + (1); P_1 = (-1) 7^(s-1) + (-4 s + 18) 3^(s-1) + (4 s - 17); equal to the form derived before the run: True; P_2 = (-1) 11^(s-1) + (-4 s + 42) 7^(s-1) + (-8 s^2 + 164 s - 585) 3^(s-1) + (8 s^2 - 160 s + 544)
+rungs k = 0..6 against the judge on every odd line 18..202 squares: 299 of 299: True; by (s mod 4, rung): (1,0) 24/24, (1,1) 24/24, (1,2) 23/23, (1,3) 22/22, (1,4) 21/21, (1,5) 20/20, (1,6) 19/19, (3,0) 23/23, (3,1) 23/23, (3,2) 22/22, (3,3) 21/21, (3,4) 20/20, (3,5) 19/19, (3,6) 18/18
+22 squares from the s = 4n+3 form: K_1 = 1109416 (the judge of section 27: 1109416; the 1927 print: 1103272); 30 squares: K_2 = -42401497344 (record: -42401497344)
+last coefficient a pure power of 2, by line: {18: True, 20: True, 22: False, 24: True, 26: True, 28: True, 30: False, 32: True, 34: True, 36: True, 38: False, 40: True}
+(1 s)
+
+== I6 even s: the same sum, searched for a divisor-sum form (no kill) ==
+s = 0 mod 4, form [u = m/1, u/d odd]: holds on 12 lines s = [16, 20, 24, 28, 32, 36]...; constant R/form: ['-1/512', '-1/32768', '-1/262144', '-1/8388608', '-1/16777216']; constant / numerator of the Eisenstein constant: ['-1/32768', '-1/524288', '-1/8388608', '-1/134217728', '-1/2147483648']
+s = 0 mod 4, form [u = m/2, u/d odd]: holds on 12 lines s = [16, 20, 24, 28, 32, 36]...; constant R/form: ['-64', '-16', '-32', '-16', '-128']; constant / numerator of the Eisenstein constant: ['-1', '-1', '-1', '-1', '-1']
+s = 0 mod 4, form [u = m/4, u/d odd]: holds on 12 lines s = [16, 20, 24, 28, 32, 36]...; constant R/form: ['-2097152', '-8388608', '-268435456', '-2147483648', '-274877906944']; constant / numerator of the Eisenstein constant: ['-32768', '-524288', '-8388608', '-134217728', '-2147483648']
+s = 2 mod 4, form [u = m/1, (-1)^(d+u/d)]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['8/8193', '8/131073', '8/2097153', '8/33554433', '8/536870913']; constant / numerator of the Eisenstein constant: ['1/8193', '1/131073', '1/2097153', '1/33554433', '1/536870913']
+s = 2 mod 4, form [u = m/1, (-1)^(u/d)]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['8/8191', '8/131071', '8/2097151', '8/33554431', '8/536870911']; constant / numerator of the Eisenstein constant: ['1/8191', '1/131071', '1/2097151', '1/33554431', '1/536870911']
+s = 2 mod 4, form [u = m/1, (-1)^d]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8/8191', '-8/131071', '-8/2097151', '-8/33554431', '-8/536870911']; constant / numerator of the Eisenstein constant: ['-1/8191', '-1/131071', '-1/2097151', '-1/33554431', '-1/536870911']
+s = 2 mod 4, form [u = m/1, odd d]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8', '-8', '-8', '-8', '-8']; constant / numerator of the Eisenstein constant: ['-1', '-1', '-1', '-1', '-1']
+s = 2 mod 4, form [u = m/1, sum d^e]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8/8193', '-8/131073', '-8/2097153', '-8/33554433', '-8/536870913']; constant / numerator of the Eisenstein constant: ['-1/8193', '-1/131073', '-1/2097153', '-1/33554433', '-1/536870913']
+s = 2 mod 4, form [u = m/1, u/d even]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8', '-8', '-8', '-8', '-8']; constant / numerator of the Eisenstein constant: ['-1', '-1', '-1', '-1', '-1']
+s = 2 mod 4, form [u = m/1, u/d odd]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-1/1024', '-1/16384', '-1/262144', '-1/4194304', '-1/67108864']; constant / numerator of the Eisenstein constant: ['-1/8192', '-1/131072', '-1/2097152', '-1/33554432', '-1/536870912']
+s = 2 mod 4, form [u = m/2, (-1)^(d+u/d)]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8', '-8', '-8', '-8', '-8']; constant / numerator of the Eisenstein constant: ['-1', '-1', '-1', '-1', '-1']
+s = 2 mod 4, form [u = m/2, (-1)^(u/d)]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['8', '8', '8', '8', '8']; constant / numerator of the Eisenstein constant: ['1', '1', '1', '1', '1']
+s = 2 mod 4, form [u = m/2, (-1)^d]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['8', '8', '8', '8', '8']; constant / numerator of the Eisenstein constant: ['1', '1', '1', '1', '1']
+s = 2 mod 4, form [u = m/2, odd d]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8', '-8', '-8', '-8', '-8']; constant / numerator of the Eisenstein constant: ['-1', '-1', '-1', '-1', '-1']
+s = 2 mod 4, form [u = m/2, sum d^e]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8', '-8', '-8', '-8', '-8']; constant / numerator of the Eisenstein constant: ['-1', '-1', '-1', '-1', '-1']
+s = 2 mod 4, form [u = m/2, u/d odd]: holds on 12 lines s = [14, 18, 22, 26, 30, 34]...; constant R/form: ['-8', '-8', '-8', '-8', '-8']; constant / numerator of the Eisenstein constant: ['-1', '-1', '-1', '-1', '-1']
+(1 s)
+
+== I7 the stacking note, and star numbers ==
+37, 71, 73, 107, 109 prime, 35 = 5 x 7, 6^2 = 27^2 = 33^2 = -1 on 37, 73, 109: True; 109 | 2M - 1 and 107M + 1, 71 | 24M + 1, 107 | 26M - 1, 37 | 8M + 1, 73 | 27M + 1, 16206 x 109 = 1766454: True
+radii R <= 6000 with R^2 + 1, 2R^2 + 1, 3R^2 + 1 all prime: 13; the first: [6, 36, 156, 240, 264, 300, 306, 1716] (the note checked 6..30 and found 6 alone)
+K mod p by one subtraction and the multiplier read off the flank (37: -8, 73: -27, 109: 2, 71: -24, 107: 26): right of 20000, and multiplier = extended Euclid: {37: (20000, True), 73: (20000, True), 109: (20000, True), 71: (20000, True), 107: (20000, True)}
+star numbers 6n(n-1) + 1, n = 1..5000: 1 mod 36 with k = (S - 1)/36 generalized pentagonal and 24k + 1 = (2n - 1)^2 when n is not 2 mod 3, 13 mod 36 otherwise: True
+(star number, k): [(1, 0), (37, 1), (73, 2), (181, 5), (253, 7), (433, 12), (541, 15), (793, 22)]; 109 = 36 x 3 + 1: star number False, 3 pentagonal False
+the exponents (m^2 - 1)/24 of the closed form of f (m = 1, 5 mod 6) are those k, and 36k + 1 = (3m^2 - 1)/2, m up to 6000: True
+flanks of the shell M^2 (multiple c = M): M^2 - 1 = 30029 x 30031: True; M^2 + 1 = 73 x 12353437: True, 12353437 prime: True, M mod 73 = 27
+on tray 37: side 6 has order 4, shell 36 order 2, M order 12; on tray 73: M has order 4
+(2 s)
+
+== I8 the carry as a one-signed source on the closed ring ==
+closed rings of shells 6 and 10 (every X of M(M-1)(M+1)): the wave operator sums to zero on 50 random fields: True; W h = carry - 1/M at every X: 1200 of 1200
+Safe Basis shell, every phase g: W h = carry - 1/M with h = t(M - t)/(2M): 30030 of 30030; h = 0 only at the wrap: True; largest h = 15015/4 at g = 15014
+pull across the two ends of an interval of half-side r around the wrap, (r, pull, equal to 1 - (2r+1)/M): [(0, '30029/30030', True), (1, '10009/10010', True), (10, '1429/1430', True), (100, '9943/10010', True), (1000, '9343/10010', True), (15014, '1/30030', True)]
+shell 6, Einstein's form (W - lambda) phi = carry: (lambda, mean = -1/(M lambda), flux = 1 + lambda sum_B phi, floor(10^9 x largest |phi - mean - (h - mean h)|)): [('1/10', True, True, 34903519), ('1/1000', True, True, 380439), ('1/100000', True, True, 3807)]
+shell 30, Einstein's form (W - lambda) phi = carry: (lambda, mean = -1/(M lambda), flux = 1 + lambda sum_B phi, floor(10^9 x largest |phi - mean - (h - mean h)|)): [('1/10', True, True, 1268571576), ('1/1000', True, True, 37121069), ('1/100000', True, True, 379080)]
+shell 66, Einstein's form (W - lambda) phi = carry: (lambda, mean = -1/(M lambda), flux = 1 + lambda sum_B phi, floor(10^9 x largest |phi - mean - (h - mean h)|)): [('1/10', True, True, 4088514903), ('1/1000', True, True, 362778540), ('1/100000', True, True, 3998017)]
+(3 s)
+
+claims failed: none   (3 s)

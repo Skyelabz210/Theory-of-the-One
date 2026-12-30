@@ -1,0 +1,26 @@
+PREREGISTERED (29 Dec 2026, 18:51). INTAKE of a pasted synthesis from another agent ("Finite Null-Geometry"), five resolutions and a verdict, no run of its own. Its checkable statements rerun by exact arithmetic. Predictions are mine.
+Z1 (its arrow resolution). For n = 4 the current is J_02 = (M^2 - 1)/(144 M^3) on the single cycle 0 -> 2 -> 3 -> 1 -> 0 and every other current is zero; for n = 2, 3 every current is zero. Expected: all true, M = 2..200. Its next sentence, 'the leading term is exactly 1/(144 M^2); it scales strictly as 1/M^2', contradicts its own formula: predicted FALSE, the current times M tends to 1/144.
+Z2 (its spectral resolution). 'The ring's low spectrum grows linearly with k': predicted FALSE; exact identity level(2k) = level(k) (4 - level(k)), so the second level is nearly four times the first. Checked through the Chebyshev identity on rationals.
+Z5 (its distance resolution). The distribution of floor(n/7) - floor(n/11) over the 60 units of Z/77 is stated as {0: 8, 1: 15, 2: 14, 3: 15, 4: 8} with total variation distance from uniform 'exactly 1081/3461'. Predicted: the stated distribution, if right, gives 2/15, not 1081/3461. Computed from the definition.
+Z3 (its packing resolution, measured, no kill). It gives two different definitions of the count 682 in consecutive sentences. The concrete one: primitive positive integer 9-tuples with (sum k)^2 = 7 sum k^2 and largest curvature at most 37. Counted here by largest curvature b = 1, 2, ..., as sorted tuples, so that any bound that gives 682 shows itself.
+A claim that fails is listed; the run continues.
+sha256 of preregistration: 7a4c398fe89e0130184a782e279a97a56b4693f3ae0ef495bce13dbb7e288ef8
+
+== Z1 the n = 4 current ==
+M = 2..200: J_02 = (M^2 - 1)/(144 M^3) on 199 of 199; the same current on 2->3, 3->1, 1->0 and zero on 0-3 and 1-2 (one cycle) on 199 of 199
+n = 2, 3, M = 2..60: every current zero: True
+(M, M x J_02, M^2 x J_02): [(2, '1/192', '1/96'), (10, '11/1600', '11/160'), (100, '1111/160000', '1111/1600'), (30030, '901800899/129859329600', '901800899/4324320')]; M x J_02 tends to 1/144 = 1/144 and M^2 x J_02 grows without bound, so the current scales as 1/M, not 1/M^2: the sentence is off, the formula is right
+
+== Z2 the ring's low levels ==
+identity 2 - 2cos(2t) = (2 - 2cos t)(4 - (2 - 2cos t)) on rational cosines: 12 of 12; so level(2)/level(1) = 4 - level(1), close to 4 for a long ring: the low levels grow as k^2, and "linearly" is off. The lanes operator is the Laplacian of the product of the lane rings, which is what section 26 used
+
+== Z5 the stated distance ==
+floor(n/7) - floor(n/11) over the 60 units of Z/77: {0: 8, 1: 15, 2: 14, 3: 15, 4: 8}; stated {0: 8, 1: 15, 2: 14, 3: 15, 4: 8}: True
+total variation distance from uniform on its 5 values: 2/15; the note's 1081/3461: equal False; 1081/3461 to four places is 0.3123, and 2/15 is 0.1333
+
+== Z3 the 682 packings, counted by largest curvature ==
+sorted positive 9-tuples with (sum k)^2 = 7 sum k^2, by largest curvature b (b, primitive with that largest value, primitive total up to b): [(1, 0, 0), (2, 0, 0), (3, 1, 1), (4, 2, 3), (5, 3, 6), (6, 6, 12), (7, 13, 25), (8, 18, 43), (9, 38, 81), (10, 50, 131), (11, 79, 210), (12, 118, 328), (13, 174, 502), (14, 224, 726)] ...
+completed to b = 53; primitive total with largest curvature at most 37: 209172 (the note: 682); a bound b where the total is exactly 682: None; totals around it: [(13, 502), (14, 726)]
+smallest example found by the search at b = 4, sum 21: [(4, 4, 4, 2, 2, 2, 1, 1, 1), (4, 4, 3, 3, 3, 1, 1, 1, 1)]; check [(21, 63, True), (21, 63, True)]
+
+claims failed: none   (75 s)

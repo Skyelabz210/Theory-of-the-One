@@ -1,0 +1,44 @@
+script 1 (verify_replacement.py): 6530 characters, sha256 11236f34434d494f; script 2 (three stress tests): 2431 characters, sha256 eeb3a69e58a6dad3
+
+== SCRIPT 1, run exactly as written ==
+sha256: b9a3ab015a94ed90d48f4ff5417625434f71117353ac30f1ad2a9e520c96883f 
+
+V=35 | col_sum=0: True | rank=34==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+V=36 | col_sum=0: True | rank=35==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+V=37 | col_sum=0: True | rank=36==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+V=73 | col_sum=0: True | rank=72==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+
+== C4: Modular flank inverse M^-1 = +-c mod (cM -+ 1) ==
+M=   36, c=1: lo=35 (+c ok: True), up=37 (-c ok: True), coprime: True
+M=   36, c=2: lo=71 (+c ok: True), up=73 (-c ok: True), coprime: True
+M=   36, c=3: lo=107 (+c ok: True), up=109 (-c ok: True), coprime: True
+M=30030, c=1: lo=30029 (+c ok: True), up=30031 (-c ok: True), coprime: True
+M=30030, c=2: lo=60059 (+c ok: True), up=60061 (-c ok: True), coprime: True
+M=30030, c=3: lo=90089 (+c ok: True), up=90091 (-c ok: True), coprime: True
+
+== C5: Exact integer kill certificate for rational lam = -1 on Z/37 ==
+v1^T (L_- + I) v1 = 37 (> 0) | v2^T (L_- + I) v2 = -107 (< 0) -> indefinite: True
+
+ALL PREREGISTERED CHECKS PASSED; KILL CONDITIONS HIT: 0
+-> ran to the end with no assertion raised
+
+== SCRIPT 2, run exactly as written ==
+(no output before it stopped)
+-> stopped with: AssertionError: Gravity Patch 2 Failed
+why: the box is written as the integers -3..3 and its neighbours as residues 0..36, so sites 34, 35, 36 are not recognised as inside. One line repaired (1 occurrence): "B = set(range(-r, r + 1))" -> "B = {x % V for x in range(-r, r + 1)}". The law is untouched; script 1 has the box right.
+== SCRIPT 2 with that one line repaired ==
+PASS: Gravity is exact box flux 1 - |B|/V
+PASS: Quantum amplitude is exact integer winding sum
+PASS: Entropy production is exact algebraic defect
+-> ran to the end with no assertion raised
+
+== The two Lean statements of the second note, checked by arithmetic (c = 1..40, M = 2..60, moduli above 1) ==
+statement 1 (M is the inverse of c on the lower flank and minus the inverse on the upper): 2359 of 2359
+statement 2 as written (M^2 - 1 = 0 on both flanks of cM): 58 of 2359; it holds exactly at c = 1; first case where it does not: (c, M, M^2-1 mod lower, mod upper) = (2, 2, 0, 3)
+statement 2 with the shell written as cM ((cM)^2 - 1 = 0 on both flanks): 2359 of 2359
+the four-summand current at the shell cM is (cM - 1)(cM + 1)/(144 (cM)^3), the product of that shell's own two flanks: 8 of 8 shells [(1, 36), (2, 36), (3, 36), (8, 36), (1, 30030), (2, 30030), (8, 30030), (27, 30030)]
+
+== The winding sum of the second note, with its sign, on odd and even rings ==
+(2 - S - S^-1)^k [0][d] = sum over windings w of (-1)^(d + wN) C(2k, k + d + wN): 1134 of 1134 (rings 3, 5, 7, 8, 9, 12, 37; k = 1..14; every d); with the sign left out, as in the script's single even case: 622 of 1134
+
+(4 s)

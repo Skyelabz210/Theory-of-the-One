@@ -1,0 +1,38 @@
+PREREGISTERED (29 Dec 2026, evening). TWO ORIGINAL DEFINITIONS, found in his own earlier sessions by search (the pasted synthesis had put other objects in their place), rerun by new code with exact arithmetic.
+R1 (the 682). Source: session 'ID 01', 1 April 2026, validation V1. Definition there: every sorted choice of eight curvatures from 1..9 with repeats (12,870 choices); the ninth is each positive integer root k of 6 k^2 - 2 S k + (7 Q - S^2) = 0 (S, Q the sum and sum of squares of the eight), taken once for each sign of the square root; count the cases with (S + k)^2 = 7 (Q + k^2). Predicted: 682.
+R2 (the 0.3123). Source: session 'NS NTT Biot-Savart Cyclometic', 7 April 2026. Definition there: primes p in [100, 50000); k_fwd = ((p mod 11) - (p mod 7)) 7^-1 mod 11, k_bwd = ((p mod 7) - (p mod 11)) 11^-1 mod 7, arrow = (k_fwd - k_bwd) mod 77; delta = (arrow at this prime - arrow at the previous prime) mod 77; twins are consecutive primes 2 apart, cousins 4 apart; the number is half the sum over delta of |share among twins - share among cousins|. Predicted: an exact fraction whose decimal expansion begins 0.3123. The inverses are 8 and 2 (7 x 8 = 56 = 5 x 11 + 1; 11 x 2 = 22 = 3 x 7 + 1), read off, not taken by Fermat's theorem as in the April script.
+R3 (a coincidence checked). The numerator of c_6 in the entropy run is 3617, the prime in the Bernoulli number B_16. Measured: numerators of c_4..c_10 against the numerators of B_2..B_40. No prediction.
+A claim that fails is listed; the run continues.
+sha256 of preregistration: 9145293106a58b9fe710b5aad6fe8fd43ddca744b8542738e22270a7afb39d4e
+
+== R1 the 682 by its original definition ==
+choices of eight: 12870; cases counted as the April script counts them (once per sign of the root): 682; (choice, distinct root) pairs: 636; choices with a double root: 46; choices with two different positive roots: 63
+different sets of nine curvatures behind them: 309, of which primitive 298, with all nine at most 9: 85; largest ninth curvature 25; first three: [((1, 1, 1, 1, 1, 1, 2, 3), 3), ((1, 1, 1, 1, 1, 1, 3, 3), 2), ((1, 1, 1, 1, 1, 2, 3, 3), 1)]
+682 reproduced: True
+
+== R2 the 0.3123 by its original definition ==
+primes from 100 to 50,000: 5108; twin steps 697, cousin steps 684; values of delta that occur: 8
+distance = 16545/52972 = 0.3123348183; begins 0.3123: True
+delta = 76: 161 steps, twins 64, cousins 88; delta = 4: 0 steps; delta = 0: twins 502 of 697, cousins 279 of 684
+the pasted note's 1081/3461 = 0.3123374747; equal to the exact value: False
+  window 100..10000: twins 197, cousins 194, distance 0.308598
+  window 100..20000: twins 334, cousins 335, distance 0.297631
+  window 100..50000: twins 697, cousins 684, distance 0.312334
+  window 100..200000: twins 2152, cousins 2126, distance 0.317269
+  window 100..1000000: twins 8161, cousins 8135, distance 0.314619
+
+== R3 the 3617 in c_6 ==
+  n = 4: c_n = 1/99; numerator factors []; Bernoulli numerators sharing a factor (index, factor): []
+  n = 5: c_n = 1/104; numerator factors []; Bernoulli numerators sharing a factor (index, factor): []
+  n = 6: c_n = 3617/516420; numerator factors [3617]; Bernoulli numerators sharing a factor (index, factor): [(16, 3617)]
+  n = 7: c_n = 4057/803925; numerator factors [4057]; Bernoulli numerators sharing a factor (index, factor): []
+  n = 8: c_n = 81662431/21469174545; numerator factors [59, 1384109]; Bernoulli numerators sharing a factor (index, factor): []
+  n = 9: c_n = 108087389761/36234182910464; numerator factors [13, 43, 109, 1259, 1409]; Bernoulli numerators sharing a factor (index, factor): [(26, 13)]
+  n = 10: c_n = 236667385391719051481/98337278536897632261120; numerator factors [236667385391719051481]; Bernoulli numerators sharing a factor (index, factor): []
+B_16 = -3617/510
+
+claims failed: none   (0 s)
+
+ADDENDUM (29 Dec, evening; measured, no prediction).
+R2b class count for the 0.3123: every class r mod 77 with r and r+gap both prime to 77 weighted equally (45 classes for twins, 45 for cousins); twins by delta {0: 32, 1: 8, 73: 1, 76: 4}; cousins by delta {0: 18, 1: 18, 73: 3, 76: 6}; distance 14/45 = 0.3111111111. The window values (0.3086, 0.2976, 0.3123, 0.3173, 0.3146) approach this number only if twin and cousin primes spread evenly over their admissible classes, which is expected and not proved.
+R4 the carry in the stationary chain has mean (n-1)/2 and variance (n+1)/12, n = 2..12: True (11 of 11)

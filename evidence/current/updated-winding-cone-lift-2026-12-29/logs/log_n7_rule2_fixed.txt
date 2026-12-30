@@ -1,0 +1,25 @@
+RERUN of RULE 2. The rule text is unchanged; sha256 of its preregistration: 263a57daed36eb4c8cb5d2882182dac4db2b82d51570ae9c09e488536962be04
+What changed: my comparison code in the last cell added the weight once for +nu and once for -nu, doubling every pair (it produced 5 and -1 where the rule says 3 and 0).
+Here each pair {nu, -nu} is entered once. The finite-field check, which is separate code, did not have this slip.
+
+428 primes, 593818 coefficients, 36.9 s; two moduli disagree at 0 primes
+RULE 2: mismatching coefficients 0 of 593818 ; primes with a mismatch: []
+out of sample (all primes except 7, 11, 13): 593787 coefficients, mismatches 0
+special count floor((p-1)/6) and plain count hold at 428 of 428 primes
+values seen, p = 1 mod 3: {0: 94564, 1: 141846, 2: 207, 3: 47282} | p = 2 mod 3: {-1: 51469, 0: 221, 1: 154849, 2: 103380}
+mutants (mismatching coefficients; primes where the mutant fails, of 428 ):
+   root n itself (rule 1): 98968 coefficients, 427 primes
+   nu = n/3: 131950 coefficients, 427 primes
+   nu = n/4: 98968 coefficients, 427 primes
+   divisor 2: 148456 coefficients, 428 primes
+   divisor 4: 123711 coefficients, 427 primes
+   divisor 5: 118762 coefficients, 427 primes
+   sigma = +1: 155070 coefficients, 221 primes
+   scrambled: 363126 coefficients, 428 primes
+p = 7: measured c = [3, 1, 0, 1, 1, 2, 0] ; rule 2 = [3, 1, 0, 1, 1, 2, 0]
+p = 11: measured c = [2, 1, 1, 1, 2, 1, 0, 2, 1, 2, -1] ; rule 2 = [2, 1, 1, 1, 2, 1, 0, 2, 1, 2, -1]
+p = 13: measured c = [3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0] ; rule 2 = [3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0]
+p = 17: measured c = [2, 1, 2, 1, 1, 0, 1, 1, 2, 1, 2, 2, -1, 1, 1, 2, -1] ; rule 2 = [2, 1, 2, 1, 1, 0, 1, 1, 2, 1, 2, 2, -1, 1, 1, 2, -1]
+p = 37: W_p coefficients c_0..c_36 = [3, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0, 1, 0, 1, 1, 1, 1, 3, 0, 0, 1, 3, 3, 0]
+p = 73: W_p coefficients c_0..c_72 = [3, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1, 1, 1, 3, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 3, 3, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 3, 3, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 3, 1, 1, 0, 0, 1, 3, 1, 3, 0, 0, 3, 2, 3, 0]
+

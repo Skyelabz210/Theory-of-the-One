@@ -1,0 +1,40 @@
+RULE 1 (preregistered sha 343627a4...) FAILED as stated: 98968 of 593818 coefficients off, at 427 of 428 primes.
+What RULE 1 got right in that run: the three-way split by the address A = 24i - 1 at all 428 primes; the sign sigma = +1 / -1 for p = 1 / 2 mod 3; the count of special roots, (p-1)/6 or (p-5)/6.
+What it got wrong: which roots are special. Seen at p = 7, 11, 13 only: the special roots are the ones whose HALF is divisible by 3.
+My window mutant in that run was the same rule written differently (a no-op); it is replaced below.
+
+RULE 2 (29 Dec 2026, written after reading p = 7, 11, 13 of the failed run; every other prime is out of sample):
+   with nu the least absolute residue of n/2 (so -A = (2 nu)^2 mod p, |nu| <= (p-1)/2),
+   c_i = 1 + sigma        if p divides A,
+   c_i = 1 + 2 sigma      if 3 divides nu,
+   c_i = 1 - sigma        if 3 does not divide nu,
+   c_i = 1                if -A is a non-residue.
+Closed form: W_p = (sigma/2) * sum_{|nu| <= (p-1)/2} (3*[3 divides nu] - 1) * z^((1 - 4 nu^2)/24).
+Range: every prime 5 <= p < 3000 (428 primes; 425 out of sample). KILL: one coefficient at one prime off the rule.
+MUTANTS that must fail: root n itself (RULE 1); nu = n/3; nu = n/4; divisor 2, 4, 5 in place of 3; sigma fixed to +1; exponents scrambled.
+sha256 of preregistration: 263a57daed36eb4c8cb5d2882182dac4db2b82d51570ae9c09e488536962be04
+
+428 primes, 593818 coefficients, 40.1 s; two moduli disagree at 0 primes
+RULE 2: mismatching coefficients 296695 of 593818 ; primes with a mismatch: [(5, 2), (7, 3), (11, 5), (13, 6), (17, 8), (19, 9), (23, 11), (29, 14), (31, 15), (37, 18)]
+out of sample (all primes except 7, 11, 13): coefficients 593787 mismatches 296681
+special count floor((p-1)/6) and plain count hold at 428 of 428 primes
+mutants (mismatching coefficients; primes where the mutant fails, of 428 ):
+   root n itself (rule 1): 296695 coefficients, 428 primes
+   nu = n/3: 296695 coefficients, 428 primes
+   nu = n/4: 296695 coefficients, 428 primes
+   divisor 2: 296695 coefficients, 428 primes
+   divisor 4: 296695 coefficients, 428 primes
+   divisor 5: 296695 coefficients, 428 primes
+   sigma = +1: 296916 coefficients, 428 primes
+   scrambled: 445502 coefficients, 428 primes
+p = 7: measured c = [3, 1, 0, 1, 1, 2, 0] ; rule 2 = [5, 1, -1, 1, 1, 2, -1]
+p = 11: measured c = [2, 1, 1, 1, 2, 1, 0, 2, 1, 2, -1] ; rule 2 = [3, 1, 1, 1, 3, 1, 0, 3, 1, 3, -3]
+p = 13: measured c = [3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0] ; rule 2 = [5, -1, 1, 1, -1, 1, 2, 1, -1, 1, 1, 5, -1]
+p = 17: measured c = [2, 1, 2, 1, 1, 0, 1, 1, 2, 1, 2, 2, -1, 1, 1, 2, -1] ; rule 2 = [3, 1, 3, 1, 1, 0, 1, 1, 3, 1, 3, 3, -3, 1, 1, 3, -3]
+p = 37: exponents with c = 3: [0, 11, 22, 30, 34, 35]
+        1/24 - 3 mu^2/2 mod p for mu = 1..6: [0, 11, 22, 30, 34, 35] ; equal: True
+        coefficients in the basis 1..z^35: min 0, max 3; last coefficient c_(p-1) = 0
+p = 73: exponents with c = 3: [0, 16, 20, 32, 33, 46, 47, 58, 64, 66, 69, 71]
+        1/24 - 3 mu^2/2 mod p for mu = 1..12: [0, 16, 20, 32, 33, 46, 47, 58, 64, 66, 69, 71] ; equal: True
+        coefficients in the basis 1..z^71: min 0, max 3; last coefficient c_(p-1) = 0
+

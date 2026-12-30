@@ -1,0 +1,9 @@
+== second route: whole numbers one at a time, K from divmod, composite trays 5 x lower and 13 x upper ==
+8 multipliers c (among them 3, 1000, M^2-1 and 7M+5), signed sources between -10^30 and 10^30: 160000 sources, reads wrong 0, lane locks broken 0
+algebra: X = g + M K. On the lower flank cM = 1, so c X = c g + K. On the upper flank cM = -1, so c X = c g - K. A composite tray p x flank holds the same X mod flank, plus X mod p = g mod p.
+a foreign reading passes the lane-5 lock in 5 of 25 equally likely cases: refused 4/5 of the time
+a foreign reading passes the lane-13 lock in 13 of 169 equally likely cases: refused 12/13 of the time
+measured in the main run: 160070/200000 = 16007/20000 against 4/5 ; 184560/200000 = 2307/2500 against 12/13 = 12/13
+one lane wrong, windings below 1000, decoded from the two flank reads: corrected 20000 of 20000, not unique 0
+smallest shift at which two different single-lane corrections could both be accepted: None (None means no pair of candidates can ever agree on both flanks)
+shell 36: window 46620 distinct triples 46620 ; 36^2 mod 35 = 1 , 36^2 mod 37 = 1 ; 36^2 - 1 = 1295 = 35 x 37

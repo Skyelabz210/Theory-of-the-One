@@ -1,0 +1,83 @@
+PREREGISTERED (29 Dec 2026, 13:33 paste). The 30-squares line: the pasted results rerun on the exact judge, and the whole line as a chain.
+Judge (as before, exact): e_2s(n) = r_2s(n) - delta_2s(n); t(n) = D e_2s(n)/2, D the left factor.
+Basis (the rule of the repo's algorithm file for Table VI, a = 4s - 24j, b = 24j - 2s, carried to more squares): g_j(q) = q^j E(-q)^a E(q^2)^b, E(x) = prod (1 - x^n), j = 1..J, J = floor((s-1)/4). Line: t = sum_j K_j g_j. The first J addresses fix the K_j; every later address is then a test.
+P1 (pasted items 1, 2, 4): K1, V(2), K2 of the 30-squares line from the judge equal the pasted numbers; star read on 37 gives 3; lower flank 35 gives 24.
+P3 (pasted item 3 in the form that can fail): on trays 2, 3, 5, 7, 11, 13, 17, 36, 37, 73, 30030, 30031, 2701 the reading V(2) mod b from K2 and a supplied q is right exactly when q = K1 mod b/gcd(36, b). Expected trays where every q reads right (period 1): 2, 3, 36.
+P5 (pasted item 5 with planted errors): K1 moved by d, K2 by -36 d; the planted second coefficient reads wrong on tray b exactly when b/gcd(36, b) does not divide d.
+C1 (chain): for 18 to 64 squares the J-coefficient line reproduces t(n) at each of the 8 addresses after J. Expected 0 mismatches; every line with one coefficient moved by 1 must mismatch; (K1, K2) for 18 to 30 squares equal the earlier run's.
+C2 (last step read): at address J+1, which the fit never used, both flanks of the last multiplier read the last coefficient. 30 squares in detail: second multiplier 12 with flanks 11 and 13, third multiplier -12.
+C3 (measured, no kill): at which addresses 1..10 the printed 22-squares pair reproduces the judge.
+L (left factors, second route by exact Bernoulli numbers): for weights w = 32 + 36 j the left factor of the line for 2w squares carries 37; the readings (B_w/w)/37 mod 37 are 1, 22 at j = 0, 1 with step 21, and 37^2 first at j = 7 (568 squares); lift 2 readings at 284 and 1616 are 4, 25.
+KILL: any stated equality failing.
+sha256 of preregistration: 5014fd8f7f21fec9d6f97d8050c875fb8dd660fd5c0808e98cbafed090b07d9d
+
+== O the judge ==
+e = 0 for 4, 6, 8 squares at n = 1..6: True; one-term lines 10, 12, 14, 16 squares: [16, 8, 728, 256]; equal to 16, 8, 728, 256: True
+
+== P1 the pasted numbers from the judge (30 squares) ==
+r_30(1) = 60, r_30(2) = 1740; left factor D = 199360981 (Euler number E_14); every number below is read at one address
+K1 = 5980796664; V(2) = 172907182560; K2 = V(2) - 36 K1 = -42401497344
+equal to the pasted (5980796664, -42401497344, 172907182560): True
+star read, upper flank 37: (K2 - V(2)) mod 37 = 3, K1 mod 37 = 3: True
+star read, lower flank 35: (V(2) - K2) mod 35 = 24, K1 mod 35 = 24: True
+
+== P3 the transport on the pasted trays, every supplied q ==
+with the true K1: (K2 + 36 K1) mod b = V(2) mod b on 13 of 13 trays (this holds on every tray once the integer relation holds; it cannot fail on one tray alone)
+tray: 2: period 1, 2 of 2 classes read right; 3: period 1, 3 of 3 classes read right; 5: period 5, 1 of 5 classes read right; 7: period 7, 1 of 7 classes read right; 11: period 11, 1 of 11 classes read right; 13: period 13, 1 of 13 classes read right; 17: period 17, 1 of 17 classes read right; 36: period 1, 36 of 36 classes read right; 37: period 37, 1 of 37 classes read right; 73: period 73, 1 of 73 classes read right; 30030: period 5005, 6 of 30030 classes read right; 30031: period 30031, 1 of 30031 classes read right; 2701: period 2701, 1 of 2701 classes read right
+rule q = K1 mod b/gcd(36,b) exact on every class of every tray: True; wrong classes tried 62910, of which read right: 0; trays where every q reads right: [2, 3, 36]; equal to [2, 3, 36]: True
+
+== P5 planted errors ==
+520 cases (40 planted errors x 13 trays): inherited second coefficient reads wrong exactly when the period does not divide the error: 520 of 520; first coefficient reads wrong exactly when b does not divide the error: 520 of 520
+error of 1 in K1: the first coefficient shows it on trays [2, 3, 5, 7, 11, 13, 17, 36, 37, 73, 30030, 30031, 2701]; the inherited second coefficient shows it on [5, 7, 11, 13, 17, 37, 73, 30030, 30031, 2701]
+a slip of 1 in K2 alone (not inherited) breaks V(2) on 13 of 13 trays
+
+== C2 the 30-squares line past its second coefficient ==
+three coefficients: K1 = 5980796664, K2 = -42401497344, K3 = 1224439808; multipliers 4s - 24j = [36, 12, -12]
+address 3: V(3) = 3080884470080 = K3 + 12 K2 + 600 K1: True; with K1 known, W = V(3) - 600 K1 = -507593528320
+second step, flanks of 12: K2 mod 13 = 2 = (K3 - W) mod 13 = 2; K2 mod 11 = 3 = (W - K3) mod 11 = 3: True
+address 4 (never used by the fit): U = V(4) - 6096 K1 - 36 K2 = -14693277696; equal to -12 K3 = -14693277696: True
+third step, flanks of -12: K3 mod 13 = 7 = U mod 13 = 7; K3 mod 11 = 9 = (-U) mod 11 = 9: True
+addresses 4..13 from the three coefficients: mismatches []
+
+== C1 every line, 18 to 64 squares ==
+18 squares: 2 coefficients; multipliers [12, -12]; left factor 1385; later addresses 8, mismatches 0; last coefficient on the flanks of -12 (tray:reading) ['11:8', '13:4']; K = [24416, -256]
+20 squares: 2 coefficients; multipliers [16, -8]; left factor 31; later addresses 8, mismatches 0; last coefficient on the flanks of -8 (tray:reading) ['7:5', '9:7']; K = [616, -128]
+22 squares: 2 coefficients; multipliers [20, -4]; left factor 50521; later addresses 8, mismatches 0; last coefficient on the flanks of -4 (tray:reading) ['3:1', '5:2']; K = [1109416, -944768]
+24 squares: 2 coefficients; multipliers [24, 0]; left factor 691; later addresses 8, mismatches 0; last coefficient on the flanks of 0 (tray:reading) []; K = [16576, -32768]
+26 squares: 3 coefficients; multipliers [28, 4, -20]; left factor 2702765; later addresses 8, mismatches 0; last coefficient on the flanks of -20 (tray:reading) ['19:11', '21:1']; K = [70263696, -244140672, 4096]
+28 squares: 3 coefficients; multipliers [32, 8, -16]; left factor 5461; later addresses 8, mismatches 0; last coefficient on the flanks of -16 (tray:reading) ['15:8', '17:8']; K = [152904, -797184, 2048]
+30 squares: 3 coefficients; multipliers [36, 12, -12]; left factor 199360981; later addresses 8, mismatches 0; last coefficient on the flanks of -12 (tray:reading) ['11:9', '13:7']; K = [5980796664, -42401497344, 1224439808]
+32 squares: 3 coefficients; multipliers [40, 16, -8]; left factor 929569; later addresses 8, mismatches 0; last coefficient on the flanks of -8 (tray:reading) ['7:2', '9:2']; K = [29746176, -268763136, 33554432]
+34 squares: 4 coefficients; multipliers [44, 20, -4, -28]; left factor 19391512145; later addresses 8, mismatches 0; last coefficient on the flanks of -28 (tray:reading) ['27:20', '29:4']; K1 = 659311281856
+36 squares: 4 coefficients; multipliers [48, 24, 0, -24]; left factor 3202291; later addresses 8, mismatches 0; last coefficient on the flanks of -24 (tray:reading) ['23:7', '25:7']; K1 = 115282472
+38 squares: 4 coefficients; multipliers [52, 28, 4, -20]; left factor 2404879675441; later addresses 8, mismatches 0; last coefficient on the flanks of -20 (tray:reading) ['19:0', '21:7']; K1 = 91385427142472
+40 squares: 4 coefficients; multipliers [56, 32, 8, -16]; left factor 221930581; later addresses 8, mismatches 0; last coefficient on the flanks of -16 (tray:reading) ['15:7', '17:8']; K1 = 8877223232
+42 squares: 5 coefficients; multipliers [60, 36, 12, -12, -36]; left factor 370371188237525; later addresses 8, mismatches 0; last coefficient on the flanks of -36 (tray:reading) ['35:11', '37:33']; K1 = 15555589903878896
+44 squares: 5 coefficients; multipliers [64, 40, 16, -8, -32]; left factor 4722116521; later addresses 8, mismatches 0; last coefficient on the flanks of -32 (tray:reading) ['31:16', '33:17']; K1 = 207773126920
+46 squares: 5 coefficients; multipliers [68, 44, 20, -4, -28]; left factor 69348874393137901; later addresses 8, mismatches 0; last coefficient on the flanks of -28 (tray:reading) ['27:20', '29:3']; K1 = 3190048222075954840
+48 squares: 5 coefficients; multipliers [72, 48, 24, 0, -24]; left factor 968383680827; later addresses 8, mismatches 0; last coefficient on the flanks of -24 (tray:reading) ['23:13', '25:1']; K1 = 46482416679680
+50 squares: 6 coefficients; multipliers [76, 52, 28, 4, -20, -44]; left factor 15514534163557086905; later addresses 8, mismatches 0; last coefficient on the flanks of -44 (tray:reading) ['43:8', '45:44']; K1 = 775726708177820790816
+52 squares: 6 coefficients; multipliers [80, 56, 32, 8, -16, -40]; left factor 14717667114151; later addresses 8, mismatches 0; last coefficient on the flanks of -40 (tray:reading) ['39:19', '41:33']; K1 = 765318689935848
+54 squares: 6 coefficients; multipliers [84, 60, 36, 12, -12, -36]; left factor 22 digits; later addresses 8, mismatches 0; last coefficient on the flanks of -36 (tray:reading) ['35:17', '37:7']; K1 = 220701915501828555969768
+56 squares: 6 coefficients; multipliers [88, 64, 40, 16, -8, -32]; left factor 2093660879252671; later addresses 8, mismatches 0; last coefficient on the flanks of -32 (tray:reading) ['31:27', '33:4']; K1 = 117245009238149568
+58 squares: 7 coefficients; multipliers [92, 68, 44, 20, -4, -28, -52]; left factor 25 digits; later addresses 8, mismatches 0; last coefficient on the flanks of -52 (tray:reading) ['51:16', '53:49']; K1 = 72631059201410531660289616
+60 squares: 7 coefficients; multipliers [96, 72, 48, 24, 0, -24, -48]; left factor 86125672563201181; later addresses 8, mismatches 0; last coefficient on the flanks of -48 (tray:reading) ['47:16', '49:15']; K1 = 5167540353792070856
+62 squares: 7 coefficients; multipliers [100, 76, 52, 28, 4, -20, -44]; left factor 27 digits; later addresses 8, mismatches 0; last coefficient on the flanks of -44 (tray:reading) ['43:6', '45:8']; K1 = 27375721381439432480180851256
+64 squares: 7 coefficients; multipliers [104, 80, 56, 32, 8, -16, -40]; left factor 21 digits; later addresses 8, mismatches 0; last coefficient on the flanks of -40 (tray:reading) ['39:10', '41:31']; K1 = 8310282475590867324928
+lines 24; later addresses checked 192, mismatches 0: True
+mutants (one coefficient moved by 1): 108 of 108 caught: True
+multipliers equal 4s - 24j on every line: True; (K1, K2) for 18 to 30 squares equal the earlier run: True
+last-step reads at address J+1 on both flanks: 46 of 46 right: True
+
+== C3 the printed 22-squares pair at ten addresses ==
+printed pair (1103272, -821888) reproduces the judge at addresses [2] of 1..10; the judge pair (1109416, -944768) at [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+first-product coefficient against 20 x second-product coefficient, addresses 1..10: [(1, 0), (20, 20), (168, -80), (720, -240), (1274, 1280), (-2016, 800), (-14608, -8160), (-22208, 1600), (22761, 23040), (111496, -15480)]
+
+== L the 37 in the left factors, by exact Bernoulli numbers (second route) ==
+B_32 from the tangent number: -7709321041217/510; equal to -7709321041217/510: True
+left factor of the 64-squares line: 129848163681107301953 = 257 x 65537 x 37 x 683 x 305065927: True
+weights 32 + 36 j, j = 0..8: (squares, power of 37 in B_w/w, power of 37 in the left factor) = [(64, 1, 1), (136, 1, 1), (208, 1, 1), (280, 1, 1), (352, 1, 1), (424, 1, 1), (496, 1, 1), (568, 2, 2), (640, 1, 1)]
+readings (B_w/w)/37 mod 37: [1, 22, 6, 27, 11, 32, 16, 0, 21]; equal to 1 + 21 j mod 37: True; first two equal the tower log (1, 22): True; zero first at j = 7
+lift 2 by exact Bernoulli numbers, weights 284 and 1616: readings (B_w/w)/37^2 mod 37 = [4, 25]; equal to the tower log (4, 25): True
+
+KILL conditions hit: 0 []   (0 s)

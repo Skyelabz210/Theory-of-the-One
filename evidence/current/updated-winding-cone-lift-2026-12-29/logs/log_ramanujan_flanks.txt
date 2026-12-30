@@ -1,0 +1,48 @@
+PREREGISTERED (29 Dec 2026). Ramanujan's third-order f at the flanks of a shell.
+W_h = sum_{m<h} z^(m+1) ((1+z)...(1+z^m))^2 at a primitive h-th root of unity z, h odd; f(z) = (4/3) W_h.
+Measured closed form (section 19 of the report): W_h = (sigma/2) sum_{|nu|<=(h-1)/2} (3[3|nu] - 1) z^((1 - 4 nu^2)/24), sigma = +1 / -1 for h = 1 / 2 mod 3.
+R1 at a flank h = cM + e of any multiple of the Safe Basis shell (M = 30030, e = -1 lower, +1 upper) the sign is the flank's own sign: sigma = e. So f has opposite signs on the two flanks. Tested from the definition in fields above 10^9 for c = 1, 2, 4, 8, 27.
+R2 the exponents are minus products of the two neighbours of an even number: (1 - 4 nu^2)/24 = -(2nu - 1)(2nu + 1)/24; the weight-2 terms sit at -(6mu - 1)(6mu + 1)/24 = -(36 mu^2 - 1)/24.
+R3 when 24 divides the shell cM, 1/24 on a flank is read by inspection: 1/24 = -e cM/24.
+R4 (classical, recomputed here): the partition number p(n) is 0 mod l whenever l divides 24n - 1, for l = 5, 7, 11; Euler's product has a nonzero coefficient at n exactly when 24n + 1 is a square.
+MUTANT: sign -e in R1. KILL: one flank, one root, where R1 fails.
+sha256 of preregistration: 7cc30870285360c7014b0bb4b2b1da50c1ddb815a8d3019113946d378ed2ac6c
+
+== R1 the sign of f on each flank is the flank's own sign ==
+  c =  1, lower flank h = 30029 = {30029: 1}, h mod 3 = 2, field 1001767441: 2 W = e * theta with e = -1 at 3 primitive roots: True; opposite sign fits at 0
+  c =  1, upper flank h = 30031 = {59: 1, 509: 1}, h mod 3 = 1, field 1000212487: 2 W = e * theta with e = +1 at 3 primitive roots: True; opposite sign fits at 0
+  c =  2, lower flank h = 60059 = {19: 1, 29: 1, 109: 1}, h mod 3 = 2, field 1000703059: 2 W = e * theta with e = -1 at 3 primitive roots: True; opposite sign fits at 0
+  c =  2, upper flank h = 60061 = {17: 1, 3533: 1}, h mod 3 = 1, field 1000015651: 2 W = e * theta with e = +1 at 3 primitive roots: True; opposite sign fits at 0
+  c =  4, lower flank h = 120119 = {113: 1, 1063: 1}, h mod 3 = 2, field 1003954603: 2 W = e * theta with e = -1 at 3 primitive roots: True; opposite sign fits at 0
+  c =  4, upper flank h = 120121 = {120121: 1}, h mod 3 = 1, field 1002529867: 2 W = e * theta with e = +1 at 3 primitive roots: True; opposite sign fits at 0
+  c =  8, lower flank h = 240239 = {79: 1, 3041: 1}, h mod 3 = 2, field 1006120933: 2 W = e * theta with e = -1 at 3 primitive roots: True; opposite sign fits at 0
+  c =  8, upper flank h = 240241 = {37: 1, 43: 1, 151: 1}, h mod 3 = 1, field 1009012201: 2 W = e * theta with e = +1 at 3 primitive roots: True; opposite sign fits at 0
+  c = 27, lower flank h = 810809 = {810809: 1}, h mod 3 = 2, field 1007024779: 2 W = e * theta with e = -1 at 3 primitive roots: True; opposite sign fits at 0
+  c = 27, upper flank h = 810811 = {29: 1, 73: 1, 383: 1}, h mod 3 = 1, field 1002162397: 2 W = e * theta with e = +1 at 3 primitive roots: True; opposite sign fits at 0
+R1: 30 evaluations from the definition, failures 0; mutant sign fits at 0  (7 s)
+every multiple of M is a multiple of 3, so cM - 1 = 2 mod 3 and cM + 1 = 1 mod 3 for every c: True
+
+== R2 the exponents as products of neighbours (c = 1 flanks) ==
+  h = 30029: 2 W = e [3 sum_mu z^(-(6mu-1)(6mu+1)/24) - sum_nu z^(-(2nu-1)(2nu+1)/24)]: True; terms in the first sum 10009, in the second 30029
+  h = 30031: 2 W = e [3 sum_mu z^(-(6mu-1)(6mu+1)/24) - sum_nu z^(-(2nu-1)(2nu+1)/24)]: True; terms in the first sum 10011, in the second 30031
+  the first weight-2 exponents -(36 mu^2 - 1)/24 for mu = 1, 2, 3 are -35/24, -143/24, -323/24: 35 = 5 x 7, 143 = 11 x 13, 323 = 17 x 19
+
+== R3 one over 24 by inspection on the flanks of a shell that 24 divides ==
+  c = 4, 8, 12, 16, 24, 100 (cM divisible by 24), both flanks: 1/24 = -e cM/24: True ; at c = 4 the shell is 120120 = 24 x 5005
+
+== R4 the two flanks of 24n in Ramanujan's own subjects (recomputed) ==
+  partition numbers p(0..4000) by Euler's recurrence; p(100) = 190569292 ; p(243) = 133978259344888 = {2: 3, 7: 2, 97: 1, 5783: 1, 609289: 1}
+  Euler product prod(1 - q^m): nonzero coefficient at n exactly when 24n + 1 is a square, n = 0..4000: True ; nonzero coefficients 103 , all +-1: True
+  l = 5: 800 values of n below 4001 with l dividing 24n - 1; p(n) not 0 mod l at 0
+  l = 7: 571 values of n below 4001 with l dividing 24n - 1; p(n) not 0 mod l at 0
+  l = 11: 364 values of n below 4001 with l dividing 24n - 1; p(n) not 0 mod l at 0
+  l = 13: 308 values of n below 4001 with l dividing 24n - 1; p(n) not 0 mod l at 271 (first n = 6)
+  l = 17: 236 values of n below 4001 with l dividing 24n - 1; p(n) not 0 mod l at 224 (first n = 5)
+  delta = 25: 160 values with 24n = 1 mod delta; p(n) not 0 mod delta at 0
+  delta = 49: 81 values with 24n = 1 mod delta; p(n) not 0 mod delta at 0
+  delta = 121: 33 values with 24n = 1 mod delta; p(n) not 0 mod delta at 0
+  delta = 35: 114 values with 24n = 1 mod delta; p(n) not 0 mod delta at 0
+  delta = 55: 73 values with 24n = 1 mod delta; p(n) not 0 mod delta at 0
+  delta = 77: 52 values with 24n = 1 mod delta; p(n) not 0 mod delta at 0
+  delta = 125: 32 values with 24n = 1 mod delta; p(n) not 0 mod delta at 0
+  delta = 343: 11 values with 24n = 1 mod delta; p(n) not 0 mod delta at 6 (first n = 243)

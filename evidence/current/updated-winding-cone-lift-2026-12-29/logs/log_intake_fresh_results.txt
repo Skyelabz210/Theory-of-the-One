@@ -1,0 +1,41 @@
+PREREGISTERED (29 Dec 2026, 18:37). INTAKE of three more attachments: a note replacing Einstein's lambda by the background 1/V (six tests, no run of its own), another agent's audit of that note, and a third agent's elevation of it. Checkable claims rerun by exact arithmetic; signs fixed here: W = second difference (neighbours minus centre), L+ = -W.
+F1 (the note and the elevation: '1/V is never an eigenvalue'; the audit: 'on a ring 1/V lies above the first level from V = 40 on'). Both, in my statement: 1/V is never an eigenvalue of an integer Laplacian for V >= 2 (an eigenvalue of an integer matrix is an algebraic integer, and 1/V is a rational non-integer); on the ring Z/V the number of distinct nonzero levels of L+ below 1/V is 0 for V <= 39 and at least 1 from V = 40 on; on the Safe Basis ring it is 27. Counted exactly by sign changes of the Chebyshev chain U_0..U_(V-1) at y = 1 - 1/(2V), in integers. The audit's repair: on a square torus R x R with V = R^2 no nonzero level lies below 1/V, R = 2..1200.
+F2 (difference identity at lambda = 1/V). With (W - lambda) phi = delta and W G = delta - 1/V, sum G = 0: mean phi = -1, and W(phi - G) = lambda (phi - mean phi) at every site (the audit's form); the elevation's form W(phi - G) = (1/V) phi fails. Rings 6, 30, 66.
+F3 (the audit's split of 'signed curvature'). Exact: M = c^-1 on cM - 1 and M = -c^-1 on cM + 1 (the two orientations of the K read). Putting the integer c into the rational equation as lambda = -c makes W + c singular exactly when c is a level of L+: 6 | V at c = 1, 4 | V at c = 2, 3 | V at c = 3, 2 | V at c = 4; and where it is not singular the operator has levels of both signs. Rings 3..60 by exact determinant; inertia on ring 37.
+F4 (the elevation's mirror and its test Gamma; predictions mine). X -> -X on Z/(c^2 M^2 - 1) sends a lower-flank field to a lower-flank field (it does not swap the flanks); X -> X^-1 does not carry the wave law across: a lower-flank field composed with inversion violates the wave law. Shell 6, c = 1 (ring 35) and shell 30 (ring 899).
+F5 (the elevation's first Lean statement). As written (row sums zero and symmetric) it is false: L = 0 satisfies both hypotheses and has no solution; the missing hypothesis is that only constants are in the kernel. Checked on a disconnected tray.
+A claim that fails is listed; the run continues.
+Note: a first submission of this cell was stopped by me at the square-torus count, which ran in rational arithmetic and was too slow at R = 3000; the lines it printed before that are the same as below. This run counts with the integer form of the same chain and R to 1200.
+seed: 3799930909
+sha256 of preregistration: f2364e1f644f25daa04e22c8786397f456db8d722c268ac6f7d88d3b678c9539
+
+== F1 is 1/V a level, and where does it sit ==
+ring Z/V, V = 3..200: distinct nonzero levels of L+ below 1/V: 0 for every V <= 39, at least 1 from V = 40: True; at V = 36: 0, 73: 1, 157: 1, 158: 2
+Safe Basis ring V = 30030: distinct nonzero levels below 1/V: 27 (each double), so 1/V does not sit under the first level there: True
+det(L+ - 1/V) nonzero on every ring V = 3..60 (exact determinant): True
+square torus R x R, V = R^2: no nonzero level below 1/V for every R = 2..1200: True  (2 s)
+
+== F2 the difference identity at lambda = 1/V ==
+ring 6: W G = delta - 1/V and sum G = 0: True; mean phi = -1; W(phi - G) = lambda (phi - mean phi) at every site: True; the form (1/V) phi holds at 0 of 6 sites; phi - G constant: False
+ring 30: W G = delta - 1/V and sum G = 0: True; mean phi = -1; W(phi - G) = lambda (phi - mean phi) at every site: True; the form (1/V) phi holds at 0 of 30 sites; phi - G constant: False
+ring 66: W G = delta - 1/V and sum G = 0: True; mean phi = -1; W(phi - G) = lambda (phi - mean phi) at every site: True; the form (1/V) phi holds at 0 of 66 sites; phi - G constant: False
+
+== F3 the multiplier c is not a rational lambda ==
+M = c^-1 on cM - 1 and M = -c^-1 on cM + 1, c = 1..300 on the Safe Basis shell: True
+rings 3..60 where W + c is singular: computed sets equal 6 | V, 4 | V, 3 | V, 2 | V for c = 1, 2, 3, 4: True; e.g. c = 1: [6, 12, 18, 24, 30, 36, 42, 48, 54, 60]
+ring 37 (the upper flank of shell 36), lambda = -1: levels of L+ below 1: 13 of 37, so W + 1 has both signs there; with lambda = +1, W - 1 has one sign on every ring (screened)  (3 s)
+
+== F4 the mirror X -> -X and the inversion X -> X^-1 ==
+shell 6, ring 35: a lower-flank field obeys the wave law (violations 0); after X -> -X it still obeys it (0), is still a function of X mod 5: True, and is a function of X mod 7: False; after X -> X^-1 the wave law fails at 0 of the 8 sites where all four neighbours are units
+shell 30, ring 899: a lower-flank field obeys the wave law (violations 0); after X -> -X it still obeys it (0), is still a function of X mod 29: True, and is a function of X mod 31: False; after X -> X^-1 the wave law fails at 0 of the 728 sites where all four neighbours are units
+
+== F5 the Lean statement as written ==
+two triangles side by side (6 sites): row sums zero True, symmetric True; the right side delta - 1/6 sums to -1/2 over the second triangle while every W G sums to 0 there, so no G exists; L = 0 is the smallest counterexample. The statement needs: only constants in the kernel
+
+claims failed: ['F4 shell 6', 'F4 shell 30']   (3 s)
+
+ADDENDUM (after the run; why my prediction F4 failed, and what does exchange the flanks)
+shell 6: a lower-flank field after X -> X^-1 is still a function of X mod 5: True; a function of X mod 7: False
+shell 30: a lower-flank field after X -> X^-1 is still a function of X mod 29: True; a function of X mod 31: False
+so the inverted field is again a lower-flank field, and every lower-flank field obeys the wave law: the gate of test Gamma passes for any map that stays inside the flank, and tells nothing about a mirror
+winding reversal K -> -K at the same phase, 100000 sources inside the midpoint window: the lower reading of the reversed source equals the upper reading of the source and the reverse, on 100000 of 100000

@@ -1,0 +1,21 @@
+PREREGISTERED (29 Dec 2026, afternoon). Three nodes of the gravity search.
+C1 (source of the winding field). W = U + U^-1 - U^M - U^-M is the wave operator of the lift. The flank readings obey it with no source. For the winding read on the upper flank, W K = [g = M-1] - [g = 0]; for the phase, W g = M([g = 0] - [g = M-1]). So the winding field obeys the wave law with a source, and the source is the carry: a unit pair of opposite signs on the two sides of the wrap.
+C2 (multiplication as a map of the cone). Multiplying every source by Y multiplies the lower flank reading by u(Y) and the upper by v(Y), so two sources with equal v keep equal v and two with equal u keep equal u. Whole-number pairs with g^2 - K^2 = 1 and 0 <= K <= g: only (1, 0).
+C3 (fall-off by open directions). For the static equation 2d phi(x) - (sum of the 2d neighbours) = unit source at the origin in d open directions, the total outward pull across the surface of the box of half-side r is exactly 1 for every r, whatever the far boundary. So the mean pull across that surface is exactly 1/(2d (2r+1)^(d-1)): constant for d = 1, inverse first power for d = 2, inverse square for d = 3. Checked by exact solves with the field pinned to zero at half-side L, d = 1, 2, 3, L = 6 and L = 10.
+MUTANTS: C1 with winding step M+1 in place of M; C2 with two sources that differ by a multiple of M (not on an edge); C3 on a box that does not hold the source (total pull 0, not 1).
+KILL: one source in C1, C2; one box in C3.
+sha256 of preregistration: 4f5f03a0092bda21f3a732f2cf66859378b295e28500e34c18192050c0e309be
+
+== C1 the carry is the source of the winding field ==
+sources 204000 (2002 at g = M-1, 2009 at g = 0)
+flank readings obey the law with no source: lower 204000 ; upper 204000 of 204000
+W K = [g = M-1] - [g = 0] on 204000 of 204000 ; W g = M([g = 0] - [g = M-1]) on 204000 of 204000
+away from the wrap W K = 0 on 199989 of 199989
+mutant, winding step M+1: W K = [g = M-1] - [g = 0] on 199989 of 204000
+
+== C2 multiplication maps each edge family to itself ==
+same upper-flank reading before: True ; after multiplying by Y: 200000 of 200000
+same lower-flank reading before: True ; after multiplying by Y: 200000 of 200000
+each reading is scaled by the reading of Y: lower True ; upper True
+mutant, sources differing by a multiple of M: upper reading still equal after multiplying on 20 ; lower on 5 of 200000
+invertible scalings: lower flank 30028 ; upper flank 29464 ; pairs 884744992

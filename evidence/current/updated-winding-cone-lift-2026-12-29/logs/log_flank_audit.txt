@@ -1,0 +1,68 @@
+PREREGISTERED (29 Dec 2026, 17:10). AUDIT of the flanked-shell construction (the claims of report section 24), by routes independent of the morning run: new code written from the equations, new seeds, full windows, other shells, computed blind sets.
+Q1 two congruences. Shell M (any integer >= 2), multiple c >= 1, X = g + M K, 0 <= g < M. K = c (s_lo - g) mod (cM - 1) and K = c (g - s_up) mod (cM + 1). Reason: cM = 1 mod (cM - 1) and cM = -1 mod (cM + 1). Checks: every X of the full window for every shell 2..120 at c = 1, 2, 3; the Safe Basis shell at c = 1, 2, 8, 27, 36, 30030, 300,000 sources each over the full window, plus the edge rows at c = 1. Mutants (swapped sign; anchors cM -+ 2) must fail.
+Q2 seating. Trays 5 (cM - 1) and 13 (cM + 1), c = 1, 2, 8, 27: gcd with M is 5 and 13; every true source passes the lane lock; the canon overlapping read with the inverse by extended Euclid equals the one-subtraction read and the judge, with every tray stepped together; a tray stepped alone by 1 is always refused; stepped alone by its lane it passes the lock and the two reads disagree; a foreign reading is refused by the lock in (p - 1)/p of cases.
+Q3 fault claim. Inside the common window (K <= cM - 2) any wrong shell value makes the two reads disagree, and the true shell value is the only one of all M shell values on which they agree. Reason: agreement gives a number below M (cM - 1) equal to X modulo both flanks; the flanks are coprime because M is even, and their product exceeds the window. Checks: exhaustive at even shells 6, 10, 12, 30, 42, 66 (c = 1, 2) and 210 (c = 1); Safe Basis shell: all 35 single-lane faults on 6,000 sources at each of c = 1, 2, 8, 27 over the full common window (840,000 cases), each located and corrected, none non-unique; all 30,030 shell values scanned on 200 sources; 200,000 arbitrary wrong shell values detected.
+Q3-odd (prediction, mine). At an odd shell the flanks share the factor 2 and the claim fails: wrong shell values exist on which the two reads agree. Exhaustive at shells 15, 21, 35, 105; sampled on the Safe Basis with lane 2 removed (15015).
+Q4 scope (new). A wrong FLANK reading is always detected. The decoder that assumes the fault is in the shell then blames a shell lane for exactly the wrong readings that one single-lane candidate explains: at most 35 of the 30,028 wrong lower readings and 35 of the 30,030 wrong upper readings (bare seating). With the standard seven sisters seated (34, 57, 115, 203, 341, 481, 584) no wrong flank reading is blamed on the shell, and every single-unit fault among the six lanes and the two flank trays is located and corrected.
+KILL: one inexact read; one mutant passing everywhere; one wrong shell value undetected or mislocated inside the window at an even shell; the Q4 arbiter test below 100 per cent.
+sha256 of preregistration: f33fcb6ba08990cc4a133d40fc6e5dfe3750dee06f2ac5073a88d0b462ca41af
+
+== Q1 the two congruences ==
+every shell 2..120, c = 1, 2, 3, every X of the full window: lower read exact 3477537 of 3477537; upper read exact 3521091 of 3521091  (3 s)
+mutants on the same 3477529 sources: swapped sign wrong on 3448562; anchor cM - 2 wrong on 3433985; anchor cM + 2 wrong on 3455757
+Safe Basis shell, multiple 1: flanks 30029 and 30031; window below 901770870; lower exact 300000 of 300000; upper exact 300000 of 300000
+Safe Basis shell, multiple 2: flanks 60059 and 60061; window below 1803571770; lower exact 300000 of 300000; upper exact 300000 of 300000
+Safe Basis shell, multiple 8: flanks 240239 and 240241; window below 7214377170; lower exact 300000 of 300000; upper exact 300000 of 300000
+Safe Basis shell, multiple 27: flanks 810809 and 810811; window below 24348594270; lower exact 300000 of 300000; upper exact 300000 of 300000
+Safe Basis shell, multiple 36: flanks 1081079 and 1081081; window below 32464802370; lower exact 300000 of 300000; upper exact 300000 of 300000
+Safe Basis shell, multiple 30030: flanks 901800899 and 901800901; window below 27081080996970; lower exact 300000 of 300000; upper exact 300000 of 300000
+edge rows at c = 1 (all g at K = 0, 1, M-3, M-2; all K at g = 0, 1, M-1): both reads exact on 210207 of 210207  (5 s)
+
+== Q2 the composite seating: 5 x lower flank, 13 x upper flank ==
+multiple 1: trays 150145 (gcd with M 5) and 390403 (gcd 13); inverses by inspection 5c and -13c equal extended Euclid: True; lane lock passes 50000 of 50000; canon read exact 50000; one-subtraction read exact 50000
+   lower tray stepped alone by 1: refused 50000; by its lane 5: refused 0, the two reads disagree 50000; foreign lower reading: refused by the lock 40010 (4/5 of 50000 = 40000), reads disagree 49996; foreign upper reading: refused 46139 (12/13 of 50000 = 46153), reads disagree 49998
+multiple 2: trays 300295 (gcd with M 5) and 780793 (gcd 13); inverses by inspection 5c and -13c equal extended Euclid: True; lane lock passes 50000 of 50000; canon read exact 50000; one-subtraction read exact 50000
+   lower tray stepped alone by 1: refused 50000; by its lane 5: refused 0, the two reads disagree 50000; foreign lower reading: refused by the lock 39985 (4/5 of 50000 = 40000), reads disagree 49998; foreign upper reading: refused 46167 (12/13 of 50000 = 46153), reads disagree 50000
+multiple 8: trays 1201195 (gcd with M 5) and 3123133 (gcd 13); inverses by inspection 5c and -13c equal extended Euclid: True; lane lock passes 50000 of 50000; canon read exact 50000; one-subtraction read exact 50000
+   lower tray stepped alone by 1: refused 50000; by its lane 5: refused 0, the two reads disagree 50000; foreign lower reading: refused by the lock 39879 (4/5 of 50000 = 40000), reads disagree 50000; foreign upper reading: refused 46217 (12/13 of 50000 = 46153), reads disagree 50000
+multiple 27: trays 4054045 (gcd with M 5) and 10540543 (gcd 13); inverses by inspection 5c and -13c equal extended Euclid: True; lane lock passes 50000 of 50000; canon read exact 50000; one-subtraction read exact 50000
+   lower tray stepped alone by 1: refused 50000; by its lane 5: refused 0, the two reads disagree 50000; foreign lower reading: refused by the lock 40008 (4/5 of 50000 = 40000), reads disagree 50000; foreign upper reading: refused 46157 (12/13 of 50000 = 46153), reads disagree 50000
+lanes hooked by the two lift trays alone: [5, 13]; by the standard seven sisters: [2, 3, 5, 7, 11, 13]; together: [2, 3, 5, 7, 11, 13]  (6 s)
+
+== Q3 the fault claim ==
+even shell 6, multiple 1: 30 sources (the whole window) x 5 wrong shell values = 150 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 6, multiple 2: 66 sources (the whole window) x 5 wrong shell values = 330 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 10, multiple 1: 90 sources (the whole window) x 9 wrong shell values = 810 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 10, multiple 2: 190 sources (the whole window) x 9 wrong shell values = 1710 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 12, multiple 1: 132 sources (the whole window) x 11 wrong shell values = 1452 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 12, multiple 2: 276 sources (the whole window) x 11 wrong shell values = 3036 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 30, multiple 1: 870 sources (the whole window) x 29 wrong shell values = 25230 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 30, multiple 2: 1770 sources (the whole window) x 29 wrong shell values = 51330 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 42, multiple 1: 1722 sources (the whole window) x 41 wrong shell values = 70602 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 42, multiple 2: 3486 sources (the whole window) x 41 wrong shell values = 142926 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 66, multiple 1: 4290 sources (the whole window) x 65 wrong shell values = 278850 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 66, multiple 2: 8646 sources (the whole window) x 65 wrong shell values = 561990 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+even shell 210, multiple 1: 43890 sources (the whole window) x 209 wrong shell values = 9173010 cases; undetected 0; sources where the true value is not the only agreeing one: 0
+(7 s)
+odd shell 15: 2940 cases; undetected 196; the blind shifts (mod the shell): [7, 8]; (M-1)/2 = 7, (M+1)/2 = 8
+odd shell 21: 8400 cases; undetected 400; the blind shifts (mod the shell): [10, 11]; (M-1)/2 = 10, (M+1)/2 = 11
+odd shell 35: 40460 cases; undetected 1156; the blind shifts (mod the shell): [17, 18]; (M-1)/2 = 17, (M+1)/2 = 18
+odd shell 105: 1135680 cases; undetected 10816; the blind shifts (mod the shell): [52, 53]; (M-1)/2 = 52, (M+1)/2 = 53
+Safe Basis with lane 2 removed (shell 15015, flanks 15014 and 15016, gcd 2): shifts 7507 and 7508 undetected on 99998 of 200000; a random shift undetected on 13 of 100000
+Safe Basis shell 30030: flanks 30029 and 30031, gcd 1  (8 s)
+multiple 1: 6000 sources over the full common window x 35 single-lane faults = 210000; located and corrected 210000; not unique 0  (10 s)
+multiple 2: 6000 sources over the full common window x 35 single-lane faults = 210000; located and corrected 210000; not unique 0  (12 s)
+multiple 8: 6000 sources over the full common window x 35 single-lane faults = 210000; located and corrected 210000; not unique 0  (15 s)
+multiple 27: 6000 sources over the full common window x 35 single-lane faults = 210000; located and corrected 210000; not unique 0  (17 s)
+all four multiples: located and corrected 840000 of 840000; not unique 0
+all 30,030 shell values scanned, c = 1: the true value is the only agreeing one on 200 of 200 sources
+arbitrary wrong shell value (any number of lanes), c = 1: the two reads disagree on 200000 of 200000  (18 s)
+
+== Q4 where the claim stops: a wrong flank reading ==
+bare seating, 300 sources: wrong lower readings blamed on a shell lane 10497 of 9008400; wrong upper readings blamed 10500 of 9009000; per source between 34 and 35; two candidates explaining one reading: 0
+brute force on 3 sources, every wrong lower reading: detected 90084 of 90084; blamed on a shell lane 105; the count by the short route 105: True  (18 s)
+composite seating, one source, every wrong value of the lower tray: detected 150144 of 150144; refused at once by the lane-5 lock 120116; blamed on a shell lane 23  (19 s)
+standard seven sisters seated as arbiters, composite seating, c = 1; one unit wrong, located and corrected (right of tried): clean: 20000 of 20000; lane 2: 20000 of 20000; lane 3: 20000 of 20000; lane 5: 20000 of 20000; lane 7: 20000 of 20000; lane 11: 20000 of 20000; lane 13: 20000 of 20000; lower tray: 20000 of 20000; upper tray: 20000 of 20000
+note: the corrected flank tray is written from the shell and the winding read on the other flank (g + M K on that tray), a number-line read at the boundary
+
+KILL conditions hit: 0 []   (20 s)

@@ -1,0 +1,31 @@
+PREREGISTERED (29 Dec 2026, afternoon). T3 of the pasted plan, and the Schrodinger equation on the cone lift.
+T3a (the machine as it stands): the edge steps of the cone are the same at every source, whatever its winding: step M+1 fixes the upper flank reading, step M-1 the lower, for sources with small and with very large winding alike. So the cone does not respond to a source.
+T3b (hypothesis, Claude's: a region where the shell multiple is 2 instead of 1). Wave law in two open directions, weight 1/4 each, every site stepping by its own multiple c: phi(x, K) = (1/4)(four neighbours at K-c) + phi(x, K-c) - phi(x, K-2c). A beam is sent along +x past a disc with c = 2. With no disc the beam's mean sideways position is exactly 0. With the disc above the axis it is not 0; with the disc mirrored below the axis it is exactly the opposite. Exact whole numbers (field times 4^K).
+S1 (hop in phase = hop in winding): on every field of the two flanks, (U + U^-1)^k phi = (U^M + U^-M)^k phi for k = 1..10. So the Schrodinger hop Hamiltonian 2 - U - U^-1 of the phase ring equals the same Hamiltonian in the winding on these fields, and the wave law is that equality.
+S2 (the two flanks coupled, coin 4/5 and 3/5): R'(g) = (4/5) R(g-1) - i (3/5) L(g-1), L'(g) = -i (3/5) R(g+1) + (4/5) L(g+1). Exactly: total probability stays 1; each component obeys psi[K+1] + psi[K-1] = (4/5)(psi[K](g+1) + psi[K](g-1)); nothing leaves the cone. In Hamiltonian words: winding hop = 2/5 + (4/5) phase hop.
+S3 (the exact Schrodinger step has no cone): one Cayley step (1 - (i/2) H)/(1 + (i/2) H) on a ring of 37 sites from one site gives a nonzero amplitude at every site, the antipode included; total probability exactly 1.
+KILL: one source, one winding or one site where a stated equality fails.
+sha256 of preregistration: 995c6642455e32c8e7b4a2083c023cfc9ad1b5d0e62034dbe97e92c247a900bc
+
+== T3a the cone as the machine stands ==
+windings below 5: step M+1 leaves the upper flank reading fixed on 200000, step M-1 the lower on 200000 of 200000
+windings above 9 x 10^12: step M+1 leaves the upper flank reading fixed on 200000, step M-1 the lower on 200000 of 200000
+
+== T3b a beam past a region with shell multiple 2 (hypothesis) ==
+no disc (0 sites with multiple 2): mean sideways position of the beam beyond x = 75 at winding 130: 0 thousandths of a step; exactly zero: True
+disc above the axis, radius 7 (149 sites with multiple 2): mean sideways position of the beam beyond x = 75 at winding 130: -8984 thousandths of a step; exactly zero: False
+disc below the axis, radius 7 (149 sites with multiple 2): mean sideways position of the beam beyond x = 75 at winding 130: 8984 thousandths of a step; exactly zero: False
+disc above the axis, radius 4 (49 sites with multiple 2): mean sideways position of the beam beyond x = 75 at winding 130: -2657 thousandths of a step; exactly zero: False
+mirror: the two radius-7 runs are exactly opposite: True; toward the disc: False  (2 s)
+
+== S1 hop in phase = hop in winding on the two flanks ==
+sources on which (U + U^-1)^k phi = (U^M + U^-M)^k phi, k = 1..10: [50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000] of 50000 each
+mutant, a field of the phase alone: [7, 5, 3, 0, 0, 0, 0, 0, 0, 0]
+
+== S2 the two flanks coupled with the coin 4/5, 3/5 ==
+300 windings: total probability exactly 1 at every winding: True; each component obeys psi[K+1] + psi[K-1] = (4/5)(psi[K](g+1) + psi[K](g-1)): True; nothing outside the cone: True
+at winding 300: probability on the leading edge site = (16/25)^300: True; probability within 30 steps of the start, in millionths: 49494; largest numerator has 419 digits
+
+== S3 the exact Schrodinger step has no cone ==
+ring of 37 sites, one Cayley step from site 0: total probability exactly 1: True; sites with nonzero amplitude: 37 of 37; probability at the antipode (site 18) is a nonzero fraction with a 17-digit denominator; its size: 1 part in 10^16
+for comparison, after one step the two-flank walk is nonzero on 2 sites

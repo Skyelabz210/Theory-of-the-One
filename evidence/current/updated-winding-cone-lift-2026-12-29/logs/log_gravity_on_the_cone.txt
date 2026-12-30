@@ -1,0 +1,45 @@
+PREREGISTERED (29 Dec 2026). Gravity checks on the updated winding. U = step every tray by 1; T = U^M = one winding; S_p = U^(e_p) = one step of lane p alone (e_p = lane idempotent).
+G1 lane flanks: S_p + S_p^-1 - T - T^-1 = -T^-1 (U^(M-e_p) - 1)(U^(M+e_p) - 1). So a field F[X mod (M-e_p)] + H[X mod (M+e_p)] satisfies phi(X+e_p) + phi(X-e_p) = phi(X+M) + phi(X-M). Both lane trays overlap the Safe Basis with d = M/p; the contract's overlapping-sister read gives K mod (p-k) and K mod (p+k), k = (M/p)^-1 mod p.
+G2 static sector: a field of the primary reading alone is unchanged by T; on it the winding part of the wave law is zero.
+G3 switched-on source at phase g0 from winding 0, field zero before: phi[K](d) = floor((K+1-|d|)/2) for |d| <= K-1 and 0 outside; inside, the two-site slope equals the static slope: 2 phi(d) - 2 phi(d+2) = 2 for 0 <= d <= K-3.
+G4 energy E = sum (phi[K+1]-phi[K])^2 + w sum over directions and sites of (D phi[K+1])(D phi[K]) is the same at every winding, for any weight w. Three directions (lanes 7, 11, 13), unit disturbance: at w = 1 the field passes 10^20 within 60 windings; at w = 1/3 it stays below 10.
+G5 shell multiple = cone slope: at shell 8M the step 8M+1 fixes the upper flank reading, moves phase by 1 and winding by 8 (9 on a phase wrap); fields on the flanks 8M-1, 8M+1 satisfy the wave law with winding step 8, not with winding step 1 (mutant).
+G6 the mirror: with base-M digits d0..d4 of the source, lower flank reading = (d0+d1+d2+d3+d4) mod (M-1), upper = (d0-d1+d2-d3+d4) mod (M+1).
+G7 open directions: prime-power components of the lcm of all trays; open at half-side h = components above 2h+1. Reproduce 36..74 for the standard seven with upper flanks M+1, 8M+1, 27M+1; then with both flanks seated (5 x lower, 13 x upper).
+KILL: one source or one winding where a stated equality fails.
+sha256 of preregistration: 24423d0ddf6183ac5e16033f79eaad5993d8034a0a2b6777b0c33e1118ee2e1a
+
+== G1 each lane has its own pair of flank trays ==
+lane idempotents by extended Euclid: {2: 15015, 3: 20020, 5: 6006, 7: 25740, 11: 16380, 13: 6930} ; their sum 90091 = 1 + 3 x M
+  lane | e_p   | lower tray M-e_p | upper tray M+e_p | d = gcd with M | reads K mod | identity | wave law on 200000 | K reads exact (lower, upper)
+     2 | 15015 |  15015 = 15015 x  1 |  45045 = 15015 x  3 | 15015 | 1, 3 | True | 200000 | none (a = 1), 200000 (lock True)
+     3 | 20020 |  10010 = 10010 x  1 |  50050 = 10010 x  5 | 10010 | 1, 5 | True | 200000 | none (a = 1), 200000 (lock True)
+     5 |  6006 |  24024 = 6006 x  4 |  36036 = 6006 x  6 |  6006 | 4, 6 | True | 200000 | 200000 (lock True), 200000 (lock True)
+     7 | 25740 |   4290 = 4290 x  1 |  55770 = 4290 x 13 |  4290 | 1, 13 | True | 200000 | none (a = 1), 200000 (lock True)
+    11 | 16380 |  13650 = 2730 x  5 |  46410 = 2730 x 17 |  2730 | 5, 17 | True | 200000 | 200000 (lock True), 200000 (lock True)
+    13 |  6930 |  23100 = 2310 x 10 |  36960 = 2310 x 16 |  2310 | 10, 16 | True | 200000 | 200000 (lock True), 200000 (lock True)
+
+== G2 static sector ==
+field of the primary reading alone: unchanged by one winding forward and back on 200000 of 200000 ; so on it the wave law is the phase operator alone
+
+== G3 a source switched on at winding 0 ==
+1000 windings: closed form holds at every winding and site: True; zero outside |d| <= K-1: True; inside, two-site slope equals the static slope at every site: True
+field at winding 1000: at the source 500 ; 10 steps away 495 ; 998 steps away 1 ; 999 steps away 1 ; 1000 steps away 0
+
+== G4 exact energy, and the weight of three directions ==
+one direction, weight 1, ring of 1001, random whole-number start, 500 windings: energy 675113699 at every winding: True
+three directions (lanes 7, 11, 13; 1001 sites), weight 1 each: energy 1 at every winding: True; largest |field| at winding 60 has 57 digits; first winding above 10^20: 23
+three directions, weight 1/3 each: energy conserved at every winding (whole numbers, scaled by 9^K): True; largest |field| below 10 at all 60 windings: True; largest |field| over the 60 windings, in thousandths: 333
+
+== G5 the shell multiple is the slope of the cone ==
+shell 240240: fields on the flanks 240239, 240241: phi(X+1) + phi(X-1) = phi(X+8M) + phi(X-8M) on 200000 of 200000 ; mutant with one winding (M) in place of eight holds on 47
+step 8M+1 on all readings: upper flank reading unchanged: True; phase moves by 1: True; winding read moves by 8 where the phase does not wrap: True; by 9 where it wraps: True (8 wraps in the sample)
+
+== G6 the mirror: digit sum and alternating digit sum in base M ==
+five base-M digits cover the sources: True ; lower flank reading = digit sum mod M-1 on 200000 ; upper flank reading = alternating digit sum mod M+1 on 200000 of 200000
+
+== G7 open directions with the cone lift seated ==
+standard seven + upper flanks at shells 1, 8, 27: 18 components [3, 5, 7, 8, 11, 13, 17, 19, 23, 29, 31, 37, 43, 59, 73, 151, 383, 509]
+   exactly three open for half-sides 36..74 (39 sizes); direct count agrees: True; open at half-side 100: 2, at 1000: 0
+standard seven + both flanks seated (5 x lower, 13 x upper): 22 components [3, 5, 7, 8, 11, 13, 17, 19, 23, 29, 31, 37, 43, 59, 73, 79, 151, 383, 509, 3041, 30029, 810809]
+   exactly three open for half-sides 254..1519 (1266 sizes); direct count agrees: True; open at half-side 100: 5, at 1000: 3

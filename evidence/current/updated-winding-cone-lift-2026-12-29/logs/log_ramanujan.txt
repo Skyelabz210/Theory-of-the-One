@@ -1,0 +1,47 @@
+== R1. f(q) = sum q^(n^2) / ((1+q)(1+q^2)...(1+q^n))^2 at even order 2k: the compensated radial value of the theorem quoted in the Volume 2 audit ==
+value = -4 sum_{n=0}^{k-1} z^(n+1) prod_{j=1}^{n} (1+z^j)^2, reduced modulo the cyclotomic polynomial of order 2k (coefficients of 1, z, z^2, ...)
+order  2 (k =  1): [4]
+order  4 (k =  2): [0, 4]
+order  6 (k =  3): [0, -4]
+order 12 (k =  6): [4, -4, -8, 4]
+order 18 (k =  9): [8, -4, -8, -4, 0, 4]
+order 36 (k = 18): [0, -4, 4, -4, 4, -8, 0, -4, -4, 8, -4, 0]
+checks against the audit's two values: order 2 gives 4: True ; order 4 gives 4i: True
+cyclotomic polynomial of order 36: [1, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1] (z^12 - z^6 + 1)
+product of the order-36 value over its 12 conjugates (z -> z^g, g prime to 36): [22797233422336, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+at order 36 the denominator (1+z)(1+z^2)...(1+z^18) reduces to: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] -> zero from n = 18 on (the factor 1 + z^18): the series has no value there and needs its compensation
+
+== R2. Odd orders (1, 3, 9, and the anchors 37, 73): the series converges on the circle itself ==
+for odd h: (1+z)(1+z^2)...(1+z^h) = 2 at a primitive h-th root, z^((n+h)^2) = z^(n^2), so each lap of h terms is the previous lap divided by 4: f(z) = (4/3) T_h, T_h = sum_{n=0}^{h-1} z^(n^2) / ((1+z)...(1+z^n))^2
+inverse used, exact with integer coefficients: 1/(1+y) = -(y + y^3 + ... + y^(h-2)) for y^h = 1, y != 1
+order 1: every inverse checked: True; (1+z)...(1+z^(h-1)) = 1 (so the lap product is 2): True; T_1 has 1 integer coefficients, largest in size 1
+   T_1 = [1]
+order 3: every inverse checked: True; (1+z)...(1+z^(h-1)) = 1 (so the lap product is 2): True; T_3 has 2 integer coefficients, largest in size 2
+   T_3 = [2, 1]
+order 9: every inverse checked: True; (1+z)...(1+z^(h-1)) = 1 (so the lap product is 2): True; T_9 has 6 integer coefficients, largest in size 2
+   T_9 = [2, -1, 2, 1, -2, 1]
+order 37: every inverse checked: True; (1+z)...(1+z^(h-1)) = 1 (so the lap product is 2): True; T_37 has 36 integer coefficients, largest in size 3
+   T_37 = [3, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 3, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 3, 0, 1, 0, 1, 1, 1, 1, 3, 0, 0, 1, 3, 3]
+order 73: every inverse checked: True; (1+z)...(1+z^(h-1)) = 1 (so the lap product is 2): True; T_73 has 72 integer coefficients, largest in size 3
+   T_73 = [3, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1, 1, 1, 3, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 3, 3, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 3, 3, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 3, 1, 1, 0, 0, 1, 3, 1, 3, 0, 0, 3, 2, 3]
+orders of the eigenvalues of the engine step (N-th roots of unity): number with odd order = odd part of N
+   N = 36: 9 of 36 eigenvalues have odd order (f converges on them), 27 have even order (compensation needed)
+   N = 30030: 15015 of 30030 eigenvalues have odd order (f converges on them), 15015 have even order (compensation needed)
+   N = 97236: 24309 of 97236 eigenvalues have odd order (f converges on them), 72927 have even order (compensation needed)
+   N = 510510: 255255 of 510510 eigenvalues have odd order (f converges on them), 255255 have even order (compensation needed)
+
+== R3. Approach along the radius at the order-1 point: exact enclosures of f(t), t -> 1, against (4/3) T_1 = 4/3 ==
+tail bound (mine): each factor t^(2j-1)/(1+t^j)^2 = (1/t)(t^j/(1+t^j))^2 <= 1/(4t), so term n <= (1/(4t))^n; terms are positive, so f lies in [S_N, S_N + rho^(N+1)/(1-rho)], rho = 1/(4t)
+t = 1/2: f(t) in [1.24044200082564033268, 1.24044200082564033268...]; 4/3 - f(t) in [0.09289133250769300064, 0.09289133250769300064]; enclosure width below 10^-20: True
+t = 3/4: f(t) in [1.29258549671587037290, 1.29258549671587037290...]; 4/3 - f(t) in [0.04074783661746296042, 0.04074783661746296042]; enclosure width below 10^-20: True
+t = 9/10: f(t) in [1.31798931947590407685, 1.31798931947590407685...]; 4/3 - f(t) in [0.01534401385742925647, 0.01534401385742925647]; enclosure width below 10^-20: True
+t = 99/100: f(t) in [1.33184688043105821894, 1.33184688043105821894...]; 4/3 - f(t) in [0.00148645290227511438, 0.00148645290227511438]; enclosure width below 10^-20: True
+t = 999/1000: f(t) in [1.33318513576952474966, 1.33318513576952474966...]; 4/3 - f(t) in [0.00014819756380858366, 0.00014819756380858366]; enclosure width below 10^-20: True
+
+== R4. The series as an operator on the ring: packets of f_N(tU) in the position basis, values f_N(t z^k) on the eigenvectors (ring Z_4, t = 1/2, 6 terms) ==
+packets (first column of the circulant f_N(tU)): ['55433551489082824468657/70524213235967506640625', '728021051021156508501008/1198911625011447612890625', '-41541815768678992390532/70524213235967506640625', '522999776671131594030242/1198911625011447612890625']
+   eigenvector k = 0 (eigenvalue i^0): from the packets 7114915103/5735790225 + (0) i ; computed directly at q = i^0/2: equal True
+   eigenvector k = 1 (eigenvalue i^1): from the packets 2594099065421/1886528515625 + (49359023853166/288638862890625) i ; computed directly at q = i^1/2: equal True
+   eigenvector k = 2 (eigenvalue i^2): from the packets -287989629/340218025 + (0) i ; computed directly at q = i^2/2: equal True
+   eigenvector k = 3 (eigenvalue i^3): from the packets 2594099065421/1886528515625 + (-49359023853166/288638862890625) i ; computed directly at q = i^3/2: equal True
+packets reproduce the value on every eigenvector: True

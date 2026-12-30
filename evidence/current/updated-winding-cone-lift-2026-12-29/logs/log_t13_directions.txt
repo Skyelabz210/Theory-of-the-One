@@ -1,0 +1,86 @@
+PREREGISTERED (29 Dec 2026). Locked machine = Safe Basis S6 (M = 30030) with sisters, all stepped together.
+D1 every lawful step is a power of the winding step U; the independent directions are the coprime components of L = lcm of all trays; the step of one component is U^E with E its idempotent; the engine step is their product.
+D2 with trays 36, 37, 73 on the Safe Basis, 37 and 73 are new directions and 36 only deepens lanes 2 and 3 (to 4 and 9); as a star lift by itself (36, 37, 73) has three directions.
+D3 the number of open directions at box half-side h is the number of components larger than 2h+1.
+D4 on the Safe Basis torus the lanewise operator built from lawful steps has the energy identities E_min = -(1/2) rho.phi and E(phi+delta) - E(phi) = (1/2) delta.L.delta >= 0, in integers.
+KILL: a component step that moves a second component or breaks a lock; a control that passes when it must refuse; an identity off by one unit.
+sha256 of preregistration: ce371d5eeae2acee204d26be2c5915161c9ffcfbd6fe1b27900b69582318ff48
+
+== setup and configuration gates ==
+primary S6 = [2, 3, 5, 7, 11, 13] M = 30030
+bare star drop {36, 37, 73}: lanes guarded [2, 3]; covers S6: False; even sister: True; sister on lane 11: False; R = lcm(A/d) = 16206
+standard seven: lanes guarded [2, 3, 5, 7, 11, 13]; covers S6: True; even sister: True; sister on lane 11: True; R = lcm(A/d) = 72156361484
+standard seven + 36, 37, 73: lanes guarded [2, 3, 5, 7, 11, 13]; covers S6: True; even sister: True; sister on lane 11: True; R = lcm(A/d) = 216469084452
+coverage gate: the bare drop guards lanes 2 and 3 only, so by the contract it does not run alone. It runs on top of the standard seven.
+sisters, d = gcd(M, A), reduced period a = A/d: [(34, 2, 17), (57, 3, 19), (115, 5, 23), (203, 7, 29), (341, 11, 31), (481, 13, 37), (584, 2, 292), (36, 6, 6), (37, 1, 37), (73, 1, 73)]
+481 = 13 * 37 and 584 = 8 * 73: the standard seven already carry 37 and 73.
+L = lcm of all trays = 6500566606093560 = M * R: True
+coprime components of L: [5, 7, 8, 9, 11, 13, 17, 19, 23, 29, 31, 37, 73]
+
+== mandatory negative controls ==
+valid sources accepted: 200000 of 200000
+1 incompatible pair (tray 36 off by 1 against the primary): refused 200000 of 200000
+2 single-tray step (tray 34 stepped alone): refused 200000 of 200000
+3 foreign-source splice on coprime sister 37: refused 200000 of 200000 | with the source tag ignored, arithmetic alone refuses 194717
+4 lane reading off by one (lane 2): refused 200000 of 200000
+defect formula, literal, on valid sources: lanes where it passes all, by coprime anchor:
+   A = 37: passes per lane {2: 200000, 3: 200000, 5: 40133, 7: 28350, 11: 18040, 13: 15402} | lanes with A = 1 mod a: [2, 3]
+   A = 73: passes per lane {2: 200000, 3: 200000, 5: 40253, 7: 28683, 11: 18211, 13: 15385} | lanes with A = 1 mod a: [2, 3]
+   A = 30031: passes per lane {2: 200000, 3: 200000, 5: 200000, 7: 200000, 11: 200000, 13: 200000} | lanes with A = 1 mod a: [2, 3, 5, 7, 11, 13]
+   A = 240241: passes per lane {2: 200000, 3: 200000, 5: 200000, 7: 200000, 11: 200000, 13: 200000} | lanes with A = 1 mod a: [2, 3, 5, 7, 11, 13]
+   A = 810811: passes per lane {2: 200000, 3: 200000, 5: 200000, 7: 200000, 11: 200000, 13: 200000} | lanes with A = 1 mod a: [2, 3, 5, 7, 11, 13]
+
+== K reads at the boundary (applied; oracle is the judge outside the path) ==
+K mod a read on each sister, exact on: {34: 200000, 57: 200000, 115: 200000, 203: 200000, 341: 200000, 481: 200000, 584: 200000, 36: 200000, 37: 200000, 73: 200000} of 200000 each
+
+== D1: one step per component, all trays stepped together ==
+sum of the idempotents = 1 mod L: True
+  component  5 (read on lane 5): locks hold True; components moved [5]; moved by +1 True; readings agree with the oracle True; E is a multiple of M False; sister K-clocks that move 10 of 10
+  component  7 (read on lane 7): locks hold True; components moved [7]; moved by +1 True; readings agree with the oracle True; E is a multiple of M False; sister K-clocks that move 10 of 10
+  component  8 (read on sister 584): locks hold True; components moved [8]; moved by +1 True; readings agree with the oracle True; E is a multiple of M False; sister K-clocks that move 10 of 10
+  component  9 (read on sister 36): locks hold True; components moved [9]; moved by +1 True; readings agree with the oracle True; E is a multiple of M False; sister K-clocks that move 10 of 10
+  component 11 (read on lane 11): locks hold True; components moved [11]; moved by +1 True; readings agree with the oracle True; E is a multiple of M False; sister K-clocks that move 10 of 10
+  component 13 (read on lane 13): locks hold True; components moved [13]; moved by +1 True; readings agree with the oracle True; E is a multiple of M False; sister K-clocks that move 10 of 10
+  component 17 (read on sister 34): locks hold True; components moved [17]; moved by +1 True; readings agree with the oracle True; E is a multiple of M True; sister K-clocks that move 1 of 10
+  component 19 (read on sister 57): locks hold True; components moved [19]; moved by +1 True; readings agree with the oracle True; E is a multiple of M True; sister K-clocks that move 1 of 10
+  component 23 (read on sister 115): locks hold True; components moved [23]; moved by +1 True; readings agree with the oracle True; E is a multiple of M True; sister K-clocks that move 1 of 10
+  component 29 (read on sister 203): locks hold True; components moved [29]; moved by +1 True; readings agree with the oracle True; E is a multiple of M True; sister K-clocks that move 1 of 10
+  component 31 (read on sister 341): locks hold True; components moved [31]; moved by +1 True; readings agree with the oracle True; E is a multiple of M True; sister K-clocks that move 1 of 10
+  component 37 (read on sister 481): locks hold True; components moved [37]; moved by +1 True; readings agree with the oracle True; E is a multiple of M True; sister K-clocks that move 2 of 10
+  component 73 (read on sister 584): locks hold True; components moved [73]; moved by +1 True; readings agree with the oracle True; E is a multiple of M True; sister K-clocks that move 2 of 10
+D1 holds for all 13 components: True
+all component steps in a shuffled order equal the engine step +1 on every tray: True
+mutant step E_37 + M: components moved [8, 9, 17, 19, 23, 29, 31, 37, 73]
+
+== D2, D3: directions and how many stay open as the box grows ==
+star lift alone (36, 37, 73): components [4, 9, 37, 73]
+    half-sides with exactly 3 open: 2..3 ; 2 open: 4..17 ; 1 open: 18..35
+    mean field per boundary step at half-side 2: 3023/1823175
+Safe Basis alone: components [2, 3, 5, 7, 11, 13]
+    half-sides with exactly 3 open: 2 ; 2 open: 3..4 ; 1 open: 5
+    mean field per boundary step at half-side 2: 73/375375
+Safe Basis + 36, 37, 73: components [4, 5, 7, 9, 11, 13, 37, 73]
+    half-sides with exactly 3 open: 5 ; 2 open: 6..17 ; 1 open: 18..35
+    mean field per boundary step at half-side 5: 2413/25237117620
+Safe Basis + standard seven: components [3, 5, 7, 8, 11, 13, 17, 19, 23, 29, 31, 37, 73]
+    half-sides with exactly 3 open: 14 ; 2 open: 15..17 ; 1 open: 18..35
+    mean field per boundary step at half-side 14: 29671/5466976515724683960
+Safe Basis + standard seven + 36: components [5, 7, 8, 9, 11, 13, 17, 19, 23, 29, 31, 37, 73]
+    half-sides with exactly 3 open: 14 ; 2 open: 15..17 ; 1 open: 18..35
+    mean field per boundary step at half-side 14: 29671/16400929547174051880
+Safe Basis + standard seven + 36 + 181: components [5, 7, 8, 9, 11, 13, 17, 19, 23, 29, 31, 37, 73, 181]
+    half-sides with exactly 3 open: 15..17 ; 2 open: 18..35 ; 1 open: 36..89
+    mean field per boundary step at half-side 15: 5101/75381003735367994664
+Safe Basis + 37, 73, 181: components [2, 3, 5, 7, 11, 13, 37, 73, 181]
+    half-sides with exactly 3 open: 6..17 ; 2 open: 18..35 ; 1 open: 36..89
+    mean field per boundary step at half-side 6: 1229/37592504495
+next primes on the star line S_n = 6n(n-1)+1 after 73: [121, 181, 253, 337, 433, 541, 661] (121 = 11^2 is a power of lane 11; 181 is the next one coprime to everything here)
+
+== D4: lanewise operator on the Safe Basis torus (30030 sites), built from lawful steps ==
+lane idempotents mod M: {2: 15015, 3: 20020, 5: 6006, 7: 25740, 11: 16380, 13: 6930} | sum = 1 mod M: True
+U^(e_p) is the step of lane p alone, all six lanes, every site: True
+the six lane steps composed are the winding step U: True
+weights [1, 1, 1, 1, 1, 1]: total source 0; 2E(phi) = -phi.rho = -10786094; 20 perturbations: 2*(E(phi+d) - E(phi)) = d.L.d = weighted sum of squared lane differences, all positive: True (smallest 3556460); cross term symmetric: True
+weights [1, 2, 3, 5, 7, 11]: total source 0; 2E(phi) = -phi.rho = -51999888; 20 perturbations: 2*(E(phi+d) - E(phi)) = d.L.d = weighted sum of squared lane differences, all positive: True (smallest 17174194); cross term symmetric: True
+so phi with L phi = rho is the unique minimiser up to a constant, E_min = -(1/2) rho.phi, and two sources g at x and y (with the uniform background) have interaction energy -g^2 G(x - y), G the solution for a unit source.
+

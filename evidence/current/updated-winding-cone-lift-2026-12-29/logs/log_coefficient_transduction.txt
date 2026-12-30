@@ -1,0 +1,44 @@
+PREREGISTERED (29 Dec 2026, afternoon). The coefficient-transduction lead, tests A to D.
+Source: Ramanujan, Collected Papers 18, Table VI (sums of 2s squares), as printed: 1385 f_18: 24416, -256; 31 f_20: 616, -128; 50521 f_22: 1103272, -821888; 691 f_24: 16576, -32768. Each line: k1, k2, multiplier m = the exponent of f(-q) in the first product, and the reading at the second address V(2) = k2 + m k1.
+Judge (independent, exact): e_2s(n) = r_2s(n) - delta_2s(n), with r from the 2s-th power of 1 + 2q + 2q^4 + ... and delta from the divisor sums with Euler and Bernoulli numbers; then k1 = D e(1)/2, V(2) = D e(2)/2, k2 = V(2) - m k1, D the printed left factor.
+O (the judge is sound): e = 0 for 4, 6, 8 squares at n = 1..6; the one-term lines give 16, 8, 728, 256 for 10, 12, 14, 16 squares.
+A (the step, his fifth operator as in SquaresStep.lean): on every tray b the reading V(2) mod b comes out of k2 and a supplied first coefficient q exactly when q = k1 modulo b/gcd(m, b). Every q class tried, on six lanes, the standard seven sisters and the two cone-lift trays, lines 18 to 40.
+B (inherited errors): a printed pair that differs from the judge's has a wrong transition only if delta k2 is not -m delta k1. Expected: lines 18, 20, 24 agree with the judge; line 22 differs by (-6144, +122880) = inherited; the printed second coefficient then reads right exactly on the trays where b/gcd(20, b) divides 6144.
+C (star read on both flanks of the multiplier): k1 = k2 - V(2) modulo m+1 and k1 = V(2) - k2 modulo m-1, lines 18 to 40.
+D (the lane-37 tower): the lock is 37^t dividing B_w/w. At lift t the reading (B_w/w)/37^t mod 37 at weights w + j 36 37^(t-1) moves by one fixed step per lap, so two adjacent observations give the digit. Expected digits 7, 28, 21, 30, 4, 17, 26 and step 21 at every lift (the values in the pasted lead); each new weight is then checked to hold the deeper lock.
+KILL: one tray, line or lift where a stated equality fails.
+sha256 of preregistration: 07488cb13764dfecfcda98d9f0d723a523b1a51592152c31a4b3e8bc4c93e060
+
+== O the judge ==
+e = 0 for 4, 6, 8 squares at n = 1..6: True ; one-term lines, D e(1)/2 for 10, 12, 14, 16 squares: ['16', '8', '728', '256']
+
+== B printed lines against the judge ==
+18 squares: left factor 1385 (printed 1385); multiplier 12; judge (24416, -256), V(2) = 292736; printed (24416, -256); difference (0, 0); printed pair obeys the step with the same V(2): True; inherited (dk2 = -m dk1): True
+20 squares: left factor 31 (printed 31); multiplier 16; judge (616, -128), V(2) = 9728; printed (616, -128); difference (0, 0); printed pair obeys the step with the same V(2): True; inherited (dk2 = -m dk1): True
+22 squares: left factor 50521 (printed 50521); multiplier 20; judge (1109416, -944768), V(2) = 21243552; printed (1103272, -821888); difference (-6144, 122880); printed pair obeys the step with the same V(2): True; inherited (dk2 = -m dk1): True
+24 squares: left factor 691 (printed 691); multiplier 24; judge (1060864, -2097152), V(2) = 23363584; printed (16576, -32768); difference (-1044288, 2064384); printed pair obeys the step with the same V(2): False; inherited (dk2 = -m dk1): False
+22 squares: judge k1 = 22 x 50521 - (2^11 - 2): True; printed k1 = 22 x 50521 - (2^j - 2) for j = [13]
+printed second coefficient reads right on trays [2, 3, 5]; trays where b/gcd(20,b) divides 6144: [2, 3, 5]; same list: True; printed first coefficient reads right on [2, 3]
+
+== A the step on every tray, every supplied q ==
+lines for 18 to 40 squares x 15 trays = 180 cases: right with q = k1 mod b/gcd(m,b): 180; wrong q classes tried 5900666, of which give the right reading: 0  (1 s)
+lines (squares: multiplier, k1, k2): 18: 12, 24416, -256; 20: 16, 616, -128; 22: 20, 1109416, -944768; 24: 24, 16576, -32768; 26: 28, 70263696, -244140672; 28: 32, 152904, -797184; 30: 36, 5980796664, -42401497344
+
+== C the star read on both flanks of the multiplier ==
+k1 = k2 - V(2) mod m+1 on 12 of 12 lines; k1 = V(2) - k2 mod m-1 on 12 of 12
+flank pairs (m-1, m+1) by line: 18: (11, 13); 20: (15, 17); 22: (19, 21); 24: (23, 25); 26: (27, 29); 28: (31, 33); 30: (35, 37); 32: (39, 41); 34: (43, 45); 36: (47, 49); 38: (51, 53); 40: (55, 57)
+18 squares: the flanks are lanes 11 and 13 of the Safe Basis; 30 squares: the flanks are 35 = 5 x 7 and 37, the flanks of shell 36
+30 squares: judge (5980796664, -42401497344), V(2) = 172907182560; equal to the Lean file (5980796664, -42401497344, 172907182560): True; reads: k1 mod 37 = 3 from the upper flank 3; k1 mod 35 = 24 from the lower flank 24
+
+== D the lane-37 tower from two adjacent observations ==
+lift 1: shell 36; two readings 1, 22; step per lap 21; digit 7; new weight 284; lock one power deeper there: True  (0 s)
+lift 2: shell 1332; two readings 4, 25; step per lap 21; digit 28; new weight 37580; lock one power deeper there: True  (0 s)
+lift 3: shell 49284; two readings 3, 24; step per lap 21; digit 21; new weight 1072544; lock one power deeper there: True  (1 s)
+lift 4: shell 1823508; two readings 36, 20; step per lap 21; digit 30; new weight 55777784; lock one power deeper there: True  (1 s)
+lift 5: shell 67469796; two readings 27, 11; step per lap 21; digit 4; new weight 325656968; lock one power deeper there: True  (2 s)
+lift 6: shell 2496382452; two readings 13, 34; step per lap 21; digit 17; new weight 42764158652; lock one power deeper there: True  (28 s)
+lift 7: shell 92366150724; two readings 9, 30; step per lap 21; digit 26; new weight 2444284077476; lock one power deeper there: True  (62 s)
+digits [7, 28, 21, 30, 4, 17, 26] ; equal to 7, 28, 21, 30, 4, 17, 26: True ; step 21 at every lift: True
+numerator of B_32 is 7709321041217 = 37 x 683 x 305065927: True ; B_32 = -7709321041217/510
+
+CORRECTION (same afternoon). In the block 'B printed lines against the judge' my comparison row for 24 squares multiplied the judge's line by 64 by mistake. The judge's own line for 24 squares, as listed in block A, is (16576, -32768) with multiplier 24, which is the printed pair. Corrected row: 24 squares: judge (16576, -32768), V(2) = 365056; printed (16576, -32768); difference (0, 0); printed pair obeys the step: True; in lowest terms the pair is (259, -512) = (16576/64, -32768/64): True.

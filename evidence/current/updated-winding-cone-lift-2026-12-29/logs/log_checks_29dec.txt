@@ -1,0 +1,35 @@
+== V1 carry chain ==
+enumeration against Holte's formula, 12 chains: disagreements 0
+n = 4 current formula by Holte's formula, M = 2..2000: bases where it fails 0
+left eigenvectors for eigenvalue M^-k, n = 2..9, M = 2..7: 264 vectors; not eigenvectors 0 ; wrong parity (-1)^k under complement 0
+polynomial chain at M = 1 is the identity (n = 2..40): True ; at M = 0 is zero: True ; at M = -1 is (-1)^n times the complement flip: True
+degree of q_ij (largest over edges) for n = 4..12, against n - 4: {4: 0, 5: 1, 6: 2, 7: 3, 8: 4, 9: 5, 10: 6, 11: 7, 12: 8} ; sign of the (0,1) current over M = 2..400: {4: [-1], 5: [-1], 6: [-1], 7: [-1], 8: [-1], 9: [-1], 10: [-1], 11: [-1], 12: [-1]}
+
+== V2 amplitudes ==
+explicit matrix powers of H' against the winding sum (N = 8, 12, 37): 9174 entries, mismatches 0
+Cayley eigenvalue against e^(-i lam tau), lam = 2 and 4, tau = 1 and 5/2, n = 1..64: every case on the unit circle and inside tau^3 lam^3/(12 n^2): True
+|J_m(2 tau)| <= tau^m/m! at tau = 1, m = 0..12 (exact partial sums, 60 terms): True
+
+== V3 directions ==
+  star lift alone, by components: components [4, 9, 37, 73]; three open for half-sides (first, last, count) (2, 3, 2)
+  Safe Basis + 36, 37, 73: components [4, 5, 7, 9, 11, 13, 37, 73]; three open for half-sides (first, last, count) (5, 5, 1)
+  Safe Basis + standard seven + 36: components [5, 7, 8, 9, 11, 13, 17, 19, 23, 29, 31, 37, 73]; three open for half-sides (first, last, count) (14, 14, 1)
+  Safe Basis + 37, 73, 181: components [2, 3, 5, 7, 11, 13, 37, 73, 181]; three open for half-sides (first, last, count) (6, 17, 12)
+  star lift alone, each tray one cycle: cycles [36, 37, 73]; three open for half-sides (first, last, count) (1, 17, 17)
+  Safe Basis + star, tray 36 as one cycle carrying lanes 2 and 3: cycles [5, 7, 11, 13, 36, 37, 73]; three open for half-sides (first, last, count) (6, 17, 12)
+  brute-force idempotent of tray 36 in Z/97236 (step that moves tray 36 by one, 37 and 73 by none): [2701]
+  brute-force idempotents of the 4- and 9-part: [24309] [75628]
+  star anchors c*M + 1 of the Safe Basis shell and their factors:
+     c = 1: 30031 = {59: 1, 509: 1}
+     c = 2: 60061 = {17: 1, 3533: 1}
+     c = 8: 240241 = {37: 1, 43: 1, 151: 1}
+     c = 27: 810811 = {29: 1, 73: 1, 383: 1}
+  Safe Basis + standard seven + anchors M+1, 8M+1, 27M+1: largest components [43, 59, 73, 151, 383, 509]; three open for half-sides (36, 74, 39); two open (75, 190, 116); one open (191, 253, 63)
+  Safe Basis + standard seven + anchors M+1, 2M+1, 8M+1, 27M+1: largest components [59, 73, 151, 383, 509, 3533]; three open for half-sides (75, 190, 116); two open (191, 253, 63); one open (254, 1765, 1512)
+
+== V4 rule for W_h, in finite fields, from the definition ==
+primes 5 <= p < 600 (107 primes), every primitive root, field size above 10^9: 29184 evaluations, closed form wrong at 29180; Gauss-sum form wrong at 318; lap sum of f not equal to W at 0  (7 s)
+large primes [3001, 5003, 10007, 20011, 50021, 100003] three roots each: closed form wrong at 18
+mutants at p = 97: root window [0, p) equals W: False ; opposite sign equals W: False
+exploration, composite odd orders prime to 3 below 400 (56 orders, 12 primitive roots each): closed form holds at 0; fails at [25, 35, 49, 55, 65, 77, 85, 91, 95, 115, 119, 121, 125, 133, 143, 145, 155, 161, 169, 175, 185, 187, 203, 205, 209, 215, 217, 221, 235, 245, 247, 253, 259, 265, 275, 287, 289, 295, 299, 301, 305, 319, 323, 325, 329, 335, 341, 343, 355, 361, 365, 371, 377, 385, 391, 395]
+

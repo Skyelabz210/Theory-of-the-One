@@ -1,0 +1,82 @@
+== G1. Exact potential of one unit source on a lane torus (lanewise step Laplacian), solved in rationals ==
+-- lanes (3, 5, 7): 105 sites, 24 symmetry classes solved; sites where L phi != delta - 1/V: 0; phi(0) = 459028956681244/2112118109794035 ; strict maximum at the source: True
+   box half-side 1: 27 sites inside, open lanes [5, 7] (count 2), boundary edges 36, flux out = 26/35, 1 - |C|/V = 26/35, equal: True, mean field per edge = 13/630 = 0.020634920634
+   box half-side 2: 75 sites inside, open lanes [7] (count 1), boundary edges 30, flux out = 2/7, 1 - |C|/V = 2/7, equal: True, mean field per edge = 1/105 = 0.009523809523
+   box half-side 3: 105 sites inside, open lanes [] (count 0), boundary edges 0, flux out = 0, 1 - |C|/V = 0, equal: True
+   full potential on 3 x 5 x 7 by lane distance (d3, d5, d7), lanes shared with the source, phi:
+      (0, 0, 0)  shared lanes 3  phi = 459028956681244/2112118109794035 = 0.217331102
+      (1, 0, 0)  shared lanes 2  phi = 126657979884049/2112118109794035 = 0.059967280
+      (0, 1, 0)  shared lanes 2  phi = 20963316230606/422423621958807 = 0.049626287
+      (0, 0, 1)  shared lanes 2  phi = 99610959394369/2112118109794035 = 0.047161642
+      (1, 1, 0)  shared lanes 1  phi = 10218207893930/422423621958807 = 0.024189480
+      (1, 0, 1)  shared lanes 1  phi = 46097137184584/2112118109794035 = 0.021825075
+      (0, 1, 1)  shared lanes 1  phi = 6734152870265/422423621958807 = 0.015941705
+      (0, 2, 0)  shared lanes 2  phi = 20462333164453/2112118109794035 = 0.009688062
+      (1, 1, 1)  shared lanes 0  phi = 3418161407936/422423621958807 = 0.008091785
+      (1, 2, 0)  shared lanes 1  phi = 9914432801278/2112118109794035 = 0.004694071
+      (0, 0, 2)  shared lanes 2  phi = -783592817381/2112118109794035 = -0.000370998
+      (0, 2, 1)  shared lanes 1  phi = -1109185181927/2112118109794035 = -0.000525153
+      (1, 2, 1)  shared lanes 0  phi = -5890115429762/2112118109794035 = -0.002788724
+      (1, 0, 2)  shared lanes 1  phi = -9849456865391/2112118109794035 = -0.004663307
+      (0, 1, 2)  shared lanes 1  phi = -3071994553483/422423621958807 = -0.007272307
+      (1, 1, 2)  shared lanes 0  phi = -3879875961586/422423621958807 = -0.009184798
+      (0, 2, 2)  shared lanes 1  phi = -27783381996422/2112118109794035 = -0.013154274
+      (1, 2, 2)  shared lanes 0  phi = -29341105808612/2112118109794035 = -0.013891792
+      (0, 0, 3)  shared lanes 2  phi = -33778246463576/2112118109794035 = -0.015992593
+      (1, 0, 3)  shared lanes 1  phi = -35646658508831/2112118109794035 = -0.016877208
+      (0, 1, 3)  shared lanes 1  phi = -7669891191337/422423621958807 = -0.018156870
+      (1, 1, 3)  shared lanes 0  phi = -7884352013689/422423621958807 = -0.018664562
+      (0, 2, 3)  shared lanes 1  phi = -43650129846077/2112118109794035 = -0.020666519
+      (1, 2, 3)  shared lanes 0  phi = -44176135430867/2112118109794035 = -0.020915561
+-- lanes (5, 7, 11): 385 sites, 72 symmetry classes solved; sites where L phi != delta - 1/V: 0; phi(0) = 12223432709149264543654179221076133454371465448/53641718348062772132263434080091402638945852915 ; strict maximum at the source: True
+   box half-side 1: 27 sites inside, open lanes [5, 7, 11] (count 3), boundary edges 54, flux out = 358/385, 1 - |C|/V = 358/385, equal: True, mean field per edge = 179/10395 = 0.017219817219
+   box half-side 2: 125 sites inside, open lanes [7, 11] (count 2), boundary edges 100, flux out = 52/77, 1 - |C|/V = 52/77, equal: True, mean field per edge = 13/1925 = 0.006753246753
+   box half-side 3: 245 sites inside, open lanes [11] (count 1), boundary edges 70, flux out = 4/11, 1 - |C|/V = 4/11, equal: True, mean field per edge = 2/385 = 0.005194805194
+   box half-side 4: 315 sites inside, open lanes [11] (count 1), boundary edges 70, flux out = 2/11, 1 - |C|/V = 2/11, equal: True, mean field per edge = 1/385 = 0.002597402597
+   box half-side 5: 385 sites inside, open lanes [] (count 0), boundary edges 0, flux out = 0, 1 - |C|/V = 0, equal: True
+-- lanes (7, 11, 13): 1001 sites, 168 symmetry classes solved; sites where L phi != delta - 1/V: 0; phi(0) = 2770389570540827102964730219920072471861416927256833327303303871955754992576972680818145801906595499327318090156/11899934846184010159594564614743342200188454026836843199581753922604858776184233815052885175368759106079390884129 ; strict maximum at the source: True
+   box half-side 1: 27 sites inside, open lanes [7, 11, 13] (count 3), boundary edges 54, flux out = 974/1001, 1 - |C|/V = 974/1001, equal: True, mean field per edge = 487/27027 = 0.018019018019
+   box half-side 2: 125 sites inside, open lanes [7, 11, 13] (count 3), boundary edges 150, flux out = 876/1001, 1 - |C|/V = 876/1001, equal: True, mean field per edge = 146/25025 = 0.005834165834
+   box half-side 3: 343 sites inside, open lanes [11, 13] (count 2), boundary edges 196, flux out = 94/143, 1 - |C|/V = 94/143, equal: True, mean field per edge = 47/14014 = 0.003353789068
+   box half-side 4: 567 sites inside, open lanes [11, 13] (count 2), boundary edges 252, flux out = 62/143, 1 - |C|/V = 62/143, equal: True, mean field per edge = 31/18018 = 0.001720501720
+   box half-side 5: 847 sites inside, open lanes [13] (count 1), boundary edges 154, flux out = 2/13, 1 - |C|/V = 2/13, equal: True, mean field per edge = 1/1001 = 0.000999000999
+   box half-side 6: 1001 sites inside, open lanes [] (count 0), boundary edges 0, flux out = 0, 1 - |C|/V = 0, equal: True
+
+== G2. One winding direction (the ring): closed form G(d) = ((N^2 - 1)/12 - d(N - d)/2)/N, checked as integers 12 N G ==
+N = 36: 12N (L G) equals 12N (delta - 1/N) at every site: True; sum of G over the ring = 0 (0 means the gauge holds)
+N = 37: 12N (L G) equals 12N (delta - 1/N) at every site: True; sum of G over the ring = 0 (0 means the gauge holds)
+N = 73: 12N (L G) equals 12N (delta - 1/N) at every site: True; sum of G over the ring = 0 (0 means the gauge holds)
+N = 30030: 12N (L G) equals 12N (delta - 1/N) at every site: True; sum of G over the ring = 0 (0 means the gauge holds)
+N = 97236: 12N (L G) equals 12N (delta - 1/N) at every site: True; sum of G over the ring = 0 (0 means the gauge holds)
+N = 510510: 12N (L G) equals 12N (delta - 1/N) at every site: True; sum of G over the ring = 0 (0 means the gauge holds)
+force between two unit sources at separation d on the ring, F(d) = G(d) - G(d+1) = (N - 2d - 1)/(2N); N = 30030: F(0) = 30029/60060, F(1) = 10009/20020, F(10) = 1429/2860, F(100) = 9943/20020, F(1000) = 9343/20020, F(15014) = 1/60060
+
+== G3. Gauss law on the Safe Basis torus 2 x 3 x 5 x 7 x 11 x 13 (30030 sites): sum of L phi inside a box = flux through its boundary, random integer field ==
+box half-side 1 (side 3): 486 sites, open lanes [5, 7, 11, 13] -> 4 open directions, boundary edges 1296, identity holds: True; unit source: mean field per edge = (1 - 486/30030)/1296 = 1231/1621620 = 0.000759117425
+box half-side 2 (side 5): 3750 sites, open lanes [7, 11, 13] -> 3 open directions, boundary edges 4500, identity holds: True; unit source: mean field per edge = (1 - 3750/30030)/4500 = 73/375375 = 0.000194472194
+box half-side 3 (side 7): 10290 sites, open lanes [11, 13] -> 2 open directions, boundary edges 5880, identity holds: True; unit source: mean field per edge = (1 - 10290/30030)/5880 = 47/420420 = 0.000111792968
+box half-side 4 (side 9): 17010 sites, open lanes [11, 13] -> 2 open directions, boundary edges 7560, identity holds: True; unit source: mean field per edge = (1 - 17010/30030)/7560 = 31/540540 = 0.000057350057
+box half-side 5 (side 11): 25410 sites, open lanes [13] -> 1 open directions, boundary edges 4620, identity holds: True; unit source: mean field per edge = (1 - 25410/30030)/4620 = 1/30030 = 0.000033300033
+box half-side 6 (side 13): 30030 sites, open lanes [] -> 0 open directions, boundary edges 0, identity holds: True; box is the whole torus
+
+== G4. Gauss law on the star trays 36 x 37 x 73 (97236 sites, pairwise coprime: one ring Z_97236 seen as three lanes) ==
+box half-side  1:     27 sites, open directions 3, edges    54, identity True; mean field = 10801/583416 = 0.018513376390; (edges) x (mean field) = 1 - 27/97236 = 0.999722325
+box half-side  2:    125 sites, open directions 3, edges   150, identity True; mean field = 97111/14585400 = 0.006658096452; (edges) x (mean field) = 1 - 125/97236 = 0.998714467
+box half-side  3:    343 sites, open directions 3, edges   294, identity True; mean field = 96893/28587384 = 0.003389362244; (edges) x (mean field) = 1 - 343/97236 = 0.996472499
+box half-side  4:    729 sites, open directions 3, edges   486, identity True; mean field = 10723/5250744 = 0.002042186783; (edges) x (mean field) = 1 - 729/97236 = 0.992502776
+box half-side  5:   1331 sites, open directions 3, edges   726, identity True; mean field = 95905/70593336 = 0.001358555997; (edges) x (mean field) = 1 - 1331/97236 = 0.986311654
+box half-side  6:   2197 sites, open directions 3, edges  1014, identity True; mean field = 95039/98597304 = 0.000963910737; (edges) x (mean field) = 1 - 2197/97236 = 0.977405487
+box half-side  7:   3375 sites, open directions 3, edges  1350, identity True; mean field = 10429/14585400 = 0.000715030098; (edges) x (mean field) = 1 - 3375/97236 = 0.965290633
+box half-side  8:   4913 sites, open directions 3, edges  1734, identity True; mean field = 92323/168607224 = 0.000547562540; (edges) x (mean field) = 1 - 4913/97236 = 0.949473446
+box half-side  9:   6859 sites, open directions 3, edges  2166, identity True; mean field = 90377/210613176 = 0.000429113703; (edges) x (mean field) = 1 - 6859/97236 = 0.929460282
+box half-side 10:   9261 sites, open directions 3, edges  2646, identity True; mean field = 9775/28587384 = 0.000341934050; (edges) x (mean field) = 1 - 9261/97236 = 0.904757497
+box half-side 11:  12167 sites, open directions 3, edges  3174, identity True; mean field = 85069/308627064 = 0.000275636876; (edges) x (mean field) = 1 - 12167/97236 = 0.874871446
+box half-side 12:  15625 sites, open directions 3, edges  3750, identity True; mean field = 81611/364635000 = 0.000223815596; (edges) x (mean field) = 1 - 15625/97236 = 0.839308486
+box half-side 13:  19683 sites, open directions 3, edges  4374, identity True; mean field = 8617/47256696 = 0.000182344529; (edges) x (mean field) = 1 - 19683/97236 = 0.797574972
+box half-side 14:  24389 sites, open directions 3, edges  5046, identity True; mean field = 72847/490652856 = 0.000148469532; (edges) x (mean field) = 1 - 24389/97236 = 0.749177259
+box half-side 15:  29791 sites, open directions 3, edges  5766, identity True; mean field = 67445/560662776 = 0.000120295127; (edges) x (mean field) = 1 - 29791/97236 = 0.693621703
+box half-side 16:  35937 sites, open directions 3, edges  6534, identity True; mean field = 6811/70593336 = 0.000096482194; (edges) x (mean field) = 1 - 35937/97236 = 0.630414661
+box half-side 17:  42875 sites, open directions 3, edges  7350, identity True; mean field = 54361/714684600 = 0.000076062923; (edges) x (mean field) = 1 - 42875/97236 = 0.559062487
+box half-side 18:  49284 sites, open directions 1, edges  2664, identity True; mean field = 1/5402 = 0.000185116623; (edges) x (mean field) = 1 - 49284/97236 = 0.493150684
+identity holds for every half-side 1..18: True
+inverse-square reading: for half-sides 1..17 all three lanes are open, edges = 6 (2r+1)^2, so mean field = (1 - (2r+1)^3/97236) / (6 (2r+1)^2)
