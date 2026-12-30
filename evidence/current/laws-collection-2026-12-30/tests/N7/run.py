@@ -1006,27 +1006,32 @@ def t_epoch():
         nu = num2(K)
         L.append("N7.2.4 sharp edge K_0=%d: V2 numerator mod A_0 = %d, integral=%s, quotient=%s, K_0 // A_0 = %d" % (K, nu % A0, nu % A0 == 0, (nu // A0) if nu % A0 == 0 else "non-integral", K // A0))
     L.append("N7.2.4 mutants (must disagree): outer class Euclidean (V1) fails on %d of %d points ; outer class modulo A_0 instead of A_1 disagrees on %d of %d points" % (mut_euclid, n, mut_mod0, n))
-    # contract cross-check (CRAM): states with the pair lifted to (P_1, A_1); inside the V2 window the three values agree, beyond it the contract stays exact and V2 does not
+    # contract cross-check (CRAM). Gate part: lifted states (pair (P_1, A_1)) with 15015 <= |K_0| <= 450915465, i.e. the lifted states inside V2's own window.
+    # FRICTION (declared): the prereg sentence says "|x| below the second lift", which reaches |K_0| up to 450915465*30031 (about 1.35 * 10^13) and so beyond V2's
+    # window |K_0| <= 450915465 fixed by the same node's sharp-edge clause; the two sentences cannot both hold beyond the window. The gate part therefore uses
+    # the V2 window; a recorded extra part (not gated against V2) covers the rest of rung 1 and checks only the contract's own K_signed() against X // P_1.
     g3 = LCG(700008)
     nin = badin = nout = badout_v2 = badout_contract = 0
     for i in range(Q(60000, 400)):
         sgn = -1 if g3.below(2) else 1
-        if i % 2 == 0:
-            K0 = sgn * (15015 + g3.next() % (half - 15015 + 1))
-        else:
-            K0 = sgn * (half + 1 + g3.next() % (13 * 10 ** 12 - half))
+        K0 = sgn * (15015 + g3.next() % (half - 15015 + 1))
         x = K0 * M + g3.next() % M
         st = C.State.ingest(CFG1, x, "N7", 0)
         nu = num2(K0)
-        Ka = st.K_signed()
         lifted_ok = len(st.star) == 3 and st.pair()[0].mod == P1_ and x // M == K0
-        if abs(K0) <= half:
-            nin += 1
-            badin += not (lifted_ok and nu % A0 == 0 and Ka == x // P1_ == nu // A0)
-        else:
-            nout += 1
-            badout_contract += not (lifted_ok and Ka == x // P1_)
-            badout_v2 += (nu % A0 == 0 and nu // A0 == K0 // A0)
+        nin += 1
+        badin += not (lifted_ok and nu % A0 == 0 and st.K_signed() == x // P1_ == nu // A0)
+    top = (HALF1 - 1) * A0                               # K_0 bound that keeps both signs inside rung 1: |x| < 450915464 * P_1
+    for i in range(Q(20000, 200)):
+        sgn = -1 if g3.below(2) else 1
+        K0 = sgn * (half + 1 + g3.next() % (top - 1 - half))
+        x = K0 * M + g3.next() % M
+        st = C.State.ingest(CFG1, x, "N7", 0)
+        nu = num2(K0)
+        lifted_ok = len(st.star) == 3 and st.pair()[0].mod == P1_ and x // M == K0
+        nout += 1
+        badout_contract += not (lifted_ok and st.K_signed() == x // P1_ == K0 // A0)
+        badout_v2 += (nu % A0 == 0 and nu // A0 == K0 // A0)
     n0 = bad0 = 0
     for _ in range(Q(20000, 200)):
         x = g3.next() % (30029 * M) - 15014 * M
@@ -1035,9 +1040,11 @@ def t_epoch():
         okk = len(st.star) == 0 and nu % A0 == 0 and nu // A0 == (0 if x >= 0 else -1) == x // P1_
         n0 += 1
         bad0 += not okk
-    L.append("N7.2.4 contract cross-check (CRAM, seed 700008): %d lifted states with |K_0| in [15015, 450915465] (pair (P_1, A_1)): State.K_signed() == X // P_1 == V2(K_0) failures=%d ; %d lifted states with |K_0| in (450915465, 13e12] (x below the second lift): contract State.K_signed() != X // P_1 failures=%d, V2 still correct (must be 0) = %d ; %d rung-0 states: rung-1 winding is 0 for x>=0 and -1 for x<0 and equals V2 and X // P_1, failures=%d" % (
-        nin, badin, nout, badout_contract, badout_v2, n0, bad0))
-    badl = badin + badout_contract + badout_v2
+    L.append("N7.2.4 contract cross-check (CRAM, seed 700008), gate part: %d lifted states with 15015 <= |K_0| <= 450915465 (pair (P_1, A_1), x below the second lift): State.K_signed() == X // P_1 == V2(K_0) failures=%d ; %d rung-0 states: rung-1 winding is 0 for x>=0 and -1 for x<0 and equals V2 and X // P_1, failures=%d" % (
+        nin, badin, n0, bad0))
+    L.append("N7.2.4 extra, recorded and not gated against V2 (FRICTION: the prereg sentence reads 'below the second lift', V2's window is smaller): %d lifted states with 450915465 < |K_0| < 450915464*30031 (rest of rung 1, both signs): contract State.K_signed() != X // P_1 failures=%d (contract exact in the whole rung-1 window) ; V2 still equals K_0 // A_0 on %d of them (expected 0: V2 lost its window)" % (nout, badout_contract, badout_v2))
+    badl = badin + badout_contract
+    bad0 = bad0 + badout_v2
     V.append(("N7.2.4", "V2 inside window, sharp edge, contract cross-check", bad_in == 0 and bad_out == 0 and pred_mis == 0 and badl == 0 and bad0 == 0 and mut_euclid > 0 and mut_mod0 > 0))
     return task_result(L, V)
 
@@ -1142,13 +1149,18 @@ def t_hot():
     L.append("N7.2.5 (d) gtrans shell 36 + sister 37 -> target 74 over %d states and shell 72 + sister 73 -> target 584 over %d states (full periods 1332 and 5256 plus margins): failures=%d ; shell 144 with ONE of the sisters 143 or 77 -> target 1001 refused (h=1001 does not divide 143 or 77): %d of 1000 states" % (n_d, n_d2, bad_d, refused3))
     ok_d = bad_d == 0 and refused3 == 1000
     # mutants: foreign observation, sign flip
+    def lift_gated(tag36, r36, tag584, o584):
+        """The lift as the source states it: both observations must carry the same source tag."""
+        if tag36 != tag584:
+            raise C.ContractViolation("hot lift: SameSource tag differs (%r vs %r)" % (tag36, tag584))
+        return lift(r36, o584)
     refused_src = 0
-    for i in range(1000):
+    for x in range(5256):
         try:
-            if ("A", "B")[0] != ("A", "B")[1]:
-                raise ValueError("SameSource violated")
-        except ValueError:
+            lift_gated("src-A", x % 36, "src-B", x % 584)
+        except C.ContractViolation:
             refused_src += 1
+    same_ok = sum(1 for x in range(5256) if lift_gated("src-A", x % 36, "src-A", x % 584) == (x % 72, x % 73))
     foreign_none = foreign_wrong = 0
     for x in range(5256):
         c_ = pick(x % 36, (x + 1) % 584, 8)                  # observation of another source (x + 1): may match neither candidate or the wrong one
@@ -1162,13 +1174,13 @@ def t_hot():
         flip_ref += gtrans(72, x % 72, 71, x % 71, 584) is None
         q = (((x % 71) - (x % 72)) * pow(72, -1, 71)) % 71        # MUTANT: gate bypassed, K read from the (72, 71) pair
         flip_wrong += ((x % 72) % 584 + (72 % 584) * q) % 584 != x % 584
-    L.append("N7.2.5 mutants: observation from another source refused by the SameSource tag %d of 1000 attempts ; with the tag ignored (observation of x+1) wrong or unmatched lifts %d of 5256 (of which no candidate matches: %d) ; sign-flipped frame (72, 71) for target 584: refused by the gate %d of 5256, gate bypassed wrong on %d of 5256" % (
-        refused_src, foreign_wrong, foreign_none, flip_ref, flip_wrong))
+    L.append("N7.2.5 mutants: observation from another source refused by the SameSource tag %d of 5256 attempts (same-source control admitted and exact on %d of 5256) ; with the tag ignored (observation of x+1) wrong or unmatched lifts %d of 5256 (of which no candidate matches: %d) ; sign-flipped frame (72, 71) for target 584: refused by the gate %d of 5256, gate bypassed wrong on %d of 5256" % (
+        refused_src, same_ok, foreign_wrong, foreign_none, flip_ref, flip_wrong))
     # gtrans agrees with State.transduce at shell M (already N7.0 (i)); recompute quickly here
     stx = C.State.ingest(CFG1, 123456789, "N7", 0)
     agree_M = all(gtrans(M, stx.g.val, 584, stx.sis[584].val, b) == stx.transduce(b) for b in (8, 24, 292, 2920, 37960))
     L.append("N7.2.5 (e) gtrans with shell M and sister 584 equals State.transduce for targets 8, 24, 292, 2920, 37960 at x=123456789: %s" % agree_M)
-    ok_m = foreign_wrong > 0 and flip_ref == 5256 and flip_wrong > 0 and refused_src == 1000 and agree_M
+    ok_m = foreign_wrong > 0 and flip_ref == 5256 and flip_wrong > 0 and refused_src == 5256 and same_ok == 5256 and agree_M
     V.append(("N7.2.5", "hot lift (a)-(e) and mutants", ok_a and ok_b and flight_bad == 0 and ok_d and ok_m))
     return task_result(L, V)
 
@@ -1295,9 +1307,19 @@ def t_clock():
     return task_result(L, V)
 
 
-def gitgrep(repo, pattern):
-    p = subprocess.run(["git", "-C", repo, "grep", "-I", "-l", "-F", "-e", pattern, COMMIT], capture_output=True, text=True, errors="replace")
-    return [l.split(":", 1)[1] for l in p.stdout.splitlines() if ":" in l]
+def gitgrep_all(repo, patterns):
+    """One read-only `git grep -o` pass at the pinned commit; returns {pattern: sorted files}."""
+    cmd = ["git", "-C", repo, "grep", "-I", "-o", "-F"]
+    for pt in patterns:
+        cmd += ["-e", pt]
+    cmd.append(COMMIT)
+    p = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    out = {pt: set() for pt in patterns}
+    for l in p.stdout.splitlines():
+        parts = l.split(":", 2)
+        if len(parts) == 3 and parts[2] in out:
+            out[parts[2]].add(parts[1])
+    return {k: sorted(v) for k, v in out.items()}
 
 
 def t_greps():
@@ -1305,15 +1327,16 @@ def t_greps():
     names = ["RETAIN_K", "invert_transduction", "PROJECTIVE_BLIND", "FHEWorker"] + ["E-X%d" % i for i in range(1, 8)] + [
         "exact_divide_state", "E-DIV-", "T-ODC", "T-X-", "nnp_arrow_scale", "project_with_lift", "check_continuum_lift_fpd"]
     ups = [UPLOADS + "/2b252e83-5th_operator_dec_30.txt", UPLOADS + "/d55a71ce-5th_2.txt"]
-    L.append("N7.3.1 git grep -F at commit %s (read only): file counts in the replay clone / the repository object store / the two upload texts (occurrences)" % COMMIT)
+    ra = gitgrep_all(REPLAY, names)
+    rb = gitgrep_all(REPO, names)
+    L.append("N7.3.1 git grep -F -o at commit %s (read only, one pass per tree): file counts in the replay clone / the repository object store / the two upload texts (occurrences)" % COMMIT)
     absent = []
     for nm in names:
-        a = gitgrep(REPLAY, nm)
-        b = gitgrep(REPO, nm)
+        a, b = ra[nm], rb[nm]
         u = 0
         for f in ups:
             u += open(f, encoding="utf-8", errors="replace").read().count(nm)
-        L.append("G name=%s replay_files=%d repo_files=%d uploads_occurrences=%d %s" % (nm, len(a), len(b), u, ("files=%s" % sorted(set(a))[:6]) if a else "BLOCKED(not in this repo)"))
+        L.append("G name=%s replay_files=%d repo_files=%d uploads_occurrences=%d %s" % (nm, len(a), len(b), u, ("files=%s" % a[:6]) if a else "BLOCKED(not in this repo)"))
         if not a and not b:
             absent.append(nm)
     L.append("N7.3.1 absent from the repository (BLOCKED(not in this repo)): %s" % absent)
@@ -1406,7 +1429,7 @@ def t_chain():
             j = gsh.below(i + 1)
             blk[i], blk[j] = blk[j], blk[i]
         perm += blk
-    def run_chain(st, order, parents=None, corrupt=None):
+    def run_chain(st, order, parents=None, corrupt=None, cdelta=1):
         """Hop 1 reads K from the original sister 584; hop i reads K only from the shell reading and the parent's derived reading."""
         g = st.g.val
         sis_m = dict(st.sis)
@@ -1420,7 +1443,7 @@ def t_chain():
                 raise C.ContractViolation("chain gate: h_b=%d does not divide the parent's reduced modulus %d" % (h, a))
             t = ((g % b) + (M % b) * (q % b)) % b
             if corrupt is not None and i == corrupt:
-                t = (t + 1) % b
+                t = (t + cdelta) % b
             sis_m[b] = C.Reading(b, t, st.source, st.event)
             vals[b] = t
         return vals, stc
@@ -1432,6 +1455,14 @@ def t_chain():
     smp = samples(700009, 0, Q(1400, 40), 200)
     states = dense + lifts + smp
     gpar = LCG(700010 + 1)
+    def admit_gate(stc):
+        """None when admitted; otherwise the contract gate that refused: 'T05', 'T03f', 'O8' or 'other'."""
+        try:
+            stc.admit()
+            return None
+        except C.ContractViolation as e:
+            m = str(e)
+            return "T05" if "(T05)" in m else ("T03f" if "(T03f)" in m else ("O8" if "(O8)" in m else "other"))
     bad_base = bad_direct = bad_alt = bad_perm = n = n_alt = admit_ok = admit_n = 0
     for idx, x in enumerate(states):
         st = C.State.ingest(CFG1, x, "N7", 0)
@@ -1442,23 +1473,18 @@ def t_chain():
                 bad_base += 1
             if st.transduce(b) != vals[b]:
                 bad_direct += 1
+        parents = [None] + [gpar.below(i) for i in range(1, 100)]      # any earlier hop; every earlier h is a multiple of h_i by construction
+        v2, _ = run_chain(st, chain, parents)
+        n_alt += 1
+        bad_alt += sum(v2[b] != vals[b] for b in chain)
+        v3, _ = run_chain(st, perm)
+        bad_perm += sum(v3[b] != x % b for b in perm)
         if idx % 4 == 0:
-            parents = [None] + [gpar.below(i) for i in range(1, 100)]
-            v2, _ = run_chain(st, chain, parents)
-            n_alt += 1
-            bad_alt += sum(v2[b] != vals[b] for b in chain)
-            v3, _ = run_chain(st, perm)
-            bad_perm += sum(v3[b] != x % b for b in perm)
-            try:
-                stc.admit()
-                admit_ok += 1
-            except C.ContractViolation:
-                pass
             admit_n += 1
+            admit_ok += admit_gate(stc) is None
     L.append("N7.3.3 chain over %d signed states (dense [-5000,5000) %d, lift windows %d, LCG samples seed 700009 %d): hop values != oracle %d ; != direct read from the original sisters %d" % (n, len(dense), len(lifts), len(smp), bad_base, bad_direct))
-    L.append("N7.3.3 on %d states (every 4th): random-parent reads (seed 700011) differ from the chain %d ; permuted inside h-blocks (seed 700010) differ from the oracle %d ; the State with all 100 derived views + schedule admitted by State.admit(): %d of %d" % (n_alt, bad_alt, bad_perm, admit_ok, admit_n))
+    L.append("N7.3.3 on all %d states: random-parent reads (any earlier hop, seed 700011 stream) differ from the chain %d ; targets permuted inside the h-blocks (seed 700010) differ from the oracle %d ; on every 4th state the State with all 100 derived views + the schedule is admitted by State.admit(): %d of %d" % (n_alt, bad_alt, bad_perm, admit_ok, admit_n))
     # admit with the first j views
-    firsts = [(j, 0, 0) for j in (1, 10, 50, 100)]
     res = {}
     sub = lifts[:Q(600, 60)]
     for j in (1, 10, 50, 100):
@@ -1466,30 +1492,38 @@ def t_chain():
         for x in sub:
             st = C.State.ingest(CFG1, x, "N7", 0)
             vals, stc = run_chain(st, chain[:j])
-            try:
-                stc.admit()
-                okj += 1
-            except C.ContractViolation:
-                pass
+            okj += admit_gate(stc) is None
         res[j] = okj
     L.append("N7.3.3 admit() with the first j derived views on %d lift-window states: %s" % (len(sub), {j: "%d/%d" % (v, len(sub)) for j, v in res.items()}))
-    # mutants
-    mref = {}
-    mwrong = {}
-    for j in (1, 50, 99):
-        ref = wrong = tot = 0
+    # mutants as preregistered: +1 at hop j in {1, 50, 99}
+    def mutant_run(j, dlt):
+        refd = {"T05": 0, "T03f": 0, "O8": 0, "other": 0}
+        wrong = tot = 0
         for x in sub:
             st = C.State.ingest(CFG1, x, "N7", 0)
-            vals, stc = run_chain(st, chain, corrupt=j - 1)
+            vals, stc = run_chain(st, chain, corrupt=j - 1, cdelta=dlt)
             tot += 1
-            try:
-                stc.admit()
-            except C.ContractViolation:
-                ref += 1
+            g_ = admit_gate(stc)
+            if g_ is not None:
+                refd[g_] += 1
             wrong += any(vals[b] != x % b for b in chain[j:])
-        mref[j] = "%d/%d" % (ref, tot)
-        mwrong[j] = wrong
-    L.append("N7.3.3 mutant: derived view corrupted by +1 at hop j: refused by admit() %s ; states where some downstream hop is wrong (propagation) %s of %d" % (mref, mwrong, len(sub)))
+        return refd, wrong, tot
+    mres = {}
+    for j in (1, 50, 99):
+        mres[j] = mutant_run(j, 1)
+    L.append("N7.3.3 mutants as preregistered, derived view corrupted by +1 at hop j (b_j, d_j = gcd(M, b_j)): " + " ; ".join(
+        "j=%d b=%d d=%d: refused by admit %d/%d (T05 %d, T03f %d, other %d), states with a wrong downstream hop %d/%d" % (
+            j, chain[j - 1], gcd(M, chain[j - 1]), sum(r[0].values()), r[2], r[0]["T05"], r[0]["T03f"], r[0]["O8"] + r[0]["other"], r[1], r[2]) for j, r in mres.items()))
+    # additional controls, NOT in the prereg wording (recorded as extras): the lock-preserving corruption +d, and +1 at the coprime hop b = 73 (d = 1)
+    extra = {}
+    for label, j, dlt in (("+d at hop 1", 1, gcd(M, chain[0])), ("+d at hop 50", 50, gcd(M, chain[49])), ("+d at hop 99", 99, gcd(M, chain[98])),
+                          ("+1 at the coprime hop b=73 (d=1)", chain.index(73) + 1, 1)):
+        r = mutant_run(j, dlt)
+        extra[label] = (r, dlt, chain[j - 1])
+    L.append("N7.3.3 extras (not preregistered, recorded): " + " ; ".join(
+        "%s (delta %d, b=%d): refused %d/%d (T05 %d, T03f %d, other %d), downstream wrong %d/%d" % (
+            lab, dl, bb, sum(r[0].values()), r[2], r[0]["T05"], r[0]["T03f"], r[0]["O8"] + r[0]["other"], r[1], r[2]) for lab, (r, dl, bb) in extra.items()))
+    L.append("N7.3.3 reading (derived, checked by the counts above): K_overlap divides (s - g) by d = gcd(M, b) with floor division, so a +1 shift of a derived view with d > 1 stays inside the lock slack and never changes the K read from it: it is caught by the T05 lock and does not propagate; a lock-preserving +d shift, or +1 at a coprime view, changes K, propagates, and is caught by admit")
     # wrong-parent gate
     refp = wrongp = 0
     tgt = blocks[292][0]
@@ -1497,19 +1531,20 @@ def t_chain():
     for x in sub:
         st = C.State.ingest(CFG1, x, "N7", 0)
         v73, stc = run_chain(st, [par])
-        try:
-            q, a = stc.K_overlap(par)
-            if a % (tgt // gcd(M, tgt)):
-                raise C.ContractViolation("chain gate")
-        except C.ContractViolation:
-            refp += 1
         q, a = stc.K_overlap(par)
+        if a % (tgt // gcd(M, tgt)):
+            refp += 1                                                   # the divisibility gate refuses this parent
         t = ((st.g.val % tgt) + (M % tgt) * (q % tgt)) % tgt           # MUTANT: divisibility gate bypassed
         wrongp += t != x % tgt
     L.append("N7.3.3 mutant: target %d (h=292) read from the derived view of %d (h=73): refused by the divisibility gate %d of %d ; gate bypassed, wrong on %d of %d" % (tgt, par, refp, len(sub), wrongp, len(sub)))
-    ok = (bad_base == bad_direct == bad_alt == bad_perm == 0 and admit_ok == admit_n and all(v == len(sub) for v in res.values())
-          and all(mref[j] == "%d/%d" % (len(sub), len(sub)) for j in mref) and all(mwrong[j] > 0 for j in mwrong) and refp == len(sub) and wrongp > 0)
-    V.append(("N7.3.3", "100-hop chain", ok))
+    ok_pos = (bad_base == bad_direct == bad_alt == bad_perm == 0 and admit_ok == admit_n and all(v == len(sub) for v in res.values()))
+    ok_ref = all(sum(r[0].values()) == r[2] and r[0]["O8"] + r[0]["other"] == 0 for r in mres.values()) and all(sum(r[0].values()) == r[2] for r, _, _ in extra.values())
+    ok_prop = all(r[1] > 0 for r in mres.values())
+    ok_par = refp == len(sub) and wrongp > 0
+    V.append(("N7.3.3", "100-hop chain positive checks (oracle, direct, alt parents, permuted, admit with j views)", ok_pos))
+    V.append(("N7.3.3m", "preregistered +1 mutants refused by admit (T05 or T03f) in every tested state", ok_ref))
+    V.append(("N7.3.3m", "preregistered +1 mutants propagate wrong downstream values on a counted set", ok_prop))
+    V.append(("N7.3.3m", "wrong-parent mutant refused by the divisibility gate and wrong when bypassed", ok_par))
     return task_result(L, V)
 
 

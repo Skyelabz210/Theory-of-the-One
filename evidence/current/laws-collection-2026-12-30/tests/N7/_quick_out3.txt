@@ -1,0 +1,1190 @@
+=== N7 run: Phase 7 fifth operator (transduction) across lanes, rungs and trays ===
+run kind: CRAM run (contract module loaded through cram_preflight; arithmetic nodes N7.2.2 to N7.2.6 are exact-integer arithmetic inside it)
+python 3.13.18 ; QUICK=True ; ONLY=all
+=== CRAM setup: N7 C1 = schedule (260, 365, 584, 819, 242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(a) for the covering reading a of each target (q = K mod a/gcd(M,a)), State.transduce(b) for every readable target of 1..420 + 6', 'K_overlap(30031) for the targets 59,118,177,295,354,413 (implicit reading M+1)', 'State.K_star(Reading(A_t), c_t, +1) for the tower rungs t = 0..5', 'State.K_signed() on the active pair; K0 = (g - adj) mod 30031 derived at the read; boundary_X() as the I/O boundary check']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N7 C2 = C1 + (60061,)  (exterior sister: 60061 = 17 * 3533) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 521915282727068604
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(60061) for the targets with h_b dividing 60061; transduce(b) for them']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N7 C3 = C1 + (60061, 391, 184)  (repairs named in the brief: 1955 needs 391, 11960 needs 184) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  sister 391    d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 391
+  sister 184    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 92
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 12004051502722577892
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(1955) via 391, transduce(11960) via 184']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+run_controls on C1 (this instance): distinct primary tuples=30030; T05 incompatible pair refused=True; T08b single-tray step refused=True; O8 foreign splice refused=True; T03f off-by-one caught=4294/4294; oracle (transduction, boundary read)=agree
+run_controls on C2 (this instance): distinct primary tuples=30030; T05 incompatible pair refused=True; T08b single-tray step refused=True; O8 foreign splice refused=True; T03f off-by-one caught=6390/6390; oracle (transduction, boundary read)=agree
+run_controls on C3 (this instance): distinct primary tuples=30030; T05 incompatible pair refused=True; T08b single-tray step refused=True; O8 foreign splice refused=True; T03f off-by-one caught=8486/8486; oracle (transduction, boundary read)=agree
+scheduling: process A ['sw584a', 'chain', 'w_c2', 'w_dense', 'w_kslice', 'epoch', 'w_samp_mut', 'w_samp_pos2', 'sw242', 'w_anchor', 'fibre', 'sw260', 'replay', 'oracle', 'guards', 'classify', 'star'] (est 495s) ; process B ['sw584b', 'repair', 'sw365', 'repair_full', 'w_gslice', 'bypass', 'clock', 'w_samp_pos1', 'xlate', 'tower', 'w_lift', 'joint_bf', 'hot', 'greps', 'sw819', 'unreadable', 'analogues'] (est 494s)
+---- task oracle (ms=272) ----
+N7.0 (i) local gtrans(P, r, A, s, b) vs State.transduce vs x % b: states=500 targets=95 comparisons=47500 disagreements=0
+---- task fibre (ms=47) ----
+N7.0 (ii) A=260 d=130 a=2 period L=M*a=4000: injective on [0,L)=True, periodic=False, targets determined by the two readings=19 of 426, disagreements with 'h_b divides a'=64
+N7.0 (ii) A=819 d=273 a=3 period L=M*a=4000: injective on [0,L)=True, periodic=False, targets determined by the two readings=19 of 426, disagreements with 'h_b divides a'=63
+N7.0 (ii) A=242 d=22 a=11 period L=M*a=4000: injective on [0,L)=True, periodic=False, targets determined by the two readings=19 of 426, disagreements with 'h_b divides a'=55
+N7.0 (ii) total target/sister pairs=1278 disagreements=182
+---- task classify (ms=9) ----
+N7.1.1 reduced moduli a/gcd(M,a) of the schedule [260, 365, 584, 819, 242] = [2, 73, 292, 3, 11] ; R by lcm = 9636 ; R by maximal prime powers {2: 2, 3: 1, 11: 1, 73: 1} = 9636 ; L = M*R = 289369080 (source: R = 9,636, L = 289,369,080)
+N7.1.1 contract cfg.R(C1) = 8689753462764 ; R_sched * 30031 * 30029 = 8689753462764 ; pairwise coprime = True
+N7.1.1 cfg.R(C2) = 521915282727068604 ; cfg.R(C3) = 12004051502722577892
+N7.1.1 targets: 1..420 plus 484, 1955, 2920, 11960, 37960, 60061 -> count 426 (source states 426+)
+N7.1.1 containment RD1 within RD3, RD2 within RD3, and (M*R)%b==0 <=> R%h==0 (R in {R_sched, cfg.R(C1), cfg.R(C2)}): exceptions=0
+N7.1.1 per-target table for C1 (b g h class status covering-reading lanes-in-S6 primes-outside-S6 RD2):
+T b=1 g=1 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=2 g=2 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=3 g=3 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=4 g=2 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=5 g=5 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=6 g=6 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=7 g=7 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=8 g=2 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=9 g=3 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=10 g=10 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=11 g=11 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=12 g=6 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=13 g=13 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=14 g=14 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=15 g=15 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=16 g=2 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=17 g=1 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=18 g=6 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=19 g=1 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=20 g=10 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=21 g=21 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=22 g=22 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=23 g=1 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=24 g=6 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=25 g=5 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=26 g=26 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=27 g=3 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=28 g=14 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=29 g=1 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=30 g=30 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=31 g=1 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=32 g=2 h=16 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=33 g=33 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=34 g=2 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=35 g=35 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=36 g=6 h=6 cls=B status=joint-only cov=None inS6=[2, 3] outS6=[] rd2=1
+T b=37 g=1 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=38 g=2 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=39 g=39 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=40 g=10 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=41 g=1 h=41 cls=C status=unreadable cov=None inS6=[] outS6=[41] rd2=0
+T b=42 g=42 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=43 g=1 h=43 cls=C status=unreadable cov=None inS6=[] outS6=[43] rd2=0
+T b=44 g=22 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=45 g=15 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=46 g=2 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=47 g=1 h=47 cls=C status=unreadable cov=None inS6=[] outS6=[47] rd2=0
+T b=48 g=6 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=49 g=7 h=7 cls=B status=unreadable cov=None inS6=[7] outS6=[] rd2=0
+T b=50 g=10 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=51 g=3 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=52 g=26 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=53 g=1 h=53 cls=C status=unreadable cov=None inS6=[] outS6=[53] rd2=0
+T b=54 g=6 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=55 g=55 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=56 g=14 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=57 g=3 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=58 g=2 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=59 g=1 h=59 cls=C status=single cov=30031 inS6=[] outS6=[59] rd2=0
+T b=60 g=30 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=61 g=1 h=61 cls=C status=unreadable cov=None inS6=[] outS6=[61] rd2=0
+T b=62 g=2 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=63 g=21 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=64 g=2 h=32 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=65 g=65 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=66 g=66 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=67 g=1 h=67 cls=C status=unreadable cov=None inS6=[] outS6=[67] rd2=0
+T b=68 g=2 h=34 cls=D status=unreadable cov=None inS6=[2] outS6=[17] rd2=0
+T b=69 g=3 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=70 g=70 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=71 g=1 h=71 cls=C status=unreadable cov=None inS6=[] outS6=[71] rd2=0
+T b=72 g=6 h=12 cls=B status=joint-only cov=None inS6=[2, 3] outS6=[] rd2=1
+T b=73 g=1 h=73 cls=C status=single cov=365 inS6=[] outS6=[73] rd2=1
+T b=74 g=2 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=75 g=15 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=76 g=2 h=38 cls=D status=unreadable cov=None inS6=[2] outS6=[19] rd2=0
+T b=77 g=77 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=78 g=78 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=79 g=1 h=79 cls=C status=unreadable cov=None inS6=[] outS6=[79] rd2=0
+T b=80 g=10 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=81 g=3 h=27 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=82 g=2 h=41 cls=C status=unreadable cov=None inS6=[] outS6=[41] rd2=0
+T b=83 g=1 h=83 cls=C status=unreadable cov=None inS6=[] outS6=[83] rd2=0
+T b=84 g=42 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=85 g=5 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=86 g=2 h=43 cls=C status=unreadable cov=None inS6=[] outS6=[43] rd2=0
+T b=87 g=3 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=88 g=22 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=89 g=1 h=89 cls=C status=unreadable cov=None inS6=[] outS6=[89] rd2=0
+T b=90 g=30 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=91 g=91 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=92 g=2 h=46 cls=D status=unreadable cov=None inS6=[2] outS6=[23] rd2=0
+T b=93 g=3 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=94 g=2 h=47 cls=C status=unreadable cov=None inS6=[] outS6=[47] rd2=0
+T b=95 g=5 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=96 g=6 h=16 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=97 g=1 h=97 cls=C status=unreadable cov=None inS6=[] outS6=[97] rd2=0
+T b=98 g=14 h=7 cls=B status=unreadable cov=None inS6=[7] outS6=[] rd2=0
+T b=99 g=33 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=100 g=10 h=10 cls=B status=unreadable cov=None inS6=[2, 5] outS6=[] rd2=0
+T b=101 g=1 h=101 cls=C status=unreadable cov=None inS6=[] outS6=[101] rd2=0
+T b=102 g=6 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=103 g=1 h=103 cls=C status=unreadable cov=None inS6=[] outS6=[103] rd2=0
+T b=104 g=26 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=105 g=105 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=106 g=2 h=53 cls=C status=unreadable cov=None inS6=[] outS6=[53] rd2=0
+T b=107 g=1 h=107 cls=C status=unreadable cov=None inS6=[] outS6=[107] rd2=0
+T b=108 g=6 h=18 cls=B status=unreadable cov=None inS6=[2, 3] outS6=[] rd2=0
+T b=109 g=1 h=109 cls=C status=unreadable cov=None inS6=[] outS6=[109] rd2=0
+T b=110 g=110 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=111 g=3 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=112 g=14 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=113 g=1 h=113 cls=C status=unreadable cov=None inS6=[] outS6=[113] rd2=0
+T b=114 g=6 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=115 g=5 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=116 g=2 h=58 cls=D status=unreadable cov=None inS6=[2] outS6=[29] rd2=0
+T b=117 g=39 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=118 g=2 h=59 cls=C status=single cov=30031 inS6=[] outS6=[59] rd2=0
+T b=119 g=7 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=120 g=30 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=121 g=11 h=11 cls=B status=single cov=242 inS6=[11] outS6=[] rd2=1
+T b=122 g=2 h=61 cls=C status=unreadable cov=None inS6=[] outS6=[61] rd2=0
+T b=123 g=3 h=41 cls=C status=unreadable cov=None inS6=[] outS6=[41] rd2=0
+T b=124 g=2 h=62 cls=D status=unreadable cov=None inS6=[2] outS6=[31] rd2=0
+T b=125 g=5 h=25 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=126 g=42 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=127 g=1 h=127 cls=C status=unreadable cov=None inS6=[] outS6=[127] rd2=0
+T b=128 g=2 h=64 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=129 g=3 h=43 cls=C status=unreadable cov=None inS6=[] outS6=[43] rd2=0
+T b=130 g=130 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=131 g=1 h=131 cls=C status=unreadable cov=None inS6=[] outS6=[131] rd2=0
+T b=132 g=66 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=133 g=7 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=134 g=2 h=67 cls=C status=unreadable cov=None inS6=[] outS6=[67] rd2=0
+T b=135 g=15 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=136 g=2 h=68 cls=D status=unreadable cov=None inS6=[2] outS6=[17] rd2=0
+T b=137 g=1 h=137 cls=C status=unreadable cov=None inS6=[] outS6=[137] rd2=0
+T b=138 g=6 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=139 g=1 h=139 cls=C status=unreadable cov=None inS6=[] outS6=[139] rd2=0
+T b=140 g=70 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=141 g=3 h=47 cls=C status=unreadable cov=None inS6=[] outS6=[47] rd2=0
+T b=142 g=2 h=71 cls=C status=unreadable cov=None inS6=[] outS6=[71] rd2=0
+T b=143 g=143 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=144 g=6 h=24 cls=B status=unreadable cov=None inS6=[2, 3] outS6=[] rd2=0
+T b=145 g=5 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=146 g=2 h=73 cls=C status=single cov=365 inS6=[] outS6=[73] rd2=1
+T b=147 g=21 h=7 cls=B status=unreadable cov=None inS6=[7] outS6=[] rd2=0
+T b=148 g=2 h=74 cls=D status=unreadable cov=None inS6=[2] outS6=[37] rd2=0
+T b=149 g=1 h=149 cls=C status=unreadable cov=None inS6=[] outS6=[149] rd2=0
+T b=150 g=30 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=151 g=1 h=151 cls=C status=unreadable cov=None inS6=[] outS6=[151] rd2=0
+T b=152 g=2 h=76 cls=D status=unreadable cov=None inS6=[2] outS6=[19] rd2=0
+T b=153 g=3 h=51 cls=D status=unreadable cov=None inS6=[3] outS6=[17] rd2=0
+T b=154 g=154 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=155 g=5 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=156 g=78 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=157 g=1 h=157 cls=C status=unreadable cov=None inS6=[] outS6=[157] rd2=0
+T b=158 g=2 h=79 cls=C status=unreadable cov=None inS6=[] outS6=[79] rd2=0
+T b=159 g=3 h=53 cls=C status=unreadable cov=None inS6=[] outS6=[53] rd2=0
+T b=160 g=10 h=16 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=161 g=7 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=162 g=6 h=27 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=163 g=1 h=163 cls=C status=unreadable cov=None inS6=[] outS6=[163] rd2=0
+T b=164 g=2 h=82 cls=D status=unreadable cov=None inS6=[2] outS6=[41] rd2=0
+T b=165 g=165 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=166 g=2 h=83 cls=C status=unreadable cov=None inS6=[] outS6=[83] rd2=0
+T b=167 g=1 h=167 cls=C status=unreadable cov=None inS6=[] outS6=[167] rd2=0
+T b=168 g=42 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=169 g=13 h=13 cls=B status=unreadable cov=None inS6=[13] outS6=[] rd2=0
+T b=170 g=10 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=171 g=3 h=57 cls=D status=unreadable cov=None inS6=[3] outS6=[19] rd2=0
+T b=172 g=2 h=86 cls=D status=unreadable cov=None inS6=[2] outS6=[43] rd2=0
+T b=173 g=1 h=173 cls=C status=unreadable cov=None inS6=[] outS6=[173] rd2=0
+T b=174 g=6 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=175 g=35 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=176 g=22 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=177 g=3 h=59 cls=C status=single cov=30031 inS6=[] outS6=[59] rd2=0
+T b=178 g=2 h=89 cls=C status=unreadable cov=None inS6=[] outS6=[89] rd2=0
+T b=179 g=1 h=179 cls=C status=unreadable cov=None inS6=[] outS6=[179] rd2=0
+T b=180 g=30 h=6 cls=B status=joint-only cov=None inS6=[2, 3] outS6=[] rd2=1
+T b=181 g=1 h=181 cls=C status=unreadable cov=None inS6=[] outS6=[181] rd2=0
+T b=182 g=182 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=183 g=3 h=61 cls=C status=unreadable cov=None inS6=[] outS6=[61] rd2=0
+T b=184 g=2 h=92 cls=D status=unreadable cov=None inS6=[2] outS6=[23] rd2=0
+T b=185 g=5 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=186 g=6 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=187 g=11 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=188 g=2 h=94 cls=D status=unreadable cov=None inS6=[2] outS6=[47] rd2=0
+T b=189 g=21 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=190 g=10 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=191 g=1 h=191 cls=C status=unreadable cov=None inS6=[] outS6=[191] rd2=0
+T b=192 g=6 h=32 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=193 g=1 h=193 cls=C status=unreadable cov=None inS6=[] outS6=[193] rd2=0
+T b=194 g=2 h=97 cls=C status=unreadable cov=None inS6=[] outS6=[97] rd2=0
+T b=195 g=195 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=196 g=14 h=14 cls=B status=unreadable cov=None inS6=[2, 7] outS6=[] rd2=0
+T b=197 g=1 h=197 cls=C status=unreadable cov=None inS6=[] outS6=[197] rd2=0
+T b=198 g=66 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=199 g=1 h=199 cls=C status=unreadable cov=None inS6=[] outS6=[199] rd2=0
+T b=200 g=10 h=20 cls=B status=unreadable cov=None inS6=[2, 5] outS6=[] rd2=0
+T b=201 g=3 h=67 cls=C status=unreadable cov=None inS6=[] outS6=[67] rd2=0
+T b=202 g=2 h=101 cls=C status=unreadable cov=None inS6=[] outS6=[101] rd2=0
+T b=203 g=7 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=204 g=6 h=34 cls=D status=unreadable cov=None inS6=[2] outS6=[17] rd2=0
+T b=205 g=5 h=41 cls=C status=unreadable cov=None inS6=[] outS6=[41] rd2=0
+T b=206 g=2 h=103 cls=C status=unreadable cov=None inS6=[] outS6=[103] rd2=0
+T b=207 g=3 h=69 cls=D status=unreadable cov=None inS6=[3] outS6=[23] rd2=0
+T b=208 g=26 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=209 g=11 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=210 g=210 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=211 g=1 h=211 cls=C status=unreadable cov=None inS6=[] outS6=[211] rd2=0
+T b=212 g=2 h=106 cls=D status=unreadable cov=None inS6=[2] outS6=[53] rd2=0
+T b=213 g=3 h=71 cls=C status=unreadable cov=None inS6=[] outS6=[71] rd2=0
+T b=214 g=2 h=107 cls=C status=unreadable cov=None inS6=[] outS6=[107] rd2=0
+T b=215 g=5 h=43 cls=C status=unreadable cov=None inS6=[] outS6=[43] rd2=0
+T b=216 g=6 h=36 cls=B status=unreadable cov=None inS6=[2, 3] outS6=[] rd2=0
+T b=217 g=7 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=218 g=2 h=109 cls=C status=unreadable cov=None inS6=[] outS6=[109] rd2=0
+T b=219 g=3 h=73 cls=C status=single cov=365 inS6=[] outS6=[73] rd2=1
+T b=220 g=110 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=221 g=13 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=222 g=6 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=223 g=1 h=223 cls=C status=unreadable cov=None inS6=[] outS6=[223] rd2=0
+T b=224 g=14 h=16 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=225 g=15 h=15 cls=B status=unreadable cov=None inS6=[3, 5] outS6=[] rd2=0
+T b=226 g=2 h=113 cls=C status=unreadable cov=None inS6=[] outS6=[113] rd2=0
+T b=227 g=1 h=227 cls=C status=unreadable cov=None inS6=[] outS6=[227] rd2=0
+T b=228 g=6 h=38 cls=D status=unreadable cov=None inS6=[2] outS6=[19] rd2=0
+T b=229 g=1 h=229 cls=C status=unreadable cov=None inS6=[] outS6=[229] rd2=0
+T b=230 g=10 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=231 g=231 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=232 g=2 h=116 cls=D status=unreadable cov=None inS6=[2] outS6=[29] rd2=0
+T b=233 g=1 h=233 cls=C status=unreadable cov=None inS6=[] outS6=[233] rd2=0
+T b=234 g=78 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=235 g=5 h=47 cls=C status=unreadable cov=None inS6=[] outS6=[47] rd2=0
+T b=236 g=2 h=118 cls=D status=joint-only cov=None inS6=[2] outS6=[59] rd2=0
+T b=237 g=3 h=79 cls=C status=unreadable cov=None inS6=[] outS6=[79] rd2=0
+T b=238 g=14 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=239 g=1 h=239 cls=C status=unreadable cov=None inS6=[] outS6=[239] rd2=0
+T b=240 g=30 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=241 g=1 h=241 cls=C status=unreadable cov=None inS6=[] outS6=[241] rd2=0
+T b=242 g=22 h=11 cls=B status=single cov=242 inS6=[11] outS6=[] rd2=1
+T b=243 g=3 h=81 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=244 g=2 h=122 cls=D status=unreadable cov=None inS6=[2] outS6=[61] rd2=0
+T b=245 g=35 h=7 cls=B status=unreadable cov=None inS6=[7] outS6=[] rd2=0
+T b=246 g=6 h=41 cls=C status=unreadable cov=None inS6=[] outS6=[41] rd2=0
+T b=247 g=13 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=248 g=2 h=124 cls=D status=unreadable cov=None inS6=[2] outS6=[31] rd2=0
+T b=249 g=3 h=83 cls=C status=unreadable cov=None inS6=[] outS6=[83] rd2=0
+T b=250 g=10 h=25 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=251 g=1 h=251 cls=C status=unreadable cov=None inS6=[] outS6=[251] rd2=0
+T b=252 g=42 h=6 cls=B status=joint-only cov=None inS6=[2, 3] outS6=[] rd2=1
+T b=253 g=11 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=254 g=2 h=127 cls=C status=unreadable cov=None inS6=[] outS6=[127] rd2=0
+T b=255 g=15 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=256 g=2 h=128 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=257 g=1 h=257 cls=C status=unreadable cov=None inS6=[] outS6=[257] rd2=0
+T b=258 g=6 h=43 cls=C status=unreadable cov=None inS6=[] outS6=[43] rd2=0
+T b=259 g=7 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=260 g=130 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=261 g=3 h=87 cls=D status=unreadable cov=None inS6=[3] outS6=[29] rd2=0
+T b=262 g=2 h=131 cls=C status=unreadable cov=None inS6=[] outS6=[131] rd2=0
+T b=263 g=1 h=263 cls=C status=unreadable cov=None inS6=[] outS6=[263] rd2=0
+T b=264 g=66 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=265 g=5 h=53 cls=C status=unreadable cov=None inS6=[] outS6=[53] rd2=0
+T b=266 g=14 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=267 g=3 h=89 cls=C status=unreadable cov=None inS6=[] outS6=[89] rd2=0
+T b=268 g=2 h=134 cls=D status=unreadable cov=None inS6=[2] outS6=[67] rd2=0
+T b=269 g=1 h=269 cls=C status=unreadable cov=None inS6=[] outS6=[269] rd2=0
+T b=270 g=30 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=271 g=1 h=271 cls=C status=unreadable cov=None inS6=[] outS6=[271] rd2=0
+T b=272 g=2 h=136 cls=D status=unreadable cov=None inS6=[2] outS6=[17] rd2=0
+T b=273 g=273 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=274 g=2 h=137 cls=C status=unreadable cov=None inS6=[] outS6=[137] rd2=0
+T b=275 g=55 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=276 g=6 h=46 cls=D status=unreadable cov=None inS6=[2] outS6=[23] rd2=0
+T b=277 g=1 h=277 cls=C status=unreadable cov=None inS6=[] outS6=[277] rd2=0
+T b=278 g=2 h=139 cls=C status=unreadable cov=None inS6=[] outS6=[139] rd2=0
+T b=279 g=3 h=93 cls=D status=unreadable cov=None inS6=[3] outS6=[31] rd2=0
+T b=280 g=70 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=281 g=1 h=281 cls=C status=unreadable cov=None inS6=[] outS6=[281] rd2=0
+T b=282 g=6 h=47 cls=C status=unreadable cov=None inS6=[] outS6=[47] rd2=0
+T b=283 g=1 h=283 cls=C status=unreadable cov=None inS6=[] outS6=[283] rd2=0
+T b=284 g=2 h=142 cls=D status=unreadable cov=None inS6=[2] outS6=[71] rd2=0
+T b=285 g=15 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=286 g=286 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=287 g=7 h=41 cls=C status=unreadable cov=None inS6=[] outS6=[41] rd2=0
+T b=288 g=6 h=48 cls=B status=unreadable cov=None inS6=[2, 3] outS6=[] rd2=0
+T b=289 g=1 h=289 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=290 g=10 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=291 g=3 h=97 cls=C status=unreadable cov=None inS6=[] outS6=[97] rd2=0
+T b=292 g=2 h=146 cls=D status=single cov=584 inS6=[2] outS6=[73] rd2=1
+T b=293 g=1 h=293 cls=C status=unreadable cov=None inS6=[] outS6=[293] rd2=0
+T b=294 g=42 h=7 cls=B status=unreadable cov=None inS6=[7] outS6=[] rd2=0
+T b=295 g=5 h=59 cls=C status=single cov=30031 inS6=[] outS6=[59] rd2=0
+T b=296 g=2 h=148 cls=D status=unreadable cov=None inS6=[2] outS6=[37] rd2=0
+T b=297 g=33 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=298 g=2 h=149 cls=C status=unreadable cov=None inS6=[] outS6=[149] rd2=0
+T b=299 g=13 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=300 g=30 h=10 cls=B status=unreadable cov=None inS6=[2, 5] outS6=[] rd2=0
+T b=301 g=7 h=43 cls=C status=unreadable cov=None inS6=[] outS6=[43] rd2=0
+T b=302 g=2 h=151 cls=C status=unreadable cov=None inS6=[] outS6=[151] rd2=0
+T b=303 g=3 h=101 cls=C status=unreadable cov=None inS6=[] outS6=[101] rd2=0
+T b=304 g=2 h=152 cls=D status=unreadable cov=None inS6=[2] outS6=[19] rd2=0
+T b=305 g=5 h=61 cls=C status=unreadable cov=None inS6=[] outS6=[61] rd2=0
+T b=306 g=6 h=51 cls=D status=unreadable cov=None inS6=[3] outS6=[17] rd2=0
+T b=307 g=1 h=307 cls=C status=unreadable cov=None inS6=[] outS6=[307] rd2=0
+T b=308 g=154 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=309 g=3 h=103 cls=C status=unreadable cov=None inS6=[] outS6=[103] rd2=0
+T b=310 g=10 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=311 g=1 h=311 cls=C status=unreadable cov=None inS6=[] outS6=[311] rd2=0
+T b=312 g=78 h=4 cls=B status=single cov=584 inS6=[2] outS6=[] rd2=1
+T b=313 g=1 h=313 cls=C status=unreadable cov=None inS6=[] outS6=[313] rd2=0
+T b=314 g=2 h=157 cls=C status=unreadable cov=None inS6=[] outS6=[157] rd2=0
+T b=315 g=105 h=3 cls=B status=single cov=819 inS6=[3] outS6=[] rd2=1
+T b=316 g=2 h=158 cls=D status=unreadable cov=None inS6=[2] outS6=[79] rd2=0
+T b=317 g=1 h=317 cls=C status=unreadable cov=None inS6=[] outS6=[317] rd2=0
+T b=318 g=6 h=53 cls=C status=unreadable cov=None inS6=[] outS6=[53] rd2=0
+T b=319 g=11 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=320 g=10 h=32 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=321 g=3 h=107 cls=C status=unreadable cov=None inS6=[] outS6=[107] rd2=0
+T b=322 g=14 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=323 g=1 h=323 cls=C status=unreadable cov=None inS6=[] outS6=[17, 19] rd2=0
+T b=324 g=6 h=54 cls=B status=unreadable cov=None inS6=[2, 3] outS6=[] rd2=0
+T b=325 g=65 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=326 g=2 h=163 cls=C status=unreadable cov=None inS6=[] outS6=[163] rd2=0
+T b=327 g=3 h=109 cls=C status=unreadable cov=None inS6=[] outS6=[109] rd2=0
+T b=328 g=2 h=164 cls=D status=unreadable cov=None inS6=[2] outS6=[41] rd2=0
+T b=329 g=7 h=47 cls=C status=unreadable cov=None inS6=[] outS6=[47] rd2=0
+T b=330 g=330 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=331 g=1 h=331 cls=C status=unreadable cov=None inS6=[] outS6=[331] rd2=0
+T b=332 g=2 h=166 cls=D status=unreadable cov=None inS6=[2] outS6=[83] rd2=0
+T b=333 g=3 h=111 cls=D status=unreadable cov=None inS6=[3] outS6=[37] rd2=0
+T b=334 g=2 h=167 cls=C status=unreadable cov=None inS6=[] outS6=[167] rd2=0
+T b=335 g=5 h=67 cls=C status=unreadable cov=None inS6=[] outS6=[67] rd2=0
+T b=336 g=42 h=8 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=337 g=1 h=337 cls=C status=unreadable cov=None inS6=[] outS6=[337] rd2=0
+T b=338 g=26 h=13 cls=B status=unreadable cov=None inS6=[13] outS6=[] rd2=0
+T b=339 g=3 h=113 cls=C status=unreadable cov=None inS6=[] outS6=[113] rd2=0
+T b=340 g=10 h=34 cls=D status=unreadable cov=None inS6=[2] outS6=[17] rd2=0
+T b=341 g=11 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=342 g=6 h=57 cls=D status=unreadable cov=None inS6=[3] outS6=[19] rd2=0
+T b=343 g=7 h=49 cls=B status=unreadable cov=None inS6=[7] outS6=[] rd2=0
+T b=344 g=2 h=172 cls=D status=unreadable cov=None inS6=[2] outS6=[43] rd2=0
+T b=345 g=15 h=23 cls=C status=unreadable cov=None inS6=[] outS6=[23] rd2=0
+T b=346 g=2 h=173 cls=C status=unreadable cov=None inS6=[] outS6=[173] rd2=0
+T b=347 g=1 h=347 cls=C status=unreadable cov=None inS6=[] outS6=[347] rd2=0
+T b=348 g=6 h=58 cls=D status=unreadable cov=None inS6=[2] outS6=[29] rd2=0
+T b=349 g=1 h=349 cls=C status=unreadable cov=None inS6=[] outS6=[349] rd2=0
+T b=350 g=70 h=5 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=351 g=39 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=352 g=22 h=16 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=353 g=1 h=353 cls=C status=unreadable cov=None inS6=[] outS6=[353] rd2=0
+T b=354 g=6 h=59 cls=C status=single cov=30031 inS6=[] outS6=[59] rd2=0
+T b=355 g=5 h=71 cls=C status=unreadable cov=None inS6=[] outS6=[71] rd2=0
+T b=356 g=2 h=178 cls=D status=unreadable cov=None inS6=[2] outS6=[89] rd2=0
+T b=357 g=21 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=358 g=2 h=179 cls=C status=unreadable cov=None inS6=[] outS6=[179] rd2=0
+T b=359 g=1 h=359 cls=C status=unreadable cov=None inS6=[] outS6=[359] rd2=0
+T b=360 g=30 h=12 cls=B status=joint-only cov=None inS6=[2, 3] outS6=[] rd2=1
+T b=361 g=1 h=361 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=362 g=2 h=181 cls=C status=unreadable cov=None inS6=[] outS6=[181] rd2=0
+T b=363 g=33 h=11 cls=B status=single cov=242 inS6=[11] outS6=[] rd2=1
+T b=364 g=182 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=365 g=5 h=73 cls=C status=single cov=365 inS6=[] outS6=[73] rd2=1
+T b=366 g=6 h=61 cls=C status=unreadable cov=None inS6=[] outS6=[61] rd2=0
+T b=367 g=1 h=367 cls=C status=unreadable cov=None inS6=[] outS6=[367] rd2=0
+T b=368 g=2 h=184 cls=D status=unreadable cov=None inS6=[2] outS6=[23] rd2=0
+T b=369 g=3 h=123 cls=D status=unreadable cov=None inS6=[3] outS6=[41] rd2=0
+T b=370 g=10 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=371 g=7 h=53 cls=C status=unreadable cov=None inS6=[] outS6=[53] rd2=0
+T b=372 g=6 h=62 cls=D status=unreadable cov=None inS6=[2] outS6=[31] rd2=0
+T b=373 g=1 h=373 cls=C status=unreadable cov=None inS6=[] outS6=[373] rd2=0
+T b=374 g=22 h=17 cls=C status=unreadable cov=None inS6=[] outS6=[17] rd2=0
+T b=375 g=15 h=25 cls=B status=unreadable cov=None inS6=[5] outS6=[] rd2=0
+T b=376 g=2 h=188 cls=D status=unreadable cov=None inS6=[2] outS6=[47] rd2=0
+T b=377 g=13 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=378 g=42 h=9 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=379 g=1 h=379 cls=C status=unreadable cov=None inS6=[] outS6=[379] rd2=0
+T b=380 g=10 h=38 cls=D status=unreadable cov=None inS6=[2] outS6=[19] rd2=0
+T b=381 g=3 h=127 cls=C status=unreadable cov=None inS6=[] outS6=[127] rd2=0
+T b=382 g=2 h=191 cls=C status=unreadable cov=None inS6=[] outS6=[191] rd2=0
+T b=383 g=1 h=383 cls=C status=unreadable cov=None inS6=[] outS6=[383] rd2=0
+T b=384 g=6 h=64 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=385 g=385 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=386 g=2 h=193 cls=C status=unreadable cov=None inS6=[] outS6=[193] rd2=0
+T b=387 g=3 h=129 cls=D status=unreadable cov=None inS6=[3] outS6=[43] rd2=0
+T b=388 g=2 h=194 cls=D status=unreadable cov=None inS6=[2] outS6=[97] rd2=0
+T b=389 g=1 h=389 cls=C status=unreadable cov=None inS6=[] outS6=[389] rd2=0
+T b=390 g=390 h=1 cls=A status=single cov=260 inS6=[] outS6=[] rd2=1
+T b=391 g=1 h=391 cls=C status=unreadable cov=None inS6=[] outS6=[17, 23] rd2=0
+T b=392 g=14 h=28 cls=B status=unreadable cov=None inS6=[2, 7] outS6=[] rd2=0
+T b=393 g=3 h=131 cls=C status=unreadable cov=None inS6=[] outS6=[131] rd2=0
+T b=394 g=2 h=197 cls=C status=unreadable cov=None inS6=[] outS6=[197] rd2=0
+T b=395 g=5 h=79 cls=C status=unreadable cov=None inS6=[] outS6=[79] rd2=0
+T b=396 g=66 h=6 cls=B status=joint-only cov=None inS6=[2, 3] outS6=[] rd2=1
+T b=397 g=1 h=397 cls=C status=unreadable cov=None inS6=[] outS6=[397] rd2=0
+T b=398 g=2 h=199 cls=C status=unreadable cov=None inS6=[] outS6=[199] rd2=0
+T b=399 g=21 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=400 g=10 h=40 cls=B status=unreadable cov=None inS6=[2, 5] outS6=[] rd2=0
+T b=401 g=1 h=401 cls=C status=unreadable cov=None inS6=[] outS6=[401] rd2=0
+T b=402 g=6 h=67 cls=C status=unreadable cov=None inS6=[] outS6=[67] rd2=0
+T b=403 g=13 h=31 cls=C status=unreadable cov=None inS6=[] outS6=[31] rd2=0
+T b=404 g=2 h=202 cls=D status=unreadable cov=None inS6=[2] outS6=[101] rd2=0
+T b=405 g=15 h=27 cls=B status=unreadable cov=None inS6=[3] outS6=[] rd2=0
+T b=406 g=14 h=29 cls=C status=unreadable cov=None inS6=[] outS6=[29] rd2=0
+T b=407 g=11 h=37 cls=C status=unreadable cov=None inS6=[] outS6=[37] rd2=0
+T b=408 g=6 h=68 cls=D status=unreadable cov=None inS6=[2] outS6=[17] rd2=0
+T b=409 g=1 h=409 cls=C status=unreadable cov=None inS6=[] outS6=[409] rd2=0
+T b=410 g=10 h=41 cls=C status=unreadable cov=None inS6=[] outS6=[41] rd2=0
+T b=411 g=3 h=137 cls=C status=unreadable cov=None inS6=[] outS6=[137] rd2=0
+T b=412 g=2 h=206 cls=D status=unreadable cov=None inS6=[2] outS6=[103] rd2=0
+T b=413 g=7 h=59 cls=C status=single cov=30031 inS6=[] outS6=[59] rd2=0
+T b=414 g=6 h=69 cls=D status=unreadable cov=None inS6=[3] outS6=[23] rd2=0
+T b=415 g=5 h=83 cls=C status=unreadable cov=None inS6=[] outS6=[83] rd2=0
+T b=416 g=26 h=16 cls=B status=unreadable cov=None inS6=[2] outS6=[] rd2=0
+T b=417 g=3 h=139 cls=C status=unreadable cov=None inS6=[] outS6=[139] rd2=0
+T b=418 g=22 h=19 cls=C status=unreadable cov=None inS6=[] outS6=[19] rd2=0
+T b=419 g=1 h=419 cls=C status=unreadable cov=None inS6=[] outS6=[419] rd2=0
+T b=420 g=210 h=2 cls=B status=single cov=260 inS6=[2] outS6=[] rd2=1
+T b=484 g=22 h=22 cls=B status=joint-only cov=None inS6=[2, 11] outS6=[] rd2=1
+T b=1955 g=5 h=391 cls=C status=unreadable cov=None inS6=[] outS6=[17, 23] rd2=0
+T b=2920 g=10 h=292 cls=D status=single cov=584 inS6=[2] outS6=[73] rd2=1
+T b=11960 g=130 h=92 cls=D status=unreadable cov=None inS6=[2] outS6=[23] rd2=0
+T b=37960 g=130 h=292 cls=D status=single cov=584 inS6=[2] outS6=[73] rd2=1
+T b=60061 g=1 h=60061 cls=C status=unreadable cov=None inS6=[] outS6=[17, 3533] rd2=0
+N7.1.1 C1: class counts {'A': 41, 'B': 111, 'C': 219, 'D': 55} (sum 426) ; status counts {'single': 95, 'joint-only': 8, 'unreadable': 323} ; class x status {('A', 'single'): 41, ('B', 'joint-only'): 7, ('B', 'single'): 41, ('B', 'unreadable'): 63, ('C', 'single'): 10, ('C', 'unreadable'): 209, ('D', 'joint-only'): 1, ('D', 'single'): 3, ('D', 'unreadable'): 51} ; RD2 (h | R_sched) count 96 ; RD3 (h | cfg.R) count 103 ; unreadable under RD2 330, under RD3 323
+N7.1.1 C2: class counts {'A': 41, 'B': 111, 'C': 219, 'D': 55} (sum 426) ; status counts {'single': 109, 'joint-only': 15, 'unreadable': 302} ; class x status {('A', 'single'): 41, ('B', 'joint-only'): 7, ('B', 'single'): 41, ('B', 'unreadable'): 63, ('C', 'single'): 24, ('C', 'unreadable'): 195, ('D', 'joint-only'): 8, ('D', 'single'): 3, ('D', 'unreadable'): 44} ; RD2 (h | R_sched) count 96 ; RD3 (h | cfg.R) count 124 ; unreadable under RD2 330, under RD3 302
+N7.1.1 C1 joint-only (RD3 true, no single reading) 8: [36, 72, 180, 236, 252, 360, 396, 484] ; read only through the implicit reading 30031: [59, 118, 177, 295, 354, 413]
+N7.1.1 C1 source-readable (RD2) but no single reading: [36, 72, 180, 252, 360, 396, 484]
+N7.1.1 C2 adds (single-readable in C2, refused in C1): 14 [17, 34, 51, 85, 102, 119, 170, 187, 221, 238, 255, 357, 374, 60061] ; covering readings [60061]
+N7.1.1 sister -> targets it covers (first covering reading), C1: 242: 3 [121, 242, 363]; 260: 57 [4, 12, 20, 28, 44, 52, 60, 84, 132, 140, 156, 220, 260, 308, 364, 420]; 30031: 6 [59, 118, 177, 295, 354, 413]; 365: 4 [73, 146, 219, 365]; 584: 14 [8, 24, 40, 56, 88, 104, 120, 168, 264, 280, 292, 312, 2920, 37960]; 819: 11 [9, 18, 45, 63, 90, 99, 117, 126, 198, 234, 315]; None: 331
+N7.1.1 named example: 242 single via 242 (class B)                                   holds
+N7.1.1 named example: 484 class B, not single in C1                                  holds
+N7.1.1 named example: 34 class C h=17 refused in C1, single via 60061 in C2          holds
+N7.1.1 named example: 391 unreadable in C1 and C2                                    holds
+N7.1.1 named example: 1955 h=391 unreadable in C1                                    holds
+N7.1.1 named example: 11960 h=92 unreadable in C1                                    holds
+N7.1.1 named example: 2920 and 37960 h=292 single via 584                            holds
+N7.1.1 named example: 60061 single in C2 only                                        holds
+N7.1.1 source ledger counts T06i = 93,601 and T07 = 3,888 exhaustive checks: printed as stated by the source; the ledger is not in this repository and they are not reproduced here
+N7.1.1 lane -> number of targets whose h_b needs that S6 lane (p | h_b): 2: 109; 3: 46; 5: 16; 7: 8; 11: 4; 13: 2
+N7.1.1 primes outside S6 needed by some h_b (count of targets): 76 distinct primes; smallest 12: {17: 26, 19: 22, 23: 20, 29: 14, 31: 13, 37: 11, 41: 10, 43: 9, 47: 8, 53: 7, 59: 7, 61: 6}
+---- task sw260 (ms=56) ----
+N7.1.2 SWEEP A=260 part=full d=130 a=2 L=M*a=60060 range=[-300,300) states=600 of full period 60060 (0.9990%) targets=16(+41 in-basis) assertion b|L holds mismatches=0 refused=0 ms=56
+N7.1.2 SWEEP A=260 part=full covered targets: [4, 12, 20, 28, 44, 52, 60, 84, 132, 140, 156, 220, 260, 308, 364, 420]
+---- task sw819 (ms=22) ----
+N7.1.2 SWEEP A=819 part=full d=273 a=3 L=M*a=90090 range=[-300,300) states=600 of full period 90090 (0.6660%) targets=11(+0 in-basis) assertion b|L holds mismatches=0 refused=0 ms=22
+N7.1.2 SWEEP A=819 part=full covered targets: [9, 18, 45, 63, 90, 99, 117, 126, 198, 234, 315]
+---- task sw242 (ms=25) ----
+N7.1.2 SWEEP A=242 part=full d=22 a=11 L=M*a=330330 range=[-300,300) states=600 of full period 330330 (0.1816%) targets=3(+0 in-basis) assertion b|L holds mismatches=0 refused=0 ms=25
+N7.1.2 SWEEP A=242 part=full covered targets: [121, 242, 363]
+---- task sw365 (ms=21) ----
+N7.1.2 SWEEP A=365 part=full d=5 a=73 L=M*a=2192190 range=[-300,300) states=600 of full period 2192190 (0.0273%) targets=4(+0 in-basis) assertion b|L holds mismatches=0 refused=0 ms=21
+N7.1.2 SWEEP A=365 part=full covered targets: [73, 146, 219, 365]
+---- task sw584a (ms=42) ----
+N7.1.2 SWEEP A=584 part=a d=2 a=292 L=M*a=8768760 range=[-2192490,-2191890) states=600 of full period 8768760 (0.0068%) targets=14(+0 in-basis) assertion b|L holds mismatches=0 refused=0 ms=42
+N7.1.2 SWEEP A=584 part=a covered targets: [8, 24, 40, 56, 88, 104, 120, 168, 264, 280, 292, 312, 2920, 37960]
+---- task sw584b (ms=46) ----
+N7.1.2 SWEEP A=584 part=b d=2 a=292 L=M*a=8768760 range=[2191890,2192490) states=600 of full period 8768760 (0.0068%) targets=14(+0 in-basis) assertion b|L holds mismatches=0 refused=0 ms=46
+N7.1.2 SWEEP A=584 part=b covered targets: [8, 24, 40, 56, 88, 104, 120, 168, 264, 280, 292, 312, 2920, 37960]
+---- task xlate (ms=116) ----
+N7.1.2 translation control A=260 L=60060 offsets=100 shifts j in {1,-1,7,10^6}: targets=16 disagreements(x vs x+jL, or vs oracle)=0
+N7.1.2 translation control A=365 L=2192190 offsets=100 shifts j in {1,-1,7,10^6}: targets=4 disagreements(x vs x+jL, or vs oracle)=0
+N7.1.2 translation control A=584 L=8768760 offsets=100 shifts j in {1,-1,7,10^6}: targets=14 disagreements(x vs x+jL, or vs oracle)=0
+N7.1.2 translation control A=819 L=90090 offsets=100 shifts j in {1,-1,7,10^6}: targets=11 disagreements(x vs x+jL, or vs oracle)=0
+N7.1.2 translation control A=242 L=330330 offsets=100 shifts j in {1,-1,7,10^6}: targets=3 disagreements(x vs x+jL, or vs oracle)=0
+N7.1.2 translation control A=30031 L=901830930 offsets=100 shifts j in {1,-1,7,10^6}: targets=6 disagreements(x vs x+jL, or vs oracle)=0
+---- task w_dense (ms=271) ----
+N7.1.2 (b) dense window [-65000,65000): states=600 refused=0 beyond_first_lift(|K0|>=15015)=0 targets=95 mismatches=0 k_read_mismatches=0 ms=271
+---- task w_kslice (ms=113) ----
+N7.1.2 (c) K-slices g0 in {0,12345,30029}, K in [-15014,15014]: states=240 refused=0 beyond_first_lift(|K0|>=15015)=0 targets=95 mismatches=0 k_read_mismatches=0 ms=113
+---- task w_gslice (ms=347) ----
+N7.1.2 (d) g-slices every g in [0,M) at K in [0, -1, 15014, -15014, 15015, -15015, 30030, 30031]: states=1608 refused=0 beyond_first_lift(|K0|>=15015)=804 targets=95 mismatches=0 ms=347
+---- task w_lift (ms=410) ----
+N7.1.2 (e) lift window +first lift 15015*M [450900300,450900600): states=300 refused=0 beyond_first_lift(|K0|>=15015)=150 targets=95 mismatches=0 k_read_mismatches=0
+N7.1.2 (e) lift window -first lift -(15014*M+1) [-450870571,-450870271): states=300 refused=0 beyond_first_lift(|K0|>=15015)=151 targets=95 mismatches=0 k_read_mismatches=0
+N7.1.2 (e) lift window +P_1 = M(M+1) [901830780,901831080): states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=95 mismatches=0 k_read_mismatches=0
+N7.1.2 (e) lift window -P_1 [-901831080,-901830780): states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=95 mismatches=0 k_read_mismatches=0
+N7.1.2 (e) lift window +second lift 450915465*P_1 [406649513152332300,406649513152332600): states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=95 mismatches=0 k_read_mismatches=0
+N7.1.2 (e) lift window -second lift -(450915464*P_1+1) [-406649512250501671,-406649512250501371): states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=95 mismatches=0 k_read_mismatches=0
+---- task w_samp_mut (ms=198) ----
+N7.1.2 (f) LCG samples seed 700003, 40000 with mutants, bit length 1..200: states=400 refused=0 beyond_first_lift(|K0|>=15015)=339 targets=95 mismatches=0 k_read_mismatches=0 ms=193
+---- task w_samp_pos1 (ms=65) ----
+N7.1.2 (f) LCG samples seed 700003 positions 400..800 positive-only: states=400 refused=0 beyond_first_lift(|K0|>=15015)=341 targets=95 mismatches=0 ms=63
+---- task w_samp_pos2 (ms=136) ----
+N7.1.2 (f) LCG samples seed 700003 positions 800..1200 positive-only: states=400 refused=0 beyond_first_lift(|K0|>=15015)=343 targets=95 mismatches=0 ms=134
+---- task w_anchor (ms=137) ----
+N7.1.2 (c') anchor K-slices K in [0,60061) x g0 in {0,12345,30029}, targets read by 30031 [59, 118, 177, 295, 354, 413]: states=600 refused=0 beyond_first_lift(|K0|>=15015)=0 targets=6 mismatches=0 k_read_mismatches=0 ms=49
+N7.1.5 (c') anchor K-slices in C2, targets read by 60061 [17, 34, 51, 85, 102, 119, 170, 187, 221, 238, 255, 357, 374, 60061]: states=600 refused=0 beyond_first_lift(|K0|>=15015)=0 targets=14 mismatches=0 k_read_mismatches=0 ms=88
+N7.1.2 share of the 30031-period P_1=901830930: K classes 200 of 30031 (0.6659%) at 3 g values of 30030
+---- N7.1.3 / N7.1.5 mutant report (merged windows) ----
+N7.1.3 mutant windows merged: w_dense states=600, w_kslice states=240, w_lift states=1800, w_samp_mut states=400, w_anchor(30031) states=600 ; total states 3640
+N7.1.3 mutant table over the single-readable targets with h_b > 1 (54 targets): b h | omitted-K wrong / predicted / state-differences | under-resolved K by p: wrong / predicted / differences
+M b=4 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=8 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=9 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=12 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=18 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=20 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=24 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=28 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=40 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=44 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=45 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=52 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=56 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=59 h=59 | om 2703/2703/0 | p=59: 2703/2703/0
+M b=60 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=63 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=73 h=73 | om 2717/2717/0 | p=73: 2717/2717/0
+M b=84 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=88 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=90 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=99 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=104 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=117 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=118 h=59 | om 2703/2703/0 | p=59: 2703/2703/0
+M b=120 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=121 h=11 | om 1914/1914/0 | p=11: 1914/1914/0
+M b=126 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=132 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=140 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=146 h=73 | om 2717/2717/0 | p=73: 2717/2717/0
+M b=156 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=168 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=177 h=59 | om 2703/2703/0 | p=59: 2703/2703/0
+M b=198 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=219 h=73 | om 2717/2717/0 | p=73: 2717/2717/0
+M b=220 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=234 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=242 h=11 | om 1914/1914/0 | p=11: 1914/1914/0
+M b=260 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=264 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=280 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=292 h=146 | om 2719/2719/0 | p=2: 1814/1814/0 p=73: 2713/2713/0
+M b=295 h=59 | om 2703/2703/0 | p=59: 2703/2703/0
+M b=308 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=312 h=4 | om 2268/2268/0 | p=2: 1800/1800/0
+M b=315 h=3 | om 1767/1767/0 | p=3: 1767/1767/0
+M b=354 h=59 | om 2703/2703/0 | p=59: 2703/2703/0
+M b=363 h=11 | om 1914/1914/0 | p=11: 1914/1914/0
+M b=364 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=365 h=73 | om 2717/2717/0 | p=73: 2717/2717/0
+M b=413 h=59 | om 2703/2703/0 | p=59: 2703/2703/0
+M b=420 h=2 | om 1535/1535/0 | p=2: 1535/1535/0
+M b=2920 h=292 | om 2721/2721/0 | p=2: 1829/1829/0 p=73: 2705/2705/0
+M b=37960 h=292 | om 2721/2721/0 | p=2: 1829/1829/0 p=73: 2705/2705/0
+N7.1.3 summary: mutants (omitted-K per target + under-resolved per (target, prime)) = 111 ; mutants that never disagree = 0 [] ; predicted-vs-observed count or state differences = 0 ; total omitted-K wrong evaluations 109934, under-resolved wrong evaluations 110220
+N7.1.5 C2 targets [17, 34, 51, 85, 102, 119, 170, 187, 221, 238, 255, 357, 374, 60061]: merged states 3640 ; omitted-K wrong {17: 3110, 34: 3110, 51: 3110, 85: 3110, 102: 3110, 119: 3110, 170: 3110, 187: 3110, 221: 3110, 238: 3110, 255: 3110, 357: 3110, 374: 3110, 60061: 3318} predicted {17: 3110, 34: 3110, 51: 3110, 85: 3110, 102: 3110, 119: 3110, 170: 3110, 187: 3110, 221: 3110, 238: 3110, 255: 3110, 357: 3110, 374: 3110, 60061: 3318} ; mutants that never disagree [] ; predicted-vs-observed differences 0 ; mismatches of the positive transduction 0
+N7.1.5 targets readable in C2 but not in C1: 14 [17, 34, 51, 85, 102, 119, 170, 187, 221, 238, 255, 357, 374, 60061] ; refused in C1: 14 ; covering reading in C2: [60061] ; period of the 60061 reading M*60061 = 1803631830
+---- task bypass (ms=79) ----
+N7.1.4/N7.1.3 gate-bypass control (K read from the best single reading, readability gate skipped): refused targets 331, states=280 (K-slice g0=12345 K in [-15014,15014] + 20000 LCG samples seed 700011) ; targets with a non-zero wrong count 331 of 331 ; targets never wrong [] ; predicted-vs-observed state differences 0 ; total wrong evaluations 83065 (min per target 136, max 270)
+N7.1.3 bypass readings used: {242: 1, 260: 257, 584: 42, 819: 30, 30031: 1}
+---- task unreadable (ms=2) ----
+N7.1.4 (a) transduce on the 331 targets without a single covering reading, on 2 states: refusals naming 'gate 3 readability' = 662 of 662, other outcomes = 0 ; T426 - single-readable = 426 - 95 = 331
+N7.1.4 (b) unreadable targets of the 426: h_b does not divide R_sched (9636): 330 ; h_b does not divide cfg.R(C1) (8689753462764): 323 ; refused by the contract (no single reading): 331 ; joint-only (refused but h | cfg.R): 8 [36, 72, 180, 236, 252, 360, 396, 484]
+N7.1.4 (b) config-level pair (X, X + M*cfg.R) with X=0, X+M*cfg.R=260953296486802920: shell, 6 lanes, 5 sisters, 30031 and 30029 readings all equal=True ; lifted star readings present in the shifted state: 3 (they belong to the lifted pair, not to the configuration)
+N7.1.4 (b) config-level pair (X, X + M*cfg.R) with X=12345, X+M*cfg.R=260953296486815265: shell, 6 lanes, 5 sisters, 30031 and 30029 readings all equal=True ; lifted star readings present in the shifted state: 3 (they belong to the lifted pair, not to the configuration)
+N7.1.4 (b) config-level pair (X, X + M*cfg.R) with X=-98765, X+M*cfg.R=260953296486704155: shell, 6 lanes, 5 sisters, 30031 and 30029 readings all equal=True ; lifted star readings present in the shifted state: 3 (they belong to the lifted pair, not to the configuration)
+N7.1.4 (b) schedule-level pair (0, L_sched=289369080): shell, lanes and the five schedule sisters equal=True ; 30031 reading differs=True ; 30029 reading differs=True
+N7.1.4 (b) targets with a different X mod b between the pair: config-level 323 of 323 ; schedule-level 330 of 330
+N7.1.4 (b) one witness per unreadable target (schedule level, X=0 vs X'=289369080; config level X'=260953296486802920): b h flags | X mod b | X' mod b (sched) | X' mod b (cfg)
+W b=16 h=8 unreadable_cfgR=1 refused=1 | 0 | 8 | 8
+W b=17 h=17 unreadable_cfgR=1 refused=1 | 0 | 10 | 1
+W b=19 h=19 unreadable_cfgR=1 refused=1 | 0 | 11 | 6
+W b=23 h=23 unreadable_cfgR=1 refused=1 | 0 | 8 | 21
+W b=25 h=5 unreadable_cfgR=1 refused=1 | 0 | 5 | 20
+W b=27 h=9 unreadable_cfgR=1 refused=1 | 0 | 9 | 18
+W b=29 h=29 unreadable_cfgR=1 refused=1 | 0 | 4 | 26
+W b=31 h=31 unreadable_cfgR=1 refused=1 | 0 | 14 | 4
+W b=32 h=16 unreadable_cfgR=1 refused=1 | 0 | 24 | 8
+W b=34 h=17 unreadable_cfgR=1 refused=1 | 0 | 10 | 18
+W b=37 h=37 unreadable_cfgR=1 refused=1 | 0 | 35 | 17
+W b=38 h=19 unreadable_cfgR=1 refused=1 | 0 | 30 | 6
+W b=41 h=41 unreadable_cfgR=1 refused=1 | 0 | 18 | 33
+W b=43 h=43 unreadable_cfgR=1 refused=1 | 0 | 21 | 23
+W b=46 h=23 unreadable_cfgR=1 refused=1 | 0 | 8 | 44
+W b=47 h=47 unreadable_cfgR=1 refused=1 | 0 | 44 | 23
+W b=48 h=8 unreadable_cfgR=1 refused=1 | 0 | 24 | 24
+W b=49 h=7 unreadable_cfgR=1 refused=1 | 0 | 21 | 28
+W b=50 h=5 unreadable_cfgR=1 refused=1 | 0 | 30 | 20
+W b=51 h=17 unreadable_cfgR=1 refused=1 | 0 | 27 | 18
+W b=53 h=53 unreadable_cfgR=1 refused=1 | 0 | 51 | 21
+W b=54 h=9 unreadable_cfgR=1 refused=1 | 0 | 36 | 18
+W b=57 h=19 unreadable_cfgR=1 refused=1 | 0 | 30 | 6
+W b=58 h=29 unreadable_cfgR=1 refused=1 | 0 | 4 | 26
+W b=59 h=59 unreadable_cfgR=0 refused=0 | 0 | 40 | 0
+W b=61 h=61 unreadable_cfgR=1 refused=1 | 0 | 25 | 23
+W b=62 h=31 unreadable_cfgR=1 refused=1 | 0 | 14 | 4
+W b=64 h=32 unreadable_cfgR=1 refused=1 | 0 | 56 | 40
+W b=67 h=67 unreadable_cfgR=1 refused=1 | 0 | 33 | 3
+W b=68 h=34 unreadable_cfgR=1 refused=1 | 0 | 44 | 52
+W b=69 h=23 unreadable_cfgR=1 refused=1 | 0 | 54 | 21
+W b=71 h=71 unreadable_cfgR=1 refused=1 | 0 | 60 | 54
+W b=74 h=37 unreadable_cfgR=1 refused=1 | 0 | 72 | 54
+W b=75 h=5 unreadable_cfgR=1 refused=1 | 0 | 30 | 45
+W b=76 h=38 unreadable_cfgR=1 refused=1 | 0 | 68 | 44
+W b=79 h=79 unreadable_cfgR=1 refused=1 | 0 | 59 | 74
+W b=80 h=8 unreadable_cfgR=1 refused=1 | 0 | 40 | 40
+W b=81 h=27 unreadable_cfgR=1 refused=1 | 0 | 63 | 18
+W b=82 h=41 unreadable_cfgR=1 refused=1 | 0 | 18 | 74
+W b=83 h=83 unreadable_cfgR=1 refused=1 | 0 | 38 | 62
+W b=85 h=17 unreadable_cfgR=1 refused=1 | 0 | 10 | 35
+W b=86 h=43 unreadable_cfgR=1 refused=1 | 0 | 64 | 66
+W b=87 h=29 unreadable_cfgR=1 refused=1 | 0 | 33 | 84
+W b=89 h=89 unreadable_cfgR=1 refused=1 | 0 | 87 | 23
+W b=92 h=46 unreadable_cfgR=1 refused=1 | 0 | 8 | 44
+W b=93 h=31 unreadable_cfgR=1 refused=1 | 0 | 45 | 66
+W b=94 h=47 unreadable_cfgR=1 refused=1 | 0 | 44 | 70
+W b=95 h=19 unreadable_cfgR=1 refused=1 | 0 | 30 | 25
+W b=96 h=16 unreadable_cfgR=1 refused=1 | 0 | 24 | 72
+W b=97 h=97 unreadable_cfgR=1 refused=1 | 0 | 38 | 40
+W b=98 h=7 unreadable_cfgR=1 refused=1 | 0 | 70 | 28
+W b=100 h=10 unreadable_cfgR=1 refused=1 | 0 | 80 | 20
+W b=101 h=101 unreadable_cfgR=1 refused=1 | 0 | 40 | 90
+W b=102 h=17 unreadable_cfgR=1 refused=1 | 0 | 78 | 18
+W b=103 h=103 unreadable_cfgR=1 refused=1 | 0 | 56 | 93
+W b=106 h=53 unreadable_cfgR=1 refused=1 | 0 | 104 | 74
+W b=107 h=107 unreadable_cfgR=1 refused=1 | 0 | 99 | 77
+W b=108 h=18 unreadable_cfgR=1 refused=1 | 0 | 36 | 72
+W b=109 h=109 unreadable_cfgR=1 refused=1 | 0 | 22 | 38
+W b=111 h=37 unreadable_cfgR=1 refused=1 | 0 | 72 | 54
+W b=112 h=8 unreadable_cfgR=1 refused=1 | 0 | 56 | 56
+W b=113 h=113 unreadable_cfgR=1 refused=1 | 0 | 36 | 51
+W b=114 h=19 unreadable_cfgR=1 refused=1 | 0 | 30 | 6
+W b=115 h=23 unreadable_cfgR=1 refused=1 | 0 | 100 | 90
+W b=116 h=58 unreadable_cfgR=1 refused=1 | 0 | 4 | 84
+W b=118 h=59 unreadable_cfgR=0 refused=0 | 0 | 40 | 0
+W b=119 h=17 unreadable_cfgR=1 refused=1 | 0 | 112 | 35
+W b=122 h=61 unreadable_cfgR=1 refused=1 | 0 | 86 | 84
+W b=123 h=41 unreadable_cfgR=1 refused=1 | 0 | 18 | 33
+W b=124 h=62 unreadable_cfgR=1 refused=1 | 0 | 76 | 4
+W b=125 h=25 unreadable_cfgR=1 refused=1 | 0 | 80 | 45
+W b=127 h=127 unreadable_cfgR=1 refused=1 | 0 | 88 | 34
+W b=128 h=64 unreadable_cfgR=1 refused=1 | 0 | 120 | 104
+W b=129 h=43 unreadable_cfgR=1 refused=1 | 0 | 21 | 66
+W b=131 h=131 unreadable_cfgR=1 refused=1 | 0 | 36 | 107
+W b=133 h=19 unreadable_cfgR=1 refused=1 | 0 | 49 | 63
+W b=134 h=67 unreadable_cfgR=1 refused=1 | 0 | 100 | 70
+W b=135 h=9 unreadable_cfgR=1 refused=1 | 0 | 90 | 45
+W b=136 h=68 unreadable_cfgR=1 refused=1 | 0 | 112 | 120
+W b=137 h=137 unreadable_cfgR=1 refused=1 | 0 | 9 | 113
+W b=138 h=23 unreadable_cfgR=1 refused=1 | 0 | 54 | 90
+W b=139 h=139 unreadable_cfgR=1 refused=1 | 0 | 131 | 137
+W b=141 h=47 unreadable_cfgR=1 refused=1 | 0 | 138 | 117
+W b=142 h=71 unreadable_cfgR=1 refused=1 | 0 | 60 | 54
+W b=144 h=24 unreadable_cfgR=1 refused=1 | 0 | 72 | 72
+W b=145 h=29 unreadable_cfgR=1 refused=1 | 0 | 120 | 55
+W b=147 h=7 unreadable_cfgR=1 refused=1 | 0 | 21 | 126
+W b=148 h=74 unreadable_cfgR=1 refused=1 | 0 | 72 | 128
+W b=149 h=149 unreadable_cfgR=1 refused=1 | 0 | 54 | 67
+W b=150 h=5 unreadable_cfgR=1 refused=1 | 0 | 30 | 120
+W b=151 h=151 unreadable_cfgR=1 refused=1 | 0 | 79 | 52
+W b=152 h=76 unreadable_cfgR=1 refused=1 | 0 | 144 | 120
+W b=153 h=51 unreadable_cfgR=1 refused=1 | 0 | 27 | 18
+W b=155 h=31 unreadable_cfgR=1 refused=1 | 0 | 45 | 35
+W b=157 h=157 unreadable_cfgR=1 refused=1 | 0 | 25 | 42
+W b=158 h=79 unreadable_cfgR=1 refused=1 | 0 | 138 | 74
+W b=159 h=53 unreadable_cfgR=1 refused=1 | 0 | 51 | 21
+W b=160 h=16 unreadable_cfgR=1 refused=1 | 0 | 120 | 40
+W b=161 h=23 unreadable_cfgR=1 refused=1 | 0 | 77 | 21
+W b=162 h=27 unreadable_cfgR=1 refused=1 | 0 | 144 | 18
+W b=163 h=163 unreadable_cfgR=1 refused=1 | 0 | 70 | 113
+W b=164 h=82 unreadable_cfgR=1 refused=1 | 0 | 100 | 156
+W b=166 h=83 unreadable_cfgR=1 refused=1 | 0 | 38 | 62
+W b=167 h=167 unreadable_cfgR=1 refused=1 | 0 | 164 | 142
+W b=169 h=13 unreadable_cfgR=1 refused=1 | 0 | 13 | 156
+W b=170 h=17 unreadable_cfgR=1 refused=1 | 0 | 10 | 120
+W b=171 h=57 unreadable_cfgR=1 refused=1 | 0 | 144 | 63
+W b=172 h=86 unreadable_cfgR=1 refused=1 | 0 | 64 | 152
+W b=173 h=173 unreadable_cfgR=1 refused=1 | 0 | 111 | 88
+W b=174 h=29 unreadable_cfgR=1 refused=1 | 0 | 120 | 84
+W b=175 h=5 unreadable_cfgR=1 refused=1 | 0 | 105 | 70
+W b=176 h=8 unreadable_cfgR=1 refused=1 | 0 | 88 | 88
+W b=177 h=59 unreadable_cfgR=0 refused=0 | 0 | 99 | 0
+W b=178 h=89 unreadable_cfgR=1 refused=1 | 0 | 176 | 112
+W b=179 h=179 unreadable_cfgR=1 refused=1 | 0 | 7 | 169
+W b=181 h=181 unreadable_cfgR=1 refused=1 | 0 | 36 | 130
+W b=183 h=61 unreadable_cfgR=1 refused=1 | 0 | 147 | 84
+W b=184 h=92 unreadable_cfgR=1 refused=1 | 0 | 8 | 136
+W b=185 h=37 unreadable_cfgR=1 refused=1 | 0 | 35 | 165
+W b=186 h=31 unreadable_cfgR=1 refused=1 | 0 | 138 | 66
+W b=187 h=17 unreadable_cfgR=1 refused=1 | 0 | 44 | 154
+W b=188 h=94 unreadable_cfgR=1 refused=1 | 0 | 44 | 164
+W b=189 h=9 unreadable_cfgR=1 refused=1 | 0 | 63 | 126
+W b=190 h=19 unreadable_cfgR=1 refused=1 | 0 | 30 | 120
+W b=191 h=191 unreadable_cfgR=1 refused=1 | 0 | 69 | 115
+W b=192 h=32 unreadable_cfgR=1 refused=1 | 0 | 120 | 168
+W b=193 h=193 unreadable_cfgR=1 refused=1 | 0 | 127 | 155
+W b=194 h=97 unreadable_cfgR=1 refused=1 | 0 | 38 | 40
+W b=196 h=14 unreadable_cfgR=1 refused=1 | 0 | 168 | 28
+W b=197 h=197 unreadable_cfgR=1 refused=1 | 0 | 114 | 67
+W b=199 h=199 unreadable_cfgR=1 refused=1 | 0 | 195 | 152
+W b=200 h=20 unreadable_cfgR=1 refused=1 | 0 | 80 | 120
+W b=201 h=67 unreadable_cfgR=1 refused=1 | 0 | 33 | 3
+W b=202 h=101 unreadable_cfgR=1 refused=1 | 0 | 40 | 90
+W b=203 h=29 unreadable_cfgR=1 refused=1 | 0 | 91 | 84
+W b=204 h=34 unreadable_cfgR=1 refused=1 | 0 | 180 | 120
+W b=205 h=41 unreadable_cfgR=1 refused=1 | 0 | 100 | 115
+W b=206 h=103 unreadable_cfgR=1 refused=1 | 0 | 56 | 196
+W b=207 h=69 unreadable_cfgR=1 refused=1 | 0 | 54 | 90
+W b=208 h=8 unreadable_cfgR=1 refused=1 | 0 | 104 | 104
+W b=209 h=19 unreadable_cfgR=1 refused=1 | 0 | 11 | 44
+W b=211 h=211 unreadable_cfgR=1 refused=1 | 0 | 93 | 132
+W b=212 h=106 unreadable_cfgR=1 refused=1 | 0 | 104 | 180
+W b=213 h=71 unreadable_cfgR=1 refused=1 | 0 | 60 | 54
+W b=214 h=107 unreadable_cfgR=1 refused=1 | 0 | 206 | 184
+W b=215 h=43 unreadable_cfgR=1 refused=1 | 0 | 150 | 195
+W b=216 h=36 unreadable_cfgR=1 refused=1 | 0 | 144 | 72
+W b=217 h=31 unreadable_cfgR=1 refused=1 | 0 | 14 | 35
+W b=218 h=109 unreadable_cfgR=1 refused=1 | 0 | 22 | 38
+W b=221 h=17 unreadable_cfgR=1 refused=1 | 0 | 78 | 52
+W b=222 h=37 unreadable_cfgR=1 refused=1 | 0 | 72 | 54
+W b=223 h=223 unreadable_cfgR=1 refused=1 | 0 | 43 | 100
+W b=224 h=16 unreadable_cfgR=1 refused=1 | 0 | 56 | 168
+W b=225 h=15 unreadable_cfgR=1 refused=1 | 0 | 180 | 45
+W b=226 h=113 unreadable_cfgR=1 refused=1 | 0 | 36 | 164
+W b=227 h=227 unreadable_cfgR=1 refused=1 | 0 | 149 | 129
+W b=228 h=38 unreadable_cfgR=1 refused=1 | 0 | 144 | 120
+W b=229 h=229 unreadable_cfgR=1 refused=1 | 0 | 100 | 49
+W b=230 h=23 unreadable_cfgR=1 refused=1 | 0 | 100 | 90
+W b=232 h=116 unreadable_cfgR=1 refused=1 | 0 | 120 | 200
+W b=233 h=233 unreadable_cfgR=1 refused=1 | 0 | 89 | 18
+W b=235 h=47 unreadable_cfgR=1 refused=1 | 0 | 185 | 70
+W b=236 h=118 unreadable_cfgR=0 refused=1 | 0 | 40 | 0
+W b=237 h=79 unreadable_cfgR=1 refused=1 | 0 | 138 | 153
+W b=238 h=17 unreadable_cfgR=1 refused=1 | 0 | 112 | 154
+W b=239 h=239 unreadable_cfgR=1 refused=1 | 0 | 69 | 191
+W b=240 h=8 unreadable_cfgR=1 refused=1 | 0 | 120 | 120
+W b=241 h=241 unreadable_cfgR=1 refused=1 | 0 | 139 | 172
+W b=243 h=81 unreadable_cfgR=1 refused=1 | 0 | 63 | 18
+W b=244 h=122 unreadable_cfgR=1 refused=1 | 0 | 208 | 84
+W b=245 h=7 unreadable_cfgR=1 refused=1 | 0 | 70 | 175
+W b=246 h=41 unreadable_cfgR=1 refused=1 | 0 | 18 | 156
+W b=247 h=19 unreadable_cfgR=1 refused=1 | 0 | 182 | 234
+W b=248 h=124 unreadable_cfgR=1 refused=1 | 0 | 200 | 128
+W b=249 h=83 unreadable_cfgR=1 refused=1 | 0 | 204 | 228
+W b=250 h=25 unreadable_cfgR=1 refused=1 | 0 | 80 | 170
+W b=251 h=251 unreadable_cfgR=1 refused=1 | 0 | 216 | 165
+W b=253 h=23 unreadable_cfgR=1 refused=1 | 0 | 77 | 44
+W b=254 h=127 unreadable_cfgR=1 refused=1 | 0 | 88 | 34
+W b=255 h=17 unreadable_cfgR=1 refused=1 | 0 | 180 | 120
+W b=256 h=128 unreadable_cfgR=1 refused=1 | 0 | 248 | 232
+W b=257 h=257 unreadable_cfgR=1 refused=1 | 0 | 187 | 255
+W b=258 h=43 unreadable_cfgR=1 refused=1 | 0 | 150 | 66
+W b=259 h=37 unreadable_cfgR=1 refused=1 | 0 | 35 | 91
+W b=261 h=87 unreadable_cfgR=1 refused=1 | 0 | 207 | 171
+W b=262 h=131 unreadable_cfgR=1 refused=1 | 0 | 36 | 238
+W b=263 h=263 unreadable_cfgR=1 refused=1 | 0 | 174 | 173
+W b=265 h=53 unreadable_cfgR=1 refused=1 | 0 | 210 | 180
+W b=266 h=19 unreadable_cfgR=1 refused=1 | 0 | 182 | 196
+W b=267 h=89 unreadable_cfgR=1 refused=1 | 0 | 87 | 201
+W b=268 h=134 unreadable_cfgR=1 refused=1 | 0 | 100 | 204
+W b=269 h=269 unreadable_cfgR=1 refused=1 | 0 | 131 | 149
+W b=270 h=9 unreadable_cfgR=1 refused=1 | 0 | 90 | 180
+W b=271 h=271 unreadable_cfgR=1 refused=1 | 0 | 158 | 235
+W b=272 h=136 unreadable_cfgR=1 refused=1 | 0 | 248 | 120
+W b=274 h=137 unreadable_cfgR=1 refused=1 | 0 | 146 | 250
+W b=275 h=5 unreadable_cfgR=1 refused=1 | 0 | 55 | 220
+W b=276 h=46 unreadable_cfgR=1 refused=1 | 0 | 192 | 228
+W b=277 h=277 unreadable_cfgR=1 refused=1 | 0 | 199 | 210
+W b=278 h=139 unreadable_cfgR=1 refused=1 | 0 | 270 | 276
+W b=279 h=93 unreadable_cfgR=1 refused=1 | 0 | 45 | 252
+W b=281 h=281 unreadable_cfgR=1 refused=1 | 0 | 57 | 139
+W b=282 h=47 unreadable_cfgR=1 refused=1 | 0 | 138 | 258
+W b=283 h=283 unreadable_cfgR=1 refused=1 | 0 | 165 | 127
+W b=284 h=142 unreadable_cfgR=1 refused=1 | 0 | 60 | 196
+W b=285 h=19 unreadable_cfgR=1 refused=1 | 0 | 30 | 120
+W b=287 h=41 unreadable_cfgR=1 refused=1 | 0 | 182 | 238
+W b=288 h=48 unreadable_cfgR=1 refused=1 | 0 | 216 | 72
+W b=289 h=289 unreadable_cfgR=1 refused=1 | 0 | 27 | 18
+W b=290 h=29 unreadable_cfgR=1 refused=1 | 0 | 120 | 200
+W b=291 h=97 unreadable_cfgR=1 refused=1 | 0 | 135 | 234
+W b=293 h=293 unreadable_cfgR=1 refused=1 | 0 | 229 | 250
+W b=294 h=7 unreadable_cfgR=1 refused=1 | 0 | 168 | 126
+W b=295 h=59 unreadable_cfgR=0 refused=0 | 0 | 40 | 0
+W b=296 h=148 unreadable_cfgR=1 refused=1 | 0 | 72 | 128
+W b=297 h=9 unreadable_cfgR=1 refused=1 | 0 | 198 | 99
+W b=298 h=149 unreadable_cfgR=1 refused=1 | 0 | 54 | 216
+W b=299 h=23 unreadable_cfgR=1 refused=1 | 0 | 169 | 182
+W b=300 h=10 unreadable_cfgR=1 refused=1 | 0 | 180 | 120
+W b=301 h=43 unreadable_cfgR=1 refused=1 | 0 | 21 | 238
+W b=302 h=151 unreadable_cfgR=1 refused=1 | 0 | 230 | 52
+W b=303 h=101 unreadable_cfgR=1 refused=1 | 0 | 141 | 90
+W b=304 h=152 unreadable_cfgR=1 refused=1 | 0 | 296 | 120
+W b=305 h=61 unreadable_cfgR=1 refused=1 | 0 | 25 | 145
+W b=306 h=51 unreadable_cfgR=1 refused=1 | 0 | 180 | 18
+W b=307 h=307 unreadable_cfgR=1 refused=1 | 0 | 90 | 17
+W b=309 h=103 unreadable_cfgR=1 refused=1 | 0 | 159 | 93
+W b=310 h=31 unreadable_cfgR=1 refused=1 | 0 | 200 | 190
+W b=311 h=311 unreadable_cfgR=1 refused=1 | 0 | 63 | 273
+W b=313 h=313 unreadable_cfgR=1 refused=1 | 0 | 267 | 166
+W b=314 h=157 unreadable_cfgR=1 refused=1 | 0 | 182 | 42
+W b=316 h=158 unreadable_cfgR=1 refused=1 | 0 | 296 | 232
+W b=317 h=317 unreadable_cfgR=1 refused=1 | 0 | 68 | 199
+W b=318 h=53 unreadable_cfgR=1 refused=1 | 0 | 210 | 180
+W b=319 h=29 unreadable_cfgR=1 refused=1 | 0 | 33 | 55
+W b=320 h=32 unreadable_cfgR=1 refused=1 | 0 | 120 | 40
+W b=321 h=107 unreadable_cfgR=1 refused=1 | 0 | 99 | 291
+W b=322 h=23 unreadable_cfgR=1 refused=1 | 0 | 238 | 182
+W b=323 h=323 unreadable_cfgR=1 refused=1 | 0 | 163 | 120
+W b=324 h=54 unreadable_cfgR=1 refused=1 | 0 | 144 | 180
+W b=325 h=5 unreadable_cfgR=1 refused=1 | 0 | 130 | 195
+W b=326 h=163 unreadable_cfgR=1 refused=1 | 0 | 70 | 276
+W b=327 h=109 unreadable_cfgR=1 refused=1 | 0 | 240 | 147
+W b=328 h=164 unreadable_cfgR=1 refused=1 | 0 | 264 | 320
+W b=329 h=47 unreadable_cfgR=1 refused=1 | 0 | 91 | 70
+W b=331 h=331 unreadable_cfgR=1 refused=1 | 0 | 274 | 46
+W b=332 h=166 unreadable_cfgR=1 refused=1 | 0 | 204 | 228
+W b=333 h=111 unreadable_cfgR=1 refused=1 | 0 | 72 | 54
+W b=334 h=167 unreadable_cfgR=1 refused=1 | 0 | 164 | 142
+W b=335 h=67 unreadable_cfgR=1 refused=1 | 0 | 100 | 70
+W b=336 h=8 unreadable_cfgR=1 refused=1 | 0 | 168 | 168
+W b=337 h=337 unreadable_cfgR=1 refused=1 | 0 | 323 | 57
+W b=338 h=13 unreadable_cfgR=1 refused=1 | 0 | 182 | 156
+W b=339 h=113 unreadable_cfgR=1 refused=1 | 0 | 36 | 51
+W b=340 h=34 unreadable_cfgR=1 refused=1 | 0 | 180 | 120
+W b=341 h=31 unreadable_cfgR=1 refused=1 | 0 | 231 | 66
+W b=342 h=57 unreadable_cfgR=1 refused=1 | 0 | 144 | 234
+W b=343 h=49 unreadable_cfgR=1 refused=1 | 0 | 217 | 126
+W b=344 h=172 unreadable_cfgR=1 refused=1 | 0 | 64 | 152
+W b=345 h=23 unreadable_cfgR=1 refused=1 | 0 | 330 | 90
+W b=346 h=173 unreadable_cfgR=1 refused=1 | 0 | 284 | 88
+W b=347 h=347 unreadable_cfgR=1 refused=1 | 0 | 228 | 170
+W b=348 h=58 unreadable_cfgR=1 refused=1 | 0 | 120 | 84
+W b=349 h=349 unreadable_cfgR=1 refused=1 | 0 | 267 | 30
+W b=350 h=5 unreadable_cfgR=1 refused=1 | 0 | 280 | 70
+W b=351 h=9 unreadable_cfgR=1 refused=1 | 0 | 117 | 234
+W b=352 h=16 unreadable_cfgR=1 refused=1 | 0 | 88 | 264
+W b=353 h=353 unreadable_cfgR=1 refused=1 | 0 | 154 | 80
+W b=354 h=59 unreadable_cfgR=0 refused=0 | 0 | 276 | 0
+W b=355 h=71 unreadable_cfgR=1 refused=1 | 0 | 60 | 125
+W b=356 h=178 unreadable_cfgR=1 refused=1 | 0 | 176 | 112
+W b=357 h=17 unreadable_cfgR=1 refused=1 | 0 | 231 | 273
+W b=358 h=179 unreadable_cfgR=1 refused=1 | 0 | 186 | 348
+W b=359 h=359 unreadable_cfgR=1 refused=1 | 0 | 2 | 158
+W b=361 h=361 unreadable_cfgR=1 refused=1 | 0 | 144 | 82
+W b=362 h=181 unreadable_cfgR=1 refused=1 | 0 | 36 | 130
+W b=366 h=61 unreadable_cfgR=1 refused=1 | 0 | 330 | 84
+W b=367 h=367 unreadable_cfgR=1 refused=1 | 0 | 223 | 89
+W b=368 h=184 unreadable_cfgR=1 refused=1 | 0 | 8 | 136
+W b=369 h=123 unreadable_cfgR=1 refused=1 | 0 | 18 | 279
+W b=370 h=37 unreadable_cfgR=1 refused=1 | 0 | 220 | 350
+W b=371 h=53 unreadable_cfgR=1 refused=1 | 0 | 210 | 21
+W b=372 h=62 unreadable_cfgR=1 refused=1 | 0 | 324 | 252
+W b=373 h=373 unreadable_cfgR=1 refused=1 | 0 | 156 | 263
+W b=374 h=17 unreadable_cfgR=1 refused=1 | 0 | 44 | 154
+W b=375 h=25 unreadable_cfgR=1 refused=1 | 0 | 330 | 45
+W b=376 h=188 unreadable_cfgR=1 refused=1 | 0 | 232 | 352
+W b=377 h=29 unreadable_cfgR=1 refused=1 | 0 | 91 | 26
+W b=378 h=9 unreadable_cfgR=1 refused=1 | 0 | 252 | 126
+W b=379 h=379 unreadable_cfgR=1 refused=1 | 0 | 306 | 194
+W b=380 h=38 unreadable_cfgR=1 refused=1 | 0 | 220 | 120
+W b=381 h=127 unreadable_cfgR=1 refused=1 | 0 | 342 | 288
+W b=382 h=191 unreadable_cfgR=1 refused=1 | 0 | 260 | 306
+W b=383 h=383 unreadable_cfgR=1 refused=1 | 0 | 324 | 102
+W b=384 h=64 unreadable_cfgR=1 refused=1 | 0 | 120 | 360
+W b=386 h=193 unreadable_cfgR=1 refused=1 | 0 | 320 | 348
+W b=387 h=129 unreadable_cfgR=1 refused=1 | 0 | 279 | 324
+W b=388 h=194 unreadable_cfgR=1 refused=1 | 0 | 232 | 40
+W b=389 h=389 unreadable_cfgR=1 refused=1 | 0 | 149 | 242
+W b=391 h=391 unreadable_cfgR=1 refused=1 | 0 | 146 | 205
+W b=392 h=28 unreadable_cfgR=1 refused=1 | 0 | 168 | 224
+W b=393 h=131 unreadable_cfgR=1 refused=1 | 0 | 36 | 369
+W b=394 h=197 unreadable_cfgR=1 refused=1 | 0 | 114 | 264
+W b=395 h=79 unreadable_cfgR=1 refused=1 | 0 | 375 | 390
+W b=397 h=397 unreadable_cfgR=1 refused=1 | 0 | 147 | 356
+W b=398 h=199 unreadable_cfgR=1 refused=1 | 0 | 394 | 152
+W b=399 h=19 unreadable_cfgR=1 refused=1 | 0 | 315 | 63
+W b=400 h=40 unreadable_cfgR=1 refused=1 | 0 | 280 | 120
+W b=401 h=401 unreadable_cfgR=1 refused=1 | 0 | 262 | 166
+W b=402 h=67 unreadable_cfgR=1 refused=1 | 0 | 234 | 204
+W b=403 h=31 unreadable_cfgR=1 refused=1 | 0 | 169 | 221
+W b=404 h=202 unreadable_cfgR=1 refused=1 | 0 | 40 | 292
+W b=405 h=27 unreadable_cfgR=1 refused=1 | 0 | 225 | 180
+W b=406 h=29 unreadable_cfgR=1 refused=1 | 0 | 294 | 84
+W b=407 h=37 unreadable_cfgR=1 refused=1 | 0 | 220 | 165
+W b=408 h=68 unreadable_cfgR=1 refused=1 | 0 | 384 | 120
+W b=409 h=409 unreadable_cfgR=1 refused=1 | 0 | 353 | 114
+W b=410 h=41 unreadable_cfgR=1 refused=1 | 0 | 100 | 320
+W b=411 h=137 unreadable_cfgR=1 refused=1 | 0 | 9 | 387
+W b=412 h=206 unreadable_cfgR=1 refused=1 | 0 | 56 | 196
+W b=413 h=59 unreadable_cfgR=0 refused=0 | 0 | 217 | 0
+W b=414 h=69 unreadable_cfgR=1 refused=1 | 0 | 54 | 90
+W b=415 h=83 unreadable_cfgR=1 refused=1 | 0 | 370 | 145
+W b=416 h=16 unreadable_cfgR=1 refused=1 | 0 | 312 | 104
+W b=417 h=139 unreadable_cfgR=1 refused=1 | 0 | 270 | 276
+W b=418 h=19 unreadable_cfgR=1 refused=1 | 0 | 220 | 44
+W b=419 h=419 unreadable_cfgR=1 refused=1 | 0 | 138 | 385
+W b=1955 h=391 unreadable_cfgR=1 refused=1 | 0 | 1710 | 205
+W b=11960 h=92 unreadable_cfgR=1 refused=1 | 0 | 8840 | 6760
+W b=60061 h=60061 unreadable_cfgR=1 refused=1 | 0 | 55243 | 33644
+N7.1.4 (c) joint-only targets [36, 72, 180, 236, 252, 360, 396, 484]: (M*cfg.R) % b = [0, 0, 0, 0, 0, 0, 0, 0] (all 0 means no collision exists); the contract still refuses them
+---- task joint_bf (ms=28) ----
+N7.1.4 (d) b=36 (h=6): readings (x mod M, x mod 260 , x mod 819) over x in [0,5000): keys=5000 conflicts=0 ; single sister conflicts [(260, 0), (819, 0)]
+N7.1.4 (d) b=180 (h=6): readings (x mod M, x mod 260 , x mod 819) over x in [0,5000): keys=5000 conflicts=0 ; single sister conflicts [(260, 0), (819, 0)]
+N7.1.4 (d) b=252 (h=6): readings (x mod M, x mod 260 , x mod 819) over x in [0,5000): keys=5000 conflicts=0 ; single sister conflicts [(260, 0), (819, 0)]
+N7.1.4 (d) b=396 (h=6): readings (x mod M, x mod 260 , x mod 819) over x in [0,5000): keys=5000 conflicts=0 ; single sister conflicts [(260, 0), (819, 0)]
+N7.1.4 (d) b=484 (h=22): readings (x mod M, x mod 260 , x mod 242) over x in [0,5000): keys=5000 conflicts=0 ; single sister conflicts [(260, 0), (242, 0)]
+---- task repair (ms=42742) ----
+N7.1.4 (e) repair control: refused targets 331, distinct repair sisters sister_for(b) 145 (max 60061); run_controls passed 145 of 145 configurations; targets readable after the repair and exact over 6000 states each (dense [-1500,1500) + 3000 LCG states, seed 700004, bit length 1..120): 331 of 331
+N7.1.4 (e) first repairs: sister 16 repairs [16, 48, 80, 112, 176, 208, 240, 336] (covering [16, 16, 16, 16, 16, 16, 16, 16]) | sister 17 repairs [17, 34, 51, 85, 102, 119, 170, 187, 221, 238, 255, 357, 374] (covering [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17]) | sister 19 repairs [19, 38, 57, 95, 114, 133, 190, 209, 247, 266, 285, 399, 418] (covering [19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19]) | sister 23 repairs [23, 46, 69, 115, 138, 161, 230, 253, 299, 322, 345] (covering [23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23]) | sister 25 repairs [25, 50, 75, 150, 175, 275, 325, 350] (covering [25, 25, 25, 25, 25, 25, 25, 25]) | sister 27 repairs [27, 54, 135, 189, 270, 297, 351, 378] (covering [27, 27, 27, 27, 27, 27, 27, 27]) | sister 29 repairs [29, 58, 87, 145, 174, 203, 290, 319, 377, 406] (covering [29, 29, 29, 29, 29, 29, 29, 29, 29, 29]) | sister 31 repairs [31, 62, 93, 155, 186, 217, 310, 341, 403] (covering [31, 31, 31, 31, 31, 31, 31, 31, 31]) | sister 32 repairs [32, 96, 160, 224, 352, 416] (covering [32, 32, 32, 32, 32, 32]) | sister 36 repairs [36, 180, 252, 396] (covering [36, 36, 36, 36]) | sister 37 repairs [37, 74, 111, 185, 222, 259, 370, 407] (covering [37, 37, 37, 37, 37, 37, 37, 37]) | sister 41 repairs [41, 82, 123, 205, 246, 287, 410] (covering [41, 41, 41, 41, 41, 41, 41])
+N7.1.4 (e) failures: []
+---- task repair_full (ms=65) ----
+N7.1.4 (e) repair sister 36 targets [36, 180, 252, 396]: period L=M*6=180180, range=[-90090,90090) stride 1, states=600 (0.3330% of the period) mismatches=0
+N7.1.4 (e) repair sister 72 targets [72, 360]: period L=M*12=360360, range=[-180180,180180) stride 1, states=600 (0.1665% of the period) mismatches=0
+N7.1.4 (e) repair sister 484 targets [484]: period L=M*22=660660, range=[-330330,330330) stride 1, states=600 (0.0908% of the period) mismatches=0
+N7.1.4 (e) repair sister 236 targets [236]: period L=M*118=3543540, range=[-1771770,1771770) stride 10, states=600 (0.0169% of the period) mismatches=0
+---- task w_c2 (ms=484) ----
+N7.1.5 C2 window dense [-65000,65000): states=600 refused=0 beyond_first_lift(|K0|>=15015)=0 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window K-slices: states=240 refused=0 beyond_first_lift(|K0|>=15015)=0 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window lift +first lift 15015*M: states=300 refused=0 beyond_first_lift(|K0|>=15015)=150 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window lift -first lift -(15014*M+1): states=300 refused=0 beyond_first_lift(|K0|>=15015)=151 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window lift +P_1 = M(M+1): states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window lift -P_1: states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window lift +second lift 450915465*P_1: states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window lift -second lift -(450915464*P_1+1): states=300 refused=0 beyond_first_lift(|K0|>=15015)=300 targets=14 mismatches=0 k_read_mismatches=0
+N7.1.5 C2 window samples seed 700003 40000: states=400 refused=0 beyond_first_lift(|K0|>=15015)=339 targets=14 mismatches=0 k_read_mismatches=0
+---- task guards (ms=9) ----
+N7.1.6 drop 260 (guards [2, 5, 13]): coverage gate accepts; targets that lose every single reading: 0 [] ; independent set equal=True ; transduce refuses them 0 of 0  [NEGATIVE CONTROL]
+N7.1.6 drop 365 (guards [5]): coverage gate accepts; targets that lose every single reading: 0 [] ; independent set equal=True ; transduce refuses them 0 of 0  [NEGATIVE CONTROL]
+N7.1.6 drop 584 (guards [2]): coverage gate accepts; targets that lose every single reading: 14 [8, 24, 40, 56, 88, 104, 120, 168, 264, 280, 292, 312, 2920, 37960] ; independent set equal=True ; transduce refuses them 14 of 14  [NEGATIVE CONTROL]
+N7.1.6 drop 819 (guards lanes [3, 7, 13]): coverage gate REFUSES: gate 3 coverage: sisters guard [2, 5, 11, 13], missing [3, 7]  [NEGATIVE CONTROL: a refused drop is what the sister guards, not a candidate basis]
+N7.1.6 drop 242 (guards lanes [2, 11]): coverage gate REFUSES: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]  [NEGATIVE CONTROL: a refused drop is what the sister guards, not a candidate basis]
+N7.1.6 coverage gate refused exactly the drops [819, 242] (prediction: [819, 242])
+N7.1.6 sister 242 makes readable (h_b > 1, first covering reading) 3 targets
+N7.1.6 sister 260 makes readable (h_b > 1, first covering reading) 16 targets
+N7.1.6 sister 365 makes readable (h_b > 1, first covering reading) 4 targets
+N7.1.6 sister 584 makes readable (h_b > 1, first covering reading) 14 targets
+N7.1.6 sister 819 makes readable (h_b > 1, first covering reading) 11 targets
+N7.1.6 sister 30031 makes readable (h_b > 1, first covering reading) 6 targets
+N7.1.6 adding sister 60061 to C1 makes readable 14 new targets: [17, 34, 51, 85, 102, 119, 170, 187, 221, 238, 255, 357, 374, 60061]
+N7.1.6 adding sister 391 to C1 makes readable 26 new targets: [17, 23, 34, 46, 51, 69, 85, 102, 115, 119, 138, 161, 170, 187, 221, 230, 238, 253, 255, 299, 322, 345, 357, 374, 391, 1955]
+N7.1.6 adding sister 184 to C1 makes readable 15 new targets: [23, 46, 69, 92, 115, 138, 161, 184, 230, 253, 276, 299, 322, 345, 11960]
+---- task tower (ms=26) ----
+N7.2.1 (a) rung t=0: digits(P_t)=5 digits(A_t)=5 bits(A_t)=15 c_t=P_t/M integral=True A_t = c_t*M+1 and gcd(P_t,A_t)=1 and P_t = P_(t-1)*A_(t-1): True
+N7.2.1 (a) rung t=1: digits(P_t)=9 digits(A_t)=9 bits(A_t)=30 c_t=P_t/M integral=True A_t = c_t*M+1 and gcd(P_t,A_t)=1 and P_t = P_(t-1)*A_(t-1): True
+N7.2.1 (a) rung t=2: digits(P_t)=18 digits(A_t)=18 bits(A_t)=60 c_t=P_t/M integral=True A_t = c_t*M+1 and gcd(P_t,A_t)=1 and P_t = P_(t-1)*A_(t-1): True
+N7.2.1 (a) rung t=3: digits(P_t)=36 digits(A_t)=36 bits(A_t)=119 c_t=P_t/M integral=True A_t = c_t*M+1 and gcd(P_t,A_t)=1 and P_t = P_(t-1)*A_(t-1): True
+N7.2.1 (a) rung t=4: digits(P_t)=72 digits(A_t)=72 bits(A_t)=238 c_t=P_t/M integral=True A_t = c_t*M+1 and gcd(P_t,A_t)=1 and P_t = P_(t-1)*A_(t-1): True
+N7.2.1 (a) rung t=5: digits(P_t)=144 digits(A_t)=144 bits(A_t)=476 c_t=P_t/M integral=True A_t = c_t*M+1 and gcd(P_t,A_t)=1 and P_t = P_(t-1)*A_(t-1): True
+N7.2.1 (a) rung t=6: digits(P_t)=287 digits(A_t)=287 bits(A_t)=952 c_t=P_t/M integral=True A_t = c_t*M+1 and gcd(P_t,A_t)=1 and P_t = P_(t-1)*A_(t-1): True
+N7.2.1 (a) doc: 5 digits at A_0 = 30,031 to 144 digits at A_5. observed A_0 5 digits, A_5 144 digits
+N7.2.1 first lift thresholds (contract, signed): |K_0| = 15015, i.e. x >= 450900450 or x <= -450870421 ; P_1 = M(M+1) = 901830930 ; second lift (rung 1 window): x >= 406649513152332450 or x <= -406649512250501521
+N7.2.1 (b) K_star(Reading(A_t), c_t, +1) == (x // M) % A_t on the dense window [-65000,65000): states=600 mismatches per rung {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+N7.2.1 (b) LCG samples (seed 700005, 2000 per rung, bit length 1..200) and edges j*M*A_t+{-1,0,1}, j in -3..3: states=426 mismatches per rung {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+N7.2.1 (c) t=0 top inside             digits(x)=9 pair moduli digits=(5,5) expected rung 0: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=0 first lifted (top)     digits(x)=9 pair moduli digits=(9,9) expected rung 1: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=0 bottom inside          digits(x)=9 pair moduli digits=(5,5) expected rung 0: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=0 first lifted (bottom)  digits(x)=9 pair moduli digits=(9,9) expected rung 1: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=1 top inside             digits(x)=18 pair moduli digits=(9,9) expected rung 1: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=1 first lifted (top)     digits(x)=18 pair moduli digits=(18,18) expected rung 2: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=1 bottom inside          digits(x)=18 pair moduli digits=(9,9) expected rung 1: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=1 first lifted (bottom)  digits(x)=18 pair moduli digits=(18,18) expected rung 2: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=2 top inside             digits(x)=36 pair moduli digits=(18,18) expected rung 2: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=2 first lifted (top)     digits(x)=36 pair moduli digits=(36,36) expected rung 3: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=2 bottom inside          digits(x)=36 pair moduli digits=(18,18) expected rung 2: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=2 first lifted (bottom)  digits(x)=36 pair moduli digits=(36,36) expected rung 3: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=3 top inside             digits(x)=72 pair moduli digits=(36,36) expected rung 3: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=3 first lifted (top)     digits(x)=72 pair moduli digits=(72,72) expected rung 4: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=3 bottom inside          digits(x)=72 pair moduli digits=(36,36) expected rung 3: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=3 first lifted (bottom)  digits(x)=72 pair moduli digits=(72,72) expected rung 4: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=4 top inside             digits(x)=143 pair moduli digits=(72,72) expected rung 4: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=4 first lifted (top)     digits(x)=143 pair moduli digits=(144,144) expected rung 5: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=4 bottom inside          digits(x)=143 pair moduli digits=(72,72) expected rung 4: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=4 first lifted (bottom)  digits(x)=143 pair moduli digits=(144,144) expected rung 5: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=5 top inside             digits(x)=287 pair moduli digits=(144,144) expected rung 5: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=5 first lifted (top)     digits(x)=287 pair moduli digits=(287,287) expected rung 6: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=5 bottom inside          digits(x)=287 pair moduli digits=(144,144) expected rung 5: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 (c) t=5 first lifted (bottom)  digits(x)=287 pair moduli digits=(287,287) expected rung 6: match star readings equal oracle=True boundary_X()==x: True
+N7.2.1 mutants: sign flip e=-1 refused with 'gate 5': 30 of 30 ; c replaced by 1 (t>=1) refused with 'gate 5': 25 of 25 ; gate bypassed: e=-1 formula disagrees on 30 of 30, c=1 formula disagrees on 25 of 25 (t>=1), reading from the wrong anchor disagrees on 20 of 30
+N7.2.1 drop-star control (State.but(star=()) then boundary_X()): states=166 lifted=89 ; agree=83 disagree=83 ; exact split 'agree iff |K_0| <= 15015' holds for every state: True
+---- task epoch (ms=42) ----
+N7.2.2 constants: A_0=30031 A_1=901830931 P_1=901830930 = M*A_0 ; A_1 = A_0*M + 1 = True ; (A_1-1)/2 = 450915465 = 15015*A_0 = True ; gcd(A_0, A_1) = 1
+N7.2.2 V1 as printed, K_0 in [0, A_1): points=2652 ; numerator divisible by A_0, quotient == K_0 // A_0 == X // P_1 == (X mod P_1 - X mod A_1) mod A_1 : failures=0
+N7.2.2 mutants (must disagree): divisor A_1 instead of A_0 disagrees on 649, sign swapped on 649, E = 0 on 649 of 2652 points
+N7.2.2 outside point K_0=901830931: m = K_0 // A_1 = 1 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=901830932: m = K_0 // A_1 = 1 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=1803661862: m = K_0 // A_1 = 2 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=1803661867: m = K_0 // A_1 = 2 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=27082884688861: m = K_0 // A_1 = 30031 ; predicted integral=True observed integral=True ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=27082884688864: m = K_0 // A_1 = 30031 ; predicted integral=True observed integral=True ; quotient==K_0//A_0: False
+N7.2.3 V1 as printed on negative K_0 (dense [-100000,0), 100000 LCG points in (-A_1,0) seed 700009, and -(A_1-1)/2): points=1001 ; integral quotients=0 (predicted 0) ; examples K_0=[-500, -250, -450915465] numerators mod A_0 = [1, 1, 1]
+N7.2.3 recorded (not gated): V3 (both residues signed) on the same points: integral=746, equals nearest-integer quotient floor((K_0+15015)/A_0)=746
+N7.2.4 V2 (outer class signed, inner Euclidean): points=2813 inside |K_0|<=450915465: 2378, failures inside=0 ; outside: 435, points that are still correct outside=0 ; predicted-vs-observed (integral iff A_0 | m', correct iff inside) differences=0
+N7.2.4 sharp edge K_0=450915465: V2 numerator mod A_0 = 0, integral=True, quotient=15015, K_0 // A_0 = 15015
+N7.2.4 sharp edge K_0=450915466: V2 numerator mod A_0 = 30030, integral=False, quotient=non-integral, K_0 // A_0 = 15015
+N7.2.4 sharp edge K_0=-450915465: V2 numerator mod A_0 = 0, integral=True, quotient=-15015, K_0 // A_0 = -15015
+N7.2.4 sharp edge K_0=-450915466: V2 numerator mod A_0 = 1, integral=False, quotient=non-integral, K_0 // A_0 = -15016
+N7.2.4 mutants (must disagree): outer class Euclidean (V1) fails on 1590 of 2813 points ; outer class modulo A_0 instead of A_1 disagrees on 810 of 2813 points
+N7.2.4 contract cross-check (CRAM, seed 700008), gate part: 400 lifted states with 15015 <= |K_0| <= 450915465 (pair (P_1, A_1), x below the second lift): State.K_signed() == X // P_1 == V2(K_0) failures=0 ; 200 rung-0 states: rung-1 winding is 0 for x>=0 and -1 for x<0 and equals V2 and X // P_1, failures=0
+N7.2.4 extra, recorded and not gated against V2 (FRICTION: the prereg sentence reads 'below the second lift', V2's window is smaller): 200 lifted states with 450915465 < |K_0| < 450915464*30031 (rest of rung 1, both signs): contract State.K_signed() != X // P_1 failures=0 (contract exact in the whole rung-1 window) ; V2 still equals K_0 // A_0 on 0 of them (expected 0: V2 lost its window)
+---- task hot (ms=257) ----
+N7.2.5 (a) hot lift over all 5256 states x in [0,5256): (r_72, a_73) from (r_36, x mod 584) vs (x mod 72, x mod 73) failures=0 ; boundary read x = r_72 + 72*((r_72 - a_73) mod 73) failures=0
+N7.2.5 (b) full signed period lcm(1332, 584) = 194472, window [-97236,97236): rule failures=0 ; mutants wrong: match mod 4 97236, always r_36 97236, observation mod 292 only 97236, observation mod 73 only 97236 (predicted exactly 97236 each)
+N7.2.5 (b') mutants over x in [0,5256): wrong counts [2628, 2628, 2628, 2628] (predicted exactly 2628 each)
+N7.2.5 (c) mid-flight lift: start states {0,1000,1300,1331}, steps=17393, lift at x=1331 with an authentic mod-584 observation, boundary read compared with the oracle x at every step: failures=0
+N7.2.5 (d) gtrans shell 36 + sister 37 -> target 74 over 1332 states and shell 72 + sister 73 -> target 584 over 5256 states (full periods 1332 and 5256 plus margins): failures=0 ; shell 144 with ONE of the sisters 143 or 77 -> target 1001 refused (h=1001 does not divide 143 or 77): 1000 of 1000 states
+N7.2.5 mutants: observation from another source refused by the SameSource tag 5256 of 5256 attempts (same-source control admitted and exact on 5256 of 5256) ; with the tag ignored (observation of x+1) wrong or unmatched lifts 5256 of 5256 (of which no candidate matches: 5256) ; sign-flipped frame (72, 71) for target 584: refused by the gate 5256 of 5256, gate bypassed wrong on 144 of 5256
+N7.2.5 (e) gtrans with shell M and sister 584 equals State.transduce for targets 8, 24, 292, 2920, 37960 at x=123456789: True
+---- task star (ms=0) ----
+N7.2.6 shell 36 target 74: observations (36,37) lcm 1332 divisible by target: True ; flipped (36,35): 0 and 1260 agree mod 36 and 35 (True), differ by 2 mod 74 (table says 2)
+N7.2.6 shell 72 target 584: observations (72,73) lcm 5256 divisible by target: True ; flipped (72,71): 0 and 5112 agree mod 72 and 71 (True), differ by 440 mod 584 (table says 440)
+N7.2.6 shell 144 target 1001: observations (144,143,77) lcm 144144 divisible by 1001: True ; flipped (144,145,77) lcm 1607760 (table 1,607,760): differ by 154 mod 1001 (table says 154)
+N7.2.6 signs ['+', '+', '+'] local (74,584,1001) readable=(True, True, False) pooled=(True, True, False) pooled with M=(True, True, True)
+N7.2.6 signs ['+', '+', '-'] local (74,584,1001) readable=(True, True, True) pooled=(True, True, True) pooled with M=(True, True, True)
+N7.2.6 signs ['+', '-', '+'] local (74,584,1001) readable=(True, False, False) pooled=(True, False, False) pooled with M=(True, False, True)
+N7.2.6 signs ['+', '-', '-'] local (74,584,1001) readable=(True, False, True) pooled=(True, False, True) pooled with M=(True, False, True)
+N7.2.6 signs ['-', '+', '+'] local (74,584,1001) readable=(False, True, False) pooled=(False, True, False) pooled with M=(False, True, True)
+N7.2.6 signs ['-', '+', '-'] local (74,584,1001) readable=(False, True, True) pooled=(False, True, True) pooled with M=(False, True, True)
+N7.2.6 signs ['-', '-', '+'] local (74,584,1001) readable=(False, False, False) pooled=(False, False, False) pooled with M=(False, False, True)
+N7.2.6 signs ['-', '-', '-'] local (74,584,1001) readable=(False, False, True) pooled=(False, False, True) pooled with M=(False, False, True)
+N7.2.6 sign choices that supply all three targets: local 1, pooled 1, pooled with the primary 2 (predicted 1, 1, 2)
+---- task clock (ms=2651) ----
+N7.2.7 U1: x0=30027 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U2: x0=-30033 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U3: x0=222555 steps=400 dir=+1 wraps crossed=0 ; rung-0 winding K0 ticks observed=0 predicted=0, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=0 (expected 0)
+N7.2.7 U4 first contract lift: x0=450870417 steps=60070 dir=+1 wraps crossed=3 ; rung-0 winding K0 ticks observed=3 predicted=3, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[450900449] (expected [450900449]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=6 (expected 6)
+N7.2.7 U5 first rung-1 wrap at M(M+1): x0=901800897 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U6 negative rung-1 wrap: x0=-901860963 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U7 second lift (top edge of rung 1): x0=406649513152332250 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[406649513152332449] (expected [406649513152332449]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 D1 negative first lift, stepping down: x0=-450840387 steps=60070 dir=-1 wraps crossed=3 ; rung-0 winding K0 ticks observed=3 predicted=3, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[-450870420] (expected [-450870420]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=6 (expected 6)
+N7.2.7 D2 negative second lift, stepping down: x0=-406649512250501320 steps=400 dir=-1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[-406649512250501520] (expected [-406649512250501520]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 structural control: fields held by State across every window = ['adj', 'cfg', 'event', 'g', 'lanes', 'low', 'sis', 'source', 'star'] ; stored K / epoch / counter / carry / tick / roll fields = []
+N7.2.7 mutant: a State subclass that stores a K cache is flagged by the same check: ['K_cache']
+N7.2.7 mutant: single-tray step (one sister not moved by the Update Law) refused at admit with gate (T05): 20 of 20 (states in rung 0, lifted, and past rung 3)
+N7.2.7 source ledger count T29 = 58,830 ticks: ledger is not in the repository; printed beside the observed tick counts above, not reproduced
+---- task greps (ms=7414) ----
+N7.3.1 git grep -F -o at commit 4f1ea6198712233ea602472cf4925887bbb9adc7 (read only, one pass per tree): file counts in the replay clone / the repository object store / the two upload texts (occurrences)
+G name=RETAIN_K replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=invert_transduction replay_files=0 repo_files=0 uploads_occurrences=1 BLOCKED(not in this repo)
+G name=PROJECTIVE_BLIND replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=FHEWorker replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=E-X1 replay_files=0 repo_files=0 uploads_occurrences=5 BLOCKED(not in this repo)
+G name=E-X2 replay_files=0 repo_files=0 uploads_occurrences=2 BLOCKED(not in this repo)
+G name=E-X3 replay_files=0 repo_files=0 uploads_occurrences=2 BLOCKED(not in this repo)
+G name=E-X4 replay_files=0 repo_files=0 uploads_occurrences=3 BLOCKED(not in this repo)
+G name=E-X5 replay_files=0 repo_files=0 uploads_occurrences=2 BLOCKED(not in this repo)
+G name=E-X6 replay_files=0 repo_files=0 uploads_occurrences=3 BLOCKED(not in this repo)
+G name=E-X7 replay_files=0 repo_files=0 uploads_occurrences=5 BLOCKED(not in this repo)
+G name=exact_divide_state replay_files=0 repo_files=0 uploads_occurrences=1 BLOCKED(not in this repo)
+G name=E-DIV- replay_files=0 repo_files=0 uploads_occurrences=5 BLOCKED(not in this repo)
+G name=T-ODC replay_files=0 repo_files=0 uploads_occurrences=3 BLOCKED(not in this repo)
+G name=T-X- replay_files=0 repo_files=0 uploads_occurrences=15 BLOCKED(not in this repo)
+G name=nnp_arrow_scale replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=project_with_lift replay_files=2 repo_files=2 uploads_occurrences=6 files=['docs/WINDING_ENGINE.md', 'foundations/profinite_bridge/2026-11-20/whitepaper/Arbitrary_Moduli_in_CRAM.md']
+G name=check_continuum_lift_fpd replay_files=2 repo_files=2 uploads_occurrences=0 files=['docs/reviews/2026-12-27-continuum-cram-starlift-fpd.md', 'tools/check_continuum_lift_fpd.py']
+N7.3.1 absent from the repository (BLOCKED(not in this repo)): ['RETAIN_K', 'invert_transduction', 'PROJECTIVE_BLIND', 'FHEWorker', 'E-X1', 'E-X2', 'E-X3', 'E-X4', 'E-X5', 'E-X6', 'E-X7', 'exact_divide_state', 'E-DIV-', 'T-ODC', 'T-X-', 'nnp_arrow_scale']
+N7.3.1 the ledger test ids T01..T49 (T06, T06i, T07s, T03a-e, T29, T-X-*, T-ODC, T31) are statements of the source; searched as names above where they are code names
+---- task replay (ms=4787) ----
+N7.3.2 tools/check_continuum_lift_fpd.py rc=0 ms=4586 output lines=58
+    | "status": "PASS",
+    | "reference_contract": "AGENTS.md",
+    | "contract_controls": {
+    | "T03f off-by-one caught": "4294/4294",
+    | "source_cases": 11,
+    | "generalized_k_elimination_cases": 50000,
+    | "fpd_arbitrary_target_cases": 100000,
+    | "fpd_whole_primary_cases": 20000,
+    | "two_sided_star_cases": 100000,
+    | "cases": 100000,
+N7.3.2 tools/check_winding_engine.py rc=0 ms=133 output lines=10
+    | 140 signed source/target cases, with equivalent and perturbed lift evidence.
+    | 60 signed star cases across both orientations and three public multipliers.
+    | Repeated 11, genuine 121, omitted 17 and both missing-anchor controls passed.
+    | 1080 signed star-frame queries: local and pooled admit (++-); primary also admits (+++).
+N7.3.2 tools/check_generalized_k_target_transport.py rc=0 ms=68 output lines=1
+    | PASS generalized K/target transport: 6604 target-specific checks; 508 target moduli; 1859 existing-anchor projections; 8463 total projections; 143 individually readable; 365 need another same-source observation.
+---- task chain (ms=2523) ----
+N7.3.3 chain of 100 distinct targets (blocks h=292: 30, h=146: 31, h=73: 39): [1752, 2920, 4088, 6424, 7592, 8760, 12264, 19272, 20440, 22776, 32120, 37960, 44968, 53144, 61320, 83512, 96360, 113880, 134904, 159432, 224840, 250536, 265720, 417560, 584584, 674520, 797160, 1252680, 1753752, 2922920, 292, 876, 1460, 2044, 3212, 3796, 4380, 6132, 9636, 10220, 11388, 16060, 18980, 22484, 26572, 30660, 41756, 48180, 56940, 67452, 79716, 112420, 125268, 132860, 208780, 292292, 337260, 398580, 626340, 876876, 1461460, 73, 146, 219, 438, 511, 730, 803, 949, 1022, 1095, 1533, 1606, 1898, 2190, 2409, 2555, 2847, 3066, 4015, 4745, 4818, 5110, 5621, 5694, 6643, 7665, 8030, 9490, 10439, 11242, 12045, 13286, 14235, 15330, 16863, 19929, 20878, 24090, 28105]
+N7.3.3 chain over 300 signed states (dense [-5000,5000) 200, lift windows 60, LCG samples seed 700009 40): hop values != oracle 0 ; != direct read from the original sisters 0
+N7.3.3 on all 300 states: random-parent reads (any earlier hop, seed 700011 stream) differ from the chain 0 ; targets permuted inside the h-blocks (seed 700010) differ from the oracle 0 ; on every 4th state the State with all 100 derived views + the schedule is admitted by State.admit(): 75 of 75
+N7.3.3 admit() with the first j derived views on 60 lift-window states: {1: '60/60', 10: '60/60', 50: '60/60', 100: '60/60'}
+N7.3.3 mutants as preregistered, derived view corrupted by +1 at hop j (b_j, d_j = gcd(M, b_j)): j=1 b=1752 d=6: refused by admit 60/60 (T05 60, T03f 0, other 0), states with a wrong downstream hop 0/60 ; j=50 b=67452 d=462: refused by admit 60/60 (T05 60, T03f 0, other 0), states with a wrong downstream hop 0/60 ; j=99 b=24090 d=330: refused by admit 60/60 (T05 60, T03f 0, other 0), states with a wrong downstream hop 0/60
+N7.3.3 extras (not preregistered, recorded): +d at hop 1 (delta 6, b=1752): refused 60/60 (T05 60, T03f 0, other 0), downstream wrong 60/60 ; +d at hop 50 (delta 462, b=67452): refused 60/60 (T05 60, T03f 0, other 0), downstream wrong 60/60 ; +d at hop 99 (delta 330, b=24090): refused 60/60 (T05 60, T03f 0, other 0), downstream wrong 60/60 ; +1 at the coprime hop b=73 (d=1) (delta 1, b=73): refused 60/60 (T05 60, T03f 0, other 0), downstream wrong 60/60
+N7.3.3 reading (derived, checked by the counts above): K_overlap divides (s - g) by d = gcd(M, b) with floor division, so a +1 shift of a derived view with d > 1 stays inside the lock slack and never changes the K read from it: it is caught by the T05 lock and does not propagate; a lock-preserving +d shift, or +1 at a coprime view, changes K, propagates, and is caught by admit
+N7.3.3 mutant: target 1752 (h=292) read from the derived view of 73 (h=73): refused by the divisibility gate 60 of 60 ; gate bypassed, wrong on 50 of 60
+---- task analogues (ms=5) ----
+N7.3.4 (1) float injection (E-X6 analogue): State.ingest(<float>) refused: gate 2: ingest takes an exact integer
+N7.3.4 (2) aliasing capacity (E-X2 analogue): the 20 smallest refused targets [16, 17, 19, 23, 25, 27, 29, 31, 32, 34, 36, 37, 38, 41, 43, 46, 47, 48, 49, 50] refused with 'gate 3 readability': 20 of 20
+N7.3.4 (3) phase-lock failure (E-X4 analogue): a sister shifted by +1 refused: 11 of 11 (T05 for d>1: 10, T03f for d=1: 1)
+N7.3.4 E-X1 (missing K) has no contract analogue: every transduction reads K; omission exists only as the mutant of N7.1.3. Mapping labelled HYPOTHESIS; E-X1..E-X6 stay BLOCKED in N7.3.1
+---- gate verdicts by node (a node is PASS only if every contribution is True; N7.2.3 is expected to be FAIL: the printed identity, see prereg) ----
+NODE N7.0 FAIL contributions=4 failing=['fibre A=260', 'fibre A=819', 'fibre A=242']
+NODE N7.1.1 PASS contributions=6 failing=[]
+NODE N7.1.2 PASS contributions=20 failing=[]
+NODE N7.1.3 PASS contributions=2 failing=[]
+NODE N7.1.4 PASS contributions=13 failing=[]
+NODE N7.1.5 PASS contributions=12 failing=[]
+NODE N7.1.6 PASS contributions=4 failing=[]
+NODE N7.2.1 PASS contributions=5 failing=[]
+NODE N7.2.2 PASS contributions=1 failing=[]
+NODE N7.2.3 FAIL contributions=1 failing=['V1 as printed holds on signed K_0 (prediction: it does not)']
+NODE N7.2.4 PASS contributions=1 failing=[]
+NODE N7.2.5 PASS contributions=1 failing=[]
+NODE N7.2.6 PASS contributions=1 failing=[]
+NODE N7.2.7 PASS contributions=11 failing=[]
+NODE N7.3.1 PASS contributions=1 failing=[]
+NODE N7.3.2 PASS contributions=1 failing=[]
+NODE N7.3.3 PASS contributions=1 failing=[]
+NODE N7.3.3m FAIL contributions=3 failing=['preregistered +1 mutants propagate wrong downstream values on a counted set']
+NODE N7.3.4 PASS contributions=1 failing=[]
+total wall ms=54313
+N7 SCRIPT COMPLETED

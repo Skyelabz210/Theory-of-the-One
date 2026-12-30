@@ -326,7 +326,7 @@ def node_5_4(C, cfgA):
             cats[(delta % 22 == 0, contract_first_failure_cats(C, cfgA, st, 242, delta))] += 1
     print("  contract, 298 addresses x 241 deltas on sister 242 (key: 22 | delta, first failing gate): %s" % dict(cats))
     n.expect(cats[(False, "T05-primary")] == 298 * 231 and cats[(True, "T03f")] == 298 * 10 and sum(cats.values()) == 298 * 241,
-             "contract: %d faults with 22 not dividing delta refused at T05 (mod-22 lock), %d with 22 | delta admitted by the lock and refused at T03f" % (cats[(False, "T05-primary")], cats[(True, "T03f")]))
+             "contract: %s faults with 22 not dividing delta refused at T05 (mod-22 lock), %s with 22 | delta admitted by the lock and refused at T03f" % (fmt(cats[(False, "T05-primary")]), fmt(cats[(True, "T03f")])))
     # mutants
     Sbad = {(b2 + j2) % 22 for b2 in range(2) for j2 in range(11)}
     n.expect(len(Sbad) == 12, "MUTANT S_bad = (b + j) mod 22 takes %d values (not a bijection)" % len(Sbad))
@@ -754,7 +754,7 @@ def node_5_1b(C):
                  "config %s (iii): first failing check primary-lock / pair-lock / defect = %s / %s / %s ; closed form %d / %d / %d per address x 90,090 = %s / %s / %s" % (
                      cname, fmt(tot[0]), fmt(tot[1]), fmt(tot[2]), P_, Q_, N_, fmt(P_ * len(WALL)), fmt(Q_ * len(WALL)), fmt(N_ * len(WALL))))
         w0 = [sum(o_w0[a][k] for a in sisters) for k in range(4)]
-        n.expect(w0 == [P_ * M, Q_ * M, N_ * M, 0], "config %s on W0 alone: %s / %s / %s / admitted 0 (390,390 defect-only faults for A are the ones a lock-only admission lets through)" % (cname, fmt(w0[0]), fmt(w0[1]), fmt(w0[2])))
+        n.expect(w0 == [P_ * M, Q_ * M, N_ * M, 0], "config %s on W0 alone: %s / %s / %s / admitted 0 (the %s defect-only faults are the ones a lock-only admission lets through)" % (cname, fmt(w0[0]), fmt(w0[1]), fmt(w0[2]), fmt(w0[2])))
         # agreement contract vs oracle on the same 596 addresses, per sister and category
         agree = True
         for a in sisters:

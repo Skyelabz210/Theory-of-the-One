@@ -1,0 +1,160 @@
+=== N7 run: Phase 7 fifth operator (transduction) across lanes, rungs and trays ===
+run kind: CRAM run (contract module loaded through cram_preflight; arithmetic nodes N7.2.2 to N7.2.6 are exact-integer arithmetic inside it)
+python 3.13.18 ; QUICK=True ; ONLY=['hot', 'clock', 'epoch', 'greps', 'chain', 'fibre']
+=== CRAM setup: N7 C1 = schedule (260, 365, 584, 819, 242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(a) for the covering reading a of each target (q = K mod a/gcd(M,a)), State.transduce(b) for every readable target of 1..420 + 6', 'K_overlap(30031) for the targets 59,118,177,295,354,413 (implicit reading M+1)', 'State.K_star(Reading(A_t), c_t, +1) for the tower rungs t = 0..5', 'State.K_signed() on the active pair; K0 = (g - adj) mod 30031 derived at the read; boundary_X() as the I/O boundary check']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N7 C2 = C1 + (60061,)  (exterior sister: 60061 = 17 * 3533) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 521915282727068604
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(60061) for the targets with h_b dividing 60061; transduce(b) for them']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: N7 C3 = C1 + (60061, 391, 184)  (repairs named in the brief: 1955 needs 391, 11960 needs 184) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  sister 391    d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 391
+  sister 184    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 92
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 12004051502722577892
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(1955) via 391, transduce(11960) via 184']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+run_controls on C1 (this instance): distinct primary tuples=30030; T05 incompatible pair refused=True; T08b single-tray step refused=True; O8 foreign splice refused=True; T03f off-by-one caught=4294/4294; oracle (transduction, boundary read)=agree
+run_controls on C2 (this instance): distinct primary tuples=30030; T05 incompatible pair refused=True; T08b single-tray step refused=True; O8 foreign splice refused=True; T03f off-by-one caught=6390/6390; oracle (transduction, boundary read)=agree
+run_controls on C3 (this instance): distinct primary tuples=30030; T05 incompatible pair refused=True; T08b single-tray step refused=True; O8 foreign splice refused=True; T03f off-by-one caught=8486/8486; oracle (transduction, boundary read)=agree
+scheduling: process A ['chain'] (est 110s) ; process B ['epoch', 'clock', 'fibre', 'hot', 'greps'] (est 74s)
+---- task fibre (ms=13) ----
+N7.0 (ii) A=260 d=130 a=2 period L=M*a=4000: injective on [0,L)=True, periodic=False, targets determined by the two readings=19 of 426, disagreements with 'h_b divides a'=64
+N7.0 (ii) A=819 d=273 a=3 period L=M*a=4000: injective on [0,L)=True, periodic=False, targets determined by the two readings=19 of 426, disagreements with 'h_b divides a'=63
+N7.0 (ii) A=242 d=22 a=11 period L=M*a=4000: injective on [0,L)=True, periodic=False, targets determined by the two readings=19 of 426, disagreements with 'h_b divides a'=55
+N7.0 (ii) total target/sister pairs=1278 disagreements=182
+---- N7.1.3 / N7.1.5 mutant report (merged windows) ----
+---- task epoch (ms=18) ----
+N7.2.2 constants: A_0=30031 A_1=901830931 P_1=901830930 = M*A_0 ; A_1 = A_0*M + 1 = True ; (A_1-1)/2 = 450915465 = 15015*A_0 = True ; gcd(A_0, A_1) = 1
+N7.2.2 V1 as printed, K_0 in [0, A_1): points=2652 ; numerator divisible by A_0, quotient == K_0 // A_0 == X // P_1 == (X mod P_1 - X mod A_1) mod A_1 : failures=0
+N7.2.2 mutants (must disagree): divisor A_1 instead of A_0 disagrees on 649, sign swapped on 649, E = 0 on 649 of 2652 points
+N7.2.2 outside point K_0=901830931: m = K_0 // A_1 = 1 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=901830932: m = K_0 // A_1 = 1 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=1803661862: m = K_0 // A_1 = 2 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=1803661867: m = K_0 // A_1 = 2 ; predicted integral=False observed integral=False ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=27082884688861: m = K_0 // A_1 = 30031 ; predicted integral=True observed integral=True ; quotient==K_0//A_0: False
+N7.2.2 outside point K_0=27082884688864: m = K_0 // A_1 = 30031 ; predicted integral=True observed integral=True ; quotient==K_0//A_0: False
+N7.2.3 V1 as printed on negative K_0 (dense [-100000,0), 100000 LCG points in (-A_1,0) seed 700009, and -(A_1-1)/2): points=1001 ; integral quotients=0 (predicted 0) ; examples K_0=[-500, -250, -450915465] numerators mod A_0 = [1, 1, 1]
+N7.2.3 recorded (not gated): V3 (both residues signed) on the same points: integral=746, equals nearest-integer quotient floor((K_0+15015)/A_0)=746
+N7.2.4 V2 (outer class signed, inner Euclidean): points=2813 inside |K_0|<=450915465: 2378, failures inside=0 ; outside: 435, points that are still correct outside=0 ; predicted-vs-observed (integral iff A_0 | m', correct iff inside) differences=0
+N7.2.4 sharp edge K_0=450915465: V2 numerator mod A_0 = 0, integral=True, quotient=15015, K_0 // A_0 = 15015
+N7.2.4 sharp edge K_0=450915466: V2 numerator mod A_0 = 30030, integral=False, quotient=non-integral, K_0 // A_0 = 15015
+N7.2.4 sharp edge K_0=-450915465: V2 numerator mod A_0 = 0, integral=True, quotient=-15015, K_0 // A_0 = -15015
+N7.2.4 sharp edge K_0=-450915466: V2 numerator mod A_0 = 1, integral=False, quotient=non-integral, K_0 // A_0 = -15016
+N7.2.4 mutants (must disagree): outer class Euclidean (V1) fails on 1590 of 2813 points ; outer class modulo A_0 instead of A_1 disagrees on 810 of 2813 points
+N7.2.4 contract cross-check (CRAM, seed 700008): 200 lifted states with |K_0| in [15015, 450915465] (pair (P_1, A_1)): State.K_signed() == X // P_1 == V2(K_0) failures=0 ; 200 lifted states with |K_0| in (450915465, 13e12] (x below the second lift): contract State.K_signed() != X // P_1 failures=0, V2 still correct (must be 0) = 0 ; 200 rung-0 states: rung-1 winding is 0 for x>=0 and -1 for x<0 and equals V2 and X // P_1, failures=0
+---- task hot (ms=135) ----
+N7.2.5 (a) hot lift over all 5256 states x in [0,5256): (r_72, a_73) from (r_36, x mod 584) vs (x mod 72, x mod 73) failures=0 ; boundary read x = r_72 + 72*((r_72 - a_73) mod 73) failures=0
+N7.2.5 (b) full signed period lcm(1332, 584) = 194472, window [-97236,97236): rule failures=0 ; mutants wrong: match mod 4 97236, always r_36 97236, observation mod 292 only 97236, observation mod 73 only 97236 (predicted exactly 97236 each)
+N7.2.5 (b') mutants over x in [0,5256): wrong counts [2628, 2628, 2628, 2628] (predicted exactly 2628 each)
+N7.2.5 (c) mid-flight lift: start states {0,1000,1300,1331}, steps=17393, lift at x=1331 with an authentic mod-584 observation, boundary read compared with the oracle x at every step: failures=0
+N7.2.5 (d) gtrans shell 36 + sister 37 -> target 74 over 1332 states and shell 72 + sister 73 -> target 584 over 5256 states (full periods 1332 and 5256 plus margins): failures=0 ; shell 144 with ONE of the sisters 143 or 77 -> target 1001 refused (h=1001 does not divide 143 or 77): 1000 of 1000 states
+N7.2.5 mutants: observation from another source refused by the SameSource tag 1000 of 1000 attempts ; with the tag ignored (observation of x+1) wrong or unmatched lifts 5256 of 5256 (of which no candidate matches: 5256) ; sign-flipped frame (72, 71) for target 584: refused by the gate 5256 of 5256, gate bypassed wrong on 144 of 5256
+N7.2.5 (e) gtrans with shell M and sister 584 equals State.transduce for targets 8, 24, 292, 2920, 37960 at x=123456789: True
+---- task clock (ms=1882) ----
+N7.2.7 U1: x0=30027 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U2: x0=-30033 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U3: x0=222555 steps=400 dir=+1 wraps crossed=0 ; rung-0 winding K0 ticks observed=0 predicted=0, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=0 (expected 0)
+N7.2.7 U4 first contract lift: x0=450870417 steps=60070 dir=+1 wraps crossed=3 ; rung-0 winding K0 ticks observed=3 predicted=3, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[450900449] (expected [450900449]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=6 (expected 6)
+N7.2.7 U5 first rung-1 wrap at M(M+1): x0=901800897 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U6 negative rung-1 wrap: x0=-901860963 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[] (expected []) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 U7 second lift (top edge of rung 1): x0=406649513152332250 steps=400 dir=+1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[406649513152332449] (expected [406649513152332449]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 D1 negative first lift, stepping down: x0=-450840387 steps=60070 dir=-1 wraps crossed=3 ; rung-0 winding K0 ticks observed=3 predicted=3, exceptions=0 ; active-pair ticks observed=1 predicted=1 exceptions=0 ; lift steps from x=[-450870420] (expected [-450870420]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=6 (expected 6)
+N7.2.7 D2 negative second lift, stepping down: x0=-406649512250501320 steps=400 dir=-1 wraps crossed=1 ; rung-0 winding K0 ticks observed=1 predicted=1, exceptions=0 ; active-pair ticks observed=0 predicted=0 exceptions=0 ; lift steps from x=[-406649512250501520] (expected [-406649512250501520]) equal=True ; boundary_X mismatches=0 ; held-reading or post-lift mismatches=0 ; mutant tick at r=M-2 mismatches=2 (expected 2)
+N7.2.7 structural control: fields held by State across every window = ['adj', 'cfg', 'event', 'g', 'lanes', 'low', 'sis', 'source', 'star'] ; stored K / epoch / counter / carry / tick / roll fields = []
+N7.2.7 mutant: a State subclass that stores a K cache is flagged by the same check: ['K_cache']
+N7.2.7 mutant: single-tray step (one sister not moved by the Update Law) refused at admit with gate (T05): 20 of 20 (states in rung 0, lifted, and past rung 3)
+N7.2.7 source ledger count T29 = 58,830 ticks: ledger is not in the repository; printed beside the observed tick counts above, not reproduced
+---- task greps (ms=5185) ----
+N7.3.1 git grep -F -o at commit 4f1ea6198712233ea602472cf4925887bbb9adc7 (read only, one pass per tree): file counts in the replay clone / the repository object store / the two upload texts (occurrences)
+G name=RETAIN_K replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=invert_transduction replay_files=0 repo_files=0 uploads_occurrences=1 BLOCKED(not in this repo)
+G name=PROJECTIVE_BLIND replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=FHEWorker replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=E-X1 replay_files=0 repo_files=0 uploads_occurrences=5 BLOCKED(not in this repo)
+G name=E-X2 replay_files=0 repo_files=0 uploads_occurrences=2 BLOCKED(not in this repo)
+G name=E-X3 replay_files=0 repo_files=0 uploads_occurrences=2 BLOCKED(not in this repo)
+G name=E-X4 replay_files=0 repo_files=0 uploads_occurrences=3 BLOCKED(not in this repo)
+G name=E-X5 replay_files=0 repo_files=0 uploads_occurrences=2 BLOCKED(not in this repo)
+G name=E-X6 replay_files=0 repo_files=0 uploads_occurrences=3 BLOCKED(not in this repo)
+G name=E-X7 replay_files=0 repo_files=0 uploads_occurrences=5 BLOCKED(not in this repo)
+G name=exact_divide_state replay_files=0 repo_files=0 uploads_occurrences=1 BLOCKED(not in this repo)
+G name=E-DIV- replay_files=0 repo_files=0 uploads_occurrences=5 BLOCKED(not in this repo)
+G name=T-ODC replay_files=0 repo_files=0 uploads_occurrences=3 BLOCKED(not in this repo)
+G name=T-X- replay_files=0 repo_files=0 uploads_occurrences=15 BLOCKED(not in this repo)
+G name=nnp_arrow_scale replay_files=0 repo_files=0 uploads_occurrences=4 BLOCKED(not in this repo)
+G name=project_with_lift replay_files=2 repo_files=2 uploads_occurrences=6 files=['docs/WINDING_ENGINE.md', 'foundations/profinite_bridge/2026-11-20/whitepaper/Arbitrary_Moduli_in_CRAM.md']
+G name=check_continuum_lift_fpd replay_files=2 repo_files=2 uploads_occurrences=0 files=['docs/reviews/2026-12-27-continuum-cram-starlift-fpd.md', 'tools/check_continuum_lift_fpd.py']
+N7.3.1 absent from the repository (BLOCKED(not in this repo)): ['RETAIN_K', 'invert_transduction', 'PROJECTIVE_BLIND', 'FHEWorker', 'E-X1', 'E-X2', 'E-X3', 'E-X4', 'E-X5', 'E-X6', 'E-X7', 'exact_divide_state', 'E-DIV-', 'T-ODC', 'T-X-', 'nnp_arrow_scale']
+N7.3.1 the ledger test ids T01..T49 (T06, T06i, T07s, T03a-e, T29, T-X-*, T-ODC, T31) are statements of the source; searched as names above where they are code names
+---- task chain (ms=812) ----
+N7.3.3 chain of 100 distinct targets (blocks h=292: 30, h=146: 31, h=73: 39): [1752, 2920, 4088, 6424, 7592, 8760, 12264, 19272, 20440, 22776, 32120, 37960, 44968, 53144, 61320, 83512, 96360, 113880, 134904, 159432, 224840, 250536, 265720, 417560, 584584, 674520, 797160, 1252680, 1753752, 2922920, 292, 876, 1460, 2044, 3212, 3796, 4380, 6132, 9636, 10220, 11388, 16060, 18980, 22484, 26572, 30660, 41756, 48180, 56940, 67452, 79716, 112420, 125268, 132860, 208780, 292292, 337260, 398580, 626340, 876876, 1461460, 73, 146, 219, 438, 511, 730, 803, 949, 1022, 1095, 1533, 1606, 1898, 2190, 2409, 2555, 2847, 3066, 4015, 4745, 4818, 5110, 5621, 5694, 6643, 7665, 8030, 9490, 10439, 11242, 12045, 13286, 14235, 15330, 16863, 19929, 20878, 24090, 28105]
+N7.3.3 chain over 300 signed states (dense [-5000,5000) 200, lift windows 60, LCG samples seed 700009 40): hop values != oracle 0 ; != direct read from the original sisters 0
+N7.3.3 on 75 states (every 4th): random-parent reads (seed 700011) differ from the chain 0 ; permuted inside h-blocks (seed 700010) differ from the oracle 0 ; the State with all 100 derived views + schedule admitted by State.admit(): 75 of 75
+N7.3.3 admit() with the first j derived views on 60 lift-window states: {1: '60/60', 10: '60/60', 50: '60/60', 100: '60/60'}
+N7.3.3 mutant (as preregistered): derived view corrupted by +1 at hop j: refused by admit() {1: '60/60', 50: '60/60', 99: '60/60'} ; states where some downstream hop is wrong (propagation) {1: 0, 50: 0, 99: 0} of 60
+N7.3.3 additional mutants: +d at hop 1: refused 60/60, downstream wrong 60/60 (delta 6, b=1752) ; +d at hop 50: refused 60/60, downstream wrong 60/60 (delta 462, b=67452) ; +d at hop 99: refused 60/60, downstream wrong 60/60 (delta 330, b=24090) ; +1 at the coprime hop b=73 (d=1): refused 60/60, downstream wrong 60/60 (delta 1, b=73)
+N7.3.3 reading: a +1 shift of a derived view with d > 1 is invisible to K (K_overlap divides (s - g) by d) and is caught by the T05 lock; a lock-preserving +d shift changes K, propagates, and is caught by admit
+N7.3.3 mutant: target 1752 (h=292) read from the derived view of 73 (h=73): refused by the divisibility gate 60 of 60 ; gate bypassed, wrong on 50 of 60
+---- gate verdicts by node (a node is PASS only if every contribution is True; N7.2.3 is expected to be FAIL: the printed identity, see prereg) ----
+NODE N7.0 FAIL contributions=3 failing=['fibre A=260', 'fibre A=819', 'fibre A=242']
+NODE N7.2.2 PASS contributions=1 failing=[]
+NODE N7.2.3 FAIL contributions=1 failing=['V1 as printed holds on signed K_0 (prediction: it does not)']
+NODE N7.2.4 PASS contributions=1 failing=[]
+NODE N7.2.5 PASS contributions=1 failing=[]
+NODE N7.2.7 PASS contributions=11 failing=[]
+NODE N7.3.1 PASS contributions=1 failing=[]
+NODE N7.3.3 FAIL contributions=1 failing=['100-hop chain']
+total wall ms=7245
+N7 SCRIPT COMPLETED

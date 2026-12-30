@@ -152,6 +152,13 @@ def _checkpoint(with_register=False, dry=False, note=""):
     changed += sync_tree(S + "/collect", tgt + "/collect", only=lambda r: "/" not in r and r.endswith(".jsonl"))
     # tooling and specs (the workbench); the plugin-skill copies in refs/ are not pushed
     changed += sync_tree(S + "/work", tgt + "/workbench", skipfile=lambda r: r.startswith("refs/SKILL_") or r.startswith("pkg_root/") or r == "virtual.tar.zst")
+    # REPORT.md is regenerated from the files of the run before the root documents are copied; a failure only logs
+    # and the previous REPORT.md stays (so the pushed package is always a coherent snapshot)
+    try:
+        rc_r, out_r = run([sys.executable, "-I", S + "/work/make_report.py"], cwd=S, timeout=300)
+        log("report generator rc %d: %s" % (rc_r, out_r.strip().splitlines()[-1][:200] if out_r.strip() else ""))
+    except Exception as e:
+        log("report generator failed (%r); previous REPORT.md kept" % (e,))
     # root documents of the package (README, RESUME) and the one archive allowed through the binary filter
     changed += sync_tree(S + "/work/pkg_root", tgt, skipdirs=SKIPDIRS)
     vt = S + "/work/virtual.tar.zst"

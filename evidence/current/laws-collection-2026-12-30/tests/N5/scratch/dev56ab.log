@@ -34,3 +34,34 @@ TIME 5_6b 16.42 s
   ok    numpy sweep worker equals the plain-Python oracle on 4 ranges of 3,000 x (counts of kappa errors, D != 0 and the three mutants, 4 views): equal
     sweep progress: 150 of 902 chunks, 150,000,000 x done, 14 s
     sweep progress: 300 of 902 chunks, 300,000,000 x done, 27 s
+    sweep progress: 450 of 902 chunks, 450,000,000 x done, 41 s
+    sweep progress: 600 of 902 chunks, 600,000,000 x done, 55 s
+    sweep progress: 750 of 902 chunks, 750,000,000 x done, 72 s
+    sweep progress: 900 of 902 chunks, 900,000,000 x done, 88 s
+    sweep progress: 902 of 902 chunks, 901,830,930 x done, 88 s
+  ok    exhaustive sweep covered 901,830,930 of 901,830,930 x of [0, M*A_ADJ) = [0, 901,830,930) (share covered 100%)
+  ok    (g - s) mod M = floor(x / 30,031) for every x: 0 exceptions in 901,830,930 x
+  ok    view 30029: D_30029 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 30029 MUTANT sign-flipped kappa: D != 0 for 901,770,868 of 901,830,930 x (closed form 901,770,868, from q = floor(x/A) and D' = A(2q - M) mod 30029)
+  ok    view 30029 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 23: D_23 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 23 MUTANT sign-flipped kappa: D != 0 for 862,610,444 of 901,830,930 x (closed form 862,610,444, from q = floor(x/A) and D' = A(2q - M) mod 23)
+  ok    view 23 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 37: D_37 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 37 MUTANT sign-flipped kappa: D != 0 for 877,445,758 of 901,830,930 x (closed form 877,445,758, from q = floor(x/A) and D' = A(2q - M) mod 37)
+  ok    view 37 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 584: D_584 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 584 MUTANT sign-flipped kappa: D != 0 for 898,707,706 of 901,830,930 x (closed form 898,707,706, from q = floor(x/A) and D' = A(2q - M) mod 584)
+  ok    view 584 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  contract config C, window W0: 30,030 states, 300,300 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 0 of the 0 states with kappa != 0
+  contract config C, window W1: 30,030 states, 300,300 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 30,029 of the 30,029 states with kappa != 0
+  contract config C, window W2: 30,030 states, 323,567 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 26,648 of the 26,648 states with kappa != 0
+  contract config C, window W3: 35 states, 384 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 34 of the 34 states with kappa != 0
+  ok    contract (config C, 90,125 states of W0, W1, W2, W3, 1 s): all admitted; independent D recomputed from the readings = 0 for every view; kappa = floor(x/A) and boundary_X = x everywhere (0 exceptions)
+  ok    contract windows MUTANT sign-flipped kappa: D != 0 in 56,711 of the 56,711 states with kappa != 0 (every one)
+  outside-window sample: W2 (30,030) + W3 (35) + 3,000 seeded points in [-10^24, 10^24] (LCG seed 5600) = 33,065 states, 26,301 with E != 0, 396,780 (state, modulus) checks over the 12 moduli [260, 365, 584, 819, 242, 1332, 23, 37, 17, 19, 30029, 1771561]
+  ok    D without E = (M*A*E) mod a (E = floor(x / (M*A))): closed form equals the direct value in 396,780 of 396,780 checks (0 differences)
+  ok    D with E (kappa + M*E) = 0 in 396,780 of 396,780 checks (0 nonzero)
+  ok    NEGATIVE CONTROL without E: D != 0 in 302,527 of 396,780 checks, 26,301 of 33,065 states have a nonzero D; with the wrong sign of E: D != 0 in 285,981 checks
+  RESULT N5.6a PASS | exhaustive over all 901,830,930 x of [0, M*A_ADJ): (g - s) mod M = floor(x/A) with 0 exceptions, D = 0 for views 30,029, 23, 37, 584 (0 nonzero); sign-flipped kappa gives D != 0 for 901,770,868 / 862,610,444 / 877,445,758 / 898,707,706 of 901,830,930 x on those views, adjacent reading +-1 for 100%; contract config C on 90,125 states: 0 nonzero D; outside the window D without E = M*A*E mod a in 396,780 of 396,780 checks and D with E = 0
+TIME 5_6a 90.44 s
