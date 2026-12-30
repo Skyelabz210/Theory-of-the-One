@@ -13,7 +13,7 @@ Never copied: the extracted text of the owner's uploads, the extracted census ar
 binary or very large files (listed in SKIPPED_FILES.tsv). JSONL files are copied only when every line parses (a worker may be mid-write).
 Exact integers only; no personal data is read or written by this script.
 """
-import filecmp, glob, hashlib, json, os, shutil, signal, subprocess, sys, time, datetime
+import fcntl, filecmp, glob, hashlib, json, os, shutil, signal, subprocess, sys, time, datetime
 
 S = "/tmp/claude-0/s/331309591101/scratchpad"
 REPO = "/home/user/Theory-of-the-One"
@@ -132,6 +132,14 @@ def tests_state():
 
 
 def checkpoint(with_register=False, dry=False, note=""):
+    if dry:
+        return _checkpoint(with_register, dry, note)
+    with open(S + "/ckpt.lock", "w") as lk:          # one checkpoint at a time (loop and manual runs serialize)
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        return _checkpoint(with_register, dry, note)
+
+
+def _checkpoint(with_register=False, dry=False, note=""):
     skipped.clear()
     if not dry and not setup():
         log("worktree not available; nothing done")
