@@ -22,20 +22,30 @@ root; `workbench/restore.py` rewrites it, so any directory works.
 2. `python3 -I evidence/current/laws-collection-2026-12-30/workbench/restore.py --scratch /some/new/scratch` copies `workbench/` to `<scratch>/work`,
    `collect/`, `tests/`, `connections/` (and `register/` if present), unpacks `workbench/virtual.tar.zst` to `<scratch>/virtual` (extracts of the repo's own
    archives, pdf and docx files), and rewrites the old scratch path (`/tmp/claude-0/s/331309591101/scratchpad`) inside every text file.
+   If the repository is checked out somewhere other than `/home/user/Theory-of-the-One`, add `--repo <that path>` and the repository path is rewritten too.
+   It stops with exit status 1 and an error message if `zstd` is missing or the archive cannot be unpacked (install `zstd` and run it again).
 3. Inputs that are NOT pushed (the repository is public): put the owner's uploaded documents back as extracted text in `<scratch>/uploads_txt/` under the
    names and with the sha256 listed in `workbench/inputs_manifest.tsv` (the shard files `U01` to `U06` point at them); extract the census archive to
    `<scratch>/emission_census_zip/` (its file hashes are in `workbench/inputs_emission_census_MANIFEST.sha256`; shard `U07`); install the Lean 4.27.0-rc1 linux
    toolchain from the lean4 GitHub release and a Python venv with mpmath 1.3.0, numpy and python-flint 0.8.0 (tests with `# venv` on the first line of `run.py`);
    make a scratch clone of the repository at the base commit under `<scratch>/replay/repo` (the replay tests run scripts only there, never in the real repo).
    A test or shard whose input is missing reports BLOCKED(...) or fails its anchor check; it does not guess.
+4. The CRAM tests load the repository's `AGENTS.md` unchanged. `tests/cram_preflight.py` takes it from `$CRAM_AGENTS_MD` when that is set (a wrong path stops the run),
+   else from `<scratch>/replay/repo/AGENTS.md`, else from `/home/user/Theory-of-the-One/AGENTS.md`, and prints its path and sha256 before the four controls run.
+   `tests/run_replay2.py` makes its `replay/contract_module.py` copy from the checkout when the copy is absent.
 
 ## 3. Resume commands (from the scratch root)
 
 - Where did it stop?  `python3 -I work/progress.py` (collection counters) and `cut -f2 tests/PREREG_LOG.tsv` (tests registered); `ls tests/*/result.json`.
 - A shard that was interrupted keeps its partial records. `python3 -I work/shard_status.py <shard>` shows DONE / PARTIAL / TODO per file;
   `work/add.py <shard> records|ledger|lean_notes` appends validated lines; `work/check_shard.py <shard>` must report `errors=0`.
+  It also warns when a ledger line's `records` count differs from the number of records that cite the file; once no collector is writing, run
+  `work/check_shard.py <shard> --fix-counts` (rewrites only the `records` field) before consolidating.
 - A test that was interrupted keeps its folder. An unregistered `prereg.md` may be rewritten; a registered one never is (make `<TID>b`).
-  Rules: `work/TESTSPEC.md`. Briefs: `work/briefs/`. Checker: `python3 -I work/check_result.py <TID>`.
+  `tests/prereg.py register <TID>` refuses a changed `prereg.md` under an id that is already registered.
+  Rules: `work/TESTSPEC.md`. Briefs: `work/briefs/`. Checker: `python3 -I work/check_result.py <TID>` (it rejects float literals in `run.py` unless the script
+  declares itself a baseline with the comment line `# BASELINE ONLY` or those words in its docstring).
+- The replay runner uses 2 worker processes by default (`tests/run_replay.py --workers N` to change it).
 - A usage limit stops every worker at once and loses only what was in flight. Relaunch with the scripts above; finished work is not repeated.
 - Checkpoint now: `python3 -I work/ckpt.py --once` (commits and pushes this folder to the branch); `--loop 900` repeats every 15 minutes.
 
@@ -46,3 +56,20 @@ root; `workbench/restore.py` rewrites it, so any directory works.
 - The uploaded `one_series_log.txt` differs from the repository copy only in its section 8 (a chart-value table that the repository copy holds back). It is
   not copied here.
 - Lean files that import Mathlib (the `adapters/` tree and some research-cycle files) cannot be built here: the Mathlib cache host is not reachable.
+
+## 5. Changes made after the automated review of the first checkpoint (PR #34, review of commit 2e49cf8)
+
+Seven review comments were each read against the code, confirmed, fixed, and tested in a scratch copy with a case that must fail:
+
+| file | finding | change | test of the change |
+|---|---|---|---|
+| `tests/cram_preflight.py` | the contract path was fixed to one absolute path | resolved as in section 2 step 4; prints path and sha256 | wrong `$CRAM_AGENTS_MD` exits; no candidate exits; all four controls pass from the resolved file |
+| `workbench/restore.py` | a failed unpack was ignored | exit status 1 and an error message; `--repo` option | corrupt archive exit 1; zstd absent exit 1; no old path left in 253 rewritten files |
+| `tests/prereg.py` | a changed preregistration could be re-registered under the same id | refused, with the instruction to use `<TID>b` | second register after an edit exits 1; `run` after an edit exits 1; log keeps one row |
+| `workbench/check_result.py` | float literals passed the scan | AST scan of `run.py`; `# BASELINE ONLY` marker needed to allow them | `0.1` and `1e9` rejected; a stray word in a comment does not exempt; marker exempts |
+| `tests/run_replay.py` | 3 workers, documented budget is 2 | default 2, `--workers N` | see the deviation below |
+| `workbench/check_shard.py` | a stale ledger `records` count passed | warning per mismatch; `--fix-counts` | live `foundations-01`: 28 mismatches reported, e.g. `dependent_sister_probe.py` declares 0, 10 cite it; repair in a copy changed only `records` |
+| `tests/run_replay2.py` | needed a `replay/contract_module.py` that restore does not create | copies it from the checkout when absent | file read and compile-checked |
+
+Recorded deviation: the first R01-R26 replay ran with 3 worker processes (documented budget: 2). The longest script was R26 at 118,046 ms against a limit of
+1,800,000 ms and nothing timed out, so only the recorded milliseconds could differ, not a pass or fail. The recorded results are unchanged.

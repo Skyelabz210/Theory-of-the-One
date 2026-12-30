@@ -175,3 +175,6 @@ N2.4 (CRAM run): the same sisters through the contract module (State.ingest, adm
   N2.4f under (260,365,584,819,11): readable(121) = False, readable(242) = False, sister_for(242) = 121; transduce(242) -> gate 3 readability: no single sister resolves target 242 (h = 11); declare a sister at 121
   N2.4f worked call of docs/WINDING_ENGINE.md line 38: X = 30,031, shell 1, sister 121 reads 23, K_overlap (1, 11), transduce(242) = 23 (stated: shell 1, 23, class 1, result 23)
   GATE N2.4f PASS: signed window [-330,330, 330,330) under C_121only, C_242only, C_main: transduce and K_overlap exact; omitted-K wrong 300,300/330,330 per half; readability refusal; worked call reproduced
+  N2.4g sample: seed 20261230, 2,000 LCG integers (0..192 bits, either sign) + 8 boundary values = 2008 integers, 1708 of them past the first rung (lifted); failures under C_121only 0, C_242only 0, C_main 0
+  GATE N2.4g PASS: 2,008 large and lifted integers: admitted, transduce/K_overlap exact, boundary_X = X under all three configs
+  N2.4h prime-power sister schedule C_pp = (4,9,25,49,121,169): fault sweeps
