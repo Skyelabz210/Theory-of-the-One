@@ -1441,9 +1441,13 @@ def t_greps():
     for nm in names:
         a, b = ra[nm], rb[nm]
         u = 0
+        miss = [f for f in ups if not os.path.exists(f)]
         for f in ups:
+            if f in miss:
+                continue
             u += open(f, encoding="utf-8", errors="replace").read().count(nm)
-        L.append("G name=%s replay_files=%d repo_files=%d uploads_occurrences=%d %s" % (nm, len(a), len(b), u, ("files=%s" % a[:6]) if a else "BLOCKED(not in this repo)"))
+        us = ("%d" % u) if not miss else ("%d (BLOCKED(input missing: %s))" % (u, ", ".join(os.path.basename(f) for f in miss)))
+        L.append("G name=%s replay_files=%d repo_files=%d uploads_occurrences=%s %s" % (nm, len(a), len(b), us, ("files=%s" % a[:6]) if a else "BLOCKED(not in this repo)"))
         if not a and not b:
             absent.append(nm)
     L.append("N7.3.1 absent from the repository (BLOCKED(not in this repo)): %s" % absent)

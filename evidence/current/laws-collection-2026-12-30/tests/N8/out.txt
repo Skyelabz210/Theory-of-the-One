@@ -1,0 +1,500 @@
+N8 run: Phase 8 (signed / boundary / wrap-around positions, order-34 boundary triple, rung-wrap edges, B8 single- and double-fault counts).
+Kind: CRAM run. Contract: repository AGENTS.md through cram_preflight (loaded unchanged). Offline parts are labelled as such.
+Inputs: the upload texts 2b252e83 (5th_operator_dec_30), 8471fae9 (Off_by_one), fcbbc6f5 (Briefing_document) and d55a71ce (5th_2) are
+  2b252e83-5th_operator_dec_30.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+  8471fae9-Off_by_one.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+  fcbbc6f5-Briefing_document.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+  d55a71ce-5th_2.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+numpy: not used (not installed; installing needs the owner's yes). Vector sweeps are exact Python integer lists / map / array.
+
+##### PART 0: CRAM setup, six configurations preflighted (setup print + controls T05, T08b, O8, T03f) before any data #####
+=== CRAM setup: C_B8 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2806790368472772
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['star reads K_star on adj and low', 'K_signed', 'boundary_X', 'Model R admission (T03f on lanes 17, 19)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_60061 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 521915282727068604
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(60061)', 'transduce(34)', 'transduce(10)', 'transduce(7066)', 'transduce(4)', 'boundary_X']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_ext17 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(17)', 'transduce(34)', 'transduce(10)', 'boundary_X']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_sis34 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 34     d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 17
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(34)', 'transduce(34)', 'transduce(10)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_none ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(34) must be refused (gate 3 readability)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_blocks ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 38     d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 19
+  sister 51     d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 17
+  sister 65     d = gcd(M, a) = 65    guards lanes [5, 13]            reduced modulus a/d = 1
+  sister 77     d = gcd(M, a) = 77    guards lanes [7, 11]            reduced modulus a/d = 1
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 291281690377
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['coverage and readability only']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+PART 0 done: six configurations preflighted, all controls passed (1 s)
+
+##### address tables: the 30,030 addresses of S6 by enumeration (x -> its tuple), shift tables PERM[p][d] #####
+  ADDR6: 30,030 distinct addresses; shift tables: 35 (lane p, shift d) tables of 30,030 entries (1 s)
+
+##### N8.1a-c: offline exact-integer batch tool inside the CRAM run (generic star pairs M in {6, 36, 210}) #####
+
+=== N8.1a (offline batch inside the CRAM run) star-pair identity on the signed windows [-2MA, 2MA) (T01x) ===
+  M=6 A=7 (e=+1): window 168 integers, K_read != floor(X/M) mod A: 0 ; inverse-formula mismatches: 0 ; pow(M,-1,A) = 6, (-e) mod A = 6
+  M=6 A=5 (e=-1): window 120 integers, K_read != floor(X/M) mod A: 0 ; inverse-formula mismatches: 0 ; pow(M,-1,A) = 1, (-e) mod A = 1
+  M=36 A=37 (e=+1): window 5,328 integers, K_read != floor(X/M) mod A: 0 ; inverse-formula mismatches: 0 ; pow(M,-1,A) = 36, (-e) mod A = 36
+  M=36 A=35 (e=-1): window 5,040 integers, K_read != floor(X/M) mod A: 0 ; inverse-formula mismatches: 0 ; pow(M,-1,A) = 1, (-e) mod A = 1
+  M=210 A=211 (e=+1): window 177,240 integers, K_read != floor(X/M) mod A: 0 ; inverse-formula mismatches: 0 ; pow(M,-1,A) = 210, (-e) mod A = 210
+  M=210 A=209 (e=-1): window 175,560 integers, K_read != floor(X/M) mod A: 0 ; inverse-formula mismatches: 0 ; pow(M,-1,A) = 1, (-e) mod A = 1
+  ok    a1 window sizes ['168', '120', '5,328', '5,040', '177,240', '175,560'], total 363,456 (source T01x states 363,456)
+  ok    a2 K_read = e*(g - s) mod A equals floor(X/M) mod A on every X of all six windows (0 mismatches)
+  ok    a3 K = (s - g) * pow(M, -1, A) mod A agrees with K_read on every X, and pow(M, -1, A) = (-e) mod A for the six pairs
+  RESULT N8.1a PASS | 6 windows, 363,456 checks (stated T01x 363,456); K_read = floor(X/M) mod A with 0 mismatches; extended-Euclid inverse = -e by inspection on all six pairs
+  (node N8.1a: 0 s ; run time so far 2 s)
+
+=== N8.1b (offline batch) signed boundary read X_hat = g + M*K_s, corrected scope (central period) ===
+  M=6 A=7: recovered 42 (M*A = 42); others by j (X_hat - X = -j*M*A): {-2: 24, -1: 42, 1: 42, 2: 18} ; closed form {-2: 24, -1: 42, 1: 42, 2: 18} ; not congruent mod MA: 0 ; unsigned read recovers 42 (= [0, MA): True)
+  M=6 A=5: recovered 30 (M*A = 30); others by j (X_hat - X = -j*M*A): {-2: 18, -1: 30, 1: 30, 2: 12} ; closed form {-2: 18, -1: 30, 1: 30, 2: 12} ; not congruent mod MA: 0 ; unsigned read recovers 30 (= [0, MA): True)
+  M=36 A=37: recovered 1,332 (M*A = 1,332); others by j (X_hat - X = -j*M*A): {-2: 684, -1: 1332, 1: 1332, 2: 648} ; closed form {-2: 684, -1: 1332, 1: 1332, 2: 648} ; not congruent mod MA: 0 ; unsigned read recovers 1,332 (= [0, MA): True)
+  M=36 A=35: recovered 1,260 (M*A = 1,260); others by j (X_hat - X = -j*M*A): {-2: 648, -1: 1260, 1: 1260, 2: 612} ; closed form {-2: 648, -1: 1260, 1: 1260, 2: 612} ; not congruent mod MA: 0 ; unsigned read recovers 1,260 (= [0, MA): True)
+  M=210 A=211: recovered 44,310 (M*A = 44,310); others by j (X_hat - X = -j*M*A): {-2: 22260, -1: 44310, 1: 44310, 2: 22050} ; closed form {-2: 22260, -1: 44310, 1: 44310, 2: 22050} ; not congruent mod MA: 0 ; unsigned read recovers 44,310 (= [0, MA): True)
+  M=210 A=209: recovered 43,890 (M*A = 43,890); others by j (X_hat - X = -j*M*A): {-2: 22050, -1: 43890, 1: 43890, 2: 21840} ; closed form {-2: 22050, -1: 43890, 1: 43890, 2: 21840} ; not congruent mod MA: 0 ; unsigned read recovers 43,890 (= [0, MA): True)
+  ok    b1 X_hat = X on exactly M*A integers per window: [42, 30, 1332, 1260, 44310, 43890], total 90,864
+  ok    b2 every other X has X_hat != X, X_hat = X (mod M*A), counts by j = M(A+1)/2, MA, MA, M(A-1)/2 for j = -2, -1, 1, 2
+  note  b3 literal whole-window fraction recovered = 90,864/363,456 = 1/4 (the literal 'whole window' reading is not observed; next test: the lift, N8.1d / N8.3)
+  ok    b3 the fraction is 1/4 exactly (printed as a Fraction)
+  ok    b4 MUTANT unsigned read recovers exactly [0, M*A) in each window and fails on the other 3MA (272,592 fails in all)
+  RESULT N8.1b PASS | signed read recovers X on exactly M*A of the 4MA integers of each window: 90,864 of 363,456 (= 1/4); others alias by -j*M*A, j counts equal the closed form; unsigned mutant recovers exactly [0, MA)
+  (node N8.1b: 0 s ; run time so far 2 s)
+
+=== N8.1c (offline batch) sign-swapped (wrong orientation) mutants ===
+  M=6 A=7: mutant K' = (-e)(g - s) mod A agrees on 24 (4M = 24), disagrees on 144 (4M(A-1) = 144)
+  M=6 A=5: mutant K' = (-e)(g - s) mod A agrees on 24 (4M = 24), disagrees on 96 (4M(A-1) = 96)
+  M=36 A=37: mutant K' = (-e)(g - s) mod A agrees on 144 (4M = 144), disagrees on 5,184 (4M(A-1) = 5,184)
+  M=36 A=35: mutant K' = (-e)(g - s) mod A agrees on 144 (4M = 144), disagrees on 4,896 (4M(A-1) = 4,896)
+  M=210 A=211: mutant K' = (-e)(g - s) mod A agrees on 840 (4M = 840), disagrees on 176,400 (4M(A-1) = 176,400)
+  M=210 A=209: mutant K' = (-e)(g - s) mod A agrees on 840 (4M = 840), disagrees on 174,720 (4M(A-1) = 174,720)
+  ok    c1 the correct formula has 0 disagreements (N8.1a)
+  ok    c2 mutant agrees on 4M per window: total 2,016 agree, 361,440 disagree of 363,456
+  ok    c3 the mutant disagrees on at least one X in every window (the control can fail)
+  ok    c4 the other orientation's formula on this pair is the same mutant (0 differences), counted once
+  RESULT N8.1c PASS | mutant agrees on 2,016 and disagrees on 361,440 of 363,456 (4M and 4M(A-1) per window); correct formula 0 disagreements
+  (node N8.1c: 0 s ; run time so far 2 s)
+
+=== N8.1d (CRAM run through the contract) M = 30,030, signed |X| <= 10^12, both orientations (T01) ===
+  sample: 200,000 LCG values (seed 20261230, state' = (6364136223846793005*state + 1442695040888963407) mod 2^64, value = ((state >> 16) mod (2*10^12 + 1)) - 10^12, first value after one step), range [-999,997,687,699, 999,993,020,265]; boundary list n_b = 51 (deduplicated)
+  X tested: 200,051 (200,000 sample + 51 boundary), checks in both orientations: 400,102 (the source's T01 states 400,052; printed beside, not claimed)
+  active-rung histogram (rung t: P_t, P_0 = M): {0: 95, 1: 199956}
+  ok    d1 every X admitted (0 refused) and K_star(adj, 1, +1) = floor(X/M) mod 30,031, K_star(low, 1, -1) = floor(X/M) mod 30,029 (0 mismatches)
+  ok    d2 boundary_X() = X on every X (0 mismatches)
+  ok    d3 K_signed() = floor(X/P) for the active rung P (0 mismatches)
+  ok    d4 the contract refuses the wrong orientation (K_star(adj, 1, -1) and K_star(low, 1, +1) raise) on every X (0 not refused)
+  orientation e=+1: sign-swapped mutant disagrees on 200,035 ; independent count of X with floor(X/M) mod A != 0: 200,035 ; no-lift mutant disagrees on 199,952 ; independent count |K| > (A-1)/2: 199,952
+  orientation e=-1: sign-swapped mutant disagrees on 200,036 ; independent count of X with floor(X/M) mod A != 0: 200,036 ; no-lift mutant disagrees on 199,956 ; independent count |K| > (A-1)/2: 199,956
+  ok    d5 sign-swapped mutant disagreements equal the independent classification in both orientations (> 0)
+  ok    d6 no-lift mutant disagreements equal the independent count of |K| > (A-1)/2 in both orientations (> 0)
+  note  d7 checks 400,102 beside the source's T01 400,052 (= 2 x 200,026; the ledger's sample is not given, FRICTION F1)
+  RESULT N8.1d PASS | 200,051 X (200,000 LCG + 51 boundary), 400,102 checks; 0 refused, K_star = floor(X/M) mod A both orientations, boundary_X = X, K_signed = floor(X/P), rungs {0: 95, 1: 199956}; wrong orientation refused on all; sign-swapped mutant 200,035 / 200,036 and no-lift mutant 199,952 / 199,956 disagreements equal their independent counts
+  (node N8.1d: 4 s ; run time so far 6 s)
+
+=== N8.2a (CRAM run) the order-34 boundary triple and its definition (T37) ===
+  definition (quoted from adapters/MockThetaAnalytic/checks/Order34Readout.lean and check_order34_native.py line 129): q17 = K mod 17 with K = floor(X/30030); phase34 = X mod 34 = (r mod 34 + 8*q17) mod 34; phase10 = X mod 10
+  X = -1: q17 = 16, phase34 = 33 (targetLaneProjection form 33), phase10 = 9
+  X = 0: q17 = 0, phase34 = 0 (targetLaneProjection form 0), phase10 = 0
+  X = 30030: q17 = 1, phase34 = 8 (targetLaneProjection form 8), phase10 = 0
+  ok    a1 (q17, phase34) = (16, 33), (0, 0), (1, 8) and phase10 = 9, 0, 0 for X = -1, 0, 30,030
+  C_60061: readable(34) = True, covering(34) = 60061, contract triple [(16, 33, 9), (0, 0, 0), (1, 8, 0)]
+  C_ext17: readable(34) = True, covering(34) = 17, contract triple [(16, 33, 9), (0, 0, 0), (1, 8, 0)]
+  C_sis34: readable(34) = True, covering(34) = 34, contract triple [(16, 33, 9), (0, 0, 0), (1, 8, 0)]
+  ok    a2 the same triple through the contract in C_60061, C_ext17, C_sis34 (q17 from K_overlap reduced mod 17, transduce(34), transduce(10))
+  ok    a3 M mod 34 = 8, h_34 = 17, 60,061 mod 17 = 0, 60,061 mod 34 = 17 (K mod 34 is not fixed by (primary, 60,061); K mod 17 is)
+  note  a4 cross-reference (MENTIONED, no gate): R14.out (check_quantum_transport34 replay) contains x = -1/34: True, first_vanishing_factor 17: True, cx_plus_d 5/17: True
+  RESULT N8.2a PASS | definition gives (16, 33), (0, 0), (1, 8), phase10 9, 0, 0; identical through C_60061, C_ext17, C_sis34; M mod 34 = 8, h_34 = 17
+  (node N8.2a: 0 s ; run time so far 6 s)
+
+=== N8.2b (CRAM run) native read = oracle on a full signed period [-255,255, 255,255), three declared configurations ===
+  window [-255,255, 255,255): 510,510 integers per configuration
+  C_60061: readable(34) True ; refused 0 ; transduce(34) != X mod 34: 0 ; q17 != floor(X/M) mod 17: 0 ; transduce(10) != X mod 10: 0 ; distinct (X mod M, q17): 510,510
+  (16 s)
+  C_ext17: readable(34) True ; refused 0 ; transduce(34) != X mod 34: 0 ; q17 != floor(X/M) mod 17: 0 ; transduce(10) != X mod 10: 0 ; distinct (X mod M, q17): 510,510
+  (25 s)
+  C_sis34: readable(34) True ; refused 0 ; transduce(34) != X mod 34: 0 ; q17 != floor(X/M) mod 17: 0 ; transduce(10) != X mod 10: 0 ; distinct (X mod M, q17): 510,510
+  (33 s)
+  ok    b1 b2 b3 readable(34) in all three; transduce(34) = X mod 34, q17 = floor(X/M) mod 17, transduce(10) = X mod 10 on every X; 510,510 distinct (X mod M, q17); every state admitted
+  ok    b4 repository reader k = 15(u - r) mod 17 = floor(X/M) mod 17 (0 mismatches) and (r + 8k) mod 34 = X mod 34 (0) on all X; 8*15 mod 17 = 1, 30,030 mod 34 = 8
+  ok    b5 MUTANTS k -> -k and 8 -> 9 disagree with X mod 34 on 480,480 and 480,480 of 510,510 (expected 480,480 each)
+  RESULT N8.2b PASS | 3 configurations x 510,510 X (one full period): transduce(34), q17 and transduce(10) exact, 510,510 distinct (X mod M, q17); reader k = 15(u - r) mod 17 exact; mutants -k and 9 disagree on 480,480 and 480,480
+  (node N8.2b: 26 s ; run time so far 33 s)
+
+=== N8.2c (CRAM run) what a missing guard lets through, and the collision witnesses ===
+  C_none: readable(34) = False ; refusal message: gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17
+  ok    c1 transduce(34) refused at gate 3 readability on 1003 of 1,003 stride X, message names 'declare a sister at 17'
+  ok    c2 the unguarded read g mod 34 disagrees with X mod 34 on 480,480 of 510,510 (16 x 30,030 = 480,480)
+  ok    c3 MUTANTS multiplier 9 and sign-swapped q17 disagree on 480,480 and 480,480 of 510,510 (both > 0)
+  ok    c4 X = 0 and X = M*60,061 read (0, 0) on (30,030, 60,061), phase34 0 and 0, K mod 34 = 0 versus 17
+  ok    c5 X = 0 and X = M(M+1) read (0, 0) on (30,030, 30,031), phase34 0 versus 4
+  ok    c6 X = 1 and X = 30,031: primary 1 and 1, phase34 1 versus 9, q17 0 versus 1 (oracle and C_ext17)
+  ok    c7 C_60061: X = 0 with its 60,061 reading from X = 30,030 is refused at O8; the arithmetic without admission gives phase34 = 8 (authentic 0)
+  RESULT N8.2c PASS | C_none refuses target 34 at gate 3 on 1,003 of 1,003 ('declare a sister at 17'); unguarded g mod 34 wrong on 480,480 of 510,510; mutants 480,480 each; witnesses (0, M*60061), (0, M(M+1)), (1, 30031) as stated; the splice is refused at O8 and would read 8 instead of 0
+  (node N8.2c: 0 s ; run time so far 33 s)
+
+=== N8.2d (CRAM run) far sources to 10^150, the repository script's ten sources, the ordered tray ===
+  sources: 20,001 distinct signed X = +-i*10^146, i = 0..10,000 (max 10^150)
+  C_60061: mismatches 0 ; highest bound rung 5
+  C_ext17: mismatches 0 ; highest bound rung 5
+  ok    d1 transduce(34) = X mod 34, q17 = floor(X/M) mod 17, boundary_X = X on all 20,001 sources in C_60061 and C_ext17, all admitted
+  X = -1: tray [33, 7065, 3, 33, 9], X mod b [33, 7065, 3, 33, 9]
+  X = 0: tray [0, 0, 0, 0, 0], X mod b [0, 0, 0, 0, 0]
+  X = 30030: tray [8, 1766, 2, 8, 0], X mod b [8, 1766, 2, 8, 0]
+  X = 901830930: tray [4, 4416, 2, 4, 0], X mod b [4, 4416, 2, 4, 0]
+  X = 1803631830: tray [0, 0, 2, 0, 0], X mod b [0, 0, 2, 0, 0]
+  X = -1803631830: tray [0, 0, 2, 0, 0], X mod b [0, 0, 2, 0, 0]
+  X = 1: tray [1, 1, 1, 1, 1], X mod b [1, 1, 1, 1, 1]
+  X = 30031: tray [9, 1767, 3, 9, 1], X mod b [9, 1767, 3, 9, 1]
+  X = -10^100 - 1: tray [29, 2199, 3, 29, 9], X mod b [29, 2199, 3, 29, 9]
+  X = 10^100 + 1: tray [5, 4867, 1, 5, 1], X mod b [5, 4867, 1, 5, 1]
+  covering(7066) = 60061, covering(4) = 260
+  ok    d2 the ten sources give the ordered tray [34, 7066, 4, 34, 10] = [X mod b]; 7066 read from 60,061, 4 from sister 260
+  ok    d3 X = 0 vs X = M*60,061 differ only at the third target (0 vs 2); X = M(M+1) first target 4
+  RESULT N8.2d PASS | 20,001 signed sources to 10^150 exact in C_60061 and C_ext17; ten script sources give the tray [X mod b]; 0 vs M*60061 differ only at target 4 (0 vs 2)
+  (node N8.2d: 1 s ; run time so far 34 s)
+
+=== N8.3a (offline batch inside the CRAM run) rung-wrap and capacity-alias edges, document formulation (D) (T03b) ===
+  ok    a1 digits of A_0..A_5: [5, 9, 18, 36, 72, 144]
+  t=0 j=1: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=0 j=2: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=0 j=3: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=1 j=1: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=1 j=2: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=1 j=3: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=2 j=1: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=2 j=2: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=2 j=3: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True
+  t=3 j=1: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True  (recorded, t >= 3)
+  t=3 j=2: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True  (recorded, t >= 3)
+  t=3 j=3: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True  (recorded, t >= 3)
+  t=4 j=1: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True  (recorded, t >= 3)
+  t=4 j=2: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True  (recorded, t >= 3)
+  t=4 j=3: (r, s_t) = (0, 0), K_read_t = 0, true K = j*A_t, X_hat_t = 0 ; rung t+1 K_read = j*A_t: True, X_hat = X: True ; mirror: rung t reads 0, rung t+1 signed = -j*A_t: True, X_hat = X: True ; mutants: no-c True, sign-swap True  (recorded, t >= 3)
+  edge t=0: X = M*A_t - 1 read exactly (K = A_t - 1): True ; X = M*A_t is the first wrap: True
+  edge t=1: X = M*A_t - 1 read exactly (K = A_t - 1): True ; X = M*A_t is the first wrap: True
+  edge t=2: X = M*A_t - 1 read exactly (K = A_t - 1): True ; X = M*A_t is the first wrap: True
+  ok    a2 rung t wraps to 0 at X = j*M*A_t (t = 0, 1, 2; j = 1, 2, 3): 9 of 9
+  ok    a3 rung t+1 resolves K = j*A_t and X_hat = X: 9 of 9
+  ok    a4 edge below read exactly and first wrap at M*A_t: 3 of 3
+  ok    a5 signed mirror: rung t reads 0, rung t+1 signed read -j*A_t, X_hat = X: 9 of 9
+  ok    a6 a7 a8 MUTANTS (rung t alone, c_{t+1} dropped, sign swapped) wrong in 9, 9, 9 of 9
+  RESULT N8.3a PASS | A_0..A_5 have 5, 9, 18, 36, 72, 144 digits; rung t wraps to 0 at j*M*A_t in 9 of 9 and rung t+1 reads K = j*A_t in 9 of 9; mirror 9 of 9; three mutants fail 9 of 9 each
+  (node N8.3a: 0 s ; run time so far 34 s)
+
+=== N8.3b (CRAM run through the contract) the contract's lifted pair, formulation (C) ===
+  X = 1*M*A_0: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -1*M*A_0: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 2*M*A_0: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -2*M*A_0: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 3*M*A_0: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -3*M*A_0: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 1*M*A_1: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -1*M*A_1: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 2*M*A_1: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -2*M*A_1: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 3*M*A_1: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -3*M*A_1: bound rung 1 (smallest with |floor(X/P)| < P/2: 1), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 1*M*A_2: bound rung 2 (smallest with |floor(X/P)| < P/2: 2), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -1*M*A_2: bound rung 2 (smallest with |floor(X/P)| < P/2: 2), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 2*M*A_2: bound rung 2 (smallest with |floor(X/P)| < P/2: 2), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -2*M*A_2: bound rung 2 (smallest with |floor(X/P)| < P/2: 2), K_signed = floor(X/P): True, boundary_X = X: True
+  X = 3*M*A_2: bound rung 2 (smallest with |floor(X/P)| < P/2: 2), K_signed = floor(X/P): True, boundary_X = X: True
+  X = -3*M*A_2: bound rung 2 (smallest with |floor(X/P)| < P/2: 2), K_signed = floor(X/P): True, boundary_X = X: True
+  ok    b1 the 18 points (9 and their negatives) admitted, smallest rung bound, K_signed = floor(X/P), boundary_X = X: 18 of 18
+  X = 1*P_0*A_0: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 1, K_signed = 1, boundary_X = X: True
+  X = 2*P_0*A_0: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 1, K_signed = 2, boundary_X = X: True
+  X = 3*P_0*A_0: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 1, K_signed = 3, boundary_X = X: True
+  X = 1*P_1*A_1: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 2, K_signed = 1, boundary_X = X: True
+  X = 2*P_1*A_1: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 2, K_signed = 2, boundary_X = X: True
+  X = 3*P_1*A_1: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 2, K_signed = 3, boundary_X = X: True
+  X = 1*P_2*A_2: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 3, K_signed = 1, boundary_X = X: True
+  X = 2*P_2*A_2: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 3, K_signed = 2, boundary_X = X: True
+  X = 3*P_2*A_2: hand-made pair (P_t, P_t + 1) reads K = 0 (wrap True); contract binds rung 3, K_signed = 3, boundary_X = X: True
+  ok    b2 formulation (C) alias X = j*P_{t+1}: the rung-t pair wraps and the contract binds a higher rung and reads K = j, X exactly: 9 of 9
+  b3 capacities (recorded): t, document M*A_t (digits), contract P_t*A_t (digits), and whether the rung-t lifted pair wraps at X = j*M*A_t:
+    t=0: M*A_t 9 digits, P_t*A_t 9 digits, rung-t lifted pair wraps at j*M*A_t for j = 1, 2, 3: [True, True, True]
+    t=1: M*A_t 14 digits, P_t*A_t 18 digits, rung-t lifted pair wraps at j*M*A_t for j = 1, 2, 3: [False, False, False]
+    t=2: M*A_t 23 digits, P_t*A_t 36 digits, rung-t lifted pair wraps at j*M*A_t for j = 1, 2, 3: [False, False, False]
+    t=3: M*A_t 41 digits, P_t*A_t 72 digits, rung-t lifted pair wraps at j*M*A_t for j = 1, 2, 3: [False, False, False]
+    t=4: M*A_t 77 digits, P_t*A_t 144 digits, rung-t lifted pair wraps at j*M*A_t for j = 1, 2, 3: [False, False, False]
+  ok    b4 NEGATIVE CONTROL at X = j*M*A_0: rung-0 K_star = 0 and the silent read g + M*0 = 0 != X for 3 of 3
+  note  b4 recorded: admission of the ingested state with its star dropped, j = 1, 2, 3: ['T03f', 'T03f', 'T03f']
+  RESULT N8.3b PASS | 18 of 18 bound at the smallest rung with K_signed = floor(X/P) and boundary_X = X; alias j*P_{t+1} 9 of 9 recovered by a higher rung; rung-0 silent read wrong 3 of 3; star-dropped states: ['T03f', 'T03f', 'T03f']
+  (node N8.3b: 0 s ; run time so far 34 s)
+
+=== N8.4a (offline batch inside the CRAM run) B8 setup, counts and the code distance ===
+  ok    a1 C8 = 30,030*17*19 = 9,699,690 = 38*51*65*77 with lane pairs (2,19), (3,17), (5,13), (7,11)
+  ok    a2 classes 69, ball 70, single words 2,072,070, double classes 1,940, double words 58,258,200, all 60,330,270 (source: 69, 70, 2,072,070, 1,940, 58,258,200, 60,330,270)
+  ok    a3 30,030 distinct codewords; 2,072,070 single-fault words, 2,072,070 distinct; none is a codeword: True (radius-1 balls disjoint, d >= 3)
+  ok    a4 agree-set histogram over D in [1, 30,029] (lanes of L8 dividing D -> count): {0: 5136, 1: 11386, 2: 9146, 3: 3522, 4: 738, 5: 101} ; max 5, d_min = 8 - 5 = 3
+  ok    a4 agree-set formula = direct lane comparison for 31 X = 997*i against all 30,030 Y: 0 mismatches
+  note  recorded: unordered codeword pairs at Hamming distance exactly 3: N3 = 1,307,269
+  RESULT N8.4a PASS | C8 = 9,699,690 = 38*51*65*77; counts 69 / 70 / 2,072,070 / 1,940 / 58,258,200 / 60,330,270; 30,030 distinct codewords, 2,072,070 distinct single-fault words, none a codeword; max agree 5 so d_min = 3; N3 = 1,307,269
+  (node N8.4a: 2 s ; run time so far 37 s)
+
+=== N8.4b (offline batch inside the CRAM run) H1, the lanewise-hypothesis healer, on every single-fault word ===
+  H1 over 69 classes x 30,030 words, 70 hypotheses each (145,044,900 hypothesis evaluations): {'CORRECT': 2072070} (58 s)
+  ok    b1 CORRECT 2,072,070, WRONG 0, AMBIGUOUS 0, EMPTY 0
+  ok    b2 each of the 69 classes heals 30,030 of 30,030: 69 classes
+  ok    b3 the passing hypothesis is exactly the injected (p, delta) on 2,072,070 of 2,072,070 words
+  ok    b4 H1's output equals the ball-inversion oracle's unique codeword on every word (0 differences)
+  ok    b5 MUTANT H1 with halved delta sets (only delta <= (p-1)/2): EMPTY words 1,051,050 (> 0)
+  RESULT N8.4b PASS | H1 heals 2,072,070 of 2,072,070 single-fault words, 0 wrong / 0 ambiguous / 0 empty, every class 30,030 of 30,030, the injected hypothesis passes alone, equal to the ball-inversion oracle; halved-delta mutant leaves 1,051,050 EMPTY
+  (node N8.4b: 30 s ; run time so far 67 s)
+
+=== N8.4c (offline batch inside the CRAM run) H2, the 4-block healer, and H1 = H2 ===
+  ok    c1 leave-one-out products ['255,255', '190,190', '149,226', '125,970'], minimum 125,970 > 30,030 (source '>= 125,970 > 30,030')
+  H2 singles: {'CORRECT': 2072070} ; clean words: one candidate = own address, no lane localised: 30,030 of 30,030 ; no-filter MUTANT: {'ONE': 1479140, 'AMBIGUOUS': 592930} (76 s)
+  ok    c2 H2 CORRECT 2,072,070, WRONG 0, AMBIGUOUS 0, EMPTY 0
+  ok    c3 H2's output equals H1's on 2,102,100 of 2,102,100 words (2,072,070 singles + 30,030 clean)
+  ok    c4 the lane H2 localises equals the injected lane on 2,072,070 of 2,072,070 single-fault words
+  ok    c5 MUTANT H2 without the 'at most one differing lane' filter: AMBIGUOUS 592,930 (> 0; the filter is necessary)
+  C_blocks: guarded lanes [2, 3, 5, 7, 11, 13] ; (block, d, a) = [(38, 2, 19), (51, 3, 17), (65, 65, 1), (77, 77, 1)] ; readable(19) True, readable(17) True (preflight with the four controls passed in PART 0)
+  ok    c6 the block schedule as a contract configuration: coverage passes, d = 2, 3, 65, 77, reduced moduli 19, 17, 1, 1, readable(19) and readable(17) (recorded; contract-native healer is DAG node N8.D4)
+  RESULT N8.4c PASS | leave-one-out products 255,255 / 190,190 / 149,226 / 125,970; H2 heals 2,072,070 of 2,072,070 (0 wrong / ambiguous / empty), equals H1 on 2,102,100 of 2,102,100, localises the injected lane on all; without the filter 592,930 AMBIGUOUS
+  (node N8.4c: 9 s ; run time so far 76 s)
+
+=== N8.4d (offline batch inside the CRAM run) T10u, no false corrections on uncorrupted words ===
+  ok    d1 H1 CLEAN on 30,030 of 30,030 clean words (no-fault hypothesis alone), 0 false corrections; H2 CLEAN with its own address on 30,030
+  ok    d2 MUTANT H1 without the no-fault hypothesis: EMPTY on 30,030 of 30,030 clean words
+  ok    d3 the 30,030 clean words ingested through the contract (Model S, C_B8): 30,030 admitted
+  RESULT N8.4d PASS | 0 false corrections: H1 CLEAN on 30,030 of 30,030, H2 CLEAN on 30,030; without the no-fault hypothesis EMPTY on 30,030 of 30,030; contract admits 30,030 of 30,030
+  (node N8.4d: 1 s ; run time so far 77 s)
+
+=== N8.4e (offline batch inside the CRAM run) T10m, lane 19 dropped (NEGATIVE CONTROL: what lane 19 guards) ===
+  P7 (51 classes of the seven lanes, 1,531,530 words): {'AMBIGUOUS': 1513050, 'CORRECT': 18480} ; P8 (all 69 classes, 2,072,070 words): {'AMBIGUOUS': 1513050, 'CORRECT': 559020, 'CLEAN': 540540}, lane-19 faults passed through unseen: 540,540
+  ok    e1 P7: AMBIGUOUS-or-EMPTY 1,513,050 (source 1,513,050), healed uniquely and correctly 18,480 (= 1,531,530 - 1,513,050 = 18,480)
+  ok    e2 P8: AMBIGUOUS-or-EMPTY 1,513,050, lane-19 faults passed through 540,540 (540,540), healed 18,480
+  ok    e3 the ball-inversion oracle on seven lanes labels a word unique iff H1' heals it, on every word of P7 (0 differences)
+  note  e4 breakdown by lane (ambiguous or empty): {2: 30030, 3: 60060, 5: 120120, 7: 180180, 11: 300300, 13: 360360, 17: 462000} ; S6 lanes 1,051,050 of 1,051,050, lane 17 462,000 of 480,480 ; WRONG 0, EMPTY 0, AMBIGUOUS 1,513,050
+  ok    e5 blocks without lane 19 (2, 51, 65, 77): leave-one-out products ['255,255', '10,010', '7,854', '6,630'], minimum 6,630 < 30,030 (the condition '>= 125,970 > 30,030' does not hold without lane 19)
+  ok    e6 MUTANT 'first passing hypothesis wins' decoder on the seven lanes returns WRONG on 1,051,050 words (> 0), by lane {7: 44044, 11: 213122, 13: 331884, 17: 462000}, EMPTY 0
+  recorded, negative controls (what each lane guards), by the ball-inversion oracle (ambiguous or empty / population, single faults of the remaining seven lanes):
+    lane 17 dropped: 1,563,870 / 1,591,590
+    lane 2 dropped: 177,660 / 2,042,040
+    lane 3 dropped: 441,160 / 2,012,010
+    lane 5 dropped: 1,022,940 / 1,951,950
+    lane 7 dropped: 1,387,404 / 1,891,890
+    lane 11 dropped: 1,625,134 / 1,771,770
+    lane 13 dropped: 1,658,250 / 1,711,710
+  RESULT N8.4e PASS | lane 19 dropped: 1,513,050 of 1,531,530 single-fault words ambiguous or empty (source 1,513,050), 18,480 healed; with all 69 classes again 1,513,050 (540,540 lane-19 faults unseen); oracle = H1' on every word; first-pass mutant WRONG on 1,051,050
+  (node N8.4e: 30 s ; run time so far 107 s)
+
+=== N8.4f (offline batch inside the CRAM run, plus CRAM-run contract routing) T10d detect-only ===
+  NF over 69 single and 1,940 double classes x 30,030: flagged singles 2,072,070, doubles 58,258,200, total 60,330,270 of 60,330,270 ; classes flagging 30,030 of 30,030: 2009 of 2,009 (114 s)
+  ok    f1 NF flags 60,330,270 of 60,330,270 (singles 2,072,070, doubles 58,258,200), every one of the 2,009 classes 30,030 of 30,030
+  ok    f2 NF admits all 30,030 clean words (30,030)
+  contract Model R on the 2,072,070 single-fault words: refused 2,072,070, gates {'T03f': 2072070} (142 s)
+  contract Model R: clean admitted 30,030 of 30,030 ; stride doubles (X = 97*i, i = 0..309, 1,940 classes): 601,400 words, refused 601,400, gates {'T03f': 601400} (152 s)
+  ok    f3 the contract refuses 2,072,070 of 2,072,070 singles and 601,400 of 601,400 stride doubles, admits 30,030 of 30,030 clean words (refusal gate: ['T03f'])
+  ok    f4 the list NF and the contract NF agree on 2,703,500 of 2,703,500 routed words
+  f5 mutants (populations and counts):
+    (i) seven-lane code {2..17}: singles 1,531,530, flagged 1,531,530 ; doubles 30,690,660, missed 1,818,042
+    (ii) seven-lane code {2..13, 19}: singles 1,591,590, flagged 1,591,590 ; doubles 32,792,760, missed 1,702,986
+  note  (iii) populations: 35 single classes (1,051,050 words), 462 double classes (13,873,860 words)
+    (iii) S6 alone: no check lane, every six-lane word is a codeword: flagged 0 of 1,051,050 singles and 0 of 13,873,860 doubles
+    (iv) full B8 population with one check lane: 17 only misses 540,540 singles and 1,818,042 doubles ; 19 only misses 480,480 singles and 1,702,986 doubles
+  ok    f5 mutants fail as required: (i) and (ii) flag every single (d = 2) and miss 1,818,042 / 1,702,986 doubles; (iii) S6 alone flags 0; (iv) one check lane misses 2,358,582 (17) and 2,183,466 (19)
+  recorded: contract Model S (ingest, then one lane reading replaced) on X = 97*i, 69 classes: {(2, 'T05'): 310, (3, 'T05'): 620, (5, 'T05'): 1240, (7, 'T05'): 1860, (11, 'T05'): 3100, (13, 'T05'): 3720, (17, 'T03f'): 4960, (19, 'T03f'): 5580}
+  RESULT N8.4f PASS | NF flags 60,330,270 of 60,330,270 (2,009 classes all 30,030 of 30,030); contract refuses 2,072,070 singles and 601,400 stride doubles at T03f, admits 30,030 clean, agreement 2,703,500 of 2,703,500; seven-lane mutants miss 1,818,042 and 1,702,986 doubles; one check lane misses 2,358,582 / 2,183,466
+  (node N8.4f: 45 s ; run time so far 153 s)
+
+=== N8.4g (offline batch inside the CRAM run) the alias barrier C8/19 = 510,510 and the rejection window ===
+  ok    g1 C8/19 = 510,510 = 2*3*5*7*11*13*17 = min over p of C8/p
+  ok    g2 H1's 70 hypotheses all fail on every Y in [30,030, 510,510): 480,480 of 480,480 rejected
+  ok    g3 the first Y >= 30,030 with a passing hypothesis is 510,510 (candidate X = 0 via lane 19); 30,030 of the 30,030 Y in [510,510, 540,540) pass
+  lane 2: Y in [30,030, 4,849,845): 0 Y with a passing lane-2 hypothesis ; Y = 4,849,845: single-fault word on lane 2 of a legitimate word
+  lane 3: Y in [30,030, 3,233,230): 0 Y with a passing lane-3 hypothesis ; Y = 3,233,230: single-fault word on lane 3 of a legitimate word
+  lane 5: Y in [30,030, 1,939,938): 0 Y with a passing lane-5 hypothesis ; Y = 1,939,938: single-fault word on lane 5 of a legitimate word
+  lane 7: Y in [30,030, 1,385,670): 0 Y with a passing lane-7 hypothesis ; Y = 1,385,670: single-fault word on lane 7 of a legitimate word
+  lane 11: Y in [30,030, 881,790): 0 Y with a passing lane-11 hypothesis ; Y = 881,790: single-fault word on lane 11 of a legitimate word
+  lane 13: Y in [30,030, 746,130): 0 Y with a passing lane-13 hypothesis ; Y = 746,130: single-fault word on lane 13 of a legitimate word
+  lane 17: Y in [30,030, 570,570): 0 Y with a passing lane-17 hypothesis ; Y = 570,570: single-fault word on lane 17 of a legitimate word
+  lane 19: Y in [30,030, 510,510): 0 Y with a passing lane-19 hypothesis ; Y = 510,510: single-fault word on lane 19 of a legitimate word
+  ok    g4 per lane p, on Y in [30,030, C8/p) no word is a single-fault word on lane p of a legitimate word, and Y = C8/p is (barriers {2: '4,849,845', 3: '3,233,230', 5: '1,939,938', 7: '1,385,670', 11: '881,790', 13: '746,130', 17: '570,570', 19: '510,510'})
+  note  g5 recorded: Y in [30,030, 1,100,000) within Hamming distance 1 of a legitimate word: 150,150 of 1,069,970
+  ok    g6 MUTANT rejection test with check lane 19 dropped accepts or heals 480,480 Y below 510,510 (> 0)
+  RESULT N8.4g PASS | barrier C8/19 = 510,510; 480,480 of 480,480 Y in [30,030, 510,510) rejected; first alias 510,510 (X = 0 via lane 19), all 30,030 of [510,510, 540,540) alias; per-lane barriers exact; 150,150 Y of [30,030, 1,100,000) within distance 1; lane-19-dropped mutant lets 480,480 through
+  (node N8.4g: 16 s ; run time so far 170 s)
+
+=== N8.4h (CRAM run) H1 through the contract on a deterministic subset ===
+  9,867 words x 70 hypotheses = 690,690 contract admissions (plus 690,690 for the mutant and 10,010 for the clean words) (191 s)
+  ok    h1 contract admission (Model R) = list NF on 690,690 of 690,690 (word, hypothesis) pairs
+  ok    h2 the passing set is exactly the injected (p, delta) on 9,867 of 9,867 words: H1 through the contract heals 9,867 of 9,867
+  ok    h3 on the clean words X = 211*i the no-fault hypothesis alone passes: 143 of 143
+  ok    h4 MUTANT healer that applies (p, delta) to the next lane heals 7,293 of 9,867 (fewer than all)
+  RESULT N8.4h PASS | 690,690 contract admissions equal the list NF; H1 through the contract heals 9,867 of 9,867 with exactly the injected hypothesis; clean 143 of 143; next-lane mutant heals 7,293
+  (node N8.4h: 21 s ; run time so far 191 s)
+
+=== N8.4i (offline batch inside the CRAM run) double-fault limits (recorded; internal consistency gated) ===
+  ok    i1 double-fault words within distance 1 of a codeword other than the injected one: 7,843,614 ; 3 * 2 * N3 = 7,843,614 (N3 = 1,307,269)
+  note  i2 recorded: miscorrected by a single-error healer 7,843,614 (13477/100100 of 58,258,200); detected-uncorrectable 50,414,586
+  RESULT N8.4i PASS | 7,843,614 of 58,258,200 double-fault words lie within distance 1 of another codeword (= 6 x N3, N3 = 1,307,269); 50,414,586 are detected-uncorrectable
+  (node N8.4i: 35 s ; run time so far 227 s)
+
+=== N8.5a (offline batch inside the CRAM run) the pixel pair 9,970 and 40,000 ===
+  ok    a1 40,000 - 9,970 = 30,030; the B8 words differ exactly on lanes [17, 19] (Hamming distance 2)
+  word(40,000) lanes 17, 19 = (16, 5) ; word(9,970) = (8, 14) ; (delta17, delta19) = (8, 14) - (16, 5) mod (17, 19) = (9, 9)
+  ok    a2 the double fault on lanes (17, 19) with deltas (9, 9) turns word(40,000) into word(9,970)
+  ok    a3 with lane 23 the words also differ (40,000 mod 23 = 3, 9,970 mod 23 = 11): distance 3
+  RESULT N8.5a PASS | 40,000 - 9,970 = 30,030; the words differ only on lanes 17 and 19 (deltas 9, 9); lane 23 separates them (3 vs 11)
+  (node N8.5a: 0 s ; run time so far 227 s)
+
+=== N8.5b (offline batch inside the CRAM run) the 16-bit domain, B8 versus B8 u {23} ===
+  ok    b1 minimum Hamming distance on [0, 65,536): B8 = 2 (agree histogram {0: 11208, 1: 24856, 2: 19930, 3: 7727, 4: 1590, 5: 218, 6: 6}), B8 u {23} = 3 ({0: 10724, 1: 24247, 2: 20173, 3: 8237, 4: 1850, 5: 296, 6: 8})
+  note  b2 recorded: D with six-lane agreement for B8: [30030, 39270, 43890, 46410, 51870, 60060] ; unordered pairs at distance 2: 121,686 ; (9,970, 40,000) is the D = 30,030 member: True
+  ok    b1 brute force on X = 1009*i (65 values) against all Y, both codes: D-formula mismatches 0
+  ok    b3 nine lanes: agree-set sizes at most 6, so the distance is >= 3
+  ok    b4 'n-2 subset' reading: B8 min 6-lane product 30,030 (not > 65,535: fails, and failing D exist), B8 u {23} min 7-lane product 510,510 (> 65,535: holds)
+  ok    b5 literal reading (DAG N8.D3): worst-case 7-lane product B8 510,510 and B8 u {23} 510,510 are EQUAL; lane 23 does not raise it (the literal word 'raise' is not observed)
+  note  recorded: the smallest prime that separates D = 30,030 (first prime outside S6 u {17, 19}): 23
+  RESULT N8.5b PASS | 16-bit minimum distance B8 = 2, B8 u {23} = 3; 6 differences with six-lane agreement, 121,686 pairs at distance 2; min 6-lane product of B8 30,030 <= 65,535, min 7-lane product of B8 u {23} 510,510 > 65,535; worst-case 7-lane product 510,510 before and after lane 23
+  (node N8.5b: 7 s ; run time so far 234 s)
+
+=== N8.5c (offline batch inside the CRAM run) exact 16-bit double-fault miscorrection / undetected counts ===
+  seven-lane address tables over 510,510 entries and 51 shift tables built (13 s)
+  B8: 69 single classes, undetected single-fault words 0 ; 1,940 double classes (127,139,840 words), undetected double-fault words 243,372 (265 s)
+  B8u23: 91 single classes, undetected single-fault words 0 ; 3,458 double classes (226,623,488 words), undetected double-fault words 0 (302 s)
+  ok    c1 B8: undetected single-fault words 0 ; undetected double-fault words 243,372 = 2 x 121,686 pairs at distance 2 (> 0); the (17, 19) deltas (9, 9) fault of word(40,000) is word(9,970)
+  ok    c2 B8 u {23}: 0 undetected single-fault words (0) and 0 undetected double-fault words (0) over 3,458 classes
+  B8 ball keys: 4,587,520 keys, 4,344,148 distinct, words in two or more balls 243,372 ; single-fault words within distance 1 of two codewords 486,744, of exactly one 4,035,240
+  B8u23 ball keys: 6,029,312 keys, 6,029,312 distinct, words in two or more balls 0 ; single-fault words within distance 1 of two codewords 0, of exactly one 5,963,776
+  ok    c3 B8 u {23}: 6,029,312 ball keys, all distinct: every one of the 65,536 x 91 single-fault words is within distance 1 of exactly one codeword
+  ok    c3 B8: 4,587,520 keys, 4,344,148 distinct; words lying in two balls 243,372 = 2 x pairs at distance 2 (243,372)
+  ok    c4 MUTANT membership test with the lane-19 (and 23) agreement dropped admits 12,111,942 double-fault words as codewords (> 0)
+  note  recorded: B8 single-fault words within distance 1 of two codewords on [0, 65,536): 486,744 ; within distance 1 of exactly one: 4,035,240
+  RESULT N8.5c PASS | B8 on 16 bits: 0 undetected singles, 243,372 undetected doubles = 2 x 121,686 distance-2 pairs, 243,372 words in two balls; B8 u {23}: 0 and 0 over 3,458 classes, 6,029,312 ball keys all distinct; dropped-agreement mutant admits 12,111,942
+  (node N8.5c: 94 s ; run time so far 329 s)
+
+##### SUMMARY (one line per node) #####
+NODE N8.1a PASS | 6 windows, 363,456 checks (stated T01x 363,456); K_read = floor(X/M) mod A with 0 mismatches; extended-Euclid inverse = -e by inspection on all six pairs
+NODE N8.1b PASS | signed read recovers X on exactly M*A of the 4MA integers of each window: 90,864 of 363,456 (= 1/4); others alias by -j*M*A, j counts equal the closed form; unsigned mutant recovers exactly [0, MA)
+NODE N8.1c PASS | mutant agrees on 2,016 and disagrees on 361,440 of 363,456 (4M and 4M(A-1) per window); correct formula 0 disagreements
+NODE N8.1d PASS | 200,051 X (200,000 LCG + 51 boundary), 400,102 checks; 0 refused, K_star = floor(X/M) mod A both orientations, boundary_X = X, K_signed = floor(X/P), rungs {0: 95, 1: 199956}; wrong orientation refused on all; sign-swapped mutant 200,035 / 200,036 and no-lift mutant 199,952 / 199,956 disagreements equal their independent counts
+NODE N8.2a PASS | definition gives (16, 33), (0, 0), (1, 8), phase10 9, 0, 0; identical through C_60061, C_ext17, C_sis34; M mod 34 = 8, h_34 = 17
+NODE N8.2b PASS | 3 configurations x 510,510 X (one full period): transduce(34), q17 and transduce(10) exact, 510,510 distinct (X mod M, q17); reader k = 15(u - r) mod 17 exact; mutants -k and 9 disagree on 480,480 and 480,480
+NODE N8.2c PASS | C_none refuses target 34 at gate 3 on 1,003 of 1,003 ('declare a sister at 17'); unguarded g mod 34 wrong on 480,480 of 510,510; mutants 480,480 each; witnesses (0, M*60061), (0, M(M+1)), (1, 30031) as stated; the splice is refused at O8 and would read 8 instead of 0
+NODE N8.2d PASS | 20,001 signed sources to 10^150 exact in C_60061 and C_ext17; ten script sources give the tray [X mod b]; 0 vs M*60061 differ only at target 4 (0 vs 2)
+NODE N8.3a PASS | A_0..A_5 have 5, 9, 18, 36, 72, 144 digits; rung t wraps to 0 at j*M*A_t in 9 of 9 and rung t+1 reads K = j*A_t in 9 of 9; mirror 9 of 9; three mutants fail 9 of 9 each
+NODE N8.3b PASS | 18 of 18 bound at the smallest rung with K_signed = floor(X/P) and boundary_X = X; alias j*P_{t+1} 9 of 9 recovered by a higher rung; rung-0 silent read wrong 3 of 3; star-dropped states: ['T03f', 'T03f', 'T03f']
+NODE N8.4a PASS | C8 = 9,699,690 = 38*51*65*77; counts 69 / 70 / 2,072,070 / 1,940 / 58,258,200 / 60,330,270; 30,030 distinct codewords, 2,072,070 distinct single-fault words, none a codeword; max agree 5 so d_min = 3; N3 = 1,307,269
+NODE N8.4b PASS | H1 heals 2,072,070 of 2,072,070 single-fault words, 0 wrong / 0 ambiguous / 0 empty, every class 30,030 of 30,030, the injected hypothesis passes alone, equal to the ball-inversion oracle; halved-delta mutant leaves 1,051,050 EMPTY
+NODE N8.4c PASS | leave-one-out products 255,255 / 190,190 / 149,226 / 125,970; H2 heals 2,072,070 of 2,072,070 (0 wrong / ambiguous / empty), equals H1 on 2,102,100 of 2,102,100, localises the injected lane on all; without the filter 592,930 AMBIGUOUS
+NODE N8.4d PASS | 0 false corrections: H1 CLEAN on 30,030 of 30,030, H2 CLEAN on 30,030; without the no-fault hypothesis EMPTY on 30,030 of 30,030; contract admits 30,030 of 30,030
+NODE N8.4e PASS | lane 19 dropped: 1,513,050 of 1,531,530 single-fault words ambiguous or empty (source 1,513,050), 18,480 healed; with all 69 classes again 1,513,050 (540,540 lane-19 faults unseen); oracle = H1' on every word; first-pass mutant WRONG on 1,051,050
+NODE N8.4f PASS | NF flags 60,330,270 of 60,330,270 (2,009 classes all 30,030 of 30,030); contract refuses 2,072,070 singles and 601,400 stride doubles at T03f, admits 30,030 clean, agreement 2,703,500 of 2,703,500; seven-lane mutants miss 1,818,042 and 1,702,986 doubles; one check lane misses 2,358,582 / 2,183,466
+NODE N8.4g PASS | barrier C8/19 = 510,510; 480,480 of 480,480 Y in [30,030, 510,510) rejected; first alias 510,510 (X = 0 via lane 19), all 30,030 of [510,510, 540,540) alias; per-lane barriers exact; 150,150 Y of [30,030, 1,100,000) within distance 1; lane-19-dropped mutant lets 480,480 through
+NODE N8.4h PASS | 690,690 contract admissions equal the list NF; H1 through the contract heals 9,867 of 9,867 with exactly the injected hypothesis; clean 143 of 143; next-lane mutant heals 7,293
+NODE N8.4i PASS | 7,843,614 of 58,258,200 double-fault words lie within distance 1 of another codeword (= 6 x N3, N3 = 1,307,269); 50,414,586 are detected-uncorrectable
+NODE N8.5a PASS | 40,000 - 9,970 = 30,030; the words differ only on lanes 17 and 19 (deltas 9, 9); lane 23 separates them (3 vs 11)
+NODE N8.5b PASS | 16-bit minimum distance B8 = 2, B8 u {23} = 3; 6 differences with six-lane agreement, 121,686 pairs at distance 2; min 6-lane product of B8 30,030 <= 65,535, min 7-lane product of B8 u {23} 510,510 > 65,535; worst-case 7-lane product 510,510 before and after lane 23
+NODE N8.5c PASS | B8 on 16 bits: 0 undetected singles, 243,372 undetected doubles = 2 x 121,686 distance-2 pairs, 243,372 words in two balls; B8 u {23}: 0 and 0 over 3,458 classes, 6,029,312 ball keys all distinct; dropped-agreement mutant admits 12,111,942
+TOTAL nodes 22: PASS 22, FAIL 0, BLOCKED 0, NOT_RUN 0 ; run time 329 s

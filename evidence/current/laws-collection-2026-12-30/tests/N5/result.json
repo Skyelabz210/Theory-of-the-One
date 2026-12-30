@@ -1,0 +1,808 @@
+{
+ "tid": "N5",
+ "title": "Phase 5: sister-tray phase locking and satisfaction checks (T05, T32, T04, T08c, T25, T03d, T03f)",
+ "run_kind": "CRAM run",
+ "prereg_sha256": "68112b56cc079752cbe199a6fdb3695125aff908e63304cf5c0c374ee9e8f227",
+ "criteria": [
+  {
+   "id": "N5.1a",
+   "claim": "Every written state is admitted and every lock (primary-vs-sister, pairwise, lane-vs-shell, lifted shell) holds in configs A and B; +1 on any A sister is flagged.",
+   "rids": [
+    "U03-fifth-operator:0082",
+    "U05-fifth2-offbyone:0053",
+    "docs-root-01:0035",
+    "docs-root-01:0342",
+    "docs-root-01:0344"
+   ],
+   "status": "PASS",
+   "window": "W0 = [0, 30,030); W1 = 30,030 points -450,870,420 + 30,029 i; W2 = 30,030 points -2,000,000,000 + 133,333 i; W3 = 0 and +-10^n, n = 9..57 step 3 (90,125 states per config)",
+   "observed": "A: 90,125 states admitted, 1,892,625 lock checks, 0 violations; B: 90,125 states, 2,433,375 lock checks, 0 violations (90,125 states each over W0..W3); mutant +1 on A sisters flagged 150,150 of 150,150",
+   "note": null
+  },
+  {
+   "id": "N5.1b",
+   "claim": "Broken locks fail closed: every wrong sister reading is refused, and the first failing gate per fault follows the closed form (A per address 1,889 / 363 / 13; B 2,999 / 550 / 47).",
+   "rids": [
+    "U03-fifth-operator:0082",
+    "U05-fifth2-offbyone:0053",
+    "docs-root-01:0035",
+    "docs-root-01:0342",
+    "docs-root-01:0344"
+   ],
+   "status": "PASS",
+   "window": "W0 u W1 u W2 (90,090 addresses), every delta for the numpy oracle; contract +-1 on all, every delta on 596 addresses",
+   "observed": "A: 900,900 +-1 mutants and 1,349,940 every-delta mutants refused by the contract, 0 admitted; oracle 204,053,850 faults over 90,090 addresses: 170,180,010 primary-lock / 32,702,670 pair-lock / 1,171,170 defect-only (= 1,889 / 363 / 13 per address); B: 270,179,910 / 49,549,500 / 4,234,230 ; lock-only admission lets through 7,748 (A) and 28,012 (B) of the shared-address faults, the full contract refuses them at T03f",
+   "note": null
+  },
+  {
+   "id": "N5.1c",
+   "claim": "Stated T32 / T05 counts 549,120 / 952,380 / 67,995 / 26,461,631 reproduce from a located experiment.",
+   "rids": [
+    "U03-fifth-operator:0082",
+    "U05-fifth2-offbyone:0053",
+    "docs-root-01:0035",
+    "docs-root-01:0342",
+    "docs-root-01:0344"
+   ],
+   "status": "BLOCKED(experiment not located in the repo or the uploads)",
+   "window": "tracked files of the repo at 4f1ea61 and the ten upload texts",
+   "observed": "BLOCKED: no tracked repo line at HEAD defines the T32 / T05 experiment (candidate definitions 0; 2 unrelated file-size hits for the bare number 67995); the uploads state 549,120 / 952,380 / 67,995 / 26,461,631 without defining it; 549,120 + 952,380 = 1,501,500 matches the stated 1.50M",
+   "note": null
+  },
+  {
+   "id": "N5.1d",
+   "claim": "A lock sees a lane-p fault of the primary iff p | gcd(M, a); configs A and B miss none; lone-modulus negative controls miss exactly the predicted counts (T30 750,750).",
+   "rids": [
+    "U03-fifth-operator:0082",
+    "U05-fifth2-offbyone:0053",
+    "docs-root-01:0035",
+    "docs-root-01:0342",
+    "docs-root-01:0344"
+   ],
+   "status": "PASS",
+   "window": "all 30,030 addresses x 35 single-lane faults = 1,051,050 faults; stride-7 sample (4,290 addresses) for B and the controls",
+   "observed": "lock sees a lane-p fault iff p | gcd(M, a): 260: 510,510 ; 365: 120,120 ; 584: 30,030 ; 819: 600,600 ; 242: 330,330 ; 1332: 90,090 of 1,051,050; A and B miss 0; NEGATIVE CONTROLS lock-only miss A-242: 300,300, A-819: 240,240, lone 242: 720,720, lone 11: 750,750 (stated T30 750,750); the full contract refuses 1,051,050 of 1,051,050 faults on A (all addresses) and 150,150 of 150,150 on each stride-7 sample configuration",
+   "note": null
+  },
+  {
+   "id": "N5.1e",
+   "claim": "Inauthentic pairs (r != s mod gcd) are exactly the pairs no integer realises; 77 x 143 = 11,011 pairs, 1,001 compatible, 10,010 inauthentic.",
+   "rids": [
+    "U03-fifth-operator:0082",
+    "U05-fifth2-offbyone:0053",
+    "docs-root-01:0035",
+    "docs-root-01:0342",
+    "docs-root-01:0344"
+   ],
+   "status": "PASS",
+   "window": "exhaustive over each pair's lcm; ten A sister pairs, (M, a) for five sisters, four brute-force families",
+   "observed": "pairs (r, s) with r != s mod gcd are exactly the unrealised ones: 77 x 143 = 11,011 pairs, 1,001 compatible, 10,010 inauthentic (as stated); ten sister pairs of A and (M, a) for a in 242, 260, 365, 584, 819 have 0 admitted-inauthentic and 0 rejected-authentic; mutants d/q and d*q fail; four families confirm the pairwise criterion by brute force",
+   "note": null
+  },
+  {
+   "id": "N5.2",
+   "claim": "Every even sister keeps the parity of x (lane 2) over its whole joint period; the parity flip is refused at T05 when a sister guards lane 2.",
+   "rids": [
+    "U05-fifth2-offbyone:0057",
+    "U03-fifth-operator:0097"
+   ],
+   "status": "PASS",
+   "window": "joint periods: A total 9,159,150 states; State objects on 90,125 points",
+   "observed": "every even sister (260, 584, 242, 1332) keeps the parity of x on its whole joint period (A total 9,159,150 states, 0 disagreements); State objects on 90,125 points x configs A, B: 0 disagreements; mutant odd-sister parity predicate fails (365, 819); parity flip refused at T05 with a lane-2 guard, admitted by lock-only without one (30,030 of 30,030)",
+   "note": null
+  },
+  {
+   "id": "N5.3",
+   "claim": "Lane-11 sheet index k = 6(s - r0) mod 11 equals x // 2730 on every address (T04).",
+   "rids": [
+    "U03-fifth-operator:0021",
+    "U05-fifth2-offbyone:0058",
+    "U05-fifth2-offbyone:0185",
+    "U05-fifth2-offbyone:0027",
+    "U04-prime-family:0036",
+    "U04-prime-family:0035",
+    "U06-briefing-cascade:0061",
+    "docs-root-01:0076"
+   ],
+   "status": "PASS",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11",
+   "observed": "k = 6(s-r0) mod 11 equals x//2730, the search and State.sheet11 on 30,030 of 30,030 addresses; 2730 mod 11 = 2, inverse 6; mutants V1, V2, V3 wrong on 27,300 of 30,030 each; signed windows W1/W2/W3 0 disagreements",
+   "note": null
+  },
+  {
+   "id": "N5.4",
+   "claim": "The 22-state 2/11 hook tray S = b + 2j (j = 6(s - b) mod 11) is a bijection equal to x mod 22, and sister 242 carries it (T08c).",
+   "rids": [
+    "U05-fifth2-offbyone:0059"
+   ],
+   "status": "PASS",
+   "window": "W0 u W1 u W2 (90,125 points); joint period 330,330 for sister 242",
+   "observed": "22 distinct (x mod 2, x mod 11) pairs, S = b+2j bijective onto [0,22) and equal to x mod 22 on 90,125 points; sister 242 mod 22 matches S on all 330,330 x of the joint period (0 disagreements); of 241 deltas 231 change the class (refused at T05) and 10 keep it (T03f only)",
+   "note": null
+  },
+  {
+   "id": "N5.5a",
+   "claim": "SD-11 arithmetic: 11^6 * 13 * 17 * 19 = 7,438,784,639, pairwise coprime, gcd with M 143, lcm 1,562,144,774,190; sector = squares mod 11.",
+   "rids": [
+    "U05-fifth2-offbyone:0060",
+    "U05-fifth2-offbyone:0061"
+   ],
+   "status": "PASS",
+   "window": "arithmetic identities",
+   "observed": "11^6 = 1,771,561 ; 13*17*19 = 4,199 ; product 7,438,784,639 = 11^6*13*17*19, pairwise coprime ; gcd(M, product) = 143, lcm(M, product) = 210*product = 1,562,144,774,190 ; squares mod 11 = {0,1,3,4,5,9}",
+   "note": null
+  },
+  {
+   "id": "N5.5b",
+   "claim": "The E-X4 wrap-around replay machinery (nnp_arrow_scale.py) is present to run.",
+   "rids": [
+    "U05-fifth2-offbyone:0060",
+    "U05-fifth2-offbyone:0061"
+   ],
+   "status": "BLOCKED(source not in repo: nnp_arrow_scale.py / E-X4)",
+   "window": "tracked repo files and upload texts",
+   "observed": "E-X4 appears in 0 tracked repo lines and 3 upload lines; nnp_arrow in 0 repo lines and 8 upload lines: no implementation of the wrap-around replay check is present",
+   "note": null
+  },
+  {
+   "id": "N5.5c",
+   "claim": "What the SD-11 readings can reject: separation for 0 < |delta| < Sigma, none at multiples of Sigma; the readings alone cannot see an exact-period replay.",
+   "rids": [
+    "U05-fifth2-offbyone:0060",
+    "U05-fifth2-offbyone:0061"
+   ],
+   "status": "PASS",
+   "window": "12,000 seeded pairs (LCG seed 20261230), 100,000 seeded pairs below Sigma, exhaustive scaled analogue period 508,079",
+   "observed": "x and x + j*Sigma agree on all four SD-11 moduli in 12,000 of 12,000 seeded pairs (j in 1, 2, 3, 210, 10^6, -1); control +1 agrees in 0; 100,000 pairs with 0 < delta < Sigma differ in 100,000; scaled {121,13,17,19} injective on 508,079, non-coprime mutant has 5,080,790 collisions; contract config D: both states admitted, splice refused at O8, forged-tag splice admitted",
+   "note": null
+  },
+  {
+   "id": "N5.6a",
+   "claim": "Defect equation D_a = (r_a - s - A*kappa) mod a = 0 inside [0, M*A_ADJ) with kappa = (g - s) mod M = floor(x/A) (T03d).",
+   "rids": [
+    "U03-fifth-operator:0087",
+    "U05-fifth2-offbyone:0062",
+    "U05-fifth2-offbyone:0063",
+    "U05-fifth2-offbyone:0064",
+    "docs-root-01:0066",
+    "docs-root-01:0067",
+    "docs-root-01:0084"
+   ],
+   "status": "PASS",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states",
+   "observed": "exhaustive over all 901,830,930 x of [0, M*A_ADJ): (g - s) mod M = floor(x/A) with 0 exceptions, D = 0 for views 30,029, 23, 37, 584 (0 nonzero); sign-flipped kappa gives D != 0 for 901,770,868 / 862,610,444 / 877,445,758 / 898,707,706 of 901,830,930 x on those views, adjacent reading +-1 for 100%; contract config C on 90,125 states: 0 nonzero D; outside the window D without E = M*A*E mod a in 396,780 of 396,780 checks and D with E = 0",
+   "note": null
+  },
+  {
+   "id": "N5.6b",
+   "claim": "+-1 on every coprime view (23, 37, 17, 19, 30,031, 30,029) is refused (T03f), foreign splices at O8.",
+   "rids": [
+    "U03-fifth-operator:0087",
+    "U05-fifth2-offbyone:0062",
+    "U05-fifth2-offbyone:0063",
+    "U05-fifth2-offbyone:0064",
+    "docs-root-01:0066",
+    "docs-root-01:0067",
+    "docs-root-01:0084"
+   ],
+   "status": "PASS",
+   "window": "config C on W0 u W1 u W2 u W3 (90,125 x), 1,081,500 mutants",
+   "observed": "config C: 1,081,500 +-1 mutants on 23, 37, 17, 19, 30,031, 30,029 over 90,125 states, 0 admitted; T03f is the first gate for every reading except the adjacent reading of the 23,301 lifted states (T05 lifted-pair lock); MUTANT_LockOnly admits 1,034,898 of them; 180,180 foreign splices refused at O8",
+   "note": null
+  },
+  {
+   "id": "N5.6c",
+   "claim": "The star lift happens strictly inside (-M*A_ADJ, M*A_ADJ), at +15,015*M and -15,014*M - 1, and boundary reads and steps agree across it.",
+   "rids": [
+    "U03-fifth-operator:0087",
+    "U05-fifth2-offbyone:0062",
+    "U05-fifth2-offbyone:0063",
+    "U05-fifth2-offbyone:0064",
+    "docs-root-01:0066",
+    "docs-root-01:0067",
+    "docs-root-01:0084"
+   ],
+   "status": "PASS",
+   "window": "bisection; 12 boundary points x 6 steps; W2 for MUTANT_NoLift",
+   "observed": "the star lifts at +450,900,450 = 15,015*M and -450,870,421 = -15,014*M - 1, both inside (-M*A_ADJ, M*A_ADJ) = (-901,830,930, 901,830,930); 12 boundary points admitted with boundary_X = x and 0 of 72 step_add steps differ from ingest(x + v); MUTANT_NoLift fails 23,267 of 30,030 W2 points (first failures at +450,915,465 refused and -450,900,451 misread) while the real contract fails 0",
+   "note": null
+  },
+  {
+   "id": "N5.6d",
+   "claim": "Stated T03f toy count 26,040 of 26,040 on (30, 31) with views 4, 6, 10, 12, and the T03d analogue inside and outside the window.",
+   "rids": [
+    "U03-fifth-operator:0087",
+    "U05-fifth2-offbyone:0062",
+    "U05-fifth2-offbyone:0063",
+    "U05-fifth2-offbyone:0064",
+    "docs-root-01:0066",
+    "docs-root-01:0067",
+    "docs-root-01:0084"
+   ],
+   "status": "PASS",
+   "window": "930 toy states; 2,000 + 6,000 seeded states x 12 moduli",
+   "observed": "toy (30, 31) views 4, 6, 10, 12: 26,040 of 26,040 inauthentic triples flagged and 0 of 3,720 authentic flagged (stated 26,040 of 26,040); analogue inside the window: 0 nonzero D in 24,000 checks; outside: D without E = M*A*E mod a in all 72,000 checks, 6,000 of 6,000 states nonzero, D with E nonzero in 0",
+   "note": null
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U03-fifth-operator:0082",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1a",
+   "result": "holds",
+   "window": "W0 = [0, 30,030); W1 = 30,030 points -450,870,420 + 30,029 i; W2 = 30,030 points -2,000,000,000 + 133,333 i; W3 = 0 and +-10^n, n = 9..57 step 3 (90,125 states per config)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0053",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1a",
+   "result": "holds",
+   "window": "W0 = [0, 30,030); W1 = 30,030 points -450,870,420 + 30,029 i; W2 = 30,030 points -2,000,000,000 + 133,333 i; W3 = 0 and +-10^n, n = 9..57 step 3 (90,125 states per config)"
+  },
+  {
+   "rid": "docs-root-01:0035",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1a",
+   "result": "holds",
+   "window": "W0 = [0, 30,030); W1 = 30,030 points -450,870,420 + 30,029 i; W2 = 30,030 points -2,000,000,000 + 133,333 i; W3 = 0 and +-10^n, n = 9..57 step 3 (90,125 states per config)"
+  },
+  {
+   "rid": "docs-root-01:0342",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1a",
+   "result": "holds",
+   "window": "W0 = [0, 30,030); W1 = 30,030 points -450,870,420 + 30,029 i; W2 = 30,030 points -2,000,000,000 + 133,333 i; W3 = 0 and +-10^n, n = 9..57 step 3 (90,125 states per config)"
+  },
+  {
+   "rid": "docs-root-01:0344",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1a",
+   "result": "holds",
+   "window": "W0 = [0, 30,030); W1 = 30,030 points -450,870,420 + 30,029 i; W2 = 30,030 points -2,000,000,000 + 133,333 i; W3 = 0 and +-10^n, n = 9..57 step 3 (90,125 states per config)"
+  },
+  {
+   "rid": "U03-fifth-operator:0082",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1d",
+   "result": "holds",
+   "window": "all 30,030 addresses x 35 single-lane faults = 1,051,050 faults; stride-7 sample (4,290 addresses) for B and the controls"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0053",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1d",
+   "result": "holds",
+   "window": "all 30,030 addresses x 35 single-lane faults = 1,051,050 faults; stride-7 sample (4,290 addresses) for B and the controls"
+  },
+  {
+   "rid": "docs-root-01:0035",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1d",
+   "result": "holds",
+   "window": "all 30,030 addresses x 35 single-lane faults = 1,051,050 faults; stride-7 sample (4,290 addresses) for B and the controls"
+  },
+  {
+   "rid": "docs-root-01:0342",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1d",
+   "result": "holds",
+   "window": "all 30,030 addresses x 35 single-lane faults = 1,051,050 faults; stride-7 sample (4,290 addresses) for B and the controls"
+  },
+  {
+   "rid": "docs-root-01:0344",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1d",
+   "result": "holds",
+   "window": "all 30,030 addresses x 35 single-lane faults = 1,051,050 faults; stride-7 sample (4,290 addresses) for B and the controls"
+  },
+  {
+   "rid": "U03-fifth-operator:0082",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1e",
+   "result": "holds",
+   "window": "exhaustive over each pair's lcm; ten A sister pairs, (M, a) for five sisters, four brute-force families"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0053",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1e",
+   "result": "holds",
+   "window": "exhaustive over each pair's lcm; ten A sister pairs, (M, a) for five sisters, four brute-force families"
+  },
+  {
+   "rid": "docs-root-01:0035",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1e",
+   "result": "holds",
+   "window": "exhaustive over each pair's lcm; ten A sister pairs, (M, a) for five sisters, four brute-force families"
+  },
+  {
+   "rid": "docs-root-01:0342",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1e",
+   "result": "holds",
+   "window": "exhaustive over each pair's lcm; ten A sister pairs, (M, a) for five sisters, four brute-force families"
+  },
+  {
+   "rid": "docs-root-01:0344",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.1e",
+   "result": "holds",
+   "window": "exhaustive over each pair's lcm; ten A sister pairs, (M, a) for five sisters, four brute-force families"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0057",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.2",
+   "result": "holds",
+   "window": "joint periods: A total 9,159,150 states; State objects on 90,125 points"
+  },
+  {
+   "rid": "U03-fifth-operator:0097",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.2",
+   "result": "holds",
+   "window": "joint periods: A total 9,159,150 states; State objects on 90,125 points"
+  },
+  {
+   "rid": "U03-fifth-operator:0021",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0058",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0185",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0027",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "U04-prime-family:0036",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "U04-prime-family:0035",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "U06-briefing-cascade:0061",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "docs-root-01:0076",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.3",
+   "result": "holds",
+   "window": "all 30,030 addresses; W1, W2 for State.sheet11"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0059",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.4",
+   "result": "holds",
+   "window": "W0 u W1 u W2 (90,125 points); joint period 330,330 for sister 242"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0060",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.5a",
+   "result": "holds",
+   "window": "arithmetic identities"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0061",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.5a",
+   "result": "holds",
+   "window": "arithmetic identities"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0060",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.5c",
+   "result": "holds",
+   "window": "12,000 seeded pairs (LCG seed 20261230), 100,000 seeded pairs below Sigma, exhaustive scaled analogue period 508,079"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0061",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.5c",
+   "result": "holds",
+   "window": "12,000 seeded pairs (LCG seed 20261230), 100,000 seeded pairs below Sigma, exhaustive scaled analogue period 508,079"
+  },
+  {
+   "rid": "U03-fifth-operator:0087",
+   "edge": {
+    "lanes": [
+     "1"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.6a",
+   "result": "holds",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0062",
+   "edge": {
+    "lanes": [
+     "1"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.6a",
+   "result": "holds",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0063",
+   "edge": {
+    "lanes": [
+     "1"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.6a",
+   "result": "holds",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0064",
+   "edge": {
+    "lanes": [
+     "1"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.6a",
+   "result": "holds",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states"
+  },
+  {
+   "rid": "docs-root-01:0066",
+   "edge": {
+    "lanes": [
+     "1"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.6a",
+   "result": "holds",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states"
+  },
+  {
+   "rid": "docs-root-01:0067",
+   "edge": {
+    "lanes": [
+     "1"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.6a",
+   "result": "holds",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states"
+  },
+  {
+   "rid": "docs-root-01:0084",
+   "edge": {
+    "lanes": [
+     "1"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N5.6a",
+   "result": "holds",
+   "window": "exhaustive over all 901,830,930 x of [0, M*A_ADJ); 90,125 contract states"
+  }
+ ],
+ "dag": [
+  {
+   "id": "N5-D1",
+   "claim": "The T32 / T05 experiment (549,120 caught, 952,380 missed, 67,995 rejected, 26,461,631 checks) reproduces.",
+   "test": "N5.1c",
+   "inputs": "the owner's T32 / T05 script or ledger (universe, fault model, schedule)",
+   "gate": "pass: every count reproduces exactly; fail: a count differs (print both)",
+   "status": "BLOCKED",
+   "next": "obtain the script; 549,120 + 952,380 = 1,501,500 matches the stated 1.50M and 26,461,631 the stated 26.46M"
+  },
+  {
+   "id": "N5-D2",
+   "claim": "E-X4: the SD-11 signature rejects wrap-around replays in nnp_arrow_scale.py.",
+   "test": "N5.5b",
+   "inputs": "nnp_arrow_scale.py (named only in the uploads 5th_operator_dec_30 and 5th_2)",
+   "gate": "pass: the script's replay check refuses every replayed state it is given; fail: a replay admitted",
+   "status": "BLOCKED",
+   "next": "obtain the file; N5.5c already shows the readings separate all |delta| < Sigma and none at multiples of Sigma, so the check must bind the event"
+  },
+  {
+   "id": "N5-D3",
+   "claim": "Non-masking fault collection: every failing gate of a state is reported, not only the first.",
+   "test": "N5.1b",
+   "inputs": "contract admit with collect-all mode",
+   "gate": "pass: a state with two breaks reports both; fail: only one",
+   "status": "PENDING",
+   "next": "a collect-all variant of admit in a scratch copy, rerun N5.1b category counts"
+  },
+  {
+   "id": "N5-D4",
+   "claim": "T03d stated 3,576 of 6,000 outside-window states have a nonzero D without E.",
+   "test": "N5.6d",
+   "inputs": "the source's 12 moduli and its 6,000-state sample",
+   "gate": "pass: 3,576 of 6,000 on that sample; fail: another count",
+   "status": "BLOCKED",
+   "next": "on the run's own 12 moduli every one of 6,000 states has nonzero D without E; the stated fraction depends on which moduli divide M*A*E"
+  },
+  {
+   "id": "N5-D5",
+   "claim": "compare_bit, the residue-native half-period compare attributed to lane 2, behaves as stated.",
+   "test": "N5.2",
+   "inputs": "compare_bit source (only NINE65 CODE_TRACE names it)",
+   "gate": "pass: compare_bit(x) = [x mod M >= M/2] on all 30,030 addresses; fail: any disagreement",
+   "status": "BLOCKED",
+   "next": "locate the source"
+  }
+ ],
+ "frictions": [
+  "Prime_family_forced Prop 3.2 prints k = (r - s) mod 11 'since 2730 = -1 mod 11'; 2730 = 2 (mod 11). Corrected form k = 6(s - r0) mod 11, which N5.3 verifies on all 30,030 addresses; the printed form is right only on the 2,730 addresses with k = 0.",
+  "The T32 / T05 counts (549,120 / 952,380 / 67,995 / 26,461,631) are stated in the uploads without the experiment that produced them; tested as BLOCKED, with 549,120 + 952,380 = 1,501,500 = the stated 1.50M.",
+  "T03d's 3,576 of 6,000 is stated without its moduli or sample; on this run's own 12 moduli all 6,000 states give a nonzero D without E, and 0 with E.",
+  "T08c defines S = b_2 + 2 j_11 without defining b_2 and j_11; N5.4 tests the reading j = 6(s - b) mod 11 and records the two other readings H1 and H2.",
+  "result.json written by a later session from the recorded out.txt (no rerun); run_meta.json records the run of 2026-12-30T19:24:28Z, 202,321 ms, rc 0."
+ ]
+}

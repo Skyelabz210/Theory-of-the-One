@@ -1,0 +1,171 @@
+N8 run: Phase 8 (signed / boundary / wrap-around positions, order-34 boundary triple, rung-wrap edges, B8 single- and double-fault counts).
+Kind: CRAM run. Contract: repository AGENTS.md through cram_preflight (loaded unchanged). Offline parts are labelled as such.
+Inputs: the upload texts 2b252e83 (5th_operator_dec_30), 8471fae9 (Off_by_one), fcbbc6f5 (Briefing_document) and d55a71ce (5th_2) are
+  2b252e83-5th_operator_dec_30.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+  8471fae9-Off_by_one.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+  fcbbc6f5-Briefing_document.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+  d55a71ce-5th_2.txt: BLOCKED(input missing in this container): cited by line only; no gate reads it
+numpy: not used (not installed; installing needs the owner's yes). Vector sweeps are exact Python integer lists / map / array.
+
+##### PART 0: CRAM setup, six configurations preflighted (setup print + controls T05, T08b, O8, T03f) before any data #####
+=== CRAM setup: C_B8 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2806790368472772
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['star reads K_star on adj and low', 'K_signed', 'boundary_X', 'Model R admission (T03f on lanes 17, 19)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_60061 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 521915282727068604
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(60061)', 'transduce(34)', 'transduce(10)', 'transduce(7066)', 'transduce(4)', 'boundary_X']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_ext17 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(17)', 'transduce(34)', 'transduce(10)', 'boundary_X']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_sis34 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 34     d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 17
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap(34)', 'transduce(34)', 'transduce(10)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_none ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce(34) must be refused (gate 3 readability)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_blocks ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 38     d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 19
+  sister 51     d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 17
+  sister 65     d = gcd(M, a) = 65    guards lanes [5, 13]            reduced modulus a/d = 1
+  sister 77     d = gcd(M, a) = 77    guards lanes [7, 11]            reduced modulus a/d = 1
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 291281690377
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['coverage and readability only']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+PART 0 done: six configurations preflighted, all controls passed (1 s)
+
+##### address tables: the 30,030 addresses of S6 by enumeration (x -> its tuple), shift tables PERM[p][d] #####
+  ADDR6: 30,030 distinct addresses; shift tables: 35 (lane p, shift d) tables of 30,030 entries (2 s)
+
+=== N8.5b (offline batch inside the CRAM run) the 16-bit domain, B8 versus B8 u {23} ===
+  ok    b1 minimum Hamming distance on [0, 65,536): B8 = 2 (agree histogram {0: 11208, 1: 24856, 2: 19930, 3: 7727, 4: 1590, 5: 218, 6: 6}), B8 u {23} = 3 ({0: 10724, 1: 24247, 2: 20173, 3: 8237, 4: 1850, 5: 296, 6: 8})
+  note  b2 recorded: D with six-lane agreement for B8: [30030, 39270, 43890, 46410, 51870, 60060] ; unordered pairs at distance 2: 121,686 ; (9,970, 40,000) is the D = 30,030 member: True
+  ok    b1 brute force on X = 1009*i (65 values) against all Y, both codes: D-formula mismatches 0
+  ok    b3 nine lanes: agree-set sizes at most 6, so the distance is >= 3
+  ok    b4 'n-2 subset' reading: B8 min 6-lane product 30,030 (not > 65,535: fails, and failing D exist), B8 u {23} min 7-lane product 510,510 (> 65,535: holds)
+  ok    b5 literal reading (DAG N8.D3): worst-case 7-lane product B8 510,510 and B8 u {23} 510,510 are EQUAL; lane 23 does not raise it (the literal word 'raise' is not observed)
+  note  recorded: the smallest prime that separates D = 30,030 (first prime outside S6 u {17, 19}): 23
+  RESULT N8.5b PASS | 16-bit minimum distance B8 = 2, B8 u {23} = 3; 6 differences with six-lane agreement, 121,686 pairs at distance 2; min 6-lane product of B8 30,030 <= 65,535, min 7-lane product of B8 u {23} 510,510 > 65,535; worst-case 7-lane product 510,510 before and after lane 23
+  (node N8.5b: 9 s ; run time so far 11 s)
+
+=== N8.5c (offline batch inside the CRAM run) exact 16-bit double-fault miscorrection / undetected counts ===
+  seven-lane address tables over 510,510 entries and 51 shift tables built (13 s)
+  B8: 69 single classes, undetected single-fault words 0 ; 1,940 double classes (127,139,840 words), undetected double-fault words 243,372 (42 s)
+  B8u23: 91 single classes, undetected single-fault words 0 ; 3,458 double classes (226,623,488 words), undetected double-fault words 0 (77 s)
+  ok    c1 B8: undetected single-fault words 0 ; undetected double-fault words 243,372 = 2 x 121,686 pairs at distance 2 (> 0); the (17, 19) deltas (9, 9) fault of word(40,000) is word(9,970)
+  ok    c2 B8 u {23}: 0 undetected single-fault words (0) and 0 undetected double-fault words (0) over 3,458 classes
+  B8 ball keys: 4,587,520 keys, 4,344,148 distinct, words in two or more balls 243,372 ; single-fault words within distance 1 of two codewords 486,744, of exactly one 4,035,240
+  B8u23 ball keys: 6,029,312 keys, 6,029,312 distinct, words in two or more balls 0 ; single-fault words within distance 1 of two codewords 0, of exactly one 5,963,776
+  ok    c3 B8 u {23}: 6,029,312 ball keys, all distinct: every one of the 65,536 x 91 single-fault words is within distance 1 of exactly one codeword
+  ok    c3 B8: 4,587,520 keys, 4,344,148 distinct; words lying in two balls 243,372 = 2 x pairs at distance 2 (243,372)
+  ok    c4 MUTANT membership test with the lane-19 (and 23) agreement dropped admits 12,111,942 double-fault words as codewords (> 0)
+  note  recorded: B8 single-fault words within distance 1 of two codewords on [0, 65,536): 486,744 ; within distance 1 of exactly one: 4,035,240
+  RESULT N8.5c PASS | B8 on 16 bits: 0 undetected singles, 243,372 undetected doubles = 2 x 121,686 distance-2 pairs, 243,372 words in two balls; B8 u {23}: 0 and 0 over 3,458 classes, 6,029,312 ball keys all distinct; dropped-agreement mutant admits 12,111,942
+  (node N8.5c: 94 s ; run time so far 106 s)
+
+##### SUMMARY (one line per node) #####
+NODE N8.5b PASS | 16-bit minimum distance B8 = 2, B8 u {23} = 3; 6 differences with six-lane agreement, 121,686 pairs at distance 2; min 6-lane product of B8 30,030 <= 65,535, min 7-lane product of B8 u {23} 510,510 > 65,535; worst-case 7-lane product 510,510 before and after lane 23
+NODE N8.5c PASS | B8 on 16 bits: 0 undetected singles, 243,372 undetected doubles = 2 x 121,686 distance-2 pairs, 243,372 words in two balls; B8 u {23}: 0 and 0 over 3,458 classes, 6,029,312 ball keys all distinct; dropped-agreement mutant admits 12,111,942
+TOTAL nodes 2: PASS 2, FAIL 0, BLOCKED 0, NOT_RUN 0 ; run time 106 s

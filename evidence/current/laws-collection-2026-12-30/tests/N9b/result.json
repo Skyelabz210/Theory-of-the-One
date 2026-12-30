@@ -1,0 +1,870 @@
+{
+ "tid": "N9b",
+ "title": "Phase 9.1-9.3: operator atlas and subcriticality, blindness removal (T30, T30b), Ramanujan cascade defect recovery, Holte carry-chain observer",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "acd21e69a1e1dad572d7311bbd46a670901e01a15995f903ec2fee13a7517c60",
+ "criteria": [
+  {
+   "id": "N9b.1a",
+   "claim": "Schema counts 12^5 = 248,832 and 12^6 = 2,985,984 (T14) and the 12-letter kernel alphabet split 6 + 2 + 1 + 3.",
+   "rids": [
+    "U03-fifth-operator:0153",
+    "U03-fifth-operator:0149"
+   ],
+   "status": "PASS",
+   "window": "exact arithmetic; all 12^5 and 12^6 words streamed",
+   "observed": "1a.1 PASS 12^5 = 248,832 by multiplication, streamed words of length 5 over 12 letters = 248,832 (stated 248,832) ; 1a.2 PASS 12^6 = 2,985,984, streamed words of length 6 = 2,985,984 (stated 2,985,984) ; 1a.3 PASS k in [2,200] with k^5 = 248,832: [12]; with k^6 = 2,985,984: [12]; 2^10*3^5 = 248,832, 2^12*3^6 = 2,985,984 ; 1a.4 PASS kernel ALPHABET_12 = ASMDQNI_RXYC: 12 distinct; ring-core ('A', 'S', 'M', 'Q', 'N', '_'), unit-inverse ('D', 'I'), branch ('R',), representative ('X', 'Y', 'C') ; 1a.m PASS MUTANT alphabets 11 and 13 letters on 5 lanes give 161,051 and 371,293, both != 248,832 (refused)",
+   "note": null
+  },
+  {
+   "id": "N9b.1b",
+   "claim": "Reduced polynomial degrees over F_p: A, S, M, Q, N, _ <= 2 on B5; Q degree 1 on F_2; D_poly p-1; I_poly p-2; X, Y p+1; C p-1 (T11).",
+   "rids": [
+    "U03-fifth-operator:0150",
+    "U05-fifth2-offbyone:0212",
+    "U05-fifth2-offbyone:0024"
+   ],
+   "status": "PASS",
+   "window": "12 operators x p in S6, every point of F_p and F_p^2; two independent routes",
+   "observed": "1b.0 PASS route A = route B coefficientwise and evaluation reproduces the table at every point: 90 (function, prime) pairs, 2,967 point evaluations ; 1b.1 PASS degrees on B5: A [1, 1, 1, 1, 1], S [1, 1, 1, 1, 1], N [1, 1, 1, 1, 1], _ [1, 1, 1, 1, 1] (all 1); M [2, 2, 2, 2, 2], Q [2, 2, 2, 2, 2] (all 2) ; 1b.2 PASS Q on F_2 has degree 1 (x^2 = x) ; 1b.3 PASS D_poly = a*b^(p-2): total degree [2, 4, 6, 10, 12] on B5 (p-1 = [2, 4, 6, 10, 12]); agrees with kernel D on every (a, b != 0); disagreements with kernel D at b = 0 (recorded): {3: 2, 5: 4, 7: 6, 11: 10, 13: 12} ; 1b.4 PASS reduced polynomial of kernel I (I(0) = 0) equals x^(p-2) coefficientwise; degree [1, 3, 5, 9, 11] on B5 (p-2 = [1, 3, 5, 9, 11]) ; 1b.5 PASS X degrees [4, 6, 8, 12, 14], Y degrees [4, 6, 8, 12, 14] on B5 (p+1 = [4, 6, 8, 12, 14]) ; 1b.6 PASS C degrees on B5 [2, 4, 6, 10, 12] (stated T11 list 2, 4, 6, 10, 12) ; 1b.m PASS MUTANT statements refuted: 35 of 35 (X deg p, Y deg p, C deg p-2, I deg p-1, D_poly deg p, M deg 1, Q deg 1 on 5 primes); Q table perturbed at one point has degree [4, 6, 10, 12] on p = 5, 7, 11, 13 (> 2) ; FRICTION: the kernel's D (passthrough value a at b = 0) has reduced degree p, not p-1; the stated p-1 holds for D_poly = a*b^(p-2) (value 0 at b = 0)",
+   "note": "The kernel's D (passthrough value a at b = 0) has reduced degree p on F_p, not p-1; the stated p-1 is the degree of D_poly = a*b^(p-2), which takes 0 at b = 0. FRICTION, recorded."
+  },
+  {
+   "id": "N9b.1c",
+   "claim": "D(a,0) and I(0) are recorded as Undefined(passthrough) in the kernel dispatcher and ledger.",
+   "rids": [
+    "U03-fifth-operator:0150"
+   ],
+   "status": "PASS",
+   "window": "9,048 calls (12 operators x 377 pairs over S6 x 2 branch bits); distinct-input grid for the ledger",
+   "observed": "1c.1 PASS independent table vs kernel dispatch_lane (status and value): 9,048 calls, 0 mismatches ; 1c.2 PASS D(a,0) Undefined(passthrough) with value a: 41 entries over S6 (sum p = 41), Ok for every b != 0: True; I(0) Undefined(passthrough) value 0: 6 entries, Ok for a != 0: True ; 1c.3 PASS EmissionLedger tallies over the distinct-input grid (2,549 inputs: unary p each, binary p^2, R with two branch bits): kernel {'Undefined(passthrough)': 81, 'RepresentativeLoss': 795, 'LaneLocal': 1673} ; from D1 {'Undefined(passthrough)': 81, 'RepresentativeLoss': 795, 'LaneLocal': 1673} ; 1c.m PASS MUTANT dispatchers detected (mismatching calls vs the independent table): D(a,0)->Ok(0) 82, I(0)->Ok(0) 82, R branch swapped 334",
+   "note": null
+  },
+  {
+   "id": "N9b.1d",
+   "claim": "Subcriticality floor arithmetic: deg <= 2 < rho(B5) = 3 (T33), with lane 3 carrying the floor.",
+   "rids": [
+    "U05-fifth2-offbyone:0024",
+    "U03-fifth-operator:0098",
+    "U03-fifth-operator:0150"
+   ],
+   "status": "PASS",
+   "window": "B5 and the six ring-core degrees",
+   "observed": "1d.1 PASS maximum degree over {A,S,M,Q,N,_} x B5 = 2, attained by M and Q on every p in B5: True ; 1d.2 PASS 2 < p for every p in B5 and 2 < min(B5) = 3 (rho(B5) = 3, STATED in 5th_2 line 86) ; 1d.3 PASS NEGATIVE CONTROL drop one lane of B5: min after dropping {3: 5, 5: 3, 7: 3, 11: 3, 13: 3} ; 1d.4 PASS NEGATIVE CONTROL lane 2 inside: M has degree 2 on F_2 and 2 < 2 is False (why lane 2 sits outside B5)",
+   "note": null
+  },
+  {
+   "id": "N9b.1e",
+   "claim": "Squaring is 2-to-1 on nonzero residues with (p+1)/2 values (7/13, 19/37) (T12).",
+   "rids": [
+    "U05-fifth2-offbyone:0216",
+    "U05-fifth2-offbyone:0224",
+    "U05-fifth2-offbyone:0214"
+   ],
+   "status": "PASS",
+   "window": "p in S6 and 37, every residue",
+   "observed": "1e.1 PASS image sizes of r -> r^2 on p = 3, 5, 7, 11, 13: [2, 3, 4, 6, 7]; nonzero images have 2 preimages and 0 has 1 (also p = 37): True ; 1e.2 PASS image fractions 7/13 and 19/37 (stated 7/13, 19/37) ; 1e.3 PASS p = 2: squaring is the identity (bijective) ; 1e.4 PASS A(.,b), S(.,b), N, _, I bijective on every p of S6: True; M(.,b) bijective iff b != 0: True; Q not injective for odd p: True ; 1e.m PASS MUTANT 'Q is bijective' refuted on B5; MUTANT image size (p-1)/2 refuted: [2, 3, 4, 6, 7] vs [1, 2, 3, 5, 6]",
+   "note": null
+  },
+  {
+   "id": "N9b.1f",
+   "claim": "Bijectivity / injectivity / non-mutuality of (X, Y) (T12, T13).",
+   "rids": [
+    "U03-fifth-operator:0150"
+   ],
+   "status": "BLOCKED(definition of 'non-mutuality' and of the T13 claim not in this repo or the uploads)",
+   "window": "all p in S6, all pairs (facts computed)",
+   "observed": "1f.facts PASS computed facts of (X, Y) on every p of S6 hold as stated in the prereg ; STATUS BLOCKED: no source says which property of (X, Y) is asserted or what non-mutuality means; no reading is chosen (DAG N9b.D1)",
+   "note": "Computed facts hold (|image| = p(p+1)/2, injective on unordered pairs, X+Y = a+b, XY = ab, reflection identity); the word 'non-mutuality' and the T13 claim are not defined in any readable source, so no reading was chosen."
+  },
+  {
+   "id": "N9b.2a",
+   "claim": "T30 single-lane model: 1,051,050 attempts; A = 11 misses 750,750.",
+   "rids": [
+    "U03-fifth-operator:0067",
+    "U03-fifth-operator:0154",
+    "U05-fifth2-offbyone:0257"
+   ],
+   "status": "PASS",
+   "window": "every x in [0,30030), every lane, every other value: 1,051,050 faults",
+   "observed": "2a.1 PASS attempts per lane ['30,030', '60,060', '120,120', '180,180', '300,300', '360,360'], total 1,051,050 = 30,030 x 35 (stated 1,051,050) ; 2a.2 PASS A = 11 misses per lane ['30,030', '60,060', '120,120', '180,180', '0', '360,360'], total 750,750 = 30,030 x 25 (stated 750,750 of 1,051,050) ; 2a.3 PASS fault deltas d = r' - x form 70 classes (70 = 2 x 35), each with M - (M/p)c faults: True ; 2a.4 PASS accepted vectors (repo receipt f05/receipts/exact-controls.log): A=4 [0, 20020, 48048, 77220, 136500, 166320], A=17 [0, 0, 0, 0, 0, 0], A=121 [0, 0, 0, 0, 0, 9240], A=484 [0, 0, 0, 0, 0, 0] ; 2a.m PASS MUTANT acceptance 'A divides r'' gives 95,550 misses for A = 11 (!= 750,750); MUTANT half set (v below the true residue) gives 525,525 attempts and 375,375 misses (!= stated)",
+   "note": null
+  },
+  {
+   "id": "N9b.2b",
+   "claim": "Check moduli A = 17, 19, 23 miss 0; every coprime A >= 13 misses 0; first clean detector 17.",
+   "rids": [
+    "U03-fifth-operator:0067",
+    "U03-fifth-operator:0070",
+    "U05-fifth2-offbyone:0257"
+   ],
+   "status": "PASS",
+   "window": "brute force A in {17,19,23} and 43 cross-check moduli; histogram A in [1,3000]",
+   "observed": "2b.1 PASS brute force: A = 17, 19, 23 miss {17: 0, 19: 0, 23: 0} of 1,051,050 ; 2b.2 PASS every A in [13,3000] coprime to M misses 0: 574 moduli checked ; 2b.3 PASS histogram misses = brute-force misses on 43 cross-check moduli ([1,40], 121, 323, 484): mismatches [] ; 2b.4 PASS smallest A >= 2 with 0 misses: 17 (f05 receipt: 'First full-window clean detector A=17') ; 2b.m PASS MUTANT 'every A >= 13 suffices' refuted: A = 13 misses 690,690; MUTANT 'coprime alone suffices' refuted: A = 1 misses 1,051,050",
+   "note": null
+  },
+  {
+   "id": "N9b.2c",
+   "claim": "T30b: A = 17 misses 15 8-bit deltas; 323 = 17 x 19 misses 0.",
+   "rids": [
+    "U03-fifth-operator:0068",
+    "U03-fifth-operator:0155",
+    "U05-fifth2-offbyone:0258"
+   ],
+   "status": "PASS",
+   "window": "deltas [1,255]; A in {11,17,19,23,323} and primes in (255,3000]",
+   "observed": "2c.1 PASS invisible deltas in [1,255]: {11: 23, 17: 15, 19: 13, 23: 11, 323: 0} (stated A = 17: 15; 323: 0) ; 2c.2 PASS the 15 blind deltas of 17 are all seen by every prime in (255,3000] (376 primes), by 323 and by 19: True ; 2c.m PASS MUTANT windows give 16 ([0,255]), 14 (signed, no 0), 14 ([1,254]): all != 15",
+   "note": null
+  },
+  {
+   "id": "N9b.2d",
+   "claim": "Shared-factor blindness: a target b dividing M cannot see a corrupted winding; coprime targets can (blindness removal by sliding).",
+   "rids": [
+    "U03-fifth-operator:0069",
+    "U03-fifth-operator:0070"
+   ],
+   "status": "PASS",
+   "window": "b in [2,400], e in [1,b), nine fixed X",
+   "observed": "2d.1 PASS transduction identity X mod b = ((X mod M) mod b + (M mod b)(K mod b)) mod b on 9 X x b in [2,400] ; 2d.2 PASS b in {3, 5, 11}: invisible corruptions 16 of 16 ; 2d.3 PASS b in {17, 19, 23}: visible corruptions 56 of 56 ; 2d.4 PASS for all b in [2,400], every e in [1,b) and the 9 X: invisible iff (b/gcd(M,b)) | e ; 2d.m PASS MUTANT formula without the winding term reproduces X mod b for b not dividing M: refuted at 1421 (b, X) points",
+   "note": null
+  },
+  {
+   "id": "N9b.2e",
+   "claim": "Blindness dataset counts: 0/6,144 on bell x2; T46 6,144 / 5,835 / 5,712; T30 10,510,500 checks.",
+   "rids": [
+    "U05-fifth2-offbyone:0257",
+    "U05-fifth2-offbyone:0259"
+   ],
+   "status": "BLOCKED(definitions not in this repo: the bell x2 dataset, the T46 fault set, the ten check moduli of T30)",
+   "window": "arithmetic only",
+   "observed": "2e.arith PASS arithmetic only: 10,510,500 = 10 x 1,051,050 = {2: 2, 3: 1, 5: 3, 7: 2, 11: 1, 13: 1}; 6,144 = {2: 11, 3: 1}; 5,835 = {3: 1, 5: 1, 389: 1}; 5,712 = {2: 4, 3: 1, 7: 1, 17: 1} ; STATUS BLOCKED: nothing fitted to the numbers (DAG N9b.D3, N9b.D4)",
+   "note": null
+  },
+  {
+   "id": "N9b.3a",
+   "claim": "Cascade objects A = theta^2, t, L_s, its inverse, u_j closed forms and Table 3 (42 entries, u(17)).",
+   "rids": [
+    "U03-fifth-operator:0056",
+    "U05-fifth2-offbyone:0087",
+    "U05-fifth2-offbyone:0088",
+    "U05-fifth2-offbyone:0089"
+   ],
+   "status": "PASS",
+   "window": "series to q^91; s in [-20,60] closed forms; d = 12 inverse at eight s",
+   "observed": "3a.1 PASS to q^91: A = theta^2 equals the brute-force r_2(n) True and the eta form f(-q)^4/f(q^2)^2 True; t from the eta product equals q S^4 theta_4^4/theta_3^8 True ; 3a.2 PASS c_{j+1,j} = 4(s-6j) and (L_s^-1)_{i+1,i} = -4(s-6i) for s in [-5,40), i in [1,11] ; 3a.3 PASS exact inverse of L_s by forward substitution = [t^n] q^i A^-s at d = 12 for s in {-3,0,9,11,13,15,17,30} ; 3a.4 PASS u_2 = -4(s-6), u_3 = 4(2s^2-47s+213) and the u_4, u_5, u_6 closed forms of scripts/check_core.py (sha256 4177f49d595b8c1d) hold for every s in [-20,60]: True; 47^2 - 8*213 = 505; u_2(9) = -12 = u_2(11) + 8 ; 3a.5 PASS Table 3: 42 of 42 entries agree; u(17) = [1, -44, -32, -5056, -227266, -10662760]; rows of L_17^-1 = [[1], [-44, 1], [-32, -20, 1], [-5056, -236, 4, 1]] ; 3a.m PASS MUTANT u_8(11) = -34,111,822,529 refused (computed -34,111,822,528); MUTANT s = 11 row against the computed s = 15 row refused",
+   "note": null
+  },
+  {
+   "id": "N9b.3b",
+   "claim": "Table VI lines: k(7) = (728), k(9) = (24,416, -256), k(11) = (1,109,416, -944,768), k(15) = (5,980,796,664, -42,401,497,344, 1,224,439,808) and the cascade identity.",
+   "rids": [
+    "U03-fifth-operator:0056",
+    "U05-fifth2-offbyone:0087"
+   ],
+   "status": "PASS",
+   "window": "s in {7,9,11,15}, n in [1,60]",
+   "observed": "3b.1 PASS Euler numbers E_10 = -50,521, E_14 = -199,360,981; N_11 = 50521/2, N_15 = 199360981/2 ; 3b.2 PASS V(n) = N_s (r_2s(n) - [q^n] E_s) is an integer for n in [1,60], s in {7, 9, 11, 15} ; 3b.3 PASS triangular solve: k(7) = [728], k(9) = [24416, -256], k(11) = [1109416, -944768], k(15) = [5980796664, -42401497344, 1224439808] (paper's printed numbers) ; 3b.4 PASS cascade identity V(n) = sum_{j<=d} c_nj k_j for every n in [1,60] at s = 7, 9, 11, 15 (all residuals zero) ; 3b.m PASS MUTANT k_2 + 1 (k_1 + 1 at s = 7, d = 1) breaks the identity at 4 of 4 lines; dropping (-1)^((s-1)/2) breaks V(1) = k_1 at 3 of 3 lines (s = 7, 11, 15; at s = 9 the sign is +1)",
+   "note": null
+  },
+  {
+   "id": "N9b.3c",
+   "claim": "Theorem 9 defect series: R_1 = -e_1, R_2..R_d = 0, tail law; gcd(R_3..R_8) = 12,288 and Theorem 9a; e_1 recovered from R_1.",
+   "rids": [
+    "U03-fifth-operator:0057",
+    "U03-fifth-operator:0058",
+    "U03-fifth-operator:0156",
+    "U05-fifth2-offbyone:0092",
+    "U05-fifth2-offbyone:0093"
+   ],
+   "status": "PASS",
+   "window": "six (s, e_1) pairs, n < 40, N in (d,30)",
+   "observed": "3c.1 PASS slip e_i at every i <= d, solving R_n = 0 for n in (i,d] gives k_n' - k_n = (L_s^-1)_ni e_i, for the six (s, e) pairs [(11, 6144), (15, 7), (15, 6144), (11, 7), (9, 6144), (13, 6144)] ; 3c.2 PASS R_1 = -e_1 ((11,6144): -6144, (15,7): -7, (15,6144): -6144, (11,7): -7, (9,6144): -6144, (13,6144): -6144), R_2 = ... = R_d = 0, R_n = e_1 sum_{d<j<=n} c_nj u_j for d < n < 40 at all six pairs ; 3c.3 PASS s = 11, e_1 = 6,144: gcd(R_3..R_8) = 12,288 (stated 12,288 = 2 x 6,144), gcd(R_3..R_9) = 6,144 = |e_1|; Theorem 9a for every N in (d,30) at the six pairs: True ; 3c.4 PASS e_1 recovered as -R_1 exactly for e_1 in {6144, 7, -1, 1000003} at s = 11 and 15 ; 3c.m PASS MUTANT sign claim R_1 = +e_1 refuted (R_1 = -6144); MUTANT slip in k_2: R_1 = 0 (0, so the law reads k_1); MUTANT u_3 + 1 in the prediction breaks Theorem 9: True",
+   "note": null
+  },
+  {
+   "id": "N9b.3d",
+   "claim": "Lane blindness: sees iff e not 0 mod b/gcd(.,b); step-2 law s = 6 mod p; step-3 law (505); unblinded-lane selection (lanes 11, 13 at step 3; lane 5 at s = 15 vs 11).",
+   "rids": [
+    "U03-fifth-operator:0060",
+    "U03-fifth-operator:0061",
+    "U03-fifth-operator:0062",
+    "U03-fifth-operator:0063",
+    "U03-fifth-operator:0072",
+    "U05-fifth2-offbyone:0090",
+    "U05-fifth2-offbyone:0091"
+   ],
+   "status": "PASS",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p",
+   "observed": "3d.1 PASS lane b sees e_i iff e_i != 0 mod b/gcd((L_s^-1)_ni, b), equal to the direct test on 2,341,584 checks (s in [-40,60], n in [2,9], i < n, 12 lanes, e in [0,2b)) ; 3d.2 PASS step-2 law: odd p | u_2(s) iff s = 6 mod p for all 45 odd primes below 200 (u_2 computed from the series for s in [0,200)); lane 5 blind at s = 11 (u_2 = -20), sees at s = 15 (u_2 = -36) ; 3d.3 PASS step-3 blind classes: {3: [0, 1], 5: [3], 7: [1, 5], 11: [], 13: [], 19: [4, 10], 101: [37]}; 'blind at step 3 for some s iff 505 is a square mod p (0 included)' holds for all 26 odd primes below 104: True (505 = 0 mod 5 and mod 101) ; 3d.4 PASS e_1 = 6,144: step-2 offsets u_2(11) e_1 = -122,880 (lane 5 blind), u_2(15) e_1 = -221,184 (lane 5 sees); lanes 11 and 13 see step 3 at s = 11 and 15 ; 3d.5 PASS R_1 = -6,144 is seen by lanes [5, 7, 11, 13] (lanes 2 and 3 divide it); a slip e_1 = 1 is seen by [2, 3, 5, 7, 11, 13] ; FRICTION (wording): 'reading R_1 directly restores full visibility' holds lane by lane only for slips coprime to the lane; for e_1 = 6,144 = 2^11 x 3 lanes 2 and 3 do not see R_1 ; 3d.m PASS MUTANT 'lane 3 blind iff s = 0, 2 mod 3' refuted; MUTANT 'lane 11 blind at step 3 for some s' refuted; MUTANT step-2 law with s = 5 mod p refuted",
+   "note": null
+  },
+  {
+   "id": "N9b.3e",
+   "claim": "Lane 2 parity: u_n(s) odd exactly at n in {9, 17, 33} for n <= 34, and u_n(s) = u_n(0) mod 4 (Theorems 14, 17).",
+   "rids": [
+    "U03-fifth-operator:0064",
+    "U03-fifth-operator:0065"
+   ],
+   "status": "FAIL",
+   "window": "s in [-16,48], n in [2,34], series order 40; control at n = 49, s = 0",
+   "observed": "3e.1 PASS u_n(s) odd exactly for n in {9, 17, 33} (n in [2,34]) for every s in [-16,48]; at s = 0: [9, 17, 33] ; 3e.2 PASS u_n(s) = u_n(0) mod 4 for n in [1,34], s in [-16,48] (the paper's Theorem 10; the doc cites Theorem 14) ; 3e.m FAIL MUTANT exception set {9,17,33,49} refuted iff u_49(0) is even (series extended to order 51 for this control only, s = 0): u_49(0) mod 2 = 1 ; FINDING: u_49(0) is odd, so the 'mutant' set {9,17,33,49} is not refuted at n = 49; the repository's own record (universal-cascade outputs/check_arith.json) lists the odd steps <= 200 as 1, 9, 17, 33, 49, 57, 89, ..., so n = 49 is a true odd step; the mutant was mis-specified in the prereg (the claim under test, {9, 17, 33} for n <= 34, holds)",
+   "note": "The claim holds: odd steps exactly {9, 17, 33} for n in [2,34] at every s of the window, and the mod-4 invariance holds. The registered mutant {9, 17, 33, 49} was expected to be refuted at n = 49, but u_49(0) is odd: 49 is a true odd step (the repository's universal-cascade outputs/check_arith.json lists the odd steps <= 200 as 1, 9, 17, 33, 49, 57, 89, ...). The FAIL is the prereg's mis-specified mutant, not the law."
+  },
+  {
+   "id": "N9b.3f",
+   "claim": "Wording of 5th_2 section 4.1: at s = 11 lane 2 is blind across steps 2..8 because u_n(s) = 0 mod 4.",
+   "rids": [
+    "U05-fifth2-offbyone:0091"
+   ],
+   "status": "FAIL",
+   "window": "s = 11, n in [2,8]",
+   "observed": "3f.1 FAIL u_n(11) mod 4 for n in [2,8]: {2: 0, 3: 0, 4: 0, 5: 2, 6: 0, 7: 0, 8: 0} (EXPECTED to fail at n = 5: u_5(11) = -315,770)",
+   "note": "Expected FAIL, registered so: u_5(11) = -315,770 = 2 mod 4. What holds is the mod-2 statement: every u_n(11) for n in [2,8] is even, so lane 2 is blind there; the printed 'mod 4' is off by one power of 2 at n = 5."
+  },
+  {
+   "id": "N9b.4a",
+   "claim": "Holte chain definition, Eulerian numbers, the (36, 2) worked chain and the T_d posterior.",
+   "rids": [
+    "U05-fifth2-offbyone:0126",
+    "U05-fifth2-offbyone:0128",
+    "U05-fifth2-offbyone:0223",
+    "U05-fifth2-offbyone:0227"
+   ],
+   "status": "PASS",
+   "window": "Eulerian n <= 12; 59 (n, M) pairs with M^n <= 20,000 by direct enumeration",
+   "observed": "4a.1 PASS Eulerian recurrence = descent counts of permutations for n <= 8: True; row sums n! and symmetry for n <= 12: True ; 4a.2 PASS prefix-sum chain = direct enumeration of all M^n digit tuples on 85 (n, M) pairs with M^n <= 20,000 ; 4a.3 PASS (M, n) = (36, 2): P = [['37/72', '35/72'], ['35/72', '37/72']]; posterior after digit 0 at carry 0 = ['1/36', '35/36'] (direct over the 1,296 pairs) = ['1/36', '35/36'] (from T_d); P(0|0) = (M+1)/(2M) = 37/72 ; 4a.m PASS MUTANT digit law with digit 0 doubled and MUTANT carry rule floor((c+S)/(M+1)) each break stationarity of the Eulerian vector for every (n, M) in [3,5] x [2,5]",
+   "note": null
+  },
+  {
+   "id": "N9b.4b",
+   "claim": "Eulerian stationary law pi_j = A(n,j)/n! and eigenvalues M^-r (T15).",
+   "rids": [
+    "U03-fifth-operator:0157",
+    "U05-fifth2-offbyone:0129",
+    "U05-fifth2-offbyone:0226"
+   ],
+   "status": "PASS",
+   "window": "n in [2,9], M in [2,10] (72 pairs) and M = 30,030 for n in [2,9]",
+   "observed": "4b.1 PASS pi_j = A(n,j)/n! is stationary and sums to 1 on all 72 pairs (n in [2,9], M in [2,10]): True; and at M = 30,030 by direct counting for n in [2,9]: True ; 4b.2 PASS characteristic polynomial of P = prod_{r<n} (x - M^-r) exactly (Faddeev-LeVerrier in Fractions) on all 72 pairs ; 4b.3 PASS (M, n) = (13, 3): eigenvalues {1, 1/13, 1/169}, pi = (1/6, 2/3, 1/6); (36, 2): {1, 1/36}, (1/2, 1/2) ; 4b.4 PASS the 49-pair T15 window n, M in [2,8] is a subset of the 72 pairs above (49 of 72) ; 4b.m PASS MUTANT eigenvalues (M+1)^-r refuted on 72 of 72 pairs; MUTANT pi = binom(n-1,j)/2^(n-1) not stationary on 63 of 63 pairs with n >= 3",
+   "note": null
+  },
+  {
+   "id": "N9b.4c",
+   "claim": "Detailed balance for n <= 3, directed 4-cycle at n = 4 with J_01 = -(M^2-1)/(144M^3), circulation (T16, T17c).",
+   "rids": [
+    "U03-fifth-operator:0158",
+    "U03-fifth-operator:0159",
+    "U05-fifth2-offbyone:0130",
+    "U05-fifth2-offbyone:0131",
+    "U05-fifth2-offbyone:0228"
+   ],
+   "status": "PASS",
+   "window": "M in [2,40] and 30,030; n in [2,9]",
+   "observed": "4c.1 PASS n = 2, 3: J_ij = 0 for every pair at every M in [2,40] and 30,030 ; 4c.2 PASS n = 4: J_01 = J_13 = -(M^2-1)/(144M^3), J_02 = J_23 = +(M^2-1)/(144M^3), J_03 = J_12 = 0, net flow cycle 0->2->3->1->0, row sums 0, at every M of the window ; 4c.3 PASS n in [5,9]: some J_ij != 0 at every M of the window ; 4c.4 PASS C(M,4) = (M^2-1)/(36M^3) on the window: True; C(10,n) n = 2..6: ['0', '0', '11/4000', '231/200000', '119251/60000000'] ; 4c.m PASS MUTANT 143 in place of 144 refused; MUTANT positive currents over i<j only gives 11/8000 at M = 10, n = 4 (half of 11/4000); MUTANT reversed cycle 0->1->3->2->0 refused",
+   "note": null
+  },
+  {
+   "id": "N9b.4d",
+   "claim": "Flux polynomial laws n = 4..12: (M^2 - 1) divisibility, centrosymmetry, anti-diagonal zeros (T16-T20).",
+   "rids": [
+    "U03-fifth-operator:0160",
+    "U05-fifth2-offbyone:0132",
+    "U05-fifth2-offbyone:0133",
+    "U05-fifth2-offbyone:0233",
+    "U05-fifth2-offbyone:0234"
+   ],
+   "status": "FAIL",
+   "window": "282 unordered pairs, n in [4,12], exact interpolation with held-out checks, M = 1 and 30,030",
+   "observed": "4d.1 PASS 282 unordered pairs over n = 4..12 interpolated from M = 2..n+2 agree at the 6 held-out M, at M = 1 and at M = 30,030 (direct counting) ; 4d.2 PASS N_ij(0) = 0 for every pair, so p_ij = N_ij/x is a polynomial of degree <= n ; 4d.3 PASS (x^2 - 1) divides p_ij for every pair, n = 4..12 ; 4d.4 PASS centrosymmetry N_{n-1-i,n-1-j} = N_ij as polynomials ; 4d.5 PASS anti-diagonal N_{i,n-1-i} = 0 identically ; 4d.m FAIL MUTANT index-slip law J_{n-1-i,j} = J_ij fails at every n: True; MUTANT fit with n nodes fails a held-out check for at least one pair at every n: False ; FINDING: deg N_ij <= n-1 at every n tested, so n nodes are not 'one too few' (n nodes determine N_ij exactly); the registered mutant cannot fail; deg p_ij <= n-2",
+   "note": "All five laws hold on all 282 pairs. The FAIL is the registered mutant 'a fit with n nodes (one too few) must fail a held-out check at every n': deg N_ij = n-1 at every n in [4,12], so n nodes determine N_ij exactly and the mutant passes everywhere. Finding: deg p_ij <= n-2, one less than the prereg's bound n."
+  },
+  {
+   "id": "N9b.4e",
+   "claim": "Reflection law T20r, 35/35 for n = 4..10, read with -M on the right side.",
+   "rids": [
+    "U03-fifth-operator:0160",
+    "U05-fifth2-offbyone:0134",
+    "U05-fifth2-offbyone:0237"
+   ],
+   "status": "PASS",
+   "window": "n in [4,10], j in [1,n-2] (35 equations); n = 11, 12 recorded",
+   "observed": "4e.1 PASS p_0j(x) = (-1)^(n-1) p_0,n-1-j(-x): 35 of 35 equations for n = 4..10 (stated 35/35); n = 11, 12 (recorded): 19 of 19 ; 4e.m PASS MUTANT sign (-1)^n: holds for 0 of 35 (refused)",
+   "note": null
+  },
+  {
+   "id": "N9b.4f",
+   "claim": "Resonance locus: integer zeros M >= 2 of J_0,n-2 are {2..floor((n-1)/2)} through n = 12 (T20).",
+   "rids": [
+    "U03-fifth-operator:0161",
+    "U05-fifth2-offbyone:0136",
+    "U05-fifth2-offbyone:0235",
+    "U05-fifth2-offbyone:0236"
+   ],
+   "status": "PASS",
+   "window": "every integer M in [2, Cauchy bound], n in [4,12]",
+   "observed": "4f.1 PASS integer zeros M >= 2 of J_0,n-2 in [2, Cauchy bound]: {4: [], 5: [2], 6: [2], 7: [2, 3], 8: [2, 3], 9: [2, 3, 4], 10: [2, 3, 4], 11: [2, 3, 4, 5], 12: [2, 3, 4, 5]} (expected {2..floor((n-1)/2)}, empty at n = 4) ; 4f.2 PASS binary resonances J_03^(5)(2) = J_14^(5)(2) = 0 and J_04^(6)(2) = J_15^(6)(2) = 0 ; 4f.m PASS MUTANT locus {2..floor(n/2)} refuted (fails at n = [4, 6, 8, 10, 12]); MUTANT {2..floor((n-2)/2)} refuted (fails at n = [5, 7, 9, 11]) ; recorded: the prereg's parenthetical predicted the failing n as [6, 8, 10, 12] and [5, 7, 9, 11]; observed [4, 6, 8, 10, 12] and [5, 7, 9, 11] (FRICTION, off by one in the prediction: at n = 4 floor(4/2) = 2 gives {2} while the locus is empty)",
+   "note": "Root sets as stated at every n in [4,12]. The prereg's parenthetical predicted the mutant {2..floor(n/2)} to fail at n = 6, 8, 10, 12; it also fails at n = 4 (floor(4/2) = 2 gives {2}, the locus is empty). The gate is the registered refutation, which holds."
+  },
+  {
+   "id": "N9b.4g",
+   "claim": "Reflection law read literally with the same M on both sides.",
+   "rids": [
+    "U05-fifth2-offbyone:0134",
+    "U05-fifth2-offbyone:0237"
+   ],
+   "status": "FAIL",
+   "window": "n in [4,10], 35 equations",
+   "observed": "4g.1 FAIL p_0j(x) = (-1)^(n-1) p_0,n-1-j(x) literally: 5 of 35 equations hold (EXPECTED to fail; the printed form needs -M on the right side, N9b.4e)",
+   "note": "Expected FAIL, registered so: the literal same-M reading holds for 5 of 35 equations; the -M reading of N9b.4e holds for 35 of 35."
+  },
+  {
+   "id": "N9b.4h",
+   "claim": "Dobrushin contraction closed forms and lim M delta = A(n-1, floor((n-2)/2))/(n-2)!.",
+   "rids": [
+    "U05-fifth2-offbyone:0135",
+    "U05-fifth2-offbyone:0229",
+    "U05-fifth2-offbyone:0230",
+    "U05-fifth2-offbyone:0231",
+    "U05-fifth2-offbyone:0232"
+   ],
+   "status": "PASS",
+   "window": "n in [2,6], M in [2,9]; M = 30,030 recorded",
+   "observed": "4h.1 PASS delta(P) = 1/M (n = 2, 3), (2M^2-1)/M^3 (4), (11M^2-5)/(6M^3) (5), (11M^4-15M^2+8)/(4M^5) (6) on M in [2,9] ; 4h.2 PASS lim M delta from the leading coefficients of the closed forms = {2: '1', 3: '1', 4: '2', 5: '11/6', 6: '11/4'} = A(n-1, floor((n-2)/2))/(n-2)! = {2: '1', 3: '1', 4: '2', 5: '11/6', 6: '11/4'} ; 4h.m PASS MUTANT (11M^2-4)/(6M^3) at n = 5 refused",
+   "note": null
+  },
+  {
+   "id": "N9b.4i",
+   "claim": "Ledger tallies (T15e 156 checks, T16-T20r) and the all-n symbolic proof.",
+   "rids": [
+    "U05-fifth2-offbyone:0155",
+    "U05-fifth2-offbyone:0156"
+   ],
+   "status": "BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; all-n symbolic proof is Open Obligation O10 in the source)",
+   "window": "none",
+   "observed": "STATUS BLOCKED: nothing computed here is offered as a substitute ; 4i.none PASS no gate (status forced BLOCKED)",
+   "note": null
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U03-fifth-operator:0150",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1b",
+   "result": "holds",
+   "window": "12 operators x p in S6, every point of F_p and F_p^2; two independent routes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0212",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1b",
+   "result": "holds",
+   "window": "12 operators x p in S6, every point of F_p and F_p^2; two independent routes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0024",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1b",
+   "result": "holds",
+   "window": "12 operators x p in S6, every point of F_p and F_p^2; two independent routes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0024",
+   "edge": {
+    "lanes": [
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1d",
+   "result": "holds",
+   "window": "B5 and the six ring-core degrees"
+  },
+  {
+   "rid": "U03-fifth-operator:0098",
+   "edge": {
+    "lanes": [
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1d",
+   "result": "holds",
+   "window": "B5 and the six ring-core degrees"
+  },
+  {
+   "rid": "U03-fifth-operator:0150",
+   "edge": {
+    "lanes": [
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1d",
+   "result": "holds",
+   "window": "B5 and the six ring-core degrees"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0216",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1e",
+   "result": "holds",
+   "window": "p in S6 and 37, every residue"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0224",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1e",
+   "result": "holds",
+   "window": "p in S6 and 37, every residue"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0214",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.1e",
+   "result": "holds",
+   "window": "p in S6 and 37, every residue"
+  },
+  {
+   "rid": "U03-fifth-operator:0067",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2a",
+   "result": "holds",
+   "window": "every x in [0,30030), every lane, every other value: 1,051,050 faults"
+  },
+  {
+   "rid": "U03-fifth-operator:0154",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2a",
+   "result": "holds",
+   "window": "every x in [0,30030), every lane, every other value: 1,051,050 faults"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0257",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2a",
+   "result": "holds",
+   "window": "every x in [0,30030), every lane, every other value: 1,051,050 faults"
+  },
+  {
+   "rid": "U03-fifth-operator:0067",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2b",
+   "result": "holds",
+   "window": "brute force A in {17,19,23} and 43 cross-check moduli; histogram A in [1,3000]"
+  },
+  {
+   "rid": "U03-fifth-operator:0070",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2b",
+   "result": "holds",
+   "window": "brute force A in {17,19,23} and 43 cross-check moduli; histogram A in [1,3000]"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0257",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2b",
+   "result": "holds",
+   "window": "brute force A in {17,19,23} and 43 cross-check moduli; histogram A in [1,3000]"
+  },
+  {
+   "rid": "U03-fifth-operator:0069",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2d",
+   "result": "holds",
+   "window": "b in [2,400], e in [1,b), nine fixed X"
+  },
+  {
+   "rid": "U03-fifth-operator:0070",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.2d",
+   "result": "holds",
+   "window": "b in [2,400], e in [1,b), nine fixed X"
+  },
+  {
+   "rid": "U03-fifth-operator:0060",
+   "edge": {
+    "lanes": [
+     "5",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U03-fifth-operator:0061",
+   "edge": {
+    "lanes": [
+     "5",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U03-fifth-operator:0062",
+   "edge": {
+    "lanes": [
+     "5",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U03-fifth-operator:0063",
+   "edge": {
+    "lanes": [
+     "5",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U03-fifth-operator:0072",
+   "edge": {
+    "lanes": [
+     "5",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0090",
+   "edge": {
+    "lanes": [
+     "5",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0091",
+   "edge": {
+    "lanes": [
+     "5",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U03-fifth-operator:0060",
+   "edge": {
+    "family": "residue:505 square mod p"
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3d",
+   "result": "holds",
+   "window": "s in [-40,60], n in [2,9], 12 lanes; odd primes < 200; residues mod p"
+  },
+  {
+   "rid": "U03-fifth-operator:0064",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3e",
+   "result": "holds (claim); registered mutant not refuted at n = 49",
+   "window": "s in [-16,48], n in [2,34], series order 40; control at n = 49, s = 0"
+  },
+  {
+   "rid": "U03-fifth-operator:0065",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.3e",
+   "result": "holds (claim); registered mutant not refuted at n = 49",
+   "window": "s in [-16,48], n in [2,34], series order 40; control at n = 49, s = 0"
+  },
+  {
+   "rid": "U03-fifth-operator:0158",
+   "edge": {
+    "family": "residue:M^2-1 = 30,029 x 30,031 (star anchors)"
+   },
+   "basis": "COMPUTED",
+   "test": "N9b.4c",
+   "result": "holds",
+   "window": "M in [2,40] and 30,030; n in [2,9]"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0259",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "MENTIONED",
+   "test": "N9b.2e",
+   "result": "untested",
+   "window": "arithmetic only (6,144 = 2^11 x 3)"
+  }
+ ],
+ "dag": [
+  {
+   "id": "N9b.D1",
+   "claim": "T13 and 'non-mutuality of (X, Y)' as stated",
+   "test": "N9b.1f",
+   "inputs": "the notebook ledger entries T12-T13 (NINE65_v7) or the owner's sentence",
+   "gate": "pass: the stated property of (X, Y) reproduced exactly under the stated definition; fail: any exhaustive disagreement",
+   "status": "BLOCKED",
+   "next": "obtain the definition"
+  },
+  {
+   "id": "N9b.D2",
+   "claim": "DKAM subcritical degree bound beyond the arithmetic 2 < 3",
+   "test": "N9b.1d",
+   "inputs": "QmnfNS_Extended.lean (t_infinite_dkam_ns) and the notebook's statement of the bound",
+   "gate": "pass: the Lean statement builds and its hypotheses match deg <= 2 < rho(B5); fail: otherwise",
+   "status": "BLOCKED",
+   "next": "obtain the Lean file"
+  },
+  {
+   "id": "N9b.D3",
+   "claim": "T30 '10,510,500 checks' = 10 x 1,051,050",
+   "test": "N9b.2e",
+   "inputs": "the list of the ten check moduli",
+   "gate": "pass: the ten moduli give 10,510,500 attempts with the stated misses; fail: otherwise",
+   "status": "BLOCKED",
+   "next": "obtain the list"
+  },
+  {
+   "id": "N9b.D4",
+   "claim": "'0/6,144 caught on bell x2' and T46 (6,144; 5,835; 5,712)",
+   "test": "N9b.2e",
+   "inputs": "the bell x2 dataset and the T46 fault set",
+   "gate": "pass: the four counts reproduce exactly; fail: any differs",
+   "status": "BLOCKED",
+   "next": "obtain the dataset (the uploads that name it are also not restored in this container)"
+  },
+  {
+   "id": "N9b.D5",
+   "claim": "T15e '156 checks' and the T16-T20r tallies",
+   "test": "N9b.4i",
+   "inputs": "ledger definitions",
+   "gate": "pass: the tallies reproduce; fail: otherwise",
+   "status": "BLOCKED",
+   "next": "obtain the ledger"
+  },
+  {
+   "id": "N9b.D6",
+   "claim": "all-n proof of the flux laws (O10)",
+   "test": "N9b.4d",
+   "inputs": "Faulhaber-sum derivation of N_ij(x) for general n",
+   "gate": "pass: symbolic identities for every n; fail: a counterexample n",
+   "status": "PENDING",
+   "next": "derive N_ij in closed form; note deg N_ij = n-1 observed for n = 4..12"
+  },
+  {
+   "id": "N9b.D7",
+   "claim": "resonance locus {2..floor((n-1)/2)} beyond n = 12",
+   "test": "N9b.4f",
+   "inputs": "flux polynomials for n = 13..16",
+   "gate": "pass: integer roots equal the locus; fail: otherwise",
+   "status": "PENDING",
+   "next": "rational-root search through divisors of the constant term"
+  },
+  {
+   "id": "N9b.D8",
+   "claim": "lane-2 odd-step set beyond n = 34",
+   "test": "N9b.3e",
+   "inputs": "series to order 201",
+   "gate": "pass: odd steps equal the repository's list 1, 9, 17, 33, 49, 57, 89, 105, ...; fail: otherwise",
+   "status": "PENDING",
+   "next": "extend the series; this run already confirms n = 49 odd at s = 0"
+  },
+  {
+   "id": "N9b.D9",
+   "claim": "CRAM-run restatement of T30 and T30b with the corrected contract (17, 19 as extension lanes or sisters, read by transduce)",
+   "test": "N9b.2a",
+   "inputs": "the contract module through cram_preflight",
+   "gate": "pass: the contract refuses all 1,051,050 single-lane faults that A = 11 misses; fail: any admitted",
+   "status": "PENDING",
+   "next": "write the CRAM run (N5.1d already shows the lock catches lane faults iff p | gcd(M, a))"
+  },
+  {
+   "id": "N9b.D10",
+   "claim": "the prereg's degree bound deg p_ij <= n is sharp",
+   "test": "N9b.4d",
+   "inputs": "the interpolated polynomials",
+   "gate": "pass: some p_ij has degree n; fail: every p_ij has degree <= n-2",
+   "status": "FAIL",
+   "next": "observed deg N_ij = n-1, so deg p_ij <= n-2 at every n in [4,12]; carry the sharper bound into D6"
+  }
+ ],
+ "frictions": [
+  "Ledger ids T11-T49 belong to a notebook ledger not in this repository; the statements were tested.",
+  "Prereg edit before registration (resumed session, 2026-12-30): one paragraph added to section 1 saying that six upload texts (2b252e83, 8471fae9, d55a71ce, a058e47c, 4c4150a3, b8bfee48) are not in this container and are printed as BLOCKED(input missing) in the search record, that no gate reads an upload, and that no numpy / mpmath / flint is used. Nothing else in the prereg changed; the copy before the edit is _explore/prereg_before_resume_edit.md.",
+  "Two development runs of run.py were made before the registered run (same container). After the first, three diagnostics were added (per-n degree table for N9b.4d, the odd-step list to n = 49 for N9b.3e) and the N9b.4f mutant gate was set to the registered wording (the mutant must be refuted); the first draft had also gated the parenthetical list of failing n, which misses n = 4. All FAILs below are reported as observed.",
+  "Kernel D with passthrough value a at b = 0 has reduced degree p, not the stated p-1 (which is D_poly's degree).",
+  "5th_2 section 4.1 says u_n(11) = 0 mod 4 for n = 2..8; u_5(11) = -315,770 = 2 mod 4. The statement holds mod 2.",
+  "The printed reflection law needs -M on the right side: literal same-M form holds 5 of 35, the -M form 35 of 35.",
+  "'Reading R_1 directly restores full visibility' holds per lane only for slips coprime to the lane: R_1 = -6,144 is invisible to lanes 2 and 3.",
+  "Prereg mutant errors found by the run: (a) u_49(0) is odd, so {9, 17, 33, 49} is not a false set at 49 (the repository lists 49 as an odd step); (b) deg N_ij = n-1, so an n-node fit is not one node too few; (c) the {2..floor(n/2)} locus mutant also fails at n = 4.",
+  "The step-3 criterion 'iff 505 is a square mod p' also holds at p = 5 (505 = 0 mod 5, blind class {3})."
+ ]
+}
