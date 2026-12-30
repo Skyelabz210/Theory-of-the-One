@@ -20,6 +20,10 @@ tested window, and the next test; it is never read as a refutation of a law, the
   only to measure what the missing guard lets through): A without 242 (lane 11 unhooked), A without 819 (lanes 3 and 7 unhooked), lone 242, lone 11,
   lone 121.
 
+## Coverage statement
+No sweep is capped silently. Every sweep prints its window and count; if a sweep must be sharded or stopped early, run.py prints the share covered
+and the node's status says PASS only for that share (or BLOCKED / NOT_RUN for the rest).
+
 ## Windows (x are signed integers; computed as x0 + i*step)
 - W0 = every address x in [0, 30,030) (30,030 points, exhaustive).
 - W1 = 30,030 points x_i = -450,870,420 + 30,029*i, i = 0..30,029 (last point 450,870,421): the whole first rung, no lift.
@@ -77,9 +81,10 @@ tested window, and the next test; it is never read as a refutation of a law, the
 ### N5.2 Lane 2 parity. rids U05-fifth2-offbyone:0057, U03-fifth-operator:0097
 Gate PASS: for each even sister (260, 584, 242 in A; 1332 in B) and every x in the joint period lcm(M, a) (60,060; 8,768,760; 330,330; 6,666,660; A total
 9,159,150, with 1332 15,825,810) the sister reading mod 2 equals the primary parity x mod 2 (0 disagreements); through State objects the same on W0, W1,
-W2 and W3; the parity flip of the primary (x + 15,015 changes lane 2 only) is refused at T05 by each of 260, 584, 242 taken alone (contract) and is
-admitted by MUTANT_LockOnly when no sister guards lane 2 (negative control; the config is then refused by the real gate 3); the real Config gate 3
-refuses the sisters (365, 819) naming lanes 2 and 11. Mutant that must fail: the same parity predicate applied to the odd sisters 365 and 819 over their
+W2 and W3; the parity flip of the primary (x + 15,015 changes lane 2 only; the lanes and the shell are rebuilt from it) is refused at T05 by the contract when
+the only sister guarding lane 2 is 260, or 584, or 242 (NEGATIVE-CONTROL configurations (e, 365, 819), e in {260, 584, 242}, built by bypassing the
+constructor) and is admitted by MUTANT_LockOnly when no sister guards lane 2 (365, 819) while the full contract still refuses it at T03f; the real Config
+gate 3 refuses the sisters (365, 819) naming lanes 2 and 11. Mutant that must fail: the same parity predicate applied to the odd sisters 365 and 819 over their
 joint periods (2,192,190; 90,090) fails on a counted number of states (recorded; predicted > 0). `compare_bit` (the residue-native half-period compare
 attributed to lane 2): BLOCKED(source not in repo; only NINE65 CODE_TRACE names it), a DAG node, not tested.
 
@@ -112,7 +117,8 @@ not carry it. Which reading the source means is not decided here.
   modulus in 100% of cases; the M-readings differ iff 210 does not divide j; the readings mod 30,031 and 30,029 differ for every j tested (Sigma is
   coprime to both). For 100,000 seeded pairs with 0 < delta < Sigma the readings differ in 100% (CRT, sampled; full coverage is not claimed). Exhaustive
   scaled analogue {11^2, 13, 17, 19} (period 508,079): the readings are injective on [0, 508,079) (0 collisions) and collide at +508,079; the non-coprime
-  mutant {121, 143, 17, 19} has collisions (count recorded). Contract (config D): preflight and the four controls pass; (x, x + 210*Sigma) are each admitted
+  mutant {121, 143, 17, 19} (product 5,588,869 but lcm 508,079) has collisions on [0, 5,588,869) (count recorded; predicted 5,080,790 = product - lcm).
+  Contract (config D): preflight and the four controls pass; (x, x + 210*Sigma) are each admitted
   (each state is authentic); a splice of the 11^6 / 17 / 19 readings of event 0 into the state of event 1 is refused at O8; the same splice with a forged
   equal event tag is admitted (the signature readings are identical, so the readings alone cannot see the replay; recorded, not a failure).
   So the statement "rejects wrap-around replays" is tested only as: separation for |delta| < Sigma (what holds) and none at multiples of Sigma.
@@ -124,13 +130,17 @@ not carry it. Which reading the source means is not decided here.
   sign flipped ((s - g) mod M) gives nonzero D (counted); +-1 on any reading gives nonzero D in 100% (counted). Outside [0, M*A_ADJ): D without E equals
   M*A*E mod a with E = floor(x/(M*A)) (closed form = direct, every sample point); with E, D = 0 at every sample point.
 - N5.6b +-1 mutants flagged. Config C on W0 u W1 u W2 u W3 (90,125 x): +-1 on each of 23, 37 (sisters), 17, 19 (extension lanes), 30,031 (adj), 30,029 (low):
-  1,081,500 mutants, refused at T03f in 100% (the lock cannot see them: d = 1); foreign-source splices of the same readings refused at O8. Preflight's own
-  T03f count is printed beside.
+  1,081,500 mutants, refused in 100% (the locks cannot see a d = 1 reading, so the refusal is at T03f; the one exception predicted from the code is the
+  adj reading of a lifted state, which the lifted-pair lock refuses earlier at T05: the first failing gate is printed per reading and window);
+  foreign-source splices of the same readings (30,030 x 6 on W0) refused at O8. Preflight's own T03f count is printed beside.
 - N5.6c Lift before M*A_ADJ. Bisection through `State.ingest` finds the first lifted x: positive 15,015*M = 450,900,450, negative -15,014*M - 1 =
-  -450,870,421, both strictly inside (-M*A_ADJ, M*A_ADJ). At x = +-(M*A_ADJ - 1), +-M*A_ADJ, +-(M*A_ADJ + 1) and at the lift thresholds +-1: admitted, the
-  active pair is (901,830,930, 901,830,931) with the P - 1 witness, boundary_X() = x, step_add(v) lands on the same readings as ingest(x + v) for
-  v in {+1, +2, +30,030, -1, -2, -30,030}. Mutant that must fail: MUTANT_NoLift (a second copy of the contract with the lift test forced True) refuses or
-  misreads authentic points beyond the base window: the number of W2 points it fails is recorded (predicted > 0) and the first misread x is printed.
+  -450,870,421, both strictly inside (-M*A_ADJ, M*A_ADJ). At x = +-(M*A_ADJ - 1), +-M*A_ADJ, +-(M*A_ADJ + 1) and at the lift thresholds and their
+  neighbours (threshold - 1, threshold, threshold + 1 on each side): every point is admitted and boundary_X() = x; the active pair is (30,030, 30,031)
+  strictly below a threshold and (901,830,930, 901,830,931) with the P - 1 witness at and beyond it (so at every +-M*A_ADJ point); step_add(v) from each
+  of these points lands on the same common readings (lanes, shell, adj, low, sisters) and the same boundary_X as ingest(x + v) for
+  v in {+1, +2, +30,030, -1, -2, -30,030} (a lifted pair stays lifted, so the presence of the star may differ and is printed). Mutant that must fail:
+  MUTANT_NoLift (a second copy of the contract with the lift test forced True) refuses or misreads authentic points beyond the base window: the number
+  of W2 points it fails is recorded (predicted > 0) and the first misread x is printed.
 - N5.6d Stated numbers. T03f toy (M, A) = (30, 31), views {4, 6, 10, 12}: 930 states x (3 + 5 + 9 + 11) = 26,040 inauthentic (x, a, wrong value) triples, all
   refused (26,040 of 26,040; the stated "26,040 of 26,040"), 0 of the 3,720 authentic checks flagged. T03d analogue (our own 12 moduli 260, 365, 584, 819,
   242, 1332, 23, 37, 17, 19, 30,029, 1,771,561; the source's 12 moduli and its 3,576-of-6,000 sample are not given): 2,000 states x 12 moduli = 24,000

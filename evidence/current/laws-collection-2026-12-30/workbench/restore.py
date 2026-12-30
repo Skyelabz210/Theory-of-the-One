@@ -68,6 +68,7 @@ def main():
     ri = os.path.join(new, "work", "restore_inputs.py")
     if os.path.exists(ri):
         print("-- inputs that are not pushed (the owner's uploads and the census archive):")
+        sys.stdout.flush()
         subprocess.run([sys.executable, "-I", ri, "--check", "--scratch", new])
     print("done. Next: RESUME.md section 2 step 3 (inputs that are not pushed), then section 3 (resume the stages).")
 

@@ -24,10 +24,13 @@ root; `workbench/restore.py` rewrites it, so any directory works.
    archives, pdf and docx files), and rewrites the old scratch path (`/tmp/claude-0/s/331309591101/scratchpad`) inside every text file.
    If the repository is checked out somewhere other than `/home/user/Theory-of-the-One`, add `--repo <that path>` and the repository path is rewritten too.
    It stops with exit status 1 and an error message if `zstd` is missing or the archive cannot be unpacked (install `zstd` and run it again).
-3. Inputs that are NOT pushed (the repository is public): put the owner's uploaded documents back as extracted text in `<scratch>/uploads_txt/` under the
-   names and with the sha256 listed in `workbench/inputs_manifest.tsv` (the shard files `U01` to `U06` point at them); extract the census archive to
-   `<scratch>/emission_census_zip/` (its file hashes are in `workbench/inputs_emission_census_MANIFEST.sha256`; shard `U07`); install the Lean 4.27.0-rc1 linux
-   toolchain from the lean4 GitHub release and a Python venv with mpmath 1.3.0, numpy and python-flint 0.8.0 (tests with `# venv` on the first line of `run.py`);
+3. Inputs that are NOT pushed (the repository is public). `restore.py` ends by listing which of them are missing. The owner's original uploads were in
+   `/root/.claude/uploads/<session id>/` in the first container; if they are gone, ask the owner to attach them again. Then
+   `python3 -I work/restore_inputs.py --uploads <that folder>` rebuilds `<scratch>/uploads_txt/` (`pdftotext -layout`; `pandoc -t plain --wrap=none`; files are matched
+   by sha256, so their names do not matter) and `<scratch>/emission_census_zip/`, and compares every file with the recorded sha256 (`workbench/inputs_manifest.tsv`,
+   `workbench/inputs_emission_census_MANIFEST.sha256`); it prints OK, MISMATCH or MISSING per file. `python3 -I work/restore_inputs.py --check` repeats the comparison.
+   Also needed: the Lean 4.27.0-rc1 linux toolchain from the lean4 GitHub release and a Python venv with mpmath 1.3.0, numpy and python-flint 0.8.0 (tests with
+   `# venv` on the first line of `run.py`);
    make a scratch clone of the repository at the base commit under `<scratch>/replay/repo` (the replay tests run scripts only there, never in the real repo).
    A test or shard whose input is missing reports BLOCKED(...) or fails its anchor check; it does not guess.
 4. The CRAM tests load the repository's `AGENTS.md` unchanged. `tests/cram_preflight.py` takes it from `$CRAM_AGENTS_MD` when that is set (a wrong path stops the run),
@@ -73,3 +76,11 @@ Seven review comments were each read against the code, confirmed, fixed, and tes
 
 Recorded deviation: the first R01-R26 replay ran with 3 worker processes (documented budget: 2). The longest script was R26 at 118,046 ms against a limit of
 1,800,000 ms and nothing timed out, so only the recorded milliseconds could differ, not a pass or fail. The recorded results are unchanged.
+
+Found by the author while testing the restore end to end (the reviewer did not raise it): in a fresh container `check_shard.py` crashed with `FileNotFoundError`
+on the seven upload-based shards, because the uploads are not pushed. Now `shardlib.text_views` reports a missing input, `validate_record` returns
+`input missing: <path>` (so `add.py` still refuses a record it cannot verify), `check_shard.py` prints one error per missing file that names the remedy, and
+`work/restore_inputs.py` rebuilds the inputs. Tests: the output of `check_shard.py` for all 64 shards on a frozen copy is identical before and after the change;
+with the inputs absent U03 reports one actionable error and a valid record is rejected by `add.py`, then accepted once the input is back; after
+`restore_inputs.py --uploads` all 29 input files (10 upload texts, 19 census files) match their recorded sha256, and the seven upload-based shards report the same
+counts as the live copy.
