@@ -1,0 +1,105 @@
+PREREGISTERED (30 Dec 2026). EINSTEIN'S LAMBDA ON THE STAR TORUS 36 x 37 x 73, PART B: THE SIZES.
+Setting as in part A: L = neighbours - 6, lambda = 1/V, (L - lambda) phi = delta_0, L G = delta_0 - 1/V, sum G = 0, psi = phi + 1.
+The pull at r on an axis is F(r) = field(r+1) - field(r), towards the source when positive.
+ROUTE (the judge, outside the CRAM path). A candidate field is a table of whole numbers over a fixed scale. Its residual is
+computed exactly in whole numbers. Two bounds turn the residual into a proved distance from the true field:
+  phi: at the site where the error is largest L(error) <= 0, so |error| <= V max|residual| (lambda = 1/V).
+  G:   the lowest level of the torus is the lowest level of the ring of 73, and 1/level <= sum of 1/levels = (73^2-1)/12 = 444
+       (the ring's own closed form at the source). So |error| <= 444 sqrt(V) max|residual| <= 444 x 312 max|residual|.
+The candidate comes from conjugate gradients in whole numbers; how it was found does not matter to the certificate.
+The same 444 gives 1/V < 1/444 <= lowest level, so L_+ - 1/V has exactly one negative direction (the constant) on this torus.
+B0 (judge first). The record's printed pulls of 29 Dec (section 32.5, another route: sums over modes) for r = 0..16 on the three axes
+   lie within one unit of the ninth decimal of these; the certified face pulls add up to 1 - (2r+1)^3/V within the certificate, r = 1..17.
+B1 (directional pull, could fail; the numbers are mine, from one record value). Let S36, S37, S73 be the flux through the two faces of the
+   cube of half-side r across each axis. The two fields of exchanged axes share the source, so their difference is a source-free tide:
+   near the source it is a multiple of x^2 - y^2 and its flux grows with the box's volume. From the record's first step alone,
+   t = F73(0) - F36(0) = 0.000006158, so (S73 - S36)/(|B|/V) should be 2 t V = 1.198 at small r.
+   B1a S36 < S37 < S73 at every r = 1..17.   B1b (S73 - S36)/(|B|/V) stays within 3 per cent of its r = 1 value for r = 1..8.
+   B1c the long axis first carries more than half of the pull at r = 13.   B1d S36 is still positive at r = 17.
+B2 (isotropy). On all sites of the cube 0..17 with the same distance squared d^2, spread = (largest - smallest potential) x 4 pi d.
+   B2a at d = 3, 5, 7, 9 it is below 6 per cent; B2b it falls from d = 3 to d = 5 (the lattice) and rises from d = 9 to d = 15 (the tide).
+B3 (phi against G by distance, mine). gap(r) = F of G - F of phi. B3a gap(r) > 0 on all three axes for r = 0..16.
+   B3b gap(0) is within 10 per cent of lambda/(8 pi) and gap(r) falls with r on every axis.  B3c the gap is the same on the three axes to
+   5 per cent at r = 0..3. Reported: gap as parts per million of the pull, and phi - psi's flux defect lambda sum_B psi.
+B4 (which sign of c is one-signed here). The number of positive and negative levels of L + c for c = 1..13, by cosines enclosed in
+   whole numbers. Prediction: both signs for c = 1..11, all positive from c = 12 on, where the ring turned at c = 4.
+MUTANTS: the candidate with one whole-number unit x 10^12 added at one site must lose its certificate; the exchange 36 <-> 73 of the
+   record's pulls must miss B0. KILL: B0 fails, a certificate wider than 10^-20, or a passing mutant. A failed B-claim is listed as failed.
+sha256 of preregistration: 148f6fe1c55a1d287adb3dea2e3c46d654c0fa6e604f08d4f9c75c917fb0abdd 
+
+distinct sites 13357 standing for 97236; conjugate-gradient rounds 575 and 525; certified distance from the true field: phi 1 part in 10^32, G 1 part in 10^31   (16 s)
+mutant, one site moved by 10^12 x 2^60 units: certificate falls to 1 part in 10^14
+G at the source: -0.248796272583356801715469 ; phi at the source: -1.248788564091370286400114 ; psi at the source: -0.248788564091370286400114
+
+== B0 ==
+record's printed pulls met to one unit of the ninth decimal: 51 of 51 (mutant, axes 36 and 73 exchanged: 17); face pulls add up to 1 - (2r+1)^3/V: 17 of 17
+
+== B1 directional pull ==
+  r | |B|/V    | S36       | S37       | S73       | share of 73 | (S73-S36)/(|B|/V) | (S73-S37)/(|B|/V) | total
+  0 | 0.000010 | 0.3333255 | 0.3333263 | 0.3333379 | 0.333341    | 1.197661          | 1.120917          | 0.9999897
+  1 | 0.000278 | 0.3331228 | 0.3331441 | 0.3334554 | 0.333548    | 1.197639          | 1.120899          | 0.9997223
+  2 | 0.001286 | 0.3323588 | 0.3324574 | 0.3338983 | 0.334328    | 1.197543          | 1.120821          | 0.9987145
+  3 | 0.003528 | 0.3306596 | 0.3309300 | 0.3348829 | 0.336068    | 1.197271          | 1.120597          | 0.9964725
+  4 | 0.007497 | 0.3276523 | 0.3282264 | 0.3366240 | 0.339167    | 1.196670          | 1.120102          | 0.9925028
+  5 | 0.013688 | 0.3229671 | 0.3240125 | 0.3393321 | 0.344041    | 1.195543          | 1.119173          | 0.9863117
+  6 | 0.022595 | 0.3162391 | 0.3179572 | 0.3432091 | 0.351143    | 1.193652          | 1.117612          | 0.9774055
+  7 | 0.034709 | 0.3071132 | 0.3097348 | 0.3484426 | 0.360972    | 1.190727          | 1.115195          | 0.9652906
+  8 | 0.050527 | 0.2952486 | 0.2990279 | 0.3551970 | 0.374099    | 1.186475          | 1.111676          | 0.9494734
+  9 | 0.070540 | 0.2803254 | 0.2855309 | 0.3636041 | 0.391199    | 1.180593          | 1.106798          | 0.9294603
+ 10 | 0.095243 | 0.2620519 | 0.2689550 | 0.3737506 | 0.413095    | 1.172782          | 1.100303          | 0.9047575
+ 11 | 0.125129 | 0.2401718 | 0.2490330 | 0.3856667 | 0.440827    | 1.162764          | 1.091947          | 0.8748714
+ 12 | 0.160692 | 0.2144709 | 0.2255239 | 0.3993137 | 0.475765    | 1.150296          | 1.081512          | 0.8393085
+ 13 | 0.202425 | 0.1847832 | 0.1982183 | 0.4145734 | 0.519792    | 1.135187          | 1.068816          | 0.7975750
+ 14 | 0.250823 | 0.1509943 | 0.1669419 | 0.4312410 | 0.575619    | 1.117310          | 1.053728          | 0.7491773
+ 15 | 0.306378 | 0.1130427 | 0.1315589 | 0.4490201 | 0.647356    | 1.096610          | 1.036174          | 0.6936217
+ 16 | 0.369585 | 0.0709182 | 0.0919728 | 0.4675237 | 0.741613    | 1.073109          | 1.016141          | 0.6304147
+ 17 | 0.440938 | 0.0246580 | 0.0481265 | 0.4862780 | 0.869810    | 1.046906          | 0.993682          | 0.5590625
+B1a S36 < S37 < S73 for r = 1..17: True
+B1b within 3 per cent for r = 1..8: True
+B1c first r where the 73 axis carries more than half: 13 (predicted 13): True
+B1d S36 > 0 at r = 17: True
+
+== B2 same distance, different direction ==
+  d =  3:  6 sites, 2 shapes; spread 0.053267 (weakest-held at (1, 2, 2), deepest at (3, 0, 0)); from exchanging axes 0.002092; between shapes 0.052279
+  d =  5:  9 sites, 2 shapes; spread 0.019249 (weakest-held at (0, 3, 4), deepest at (5, 0, 0)); from exchanging axes 0.009711; between shapes 0.012833
+  d =  7:  9 sites, 2 shapes; spread 0.026762 (weakest-held at (0, 0, 7), deepest at (7, 0, 0)); from exchanging axes 0.026762; between shapes 0.006494
+  d =  9: 15 sites, 4 shapes; spread 0.057255 (weakest-held at (0, 0, 9), deepest at (9, 0, 0)); from exchanging axes 0.057255; between shapes 0.007910
+  d = 11: 12 sites, 3 shapes; spread 0.105545 (weakest-held at (0, 0, 11), deepest at (11, 0, 0)); from exchanging axes 0.105545; between shapes 0.013116
+  d = 13: 15 sites, 3 shapes; spread 0.176612 (weakest-held at (0, 0, 13), deepest at (13, 0, 0)); from exchanging axes 0.176612; between shapes 0.010470
+  d = 15: 24 sites, 5 shapes; spread 0.276516 (weakest-held at (0, 0, 15), deepest at (15, 0, 0)); from exchanging axes 0.276516; between shapes 0.043815
+  d = 17: 18 sites, 4 shapes; spread 0.413172 (weakest-held at (0, 0, 17), deepest at (17, 0, 0)); from exchanging axes 0.413172; between shapes 0.083878
+B2a below 6 per cent at d = 3, 5, 7, 9: True
+B2b falls 3 to 5 and rises 9 to 15: True
+
+== B3 phi against G by distance ==
+  r | gap x V on 36 | 37 | 73 | gap in parts per million of the pull on 36 | 37 | 73 | flux of phi minus flux of G out of the cube, x V
+  0 | 0.041039 | 0.041077 | 0.042278 | 2.5 | 2.5 | 2.6 | -0.24879
+  1 | 0.040694 | 0.040808 | 0.044405 | 9.7 | 9.7 | 10.6 | -1.67370
+  2 | 0.036420 | 0.036609 | 0.042587 | 24.4 | 24.6 | 28.5 | -4.32118
+  3 | 0.033212 | 0.033475 | 0.041810 | 47.3 | 47.6 | 59.1 | -8.01409
+  4 | 0.030593 | 0.030929 | 0.041586 | 75.8 | 76.6 | 101.7 | -12.57183
+  5 | 0.028205 | 0.028612 | 0.041547 | 107.8 | 109.2 | 154.8 | -17.81846
+  6 | 0.025906 | 0.026383 | 0.041542 | 141.7 | 143.9 | 217.8 | -23.58458
+  7 | 0.023645 | 0.024189 | 0.041511 | 176.5 | 179.7 | 289.9 | -29.70851
+  8 | 0.021399 | 0.022008 | 0.041424 | 211.0 | 215.5 | 370.2 | -36.03722
+  9 | 0.019158 | 0.019829 | 0.041262 | 244.5 | 250.4 | 457.5 | -42.42692
+ 10 | 0.016917 | 0.017648 | 0.041013 | 276.1 | 283.6 | 550.6 | -48.74344
+ 11 | 0.014673 | 0.015462 | 0.040669 | 305.1 | 314.5 | 648.0 | -54.86240
+ 12 | 0.012426 | 0.013269 | 0.040222 | 331.0 | 342.4 | 748.3 | -60.66910
+ 13 | 0.010174 | 0.011070 | 0.039668 | 353.3 | 366.8 | 850.2 | -66.05835
+ 14 | 0.007918 | 0.008864 | 0.039003 | 371.6 | 387.3 | 952.2 | -70.93408
+ 15 | 0.005658 | 0.006654 | 0.038225 | 385.6 | 403.6 | 1053.2 | -75.20903
+ 16 | 0.003396 | 0.004438 | 0.037331 | 395.0 | 415.4 | 1152.2 | -78.80445
+1/(8 pi) = 0.039789
+B3a gap positive on every axis, r = 0..16: True
+B3b gap(0) within 10 per cent of lambda/(8 pi), and falling: False
+B3c same on the three axes to 5 per cent, r = 0..3: False
+(psi - G) x V at the source, 18 and 36 along the long axis, and the far corner: ['0.749543', '0.017137', '-0.350280', '-0.358437']
+
+== B4 signs of L + c ==
+  c : (positive, negative, enclosure touches zero) {1: (1787, 95447, 2), 2: (5511, 91723, 2), 3: (11363, 85871, 2), 4: (20795, 76440, 1), 5: (34712, 62524, 0), 6: (48594, 48642, 0), 7: (62448, 34788, 0), 8: (76492, 20744, 0), 9: (85884, 11352, 0), 10: (91712, 5524, 0), 11: (95452, 1784, 0), 12: (97236, 0, 0), 13: (97236, 0, 0)}
+highest level of -L: 11.990943207 ; lowest nonzero level: 0.007403650 ; 1/444 = 0.002252252 ; 1/V = 0.000010284
+B4 both signs for c = 1..11, all positive from 12: True
+
+claims failed as written: ['B3b gap(0) within 10 per cent of lambda/(8 pi), and falling', 'B3c same on the three axes to 5 per cent, r = 0..3']
+KILL conditions hit: 0 []   (16 s)

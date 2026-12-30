@@ -1,0 +1,56 @@
+PREREGISTERED (30 Dec 2026). LENSING, PART A: THE RECORD'S BEAM WITH A GRADUAL SHELL MULTIPLE.
+Set-up of the record's section 26.5, unchanged: two open directions, weight 1/4, 121 x 141 sites, a beam sent along +x from x = 22, disc or
+hill centred at x = 55 a distance b above the axis, intensity summed over windings on the screens x = 70, 85, 100. Only the multiples change.
+phi(x,K) = (1/4)(four neighbours at K-c) + phi(x,K-c) - phi(x,K-2c), c = c(x). With an outer multiple c0 the run is c0 times longer in
+windings and the pulse is the record's (1+z)^8 read at c0 samples per step, ((1-z^(2c0))/(1-z))^8. Positive = toward the region.
+WHY THE SIGN SHOULD TURN (mine; written before the ladder). At a fixed frequency w the law is, exactly,
+(four neighbours) - 4 phi = -16 sin^2(c w/2) phi: a still medium of index sin(c w/2)/sin(c0 w/2), about c/c0. Doubling is index 2: a disc of
+index 2 is a strong lens, the light it takes in crosses over and is thrown wide, and what is left on the axis side is the shadow's edge.
+A step 27 -> 28 is index 28/27: a weak push toward the slower side.
+JUDGE. c0 = 1 with multiple 2 gives the record's -0.090, -0.451, -2.606 (seen in a first call of this program, before this text).
+C1 (ladder). Disc of radius 7 at b = 9, multiple c0 + 1, for c0 = 1, 2, 3, 4, 6, 8, 12, 18, 27. Prediction: toward the disc on all three
+   screens for every c0 >= 8. The c0 where the sign turns is reported, not predicted.
+C2 (weak limit). displacement x c0 at 18 and at 27 agree to 15 per cent on every screen.
+C3 (controls, exact). c = c0 everywhere: exactly 0. The disc mirrored below the axis: exactly the opposite.
+C4 (opposite sign). A disc with multiple 26 in 27 moves the beam away on all three screens.
+C5 (gradual hill, node P-index-1). c = 27 + floor(27/r), r the distance to the centre, at b = 9, 14, 18, 24, 30: toward on all three screens,
+   and at x = 100 the displacement falls as b grows from 14 on. Reported: displacement x b.
+C6 (pulse without its steady part, factor (1-z^c0)^2): the same signs as C1 at c0 = 1 and at c0 = 27.
+KILL: the judge or C3 fails. A failed prediction is listed as failed.
+sha256 of preregistration: 649829b06e9bf43429e10f33ccd12891d5a1ce7c3fd6ba9fc7ce74cf1d22d51b 
+
+judge: the record's three numbers: True
+
+  c0 -> c0+1 | displacement at x = 70, 85, 100 (steps; + = toward)
+   1 ->  2   | -0.090617, -0.451950, -2.606985
+   2 ->  3   | +0.318886, +0.905021, +0.731728
+   3 ->  4   | +0.263495, +0.951493, +1.256988
+   4 ->  5   | +0.200527, +0.847092, +1.264058
+   6 ->  7   | +0.135284, +0.645471, +1.061529
+   8 ->  9   | +0.099590, +0.509404, +0.874412
+  12 -> 13   | +0.070154, +0.355341, +0.630088
+  18 -> 19   | +0.048353, +0.243616, +0.438310
+  27 -> 28   | +0.032138, +0.165245, +0.299372
+C1 toward on all screens for c0 >= 8: True
+displacement x c0 at 12, 18, 27: [['+0.8418', '+4.2640', '+7.5610'], ['+0.8703', '+4.3850', '+7.8895'], ['+0.8677', '+4.4616', '+8.0830']]
+C2 weak limit to 15 per cent: True
+C3 no disc: exactly zero: True
+C3 mirrored disc: exactly opposite: True
+C3 mirrored hill: exactly opposite: True
+27 -> 26: -0.027343, -0.175128, -0.319704
+C4 faster disc: away on all screens: True
+
+  hill 27 + floor(27/r), b | displacement at x = 70, 85, 100 | displacement x b at x = 100 | intensity over no hill
+   9 | +1.112365, +1.763364, +1.525616 | +13.7305 | ['+0.991', '+1.009', '+0.947']
+  14 | +1.477514, +2.303430, +1.274172 | +17.8384 | ['+0.994', '+1.011', '+0.935']
+  18 | +1.724727, +2.418356, +0.668593 | +12.0346 | ['+0.997', '+1.008', '+0.921']
+  24 | +1.829435, +2.141966, -0.317011 | -7.6082 | ['+1.001', '+0.999', '+0.907']
+  30 | +1.596515, +1.378741, -1.600639 | -48.0191 | ['+1.003', '+0.990', '+0.901']
+C5 hill: toward on all screens at every b: False
+C5 falls with b from 14 on at x = 100: True
+
+no steady part, 1 -> 2: -4.849682, -6.653559, -9.671263 ; 27 -> 28: +0.589655, +1.053323, +1.319936
+C6 same signs as the record's pulse: True
+
+claims failed as written: ['C5 hill: toward on all screens at every b']
+KILL conditions hit: 0 []   (19 s)

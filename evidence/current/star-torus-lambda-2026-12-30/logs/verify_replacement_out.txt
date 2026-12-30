@@ -1,0 +1,30 @@
+PREREGISTERED: Einstein lambda replacement audit (zero floats).
+C1 (Test 1): On Z/V (V in {35, 36, 37, 73}), col sums of L_- are 0, rank = V - 1.
+C2 (Test 2): Closed-form G(d) = (d*(V-d)/2 - (V^2-1)/12)/V satisfies L_- G = delta_0 - 1/V,
+             sum G = 0, and flux_{partial B} G = 1 - |B|/V for every centered box B.
+C3 (Test 3/4): (L_- - lam*I) phi = delta_0 at lam = 1/V has unique exact solution with
+             mean(phi) = -1, L_-(phi - G) = lam * (phi - mean(phi)), and flux = 1 + lam*sum_B phi.
+C4 (Test 5a): Modular flank inverse M*c = +1 mod (cM-1) and M*(-c) = +1 mod (cM+1) for M=36, 30030, c=1,2,3.
+C5 (Test 5b kill): On Z/37, L_- - (-1)*I = L_- + I is indefinite: v1^T(L_-+I)v1 = +37 > 0,
+             v2^T(L_-+I)v2 = -107 < 0 (killed as a screened operator).
+MUTANT: Setting lam = 0 in (L_- - lam*I) phi = delta_0 must fail (singular).
+KILL: Any exact rational mismatch or passing mutant.
+sha256: b9a3ab015a94ed90d48f4ff5417625434f71117353ac30f1ad2a9e520c96883f 
+
+V=35 | col_sum=0: True | rank=34==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+V=36 | col_sum=0: True | rank=35==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+V=37 | col_sum=0: True | rank=36==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+V=73 | col_sum=0: True | rank=72==V-1: True | mutant_singular: True | G_exact: True | flux_G_exact: True | mean_phi=-1 | L(phi-G)=lam*psi: True | flux_phi_exact: True
+
+== C4: Modular flank inverse M^-1 = +-c mod (cM -+ 1) ==
+M=   36, c=1: lo=35 (+c ok: True), up=37 (-c ok: True), coprime: True
+M=   36, c=2: lo=71 (+c ok: True), up=73 (-c ok: True), coprime: True
+M=   36, c=3: lo=107 (+c ok: True), up=109 (-c ok: True), coprime: True
+M=30030, c=1: lo=30029 (+c ok: True), up=30031 (-c ok: True), coprime: True
+M=30030, c=2: lo=60059 (+c ok: True), up=60061 (-c ok: True), coprime: True
+M=30030, c=3: lo=90089 (+c ok: True), up=90091 (-c ok: True), coprime: True
+
+== C5: Exact integer kill certificate for rational lam = -1 on Z/37 ==
+v1^T (L_- + I) v1 = 37 (> 0) | v2^T (L_- + I) v2 = -107 (< 0) -> indefinite: True
+
+ALL PREREGISTERED CHECKS PASSED; KILL CONDITIONS HIT: 0
