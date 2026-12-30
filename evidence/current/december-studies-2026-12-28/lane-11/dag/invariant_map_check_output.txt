@@ -1,0 +1,17 @@
+# Reading note: status words here are check states, not verdicts. Every result stays active.
+== 1. Signed anchor identity, M = -1 mod A ==
+v_37 at N=36,72,108,144: [36, 35, 34, 33]  (A-K) mod A: [36, 35, 34, 33]
+v_A = (r-K) mod A for N in [0,3*M*A): mismatches 0
+star inverses: M^-1 mod (M+1) = 36 (= -1 -> 36 )  M^-1 mod (M-1) = 1
+S6 star: 30030^-1 mod 30031 = 30030 ; mod 30029 = 1
+== 2. Fifth operator transduction, signed X, M = 30030 ==
+X mod b = (r mod b + (M mod b) q) mod b with q = K mod h_b, 200000 signed X up to 1e30: mismatches 0
+in-basis b | M gives h_b = 1: True
+== 3. Additive lanes and Sqr (exact enumeration) ==
+p=11: additive d uniform for every carry c: True
+p=11: Sqr image on nonzero = 5 of 10 classes, preimage sizes {2}; shadow floor(r^2/p) counts [(0, 4), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (7, 1), (9, 1)]
+p=13: additive d uniform for every carry c: True
+p=13: Sqr image on nonzero = 6 of 12 classes, preimage sizes {2}; shadow floor(r^2/p) counts [(0, 4), (1, 2), (2, 1), (3, 1), (4, 1), (6, 1), (7, 1), (9, 1), (11, 1)]
+== 4. Garner cascade on S8 lanes vs direct weighted CRT (op model) ==
+cascade register writes (k=8): 28  = C(8,2) = 28
+mean non-semantic writes over all X in [0, 9699690): 244687364 / 9699690 = 25.226307644883498

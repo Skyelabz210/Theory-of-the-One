@@ -1,0 +1,18 @@
+Reading note: status words here are not verdicts. Every result stays active.
+Thm 1: #partitions == S(n,k) == h_(n-k)(1..k), 0<=k<=n<=10: 66 cases, mismatches 0
+Lemma 1 + Lemma 2: leader sets checked 1023, mismatches 0
+Example n=4,k=2: S=7, sum 1*1+1*2+2*2=7
+Lemma 3 (h recurrence), 1<=r,k<=7: mismatches 0
+Thm 2 (generating function), k<=8, r<=12: mismatches 0
+Thm 3: k!S(n,k) == D(n,k) for 0<=n,k<=40 (k>n included): mismatches 0
+  n=0 row needs 0^0=1 for every k: D(0,k) for k=0..4 = [1, 0, 0, 0, 0]
+Thm 4 (H_m), 12 moduli, r+k<=40: mismatches 0
+Thm 5 (Legendre depth), p<=13, 0<=n,k<=40: 10086 cases, mismatches 0
+Cor 1 (p^v reads 0; witness pair gives S mod p = 0 and 1): mismatches 0
+Remark (S(.,k) mod p constant on n>=k iff k=1 or (k,p)=(2,2)), p<=23, k<40, n<=600: mismatches 0
+  latest first variation n-k = 22 (so short n-ranges can look constant)
+Example: S(20,7)=11143554045652, 7!=5040=9*560, 560 mod 3=2, D(20,7) mod 27=18, 18/9=2, 2*2 mod 3=1, S(20,7) mod 3=1
+Thm 6 (adjacent moduli, signed and Stirling sources): mismatches 0
+Factorial anchors A=c*k!+eps (c<=3, A>=2): inverse identity + S(n,k) == -eps*c*D(n,k) mod A on 2993 cases, mismatches 0
+  window 0<=S(n,k)<A: exact S recovered 1035/1035
+  degenerate anchor excluded: k in (0,1), c=1, eps=-1 gives A=0

@@ -1,0 +1,42 @@
+Reading note: status words here are not verdicts. Every result stays active.
+Scope: prime-power sister trays enabled for this challenge version only.
+
+[A] FD carried into every S6 lane through the minimal sister p^(v_p(k!)+1), grid n<=k<=... n<=60
+  lane  2: S mod p from FD through p^(v+1) agrees with route H on 1891/1891; authenticity (d | reading) on 1891/1891
+  lane  3: S mod p from FD through p^(v+1) agrees with route H on 1891/1891; authenticity (d | reading) on 1891/1891
+  lane  5: S mod p from FD through p^(v+1) agrees with route H on 1891/1891; authenticity (d | reading) on 1891/1891
+  lane  7: S mod p from FD through p^(v+1) agrees with route H on 1891/1891; authenticity (d | reading) on 1891/1891
+  lane 11: S mod p from FD through p^(v+1) agrees with route H on 1891/1891; authenticity (d | reading) on 1891/1891
+  lane 13: S mod p from FD through p^(v+1) agrees with route H on 1891/1891; authenticity (d | reading) on 1891/1891
+  total 11346/11346
+
+[B] Sister depth needed (Legendre): v_p(k!)+1 per lane
+   k | lane  2 | lane  3 | lane  5 | lane  7 | lane 11 | lane 13
+   2 |   2^2   |   3^1   |   5^1   |   7^1   |  11^1   |  13^1  
+   5 |   2^4   |   3^2   |   5^2   |   7^1   |  11^1   |  13^1  
+  10 |   2^9   |   3^5   |   5^3   |   7^2   |  11^1   |  13^1  
+  13 |   2^11  |   3^6   |   5^3   |   7^2   |  11^2   |  13^2  
+  20 |   2^19  |   3^9   |   5^5   |   7^3   |  11^2   |  13^2  
+  30 |   2^27  |   3^15  |   5^8   |   7^5   |  11^3   |  13^3  
+  40 |   2^39  |   3^19  |   5^10  |   7^6   |  11^4   |  13^4  
+  50 |   2^48  |   3^23  |   5^13  |   7^9   |  11^5   |  13^4  
+  60 |   2^57  |   3^29  |   5^15  |   7^10  |  11^6   |  13^5  
+
+[C] One power less is blind: sister p^v reads 0 for every n; S mod p still varies
+  lane  2, k=3: readings at 2^1 over n=3..60: [0];  S mod 2 takes [0, 1]
+  lane  3, k=3: readings at 3^1 over n=3..60: [0];  S mod 3 takes [0, 1]
+  lane  5, k=5: readings at 5^1 over n=5..60: [0];  S mod 5 takes [0, 1]
+  lane  7, k=7: readings at 7^1 over n=7..60: [0];  S mod 7 takes [0, 1]
+  lane 11, k=11: readings at 11^1 over n=11..60: [0];  S mod 11 takes [0, 1]
+  lane 13, k=13: readings at 13^1 over n=13..60: [0];  S mod 13 takes [0, 1]
+
+[D] Non-minimal sister k!*p (floor_drop_fact): (D mod k!p) div k! == S mod p
+  agrees with route H (and remainder 0) on 11346/11346
+
+[E] Worked example for the write-up: S(20,7) = 11143554045652
+  lane  2: v=4, sister 2^5=32, D mod N=0, /16=0, u=315, inv(u mod 2)=1 -> S mod 2 = 0  (oracle 0)
+  lane  3: v=2, sister 3^3=27, D mod N=18, /9=2, u=560, inv(u mod 3)=2 -> S mod 3 = 1  (oracle 1)
+  lane  5: v=1, sister 5^2=25, D mod N=5, /5=1, u=1008, inv(u mod 5)=2 -> S mod 5 = 2  (oracle 2)
+  lane  7: v=1, sister 7^2=49, D mod N=0, /7=0, u=720, inv(u mod 7)=6 -> S mod 7 = 0  (oracle 0)
+  lane 11: v=0, sister 11^1=11, D mod N=1, /1=1, u=5040, inv(u mod 11)=6 -> S mod 11 = 6  (oracle 6)
+  lane 13: v=0, sister 13^1=13, D mod N=5, /1=5, u=5040, inv(u mod 13)=3 -> S mod 13 = 2  (oracle 2)

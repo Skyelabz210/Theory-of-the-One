@@ -1,0 +1,171 @@
+# Reading note: status words here are check states, not verdicts. Every result stays active.
+# NS-3D-solver_n32-ntt6 @005b7f1 ns_v5, local copy with ns_tests/ns3d_n32_diagnostic.patch (records remainders; quotients unchanged)
+abc_flow a*sin/NS_SCALE (a=1000): 24 of 32 table entries drop a nonzero remainder, sum |rem| = 108000 (units of 1/10000)
+integer_sine table (scale 10000): [0, 1967, 3835, 5551, 7058, 8301, 9230, 9805, 10000, 9805, 9230, 8301, 7058, 5551, 3835, 1967, 0, -1967, -3835, -5551, -7058, -8301, -9230, -9805, -10000, -9805, -9230, -8301, -7058, -5551, -3835, -1967]
+NsParams: nu_scaled = 16666666, dt_latt = 1024
+step  0  max|w|     2000  max|2h div w|        0
+    biot_savart garner4/n6             divisions  98304  nonzero rem  92352  sum|rem|         45872401503936  max|rem|     1046055111  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  95928  sum|rem|             1943675904  max|rem|          39936  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  95160  sum|rem|              978245376  max|rem|          19904  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  92352  sum|rem|          5228797962240  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 494592197942 vs NTT_MODULUS/2 = 501224098800
+step  1  max|w|     4328  max|2h div w|        5
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98112  sum|rem|         52522339879998  max|rem|     1073726543  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98217  sum|rem|             1961141376  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  97944  sum|rem|              981825792  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  97752  sum|rem|          5659447380912  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501195546611 vs NTT_MODULUS/2 = 501224098800
+step  2  max|w|     9068  max|2h div w|    20430
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52856329443393  max|rem|     1073715251  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98232  sum|rem|             1968181056  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98097  sum|rem|              980065440  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98298  sum|rem|          5714778569112  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501215775698 vs NTT_MODULUS/2 = 501224098800
+step  3  max|w|    16614  max|2h div w|    26655
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52963750041675  max|rem|     1073730013  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98208  sum|rem|             1968924000  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98184  sum|rem|              983615232  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98301  sum|rem|          5724652214484  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501203089022 vs NTT_MODULUS/2 = 501224098800
+step  4  max|w|    27852  max|2h div w|    47802
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52733618779401  max|rem|     1073717887  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98223  sum|rem|             1975121760  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98142  sum|rem|              986166816  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5746095689976  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501186655731 vs NTT_MODULUS/2 = 501224098800
+step  5  max|w|    29483  max|2h div w|    67924
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52959587825025  max|rem|     1073739623  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98220  sum|rem|             1975792320  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98124  sum|rem|              981548160  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5731755557580  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501214668937 vs NTT_MODULUS/2 = 501224098800
+step  6  max|w|    45176  max|2h div w|    92415
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52822508471979  max|rem|     1073672887  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98241  sum|rem|             1960935264  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98181  sum|rem|              978492960  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5744103333720  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501215828028 vs NTT_MODULUS/2 = 501224098800
+step  7  max|w|    56503  max|2h div w|   114459
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52769497130178  max|rem|     1073718335  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98199  sum|rem|             1963112832  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98133  sum|rem|              980551008  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5714616545244  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501213115584 vs NTT_MODULUS/2 = 501224098800
+step  8  max|w|    85263  max|2h div w|   144750
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52919188936968  max|rem|     1073737547  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98250  sum|rem|             1965730656  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98163  sum|rem|              978376224  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5716003897704  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501223522902 vs NTT_MODULUS/2 = 501224098800
+step  9  max|w|   118417  max|2h div w|   190767
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52706125105956  max|rem|     1073738791  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98217  sum|rem|             1962481248  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98157  sum|rem|              980106048  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5730332987712  max|rem|       99999968  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501205953591 vs NTT_MODULUS/2 = 501224098800
+step 10  max|w|   162426  max|2h div w|   265188
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52479142002783  max|rem|     1073741645  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98226  sum|rem|             1962853536  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98160  sum|rem|              982223808  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5727805927944  max|rem|       99999976  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501200306184 vs NTT_MODULUS/2 = 501224098800
+step 11  max|w|   295957  max|2h div w|   437648
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         53121607532652  max|rem|     1073675539  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98238  sum|rem|             1965588096  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98103  sum|rem|              982390944  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5730381315036  max|rem|       99999964  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501195166067 vs NTT_MODULUS/2 = 501224098800
+step 12  max|w|   304591  max|2h div w|   531865
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52718317064742  max|rem|     1073735224  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98202  sum|rem|             1958749632  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98166  sum|rem|              979450848  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5708419888956  max|rem|       99999988  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501192420721 vs NTT_MODULUS/2 = 501224098800
+step 13  max|w|   463358  max|2h div w|   913527
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         53093206280187  max|rem|     1073737784  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98202  sum|rem|             1958709888  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98127  sum|rem|              984716832  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5700878398524  max|rem|       99999996  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501214115972 vs NTT_MODULUS/2 = 501224098800
+step 14  max|w|   642414  max|2h div w|  1082565
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52903063377048  max|rem|     1073694320  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98217  sum|rem|             1969538016  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98145  sum|rem|              981485088  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5708090238060  max|rem|       99999992  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501218452266 vs NTT_MODULUS/2 = 501224098800
+step 15  max|w|   840827  max|2h div w|  1155024
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52603719690045  max|rem|     1073712357  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98235  sum|rem|             1964508480  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98178  sum|rem|              976514304  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5687073751224  max|rem|       99999980  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501191017205 vs NTT_MODULUS/2 = 501224098800
+step 16  max|w|  1143722  max|2h div w|  1759819
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52691368643700  max|rem|     1073740578  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98220  sum|rem|             1964129472  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98142  sum|rem|              983124192  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5699491666428  max|rem|       99999992  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501221753141 vs NTT_MODULUS/2 = 501224098800
+step 17  max|w|  1611524  max|2h div w|  4305132
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52504756926273  max|rem|     1073643606  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98229  sum|rem|             1965775872  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98163  sum|rem|              981389184  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5681104278720  max|rem|       99999924  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501219352579 vs NTT_MODULUS/2 = 501224098800
+step 18  max|w|  1769033  max|2h div w|  3161217
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         53035697798655  max|rem|     1073731114  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98247  sum|rem|             1966199040  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98151  sum|rem|              983305440  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5657324633640  max|rem|       99999864  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501223292769 vs NTT_MODULUS/2 = 501224098800
+step 19  max|w|  2826123  max|2h div w|  4599096
+    biot_savart garner4/n6             divisions  98304  nonzero rem  98304  sum|rem|         52668316540704  max|rem|     1073733558  divisor 1073741824
+    advection (raw*N)/(4*SCALE)        divisions  98304  nonzero rem  98208  sum|rem|             1971576384  max|rem|          39968  divisor 40000
+    stretching (raw*N)/(2*SCALE)       divisions  98304  nonzero rem  98151  sum|rem|              981916992  max|rem|          19968  divisor 20000
+    diffusion nu*lap/SCALE^2           divisions  98304  nonzero rem  98304  sum|rem|          5660966323020  max|rem|       99999512  divisor 100000000
+    update dt*rhs/N^2                  divisions  98304  nonzero rem      0  sum|rem|                      0  max|rem|              0  divisor 1024
+    clamp hits (count only)            clamp hits 0 of 294912
+    max |garner4| vs NTT_MODULUS/2     max |garner4| = 501213946370 vs NTT_MODULUS/2 = 501224098800
+
+# lane11_bs_noise
+sum u.w = -1529448192  sum u^2 = 6812774592  sum w^2 = 98092253184
+(sum u.w)^2 = 2339211772012068864   sum u^2 * sum w^2 = 668280410163986300928
+histogram of u components over [-470,470] in 10 equal bins: [9216, 10080, 9600, 9600, 7680, 12864, 10368, 9600, 10080, 9216]
+NTT_MODULUS/2 / 2^30 = 466 rem 860408816
