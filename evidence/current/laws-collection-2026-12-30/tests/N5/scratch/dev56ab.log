@@ -1,0 +1,36 @@
+
+=== N5.6b off-by-one mutants flagged: config C (23, 37 sisters; 17, 19 extension lanes; 30,031 adj; 30,029 low), +-1 on every reading of 90,125 states ===
+  preflight's own T03f control on config C: 12678/12678 ; T05: True ; O8: True ; T08b: True
+  contract, config C: 1,081,500 +-1 mutants (90,125 states x 6 readings x 2 signs) in 15 s ; admitted: 0
+  ok    all 1,081,500 mutants refused, 0 admitted (expected 1,081,500 = 90,125 x 12)
+  sister 23  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    sister 23: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    sister 23 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  sister 37  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    sister 37: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    sister 37 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  lane 17    first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    lane 17: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    lane 17 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  lane 19    first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    lane 19: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    lane 19 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  adj 30031  first failing gate {'T03f': 133648, 'T05-lifted': 46602} ; MUTANT_LockOnly (T03f removed) admits 133,648 of 180,250
+  ok    adj 30031: refused at T03f in the 66,824 unlifted states (x2 signs) and at the lifted-pair lock T05 in the 23,301 lifted states (x2) (predicted from the code: the adjacent reading is part of the lifted-pair lock)
+  ok    adj 30031 MUTANT_LockOnly admits 133,648 unlifted-state mutants (T03f is their only guard); lifted ones stay refused at T05
+  low 30029  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    low 30029: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    low 30029 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  window W0 (30,030 states): adj mutants by first failing gate {'T03f': 60060}
+  window W1 (30,030 states): adj mutants by first failing gate {'T03f': 60060}
+  window W2 (30,030 states): adj mutants by first failing gate {'T03f': 13526, 'T05-lifted': 46534}
+  window W3 (35 states): adj mutants by first failing gate {'T03f': 2, 'T05-lifted': 68}
+  O8 foreign-source splices of the same six readings on W0: 180,180 splices in 0 s, by first failing gate {'O8': 180180, 'ADMITTED': 0}
+  ok    all 180,180 foreign-source splices (30,030 x 6) refused at O8
+  RESULT N5.6b PASS | config C: 1,081,500 +-1 mutants on 23, 37, 17, 19, 30,031, 30,029 over 90,125 states, 0 admitted; T03f is the first gate for every reading except the adjacent reading of the 23,301 lifted states (T05 lifted-pair lock); MUTANT_LockOnly admits 1,034,898 of them; 180,180 foreign splices refused at O8
+TIME 5_6b 16.42 s
+
+=== N5.6a defect equation D_a = (r_a - s - A*kappa) mod a = 0 inside [0, M*A_ADJ), kappa = (g - s) mod M: exhaustive sweep, contract windows, outside-window closed form ===
+  ok    numpy sweep worker equals the plain-Python oracle on 4 ranges of 3,000 x (counts of kappa errors, D != 0 and the three mutants, 4 views): equal
+    sweep progress: 150 of 902 chunks, 150,000,000 x done, 14 s
+    sweep progress: 300 of 902 chunks, 300,000,000 x done, 27 s

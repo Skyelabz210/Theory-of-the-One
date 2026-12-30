@@ -1,0 +1,138 @@
+{
+ "tid": "L1c",
+ "title": "The repository's own proof gate (check_proofs.py) on UniversalCascade.lean: native_decide original against decide +kernel variant (scratch copies)",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "f5215e5007f4ecdb0e3f5a2f65d9e2987fc329185add1b2356c3cba31b876dd2",
+ "criteria": [
+  {
+   "id": "L1c.1",
+   "claim": "Control: V0 exits 0 and its verification.json equals the receipt of test L1 (tests/L1/receipt/verification.json): 581 declarations, and for all 42 files the same sha256, theorem count and (name, axiom list) rows.",
+   "status": "PASS",
+   "window": "repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four scratch copies (V0 control, V1 native_decide original, V2 decide +kernel variant, V3 mutant) with Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547); input UniversalCascade.lean sha256 33fe2c9d093fa398; 14 finite instances; the repository checkout and its MODULES list are unchanged",
+   "observed": "V0 exit 0; declarations 581; files 42; rows equal to the L1 receipt: True; file sha256 and counts equal: True"
+  },
+  {
+   "id": "L1c.2",
+   "claim": "The original is rejected: V1 exits with status 1 and its last stderr line starts with `RuntimeError: Unexpected axioms in UC.` and names both Lean.ofReduceBool and Lean.trustCompiler.",
+   "status": "PASS",
+   "window": "repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four scratch copies (V0 control, V1 native_decide original, V2 decide +kernel variant, V3 mutant) with Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547); input UniversalCascade.lean sha256 33fe2c9d093fa398; 14 finite instances; the repository checkout and its MODULES list are unchanged",
+   "observed": "V1 exit 1; last stderr line: RuntimeError: Unexpected axioms in UC.prop1_N30: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']"
+  },
+  {
+   "id": "L1c.3",
+   "claim": "The kernel variant is accepted: V2 exits 0 with status PASS in its report, 595 theorem declarations (581 + 14), the 581 original rows equal to the receipt, and each of the 14 new rows has exactly the axiom list [propext].",
+   "status": "PASS",
+   "window": "repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four scratch copies (V0 control, V1 native_decide original, V2 decide +kernel variant, V3 mutant) with Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547); input UniversalCascade.lean sha256 33fe2c9d093fa398; 14 finite instances; the repository checkout and its MODULES list are unchanged",
+   "observed": "V2 exit 0; status PASS; declarations 595; new UC rows 14 with axiom list [propext] in 14; the 581 original rows equal the receipt: True"
+  },
+  {
+   "id": "L1c.4",
+   "claim": "The gate is sensitive: V3 exits with status 1 and its last stderr line starts with `RuntimeError: Unexpected axioms in UC.cheat_native` and names Lean.ofReduceBool.",
+   "status": "PASS",
+   "window": "repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four scratch copies (V0 control, V1 native_decide original, V2 decide +kernel variant, V3 mutant) with Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547); input UniversalCascade.lean sha256 33fe2c9d093fa398; 14 finite instances; the repository checkout and its MODULES list are unchanged",
+   "observed": "V3 exit 1; last stderr line: RuntimeError: Unexpected axioms in UC.cheat_native: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']"
+  },
+  {
+   "id": "L1c.5",
+   "claim": "Identity of the statements: deleting the 14 inserted query lines from V1's UniversalCascade.lean gives the original file byte for byte; V2's file differs from V1's on exactly 14 lines, each only by the tactic text; V1 to V3 check_proofs.py differs from V0's by exactly the one MODULES entry.",
+   "status": "PASS",
+   "window": "repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four scratch copies (V0 control, V1 native_decide original, V2 decide +kernel variant, V3 mutant) with Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547); input UniversalCascade.lean sha256 33fe2c9d093fa398; 14 finite instances; the repository checkout and its MODULES list are unchanged",
+   "observed": "V1 minus its 14 query lines equals the original: True; V1 and V2 differ on 14 lines, each only by the tactic text: True; check_proofs.py differs by the one MODULES entry: True"
+  }
+ ],
+ "connections": [],
+ "recorded": {
+  "gate_runs_ms": {
+   "V0": 69618,
+   "V1": 85697,
+   "V2": 145169,
+   "V3": 140318
+  },
+  "v2_new_rows": {
+   "UC.prop1_N30": [
+    "propext"
+   ],
+   "UC.thm5_s11": [
+    "propext"
+   ],
+   "UC.thm5_s17": [
+    "propext"
+   ],
+   "UC.thm6_cases": [
+    "propext"
+   ],
+   "UC.thm7_s13": [
+    "propext"
+   ],
+   "UC.thm7_s15": [
+    "propext"
+   ],
+   "UC.thm7_s17": [
+    "propext"
+   ],
+   "UC.cor71_s17": [
+    "propext"
+   ],
+   "UC.thm8_9_11": [
+    "propext"
+   ],
+   "UC.thm8_17_0": [
+    "propext"
+   ],
+   "UC.thm9_s11": [
+    "propext"
+   ],
+   "UC.thm9_s15": [
+    "propext"
+   ],
+   "UC.u17_values": [
+    "propext"
+   ],
+   "UC.u11_values": [
+    "propext"
+   ]
+  },
+  "predictions": {
+   "P1": "held",
+   "P2": "held (the first offending theorem named is UC.prop1_N30)",
+   "P3": "held",
+   "P4": "held",
+   "P5": "held"
+  }
+ },
+ "dag": [
+  {
+   "id": "L2c-d2",
+   "claim": "check_proofs.py rejects the native_decide original and accepts the kernel variant when UniversalCascade is added to its module list (scratch copy)",
+   "test": "test L1c (V1, V2, with V0 and V3 as controls)",
+   "inputs": "scratch copies of formal/universal and the two variants; Lean 4.27.0-rc1",
+   "gate": "pass: original rejected naming Lean.ofReduceBool or Lean.trustCompiler, kernel variant accepted; fail: the first line that disagrees",
+   "status": "PASS",
+   "next": "closed by L1c.2, L1c.3 and L1c.4; the owner decides whether the repository adopts it (node L1c-d1)"
+  },
+  {
+   "id": "L1c-d1",
+   "claim": "The repository adopts the kernel variant: UniversalCascade.lean gets 14 axiom queries and decide +kernel, and 'UniversalCascade' is added to MODULES in check_proofs.py",
+   "test": "owner decision (no test); the scratch copy shows the gate passes with exactly these changes",
+   "inputs": "tests/L1c/work/V2",
+   "gate": "decision recorded",
+   "status": "PENDING",
+   "next": "owner decides; this session did not modify the repository"
+  },
+  {
+   "id": "L1c-d2",
+   "claim": "The gate's comment stripper is made string-literal aware (L2 control C8) so that a string containing the word admit or sorry is not read as code",
+   "test": "owner decision; L2.3 shows the one false positive (QuantumRadialSmoke.lean line 76)",
+   "inputs": "formal/universal/check_proofs.py without_comments",
+   "gate": "decision recorded",
+   "status": "PENDING",
+   "next": "owner decides; not changed here"
+  }
+ ],
+ "frictions": [
+  "Scope: finite instances only. The all-orders, all-s forms of Theorems 5 to 9 are stated in words in the file and are not tested by L1c or L2c.",
+  "The gate demands one #print axioms query per theorem, so the scratch copies add 14 query lines to UniversalCascade.lean; V1 minus those lines equals the original byte for byte (L1c.5).",
+  "V2 and V3 ran at the same time on 2 workers, so the milliseconds of the four gate runs (69,618; 85,697; 145,169; 140,318) include contention and are not a speed comparison.",
+  "propext remains in the kernel variant's axiom list; it is inside the gate's allowed set, and its source is the open node L2c-d3."
+ ]
+}

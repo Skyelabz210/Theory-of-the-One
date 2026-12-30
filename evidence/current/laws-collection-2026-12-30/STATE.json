@@ -1,8 +1,8 @@
 {
  "files": 2543,
- "ledger_lines": 542,
- "note": "",
- "records": 9117,
+ "ledger_lines": 586,
+ "note": "L2c and L1c results (kernel-only re-check, repository gate); N4, N4b, N6, N6b indexed.",
+ "records": 9822,
  "shards": {
   "U01-register-I-IV": {
    "files": 1,
@@ -42,7 +42,7 @@
   "core-laws-01": {
    "files": 44,
    "ledger_lines": 44,
-   "records": 631
+   "records": 633
   },
   "crc-01": {
    "files": 104,
@@ -121,8 +121,8 @@
   },
   "docs-reviews-01": {
    "files": 31,
-   "ledger_lines": 17,
-   "records": 795
+   "ledger_lines": 18,
+   "records": 871
   },
   "docs-root-01": {
    "files": 26,
@@ -146,7 +146,7 @@
   },
   "foundations-01": {
    "files": 46,
-   "ledger_lines": 42,
+   "ledger_lines": 46,
    "records": 702
   },
   "foundations-02": {
@@ -296,18 +296,18 @@
   },
   "rmt-01": {
    "files": 156,
-   "ledger_lines": 30,
-   "records": 343
+   "ledger_lines": 41,
+   "records": 479
   },
   "rmt-02": {
    "files": 16,
-   "ledger_lines": 0,
-   "records": 81
+   "ledger_lines": 16,
+   "records": 144
   },
   "rsc-01": {
    "files": 34,
-   "ledger_lines": 0,
-   "records": 17
+   "ledger_lines": 2,
+   "records": 231
   },
   "rsc-02": {
    "files": 11,
@@ -316,20 +316,25 @@
   },
   "skills-01": {
    "files": 43,
-   "ledger_lines": 36,
-   "records": 483
+   "ledger_lines": 43,
+   "records": 587
   },
   "tools-01": {
    "files": 34,
-   "ledger_lines": 17,
-   "records": 455
+   "ledger_lines": 20,
+   "records": 565
   }
  },
- "shards_ledger_complete": 17,
+ "shards_ledger_complete": 20,
  "shards_total": 64,
  "skipped_files": 0,
  "tests": {
   "L1": {
+   "out": true,
+   "prereg": true,
+   "result": true
+  },
+  "L1c": {
    "out": true,
    "prereg": true,
    "result": true
@@ -340,6 +345,11 @@
    "result": true
   },
   "L2b": {
+   "out": true,
+   "prereg": true,
+   "result": true
+  },
+  "L2c": {
    "out": true,
    "prereg": true,
    "result": true
@@ -360,19 +370,19 @@
    "result": true
   },
   "N3": {
-   "out": false,
+   "out": true,
    "prereg": true,
    "result": false
   },
   "N4": {
    "out": true,
    "prereg": true,
-   "result": false
+   "result": true
   },
   "N4b": {
    "out": true,
    "prereg": true,
-   "result": false
+   "result": true
   },
   "N5": {
    "out": false,
@@ -382,14 +392,34 @@
   "N6": {
    "out": true,
    "prereg": true,
-   "result": false
+   "result": true
+  },
+  "N6b": {
+   "out": true,
+   "prereg": true,
+   "result": true
   },
   "N7": {
    "out": false,
    "prereg": true,
    "result": false
   },
+  "N8": {
+   "out": false,
+   "prereg": false,
+   "result": false
+  },
   "N9a": {
+   "out": false,
+   "prereg": false,
+   "result": false
+  },
+  "N9b": {
+   "out": false,
+   "prereg": false,
+   "result": false
+  },
+  "P2": {
    "out": false,
    "prereg": false,
    "result": false
@@ -405,5 +435,5 @@
    "result": true
   }
  },
- "time_utc": "2026-12-30T19:13:00Z"
+ "time_utc": "2026-12-30T19:22:29Z"
 }

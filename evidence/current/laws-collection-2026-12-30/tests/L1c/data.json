@@ -1,0 +1,100 @@
+{
+ "runs": {
+  "V0": {
+   "v": "V0",
+   "rc": 0,
+   "ms": 69618,
+   "stderr_last": "",
+   "stdout_head": "{\n  \"status\": \"PASS\",\n  \"toolchain\": \"leanprover/lean4:v4.27.0-rc1\",\n  \"lean_version\": \"Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)\",\n"
+  },
+  "V1": {
+   "v": "V1",
+   "rc": 1,
+   "ms": 85697,
+   "stderr_last": "RuntimeError: Unexpected axioms in UC.prop1_N30: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']",
+   "stdout_head": ""
+  },
+  "V2": {
+   "v": "V2",
+   "rc": 0,
+   "ms": 145169,
+   "stderr_last": "",
+   "stdout_head": "{\n  \"status\": \"PASS\",\n  \"toolchain\": \"leanprover/lean4:v4.27.0-rc1\",\n  \"lean_version\": \"Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)\",\n"
+  },
+  "V3": {
+   "v": "V3",
+   "rc": 1,
+   "ms": 140318,
+   "stderr_last": "RuntimeError: Unexpected axioms in UC.cheat_native: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']",
+   "stdout_head": ""
+  }
+ },
+ "criteria": {
+  "L1c.1": {
+   "status": "PASS",
+   "observed": "V0 exit 0; declarations 581; files 42; rows equal to the L1 receipt: True; file sha256 and counts equal: True"
+  },
+  "L1c.2": {
+   "status": "PASS",
+   "observed": "V1 exit 1; last stderr line: RuntimeError: Unexpected axioms in UC.prop1_N30: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']"
+  },
+  "L1c.3": {
+   "status": "PASS",
+   "observed": "V2 exit 0; status PASS; declarations 595; new UC rows 14 with axiom list [propext] in 14; the 581 original rows equal the receipt: True"
+  },
+  "L1c.4": {
+   "status": "PASS",
+   "observed": "V3 exit 1; last stderr line: RuntimeError: Unexpected axioms in UC.cheat_native: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']"
+  },
+  "L1c.5": {
+   "status": "PASS",
+   "observed": "V1 minus its 14 query lines equals the original: True; V1 and V2 differ on 14 lines, each only by the tactic text: True; check_proofs.py differs by the one MODULES entry: True"
+  }
+ },
+ "input_sha256": "33fe2c9d093fa398ecd2361e7c0aaf1f052a93694bcecda0e8c74cef9cb5fba7",
+ "lean": "Lean (version 4.27.0-rc1, x86_64-unknown-linux-gnu, commit 2fcce7258eeb6e324366bc25f9058293b04b7547, Release)",
+ "v2_new_rows": {
+  "UC.prop1_N30": [
+   "propext"
+  ],
+  "UC.thm5_s11": [
+   "propext"
+  ],
+  "UC.thm5_s17": [
+   "propext"
+  ],
+  "UC.thm6_cases": [
+   "propext"
+  ],
+  "UC.thm7_s13": [
+   "propext"
+  ],
+  "UC.thm7_s15": [
+   "propext"
+  ],
+  "UC.thm7_s17": [
+   "propext"
+  ],
+  "UC.cor71_s17": [
+   "propext"
+  ],
+  "UC.thm8_9_11": [
+   "propext"
+  ],
+  "UC.thm8_17_0": [
+   "propext"
+  ],
+  "UC.thm9_s11": [
+   "propext"
+  ],
+  "UC.thm9_s15": [
+   "propext"
+  ],
+  "UC.u17_values": [
+   "propext"
+  ],
+  "UC.u11_values": [
+   "propext"
+  ]
+ }
+}

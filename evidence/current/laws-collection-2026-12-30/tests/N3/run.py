@@ -45,8 +45,8 @@ def grp(n):
 
 
 def frac_str(num, den):
-    """exact share as a fraction and as parts per 10,000 (integer arithmetic only)"""
-    return "%s/%s (= %d per 10,000)" % (grp(num), grp(den), num * 10000 // den)
+    """exact share as a fraction and as parts per million (integer arithmetic only)"""
+    return "%s/%s (= %d per million)" % (grp(num), grp(den), num * 1000000 // den)
 
 
 # ---------------------------------------------------------------- own exact helpers (independent of the contract) ------
