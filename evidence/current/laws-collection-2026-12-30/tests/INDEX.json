@@ -36,6 +36,651 @@
     "The audited count 581 is a subset of the 664 theorem+lemma declarations found by mechanical extraction (83 helper lemmas are not queried by check_proofs.py); L1-D2 turns this into a test."
    ]
   },
+  "L2": {
+   "title": "Lean sweep of every tracked .lean file outside the L1 modules (Lean 4.27.0-rc1, no Mathlib): imports, compile, axiom audit, static policy scan",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "6a77a31e6a302a4071098d9943b7fe03b94d50a153748cb1ed983b3e0db86bde",
+   "criteria": [
+    {
+     "id": "L2.1",
+     "claim": "Every import edge of the 92 scope-A files falls in exactly one class (core / project with where-kind / external / unresolved); the parsed import lists equal Lean's own (`lean --deps`) for all 251 tracked files; MockCompletion, ShadowConvergence, FOREvenRoot and Order34Source are tracked files of adapters/MockThetaAnalytic (none unresolved).",
+     "rids": [],
+     "status": "PASS",
+     "window": "251 tracked .lean files of /home/user/Theory-of-the-One @ 4f1ea6198712233ea602472cf4925887bbb9adc7; scope A = 92 files (251 - 42 L1 modules - 117 adapters/**); Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547), -j1, 300 s limit, at most 2 processes, no Mathlib",
+     "observed": "parse-vs-lean-deps mismatches 0 of 251 files; scope-A import edges 231 = core 11 + external 17 + project 203 + unresolved 0; project edges by where-kind {\"adapters\": 82, \"formal_universal[L1 set]\": 30, \"prerequisites\": 3, \"same_dir\": 46, \"same_dir[L1 set]\": 15, \"same_research_tree\": 27}; unresolved import edges over all 251 files 0; MockCompletion, ShadowConvergence, FOREvenRoot, Order34Source each resolve to adapters/MockThetaAnalytic (imported by 4, 1, 3, 2 scope-A files), so they are project edges into Mathlib-dependent files, not unresolved",
+     "note": "6 project edges have a non-identical same-named alternative (c05-literal-crank vs n02-live-crank/prerequisites vs formal/universal CrankParity*); resolution used the registered nearest-first order; no closure conflict arose (O7)."
+    },
+    {
+     "id": "L2.2",
+     "claim": "Every compile-eligible scope-A file compiles (exit 0, zero error lines, <= 300 s) under Lean 4.27.0-rc1 -j1.",
+     "rids": [],
+     "status": "PASS",
+     "window": "251 tracked .lean files of /home/user/Theory-of-the-One @ 4f1ea6198712233ea602472cf4925887bbb9adc7; scope A = 92 files (251 - 42 L1 modules - 117 adapters/**); Lean 4.27.0-rc1 (commit 2fcce7258eeb6e324366bc25f9058293b04b7547), -j1, 300 s limit, at most 2 processes, no Mathlib",
+     "observed": "eligible 62: COMPILED_PASS 62, COMPILED_FAIL 0, NOT_ATTEMPTED 0 (scope A); the 3 compile-eligible adapters files (extension) also COMPILED_PASS; all 65 units exit 0 with 0 error lines, 0 warnings and 0 `declaration uses sorry`; slowest UniversalCascade.lean 15476 ms; compile phase wall ms 63119; whole run ms 169699",
+     "note": "62 of 92 scope-A files are compile-eligible; the other 30 are BLOCKED(external import Mathlib...) and are counted in L2.5, not here."
+    },
+    {
+     "id": "L2.3",
+     "claim": "After comment stripping, the 92 scope-A files contain zero sorry, admit, unsafe and zero axiom/constant/opaque declarations (the six tokens check_proofs.py rejects), under both the repo's stripper (A) and a string-literal-aware stripper (C).",
+     "rids": [],
+     "status": "FAIL",
+     "window": "92 scope-A files; comment-stripped text; word-boundary counts plus the repo's line-start declaration regex; strippers A (the repo's own without_comments, exec'd from its source) and C (string-aware)",
+     "observed": "stripper A: 1 hit, formal/universal/QuantumRadialSmoke.lean:76 `expect s!\"overlapping anchors admit order {L}\"` (the English word admit inside a string literal); stripper C: 0 hits; sorry 0, unsafe 0, axiom 0, constant 0, opaque 0, axiom/constant/opaque declarations 0 under A and C; recorded: native_decide 14 (all in universal-cascade-2026-12-27/lean/UniversalCascade.lean, lines 142-153 and 156-157), decide 194, partial 0, implemented_by 0, ofReduceBool 0",
+     "note": "Gate failed as registered (A counts 1). The hit is a false positive of a word-level rule on a string literal: the file COMPILED_PASS with 0 warnings, string-aware C counts 0, and the line contains no tactic or declaration. Not a sorry/admit use. Prediction P3 part (a) did not hold. See DAG L2-d7."
+    },
+    {
+     "id": "L2.4",
+     "claim": "Every one of the 92 scope-A files has exactly one valid status; both TSV tables are written; every theorem name printed by a file's own `#print axioms` appears in that file's audit with the same axiom set.",
+     "rids": [],
+     "status": "FAIL",
+     "window": "92 scope-A rows; S/tests/L2/lean_sweep_table.tsv (209 rows incl. adapters) and lean_axioms.tsv (1421 declaration rows); 504 `#print axioms` outputs in the 65 compile logs",
+     "observed": "92 valid status rows (invalid 0), both tables written; `#print axioms` outputs 504: found in the same file's audit with equal axiom set 431, differing axiom set 0, not in that file's own audit 73 -> registered gate (0 missing) FAILS; compiled scope-A totals: extracted declarations 1030, #print axioms outputs 501, olean user-level theorems 779; files where extracted theorem names and olean theorem names differ 15 (olean-only generated constants such as sizeOf_spec, inj, injEq, congr_simp, ctorIdx; none extracted-only)",
+     "note": "The 73 names are declared in imported modules and printed by audit-style files (p04-rank-specializations/Audit.lean 18, c05-literal-crank/Audit.lean 15, remaining-loops/LoopAudit.lean 10, a05/OriginalCoefficientAudit 6, c01-c02-p01/CrankRankAudit 6, m01-m03/OriginalCoefficientAudit 6, m02-m04/OriginalCoefficientAudit 6, a03-f01/FiberAudit 4, m01-m03/SquaredFactorAudit 2); my audit walks only the unit's own module, and the registered gate said 'that file'. This is a flaw in the registered gate, not in the data; the corrected claim (printed name vs the audit of its owning module) is tested in L2b with its own preregistration. Outcome of L2b.1 (S/tests/L2b, PASS): 504 printed = 431 own + 73 cross-module (1 owner 32, 2 owners 26, 3 owners 15), 0 differing axiom sets, 0 not found anywhere; 4 of 4 mutants caught. The registered status of L2.4 stays FAIL."
+    },
+    {
+     "id": "L2.5",
+     "claim": "The six totals (files in scope, compiled pass, compiled fail, blocked by external import, blocked by unresolved module, not attempted) add up and equal the sweep-table row counts.",
+     "rids": [],
+     "status": "PASS",
+     "window": "92 scope-A files",
+     "observed": "files in scope 92; compiled pass 62; compiled fail 0; blocked by external import 30; blocked by unresolved module 0; not attempted 0; 62 + 0 + 30 + 0 + 0 = 92; table rows PASS 62, EXT 30",
+     "note": "All 30 blocked files have root Mathlib (7 with a direct Mathlib import line, 23 through a chain of project imports)."
+    },
+    {
+     "id": "L2.6",
+     "claim": "The 10 axiom and 14 sorry found earlier are only in archive members of CRAM-Fluid-Complete.zip; no tracked file has one.",
+     "rids": [],
+     "status": "PASS",
+     "window": "251 tracked files and 105 archive members S/virtual/**/*.lean (text only), strippers A and C",
+     "observed": "tracked files: sorry 0 (A) 0 (C), axiom/constant/opaque declarations 0 (A) 0 (C); archive rescan: axiom declarations 10, sorry 14 in 9 members, all in CRAM-Fluid-Complete.zip, per-file counts equal to S/work/lean_files.tsv (Axioms 6, BiotSavart 3, BiotSavartBound 1; Compactness 4, DKAM 2, Lemmas 3, Stretching 1, HSquared 2, ThreeStream 2)",
+     "note": "Archive members are not compiled (most need Mathlib; DAG L2-d5)."
+    },
+    {
+     "id": "L2.7",
+     "claim": "Every audited declaration of every COMPILED_PASS unit, and every `#print axioms` result, depends only on {propext, Classical.choice, Quot.sound}.",
+     "rids": [],
+     "status": "FAIL",
+     "window": "65 COMPILED_PASS units (62 scope A + 3 adapters extension); meta-level walk of each olean's own constants (public and private), auxiliary names skipped",
+     "observed": "audited declarations 1421 (theorems 786) in 65 units; flagged 14 in 1 unit (universal-cascade-2026-12-27/lean/UniversalCascade.lean): all 14 have axiom set [Lean.ofReduceBool, Lean.trustCompiler, propext]; sorryAx 0; other offending axiom names 0; `#print axioms` outputs outside the three 0; axiom-set histogram {\"Classical.choice\": 1, \"Classical.choice,Quot.sound,propext\": 288, \"Classical.choice,propext\": 1, \"Lean.ofReduceBool,Lean.trustCompiler,propext\": 14, \"NONE\": 634, \"Quot.sound\": 3, \"Quot.sound,propext\": 368, \"propext\": 112}",
+     "note": "Policy observation about one file (14 theorems closed by native_decide, flagged by name: thm8_17_0, thm5_s17, thm5_s11, u17_values, cor71_s17, thm6_cases, thm9_s15, thm9_s11, prop1_N30, thm8_9_11, thm7_s15, u11_values, thm7_s13, thm7_s17), not a statement about the mathematics. Under 4.27.0-rc1 native_decide also brings Lean.trustCompiler. Prediction P6 held. DAG L2-d3."
+    },
+    {
+     "id": "L2.8",
+     "claim": "Instrument validation: O1..O8 and controls C1..C8 behave as registered.",
+     "rids": [],
+     "status": "FAIL",
+     "window": "O1-O8 on the repo, the L1 build/receipt and the compile logs; C1-C8 on mutants under S/tests/L2/work/mutants/",
+     "observed": "O1 PASS (HEAD equals the commit; 251 files; 0 blob mismatches); O2 PASS (52 formal/universal files equal the L1 build copy; 42 sha prefixes equal modules.txt; 43 oleans exist); O3 PASS (stripper A equals B on 251 + 105 texts, 0 differences; C differs from A on 1 file); O4 PASS (0 of 251 import lists differ from lean --deps); O5 PASS (audit tool reproduces 581 of 581 L1 receipt rows, missing 0, differing 0); O6 FAIL (504 printed names compared, differing axiom set 0, 73 not in the same file's audit: gate flaw, see L2.4); O7 PASS (closure conflicts 0); O8 PASS (18 byte-identical files compile with 0 warnings and reproduce the L1 receipt axiom sets); controls C1-C8 all behave as stated (C1 rc=1 errors=1; C2 sorry warning 1, static 1, audit [sorryAx]; C3 native_decide 1, audit has Lean.ofReduceBool; C4 comments-only sorry: 0, 0; C5 unresolved + unknown module prefix; C6 real copy rc=0, with false theorem rc=1; C7 axiom decl 1, audit flags l2_bad; C8 Lean warns 1, repo stripper A counts 0, string-aware C counts 1)",
+     "note": "Failing item: O6 only, for the registered-gate reason given in L2.4 (every compared name had an equal axiom set). Prediction P8 part 1 (581 rows) held; part 2 held for the 431 comparable names and, for the other 73, holds against the owning module's audit (L2b.1 PASS: 73 of 73 equal). Registered status stays FAIL."
+    },
+    {
+     "id": "L2.9",
+     "claim": "All 117 files of adapters/** are BLOCKED(external import Mathlib...) (the brief's assumption).",
+     "rids": [],
+     "status": "FAIL",
+     "window": "117 tracked files under adapters/** (113 MockThetaAnalytic, 4 CRAMMockThetaBridge)",
+     "observed": "adapters 117: BLOCKED by Mathlib 111 (55 with a direct Mathlib import line, 56 through a chain); compile-eligible 3 (BridgeArithmetic, checks/Order34Readout, checks/Order34Query), all 3 COMPILED_PASS with 0 errors, 0 warnings, axioms within the three; BLOCKED by external package KElimination 3 (MockThetaAdapter at line 2, BridgeAudit and BridgeSmoke through it); 6 of 117 are not Mathlib-blocked",
+     "note": "Predicted FAIL (P2). The three KElimination files need the git package NINE65_v7 @ 64c1c89b191093dc12cf81b87da5fb1a02c46dc1 (subDir lean4/CRAMUniversal), not Mathlib (DAG L2-d2)."
+    }
+   ],
+   "connections": 82,
+   "dag": 8,
+   "frictions": [
+    "The brief says evidence/current/cram-research-cycle holds 63 files; git ls-files finds 73 (scope A = 92 is consistent with 73: 73 + 10 Smoke + OrderTest + 4 open-nodes + 4 universal-cascade).",
+    "The brief's assumption that every adapters/** file needs Mathlib is false for 6 of 117: BridgeArithmetic, checks/Order34Readout and checks/Order34Query compile with the bundled toolchain (COMPILED_PASS); MockThetaAdapter, BridgeAudit and BridgeSmoke need the git package KElimination, not Mathlib.",
+    "The brief's examples of unresolved imports (MockCompletion, ShadowConvergence, FOREvenRoot, Order34Source) are tracked files of adapters/MockThetaAnalytic; they are project imports into Mathlib-dependent files, so the importing files are BLOCKED(external import Mathlib), not BLOCKED(unresolved module). Unresolved import edges over all 251 files: 0.",
+    "check_proofs.py without_comments is not string-literal aware: after a \"--\" inside a string it drops the rest of the line, so a sorry placed after it would pass the static gate (Lean would still warn). Control C8 shows A counts 0 and a string-aware stripper counts 1. No tracked file triggers it.",
+    "The word rule on comment-stripped text gives one false positive in scope A: formal/universal/QuantumRadialSmoke.lean:76, the English word admit inside the string \"overlapping anchors admit order {L}\" (string-aware count 0; file compiles with 0 warnings). That Smoke file is not in check_proofs.py MODULES, so the repo gate never sees it.",
+    "My registered gate for L2.4/O6 compared printed `#print axioms` names with the audit of the same file; 73 of 504 names belong to imported modules (audit-style files such as c05-literal-crank/Audit.lean and p04-rank-specializations/Audit.lean print theorems of other modules). Correct comparison is against the owning module; done in L2b. Registered statuses (L2.4, L2.8 FAIL) are left as registered.",
+    "Under Lean 4.27.0-rc1 native_decide leaves two axioms, Lean.ofReduceBool and Lean.trustCompiler; any allow-list that rejects native_decide must name both. UniversalCascade.lean (not in check_proofs.py MODULES; its header says closed by native_decide) has 14 such theorems.",
+    "Same module name, different bytes: c05-literal-crank/{CrankParityProduct, CrankParitySectors, CrankParitySummation}, n02-live-crank/prerequisites/CrankParityProduct and open-nodes SquaresStep differ from the formal/universal L1 modules of the same name; 6 import edges have a non-identical alternative. Resolution follows the registered nearest-first order; no stage ever held two non-identical providers (closure conflicts 0).",
+    "check_proofs.py audits only lines starting with theorem: the audit finds 152 further user-level theorem constants in the 42 L1 modules (88 private theorem constants; the rest auto-generated sizeOf_spec/inj/injEq or structure-field projections). The 581 rows are all reproduced exactly (581 of 581).",
+    "No Lean declaration has a record id in S/register/records.jsonl (no record has a .lean source); connections use the pseudo rid lean:<repo-relative file> (S/connections/L2.jsonl).",
+    "S/work/lean_decls.jsonl holds 4,326 declarations in 302 files, 3,790 in 221 tracked files; for the 65 compiled units the extraction and the olean agree on every extracted theorem name (0 extracted-only); the olean has extra generated theorem constants in 15 files (sizeOf_spec, inj, injEq, congr_simp, ctorIdx, projections)."
+   ]
+  },
+  "L2b": {
+   "title": "Cross-module resolution of the printed #print axioms names of L2, and axiom sets of the L1 constants outside check_proofs.py's query",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "945f640798222e5c377c289f7c292cdaeb8203600c8c77d8746948d7f5b289ec",
+   "criteria": [
+    {
+     "id": "L2b.1",
+     "claim": "Each printed `#print axioms` output in the 65 compile logs names a declaration audited (in its own unit or in the owning unit or L1 module) with exactly the printed axiom set.",
+     "rids": [],
+     "status": "PASS",
+     "window": "artifacts of test L2 pinned by sha256 (out.txt 72c6225e..., data.json 8a48263d...): 65 compile logs, 65 unit audit logs, 42 L1 audit logs, 5352 audit rows (2627 non-auxiliary); no Lean process started",
+     "observed": "printed outputs 504: OWN_EQUAL 431, OWN_DIFF 0, OTHER_EQUAL 73, OTHER_DIFF 0, NOWHERE 0; the 73 cross-module outputs by number of owners: 1 owner 32, 2 owners 26, 3 owners 15; printed by 9 files (p04-rank-specializations/Audit.lean 18, c05-literal-crank/Audit.lean 15, remaining-loops/LoopAudit.lean 10, a05, m01-m03, m02-m04 OriginalCoefficientAudit 6 each, c01-c02-p01/CrankRankAudit 6, a03-f01/FiberAudit 4, m01-m03/SquaredFactorAudit 2)",
+     "note": "Resolves the L2.4 / O6 registered-gate flaw: the 73 names are declarations of imported modules. 37 distinct names have two or more owners; for 15 of them the owners are same-named modules with different bytes (the c05-literal-crank and n02-live-crank variants of CrankParityProduct, CrankParitySectors, CrankParitySummation and the formal/universal L1 module), and their audited axiom sets are equal in every copy."
+    },
+    {
+     "id": "L2b.2",
+     "claim": "Every user-level theorem constant of the 42 L1 modules that is not one of the 581 receipt rows depends only on {propext, Classical.choice, Quot.sound}.",
+     "rids": [],
+     "status": "PASS",
+     "window": "the 42 L1 modules' audits from test L2 (LEAN_PATH = the L1 build)",
+     "observed": "|E| = 152 (private 88, auto-generated 40, other 24); constants with an axiom outside the three 0; axiom-set histogram of E {\"Classical.choice,Quot.sound,propext\": 48, \"NONE\": 55, \"Quot.sound,propext\": 35, \"propext\": 14}",
+     "note": "The 581 receipt rows were reproduced exactly by L2 (O5). The owner still decides whether check_proofs.py should query private theorems."
+    },
+    {
+     "id": "L2b.3",
+     "claim": "The gates of L2b.1 and L2b.2 fail on four mutants (K1 drop one printed axiom, K2 rename one printed name, K3 delete the owning audit rows of one cross-module name, K4 add sorryAx to one constant of E).",
+     "rids": [],
+     "status": "PASS",
+     "window": "in-memory copies of the same data",
+     "observed": "mutants caught 4 of 4; unmutated gates PASS / PASS; K1 OWN_DIFF 1; K2 NOWHERE 1; K3 NOWHERE 2; K4 outside-the-three 1",
+     "note": null
+    },
+    {
+     "id": "L2b.4",
+     "claim": "This analysis reproduces L2's own printed counts.",
+     "rids": [],
+     "status": "PASS",
+     "window": "L2 out.txt lines of O6 and O5",
+     "observed": "printed 504 = 504; own hits 431 = 504 - 73; differing 0 = 0; |E| 152 = 152; private 88 = 88",
+     "note": null
+    }
+   ],
+   "connections": 0,
+   "dag": 1,
+   "frictions": [
+    "The registered L2 gate for L2.4/O6 compared printed names with the audit of the same file; 73 of 504 names belong to imported modules. L2b compares with the owning audits (431 own + 73 cross-module, 0 differing, 0 nowhere). L2's registered FAIL statuses are not changed.",
+    "Same-named modules with different bytes (c05-literal-crank, n02-live-crank/prerequisites, formal/universal) own 15 of the 37 multi-owner printed names; their audited axiom sets are equal across the copies, so the copies cannot be told apart by this check."
+   ]
+  },
+  "N0": {
+   "title": "N0 Baseline control: the unbroken Safe Basis graph (nine-phase agenda section 5, 'Baseline Control'), schedules SIX and FIVE",
+   "run_kind": "CRAM run",
+   "prereg_sha256": "377b5094e6d05a128c526a28304608dcd9a1590159b8066b2e149e8185d0caa3",
+   "criteria": [
+    {
+     "id": "N0.1",
+     "claim": "T21 baseline: the 30,030 primary addresses of S6 map one-to-one onto distinct six-tuples (x mod 2, 3, 5, 7, 11, 13); every residue pattern over every lane subset occurs the expected number of times; Lane 1 (x mod 1) adds no coordinate; dropping any one prime lane collapses the address space to 30,030/p (negative control that the distinctness gate can fail, 6 of 6 mutants)",
+     "rids": [
+      "U03-fifth-operator:0091",
+      "U03-fifth-operator:0095",
+      "U03-fifth-operator:0011",
+      "U03-fifth-operator:0001",
+      "U03-fifth-operator:0002",
+      "U05-fifth2-offbyone:0013"
+     ],
+     "status": "PASS",
+     "window": "every x in [0, 30030) for the tuple counts; Lane 1 arithmetic on all x in [-30030, 30030); all 63 non-empty lane subsets (96,767 subset-pattern pairs); six single-lane drops (offline exact-integer parts of the CRAM run; the contract's own tuple check is also in the preflight: 'distinct primary tuples 30030')",
+     "observed": "N0.1a PASS: 30030 distinct six-tuples of x in [0, 30030); product set Z/2 x Z/3 x Z/5 x Z/7 x Z/11 x Z/13 has 30030 elements and equals it: True || N0.1b PASS: 63 non-empty lane subsets, every residue pattern occurs exactly 30030/prod(T) times; (subset, pattern) pairs checked = 96767 (prod(1+p)-1 = 96767); subsets violating: 0 || N0.1c PASS: Lane 1: with x mod 1 prepended 30030 distinct tuples; x mod 1 = 0 and x // 1 = x for all 60060 x in [-30030, 30030): True; each six-tuple occurs exactly twice on that window: True (30030 tuples) || drop lane  2: distinct tuples  15015 (expected 15015), fibre sizes [2], x = 0 and x = 15015 in one fibre: True, distinctness gate returns FAIL || drop lane 13: distinct tuples   2310 (expected 2310), fibre sizes [13], x = 0 and x = 2310 in one fibre: True, distinctness gate returns FAIL || N0.1d PASS: drop-one-lane mutants: distinct tuples [15015, 10010, 6006, 4290, 2730, 2310] for p = 2, 3, 5, 7, 11, 13; distinctness gate FAIL for 6 of 6 mutants (unmutated gate PASS: True) || N0.1e: seven passes (six prime drops + the drop of Lane 1 -> 30030 distinct, no collapse) x 30030 addresses = 210210 evaluations; six prime passes alone = 180180; the source states 210,210 (U03-fifth-operator:0011 notes 180,180 versus 210,210)",
+     "note": "Holds for the whole address range; nothing sampled. The 210,210 of the source is reproduced only as a computed reconciliation (7 passes x 30030, six prime drops = 180180; RECORD N0.1e); what the ledger run T21 enumerated is not observed because the ledger is absent from the repository (DAG N0-H1, N0-H2)."
+    },
+    {
+     "id": "N0.2",
+     "claim": "The four mandatory controls (T05 incompatible pair, T08b single-tray step, O8 foreign-source splice, T03f off-by-one) pass with zero violations on the contract for SIX = (260, 365, 584, 819, 242, 1332) and for FIVE = (260, 365, 584, 819, 242), printed before any data; and each control can fail: with its guard switched off in a private copy of the contract text run_controls raises",
+     "rids": [
+      "U03-fifth-operator:0115",
+      "U03-fifth-operator:0116",
+      "U03-fifth-operator:0117",
+      "U03-fifth-operator:0118",
+      "docs-root-01:0079",
+      "docs-root-01:0081",
+      "docs-root-01:0082",
+      "docs-root-01:0083",
+      "docs-root-01:0084",
+      "U05-fifth2-offbyone:0064"
+     ],
+     "status": "PASS",
+     "window": "the contract's own control windows (T05, T08b at x = 12345; O8 against foreign x = 54321; T03f over range(-100000, 100000, 97) = 2062 states plus 34 states s * 10^n, n = 9..57 step 3, s = +-1, all past the first lift = 2096 states); tight-tag accounting on the same 2096 states; guard-off copies for both schedules; T08b-mutant sweep over range(0, 30030, 97) = 310 states x every sister",
+     "observed": "all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f'] || N0.2a-SIX PASS: SIX: run_controls report holds ['T05', 'T08b', 'O8', 'T03f']; T03f off-by-one caught 4294/4294 (predicted 4294/4294: yes) || N0.2a-FIVE PASS: FIVE: run_controls report holds ['T05', 'T08b', 'O8', 'T03f']; T03f off-by-one caught 4294/4294 (predicted 4294/4294: yes) || SIX class P reading +1     lifted=True  refused at (T05)    : 34 || SIX class P+1 reading +1   lifted=True  refused at (T03f)   : 34 || SIX class P-1 reading +1   lifted=True  refused at (T03f)   : 34 || SIX class adj+1            lifted=False refused at (T03f)   : 2062 || SIX class adj+1            lifted=True  refused at (T05)    : 34 || SIX class low+1            lifted=False refused at (T03f)   : 2062 || SIX class low+1            lifted=True  refused at (T03f)   : 34 || N0.2b-SIX PASS: SIX: 2096 states (2062 plain + 34 lifted); class counts equal the prediction; mutants admitted: 0 || N0.2b-FIVE PASS: FIVE: 2096 states (2062 plain + 34 lifted); class counts equal the prediction; mutants admitted: 0 || N0.2c1-SIX PASS: SIX: binding guard off -> run_controls: control O8 failed || N0.2c2-SIX PASS: SIX: primary + pairwise + lifted-shell locks off -> run_controls: control T05 failed: mismatched sister admitted || N0.2c3-SIX PASS: SIX: defect guard off -> run_controls: control T03f failed: 4226 of 4294 mutants admitted || N0.2c4-SIX PASS: SIX: locks off, T08b mutant (stale sister after a +1 step, event unchanged) over 310 states x 6 sisters: refused at (T03f) 1860 of 1860, at (T05) 0 || N0.2c4-FIVE PASS: FIVE: locks off, T08b mutant (stale sister after a +1 step, event unchanged) over 310 states x 5 sisters: refused at (T03f) 1550 of 1550, at (T05) 0 || N0.2c table SIX: guard lane_vs_shell  off alone -> controls all pass || N0.2c table SIX: guard primary_lock   off alone -> controls all pass || N0.2c table SIX: guard pairwise_lock  off alone -> controls all pass || N0.2c table SIX: guard lifted_lock    off alone -> control T03f failed: 34 of 4294 mutants admitted",
+     "note": "Holds on both schedules. Observation (not a claim of the source): with the primary lock alone, the pairwise lock alone or the lane-versus-shell consistency check alone switched off, run_controls still returns all four controls passed, so the four controls do not exercise the lane-versus-shell guard and the two phase locks cover each other (FRICTION F10; N0.6e shows what the lane guard guards). The contract's T03f control accepts either gate through the loose tag 'gate 4 (T0'; the tight accounting above shows which gate refuses which class (FRICTION F8)."
+    },
+    {
+     "id": "N0.3",
+     "claim": "Single-lane fault signatures: for all 1,051,050 single-lane faults of each schedule (every x in [0, 30030), every lane p of S6, every u in 1..p-1) the set of sisters whose phase lock fails equals the stated set of lane p; for SIX the six sets {260, 584, 242, 1332}, {819, 1332}, {260, 365}, {819}, {242}, {260, 819} are pairwise distinct (15 of 15 pairs) and the decoder is unique and correct for every fault; the contract's State.admit() refuses every fault at (T05) naming the first guarded sister; with 1332 removed (FIVE, the localization control) lanes 3 and 7 coincide ({819}) and the decoder is ambiguous for exactly 240,240 faults",
+     "rids": [
+      "U03-fifth-operator:0093",
+      "U03-fifth-operator:0103",
+      "U03-fifth-operator:0082",
+      "U03-fifth-operator:0067",
+      "U03-fifth-operator:0025",
+      "U03-fifth-operator:0026",
+      "U03-fifth-operator:0113"
+     ],
+     "status": "PASS",
+     "window": "single-lane faults: all 30030 addresses x 35 (lane, u) pairs = 1,051,050 per schedule, no sampling; double-lane faults: x in range(0, 30030, 101) (298 addresses) x 462 (u, w) pairs per address = 137,676 of the 13,873,860 double-lane faults (a stride window, not exhaustive)",
+     "observed": "faults per schedule: 30030 addresses x (1+2+4+6+10+12) = 1051050; per lane [30030, 60060, 120120, 180180, 300300, 360360] || N0.3a-SIX PASS: SIX: gcd route and A mod p route equal the stated sets: True; pairwise-distinct pairs 15 of 15; coinciding pairs [] || N0.3b-SIX PASS: SIX: 1051050 faults, confinement violations 0; failing set equals the stated set for 1051050 of 1051050; per-lane counts [30030, 60060, 120120, 180180, 300300, 360360]; one distinct set per lane: True; {e_p u} = {(M/p) w} for all lanes: True || N0.3c-SIX PASS: SIX: State.admit() refuses 1051050 of 1051050 faults at (T05) naming the first guarded sister (lane 2 -> 260 mod 130, 3 -> 819 mod 273, 5 -> 260 mod 130, 7 -> 819 mod 273, 11 -> 242 mod 22, 13 -> 260 mod 130); other outcomes 0 || N0.3d-SIX PASS: SIX: no-fault control u = 0: empty failing set at 30030 of 30030 addresses; State.admit() returns True for 30030 of 30030 || N0.3e-SIX PASS: SIX: decoder unique and correct for 1051050 of 1051050 faults; ambiguous 0 (by lane {}); wrong 0 || N0.3f-SIX PASS: SIX: double-lane faults: failing set equals the union of the two single signatures for 137676 of 137676 (137676 expected); lane pairs whose union equals a single-lane signature {(2, 11): 2, (3, 7): 3, (7, 13): 13}; pairs sharing a union with another pair 5 of 15 || N0.3a-FIVE PASS: FIVE: gcd route and A mod p route equal the stated sets: True; pairwise-distinct pairs 14 of 15; coinciding pairs [(3, 7)] || N0.3b-FIVE PASS: FIVE: 1051050 faults, confinement violations 0; failing set equals the stated set for 1051050 of 1051050; per-lane counts [30030, 60060, 120120, 180180, 300300, 360360]; one distinct set per lane: True; {e_p u} = {(M/p) w} for all lanes: True || N0.3c-FIVE PASS: FIVE: State.admit() refuses 1051050 of 1051050 faults at (T05) naming the first guarded sister (lane 2 -> 260 mod 130, 3 -> 819 mod 273, 5 -> 260 mod 130, 7 -> 819 mod 273, 11 -> 242 mod 22, 13 -> 260 mod 130); other outcomes 0 || N0.3e-FIVE PASS: FIVE: decoder unique and correct for 810810 of 1051050 faults; ambiguous 240240 (by lane {3: 60060, 7: 180180}); wrong 0 || N0.3f-FIVE PASS: FIVE: double-lane faults: failing set equals the union of the two single signatures for 137676 of 137676 (137676 expected); lane pairs whose union equals a single-lane signature {(2, 11): 2, (3, 7): 7, (3, 13): 13, (7, 13): 13}; pairs sharing a union with another pair 10 of 15 || N0.3m-swap_lanes_3_and_7 PASS: mutated stated table (swap lanes 3 and 7): faults matched on altered lanes [3, 7] = [0, 0], on unaltered lanes all (810810 of 810810) || N0.3m-1332_added_to_lane_13 PASS: mutated stated table (1332 added to lane 13): faults matched on altered lanes [13] = [0], on unaltered lanes all (690690 of 690690) || N0.3m-819_added_to_lane_11 PASS: mutated stated table (819 added to lane 11): faults matched on altered lanes [11] = [0], on unaltered lanes all (750750 of 750750) || N0.3cal PASS: calibration: a single check sister A = 11 under the lock rule detects 300300 faults (lane 11 only) and misses 750750 of 1051050; the source states 750,750 of 1,051,050 missed (T30)",
+     "note": "Holds. Not observed: the full double-lane window (13,873,860 faults), triple-lane faults, and faults that also corrupt a sister reading; the stride-101 double-lane window shows aliasing of double faults onto single-lane signatures (SIX: lane pairs (2, 11), (3, 7), (7, 13); FIVE additionally (3, 13); the full union table is printed as RECORD N0.3f), so localization is a statement about single-lane faults only (DAG N0-H6). The fault model is the brief's: g' = x + e_p * u (mod M), confined to lane p; calibration against the source's own count (a single sister A = 11 misses 750,750 of 1,051,050) is printed in N0.3cal."
+    },
+    {
+     "id": "N0.4",
+     "claim": "Coverage gate and capacity: the contract Config accepts SIX and FIVE (union of primes of gcd(M, A) = S6, lanes 2 and 11 hooked); R = lcm(A/gcd(M, A)) = 9,636 and L = M * R = 289,369,080 for FIVE (356,532 and 10,706,655,960 for SIX) by three methods; the contract's Config.R is a different number (it also folds in 30,031 and 30,029); the coverage gate fails and names the missing primes when 242 (names 11) or 819 (names 3 and 7 in FIVE, 7 in SIX) is dropped; and when the gate is skipped the unguarded lane's faults pass the lock gate and are caught only by the end-to-end defect check",
+     "rids": [
+      "U03-fifth-operator:0025",
+      "U03-fifth-operator:0026",
+      "U03-fifth-operator:0034",
+      "U03-fifth-operator:0111",
+      "U03-fifth-operator:0112",
+      "U03-fifth-operator:0119",
+      "U05-fifth2-offbyone:0055",
+      "U05-fifth2-offbyone:0056",
+      "docs-root-01:0032",
+      "docs-root-01:0050",
+      "docs-root-01:0051",
+      "docs-root-01:0052"
+     ],
+     "status": "PASS",
+     "window": "SIX and FIVE; all 64 subsets of SIX; six least-larger-coprime swaps per schedule; over all 1,051,050 faults per schedule for the three coverage-skipping mutants (FIVE minus 242, FIVE minus 819, SIX minus 819) and for the two complete schedules with the defect guard off",
+     "observed": "N0.4a-SIX PASS: SIX: Config accepted; independent union of primes of gcd(M, A) = [2, 3, 5, 7, 11, 13]; lanes 2 and 11 in it; guards per lane {2: [260, 584, 242, 1332], 3: [819, 1332], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} (only one guard: {7: 819, 11: 242}) || N0.4b-SIX PASS: SIX: R = lcm(A/d_A) = 356532 by math.lcm, 356532 by prime exponents, least t with M*t returning every reading to 0 = 356532; L = M*R = 10706655960; lcm(M, A_i) = 10706655960 || N0.4c-SIX PASS: SIX: two different R: source R = 356532; Config.R = 321520878122268 = 356532 * 30031 * 30029 (30031 = 59 x 509, 30029 prime) || N0.4a-FIVE PASS: FIVE: Config accepted; independent union of primes of gcd(M, A) = [2, 3, 5, 7, 11, 13]; lanes 2 and 11 in it; guards per lane {2: [260, 584, 242], 3: [819], 5: [260, 365], 7: [819], 11: [242], 13: [260, 819]} (only one guard: {3: 819, 7: 819, 11: 242}) || N0.4b-FIVE PASS: FIVE: R = lcm(A/d_A) = 9636 by math.lcm, 9636 by prime exponents, least t with M*t returning every reading to 0 = 9636; L = M*R = 289369080; lcm(M, A_i) = 289369080 || N0.4c-FIVE PASS: FIVE: two different R: source R = 9636; Config.R = 8689753462764 = 9636 * 30031 * 30029 (30031 = 59 x 509, 30029 prime) || FIVE without 242: contract: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] || FIVE without 819: contract: gate 3 coverage: sisters guard [2, 5, 11, 13], missing [3, 7] || SIX without 242: contract: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] || SIX without 819: contract: gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [7] || N0.4d PASS: coverage mutants as predicted for 15 of 15 named cases; 64 subsets of SIX: contract equals oracle for 64 of 64; 12 of 64 pass (subsets with 242, 819 and one of 260, 365: 12); 'lane not hooked' occurs 0 times || N0.4e-FIVE_minus_242 PASS: FIVE minus 242: unguarded lanes [11] (300300 faults): refused at (T05) 0, refused end-to-end at (T03f) 300300; guarded-lane faults refused at (T05) 750750 of 750750 || N0.4f-FIVE_minus_242 PASS: FIVE minus 242 with the defect guard also off: unguarded-lane faults ADMITTED 300300 of 300300; guarded-lane faults refused at (T05) 750750 of 750750 || N0.4e-FIVE_minus_819 PASS: FIVE minus 819: unguarded lanes [3, 7] (240240 faults): refused at (T05) 0, refused end-to-end at (T03f) 240240; guarded-lane faults refused at (T05) 810810 of 810810 || N0.4f-FIVE_minus_819 PASS: FIVE minus 819 with the defect guard also off: unguarded-lane faults ADMITTED 240240 of 240240; guarded-lane faults refused at (T05) 810810 of 810810 || N0.4e-SIX_minus_819 PASS: SIX minus 819: unguarded lanes [7] (180180 faults): refused at (T05) 0, refused end-to-end at (T03f) 180180; guarded-lane faults refused at (T05) 870870 of 870870 || N0.4f-SIX_minus_819 PASS: SIX minus 819 with the defect guard also off: unguarded-lane faults ADMITTED 180180 of 180180; guarded-lane faults refused at (T05) 870870 of 870870 || N0.4f-complete-SIX PASS: SIX complete schedule, defect guard off: the lock gate alone refuses 1051050 of 1051050 faults at (T05) || N0.4f-complete-FIVE PASS: FIVE complete schedule, defect guard off: the lock gate alone refuses 1051050 of 1051050 faults at (T05)",
+     "note": "Holds. The brief's 'dropping 819 names {3, 7}' is the FIVE case; with 1332 present only 7 is named (FRICTION F4). Two different R exist (FRICTION F3). The contract's explicit 'lane not hooked' branch is unreachable after the S6 coverage check (0 occurrences over 64 subsets, FRICTION F6). Missing-guard behaviour: the lock gate (T05) is blind to the unguarded lane (0 of 300,300 / 240,240 / 180,180 refused there) while the 30029 reading refuses all of them at (T03f); with the defect guard also off they are admitted, so the coverage gate protects lock-level localization and the defect check protects end-to-end refusal (DAG N0-H5). Every swap and drop is a negative control; the Safe Basis is untouched."
+    },
+    {
+     "id": "N0.5",
+     "claim": "Zero violations on clean states and under the Update Law (T08): State.ingest raises for none of the 30,030 clean addresses of either schedule, boundary_X() = x and K_signed() = 0 on all of them, on 206 signed states crossing the first lift and on 63 edge states of the lift boundary; every step_add (all trays move by the same map, the star pair lifts itself) is admitted and boundary_X() = x + v; the plain/lifted boundary falls at 450,900,450 and -450,870,421",
+     "rids": [
+      "U03-fifth-operator:0092",
+      "U03-fifth-operator:0083",
+      "docs-root-01:0068"
+     ],
+     "status": "PASS",
+     "window": "every x in [0, 30030) for both schedules; 206 signed states (c * (M(M+1)//8) + r, c in -24..24, r in -1, 0, 1, 12345; s * 10^n, n = 12, 21, 30, 45, 57, s = +-1); 63 edge states around 15015*M, -15014*M, -15015*M; steps v in (1, -1, 2, 30030, 30031, -30030, 450915465, 901830930, 10^12) for SIX = 270,270 steps and (1, 30030, 901830930) for FIVE = 90,090 steps over all addresses; 252 edge steps per schedule; four chains of 500 steps per schedule (closed-form oracle x + i*v)",
+     "observed": "N0.5a-SIX PASS: SIX: State.ingest raised for 0 of 30030 clean addresses; boundary_X() != x or K_signed() != 0 for 0 || N0.5c-SIX PASS: SIX: step_add admitted 270270 of 270270 address steps (v in [1, -1, 2, 30030, 30031, -30030, 450915465, 901830930, 1000000000000]), boundary_X() == x + v for 270270 of 270270 || N0.5b-SIX PASS: SIX: signed list 206 states, ingest violations 0, boundary_X mismatches 0; edge window 63 states, ingest violations 0, mismatches 0 || N0.5d-SIX PASS: SIX: edge steps v in (1, -1, 30030, -30030): 252 of 252 admitted with boundary_X() == x + v || N0.5e-SIX PASS: SIX: plain/lifted boundary [(450900449, False), (450900450, True), (-450870420, False), (-450870421, True)] || N0.5f-SIX PASS: SIX: four chains of 500 steps (v = 1, -7, 30030, 450915465): 2000 of 2000 steps admitted, oracle mismatches/refusals 0 || N0.5g-SIX PASS: SIX: canary, sister 260 wrong by +1 at x = 0 (mod 1001): refused at (T05) for 30 of 30 || N0.5a-FIVE PASS: FIVE: State.ingest raised for 0 of 30030 clean addresses; boundary_X() != x or K_signed() != 0 for 0 || N0.5c-FIVE PASS: FIVE: step_add admitted 90090 of 90090 address steps (v in [1, 30030, 901830930]), boundary_X() == x + v for 90090 of 90090 || N0.5b-FIVE PASS: FIVE: signed list 206 states, ingest violations 0, boundary_X mismatches 0; edge window 63 states, ingest violations 0, mismatches 0 || N0.5d-FIVE PASS: FIVE: edge steps v in (1, -1, 30030, -30030): 252 of 252 admitted with boundary_X() == x + v || N0.5f-FIVE PASS: FIVE: four chains of 500 steps (v = 1, -7, 30030, 450915465): 2000 of 2000 steps admitted, oracle mismatches/refusals 0 || N0.5g-FIVE PASS: FIVE: canary, sister 260 wrong by +1 at x = 0 (mod 1001): refused at (T05) for 30 of 30 || N0.5 address steps in all: 360360 (SIX 270270 + FIVE 90090)",
+     "note": "Holds. Not observed: states beyond 10^57 (second lift not reached), sequences longer than 500 steps, and any step that is not a single common integer shift. The canary (sister 260 wrong by +1, 30 of 30 refused at T05 per schedule) shows the sweep can fail."
+    },
+    {
+     "id": "N0.6",
+     "claim": "The source's literal control forms, tray by tray: (a) any wrong sister reading is refused (0 admitted) and the gate that refuses it follows a lock-visible modulus rule (T05 if Lambda_A does not divide the error, else T03f); (b) T08b single-tray step: refused at T05 or T03f for every step v not divisible by the sister's own modulus, admitted only when A divides v (the tray did not move); (c) O8 foreign-source and stale-event splices are refused at (O8) for 100%, forged binding is caught at (T03f) when the values differ; (d) +-1 mutants on every tray: sisters at T05, the 30031 and 30029 readings at T03f, prime lanes and the shell at T05, 0 admitted; (e) the lane-versus-shell guard is what refuses prime-lane +-1 mutants (24,744 of 24,744 admitted when it is off); (f) the T03f toy-ring count 26,040 of 26,040",
+     "rids": [
+      "U03-fifth-operator:0116",
+      "U03-fifth-operator:0117",
+      "U03-fifth-operator:0118",
+      "U03-fifth-operator:0087",
+      "U05-fifth2-offbyone:0064",
+      "docs-root-01:0081",
+      "docs-root-01:0082",
+      "docs-root-01:0083",
+      "docs-root-01:0084"
+     ],
+     "status": "PASS",
+     "window": "(a) range(-60000, 60000, 1201) = 100 states plus 12 lifted states s * 10^n (n = 9, 12, 21, 30, 45, 57; s = +-1), every sister, every delta in 1..A-1; (b) range(-60000, 60000, 6007) = 20 states, every sister, every v in 1..A; (c) range(0, 30030, 97) = 310 states x foreign x+30030, x+30031, x+30029, x+1 on the 30031 and 30029 readings = 2480 splices; (d) range(-100000, 100000, 97) = 2062 states, +-1 on every tray; (e) same 2062 states; (f) the toy ring M = 30, A = 31, a in (4, 6, 10, 12), X in [0, 930) (offline exact-integer, not a basis)",
+     "observed": "N0.6a-SIX-plain PASS: SIX plain (100 states): sister +delta sweep T05 354900, T03f 4700, admitted 0 (total 359600); rule mismatches 0; prediction T05 354900, T03f 4700 || N0.6a-SIX-lifted PASS: SIX lifted (12 states): sister +delta sweep T05 42588, T03f 564, admitted 0 (total 43152); rule mismatches 0; prediction T05 42588, T03f 564 || N0.6b-SIX PASS: SIX (20 states): T08b sweep T05 70980, T03f 940, admitted 120 (total 72040); rule mismatches 0; prediction (70980, 940, 120) || N0.6c-SIX PASS: SIX: foreign splices refused at (O8) 2480 of 2480; forged binding: refused at (T03f) 1860 (value differs), admitted 620 (value equals the genuine reading); stale event refused at (O8) 620 of 620; event-advanced stale sister refused at (O8) 1860 of 1860; literal case (event 0, foreign 30030): adj (O8), low (O8), both (O8), relabelled adj (T03f), relabelled low (T03f) || N0.6d-SIX PASS: SIX: +-1 mutants over 2062 states: sister T05 24744, 30031 reading T03f 4124, 30029 reading T03f 4124, lane readings T05 24744, shell T05 4124, admitted 0; independent defect function: validated (clean no fire 2062 of 2062, +1 on 30031 and 30029 fires 2062 and 2062 of 2062), fires on sister 24744, 30031 4124, 30029 4124, shell 4124; on lane readings 0 of 24744 (recorded) || N0.6e-SIX PASS: SIX: lane-versus-shell guard off on a private copy: prime-lane +-1 mutants ADMITTED 24744 of 24744 (genuine contract refuses 24744 of 24744 at (T05)); run_controls on the copy: controls all pass || N0.6a-FIVE-plain PASS: FIVE plain (100 states): sister +delta sweep T05 225200, T03f 1300, admitted 0 (total 226500); rule mismatches 0; prediction T05 225200, T03f 1300 || N0.6a-FIVE-lifted PASS: FIVE lifted (12 states): sister +delta sweep T05 27024, T03f 156, admitted 0 (total 27180); rule mismatches 0; prediction T05 27024, T03f 156 || N0.6b-FIVE PASS: FIVE (20 states): T08b sweep T05 45040, T03f 260, admitted 100 (total 45400); rule mismatches 0; prediction (45040, 260, 100) || N0.6c-FIVE PASS: FIVE: foreign splices refused at (O8) 2480 of 2480; forged binding: refused at (T03f) 1860 (value differs), admitted 620 (value equals the genuine reading); stale event refused at (O8) 620 of 620; event-advanced stale sister refused at (O8) 1550 of 1550; literal case (event 0, foreign 30030): adj (O8), low (O8), both (O8), relabelled adj (T03f), relabelled low (T03f) || N0.6d-FIVE PASS: FIVE: +-1 mutants over 2062 states: sister T05 20620, 30031 reading T03f 4124, 30029 reading T03f 4124, lane readings T05 24744, shell T05 4124, admitted 0; independent defect function: validated (clean no fire 2062 of 2062, +1 on 30031 and 30029 fires 2062 and 2062 of 2062), fires on sister 20620, 30031 4124, 30029 4124, shell 4124; on lane readings 0 of 24744 (recorded) || N0.6e-FIVE PASS: FIVE: lane-versus-shell guard off on a private copy: prime-lane +-1 mutants ADMITTED 24744 of 24744 (genuine contract refuses 24744 of 24744 at (T05)); run_controls on the copy: controls all pass || N0.6f PASS: toy ring (M = 30, A = 31, a in (4, 6, 10, 12), offline exact-integer): authentic readings with D_a != 0: 0; pairs (g, s) realized 930; wrong r_a refused 26040 of 26040 (= 930 * 28); +-1 subset refused 7440 of 7440",
+     "note": "Holds on the windows. The Lambda rule used for the gate classes of (a) and (b) is this test's own prediction rule (prereg section 2), not a statement of the source; it had 0 mismatches over 359,600 + 43,152 + 72,040 SIX and 226,500 + 27,180 + 45,400 FIVE cases. The 'admitted' cases of (b) are expected: a tray that moves by a multiple of its own modulus has not moved (SIX 120 = 20 states x 6 sisters, FIVE 100). The T03f-only cases are lock-compatible heterogeneous updates (same map on Z/d, different on Z/A), refused by the defect check, not by the phase lock (FRICTION F14). The independent defect function does not read prime-lane readings (recorded). 26,040 is the toy-ring count (FRICTION F11); the contract's T03f window on S6 counts 4,294 mutants (N0.2)."
+    },
+    {
+     "id": "N0.7",
+     "claim": "Lane to controls matrix (computed): for every lane p of S6 a lane-p fault is refused at the lock gate (T05) for 100% of its faults and by the defect witness (the 30029 view) for 100% of 1,051,050 faults, never by O8; a stale single-tray reading (T08b, v = 1, event unchanged) shows a lock mismatch at lane p exactly in the sisters of the stated signature of p; Lane 1, carried by the contract as the event/epoch tag, is guarded by O8 only: tag-only mutants are refused at (O8) for 100% (9,300 of 9,300 SIX, 8,680 of 8,680 FIVE) while the independent lock and defect evaluations fire for none, and on a copy with the binding guard off all are admitted; Config refuses a declared modulus 1",
+     "rids": [
+      "U03-fifth-operator:0093",
+      "U03-fifth-operator:0082",
+      "U03-fifth-operator:0083",
+      "U03-fifth-operator:0002",
+      "docs-root-01:0043",
+      "docs-root-01:0061"
+     ],
+     "status": "PASS",
+     "window": "all 30030 addresses x 35 (lane, u) pairs = 1,051,050 faults per schedule for the lane rows; stale-reading localization at all 30030 addresses for each of the six lanes; Lane 1 tag-only mutants on base states range(0, 30030, 97) = 310 states x every reading (adj, low, shell, each sister, each lane) x two tag changes (foreign source; stale event)",
+     "observed": "SIX lane  2: faults   30030 | (T05)   30030 | defect witness fires   30030 | T08b stale-sister lock mismatch at lane p: sisters [242, 260, 584, 1332] at 30030 of 30030 addresses | (O8) 0 || SIX lane  7: faults  180180 | (T05)  180180 | defect witness fires  180180 | T08b stale-sister lock mismatch at lane p: sisters [819] at 30030 of 30030 addresses | (O8) 0 || SIX lane 11: faults  300300 | (T05)  300300 | defect witness fires  300300 | T08b stale-sister lock mismatch at lane p: sisters [242] at 30030 of 30030 addresses | (O8) 0 || N0.7a-SIX PASS: SIX: for every lane (T05) refuses 1051050 of 1051050 lane faults, the defect witness fires for 1051050 of 1051050, the stale-sister lock mismatch set equals the signature at 180180 of 180180 addresses per lane, (O8) fires for 0 lane faults || N0.7 SIX lane 7: histogram of the number of nonzero defect views (of 7: 6 sisters + the 30029 reading) over its 180180 faults: {6: 60060, 7: 120120} || N0.7 SIX lane 11: histogram of the number of nonzero defect views (of 7: 6 sisters + the 30029 reading) over its 300300 faults: {6: 180180, 7: 120120} || N0.7b-SIX PASS: SIX: Lane 1 tag-only mutants 9300: refused at (O8) 9300; independent lock evaluation fires 0, defect evaluation fires 0; admitted on a copy with the binding guard off 9300 || FIVE lane  3: faults   60060 | (T05)   60060 | defect witness fires   60060 | T08b stale-sister lock mismatch at lane p: sisters [819] at 30030 of 30030 addresses | (O8) 0 || FIVE lane  7: faults  180180 | (T05)  180180 | defect witness fires  180180 | T08b stale-sister lock mismatch at lane p: sisters [819] at 30030 of 30030 addresses | (O8) 0 || N0.7a-FIVE PASS: FIVE: for every lane (T05) refuses 1051050 of 1051050 lane faults, the defect witness fires for 1051050 of 1051050, the stale-sister lock mismatch set equals the signature at 180180 of 180180 addresses per lane, (O8) fires for 0 lane faults || N0.7b-FIVE PASS: FIVE: Lane 1 tag-only mutants 8680: refused at (O8) 8680; independent lock evaluation fires 0, defect evaluation fires 0; admitted on a copy with the binding guard off 8680 || N0.7c PASS: Config refuses a declared modulus 1 (as a sister, as an extension lane): ['gate 1: modulus 1 is not an integer >= 2', 'gate 1: modulus 1 is not an integer >= 2']",
+     "note": "Holds. 'at 180180 of 180180 addresses per lane' in the printed gate text counts address-lane pairs (30030 per lane x 6 lanes), the per-lane rows print 30030 of 30030. The reading of Lane 1 as the event/epoch tag is the contract's (docs-root-01:0043 calls it Claude's reading of 'hook Lane 1'); the test shows what the contract does with the tag, not what the source intends by Lane 1 (DAG N0-H3)."
+    }
+   ],
+   "connections": 30,
+   "dag": 8,
+   "frictions": [
+    "F1 The ledger T01..T49 cited by the source is not in the repository: git grep -w at HEAD 4f1ea6198712233ea602472cf4925887bbb9adc7 finds 0 files for T21, T07s, T06i and T30; the names T05, T08b, T03f, O8 occur in 92, 77, 99 and 94 files as the contract's control names and replay receipts, and T03f also names claim A23. The statements themselves are tested (N0.1, N0.3cal, N0.6f); the ledger is carried as DAG N0-H1 (BLOCKED).",
+    "F2 Three different lists of 'the four gates or controls': the Baseline text lists (O8, T05, T03f, T08); Phase 4 lists (T08b single-tray step, T03f, O8, incomplete coverage); the contract's run_controls reports T05, T08b, O8, T03f and treats coverage as configuration gate 3. This test follows the contract, runs coverage as gate 3 (N0.4d) and the update law T08 in N0.5 and N0.6b.",
+    "F3 Two different R: the source's R = lcm(A_i / gcd(M, A_i)) = 9,636 for the five-sister schedule (356,532 with 1332), and the contract's Config.R, which also folds in A_ADJ = 30,031 and A_LOW = 30,029 (FIVE 8,689,753,462,764 = 9636 * 30031 * 30029; SIX 321,520,878,122,268), printed by the preflight as 'readability: R'. Both are verified (N0.4b, N0.4c); neither claim changes.",
+    "F4 The brief's 'dropping 819 names {3, 7}' holds for the five-sister schedule (FIVE: missing [3, 7]); with 1332 in the schedule (SIX) only lane 7 is named because 1332 guards lane 3. The source's Phase 4 text (U03-fifth-operator:0119) is the FIVE case. Both names are printed (N0.4d).",
+    "F5 210,210 = 7 x 30,030 while the six prime drops are 6 x 30,030 = 180,180: the source's T21 count includes a seventh pass (Lane 1, which collapses nothing); reconciled by computation only (RECORD N0.1e, DAG N0-H2).",
+    "F6 The contract's explicit 'lane 2 / lane 11 not hooked' branch cannot fire once the S6 coverage check passes: over all 64 subsets of SIX the message occurs 0 times (12 subsets pass, 52 fail with the coverage message).",
+    "F7 The source's Test 3B lists pairwise sister locks 'mod 4, mod 9, mod 13, mod 5, mod 2, mod 73' for the schedule {260, 365, 584, 819, 242} (U03-fifth-operator:0113); the five-sister pairwise gcds are 5, 4, 13, 2, 2, 73 (all other pairs 1), and 9 = gcd(819, 1332) appears only when 1332 is in the schedule (the six distinct SIX values 2, 4, 5, 9, 13, 73 are exactly the source's list). The 'mod 11/121 lock' of the Drop-Lane-11 text is not a lock of this schedule: 242 = 2 * 11^2 meets M in 22 and no pairwise gcd is 121 (pairwise gcd table printed in out.txt).",
+    "F8 The contract's T03f control passes if either gate refuses (loose tag 'gate 4 (T0'); tight accounting over its 2096-state window shows the split: +1 on the 30029 reading refused at (T03f) for 2096 of 2096; +1 on the 30031 reading at (T03f) for 2062 and at (T05), by the lifted-shell lock, for 34; +1 on the lifted shell reading P at (T05) for 34; +1 on P+1 and on P-1 at (T03f) for 34 each (N0.2b); the control counts 4294 = 2062 x 2 + 34 x 5 mutants. Of these, 4226 fire the defect check itself and 68 (34 on the 30031 reading, 34 on P, all in lifted states) are refused by the T05 lifted-shell lock (with the defect guard off 4226 of 4294 are admitted, N0.2c3); the owner's 22 Dec 2026 harness requirement recorded in the project memory note (each control must fire its own check and not be masked by T05) is met by 4226 of the 4294.",
+    "F9 The source's config names A_ADJ = 30,031 only; the contract's Config also carries A_LOW = 30,029 (the P - 1 orientation, the witness) in every configuration (U03-fifth-operator:0090); this run keeps both, and 30029 is the view that refuses every unguarded-lane fault in N0.4e.",
+    "F10 None of the four mandatory controls exercises the lane-versus-shell consistency guard: with that guard off in a private copy run_controls still returns T05, T08b, O8, T03f all passed and 24,744 of 24,744 prime-lane +-1 mutants are admitted (N0.6e, both schedules); the primary lock alone off and the pairwise lock alone off also leave all four controls passing, they cover each other (N0.2c table; with the primary, pairwise and lifted-shell locks off together run_controls fails with 'control T05 failed: mismatched sister admitted', N0.2c2). Reported, not repaired (the repository is read only); DAG N0-D8.",
+    "F11 T03f '26,040 of 26,040 triples' is a toy-ring count (M = 30, A = 31, a in {4, 6, 10, 12}: 930 x (3 + 5 + 9 + 11), repository claim A23), while the contract's T03f control on S6 counts 4,294 mutants over its window (2062 x 2 + 34 x 5): two windows for one control name; both reproduced (N0.6f, N0.2a).",
+    "F12 Correction of the earlier unregistered draft of this test (kept unchanged in _pilot/prereg_DRAFT_earlier_attempt.md): it said the agenda text of section 5 has no register item of its own; it has U03-fifth-operator:0089 to 0093, 0111 to 0113 and 0115 to 0119. The registered prereg.md replaces the draft and was not edited after registration.",
+    "F13 cram_preflight loads the contract from the scratch replay clone (replay/repo/AGENTS.md), sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea, byte-identical to /home/user/Theory-of-the-One/AGENTS.md at HEAD 4f1ea61 (the prereg's introduction names the repository path).",
+    "F14 The source's T08b rule 'advance one sister alone, must reject' holds for every step v not divisible by the sister's own modulus A, but the gate that refuses depends on the lock-visible modulus Lambda_A: refused at (T05) when Lambda_A does not divide v, refused only at (T03f) when Lambda_A divides v but A does not (lock-compatible heterogeneous update: same map on Z/d, different on Z/A), and admitted when A divides v because that tray has not moved: SIX T05 70,980 / T03f 940 / admitted 120; FIVE 45,040 / 260 / 100 (N0.6b). The contract's own T08b control is the single step v = 1.",
+    "F15 Disclosure: the predictions of this test's own additions (the Lambda rule, the gate classes of N0.2b, N0.5 to N0.7, the guard-off table, the missing-guard behaviour) were piloted on small windows before registration (prereg section 0); the full windows of this run were not run before registration, and no gate was changed after the run.",
+    "F16 Lane 1 has two forms in the record: the owner's 22 Dec 2026 clarification in the project memory note (not a repository file) says Lane 1 = Time with x mod 1 = 0, a trivial modulus with no prime whose winding equals X, with the coverage hook listed as time = modulus 1; the reference module (AGENTS.md) refuses a declared modulus 1 at gate 1, checks only lanes 2 and 11 in its coverage gate, and carries Lane 1 as the event/epoch tag (docs-root-01:0043, calling it Claude's reading). N0.1c verifies the modulus-1 arithmetic (x mod 1 = 0 and x // 1 = x on 60060 integers, tuples unchanged: 30030) and N0.7b, N0.7c the tag reading and the gate-1 refusal; no computed result separates the two readings (DAG N0-H3)."
+   ]
+  },
+  "N1": {
+   "title": "Phase 1: sequential atom removal (drop one lane at a time) as negative controls, with the 1332 localization control",
+   "run_kind": "CRAM run",
+   "prereg_sha256": "ffc49ecc533513af04d4efb18df4923436b98a49711cf5e42684de4f9b27f6d7",
+   "criteria": [
+    {
+     "id": "N1.0",
+     "claim": "Harness faithfulness: my admit_variant with every switch at its default returns the contract State.admit outcome (admitted, or the same refusal string) on every compared state, and the CRT idempotents E_p are exact.",
+     "rids": [
+      "docs-root-01:0034",
+      "docs-root-01:0036",
+      "docs-root-01:0061",
+      "docs-root-01:0062",
+      "docs-root-01:0064",
+      "docs-root-01:0065",
+      "docs-root-01:0066"
+     ],
+     "status": "PASS",
+     "window": "configs A, A5, B: W0 genuine states at all 30030 addresses plus F1 faults at every x = 0 mod 11 (A and A5); W1 genuine states, 35 F1 and 35 F2 faults and a +1 mutant on each of 15 readings per value; all 35100 N1.5 splice instances",
+     "observed": "389460 of 389460 compared states equal, 0 mismatches; E_p = {2: 15015, 3: 20020, 5: 6006, 7: 25740, 11: 16380, 13: 6930}, each 1 mod p and 0 mod the other five lanes",
+     "note": "Holds: the mutant harness is a faithful copy of the module's admit (so the mutant counts below are about the lane, not about my copy). Not observed: variants with non-default switches have no oracle by design (they are the mutants). Next: none."
+    },
+    {
+     "id": "N1.1",
+     "claim": "T21 universal address collision: on S6 minus {p} the 30030 addresses give exactly 30030/p distinct tuples, every fibre has size p, and X = 0 collides with X = 30030/p (least positive collision).",
+     "rids": [
+      "U03-fifth-operator:0011",
+      "U03-fifth-operator:0091",
+      "U03-fifth-operator:0094",
+      "U03-fifth-operator:0095"
+     ],
+     "status": "PASS",
+     "window": "W0 = every address in [0, 30030), exhaustive per dropped lane p in S6 (offline exact-integer section)",
+     "observed": "distinct tuples 15015 (p=2), 10010 (p=3), 6006 (p=5), 4290 (p=7), 2730 (p=11), 2310 (p=13) = 30030/p, fibre sizes [p], tuple(0) = tuple(30030/p), least positive collision x = 30030/p, independent count of x mod (30030/p) equal; unbroken six-lane map 30030 distinct of 30030; checks 6 x 30030 = 180180 plus the Lane-1 row 30030 (30030 tuples, fibre size 1) = 210210 against the source's 210,210; mutants: the claim '30030 distinct tuples after dropping p' false for 6 of 6, two-lane drops give 30030/(pq) with fibre pq (single-drop gate fails 15 of 15 pairs)",
+     "note": "Holds for all six p on the whole window. The source's 210,210 is reproduced as a count of checks (7 x 30030, the Lane-1 row being degenerate), not as a measurement of the source's own run. Not observed: nothing outside the window (the window is the whole address space). Next: none."
+    },
+    {
+     "id": "N1.2a",
+     "claim": "Sister-lock collapse matrix by gcd: the sisters of {260,365,584,819,242,1332} whose lock mod gcd(M,a) loses lane p are exactly the source's sets.",
+     "rids": [
+      "U03-fifth-operator:0097",
+      "U03-fifth-operator:0098",
+      "U03-fifth-operator:0099",
+      "U03-fifth-operator:0100",
+      "U03-fifth-operator:0101",
+      "U03-fifth-operator:0102",
+      "U03-fifth-operator:0093"
+     ],
+     "status": "PASS",
+     "window": "schedule A, gcd arithmetic, all six lanes",
+     "observed": "d = gcd(M,a): 260:130, 365:5, 584:2, 819:273, 242:22, 1332:6; sets by gcd: lane 2 [242, 260, 584, 1332], lane 3 [819, 1332], lane 5 [260, 365], lane 7 [819], lane 11 [242], lane 13 [260, 819], all equal to the source; three wrong tables unequal 3 of 3; locks that become vacuous (d = p): 584 for lane 2 (2 -> 1), 365 for lane 5 (5 -> 1); pairwise sister gcd table printed, gcd(819,1332) = 9 is the only 9",
+     "note": "Holds. FRICTION recorded: the source's 'mod 3/9 locks' and 'mod 11/121 lock' are not primary lock moduli (primary locks are mod 273, 6, 22; 9 is the pairwise lock 819-1332; 121 is not a lock modulus anywhere in the schedule); see D6 and D11. Next: D11 (what 121 refers to)."
+    },
+    {
+     "id": "N1.2b",
+     "claim": "Full-period exhaustive lock arithmetic: the lock (s - r_f) mod gcd(M,a) detects a lane-p-only fault at ALL X iff p divides gcd(M,a) and at NO X otherwise; a lock that ignores lane p detects none.",
+     "rids": [
+      "U03-fifth-operator:0082",
+      "docs-root-01:0064"
+     ],
+     "status": "PASS",
+     "window": "every X in [0, lcm(M,a)) for each of the six sisters (periods 60060, 2192190, 8768760, 90090, 330330, 6666660), 35 faults per X, numpy int64 checked against pure Python for sisters 260 and 819",
+     "observed": "18108090 X swept, 633783150 lock evaluations per lock variant; 0 partial cells; detected at all X: sister 260 lanes [2, 5, 13], 365 [5], 584 [2], 819 [3, 7, 13], 242 [2, 11], 1332 [2, 3]; lane-ignored lock detections 0 in every cell; pure-Python recomputation for 260 (60060 X x 35) and 819 (90090 X x 35) equals the numpy counts",
+     "note": "Holds in the whole period of every sister (the sweep is complete for these six sisters, not sampled). The fault universe 35 x 30030 = 1,051,050 equals the source's T30 count; T30's own blindness numbers belong to a different mechanism and are not computed here. Not observed: faults in two lanes at once (D10); faults on the sister side (D6). Next: D10, D6."
+    },
+    {
+     "id": "N1.2c",
+     "claim": "Contract level, lane present: every lane-p-only shell fault (F1) is refused by State.admit at the sister-lock gate, naming the first failing sister; the failing-sister set equals the source's set; genuine states are admitted.",
+     "rids": [
+      "U03-fifth-operator:0082",
+      "U03-fifth-operator:0097",
+      "U03-fifth-operator:0098",
+      "U03-fifth-operator:0099",
+      "U03-fifth-operator:0100",
+      "U03-fifth-operator:0101",
+      "U03-fifth-operator:0102",
+      "docs-root-01:0064"
+     ],
+     "status": "PASS",
+     "window": "W0 = every address in [0, 30030) x 35 F1 faults (configuration A), and W1 = 1200 signed values (28 fixed + 1172 LCG seed 20261230, |x| < 4.5e8) x 35 F1 faults",
+     "observed": "W0: 1051050 of 1051050 refused at 'gate 4 (T05): sister', named sister equal to the first failing sister and to the preregistered one (260 for p = 2, 5, 13; 819 for p = 3, 7; 242 for p = 11) in 1051050, failing set equal to the doc set in 1051050; per lane N = 30030, 60060, 120120, 180180, 300300, 360360 for p = 2, 3, 5, 7, 11, 13; W1: 42000 of 42000; genuine states admitted 30030 of 30030 and 1200 of 1200; first failing instance: None",
+     "note": "Holds in W0 (every address) and W1. Not observed: two-lane faults; lifted states beyond the 6-value record in N1.2d. The contract's refusal text names only the first failing sister, so a lane is not identified by the message (see N1.6). Next: D10, D7."
+    },
+    {
+     "id": "N1.2d",
+     "claim": "Mutant admissions with lane p removed from the admission: V1 (sister lock ignores lane p, defect gate off) admits every F1 fault; V3 (primary lane gate ignores lane p) admits every F2 fault; the module refuses the same faults.",
+     "rids": [
+      "U03-fifth-operator:0082",
+      "U03-fifth-operator:0097",
+      "U03-fifth-operator:0098",
+      "U03-fifth-operator:0099",
+      "U03-fifth-operator:0100",
+      "U03-fifth-operator:0101",
+      "U03-fifth-operator:0102",
+      "docs-root-01:0062",
+      "docs-root-01:0064"
+     ],
+     "status": "PASS",
+     "window": "V1 on W0 = every address in [0, 30030) x 35 F1 faults and on W1 x 35 F1; V3 on W1 x 35 F2 faults; V2 and the lifted window recorded (W1; WL = {10^9, -10^9, 10^12, -10^12, 10^30, -10^30} x 35)",
+     "observed": "V1 admits 1051050 of 1051050 (W0) and 42000 of 42000 (W1) F1 faults for every p while the module refuses the same; V3 admits 42000 of 42000 F2 faults (module refuses 42000 of 42000 at 'gate 4 (T05): lane'); wrong-table mutants unequal 3 of 3; recorded: V2 (lock ignores lane p, defect gate kept) admits 0 of 42000, all 42000 refused at gate 4 (T03f); WL (6 lifted values, 210 faults): module refuses 210 at the sister lock, V1 and V2 refuse 210 at the lifted-shell lock (T05-lifted)",
+     "note": "Holds: the lane-ignoring mutants admit what the module refuses, so each lane guards its faults through its own gate. Not part of the gate, recorded: 'ADMITTED with the lane removed' is true of the lock gate alone and of the register gate alone; the defect check is lane-agnostic and still refuses (V2), and in lifted states the lifted-shell lock refuses as well. Not observed: V2 over all of W0 (D9); lifted windows beyond 6 values (D7). Next: D9, D7."
+    },
+    {
+     "id": "N1.3",
+     "claim": "Root orders dropped: x mod n for n in {6,10,14,22,26} is readable from the remaining lanes iff the dropped lane q does not divide n (drop 2 loses all five; 3 loses {6}; 5 {10}; 7 {14}; 11 {22}; 13 {26}; Lane 1 loses none).",
+     "rids": [
+      "U03-fifth-operator:0097",
+      "U03-fifth-operator:0098",
+      "U03-fifth-operator:0099",
+      "U03-fifth-operator:0100",
+      "U03-fifth-operator:0101",
+      "U03-fifth-operator:0102",
+      "U03-fifth-operator:0003"
+     ],
+     "status": "PASS",
+     "window": "W0 = every address in [0, 30030), fibres of the remaining-lane tuple, per dropped lane q in {1} + S6 (offline exact-integer section); 64 divisors of 30030 x 6 lanes",
+     "observed": "lost root orders computed: drop 2 [6, 10, 14, 22, 26], drop 3 [6], drop 5 [10], drop 7 [14], drop 11 [22], drop 13 [26], Lane 1 none, equal to the source; decoder a_p + p((a_2 - a_p) mod 2) errors 0 on every readable cell over all 30030 x; collision witnesses x = 0 and x = 30030/q differ in x mod n on every lost cell; decoder with the missing lane stuck at 0 wrong at 15015 (q=2, five n), 20020 (q=3), 24024 (q=5), 25740 (q=7), 27300 (q=11), 27720 (q=13) = 30030(q-1)/q; 64-divisor rule 'readable iff q does not divide n': 0 mismatches of 384 cells, Lane-1 row readable for 64 of 64; three wrong loss tables unequal 3 of 3",
+     "note": "Holds. Scope: readability is from the remaining five lanes alone, as the source states it; the sisters carry lane-p residues (x mod 819 contains x mod 3), so with sisters in the read the lost cells are restored exactly where a sister guards the lane (D5, not computed here). Next: D5."
+    },
+    {
+     "id": "N1.4",
+     "claim": "Lane 11 and the 2730 x 11 foliation: x -> (x mod 2730, x mod 11) is a bijection onto Z/2730 x Z/11; the sheet index k = 6((x mod 11) - (x mod 2730)) mod 11 equals the module's State.sheet11 and floor((x mod 30030)/2730); with lane 11 removed 2730 tuples remain, each fibre holding all 11 sheets; the coverage gate names 11 when sister 242 is absent.",
+     "rids": [
+      "U03-fifth-operator:0101",
+      "U03-fifth-operator:0021",
+      "docs-root-01:0076",
+      "docs-root-01:0018",
+      "docs-root-01:0317",
+      "core-laws-01:0044"
+     ],
+     "status": "PASS",
+     "window": "W0 = every address in [0, 30030) for the bijection and the fibres; X4 = [-30030, 60060), 90090 signed values, for the sheet index (configuration A)",
+     "observed": "30030 distinct pairs of 30030 cells (bijection); sheet index: module State.sheet11 vs 6*((x mod 11)-(x mod 2730)) mod 11: 0 mismatches on 90090 x; module vs (x mod 30030)//2730: 0; the two formulas: 0; 2730*6 mod 11 = 1; lane 11 removed: 2730 distinct tuples, fibre sizes [11], 2730 of 2730 fibres hold all eleven sheet indices 0..10; coverage gate on schedule A without 242: 'gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11]'; State.admit with a lane register absent raises KeyError for 6 of 6 lanes; mutant constants 2 and 5 disagree with the module at 27300 of 30030 addresses each",
+     "note": "Holds. The register's pair (X mod 2730, k) is not counted separately: it follows from k = floor(x/2730) verified at all 30030 addresses (x = (x mod 2730) + 2730 k). 'Only internal split' is a design rule and is not tested for uniqueness here. The von Staudt-Clausen statement U03:0020 is not computed here. Next: none for this item."
+    },
+    {
+     "id": "N1.5a",
+     "claim": "Lane 1 (event/epoch tag, gate O8): value-identical foreign or stale splices are refused by the contract and admitted when the source/event comparison is removed.",
+     "rids": [
+      "U03-fifth-operator:0096",
+      "docs-root-01:0043",
+      "docs-root-01:0061",
+      "docs-root-01:0083",
+      "core-laws-01:0046",
+      "core-laws-01:0062"
+     ],
+     "status": "PASS",
+     "window": "configuration B (A + sisters 23, 37, 73 + extension lanes 17, 19), W5 = 300 values (20 fixed + 280 LCG seed 20261231, |x| <= 1e8); readings 30031, 30029, 23, 37, 73, 17, 19; S-A foreign source X' = X + c*k, S-C whole primary tray of X + 30030 t, S-D stale event-0 reading into the state stepped by c, S-E both",
+     "observed": "S-A 10500, S-C 1500, S-D 2100, S-E 10500 (value-identical splices; their sum 24600 is added here from the printed counts; 35100 instances in all): module refuses 10500 of 10500, 1500 of 1500, 2100 of 2100, 10500 of 10500 at 'gate 4 (O8)'; with the binding comparison removed (B3) all of them are ADMITTED (10500, 1500, 2100, 10500, sum 24600); value checks: 0 violations",
+     "note": "Holds: a splice that carries the same value passes every value-based gate; only the binding sees it. Not observed: events beyond 0 and 1; more than one spliced reading at a time; extension lanes beyond 17 and 19. Next: D8 (owner confirms the Lane-1 reading)."
+    },
+    {
+     "id": "N1.5b",
+     "claim": "Half bindings: comparing only the source admits stale readings of the same source; comparing only the event admits foreign-source readings of the same event.",
+     "rids": [
+      "U03-fifth-operator:0096",
+      "docs-root-01:0061",
+      "docs-root-01:0055"
+     ],
+     "status": "PASS",
+     "window": "configuration B, W5, the same 35100 instances",
+     "observed": "source-only (B1) refuses S-A 10500, S-C 1500, S-E 10500 and admits S-D 2100 of 2100; event-only (B2) refuses S-D 2100 and S-E 10500 and admits S-A 10500 of 10500 and S-C 1500 of 1500",
+     "note": "Holds: each half closes one splice family and leaves the other open, which is why the contract compares the pair (source, event). Next: none."
+    },
+    {
+     "id": "N1.5c",
+     "claim": "A foreign value spliced into a 0 event ('30,030 into a 0 event' and kin): which gate catches it in the contract and without the binding.",
+     "rids": [
+      "U03-fifth-operator:0096",
+      "docs-root-01:0036",
+      "docs-root-01:0065"
+     ],
+     "status": "PASS",
+     "window": "configuration B, W5, S-B: coprime reading replaced by the foreign reading of X + 30030 t, t in {1, 2, 3, -1, -2}: 10500 instances (value different)",
+     "observed": "contract refuses 10500 of 10500 at 'gate 4 (O8)'; with the binding removed (B3) 10500 of 10500 are still refused, 0 admitted: gate 4 (T03f) defect check 7500 (readings 30031, 30029, 23, 17, 19: 1500 each), gate 4 (T05) pairwise lock 3000 (sisters 37 and 73: 1500 each)",
+     "note": "The defect check together with the pairwise lock alone already catches the foreign-value splice at coprime sister readings, so the binding is needed exactly where the value is identical (N1.5a: S-C 1500 of 1500 admitted without it). FRICTION: 'silent' holds only for the primary tray. Next: none."
+    },
+    {
+     "id": "N1.6",
+     "claim": "Localization control: keeping S6 and omitting sister 1332, lanes 3 and 7 collapse onto the identical failing-sister signature {819} (detectable, not separable); all other lane pairs stay separable.",
+     "rids": [
+      "U03-fifth-operator:0103",
+      "U03-fifth-operator:0093",
+      "U03-fifth-operator:0090"
+     ],
+     "status": "PASS",
+     "window": "configurations A and A5 (schedule without 1332), W0 = every address in [0, 30030) x 35 F1 faults each (1051050 per configuration)",
+     "observed": "with 1332 (A): signatures lane 2 [242, 260, 584, 1332], 3 [819, 1332], 5 [260, 365], 7 [819], 11 [242], 13 [260, 819], equal to the source's, 0 coinciding pairs of 15; without 1332 (A5): lane 2 [242, 260, 584], 3 [819], 5 [260, 365], 7 [819], 11 [242], 13 [260, 819], only pair (3, 7) coincides (1 of 15); every lane detectable in both; A5: 1051050 of 1051050 refused at the sister-lock gate, genuine 30030 of 30030 admitted; lanes 3 and 7 on A5: 240240 instances all observe exactly {819}; mutant claims 'separable without 1332' and 'not separable with 1332' both false; omit-one table: omit 260 -> lanes (7, 13) coincide, omit 365 or 584 -> none, omit 819 or 242 -> coverage gate refuses (missing [7] / missing [11]), omit 1332 -> lanes (3, 7) coincide",
+     "note": "Holds. Recorded, not predicted: the contract's refusal text is the same with and without 1332 ('sister 819 out of lock mod 273' for lanes 3 and 7; 'sister 260 out of lock mod 130' for lanes 2, 5, 13) because State.admit stops at the first failing sister, so the separation lives in the full failing set, not in the message; and sister 260 is also a localization sister (omitting it merges lanes 7 and 13). Not observed: schedules with additional sisters; two-lane faults (D10). Next: D10."
+    },
+    {
+     "id": "N1.7",
+     "claim": "Claims not testable here: 'removes the rho(B_5) = 3 DKAM subcriticality floor' (lane 3), 'removes the first Ramanujan congruence lane' (lane 5), 'removes the central bridge lane' (lane 7), 'opens the weight-12 cusp seal dim S_12 = 1' (lane 13).",
+     "rids": [
+      "U03-fifth-operator:0098",
+      "U03-fifth-operator:0099",
+      "U03-fifth-operator:0100",
+      "U03-fifth-operator:0102"
+     ],
+     "status": "BLOCKED(no definition of rho on the lane set {3,5,7,11,13} in the repository; the Ramanujan lane is test P2; the central bridge is a role label with no arithmetic form here; the cusp seal is test P3)",
+     "window": "repository search, read only",
+     "observed": "git grep -il dkam: 1 tracked file (evidence/current/cram-research-cycle/cram-fluid-loop/session-bundle/CRAM-Fluid-Complete.zip); in-memory zipfile scan: 27 members mention DKAM (Navier-Stokes Lean material): NSTorus/DKAM.lean ('DKAM: Discrete Kinetic-Algebraic Machine', rhoBiotSavart := 3, theorem degS < rhoBiotSavart); NSRegularity/DKAM/Stretching.lean (discPrimes := [7, 11, 13], 'rho = min{7,11,13} = 7', theorem dkam_subcritical); hypothesis R1 (rho(S) = min S, arithmetic only) gives 3 on {3,5,7,11,13} and 5 after dropping lane 3",
+     "note": "Not dropped: each claim is a DAG node (D1 to D4). degS := 2 (line 29 of NSTorus/DKAM.lean) was read from a scratch extraction of the archive (tests/N1/work/zip_dkam_extract/CRAM-Fluid/prior/torus-lean/NSTorus/DKAM.lean), it is not printed in out.txt. The repository's DKAM is the Navier-Stokes subcriticality statement; neither development defines rho on a lane set, so no pass or fail is claimed. `grep -ril dkam` (the brief's exact command, run after the recorded run, outside run.py) lists the archive and the git pack file only. Next: D1 to D4."
+    }
+   ],
+   "connections": 46,
+   "dag": 11,
+   "frictions": [
+    "FRICTION: the test ids T01..T49 (T21, T05, T04, T32, T30) belong to a ledger that is not in this repository (git grep 'T21' finds only a timestamp inside a URL); the statements themselves were tested, not the ledger's runs.",
+    "FRICTION: the brief says p in S6 for N1.1; the source's Phase 1 lists lanes {1, 2, 3, 5, 7, 11, 13}. The source's '210,210 checks in T21' equals 7 x 30,030: six lane rows plus the Lane-1 row, which is degenerate (dropping the modulus-1 lane leaves 30,030 distinct tuples, fibre size 1). Reproduced as 6 x 30,030 + 30,030 = 210,210, a count of checks and not a measurement of the source's own run.",
+    "FRICTION: 'mod 3/9 locks on {819, 1332}': the primary locks are mod gcd(M,819) = 273 and mod gcd(M,1332) = 6 (M is squarefree, so lane 3 enters as mod 3); 9 occurs only as the pairwise sister lock gcd(819,1332) = 9. 'mod 11/121 lock on {242}': the primary lock is mod gcd(M,242) = 22; 121 divides the sister's own modulus 242 = 2 x 11^2 but is not a lock modulus anywhere in the schedule. Stated as mod 3 and mod 11 (primary) with 9 as the pairwise lock; D11 asks the owner what 121 refers to.",
+    "FRICTION: 'ADMITTED with the lane removed' holds for the sister-lock gate taken alone (V1: 1051050 of 1051050) and for the primary-lane register gate taken alone (V3: 42000 of 42000), not for the whole admission: the defect check T03f is lane-agnostic and still refuses all 42000 W1 faults when only the lock ignores lane p (V2). All counts are reported; none was changed.",
+    "FRICTION: 'a foreign 30,030 spliced silently into a 0 event' is silent only at the primary tray (X + 30030 has the same residues: S-C, 1500 of 1500 admitted without the binding). At coprime sister readings the foreign value differs and T03f (7500) or the pairwise lock (3000) refuses all 10500 without the binding.",
+    "FRICTION: the contract header calls Lane 1 = event/epoch tag 'Claude's reading of hook Lane 1'; the Lane-1 to O8 edge is therefore the module's reading, tested here as implemented (N1.5); owner confirmation is D8.",
+    "FRICTION: the contract has no S6-minus-p mode: State.admit with a primary lane register absent raises KeyError (6 of 6 lanes), and Config refuses a schedule that leaves a lane unguarded (missing [7] without sister 819, missing [11] without sister 242). Lane-removed states were built as copies of the admission (mutants) in the test directory, never as a configuration; the module and the basis are unchanged.",
+    "FRICTION: the contract's refusal text names only the first failing sister, so it cannot separate lanes (lanes 2, 5, 13 print 'sister 260 out of lock mod 130'; lanes 3, 7 print 'sister 819 out of lock mod 273', with and without 1332); lane separation uses the full failing set (the module's own lock expression evaluated for every sister), not the message.",
+    "FRICTION: the repository's DKAM material is the Navier-Stokes DKAM subcriticality (CRAM-Fluid-Complete.zip: deg S = 2 < rho, with rho a Biot-Savart exponent 3 in one development and min{7,11,13} = 7 in another); neither defines rho on the lane set {3,5,7,11,13}, so the 'rho(B_5) = 3 floor' is BLOCKED and not tested.",
+    "FRICTION: the brief's `grep -ril dkam /home/user/Theory-of-the-One` (run after the recorded run, outside run.py) lists the archive and a git pack file; run.py used `git grep -il dkam` plus an in-memory zipfile scan, whose output is in out.txt."
+   ]
+  },
+  "N2": {
+   "title": "Prime powers p^k as a compute modulus (negative control: Test 2A and the Fermat-inverse mutant) and as a dependent sister (Test 2B)",
+   "run_kind": "CRAM run",
+   "prereg_sha256": "679c1561cbde3adb2effbf912c1e8cdc3221cc52d7981529d43e9208a93d0ea5",
+   "criteria": [
+    {
+     "id": "N2.1",
+     "claim": "Test 2A (Expected FAIL), prime power as a compute modulus: for m in {4,9,25,49,121} multiplication by a non-unit u collapses fibers of size gcd(u,m) > 1 (H_shadow > 0 read as fiber size > 1), the non-units are exactly the multiples of p, the image of u = p*t is the ideal pZ/mZ of size p^(k-1), iteration x -> u*x never returns to a unit (7*7 = 0 mod 49), and the six prime lanes are fields. PASS here means the predicted FAILURE of the prime-power compute lane was observed exactly; the three mutants (field-assumption classifier, gcd(u,p) predictor, affine map) were refused.",
+     "rids": [
+      "U03-fifth-operator:0104",
+      "U03-fifth-operator:0105",
+      "U03-fifth-operator:0027",
+      "U04-prime-family:0068",
+      "U04-prime-family:0070",
+      "U04-prime-family:0072"
+     ],
+     "status": "PASS",
+     "window": "m in {4,9,25,49,121}; all u in [0,m) and all x in [0,m) (17,764 evaluations of u*x mod m, exhaustive); 1,834 orbits (every non-unit u, every x0, t = 1..m iterates); controls: prime moduli 2,3,5,7,11,13. Offline exact-integer batch part.",
+     "observed": "17,764 evaluations, 1,834 orbits: units 2, 6, 20, 42, 110 (search = gcd criterion = fiber-1 set); non-units 2, 3, 5, 7, 11 = the multiples of p; u = p*t: fiber p and image p = p^(k-1) (m = 4: fiber 2, image 2; m = 121: fiber 11, image 11); u = 0: fiber m, image {0}; no iterate of any non-unit is a unit; longest steps to reach 0 = 2 for every m (recorded); mutants refused: field-assumption classifier mislabels 1, 2, 4, 6, 10 nonzero non-units, gcd(u,p) fiber predictor disagrees at 1 value (u = 0) per modulus, affine x -> u*x+1 returns to a unit for 8, 27, 125, 343, 1331 (u,x0) pairs; prime lanes: only non-unit 0, no zero divisor: True; gates N2.1a-f PASS 6/6",
+     "note": "Collapse reading: H_shadow > 0 iff fiber size > 1 (integer comparison, no logarithm). Friction F2 (sign in source section 1.2) and F5 (u = 0 image) apply."
+    },
+    {
+     "id": "N2.2",
+     "claim": "The Fermat-inverse MUTANT a^(m-2) mod m is silently wrong on 4 of 6 units mod 9, 16 of 20 mod 25, 36 of 42 mod 49, 100 of 110 mod 121, and on (p-1)(p^(k-1)-1) of the units of any p^k (1 of 2, 3 of 4, 7 of 8, 16 of 18, 96 of 100 for 4, 8, 16, 27, 125); extended Euclid is exact on every unit and refuses every non-unit; prime moduli give 0 wrong. Proof printed in the prereg: a^(m-1) = 1 iff ord(a) divides gcd(m-1, phi(m)) = p-1, and exactly p-1 units satisfy a^(p-1) = 1. PASS = the predicted failure observed exactly.",
+     "rids": [
+      "U03-fifth-operator:0106",
+      "U03-fifth-operator:0027",
+      "U04-prime-family:0073",
+      "U07-emission-census:0057"
+     ],
+     "status": "PASS",
+     "window": "all units a in [1,m-1] for m in {9,25,49,121} and {4,8,16,27,125}; non-units a in [0,m); control moduli: primes 2,3,5,7,11,13,101. Every line about the Fermat power carries the word MUTANT. Offline exact-integer batch part.",
+     "observed": "MUTANT wrong inverse on 4/6, 16/20, 36/42, 100/110 units (m = 9, 25, 49, 121) and on 1/2, 3/4, 7/8, 16/18, 96/100 (m = 4, 8, 16, 27, 125), each equal to (p-1)(p^(k-1)-1); the three wrongness criteria (mutant != Euclid; a*mutant != 1; a^(m-1) != 1) give the same unit set on every unit; good units = {ord | p-1}, p-1 of them, gcd(m-1, phi(m)) = p-1; MUTANT raised 0 exceptions on [0,m) while extended Euclid raised ValueError on 3, 5, 7, 11, 2, 4, 8, 9, 25 non-units; formula mutants disagree on 6 of 9, 9 of 9, 6 of 9 moduli; prime moduli 2,3,5,7,11,13,101: W = 0 (True); recorded good units mod 9 [1, 8], mod 25 [1, 7, 18, 24], mod 49 [1, 18, 19, 30, 31, 48], mod 121 [1, 3, 9, 27, 40, 81, 94, 112, 118, 120]; MUTANT map is a bijection of the units for 9, 25, 49, 121, 27, 125 and not for 4, 8, 16; max unit order 2 of phi 4 (m = 8) and 4 of phi 8 (m = 16), cyclic for the other seven; gates N2.2a-h PASS 8/8",
+     "note": "Euclid is pow(a, -1, m) cross-checked by brute-force search; the Fermat power is used only as measured mutant."
+    },
+    {
+     "id": "N2.3",
+     "claim": "Test 2B, prime power as a dependent sister on an unbroken S6 (Expected PASS for Depth Only): A = 121 has d = 11, A = 242 has d = 22, both a = A/d = 11 (zero new prime dimension, added winding depth 11, K_hat exact); the lock s = r' (mod d) detects a single-lane fault on lane p iff p divides d: 242 detects lanes 2 and 11 at 100% and none of {3,5,7,13}; 121 detects lane 11 only (the source's 'Lanes 2 and 11' holds for 242, not for 121: friction F3).",
+     "rids": [
+      "U03-fifth-operator:0107",
+      "U03-fifth-operator:0108",
+      "U03-fifth-operator:0028",
+      "U03-fifth-operator:0082",
+      "U03-fifth-operator:0101",
+      "docs-root-01:0333",
+      "U04-prime-family:0071"
+     ],
+     "status": "PASS",
+     "window": "X in [0,30,030) x 6 lanes x (p-1) fault values = 1,051,050 trials per sister, exhaustive, 13 sisters (242, 121; controls 11, 22, 289, 30031, 30029, 30030, 726; schedule 260, 365, 584, 819); depth over X in [0,330,330) (all 30,030 residues r, K = 0..10); extension [0,330,330) x 35 faults = 11,561,550 trials per sister. Offline exact-integer batch part.",
+     "observed": "A = 242: lane 2 30,030/30,030, lane 11 300,300/300,300, lanes 3,5,7,13: 0/60,060, 0/120,120, 0/180,180, 0/360,360; total 330,330/1,051,050 detected, missed 720,720. A = 121: lane 11 300,300/300,300, every other lane 0, total 300,300/1,051,050, missed 750,750 (the source's T30 figure for A = 11; observed for A = 11: 750,750 missed). d(121) = 11, a = 11; d(242) = 22, a = 11. Depth: K_hat = K on 330,330/330,330 and 330,330 distinct (X mod M, X mod A) pairs, 11 distinct readings per r (A = 121 and 242); controls A = 11, 22: only 30,030 pairs, 1 reading per r (zero added depth). Oracle: table-lookup r' differs from arithmetic r' in 0 of 1,051,050 trials; detection differs from [p | gcd(M,A)] in 0 (sister, trial) pairs over 13 sisters. Controls: 289, 30031, 30029 detect 0/1,051,050; 30030 detects 1,051,050/1,051,050; 726 detects 390,390/1,051,050 (lanes 2, 3, 11), the pattern of 242 is refused at lane 3 and that of 121 at lane 2. Lock mod A mutant: 300,300/330,330 false alarms for 121 and for 242 (correct lock 0/330,330). Schedule (260,365,584,819,242): 1,051,050/1,051,050; with 242 dropped 750,750/1,051,050 (lane 11: 0 of 300,300); 121 in place of 242 and 121 added: 1,051,050/1,051,050. Extension window: 242: lane 2 330,330/330,330, lane 11 3,303,300/3,303,300, total 3,633,630/11,561,550; 121: lane 11 3,303,300/3,303,300, total 3,303,300/11,561,550; gates N2.3a-g PASS 7/7",
+     "note": "Recorded, not predicted: the lock-mod-A mutant on [0,30030) detects 1,041,810 of 1,051,050 faults for both 121 and 242 (it also alarms on clean addresses, so it is not a detector)."
+    },
+    {
+     "id": "N2.4",
+     "claim": "CRAM run through the contract module (four preflights with T05, T08b, O8, T03f first): S6 with sisters 121 and 242 is accepted and S6 readings are unchanged; the coverage gate refuses and accepts as predicted; every single-lane fault is refused (T05 sister lock at the offline counts of N2.3, the remaining faults at T03f) and ADMITTED = 0; sister-reading mutants are refused at T05; foreign-source and event-tag splices at O8; transduce and K_overlap through 121 and 242 are exact on the signed window of two periods and on large and lifted integers; the prime-power schedule (4,9,25,49,121,169) locks every lane at its own sister.",
+     "rids": [
+      "U03-fifth-operator:0107",
+      "U03-fifth-operator:0108",
+      "U03-fifth-operator:0025",
+      "U03-fifth-operator:0026",
+      "U03-fifth-operator:0119",
+      "U03-fifth-operator:0082",
+      "docs-root-01:0312",
+      "docs-root-01:0333",
+      "docs-root-01:0335",
+      "U05-fifth2-offbyone:0076"
+     ],
+     "status": "PASS",
+     "window": "Contract module = the repository AGENTS.md reference module loaded unchanged (sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea). Exhaustive: X in [0,30030) (N2.4c), 1,051,050 single-lane faults per sister subset (N2.4d, 6 subsets; N2.4h, 7 subsets), signed window [-330,330, 330,330) per configuration (N2.4f), X in [0, M*p) for p in S6 (N2.4h). Sampled and labelled: X = 97*i, i = 0..309 (N2.4e); seed 20261230, 2,000 LCG integers of 0..192 bits plus 8 boundary values (N2.4g).",
+     "observed": "Preflights C_main, C_121first, C_242first, C_pp: all four controls ran and passed (T03f 4294/4294 each). Coverage: Config(260,365,584,819) REFUSED 'missing [11]'; (121,) 'missing [2, 3, 5, 7, 13]'; (242,) 'missing [3, 5, 7, 13]'; (260,365,584,819,121), (260,365,584,819,242), (260,365,584,819,11) ACCEPTED; C_pp without 4/9/25/49/121/169 REFUSED naming exactly [2]/[3]/[5]/[7]/[11]/[13]. Under C_main 30,030/30,030 admitted, S6 readings equal to those without 121: 30,030/30,030. Fault sweeps (1,051,050 trials each): {242}: T05 lock 330,330, T03f 720,720; {121}: T05 lock 300,300, T03f 750,750; all six, without 121, without 242: T05 1,051,050/1,051,050; without both: T05 750,750, T03f 300,300 (lane 11); T05 pairwise 0 and ADMITTED 0 in every subset. Sister-reading mutants (111,910): gate distribution LOCK 105,710, PAIR 6,200, ADMITTED 0; foreign-source splices refused at O8 620/620, event-tag mutants 620/620. Signed window [-330,330, 330,330) under C_121only, C_242only, C_main: 330,330 admitted per half, transduce(121) and transduce(242) wrong in 0 of 660,660 per half, K_overlap != K mod 11 in 0, omitted-K mutant wrong in 300,300/330,330 per target and half; under (260,365,584,819,11) readable(121) = False, readable(242) = False, sister_for(242) = 121, transduce(242) refused at gate 3 readability naming 121; worked call X = 30,031, target 242: shell 1, sister 121 reads 23, K_overlap (1, 11), transduce = 23. Sample: 2008 integers, 1708 past the first rung, failures 0, 0, 0 (C_121only, C_242only, C_main). C_pp = (4,9,25,49,121,169): all six T05 1,051,050/1,051,050 with first flags 4, 9, 25, 49, 121, 169; drop-one T05 totals 1,021,020 / 990,990 / 930,930 / 870,870 / 750,750 / 690,690 (as predicted), ADMITTED 0; transduce(p^2) and K_overlap exact on 1,231,230 X; lcm(a_i) = 30,030. Depth only: lcm(a_i) = 9636 and M x that = 289,369,080 for (260,365,584,819,242), 9636 with 121 appended and with 121 in place of 242, 876 with 11 in place of 242; Config.R = 8689753462764 = 9,636 x 30,031 x 30,029 for C_main, C_121first, C_242first; gates N2.4a-i PASS 9/9",
+     "note": "The lock misses are refused by the star-pair defect check at the module's P-1 and P+1 readings (30,029 and 30,031), so 'undetected by the sister lock' is never 'admitted' (friction F4). The module's own T05 and T08b controls mutate the first overlapping sister, so they ran on sister 121 in C_121first and on 242 in C_242first."
+    },
+    {
+     "id": "N2.5",
+     "claim": "The Phase 2 laws are not special to 11: the Test 2A fiber and image law holds for every p^k <= 3,200 with p in S6 and k >= 2 (27 moduli), Lemma 7.2 for 36 moduli <= 30,030, the closed form W = (p-1)(p^(k-1)-1) of the Fermat MUTANT for 42 moduli (the 6 primes give 0), the dependent-sister law (d = p, a = p^(k-1), 100% on lane p and 0% on the other five, depth a) for 4, 9, 25, 49, 169, 8, 27, 125, 343, 1331, 2197, and the capacity A/gcd(P,A) of sisters 121 and 1331.",
+     "rids": [
+      "U04-prime-family:0068",
+      "U04-prime-family:0069",
+      "U04-prime-family:0071",
+      "U04-prime-family:0072",
+      "U04-prime-family:0076",
+      "U03-fifth-operator:0105",
+      "U03-fifth-operator:0106"
+     ],
+     "status": "PASS",
+     "window": "Exhaustive: all u in [0,m) and x in [0,m) for 27 moduli <= 3,200; 36 moduli <= 30,030 (kernel and image of x -> p*x); all units of 42 moduli <= 30,030; 11 sisters x 1,051,050 fault trials (X in [0,30030)) and depth over r in [0,A), K in [0,A); capacity over K in [0,A) for P = 30,030, 9,699,690, 881,790. Offline exact-integer batch part (extension beyond the brief).",
+     "observed": "27 moduli: every fiber has size gcd(u,m) and image m/gcd(u,m) (image p^j Z/mZ of size p^(k-j) for v_p(u) = j), non-units = multiples of p; the mutant 'image of size p^(k-1) for every non-unit' fails on all 27 (e.g. 1 of 2 non-units for m = 4, 125 of 625 for m = 3125); Lemma 7.2 on 36 moduli: kernel of size p, image pZ/mZ of size p^(k-1), p-to-one; W = (p-1)(p^(k-1)-1) holds on all 42 moduli, 36 with W > 0 and the 6 primes 0 (MUTANT); dependent sisters: 4 (d = 2, a = 2, lane 2 30,030/30,030), 9 (d = 3, a = 3, lane 3 60,060/60,060), 25 (d = 5, a = 5, lane 5 120,120/120,120), 49 (d = 7, a = 7, lane 7 180,180/180,180), 169 (d = 13, a = 13, lane 13 360,360/360,360), 8 (a = 4), 27 (a = 9), 125 (a = 25), 343 (a = 49), 1331 (d = 11, a = 121, lane 11 300,300/300,300), 2197 (d = 13, a = 169), all 0 on the other five lanes; capacity of 121: [11, 11, 121], of 1331: [121, 121, 1331] on P = 30,030 / 9,699,690 / 881,790; gates N2.5a-e PASS 5/5",
+     "note": "Friction F7: C_8 = 9,699,690 contains 11 once, so a 121 sister has capacity 11 there, not 121 (the 11-free payload 881,790 gives 121)."
+    },
+    {
+     "id": "N2.6",
+     "claim": "Cross-checks against numbers already stated in the register and the repository agree exactly with the recomputation, and each comparison fails when the stated number is raised by 1: 12 census Fermat rows (units, mismatches, output collisions), the 10 nonzero nilpotents of Z/121, census H1/H2/H4 and the reduced periods, the repository blocks Z1 (16 rows), Z2 (5 rows), C1 (8 rows), the tray statistics of CODE_TRACE.md and item1_checks_output.txt (484, 65536, 36, 30030, 121, 30031, 60061), the 11 lanes of run_output.txt block S1, and the order row ord_11(2), ord_11(4), ord_121(4), ord_121(81).",
+     "rids": [
+      "U07-emission-census:0057",
+      "U07-emission-census:0062",
+      "U07-emission-census:0044",
+      "U07-emission-census:0045",
+      "U07-emission-census:0047",
+      "U07-emission-census:0129",
+      "U04-prime-family:0122",
+      "U03-fifth-operator:0106"
+     ],
+     "status": "PASS",
+     "window": "census_output.txt F rows (12 lanes); Z/121 all a in [1,120] with exponents 1..3; lane 121 under x -> 11x and x -> 2x (121 inputs); sister 121 next to shell 66 (726 compatible pairs); five_tools_run_output.txt Z1 16 moduli, Z2 5 moduli, C1 8 lanes; 7 trays; S1 11 lanes. Offline exact-integer batch part.",
+     "observed": "Census rows (units, mismatches, output collisions) all equal the file and the recomputation: lane 4 (2, 1, 1), 8 (4, 3, 3), 9 (6, 4, 0), 25 (20, 16, 0), 36 (12, 11, 9), 121 (110, 100, 0), 169 (156, 144, 0), 484 (220, 219, 165), 1332 (432, 431, 378), 30031 (29464, 29460, 0), 11 (10, 0, 0), 13 (12, 0, 0); nonzero nilpotents of Z/121: 10 [11, 22, 33] ..., none for the primes; lane 121 under x -> 11x: 11 outputs, 110 collisions; x -> 2x injective with inverse 61x: True; shell 66 and sister 121: 726 compatible pairs, 11 outputs K mod 11, 715 collisions; reduced periods 4 -> 2, 121 -> 11; Z1 rows parsed 16, Z2 rows parsed 5, C1 rows parsed 8, all equal to the census and depth recomputed (hit = A/gcd(M,A)); CODE_TRACE sentences located verbatim 7 of 7; trays (units, images, largest fiber, right on): 484 (220, 55, 4, 1), 65536 (32768, 8192, 4, 1), 36 (12, 3, 4, 1), 30030 (5760, 45, 128, 1), 121 (110, 110, 1, 10), 30031 (29464, 29464, 1, 4); 60061 (56512, right on 16), recorded (56512, 56512, 1, 16); S1: 11 lanes, right on p-1 of p^(k-1)(p-1); (10, 5, 55, 5) for ord_11(2), ord_11(4), ord_121(4), ord_121(81); altered-number control 61/61 flagged; gates N2.6a-g PASS 7/7",
+     "note": "Tray 60061 images and largest fiber are not stated in the files; recorded only."
+    }
+   ],
+   "connections": 31,
+   "dag": 9,
+   "frictions": [
+    "F1 (ledger absent): the ledger ids T05, T21, T30, T32, T33 refer to CRAM_Developer_Architect_Guide_v9_1.md, which is not in the repository (only the v9 hash is named in evidence/current/compendium-audit/README.md). The statements were tested directly. The ledger totals T05 26.46M and T32 1.50M (= 549,120 + 952,380 = 1,501,500 = 30,030 x 50; 30,030 does not divide 549,120, so T32 is not the single-lane model) are not reproducible here (DAG N2.D1). Reproduced exactly: T30's 1,051,050 = 30,030 x 35 and its 750,750 missed faults for A = 11.",
+    "F2 (H_shadow sign): the source section 1.2 writes '(H_shadow = 0)' beside 'breaking fiber constancy', while Phase 2 writes 'H_shadow > 0' for the same collapse. The repository's own usage (evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/REPORT.md line 36 labels bijective operations '(H_shadow = 0)') settles it: the collapse is H_shadow > 0. Tested as the integer comparison fiber size > 1. Correction for the source: '(breaking fiber constancy, H_shadow > 0)'.",
+    "F3 (Test 2B numbers): 'd = gcd(30030, 121) = 11' holds for 121; for 242 d = 22 (a = 11 for both). 'Lanes 2 and 11' holds for 242 only: 242 detects lanes 2 and 11 (330,330 of 1,051,050, missed 720,720); 121 detects lane 11 only (300,300, missed 750,750, the same figure the source gives for A = 11). The 0% on {3,5,7,13} holds for both at the lock level. Correction: state the detection set per attached sister.",
+    "F4 (0% is not admitted): '0% on {3,5,7,13}' is the lock-level figure. Through the contract module no single-lane primary fault is admitted under any subset of sisters: the faults the lock misses are refused by the star-pair defect check (T03f) at the P-1 = 30,029 and P+1 = 30,031 readings. {242}: T05 330,330, T03f 720,720; {121}: T05 300,300, T03f 750,750; ADMITTED 0 in all six subsets (6 x 1,051,050 trials) and in all seven C_pp subsets.",
+    "F5 (image of a non-unit): the image of x -> u*x is pZ/mZ of size p^(k-1) for u = p*t with p not dividing t (valuation 1); for u = 0 it is {0}, and for valuation j it is p^j Z/mZ of size p^(k-j) (N2.5a, 27 moduli). The mutant 'size p^(k-1) for every non-unit' fails on every modulus.",
+    "F6 (lock wording): U03-fifth-operator:0101 'breaks the mod 11/121 lock on {242}': the lock on 242 is modulo d = gcd(M,242) = 22, the reduced modulus (depth) is a = 11, and 121 is a divisor of the sister, not a lock modulus. A lock modulo A raises 300,300 false alarms on 330,330 clean addresses for 121 and for 242; the lock modulo d raises 0.",
+    "F7 (C_8 capacity): U04-prime-family:0076 says a 121 sister has full capacity 121 on the 11-free payload C_8; 9,699,690 = 2*3*5*7*11*13*17*19 contains 11 once, so the capacity there is 11. Computed capacities of 121: 11, 11, 121 and of 1331: 121, 121, 1331 on P = 30,030, 9,699,690, 881,790 (881,790 is 11-free).",
+    "F8 (two readings of R): the module's Config.R includes the star anchors, 8689753462764 = 9,636 x 30,031 x 30,029 for the six-sister schedules, while the source's sister-only figures are lcm(a_i) = 9636 and M x 9636 = 289,369,080 for (260,365,584,819,242); both are printed, and adding 121 changes neither (9636), while 11 in place of 242 gives 876.",
+    "F9 (label reuse): 'T05' is a ledger test id (26.46M checks) in the source and also the module's gate name 'gate 4 (T05)' (phase lock). The Fermat count of Phase 2 is tagged '(T05)' and the 2B detection '(T32)'; the labels did not affect any test here.",
+    "F10 (process disclosure): before registration, an unregistered draft prereg from an earlier attempt existed, and arithmetic spot checks (explore/prereg_checks.py), an API smoke test on X = 12345 and X = 30031 (explore/smoke.py) and timing loops were run; none is a registered run. After registration, partial dry runs of single nodes (explore/partial_*.txt) were used to find script bugs (the first N2.6 regexes did not match the repository file layout and were corrected); no claim, gate or predicted number was changed after registration, and out.txt is the single full run of run.py under the runner."
+   ]
+  },
   "R27": {
    "title": "Regenerate the 1.4M-term series for both register primes and replay the closure laws (n11)",
    "run_kind": "offline exact-integer batch",
@@ -687,9 +1332,9 @@
   }
  ],
  "totals": {
-  "PASS": 11,
-  "FAIL": 0,
-  "BLOCKED": 2,
+  "PASS": 44,
+  "FAIL": 5,
+  "BLOCKED": 3,
   "NOT_RUN": 0
  }
 }

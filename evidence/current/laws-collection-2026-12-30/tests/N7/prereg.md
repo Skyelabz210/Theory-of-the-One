@@ -103,7 +103,8 @@ predicted count AND agrees state by state (0 states where observed and predicted
 test would be unable to fail) or any predicted/observed difference.
 Control (what a missing readability gate lets through, "expected to be admitted"): for each of the targets the contract refuses
 (331 expected), bypass the gate by reading K from the best single reading (largest gcd(h_b, a)) and show it is silently wrong on a counted
-set: non-zero count for every such target and equal to the closed form "wrong iff b does not divide M * a * (K // a)". PASS needs
+set: non-zero count for every such target and equal to the closed form "wrong iff b does not divide M * a * (K // a)". Window: the
+K-slice at g0 = 12,345 (K in [-15,014, 15,014], 30,029 states) plus 20,000 LCG samples (seed 700011, bit lengths 1..200). PASS needs
 all refused targets to show a non-zero count and 0 predicted/observed differences.
 Recorded, not predicted: totals of wrong states per mutant class, the smallest and largest per-target wrong count.
 
@@ -165,8 +166,9 @@ x mod each, and `boundary_X()` equals x; (d) the held star readings of ingested 
 Mutants (must fail): sign flip e = -1 and c replaced by 1 are refused with "gate 5" (count printed, every attempt for t >= 1 for the c
 mutant); the same formulas with the gate bypassed (my own copy of the formula, c = 1 and e = -1) disagree with the oracle on a counted
 set for every t >= 1 (e = -1: every t including 0); reading rung t with the shell of another rung disagrees on a counted set; dropping the
-star (State.but(star=())) from a lifted state makes `boundary_X()` disagree with x for every lifted state tested and agree for every
-unlifted one.
+star (State.but(star=())) from a lifted state makes `boundary_X()` disagree with x exactly when |K_0| >= 15,016 (and agree for
+|K_0| <= 15,015, because the pair (M, M+1) still reads K_0 = +/-15,015 as its signed class while the contract lifts one winding earlier,
+at |K_0| = 15,015): counts of disagreeing and agreeing lifted states are printed, with the exact |K_0| split.
 FAIL: a digit count that differs from the doc, any K read or binding mismatch, a mutant that never disagrees.
 Recorded, not predicted: the exact digit counts for t = 0..6, the first and second lift thresholds in decimal.
 
@@ -176,8 +178,9 @@ E = K_0 // A_0 = X // P_1 (repo claim A24: (X mod P_1 - X mod A_1) mod A_1; cont
 allowed). V1 means Euclidean residues exactly as printed.
 Gate. PASS: for every tested K_0 in [0, A_1): the numerator is divisible by A_0 and the quotient equals K_0 // A_0 and equals the
 independent oracle X // P_1 for x = K_0*M + (K_0 mod 7919) (any shell value), and equals (X mod P_1 - X mod A_1) mod A_1.
-Windows: [0, 300,000) dense; j*A_0 + {-1, 0, 1} for every j in [0, M] (30,031 values of j); A_1 + {-3..-1} (inside), 100,000 LCG
-samples in [0, A_1) (seed 700006); edges A_1 - 3 .. A_1 - 1.
+Windows: [0, 300,000) dense; j*A_0 + {-1, 0, 1} for every j in [0, M] that is below A_1 (the three points of j = M above A_1 - 1 are
+tested as "outside"); 100,000 LCG samples in [0, A_1) (seed 700006); the edge points A_1 - 3 .. A_1 - 1 (inside). Outside points
+A_1, A_1 + 1 and 2*A_1 + {0, 5} are printed with the prediction m = K_0 // A_1 >= 1 (non-integral numerator for m not divisible by A_0).
 Mutants (must fail): divisor A_1 instead of A_0; sign swapped (K_0 mod A_0 - K_0 mod A_1); E = 0 identically: each disagrees on a counted
 set (non-zero). FAIL: any mismatch inside the window.
 Prediction recorded in advance (derived): V1 is integral exactly when A_0 divides m = K_0 // A_1, and equals K_0 // A_0 exactly when m = 0.
@@ -235,23 +238,28 @@ Gate. PASS: the three collision pairs agree on the stated observation moduli and
 sign choices the readability (target divides the lcm of its observations) equals (True, True, True) only for (+, +, -) locally and
 pooled, and (+, +, +) is also readable when M is added to the pool; for the chosen signs each target divides its lcm (1,332; 5,256; 144,144).
 FAIL: any number differs from the table.
-Recorded: the lcm of every frame and sign choice; the number of sign choices that pass (predicted 1 local, 1 pooled).
+Recorded: the lcm of every frame and sign choice; the number of sign choices that pass (predicted 1 local, 1 pooled, 2 pooled with M).
 
 ### N7.2.7  Counter-free clock (T29): dK = 1 strictly at r = M - 1 -> 0
 Claim: with `State.step_add(1)` the winding derived at the read advances by exactly 1 (mod the pair's A) at the wrap r = M - 1 -> 0 and at
 no other step; nothing is stored.
-Method: eight windows of 2*M + 10 = 60,070 consecutive steps (except the last two, see below), every step by `step_add(1, event)`, the
-before and after Reading values read directly: r = State.g.val, rung-0 winding K0 = signed((g - adj) mod 30,031) derived at the read from
-the two held readings (valid at every rung), and the active pair's `K_signed()`. Start states, all written: x_0 = M - 3; x_0 = -M - 3;
-x_0 = 7*M + 12,345; x_0 = 15,014*M - 3 (crosses the first lift at 15,015*M); x_0 = -(15,014*M) - M - 3 (crosses the negative first-lift
-edge); x_0 = P_1 - M - 3 (crosses the first rung-1 wrap at M(M+1), where both K0 and the rung-1 winding tick); x_0 = -P_1 - M - 3; and
-two short windows of 400 steps around the second lift at +450,915,465*P_1 and at -(450,915,464*P_1 + 1). At every step the boundary read
-`boundary_X()` is compared with the oracle x.
-Gate. PASS: in every window, dK0 mod 30,031 is 1 exactly at the steps with r_before = M - 1 and 0 elsewhere (0 exceptions; counts of ticks and
-of steps printed; the predicted tick count is the number of multiples of M crossed); the active pair's winding ticks exactly at
-r_active = P - 1 -> 0 of its own pair, with lift steps recorded separately and the post-lift active winding equal to the oracle
-x // P_new; every boundary read equals x; all held readings equal the oracle; the observed lift steps equal the predicted ones (first lift:
-the step into x = 15,015*M or out of x = -(15,014*M + 1)... recorded and compared with the thresholds of N7.2.1(c)).
+Method: every step by `step_add(v, event)`, the before and after Reading values read directly: r = State.g.val, rung-0 winding
+K0 = signed((g - adj) mod 30,031) derived at the read from the two held readings (valid at every rung), and the active pair's
+`K_signed()`. Windows (all start states are written integers, the oracle x is the loop index):
+ up (+1) steps, 2*M + 10 = 60,070 steps each: U1 x_0 = M - 3; U2 x_0 = -M - 3; U3 x_0 = 7*M + 12,345; U4 x_0 = 15,014*M - 3 (crosses the
+ first contract lift at 15,015*M); U5 x_0 = P_1 - M - 3 (crosses the first rung-1 wrap at M(M+1) = P_1, where K0 and the rung-1 winding
+ both tick); U6 x_0 = -P_1 - M - 3;
+ up, 400 steps: U7 x_0 = 450,915,465*P_1 - 200 (crosses the top edge of rung 1, second lift);
+ down (-1) steps (the mirrored law, same gate with the tick at r_before = 0 and dK = -1): D1 x_0 = -15,014*M + (M + 3), 60,070 steps
+ (crosses the negative first lift at x = -(15,014*M + 1)); D2 x_0 = -450,915,464*P_1 + 200, 400 steps (negative second lift).
+At every step the boundary read `boundary_X()` is compared with the oracle x.
+Gate. PASS: in every window, dK0 mod 30,031 is 1 (down: 30,030) exactly at the steps with r_before = M - 1 (down: r_before = 0) and 0
+elsewhere (0 exceptions; counts of ticks and of steps printed; the predicted tick count is the number of multiples of M crossed); the
+active pair's winding ticks exactly at r_active = P - 1 -> 0 of its own pair (down: 0 -> P - 1), with lift steps recorded separately
+and the post-lift active winding equal to the oracle x // P_new; every boundary read equals x; all held readings equal the oracle; the
+observed lift steps are exactly the predicted ones: U4 the step from x = 15,015*M - 1 to 15,015*M; U7 the step from x = 450,915,465*P_1 - 1;
+D1 the step from x = -15,014*M to -(15,014*M + 1); D2 the step from x = -450,915,464*P_1; U1, U2, U3, U5, U6 no lift event (the state is
+already lifted at ingest when |K_0| >= 15,015); the contract never un-lifts a stepped state (printed).
 Structural controls: `vars(State)` contains no K, epoch, counter, carry, tick or roll field (printed list); a subclass that stores a K
 cache is flagged by the same check (must fail); a one-tray step mutant (every tray moves except one sister) is refused at the step's
 `admit` with gate "T05" (the contract's T08b, count shown); a tick predicted at r = M - 2 instead of M - 1 mismatches at every wrap
@@ -275,9 +283,9 @@ Claim: the repository's own checkers connected to Phase 7 (FPD for T31; the wind
 K/target transport replay) pass.
 Method: run `python3 -B -I tools/check_continuum_lift_fpd.py`, `tools/check_winding_engine.py`, `tools/check_generalized_k_target_transport.py`
 with cwd = the replay clone (never the real repository), capture rc and the decisive lines.
-Gate. PASS: rc 0 for each and the decisive lines printed (counts compared with the doc: 1,080 signed star-frame queries; 508 target moduli
-and 143 individually readable in the transport check, printed beside my own N7.1.1 counts for the SAME rule where they overlap). FAIL: rc not
-0 (reported with the line). Not claimed: that these scripts are the ledger tests T-X-* or T-ODC.
+Gate. PASS: rc 0 for each and the decisive lines printed (counts compared with the doc: 1,080 signed star-frame queries; the transport
+check's 508 target moduli and 143 individually readable are printed beside, not compared with, my 426-target counts: the target lists
+differ). FAIL: rc not 0 (reported with the line). Not claimed: that these scripts are the ledger tests T-X-* or T-ODC.
 
 ### N7.3.3  100-hop associativity of transduction through derived sister views (RETAIN_K / invert_transduction analogue)
 Claim (brief): transduction through a chain of 100 targets, each read from the previous reading's sister view, agrees with the oracle and
@@ -286,7 +294,8 @@ Method: chain of exactly 100 distinct targets chosen deterministically: the firs
 modulus) with h_b = 292, then the first 31 with h_b = 146, then the first 39 with h_b = 73 (so each h divides the previous one). Hop 1 reads K from the
 original sister 584 (`K_overlap`); hop i > 1 reads K ONLY from the shell reading and the previous hop's derived reading (inversion
 step: K mod h_(i-1) from the derived value; then the transduction step to target b_i). Each derived reading is added to a State as a sister
-view and the whole State must be admitted by `State.admit()` (independent defect check) at every hop on a subset and at the end for all.
+view and the State must be admitted by `State.admit()` (independent defect check, which reconstructs X through the other star orientation
+and so verifies every derived view) with the first j views added for j in {1, 10, 50, 100} on 600 states, and with all 100 on 3,000 states.
 States: 12,000 signed states: dense [-5,000, 5,000), the six lift windows of N7.1.2(e) at 100 states each, LCG seed 700009 samples with
 bit length 1..200. Checks per state: all 100 hop values equal the oracle; equal the direct read from the original sisters; random
 alternative parents (any earlier hop whose h is a multiple of h_i; LCG seed 700010) give the same value; permuting targets inside each
@@ -301,9 +310,14 @@ predicted: the chain list (printed), states per window, number of admits.
 Claim: the contract refuses the failure shapes that E-X1..E-X6 describe in the source, where an analogue exists: float injection ->
 `State.ingest(cfg, <float>)`, refused at gate 2; unflagged capacity down-projection -> an unreadable target is refused at gate 3 readability
 rather than projected; omitted K -> N7.1.3. The mapping is a hypothesis; the named gates remain BLOCKED in N7.3.1.
-Gate. PASS: each analogue is refused with the expected gate name (counts printed). FAIL: an analogue admitted. The ingest control uses a
-literal written as a string conversion `1 / 2`-free exact check: the float value is built from the integer 12 by true division of
-integers (a value of float type only inside this refusal test, never used in arithmetic).
+Analogues tried (source text, rid U05-fifth2-offbyone:0085: missing K raises E-X1, invalid or aliasing moduli raise E-X2, phase-lock
+failures raise E-X4; the source names float injection among its fault gates): (1) float injection (E-X6 analogue): `State.ingest` is
+given a value of type float, which exists only inside this refusal test (built by integer true division `12 / 4`, no float literal), is
+refused with "gate 2", and is never used in arithmetic; (2) aliasing capacity (E-X2 analogue): an unreadable target is refused with
+"gate 3 readability" for 20 targets (the 20 smallest refused); (3) phase-lock failure (E-X4 analogue): a sister value shifted by +1 is refused
+by "(T05)" when its d > 1 and by "(T03f)" when d = 1, for every schedule sister. E-X1 (missing K) has no contract analogue: the contract
+reads K on every transduction, so omission is only possible by a mutant (N7.1.3).
+Gate. PASS: each analogue is refused with the expected gate name (counts printed). FAIL: an analogue admitted.
 
 ## 3. Hedges that become DAG nodes in result.json (declared in advance)
 D-LEDGER (T-ids and their counts not in the repository), D-JOINT (source joint rule vs the contract's single-reading rule; repair =
