@@ -408,23 +408,34 @@ def node_5_2(C, cfgA, cfgB):
 # text scan of the tracked repository (git grep at HEAD of the scratch clone) and of the uploaded texts
 # ======================================================================================================================
 _SCAN = {}
+SCAN_TOKENS = ["549,120", "549120", "952,380", "952380", "67,995", "67995", "26,461,631", "26461631", "1,501,500", "T32", "T08c", "T25", "E-X4",
+               "nnp_arrow", "compare_bit", "7438784639", "1771561", "PhaseLock22", "SD-11"]
 
 
-def scan_token(tok):
-    """hits of the whole word/number `tok` in the tracked files at HEAD of the scratch clone, and in the uploaded texts"""
-    if tok in _SCAN:
-        return _SCAN[tok]
+def prescan():
+    """one git grep at HEAD of the scratch clone for all tokens (whole-word, fixed string), and a scan of the uploaded texts"""
     repo = S_ROOT + "/replay/repo"
-    p = subprocess.run(["git", "-C", repo, "grep", "-n", "-I", "-F", "-w", "-e", tok, "HEAD"], capture_output=True, text=True, errors="replace")
-    repo_hits = [l for l in p.stdout.splitlines() if l.strip()]
-    up_hits = []
+    cmd = ["git", "-C", repo, "grep", "-n", "-I", "-F", "-w"]
+    for t in SCAN_TOKENS:
+        cmd += ["-e", t]
+    cmd += ["HEAD"]
+    p = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    lines = [l for l in p.stdout.splitlines() if l.strip()]
+    for t in SCAN_TOKENS:
+        _SCAN[t] = ([l for l in lines if t in l], [])
     updir = S_ROOT + "/uploads_txt"
     for fn in sorted(os.listdir(updir)):
         with open(updir + "/" + fn, encoding="utf-8", errors="replace") as fh:
             for i, line in enumerate(fh, 1):
-                if tok in line:
-                    up_hits.append((fn[:40], i, " ".join(line.split())[:170]))
-    _SCAN[tok] = (repo_hits, up_hits)
+                for t in SCAN_TOKENS:
+                    if t in line:
+                        _SCAN[t][1].append((fn[:40], i, " ".join(line.split())[:170]))
+    print("  prescan: one git grep at HEAD (rc %d, %d lines) over the tracked files of the scratch clone and a scan of %d uploaded texts, for %d tokens" % (p.returncode, len(lines), len(os.listdir(updir)), len(SCAN_TOKENS)), flush=True)
+
+
+def scan_token(tok):
+    if not _SCAN:
+        prescan()
     return _SCAN[tok]
 
 
@@ -445,16 +456,21 @@ def node_5_1c():
     n = Node("N5.1c", "stated T32 / T05 counts: 549,120 caught, 952,380 missed, 67,995 inauthentic pairs, 26,461,631 checks")
     toks = ["549,120", "549120", "952,380", "952380", "67,995", "67995", "26,461,631", "26461631", "1,501,500"]
     show_scan(toks)
-    repo_def = any(scan_token(t)[0] for t in toks)
-    print("  tracked repo files at HEAD containing any of the stated counts: %s" % ("YES" if repo_def else "none"))
+    def unrelated(l):
+        return (".jp2" in l) or ("source_pages" in l)
+    cands = [l for t in toks for l in scan_token(t)[0] if not unrelated(l)]
+    unrel = [l for t in toks for l in scan_token(t)[0] if unrelated(l)]
+    print("  tracked repo lines at HEAD that contain a stated count: %d (of which %d are file-size columns of scanned-page CSVs, unrelated to locks); candidate definitions: %d" % (len(cands) + len(unrel), len(unrel), len(cands)))
+    for l in cands[:6]:
+        print("      candidate  %s" % " ".join(l.split())[:200])
     for tok in ("T32", "T08c", "E-X4", "nnp_arrow"):
         rh, uh = scan_token(tok)
         files_up = Counter(f for f, _, _ in uh)
         print("  scan %-10s repo lines %d ; upload lines %d in %s" % (repr(tok), len(rh), len(uh), dict(files_up)))
-    t32_lines = scan_token("T32")[1]
-    for fn, i, t in t32_lines[:8]:
+        for l in rh[:3]:
+            print("      repo   %s" % " ".join(l.split())[:200])
+    for fn, i, t in scan_token("T32")[1][:8]:
         print("      upload T32  %s:%d  %s" % (fn, i, t))
-    # consistency facts about the stated numbers (arithmetic only, nothing fitted)
     tot = 549120 + 952380
     print("  arithmetic: 549,120 + 952,380 = %s ; stated T32 total '1.50M checks': %s // 10,000 = %d (hundredths of a million) -> 1.50M consistent: %s" % (fmt(tot), fmt(tot), tot // 10000, tot // 10000 == 150))
     print("  arithmetic: 26,461,631 // 10,000 = %d -> '26.46M' consistent: %s" % (26461631 // 10000, 26461631 // 10000 == 2646))
@@ -462,8 +478,8 @@ def node_5_1c():
         factor_str(549120), factor_str(952380), factor_str(67995), factor_str(26461631), tot // M))
     n.expect(tot // 10000 == 150 and 26461631 // 10000 == 2646, "the stated totals are consistent with their rounded statements (1.50M, 26.46M); recorded only")
     n.note("no definition of the T32 / T05 experiment (universe, fault model, schedule) is in the tracked repo or the uploads; nothing is fitted to the numbers")
-    return n.finish("BLOCKED: no tracked repo file at HEAD contains 549,120, 952,380, 67,995 or 26,461,631 (repo hits %d); the uploads state them (5th_operator Phase 5, 5th_2, Off_by_one) without defining the experiment; 549,120 + 952,380 = 1,501,500 matches the stated 1.50M"
-                    % sum(len(scan_token(t)[0]) for t in toks), "BLOCKED(experiment not located in the repo or the uploads)")
+    return n.finish("BLOCKED: no tracked repo line at HEAD defines the T32 / T05 experiment (candidate definitions %d; %d unrelated file-size hits for the bare number 67995); the uploads state 549,120 / 952,380 / 67,995 / 26,461,631 without defining it; 549,120 + 952,380 = 1,501,500 matches the stated 1.50M"
+                    % (len(cands), len(unrel)), "BLOCKED(experiment not located in the repo or the uploads)")
 
 
 def factor_str(v):
@@ -568,4 +584,180 @@ def node_5_1a(C, cfgA, cfgB):
     n.expect(total == 150150 and flagged == total, "MUTANT +1 on each of the five A sisters at all 30,030 addresses: independent lock re-check flags %s of %s" % (fmt(flagged), fmt(total)))
     obs = "A: %s states admitted, %s lock checks, 0 violations; B: %s states, %s lock checks, 0 violations (90,125 states each over W0..W3); mutant +1 on A sisters flagged %s of %s" % (
         fmt(summary[0][1]), fmt(summary[0][2]), fmt(summary[1][1]), fmt(summary[1][2]), fmt(flagged), fmt(total))
+    return n.finish(obs)
+
+
+# ======================================================================================================================
+# N5.1b fail closed under broken locks
+# ======================================================================================================================
+def run_pool(fn, jobs):
+    with Pool(2) as pool:
+        return pool.map(fn, jobs)
+
+
+def _w51b(args):
+    sisters, addrs, mode = args
+    C = contract()
+    cfg = C.Config(sisters)
+    cnt = Counter()
+    for x in addrs:
+        st = C.State.ingest(cfg, x, "n5", 0)
+        for a in sisters:
+            r = st.sis[a]
+            deltas = (1, a - 1) if mode == "pm1" else range(1, a)
+            for delta in deltas:
+                st2 = st.but(sis={**st.sis, a: C.Reading(a, r.val + delta, r.source, r.event)})
+                try:
+                    st2.admit()
+                    cnt[(a, "ADMITTED")] += 1
+                except C.ContractViolation as e:
+                    cnt[(a, gate_of(str(e)))] += 1
+                if mode == "all":
+                    try:
+                        mutant_admit(C, st2, t03f=False)
+                        cnt[(a, "LOCKONLY_ADMITTED")] += 1
+                    except C.ContractViolation:
+                        pass
+    return cnt
+
+
+def _w51b_variant_check(args):
+    """MUTANT variant with all switches on must agree with the contract's own admit on a sample of faults (oracle check of the copy)"""
+    sisters, addrs = args
+    C = contract()
+    cfg = C.Config(sisters)
+    dis = tot = 0
+    for x in addrs:
+        st = C.State.ingest(cfg, x, "n5", 0)
+        for a in sisters:
+            r = st.sis[a]
+            for delta in range(1, a, 7):
+                st2 = st.but(sis={**st.sis, a: C.Reading(a, r.val + delta, r.source, r.event)})
+                g1 = try_admit(C, st2)
+                try:
+                    mutant_admit(C, st2)
+                    g2 = None
+                except C.ContractViolation as e:
+                    g2 = gate_of(str(e))
+                tot += 1
+                dis += g1 != g2
+    return dis, tot
+
+
+def oracle_counts(sisters, xs, lock_scale=None):
+    """independent numpy re-implementation of the three checks, every fault delta in [1, a-1] at every x of xs:
+    returns {a: [primary-lock, pair-lock, defect-only, admitted]} (first failing check in the contract's order)"""
+    xs = np.asarray(xs, dtype=np.int64)
+    n_x = len(xs)
+    g = xs % M
+    K = xs // M
+    inside0 = (K > -(M // 2)) & (K < (M // 2))
+    Pm = np.where(inside0, M, P1).astype(np.int64)
+    Av = xs % (Pm + 1)
+    Gv = xs % Pm
+    kap0 = (Gv - Av) % Pm
+    kap = np.where(2 * kap0 < Pm, kap0, kap0 - Pm)
+    base = {a: xs % a for a in sisters}
+    res = {}
+    for a in sisters:
+        d = gcd(M, a)
+        dl = d if lock_scale is None else lock_scale(d)
+        others = [(b, gcd(a, b)) for b in sisters if b != a and gcd(a, b) > 1]
+        cnt = [0, 0, 0, 0]
+        for delta in range(1, a):
+            r = (base[a] + delta) % a
+            prim = ((r - g) % dl) != 0 if dl > 1 else np.zeros(n_x, dtype=bool)
+            pair = np.zeros(n_x, dtype=bool)
+            for b, gb in others:
+                pair |= ((r - base[b]) % gb) != 0
+            dfc = ((r - Av - (Pm + 1) * kap) % a) != 0
+            c2 = (~prim) & pair
+            c3 = (~prim) & (~pair) & dfc
+            cnt[0] += int(np.count_nonzero(prim))
+            cnt[1] += int(np.count_nonzero(c2))
+            cnt[2] += int(np.count_nonzero(c3))
+            cnt[3] += int(np.count_nonzero((~prim) & (~pair) & (~dfc)))
+        res[a] = cnt
+    return res
+
+
+def lock_quiet_deltas(a, sisters):
+    """deltas the locks of sister a cannot see: brute force over delta, no closed form"""
+    gs = [gcd(M, a)] + [gcd(a, b) for b in sisters if b != a]
+    return [dl for dl in range(1, a) if all(dl % gg == 0 for gg in gs)]
+
+
+def node_5_1b(C):
+    n = Node("N5.1b", "fail closed under broken locks: every wrong sister reading is refused; where, and what a lock-only admission lets through")
+    A_sample = [101 * j for j in range(298)] + [W2[101 * j] for j in range(298)]
+    chk = run_pool(_w51b_variant_check, [(SIS_A, A_sample[:60]), (SIS_B, A_sample[300:360])])
+    n.expect(sum(c[0] for c in chk) == 0, "MUTANT copy of admit with every switch on equals the contract's admit on %s sampled faults (%d disagreements)" % (fmt(sum(c[1] for c in chk)), sum(c[0] for c in chk)))
+    out = {}
+    for cname, sisters in (("A", SIS_A), ("B", SIS_B)):
+        cf = sister_closed_form(sisters)
+        print("  config %s closed form per address (sister: d, L, primary-lock, pair-lock, defect-only): %s" % (cname, cf))
+        for a in sisters:
+            q = lock_quiet_deltas(a, sisters)
+            L = cf[a][1]
+            n.expect(q == [L * k for k in range(1, a // L)], "config %s sister %d: deltas invisible to every lock (brute force) = multiples of L = %d: %d value(s)%s" % (cname, a, L, len(q), (" " + str(q[:6]) + (" ..." if len(q) > 6 else "")) if q else ""))
+        # (i) +-1 on all of W0 u W1 u W2
+        t0 = time.monotonic()
+        res_i = Counter()
+        for part in run_pool(_w51b, [(sisters, WALL[0::2], "pm1"), (sisters, WALL[1::2], "pm1")]):
+            res_i.update(part)
+        n_i = sum(res_i.values())
+        prim_i = sum(v for (a, g), v in res_i.items() if g == "T05-primary")
+        print("  config %s (i) contract, delta = +1 and -1 on %s sister readings of %s addresses: %s refused at the primary lock, others %s (%.0f s)" % (
+            cname, fmt(n_i), fmt(len(WALL)), fmt(prim_i), {k: v for k, v in res_i.items() if k[1] != "T05-primary"}, (time.monotonic() - t0) if False else (time.monotonic() - t0) // 1))
+        n.expect(n_i == len(WALL) * len(sisters) * 2 and prim_i == n_i, "config %s (i): all %s mutants (+-1) refused, all at the primary lock T05 (d > 1 for every sister)" % (cname, fmt(n_i)))
+        # (ii) every delta on 596 addresses
+        t0 = time.monotonic()
+        res_ii = Counter()
+        for part in run_pool(_w51b, [(sisters, A_sample[0::2], "all"), (sisters, A_sample[1::2], "all")]):
+            res_ii.update(part)
+        n_ii = sum(v for (a, g), v in res_ii.items() if g != "LOCKONLY_ADMITTED")
+        exp_ii = len(A_sample) * sum(a - 1 for a in sisters)
+        adm_ii = sum(v for (a, g), v in res_ii.items() if g == "ADMITTED")
+        print("  config %s (ii) contract, every delta on %d addresses: %s faults, admitted %d (%d s)" % (cname, len(A_sample), fmt(n_ii), adm_ii, (time.monotonic() - t0) // 1))
+        n.expect(n_ii == exp_ii and adm_ii == 0, "config %s (ii): all %s faults (expected %s) refused by the contract, 0 admitted" % (cname, fmt(n_ii), fmt(exp_ii)))
+        # (iii) independent numpy oracle on W0, the 596 sample, W1 u W2
+        t0 = time.monotonic()
+        o_w0 = oracle_counts(sisters, W0)
+        o_smp = oracle_counts(sisters, A_sample)
+        o_w12 = oracle_counts(sisters, W1 + W2)
+        print("  config %s (iii) numpy oracle on %s + %d + %s addresses (%d s)" % (cname, fmt(len(W0)), len(A_sample), fmt(len(W1 + W2)), (time.monotonic() - t0) // 1))
+        tot = [0, 0, 0, 0]
+        for a in sisters:
+            for k in range(4):
+                tot[k] += o_w0[a][k] + o_w12[a][k] + 0
+        n_all = sum(tot)
+        exp_all = len(WALL) * sum(a - 1 for a in sisters)
+        P_, Q_, N_ = (sum(cf[a][2] for a in sisters), sum(cf[a][3] for a in sisters), sum(cf[a][4] for a in sisters))
+        n.expect(n_all == exp_all and tot[3] == 0, "config %s (iii): %s faults over 90,090 addresses (expected %s), admitted %d" % (cname, fmt(n_all), fmt(exp_all), tot[3]))
+        n.expect(tot[:3] == [P_ * len(WALL), Q_ * len(WALL), N_ * len(WALL)],
+                 "config %s (iii): first failing check primary-lock / pair-lock / defect = %s / %s / %s ; closed form %d / %d / %d per address x 90,090 = %s / %s / %s" % (
+                     cname, fmt(tot[0]), fmt(tot[1]), fmt(tot[2]), P_, Q_, N_, fmt(P_ * len(WALL)), fmt(Q_ * len(WALL)), fmt(N_ * len(WALL))))
+        w0 = [sum(o_w0[a][k] for a in sisters) for k in range(4)]
+        n.expect(w0 == [P_ * M, Q_ * M, N_ * M, 0], "config %s on W0 alone: %s / %s / %s / admitted 0 (390,390 defect-only faults for A are the ones a lock-only admission lets through)" % (cname, fmt(w0[0]), fmt(w0[1]), fmt(w0[2])))
+        # agreement contract vs oracle on the same 596 addresses, per sister and category
+        agree = True
+        for a in sisters:
+            c_ = [res_ii[(a, "T05-primary")], res_ii[(a, "T05-pair")], res_ii[(a, "T03f")], res_ii[(a, "ADMITTED")]]
+            if c_ != o_smp[a] or c_ != [cf[a][2] * len(A_sample), cf[a][3] * len(A_sample), cf[a][4] * len(A_sample), 0]:
+                agree = False
+                print("    DISAGREE sister %d contract %s oracle %s closed form %s" % (a, c_, o_smp[a], [cf[a][2], cf[a][3], cf[a][4]]))
+        n.expect(agree, "config %s: contract = numpy oracle = closed form for every sister and category on the %d shared addresses" % (cname, len(A_sample)))
+        lo = sum(v for (a, g), v in res_ii.items() if g == "LOCKONLY_ADMITTED")
+        n.expect(lo == N_ * len(A_sample), "config %s MUTANT_LockOnly (T03f removed) admits %s of %s faults on the shared addresses = exactly the %d defect-only faults per address; the full contract refuses the same faults at T03f (negative control, shown admitted)" % (cname, fmt(lo), fmt(exp_ii), N_))
+        # mutant for the oracle: lock modulus d -> gcd(d, 2)
+        o_mut = oracle_counts(sisters, A_sample, lock_scale=lambda d: gcd(d, 2))
+        changed = [a for a in sisters if o_mut[a] != o_smp[a]]
+        print("  config %s MUTANT oracle lock modulus gcd(d, 2): primary-lock counts %s vs %s" % (cname, {a: o_mut[a][0] for a in sisters}, {a: o_smp[a][0] for a in sisters}))
+        n.expect(len(changed) >= 1, "config %s MUTANT oracle (lock modulus gcd(d, 2)) changes the category counts for sisters %s (must differ)" % (cname, changed))
+        out[cname] = (n_i, n_ii, n_all, tot, lo)
+    n.note("first failing gate names one gate only: a state with two simultaneous breaks is named by the first (the source asks for non-masking collection); recorded, see DAG")
+    A, B = out["A"], out["B"]
+    obs = ("A: %s +-1 mutants and %s every-delta mutants refused by the contract, 0 admitted; oracle %s faults over 90,090 addresses: %s primary-lock / %s pair-lock / %s defect-only (= 1,889 / 363 / 13 per address); "
+           "B: %s / %s / %s ; lock-only admission lets through %s (A) and %s (B) of the shared-address faults, the full contract refuses them at T03f") % (
+        fmt(A[0]), fmt(A[1]), fmt(A[2]), fmt(A[3][0]), fmt(A[3][1]), fmt(A[3][2]), fmt(B[3][0]), fmt(B[3][1]), fmt(B[3][2]), fmt(A[4]), fmt(B[4]))
     return n.finish(obs)
