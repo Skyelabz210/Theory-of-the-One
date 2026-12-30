@@ -1,0 +1,711 @@
+{
+ "tid": "N6",
+ "title": "Phase 6: transference of laws and update preservation (T08, T08b, barrier synchronization, lumpability)",
+ "run_kind": "CRAM run",
+ "prereg_sha256": "4f8b50ce04b052fad31622cdf8f0b17ac5f41ddaa1981a338386098bfaa50557",
+ "criteria": [
+  {
+   "id": "N6.1",
+   "claim": "Of the 4^4 * 6^6 = 11,943,936 map pairs (f on Z/4, g on Z/6) exactly 46,656 preserve every compatible pair, i.e. both maps descend to the same map on Z/gcd(4,6) = Z/2 (agenda Phase 6, T08).",
+   "rids": [
+    "U03-fifth-operator:0083",
+    "docs-root-01:0345"
+   ],
+   "status": "PASS",
+   "window": "all 256 f x all 46,656 g = 11,943,936 pairs, literal enumeration, no sampling",
+   "observed": "11,943,936 pairs; D1 = D2 = D3 = 46,656 (source states 46,656); 0 pairs where D1, D2, D3 disagree; class grouping 46,656; closed form 2^2 * 2^4 * 3^6 = 46,656; fraction 1/256; 64 descending f and 2,916 descending g; mutant WEAK (agreement clause dropped) 186,624, WEAK minus D3 = 139,968; mutant PW (pointwise parity) 746,496; coprime control Z/4 x Z/3: 6,912 of 6,912; Z/4 x Z/2: 64 of 1,024 (WEAK 256)",
+   "note": "Reproduces the stated count under the Lean-statement definition (D2, left side of phase_lock_updates_iff), the descent-and-agree definition (D1) and the joint-update definition (D3). 46,656 = 6^6 = 36^3 is recorded as arithmetic only. No repository file states 11,943,936 or 46,656 as a map-pair count (FRICTION)."
+  },
+  {
+   "id": "N6.2a",
+   "claim": "The 77/143 dependent-sister probe named in the agenda (U05-fifth2-offbyone:0143) is in the repository and its recorded PASS reproduces.",
+   "rids": [
+    "U05-fifth2-offbyone:0143",
+    "U03-fifth-operator:0083"
+   ],
+   "status": "PASS",
+   "window": "git grep (read only) at HEAD 4f1ea61; the clone's copy of dependent_sister_probe.py rerun under python 3.13.18; 10 uploads texts searched",
+   "observed": "11,011 state pairs; 1,001 compatible; 10,010 incompatible; 1 tracked file dependent_sister_probe.py; rerun exit code 0, status PASS; JSON equals the recorded JSON in every field except reproducibility.python (3.12.14 recorded, 3.13.18 rerun); script sha256 d284d0e8cfbc4f41 equals the recorded one; two altered copies (compatible_pairs 1002, operator text) flagged; repo hits of '20,000 [affine|map] pairs' = 0; repo hits of '1,001 compatible' = 10 (all statements about the 1,001 compatible state pairs of 11,011); uploads: 1 text with '20,000 ... pairs' (the agenda line)",
+   "note": "The probe's manifest.json names Skyelabz210/NINE65_v7 commit 64c1c89b as the source of the recorded run, a repository that is not this one."
+  },
+  {
+   "id": "N6.2b",
+   "claim": "Z/77 x Z/143: 1,001 of 11,011 state pairs are compatible (= lcm(77,143)); F(x) = x^2 + 3x + 7 descends to Z/11 and preserves all of them; the census outputs L1 to L4 and 'caught 1,001/1,001' reproduce.",
+   "rids": [
+    "docs-root-01:0343",
+    "U04-prime-family:0042",
+    "U05-fifth2-offbyone:0143",
+    "U07-emission-census:0054",
+    "U07-emission-census:0063"
+   ],
+   "status": "PASS",
+   "window": "all 11,011 state pairs; 220 residues for the descent of F; all 1,001 compatible pairs; delta in [0,143); all 1,331 polynomials with coefficients in [0,11)",
+   "observed": "11,011 state pairs; 1,001 compatible; 10,010 incompatible; compatible set = CRT image of Z/1,001, injective; F descends (220 checks); F outputs compatible 1,001 of 1,001 and equal to the reading of F(W); 168 distinct outputs and 833 collisions (census states 168 and 833); census L1/L2/L3/L4 outputs agreeing mod 11: 1,001/0/1,001/0 with distinct outputs 1,001/1,001/168/168; single-tray step (a + 1, b) caught 1,001 of 1,001; F + delta preserved for 13 of 143 deltas (multiples of 11), 130 refused; quadratic family: same polynomial 1,331 of 1,331, with delta 17,303 of 190,333; mutants +1 on 77 alone 0 of 1,001 and F against F + 1 0 of 1,001",
+   "note": null
+  },
+  {
+   "id": "N6.2c",
+   "claim": "Among all 121,242,121 affine map pairs on Z/77 x Z/143 exactly 1,002,001 = 1,001^2 (fraction 1/121) preserve every compatible state pair; preserving equals 'same induced map on Z/11' (the exact counterpart of 'affine pairs on 77/143, 1,001 compatible').",
+   "rids": [
+    "docs-root-01:0345",
+    "docs-root-01:0343",
+    "U03-fifth-operator:0083"
+   ],
+   "status": "FAIL",
+   "window": "all 5,929 x 20,449 = 121,242,121 affine map pairs by exact class grouping; literal full enumerations of four analogues; a literal 5,929 x 285 slice",
+   "observed": "121,242,121 pairs; 1,002,001 preserving by direct-definition grouping, by induced-map grouping and by the closed form (77*143)^2/11^2 = 1,001^2; 121 induced-map classes of 49 and 169 maps (121*49*169 = 1,002,001); the two partitions coincide; fraction 1/121; analogues literal = grouping = (AB)^2/d^2: Z/6xZ/9 324 of 2,916, Z/10xZ/15 900 of 22,500, Z/14xZ/21 1,764 of 86,436, Z/15xZ/21 11,025 of 99,225; literal slice 13,965 of 1,689,765; mutants slope-only 11,022,011 and no-lock 121,242,121 differ as required; ONE GATE FAILED: the preregistered mutant 'signature truncated to its first 3 compatible pairs' gave 1,002,001, not more than 1,002,001",
+   "note": "What holds: every substantive gate of the node. What failed: one preregistered mutant gate, and the mutant is an equivalent mutant: three compatible pairs (x = 0, 1, 2) already fix an affine map mod 11, so the truncation merges no class. This is an error in the preregistered mutant, not evidence against the count. The prereg text is internally inconsistent about it (listed under 'must differ' and under 'RECORDED, not predicted'); the stricter reading is applied. Repair: N6b (registered successor) PASS: truncation to 1 compatible pair and to the 91 pairs with x = 0 mod 11 gives 11,022,011 (refused as a checker), truncation to 2, 3, 4 pairs gives 1,002,001 (equivalent), as predicted there."
+  },
+  {
+   "id": "N6.2d",
+   "claim": "The stated experiment 'affine pairs on Z/77 x Z/143 (T08b: 20,000 pairs, 1,001 compatible)' can be reproduced as stated.",
+   "rids": [
+    "U03-fifth-operator:0083",
+    "U05-fifth2-offbyone:0143"
+   ],
+   "status": "BLOCKED(experiment undefined: the generator of the 20,000 pairs is in neither the repository nor the uploads, and the T08b ledger (CRAM_Developer_Architect_Guide_v9_1.md, ids T01 to T49) is not in scope)",
+   "window": "exact statistics and candidate families only (no generator exists to run)",
+   "observed": "20,000 stated pairs; uniform-draw expectation 165 + 35/121 compatible; variance 2400000/14641; integer part of z^2 = 4,260 so floor of z = 65 (1,001 observed would be about 65 standard deviations above the mean); C(20,000, 1,001) has 1,724 digits and 121^1,001 has 2,085, so the union bound is below 10^-360; candidate families: state pairs 1,001 of 11,011; translation pairs 1,001 of 11,011; unit scalings 720 of 7,200; same-slope slice 1,001 of 11,011; repo hits of '20,000 [affine|map] pairs' = 0",
+   "note": "1,001 reproduces as lcm(77,143), the compatible count of the 11,011 state pairs (and of the 11,011 translation pairs and of any same-slope slice), as docs/WINDING_ENGINE.md, tools/check_winding_engine.py and the probe state it. As a count among 20,000 uniformly drawn affine map pairs it would be an excess of about 65 standard deviations. HYPOTHESIS: the statement counts state pairs. Not an objection to the law. Next: obtain the T08b ledger line or the owner's script (DAG N6-D1)."
+  },
+  {
+   "id": "N6.3a",
+   "claim": "Compatibility 'both maps descend to the same map on Z/gcd' (D1) equals 'preserves every compatible pair' (D2) equals 'a joint update on Z/lcm exists' (D3), pair by pair, on full-map pairs.",
+   "rids": [
+    "U03-fifth-operator:0083",
+    "docs-root-01:0039",
+    "docs-root-01:0345"
+   ],
+   "status": "PASS",
+   "window": "all pairs of full maps for 14 tray pairs: (2,2) (3,3) (4,4) (2,4) (4,2) (2,3) (3,4) (4,3) (2,6) (6,2) (3,6) (6,3) (4,6) (6,4); 26,862,805 pairs in all",
+   "observed": "26,862,805 pairs in all; for every tray pair D1 = D2 = D3 = d^d (A/d)^A (B/d)^B with 0 disagreements; (6,3) 1,728 of 1,259,712; (2,6) 2,916 of 186,624; (4,4) 256 of 65,536; (2,4) 64 of 1,024; (2,3) 108 of 108; (4,6) and (6,4) 46,656 of 11,943,936; mutant WEAK differs from D3 on 139,968 pairs; mutant PW differs on 699,840",
+   "note": null
+  },
+  {
+   "id": "N6.3b",
+   "claim": "The same equivalence for affine maps on Z/10 x Z/15 (d = 5, lcm 30): preserving = same induced map on Z/5, count (AB)^2/d^2.",
+   "rids": [
+    "U03-fifth-operator:0083",
+    "docs-root-01:0345"
+   ],
+   "status": "PASS",
+   "window": "all 100 affine maps of Z/10 x all 225 of Z/15 = 22,500 pairs",
+   "observed": "22,500 pairs; D1 = D2 = D3 = 900 = 22,500/25 with 0 disagreements; all 325 maps descend to Z/5; 900 of 900 compatible pairs have a unique joint update W -> A W + B on Z/30; 21,600 others have none; single-tray steps preserve only s in {0, 5} (2 of 10) and s in {0, 5, 10} (3 of 15) by D2 and by D3; mutant 'any step is fine (d ignored)' disagrees on 8 and 12 shifts",
+   "note": null
+  },
+  {
+   "id": "N6.3c",
+   "claim": "A single-tray step (x + s on one tray, identity on the other) is non-compatible exactly when s != 0 mod gcd(A,B); shared increments are always compatible; increments s and s' are compatible iff s = s' mod d.",
+   "rids": [
+    "U03-fifth-operator:0116",
+    "docs-root-01:0082",
+    "core-laws-01:0066"
+   ],
+   "status": "PASS",
+   "window": "(A,B) in [2,36]^2 (1,225 tray pairs), all shifts of both families (46,550 triples); shared increments on [2,24]^2; mismatched increments on 5 tray pairs",
+   "observed": "46,550 triples; 13,224 non-compatible (6,612 per family) = exactly the shifts with s != 0 mod gcd(A,B), 0 disagreements; mutant 'non-compatible iff s != 0' (d ignored) disagrees on 30,876 triples (15,438 + 15,438); shared increments 64,065 cases all compatible; mismatched increments compatible counts 12, 30, 18, 36 and 1,001 = A*B/d for (4,6) (10,15) (6,9) (12,18) (77,143), 0 disagreements with s = s' mod d",
+   "note": "The brief's wording 'non-compatible exactly when d > 1 and s != 0 mod d' carries a redundant clause: for d = 1 every shift is 0 mod d (FRICTION)."
+  },
+  {
+   "id": "N6.3d",
+   "claim": "For three trays a joint update on Z/lcm exists iff every pair of induced maps agrees on Z/gcd of its pair (generalized CRT), so the Update Law for k trays reduces to pairwise agreement (tested k = 3).",
+   "rids": [
+    "docs-root-01:0345"
+   ],
+   "status": "PASS",
+   "window": "all affine map triples on tray triples (4,6,10), (6,10,15), (4,6,9)",
+   "observed": "57,600 triples on (4,6,10): 3,600 joint updates = all-pairs agreement; 810,000 on (6,10,15): 900; 46,656 on (4,6,9): 1,296; 0 disagreements between the literal joint-update test and the pairwise test; mutant 'check only the pair (1,2)' wrongly admits 10,800, 201,600 and 10,368 triples",
+   "note": "Tested for k = 3 only; the k = 6 barrier set is a DAG node (N6-D4)."
+  },
+  {
+   "id": "N6.4a",
+   "claim": "The barrier set {35, 55, 77, 260, 385, 819} has lcm 180,180.",
+   "rids": [
+    "U05-fifth2-offbyone:0147"
+   ],
+   "status": "PASS",
+   "window": "the six trays; 15 tray pairs",
+   "observed": "lcm = 180,180 by math.lcm and by scanning for the smallest t divisible by every tray; 180,180 = 2^2 * 3^2 * 5 * 7 * 11 * 13 = 6 * 30,030; primes dividing some tray = S6; product of the trays 12,151,767,127,500, divided by lcm 67,442,375 remainder 0; gcd table printed (pairs (55, 819) and (77, 260) have gcd 1; lanes of the gcds: 5, 7, 11, 13 only)",
+   "note": "Lanes 2 and 3 appear in a single tray each (2^2 in 260, 3^2 in 819): no pairwise gcd carries them (see N6.4d)."
+  },
+  {
+   "id": "N6.4b",
+   "claim": "The five named functions (synchronize_shell_barrier, heal_shared_factor_phase_slip, OnlineTopologyGuard, check_sparse_labeled_lumpability, SparseCollisionWitness) can be run.",
+   "rids": [
+    "U05-fifth2-offbyone:0147",
+    "U03-fifth-operator:0053",
+    "U03-fifth-operator:0055"
+   ],
+   "status": "BLOCKED(source not in repo: the five named functions and nnp_arrow_scale.py are not in this repository; the natural claims are tested in N6.4c, N6.4d, N6.4e and N6.5)",
+   "window": "git grep -l (read only) for each name and neighbours; uploads text counts",
+   "observed": "0 repository files for each of synchronize_shell_barrier, heal_shared_factor_phase_slip, OnlineTopologyGuard, check_sparse_labeled_lumpability, SparseCollisionWitness, quotient_transition_exists_iff and nnp_arrow; the uploads name them without code (each of the first five once in the agenda, nnp_arrow 3 + 6 times)",
+   "note": "Next: add the NINE65_v7 sources (nnp_arrow_scale.py v1.3) to the allowed inputs (DAG N6-D2)."
+  },
+  {
+   "id": "N6.4c",
+   "claim": "(Natural reading of synchronize_shell_barrier) The pairwise-locked six-tray states number exactly lcm = 180,180; the joint step is one 180,180-cycle on them; a single-tray step leaves the locked set.",
+   "rids": [
+    "U05-fifth2-offbyone:0147"
+   ],
+   "status": "PASS",
+   "window": "depth-first enumeration of locked 6-tuples; CRT image of Z/180,180; two joint-step orbits; 1,081,080 single-tray steps",
+   "observed": "180,180 locked 6-tuples (partial counts 35, 385, 385, 20,020, 20,020, 180,180) = lcm; equal to the CRT image of Z/180,180, 180,180 distinct; joint step from the zero tuple returns after 180,180 steps through 180,180 distinct states, all locked; the unlocked start (1,0,0,0,0,0) has an orbit of 180,180 states of which 0 are locked; 1,081,080 single-tray +1 steps (6 trays x 180,180): 0 still locked; mutant lock modulus lcm instead of gcd admits 35 and rejects 180,145 valid states",
+   "note": null
+  },
+  {
+   "id": "N6.4d",
+   "claim": "(Natural reading) A phase slip delta of tray i from a locked state is detected by the pairwise locks iff some partner j has delta != 0 mod gcd(a_i, a_j).",
+   "rids": [
+    "U05-fifth2-offbyone:0147"
+   ],
+   "status": "PASS",
+   "window": "6 trays x all slips delta in [1, a_i) x all 180,180 locked bases = 292,792,500 cases (numpy int64) with a pure-Python cross-check on 1,001 bases",
+   "observed": "292,792,500 slip cases; 0 mismatches with the predicate; detected 290,810,520; undetected 1,981,980 = 540,540 (tray 260, delta 65, 130, 195) + 1,441,440 (tray 819, delta 91, 182, ..., 728); G_i = lcm of partner gcds = 35, 55, 77, 65, 385, 91; pure-Python and numpy agree on 1,001 bases (0 differences of 1,626,625 cases); 0 false alarms on the unslipped states; mutants: no locks mismatches on 290,810,520; first partner only mismatches on 34,594,560; lcm locks raise 180,145 false alarms; with the primary tray M as a seventh partner undetected 540,540 (tray 260 delta 130: 180,180; tray 819 delta 273, 546: 360,360) and detected 292,251,960",
+   "note": "The brief's single-pair statement 'detectable iff gcd > 1 with the slip value not 0 mod gcd' needs the multi-tray form 'exists a partner with delta != 0 mod its gcd' (FRICTION). The undetected slips change only the 2^2 part of tray 260 and the 3^2 part of tray 819."
+  },
+  {
+   "id": "N6.4e",
+   "claim": "(Natural reading of heal_shared_factor_phase_slip) The tray value consistent with the other five is unique iff a_i = G_i.",
+   "rids": [
+    "U05-fifth2-offbyone:0147"
+   ],
+   "status": "PASS",
+   "window": "6 trays x all 180,180 locked bases; every candidate c in [0, a_i) tested; pure-Python check on 1,001 bases",
+   "observed": "candidate sets |C| = a_i/G_i on all 180,180 bases: 1, 1, 1, 4, 1, 9 for trays 35, 55, 77, 260, 385, 819; the true value is in C on every base; the smallest-candidate rule restores the true value on 45,045 bases (tray 260) and 20,020 (tray 819) of 180,180; sum of (a_i - |C|) = 46,126,080 (tray 260) and 145,945,800 (tray 819) equals the detected slips of N6.4d for all six trays; mutant single-partner heal gives |C'| = 1, 1, 1, 20, 5, 63 (ambiguous on tray 385 where the full lock set gives 1)",
+   "note": "HYPOTHESIS that this is what heal_shared_factor_phase_slip does (code absent, N6.4b)."
+  },
+  {
+   "id": "N6.5",
+   "claim": "(Natural reading of check_sparse_labeled_lumpability / SparseCollisionWitness / E-X7) On the 36 x 37 chart a coarse-graining is lumpable iff the label of U(s) depends only on the label of s; q = (r - a) mod 37 is not lumpable at unit cadence and is sufficient at closed-shell cadence.",
+   "rids": [
+    "U05-fifth2-offbyone:0120",
+    "U03-fifth-operator:0053",
+    "U03-fifth-operator:0055"
+   ],
+   "status": "PASS",
+   "window": "all 1,332 states; partitions by r, a, q, r mod m (m in [1,36]), a mod m (m in [1,37]); all 11,943,936 map pairs of Z/4 x Z/6 for the Update Law link",
+   "observed": "1,332 states in one cycle; partitions by r and by a: 0 witnesses; q at unit cadence: 1,295 witness pairs (35 per class x 37), including the source pair (0,0) and (35,35) (q = 0, successors q = 0 and q = 1); r mod m lumpable exactly for the 9 divisors of 36, a mod m for m in {1, 37}; r mod 5 refused; closed-shell U^36(0,a) = (0, a-1) with q + 1 for all 37 values of a; q changes 37 times per cycle; Update Law link on Z/4 x Z/6: 186,624 lumpable pairs, of which 46,656 preserving and 139,968 lumpable but not preserving; the step (x + 1 on Z/4, identity on Z/6) is lumpable and not preserving",
+   "note": null
+  },
+  {
+   "id": "N6.6",
+   "claim": "(CRAM run) The Update Law on the unchanged corrected contract module: sequential steps move every tray by the same map and are admitted; a tray moved differently is refused (T08b); guard attribution.",
+   "rids": [
+    "docs-root-01:0039",
+    "docs-root-01:0068",
+    "docs-root-01:0082",
+    "U03-fifth-operator:0092",
+    "U03-fifth-operator:0116",
+    "core-laws-01:0066"
+   ],
+   "status": "PASS",
+   "window": "configurations STD (260,365,584,819,242) and PAIR (77,143,260,819); 7 base states (-100,000; 0; 12,345; 450,900,449; 450,900,450; 10^12; -10^12); all v in [1,a) for every sister; shared steps 19 x 17; shared affine maps 53,833 states; heterogeneous maps",
+   "observed": "preflight ran T05, T08b, O8, T03f on both configurations before any data (T03f 4294/4294); STD 15,855 displaced cases: 15,764 refused by T05 and 91 by T03f, 0 admitted; PAIR 9,065 cases: 9,044 by T05 and 21 by T03f, 0 admitted; 0 case-by-case disagreements with the prediction (T05 iff v != 0 mod L_a, else T03f); the replica of admit agrees with the real admit on every case; guards removed: all 15,855 and all 9,065 admitted; T05 off: all refused by T03f; T03f off: 91 and 21 admitted; v = 0 mod a admitted in 140 of 140 and 112 of 112; shared step_add 323 of 323 per configuration admitted with boundary_X = x0 + v (across the first lift and past M(M+1)); shared affine maps 53,833 of 53,833 per configuration; heterogeneous maps 48,581 (STD) and 36,562 (PAIR) cases, 0 disagreements with the formula; 77/143 at x = 0: shared +1 gives (1,1) admitted, +1 on 77 alone gives (1,0) and on 143 alone (0,1), both refused by T05",
+   "note": "The lock modulus the contract applies to sister a is L_a = lcm of gcd(M,a), the pairwise gcds with the other sisters and gcd(a, 30,029), not d alone; multiples of L_a that are not multiples of a (584: v = 292; 819: v = 273, 546; 242: v = 22, ..., 220; 260 in PAIR: v = 130) are caught only by the defect check T03f."
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U03-fifth-operator:0083",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.1",
+   "result": "holds: 46,656 of 11,943,936 pairs on Z/4 x Z/6 (shared lane 2, d = 2) preserve; D1 = D2 = D3; weak mutant (no agreement clause) 186,624",
+   "window": "all 11,943,936 pairs"
+  },
+  {
+   "rid": "U03-fifth-operator:0083",
+   "edge": {
+    "lanes": [
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.3a",
+   "result": "holds: Z/3 x Z/6 and Z/6 x Z/3 (d = 3): 1,728 of 1,259,712 preserve = 3^3 * 2^6 * 1^3; D1 = D2 = D3",
+   "window": "all 1,259,712 pairs per tray order"
+  },
+  {
+   "rid": "U03-fifth-operator:0083",
+   "edge": {
+    "lanes": [
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.3b",
+   "result": "holds: 900 of 22,500 affine pairs on Z/10 x Z/15 (d = 5) preserve = (AB)^2/d^2; each has a unique joint update W -> A W + B on Z/30",
+   "window": "all 22,500 affine pairs"
+  },
+  {
+   "rid": "docs-root-01:0345",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.2b",
+   "result": "holds: F(x) = x^2 + 3x + 7 descends to Z/11 and preserves 1,001 of 1,001 compatible pairs; same-polynomial updates 1,331 of 1,331; F against F + delta preserved only for the 13 multiples of 11 in [0,143)",
+   "window": "all 1,001 compatible pairs; 1,331 polynomials; 143 deltas"
+  },
+  {
+   "rid": "docs-root-01:0345",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.2c",
+   "result": "holds in the window: 1,002,001 = 1,001^2 of 121,242,121 affine map pairs on Z/77 x Z/143 (fraction 1/121) preserve, equal to the count of pairs with the same induced map on Z/11; criterion N6.2c is FAIL only on one equivalent-mutant gate (see N6b)",
+   "window": "all 121,242,121 affine pairs by exact class grouping"
+  },
+  {
+   "rid": "docs-root-01:0343",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.2b",
+   "result": "holds: 1,001 of 11,011 state pairs on Z/77 x Z/143 agree mod 11; compatible set = image of Z/1,001",
+   "window": "all 11,011 state pairs"
+  },
+  {
+   "rid": "U04-prime-family:0042",
+   "edge": {
+    "lanes": [
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.2b",
+   "result": "holds: lcm(77,143) = 1,001 = 7 * 11 * 13 and the compatible set equals the CRT image of Z/1,001 (W -> pair injective)",
+   "window": "W in [0,1001)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0143",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.2a",
+   "result": "holds: dependent_sister_probe.py rerun reproduces its recorded PASS JSON (11,011 / 1,001 / 10,010; F(x) = x^2 + 3x + 7 preserved on 1,001 inputs); altered copies flagged",
+   "window": "one rerun of the clone's copy"
+  },
+  {
+   "rid": "U07-emission-census:0054",
+   "edge": {
+    "lanes": [
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.2b",
+   "result": "holds: F outputs on the 1,001 compatible inputs: 168 distinct, 833 collisions; 168 = 4 * 6 * 7 = product of (p + 1)/2 over p = 7, 11, 13",
+   "window": "all 1,001 compatible inputs"
+  },
+  {
+   "rid": "U07-emission-census:0063",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.2b",
+   "result": "holds: census L1 1,001, L2 0, L3 1,001, L4 0 of 1,001 outputs agree mod 11",
+   "window": "all 1,001 compatible inputs"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0143",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "HYPOTHESIS",
+   "test": "N6.2d",
+   "result": "untested: the 'T08b: 20,000 pairs, 1,001 compatible' generator is not in repository or uploads; 1,001 reproduces as the compatible count of the 11,011 state pairs",
+   "window": "no generator to run"
+  },
+  {
+   "rid": "U03-fifth-operator:0116",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.3c",
+   "result": "holds: for all 1,225 tray pairs in [2,36]^2 (d = 2, 3, 5, 7, 11, 13 among them) a single-tray shift s is non-compatible iff s != 0 mod gcd(A,B): 13,224 of 46,550 triples",
+   "window": "46,550 shift triples"
+  },
+  {
+   "rid": "docs-root-01:0082",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: STD sister 260: v in [1,260): 259 refused by T05 per base state (1,813 over 7 bases), 0 by T03f; in PAIR 258 T05 and 1 T03f (v = 130); 0 admitted",
+   "window": "7 base states x v in [1,a)"
+  },
+  {
+   "rid": "docs-root-01:0082",
+   "edge": {
+    "lanes": [
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: STD sister 365: 364 T05 per base (2,548 over 7 bases), 0 T03f; 0 admitted",
+   "window": "7 base states x v in [1,a)"
+  },
+  {
+   "rid": "docs-root-01:0082",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: STD sister 584: 582 T05 and 1 T03f per base (4,074 and 7 over 7 bases); lock modulus L = 292, v = 292 (the 2^3 part) only by the defect check; 0 admitted",
+   "window": "7 base states x v in [1,a)"
+  },
+  {
+   "rid": "docs-root-01:0082",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: sister 819: 816 T05 and 2 T03f per base (5,712 and 14 over 7 bases); v = 273, 546 (the 3^2 part) only by the defect check; 0 admitted",
+   "window": "7 base states x v in [1,a)"
+  },
+  {
+   "rid": "docs-root-01:0082",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: STD sister 242: 231 T05 and 10 T03f per base (1,617 and 70 over 7 bases); the 10 values v = 22, ..., 220 (the 11^2 part) only by the defect check; 0 admitted",
+   "window": "7 base states x v in [1,a)"
+  },
+  {
+   "rid": "docs-root-01:0082",
+   "edge": {
+    "lanes": [
+     "7",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: PAIR sister 77: 76 T05 per base (532 over 7 bases), 0 T03f; 0 admitted",
+   "window": "7 base states x v in [1,a)"
+  },
+  {
+   "rid": "docs-root-01:0082",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: PAIR sister 143: 142 T05 per base (994 over 7 bases), 0 T03f; 0 admitted",
+   "window": "7 base states x v in [1,a)"
+  },
+  {
+   "rid": "docs-root-01:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: shared step_add admitted with boundary_X = x0 + v on 323 of 323 combinations per configuration (across the first lift at 450,900,450 and past M(M+1)); shared affine maps 53,833 of 53,833",
+   "window": "19 x 17 steps; 101 x 13 x 41 maps; two configurations"
+  },
+  {
+   "rid": "docs-root-01:0068",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: shared step_add admitted with boundary_X = x0 + v on 323 of 323 combinations per configuration (across the first lift at 450,900,450 and past M(M+1)); shared affine maps 53,833 of 53,833",
+   "window": "19 x 17 steps; 101 x 13 x 41 maps; two configurations"
+  },
+  {
+   "rid": "U03-fifth-operator:0092",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.6",
+   "result": "holds: the preflight ran T05, T08b, O8, T03f before any data on STD and PAIR (T03f 4294/4294 caught on each)",
+   "window": "two configurations"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0147",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.4a",
+   "result": "holds: lcm{35,55,77,260,385,819} = 180,180 = 6 * 30,030; primes dividing some tray = S6",
+   "window": "the six trays"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0147",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.4d",
+   "result": "holds on the natural reading: the pairwise gcds of the six trays carry lanes 5, 7, 11, 13; a slip is detected iff some partner has delta != 0 mod its gcd (290,810,520 of 292,792,500 cases detected, 0 mismatches)",
+   "window": "292,792,500 slip cases"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0147",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.4d",
+   "result": "fails at lanes 2 and 3 (the 2^2 part of tray 260 and the 3^2 part of tray 819): no pairwise lock holds them, 1,981,980 slip cases undetected (540,540 and 1,441,440); with the primary tray M added 540,540 remain (the second powers)",
+   "window": "292,792,500 slip cases"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0147",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.4e",
+   "result": "fails at trays 260 and 819 on the natural reading of heal: restoration is not unique (4 and 9 candidates); unique on trays 35, 55, 77, 385",
+   "window": "180,180 bases per tray"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0147",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "HYPOTHESIS",
+   "test": "N6.4b",
+   "result": "untested: synchronize_shell_barrier and heal_shared_factor_phase_slip are not in the repository; the natural-reading results are not a statement about that code",
+   "window": "no code to run"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0120",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.5",
+   "result": "holds: q = (r - a) mod 37 is not lumpable at unit cadence (1,295 witness pairs) and is sufficient at closed-shell cadence (U^36(0,a) = (0,a-1), q + 1); r mod m lumpable exactly for the 9 divisors of 36",
+   "window": "all 1,332 states"
+  },
+  {
+   "rid": "U03-fifth-operator:0053",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.5",
+   "result": "holds on the natural reading: a non-lumpable partition (q) is refused with explicit witness pairs; check_sparse_labeled_lumpability itself is not in the repository",
+   "window": "all 1,332 states"
+  },
+  {
+   "rid": "U03-fifth-operator:0055",
+   "edge": {
+    "lanes": [
+     "2",
+     "3"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6.5",
+   "result": "holds on the natural reading: a non-lumpable partition (q) is refused with explicit witness pairs; check_sparse_labeled_lumpability itself is not in the repository",
+   "window": "all 1,332 states"
+  }
+ ],
+ "dag": [
+  {
+   "id": "N6-D1",
+   "claim": "The 'T08b: 20,000 pairs, 1,001 compatible' item has a defined generator whose compatible count is 1,001 of 20,000.",
+   "test": "N6.2d",
+   "inputs": "the T08b ledger line or the owner's script; S/uploads_txt 2b252e83 lines 396-404, 8471fae9 lines 360-366",
+   "gate": "pass: a defined generator of 20,000 affine pairs on Z/77 x Z/143 yields exactly 1,001 compatible; fail: it yields another count (print it)",
+   "status": "BLOCKED",
+   "next": "obtain the generator; until then 1,001 is read as lcm(77,143), the compatible count of the 11,011 state pairs (HYPOTHESIS)"
+  },
+  {
+   "id": "N6-D2",
+   "claim": "synchronize_shell_barrier, heal_shared_factor_phase_slip, OnlineTopologyGuard, check_sparse_labeled_lumpability and SparseCollisionWitness behave as the natural readings tested in N6.4c, N6.4d, N6.4e, N6.5.",
+   "test": "N6.4b",
+   "inputs": "NINE65_v7 nnp_arrow_scale.py v1.3 (not in this repository; the probe manifest names Skyelabz210/NINE65_v7 commit 64c1c89b)",
+   "gate": "pass: the code runs on {35,55,77,260,385,819} and reproduces lcm 180,180, the detection set and the heal candidates of N6.4d and N6.4e; fail: another set",
+   "status": "BLOCKED",
+   "next": "add the NINE65_v7 sources to the allowed inputs and rerun the six trays through the named functions"
+  },
+  {
+   "id": "N6-D3",
+   "claim": "The barrier set leaves the 2^2 part of tray 260 and the 3^2 part of tray 819 unguarded by pairwise locks.",
+   "test": "N6.4d",
+   "inputs": "six trays, 180,180 locked bases, all 1,625 slips; variant with the primary tray M",
+   "gate": "pass: undetected slips are exactly the multiples of G_i (65 on tray 260, 91 on tray 819); fail: any other undetected set",
+   "status": "PASS",
+   "next": "add a tray carrying 4 and 9 (for example 36) to the set and recompute the undetected slips; compare with the contract's defect check D_a (N6.6), which sees those residues"
+  },
+  {
+   "id": "N6-D4",
+   "claim": "For k trays the Update Law (joint update on Z/lcm exists) reduces to pairwise agreement of the induced maps on Z/gcd.",
+   "test": "N6.3d",
+   "inputs": "three tray triples, all affine map triples",
+   "gate": "pass: literal joint-update test equals the pairwise test on every triple; fail: any disagreement",
+   "status": "PASS",
+   "next": "k = 6 on the barrier set by the closed-form count of locked affine map tuples ((lcm of the six trays)^2 coefficient tuples) against a literal enumeration on a reduced analogue"
+  },
+  {
+   "id": "N6-D5",
+   "claim": "The lock modulus the contract applies to a displaced sister is L_a = lcm(gcd(M,a), gcd(a,a') over other sisters, gcd(a, 30,029)), and what is a multiple of L_a but not of a is seen only by T03f.",
+   "test": "N6.6",
+   "inputs": "STD and PAIR configurations, 7 base states, all v in [1,a), replica of admit with guard switches",
+   "gate": "pass: 0 disagreements with the prediction over 15,855 + 9,065 cases and with the replica; fail: any case",
+   "status": "PASS",
+   "next": "compare with N5 (lane-p faults detected iff p divides d) and extend the base states beyond the first lift (10^20 and above)"
+  },
+  {
+   "id": "N6-D6",
+   "claim": "Heal restores a slipped tray uniquely iff a_i = G_i (natural reading).",
+   "test": "N6.4e",
+   "inputs": "six trays, all 180,180 bases",
+   "gate": "pass: |C| = a_i/G_i on every base for every tray; fail: any other size",
+   "status": "PASS",
+   "next": "confirm against heal_shared_factor_phase_slip (N6-D2)"
+  },
+  {
+   "id": "N6-D7",
+   "claim": "A truncated-signature mutant on N6.2c merges classes when it keeps 1 compatible pair and is equivalent when it keeps 2 or more.",
+   "test": "N6b.1, N6b.2 (successor test N6b)",
+   "inputs": "the signature data of N6.2c",
+   "gate": "pass: 1 pair gives more than 1,002,001 (predicted 11,022,011) and 2 and 3 pairs give 1,002,001; fail: otherwise",
+   "status": "PASS",
+   "next": "none for this item; N6.2c stays FAIL as registered (its one failed gate was the equivalent mutant), N6b PASS"
+  },
+  {
+   "id": "N6-D8",
+   "claim": "The Off_by_one section 5.2 sentence 'caught 1,001/1,001 times in T08b' and '20,000 affine pairs on 77/143' belongs in the register.",
+   "test": "N6.2a, N6.2b",
+   "inputs": "S/uploads_txt/8471fae9-Off_by_one.txt lines 360-366; S/register covers only 25 records up to line 111 of that file",
+   "gate": "pass: a register record exists for the sentence; fail: none after the shard is extended",
+   "status": "PENDING",
+   "next": "coordinator: extend the U05 shard over lines 112 onward"
+  },
+  {
+   "id": "N6-D9",
+   "claim": "The test ids T01 to T49 (T08, T08b, T29, ...) resolve to ledger lines.",
+   "test": "N6.2a",
+   "inputs": "CRAM_Developer_Architect_Guide_v9_1.md (not in this repository)",
+   "gate": "pass: ledger found and the T08/T08b lines match the statements tested here; fail: they differ",
+   "status": "BLOCKED",
+   "next": "add the ledger to the allowed inputs"
+  }
+ ],
+ "frictions": [
+  "The test ids T01 to T49 (T08, T08b, T29, ...) refer to a ledger (CRAM_Developer_Architect_Guide_v9_1.md) that is not in this repository; the statements themselves were tested.",
+  "'T08b: 20,000 pairs, 1,001 compatible' cannot be reproduced as stated: the phrase '20,000 [affine|map] pairs' has 0 hits in the repository. The repository's '1,001 compatible' counts the compatible STATE pairs of Z/77 x Z/143 (1,001 of 11,011 = lcm); the compatible affine MAP pairs among all 121,242,121 number 1,002,001 = 1,001^2 (fraction 1/121); among 20,000 uniform pairs about 165 are expected. The Off_by_one text 'caught 1,001/1,001 times in T08b' matches the single-tray step over the 1,001 compatible state pairs (N6.2b: 1,001 of 1,001).",
+  "'11,943,936 pairs, 46,656 preserving' is reproduced exactly (N6.1) but appears nowhere in the repository as a map-pair count; the only repository hits of 46,656 are unrelated (36^3 digit triples). The number equals 6^6 = 36^3 (arithmetic only).",
+  "The five named functions (synchronize_shell_barrier, heal_shared_factor_phase_slip, OnlineTopologyGuard, check_sparse_labeled_lumpability, SparseCollisionWitness), quotient_transition_exists_iff and nnp_arrow have 0 files in the repository; nnp_arrow_scale.py (v1.3) lives in another repository (the probe manifest names Skyelabz210/NINE65_v7).",
+  "The Off_by_one section 5.2 sentence carrying the T08/T08b numbers (lines 360-366) has no register record (the register covers that file only up to line 111).",
+  "Brief N6.3: 'non-compatible exactly when d > 1 and the shift is not 0 mod d': the clause d > 1 is redundant (every shift is 0 mod 1).",
+  "Brief N6.4: 'a phase slip of one tray is detectable iff gcd > 1 and the slip value is not 0 mod gcd' needs the multi-tray form: detectable iff SOME partner j has delta != 0 mod gcd(a_i, a_j). Slips that are multiples of G_i = lcm of the partner gcds are undetectable (trays 260 and 819 hold 2^2 and 3^2 that no partner shares).",
+  "The preregistered mutant 'signature truncated to its first 3 compatible pairs' of N6.2c is an equivalent mutant (3 pairs fix an affine map mod 11), so N6.2c reports FAIL on that gate although every substantive gate holds. The prereg text lists it both under 'must differ' and under 'RECORDED, not predicted'. Repair: N6b.",
+  "Two loose numbers in an earlier draft of the prereg (z^2 'about 4,263'; union-bound exponent 'below -1,000') were corrected by exact Fractions and integer digit counts before registration (z^2 integer part 4,260; digits 1,724 and 2,085, bound below 10^-360); disclosed in prereg.md (DISCLOSURE 2). Throw-away feasibility runs before registration (an N6.1 timing prototype, two preflights, the displacement classification on two base states and 49 shared steps) and development imports of run.py before the registered run are disclosed in prereg.md and here.",
+  "The probe dependent_sister_probe.py came from Skyelabz210/NINE65_v7 commit 64c1c89b (its manifest.json); its recorded run used Python 3.12.14, the rerun 3.13.18; the JSON equals the recorded one except that field."
+ ]
+}

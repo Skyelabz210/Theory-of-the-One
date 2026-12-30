@@ -36,7 +36,50 @@ def known_ids(pid):
     return ids
 
 
+REPO = "/home/user/Theory-of-the-One"
+LEAN_RESULTS = {"holds", "untested", "not_observed", "blocked"}
+
+
+def check_lean_edges(pid):
+    """The Lean sweep (test L2) writes file-level edges, one per Lean file and basis: {rid: "lean:<file>", edge: {lanes}, basis, test, result, window, note}.
+    Lean declarations have no record ids in the register, so these edges are not tied to a packet (T2SPEC section 4)."""
+    cf = "%s/connections/%s.jsonl" % (S, pid)
+    if not os.path.exists(cf):
+        return ["no connections file " + cf]
+    errs, ids = [], known_ids(pid)
+    for n, l in enumerate(open(cf, encoding="utf-8"), 1):
+        if not l.strip():
+            continue
+        try:
+            c = json.loads(l)
+        except Exception as e:
+            errs.append("line %d does not parse: %s" % (n, e)); continue
+        rid = str(c.get("rid", ""))
+        if not rid.startswith("lean:") or len(rid) <= 5:
+            errs.append("line %d: rid must be lean:<file>, got %r" % (n, rid))
+        elif not os.path.exists(os.path.join(REPO, rid[5:])):
+            errs.append("line %d: %s is not a file of the repository checkout" % (n, rid[5:]))
+        lanes = (c.get("edge") or {}).get("lanes") or []
+        if not lanes or not {str(x) for x in lanes} <= LANES:
+            errs.append("line %d: edge.lanes must be a non-empty subset of %s, got %r" % (n, sorted(LANES), lanes))
+        if c.get("basis") not in BASIS:
+            errs.append("line %d: bad basis %r" % (n, c.get("basis")))
+        if c.get("test") not in ids:
+            errs.append("line %d: unknown test id %r" % (n, c.get("test")))
+        if c.get("result") not in LEAN_RESULTS:
+            errs.append("line %d: bad result %r" % (n, c.get("result")))
+        if c.get("basis") == "MENTIONED" and c.get("result") != "untested":
+            errs.append("line %d: a MENTIONED edge is untested (its lane role is not computed), got %r" % (n, c.get("result")))
+        if c.get("basis") == "COMPUTED" and c.get("result") == "untested":
+            errs.append("line %d: a COMPUTED edge cannot be untested" % n)
+        if not str(c.get("window") or "").strip():
+            errs.append("line %d: window missing" % n)
+    return errs
+
+
 def check(pid):
+    if pid == "L2":
+        return check_lean_edges(pid)
     errs = []
     rf = "%s/work/t2/%s.records.jsonl" % (S, pid)
     cf = "%s/connections/%s.jsonl" % (S, pid)

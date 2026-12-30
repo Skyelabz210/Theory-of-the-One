@@ -18,8 +18,10 @@ import fcntl, filecmp, glob, hashlib, json, os, shutil, signal, subprocess, sys,
 S = "/tmp/claude-0/s/331309591101/scratchpad"
 REPO = "/home/user/Theory-of-the-One"
 CK = S + "/ckpt_repo"
-BRANCH = "claude/quirky-meitner-u0xaus"
-LOCAL = "ckpt-laws"
+# PR #34 (branch claude/quirky-meitner-u0xaus) was merged into main at 19:09:22Z, so later work goes to a new branch cut from the latest main.
+# The remote branch name is read from S/ckpt_branch.txt (one line) so that a future switch is a configuration change.
+BRANCH = (open(S + "/ckpt_branch.txt").read().strip() if os.path.exists(S + "/ckpt_branch.txt") else "claude/quirky-meitner-u0xaus")
+LOCAL = "ckpt-laws2"
 PKGREL = "evidence/current/laws-collection-2026-12-30"
 PKG = CK + "/" + PKGREL
 LOG = S + "/ckpt.log"
@@ -48,7 +50,11 @@ def setup():
         return True
     run(["git", "fetch", "origin", BRANCH], cwd=REPO)
     run(["git", "worktree", "prune"], cwd=REPO)
-    rc, out = run(["git", "worktree", "add", "-b", LOCAL, CK, "origin/" + BRANCH], cwd=REPO)
+    base = "origin/" + BRANCH
+    if run(["git", "rev-parse", "--verify", "-q", base], cwd=REPO)[0] != 0:      # a new branch name: start from the latest main
+        run(["git", "fetch", "origin", "main"], cwd=REPO)
+        base = "origin/main"
+    rc, out = run(["git", "worktree", "add", "-b", LOCAL, CK, base], cwd=REPO)
     if rc != 0:
         rc, out = run(["git", "worktree", "add", CK, LOCAL], cwd=REPO)
     log("worktree setup rc %d %s" % (rc, out[:200]))
@@ -152,6 +158,15 @@ def _checkpoint(with_register=False, dry=False, note=""):
     changed += sync_tree(S + "/collect", tgt + "/collect", only=lambda r: "/" not in r and r.endswith(".jsonl"))
     # tooling and specs (the workbench); the plugin-skill copies in refs/ are not pushed
     changed += sync_tree(S + "/work", tgt + "/workbench", skipfile=lambda r: r.startswith("refs/SKILL_") or r.startswith("pkg_root/") or r == "virtual.tar.zst")
+    # REPORT.md is regenerated from the files of the run before the root documents are copied; a failure only logs
+    # and the previous REPORT.md stays (so the pushed package is always a coherent snapshot)
+    try:
+        rc_i, out_i = run([sys.executable, "-I", S + "/work/index_tests.py"], cwd=S, timeout=300)   # tests/INDEX.md and INDEX.json first
+        log("test index rc %d: %s" % (rc_i, out_i.strip().splitlines()[-1][:200] if out_i.strip() else ""))
+        rc_r, out_r = run([sys.executable, "-I", S + "/work/make_report.py"], cwd=S, timeout=300)
+        log("report generator rc %d: %s" % (rc_r, out_r.strip().splitlines()[-1][:200] if out_r.strip() else ""))
+    except Exception as e:
+        log("report generator failed (%r); previous REPORT.md kept" % (e,))
     # root documents of the package (README, RESUME) and the one archive allowed through the binary filter
     changed += sync_tree(S + "/work/pkg_root", tgt, skipdirs=SKIPDIRS)
     vt = S + "/work/virtual.tar.zst"

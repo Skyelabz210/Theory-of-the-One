@@ -1,0 +1,59 @@
+{
+ "tid": "N6b",
+ "title": "Repair of the N6.2c truncated-signature mutant (successor of N6)",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "96920576f355e39a99980aee8a44275d8788c6a129d3155c99c02af6ff851925",
+ "criteria": [
+  {
+   "id": "N6b.1",
+   "claim": "Repair of the N6.2c mutant: a signature truncated to the first compatible pair merges classes (count above 1,002,001) while truncation to two or more consecutive pairs is an equivalent mutant (count 1,002,001).",
+   "rids": [
+    "docs-root-01:0345",
+    "docs-root-01:0343"
+   ],
+   "status": "PASS",
+   "window": "all 5,929 x 20,449 = 121,242,121 affine map pairs on Z/77 x Z/143 by exact class grouping; S_1, S_2, S_3, S_4, the 91 multiples of 11 below 1,001, and the full set",
+   "observed": "11,022,011 for S_1 and for the 91 multiples of 11 (11 signature vectors on each side; both mutants refused as exceeding 1,002,001); closed form 11 * 539 * 1,859 = 11,022,011; 1,002,001 for S_2, S_3, S_4 (121 signature vectors, equivalent mutants shown equal) and for the full set (121 vectors, the N6.2c value)",
+   "note": "f(0) = b and f(1) = a + b (mod 11) fix an affine map mod 11, so two consecutive compatible pairs already separate every induced-map class. The prereg window line writes 'S_11' for the set of multiples of 11, which the gates call M_11 (wording slip, no effect on the gates)."
+  },
+  {
+   "id": "N6b.2",
+   "claim": "The same sets by literal pair enumeration on the 5,929 x 285 slice agree with the grouping counts.",
+   "rids": [
+    "docs-root-01:0345"
+   ],
+   "status": "PASS",
+   "window": "f over all 5,929 affine maps of Z/77, g over 285 maps of Z/143 = 1,689,765 pairs; D2 restricted to S_1, S_2, S_3, literal with early exit",
+   "observed": "153,615 for S_1 (= 285 * 539); 13,965 for S_2 and for S_3 (= 285 * 49, the N6.2c value for the full set); literal and grouping counts equal in all three",
+   "note": null
+  }
+ ],
+ "connections": [
+  {
+   "rid": "docs-root-01:0345",
+   "edge": {
+    "lanes": [
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N6b.1",
+   "result": "holds: the count 1,002,001 of N6.2c is stable under truncation to two or more consecutive compatible pairs; truncation to one pair or to the pairs with x = 0 mod 11 sees only the intercept class and gives 11,022,011",
+   "window": "121,242,121 affine map pairs on Z/77 x Z/143, exact grouping"
+  }
+ ],
+ "dag": [
+  {
+   "id": "N6-D7",
+   "claim": "A truncated-signature mutant on N6.2c merges classes when it keeps 1 compatible pair and is equivalent when it keeps 2 or more.",
+   "test": "N6b.1, N6b.2",
+   "inputs": "signature data of N6.2c (all 121,242,121 affine pairs, exact grouping) and a 285-map slice",
+   "gate": "pass: 1 pair gives more than 1,002,001 (predicted 11,022,011) and 2, 3, 4 pairs give 1,002,001; fail: otherwise",
+   "status": "PASS",
+   "next": "none for this item; N6.2c itself stays FAIL as registered (its one failed gate was the equivalent mutant)"
+  }
+ ],
+ "frictions": [
+  "N6b replaces only the mutant that N6 mis-specified; it does not re-test or change the N6.2c claim. The registered N6 prereg (sha256 4f8b50ce...) and its FAIL on N6.2c are untouched."
+ ]
+}

@@ -14,7 +14,7 @@ root; `workbench/restore.py` rewrites it, so any directory works.
 | PACKETS | `register/records.jsonl` | `workbench/make_packets.py`, then `workbench/index_tests.py` | `work/t2/packets.json`, `tests/INDEX.md` | files exist |
 | CONNECT + TEST | packets | `workbench/wf_connect.js` (args.ids = packet ids from `work/t2/packets.json`) | `connections/<pid>.jsonl`, new `tests/<pid>/...` | `python3 -I work/check_connections.py <pid>` OK for all packets |
 | ADVERSARIAL | register, connections, tests | a workflow of independent re-implementations from the statements only, plus a completeness critic (random file recall, Lean declaration coverage by name) | `tests/ADV*/`, a critic report | every disagreement is listed per criterion |
-| ASSEMBLE | everything | `workbench/ckpt.py --with-register`, then write `REPORT.md` | this folder, a ready pull request | `REPORT.md` present |
+| ASSEMBLE | everything | `workbench/ckpt.py --with-register` (regenerates `REPORT.md` first) | this folder, a ready pull request | `REPORT.md` present and its section 7 says every stage is finished |
 
 ## 2. Restore into a fresh container
 
@@ -54,6 +54,7 @@ root; `workbench/restore.py` rewrites it, so any directory works.
 - The replay runner uses 2 worker processes by default (`tests/run_replay.py --workers N` to change it).
 - A usage limit stops every worker at once and loses only what was in flight. Relaunch with the scripts above; finished work is not repeated.
 - Checkpoint now: `python3 -I work/ckpt.py --once` (commits and pushes this folder to the branch); `--loop 900` repeats every 15 minutes.
+- `REPORT.md` is generated, not typed: `python3 -I work/make_report.py` reads the result files, connection files, collection ledgers and the DAG nodes and rewrites it (the checkpointer calls it before every push; a failure keeps the previous file). Only three files are written by hand, under `work/report_src/`: `findings.md` (verified findings, each citing its test), `frictions_carried.md` and `owner_decisions.md`. Its counts equal `tests/INDEX.md`.
 
 ## 4. Owner decisions that are open (nothing was changed without them)
 

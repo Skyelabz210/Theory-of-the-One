@@ -1,0 +1,16 @@
+input UniversalCascade.lean sha256 33fe2c9d093fa398; V1 minus queries equals the original: True; V1 vs V2 differing lines: 14 (tactic only: True); check_proofs.py changed lines: 2
+diff of check_proofs.py (V0 -> V1..V3):
+  --- 
+  +++ 
+  @@ -27 +27 @@
+  -           "UniversalKElimination"]
+  +           "UniversalKElimination", "UniversalCascade"]
+V0 rc=0 ms=69618 stderr_last=(empty)
+V1 rc=1 ms=85697 stderr_last=RuntimeError: Unexpected axioms in UC.prop1_N30: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']
+V2 rc=0 ms=145169 stderr_last=(empty)
+V3 rc=1 ms=140318 stderr_last=RuntimeError: Unexpected axioms in UC.cheat_native: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']
+OBSERVED L1c.1 PASS: V0 exit 0; declarations 581; files 42; rows equal to the L1 receipt: True; file sha256 and counts equal: True
+OBSERVED L1c.2 PASS: V1 exit 1; last stderr line: RuntimeError: Unexpected axioms in UC.prop1_N30: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']
+OBSERVED L1c.3 PASS: V2 exit 0; status PASS; declarations 595; new UC rows 14 with axiom list [propext] in 14; the 581 original rows equal the receipt: True
+OBSERVED L1c.4 PASS: V3 exit 1; last stderr line: RuntimeError: Unexpected axioms in UC.cheat_native: ['propext', 'Lean.ofReduceBool', 'Lean.trustCompiler']
+OBSERVED L1c.5 PASS: V1 minus its 14 query lines equals the original: True; V1 and V2 differ on 14 lines, each only by the tactic text: True; check_proofs.py differs by the one MODULES entry: True

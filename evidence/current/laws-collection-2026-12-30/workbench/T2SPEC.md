@@ -46,3 +46,11 @@ Rules for the fields.
 4. Write the prereg for your test BEFORE running anything. If you have no test, skip (b).
 5. Write the JSONL last; run the checkers; fix; repeat until both print OK.
 6. Final message = the SUMMARY object (counts by test.class and status, frictions, problems).
+
+## 4. Lean file edges (test L2 only)
+Lean declarations have no record ids in the register, so the Lean sweep (test L2) writes file-level edges to S/connections/L2.jsonl instead of a packet:
+{"rid": "lean:<repo path of the file>", "edge": {"lanes": [<lanes among "1","2","3","5","7","11","13">]}, "basis": "MENTIONED|COMPUTED", "test": "<criterion id>",
+ "result": "untested|holds|not_observed|blocked", "window": "<what was covered>", "note": "<anything the reader needs>"}.
+A MENTIONED edge (a numeral or modulus in a signature) is always "untested": its role as a lane is not computed. A COMPUTED edge cites the criterion that computed
+it (here the compile result, L2.2) and is never "untested". `python3 -I work/check_connections.py L2` validates this shape (the file exists in the checkout,
+lanes within S6 plus lane 1, a known criterion id, a window); it was tested with seven mutants that must be rejected.

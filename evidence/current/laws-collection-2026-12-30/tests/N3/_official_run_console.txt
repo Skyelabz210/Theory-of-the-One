@@ -1,0 +1,39 @@
+ran N3 rc 1 ms 250399
+30: 171941, 3640: 157613, 4004: 105078, 4015: 178882, 4380: 179494, 4719: 171941, 4745: 178882, 5082: 171941, 5110: 178882, 5460: 105078, 5720: 157613, 7665: 178882, 8030: 178882, 8470: 171941, 8580: 105078, 8760: 179800, 9438: 171941, 9490: 178882, 10220: 179494, 12045: 178882, 14235: 178882}); invisible on the 20 with h = 1
+  design-time values reproduced (83 readable pairs, 76 products): True
+NODE N3.19 PASS | F1 readable pairs 83 (76 products) on a shard of 210,154 states: mismatches 0; EXHAUSTIVE products 36, shard-only 40; omit-winding fails on 56 of 56 h>1 products
+--- N3.20 (node_20) at 250278 ms
+  probe counters over every sweep, before the control: boundary_X 0, K_signed 0; lazy-K reads (residues only): K_overlap 22,208,828, K_star 260,034
+  PROBE-CONTROL on CFG-A: one deliberate boundary_X() moved the counters to boundary_X 1, K_signed 1 (it calls K_signed); it returned 123456 (equals the written 123456: True)
+  static scan of run.py: attribute calls to boundary_X or K_signed on lines [1241]; labelled PROBE-CONTROL: [1241]
+NODE N3.20 PASS | boundary_X 0 and K_signed 0 across every sweep, positive control moved boundary_X from 0 to 1, K_overlap reads 22,208,828, K_star reads 260,034, static scan 1 line(s) all labelled
+--- N3.21 (node_21) at 250279 ms
+  stated counts: {'shared-factor cases (Winding Engine)': '26,064', 'shared-factor triples (T31)': '695,364', 'exhaustive checks (FPD, T31)': '1,789,314', 'pairs (d,b) (FPD)': '111', 'exact-division triples with d | X': '24,342', 'refusals (rns_fhe.rs)': '105,760', 'cases (rns_fhe.rs)': '190,368'}
+  own windows (d,b in [1,40]): shared-factor ordered pairs 621; shared-factor triples over X in [-3db,3db) 1,665,258 of which d | X: 78,804; over X in [0,db) 277,543 of which d | X: 13,134; F2 pairs 39 (shared-factor 11); F1 pairs 240 (shared-factor 92)
+  equal to any of my own counts: {'shared-factor cases (Winding Engine)': False, 'shared-factor triples (T31)': False, 'exhaustive checks (FPD, T31)': False, 'pairs (d,b) (FPD)': False, 'exact-division triples with d | X': False, 'refusals (rns_fhe.rs)': False, 'cases (rns_fhe.rs)': False}
+  the windows of the source counts (range of d, b, X; which cases) are not stated, the ledger entry T31 and the Rust sources are not in the repository: not reproducible here
+NODE N3.21 BLOCKED(T31 ledger and Rust source absent, windows of the source counts not stated) | stated 26,064 / 695,364 / 1,789,314 / 111 pairs / 24,342 / 105,760 of 190,368 against own windows: 621 shared-factor pairs, 1,665,258 shared triples, 78,804 with d|X; none equal: True
+SUMMARY nodes run 21: PASS 19, FAIL 1, BLOCKED 1, crashed 0; total 250280 ms
+  N3.1 PASS
+  N3.2 PASS
+  N3.3 PASS
+  N3.4 FAIL
+  N3.5 PASS
+  N3.6 PASS
+  N3.7 PASS
+  N3.8 PASS
+  N3.9 PASS
+  N3.10 PASS
+  N3.11 PASS
+  N3.12 PASS
+  N3.13 PASS
+  N3.14 PASS
+  N3.15 PASS
+  N3.16 PASS
+  N3.17 PASS
+  N3.18 PASS
+  N3.19 PASS
+  N3.20 PASS
+  N3.21 BLOCKED(T31 ledger and Rust source absent, windows of the source counts not stated)
+
+runner exit: 1
