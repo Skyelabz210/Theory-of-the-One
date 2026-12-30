@@ -678,3 +678,296 @@ def node_2():
     for p in FOUR:
         cc = cand_counts(U[p])
         P("   %-45s %s" % (p, row(cc)))
+
+
+# ------------------------------------------------------------------------------------------------ N9a.3  snippet tables (data; parsed, never executed)
+# (id, source, expected). Keys of CLAIM are compared exactly (absent = 0); other keys are compared when named.
+MUTANT_BAD = [
+    ("B1", "x = 0.5", {"R1": 1}),
+    ("B2", "z = 1 + 2j", {"R2": 1}),
+    ("B3", "from fractions import Fraction\ndef f(a):\n    return Fraction(a) / 3", {"R3": 1}),
+    ("B4", "from fractions import Fraction\ndef g(a):\n    return Fraction(a) // 3", {"R4": 1}),
+    ("B5", "def garner(a, b):\n    return a", {"R5c": 1}),
+    ("B6", "epoch = 0\nepoch += 1", {"R5c": 2}),
+    ("B7", "def rollover(x):\n    return x", {"R5c": 1}),
+    ("B8", "def inv(a, m):\n    return pow(a, m - 2, m)", {"R6": 1}),
+]
+NEGATIVE_CLEAN = [
+    ("G1", "x = 5\ny = 0x1e5\nz = 1_000", {}),
+    ("G2", "z = (1, 2)\nj = 3\nk = 2 * j", {}),
+    ("G3", "from fractions import Fraction\ndef f(a):\n    return Fraction(a, 3)", {}),
+    ("G4", "def g(a):\n    return a // 3\ndef h(a):\n    return a / 3", {"R3x": 1, "R4x": 1}),
+    ("G5", "def gather(a, b):\n    return a\ngarnet = 1", {}),
+    ("G6", "epic = 0\nepic += 1", {}),
+    ("G7", "def roll(x):\n    return x\nrolled_over = 1", {}),
+    ("G8", "def inv(a, m):\n    return pow(a, -1, m)", {}),
+]
+MUTANT_EXT_BAD = [
+    ("X1", "x = -1.5", {"R1": 1}), ("X2", "x = .5", {"R1": 1}), ("X3", "x = 5.", {"R1": 1}), ("X4", "x = 1e3", {"R1": 1}),
+    ("X5", "x = 1E-3", {"R1": 1}), ("X6", "s = f\"{y * 3.5}\"", {"R1": 1}), ("X7", "def f(a=0.5):\n    return a", {"R1": 1}),
+    ("X8", "x = 1e3j", {"R2": 1}), ("X9", "x = 2.5J", {"R2": 1}),
+    ("X10", "from fractions import Fraction\ndef f(a):\n    a = Fraction(a)\n    a /= 3\n    return a", {"R3": 1}),
+    ("X11", "from fractions import Fraction\nf = lambda a: Fraction(a) / 3", {"R3": 1}),
+    ("X12", "from fractions import Fraction\ndef outer(a):\n    x = Fraction(a)\n    def inner(b):\n        return b / 3\n    return inner(x)", {"R3": 1, "R3_narrow": 0}),
+    ("X13", "from fractions import Fraction\nclass C:\n    def m(self, a):\n        return Fraction(a) / 3", {"R3": 1}),
+    ("X14", "import fractions\ndef f(a):\n    return fractions.Fraction(a) / 3", {"R3": 1}),
+    ("X15", "from fractions import Fraction as Q\ndef f(a):\n    return Q(a) / 3", {"R3": 1}),
+    ("X16", "from fractions import Fraction\nF = Fraction\ndef f(a):\n    return F(a) / 3", {"R3": 1}),
+    ("X17", "from fractions import Fraction\ndef f(a):\n    a = Fraction(a)\n    a //= 3\n    return a", {"R4": 1}),
+    ("X18", "from fractions import Fraction\nf = lambda a: Fraction(a) // 3", {"R4": 1}),
+    ("X19", "def f(r):\n    return r.numerator // 2", {"R4": 0, "R4_S4": 1}),
+    ("X20", "def f(epoch):\n    return epoch", {"R5c": 2}), ("X21", "y = obj.rollover", {"R5c": 1}), ("X22", "f(epoch=1)", {"R5c": 1}),
+    ("X23", "class MRC:\n    pass", {"R5c": 1}), ("X24", "mrc_table = {}", {"R5c": 1}), ("X25", "mixed_radix_digits = []", {"R5c": 1}),
+    ("X26", "class MixedRadix:\n    pass", {"R5c": 1}), ("X27", "dyncrt = 1", {"R5c": 1}),
+    ("X28", "y = pow(x, p - 2, p)", {"R6": 1}), ("X29", "y = (lambda x, m: pow(x, m - 2, m))(3, 7)", {"R6": 1}),
+    ("X30", "y = x ** (p - 2) % p", {"R6": 1}), ("X31", "y = pow(3, 11, 13)", {"R6": 1}),
+    ("X32", "y = pow(x, p - 2, mod=p)", {"R6": 1}), ("X33", "y = pow(x, (p - 2), p)", {"R6": 1}),
+]
+NEGATIVE_EXT_CLEAN = [
+    ("Y1", "s = \"0.5\"\n# 0.5", {}), ("Y2", "x = obj.attr5\ny = a1 + b2", {}), ("Y3", "s = \"2j\"\nj = 1", {}),
+    ("Y4", "from fractions import Fraction\nHALF = Fraction(1, 2)\ndef f(a):\n    return a / 3", {"R3": 0, "R3_S3p": 1, "R3_S5": 1}),
+    ("Y5", "from fractions import Fraction\nx = Fraction(1) / 3", {"R3": 0, "R3_S5": 1}),
+    ("Y6", "x = \"garner\"", {"R5t_string": 1}), ("Y7", "# Garner mixed radix", {"R5t_comment": 2}),
+    ("Y8", "def f():\n    \"\"\"no Garner here\"\"\"\n    return 1", {"R5t_docstring": 1}),
+    ("Y9", "a = pow(x, 2, m)\nb = pow(x, p - 1, m)\nc = pow(x, e, p)", {"R6l": 0}),
+    ("Y10", "a = pow(x, k - 2, m)", {"R6": 0, "R6l": 1}),
+    ("Y11", "x = 1 / 3  # a / b", {"R3": 0, "R3x": 1}), ("Y12", "def f(a, /, b):\n    return a + b", {"R3x": 0}),
+    ("Y13", "s = f\"{x:.2f}\"", {}), ("Y14", "d = {\"epoch\": 1}", {"R5t_string": 1}),
+]
+MUTANT_SCANNERS = [("SM1", {"no_R1"}, ["B1"]), ("SM2", {"no_R2"}, ["B2"]), ("SM3", {"no_frac_R3"}, ["B3"]), ("SM4", {"no_frac_R4"}, ["B4"]),
+                   ("SM5", {"no_R5c"}, ["B5", "B6", "B7"]), ("SM6", {"no_R6"}, ["B8"]), ("SM7", {"comment_as_code"}, ["Y7"]), ("SM8", {"R3_anywhere"}, ["G4"])]
+
+
+def claim_counts(res):
+    return {k: res["counts"].get(k, 0) for k in CLAIM}
+
+
+def meets(res, exp):
+    """exact claim counts (absent = 0) plus the named extra keys"""
+    for k in CLAIM:
+        if res["counts"].get(k, 0) != exp.get(k, 0):
+            return False
+    for k, v in exp.items():
+        if k not in CLAIM and res["counts"].get(k, 0) != v:
+            return False
+    return True
+
+
+def oracle_agree(res):
+    o, a = res["oracle"], res["ast_side"]
+    return (sorted(o["R1_lines"]) == a["R1_lines"] and sorted(o["R2_lines"]) == a["R2_lines"] and o["div"] == a["div"]
+            and o["floor"] == a["floor"] and sorted(o["R5c_lines"]) == a["R5c_lines"])
+
+
+def node_3():
+    banner("N9a.3  Mutation test of the scanner (8 bad + 8 clean required; extended variants; scanner-mutants; planted in the real AGENTS.md)")
+    table = {}
+    fails = []
+    ora_ok = ora_n = 0
+    for grp, items in (("B", MUTANT_BAD), ("G", NEGATIVE_CLEAN), ("X", MUTANT_EXT_BAD), ("Y", NEGATIVE_EXT_CLEAN)):
+        okc = 0
+        for sid, src, exp in items:
+            res = scan_source("<%s>" % sid, src)
+            table[sid] = (src, exp)
+            ok = meets(res, exp)
+            ora_n += 1
+            ora_ok += 1 if oracle_agree(res) else 0
+            okc += 1 if ok else 0
+            if not ok:
+                fails.append(sid)
+            c = res["counts"]
+            extra = {k: c.get(k, 0) for k in exp if k not in CLAIM}
+            P("  %-4s %-4s observed %s extras %s | expected %s extras %s | oracle %s | %s" % (
+                grp, sid, row(claim_counts(res)), extra, row({k: exp.get(k, 0) for k in CLAIM}), {k: v for k, v in exp.items() if k not in CLAIM},
+                "agree" if oracle_agree(res) else "DISAGREE", "OK" if ok else "FAIL"))
+        P("  group %s: %d / %d as expected" % (grp, okc, len(items)))
+        S["n3_" + grp] = (okc, len(items))
+    # B flagged by intended rule and G flagged by none of the claim rules
+    bflag = sum(1 for sid, src, exp in MUTANT_BAD if all(scan_source("<b>", src)["counts"].get(k, 0) >= 1 for k in exp))
+    gflag = sum(1 for sid, src, exp in NEGATIVE_CLEAN if any(scan_source("<g>", src)["counts"].get(k, 0) for k in CLAIM))
+    P("  required bad flagged by the intended rule: %d / 8 | required clean flagged by any claim rule: %d / 8" % (bflag, gflag))
+    S["n3_bflag"], S["n3_gflag"] = bflag, gflag
+    # scanner-mutants: the harness must detect each
+    P()
+    P("  scanner-mutants (a rule or layer broken in a private copy of the scanner): the expectation of the named snippet must fail")
+    det = 0
+    for mid, mut, sids in MUTANT_SCANNERS:
+        d_all = True
+        parts = []
+        for sid in sids:
+            src, exp = table[sid]
+            res = scan_source("<%s-%s>" % (mid, sid), src, frozenset(mut), want_oracle=False)
+            broken = not meets(res, exp)
+            parts.append("%s: observed %s expected %s -> %s" % (sid, row(claim_counts(res)), row({k: exp.get(k, 0) for k in CLAIM}), "DETECTED" if broken else "NOT DETECTED"))
+            d_all = d_all and broken
+        det += 1 if d_all else 0
+        P("  %s %s | %s" % (mid, sorted(mut), " ; ".join(parts)))
+    P("  scanner-mutants detected: %d / %d" % (det, len(MUTANT_SCANNERS)))
+    S["n3_sm"] = (det, len(MUTANT_SCANNERS))
+    # planted in the real AGENTS.md text
+    P()
+    base_src = S["blobs"]["AGENTS.md"].decode("utf-8").rstrip("\n")
+    base = scan_source("AGENTS.md", base_src + "\n", want_oracle=False)
+    P("  planted P1-P8: AGENTS.md alone: %s" % row(claim_counts(base)))
+    pok = 0
+    for sid, src, exp in MUTANT_BAD:
+        res = scan_source("AGENTS.md+" + sid, base_src + "\n" + src + "\n", want_oracle=False)
+        delta = {k: res["counts"].get(k, 0) - base["counts"].get(k, 0) for k in CLAIM}
+        good = all(delta[k] == exp.get(k, 0) for k in CLAIM)
+        pok += 1 if good else 0
+        P("  P%s planted %s: delta %s expected %s -> %s" % (sid[1:], sid, row(delta), row({k: exp.get(k, 0) for k in CLAIM}), "OK" if good else "FAIL"))
+    P("  planted as expected: %d / 8" % pok)
+    S["n3_p"] = pok
+    S["n3_fails"] = fails
+    S["snip_oracle"] = (ora_ok, ora_n)
+    S["snip_table"] = table
+    ok = (S["n3_B"] == (8, 8) and S["n3_G"] == (8, 8) and bflag == 8 and gflag == 0 and S["n3_X"][0] == S["n3_X"][1]
+          and S["n3_Y"][0] == S["n3_Y"][1] and det == 8 and pok == 8)
+    S["n3"] = ok
+    P()
+    P("N9a.3 gate: B %d/8 | G flagged %d/8 | X %d/%d | Y %d/%d | scanner-mutants detected %d/8 | planted %d/8 -> %s" % (
+        S["n3_B"][0], gflag, S["n3_X"][0], S["n3_X"][1], S["n3_Y"][0], S["n3_Y"][1], det, pok, "PASS" if ok else "FAIL"))
+
+
+# ------------------------------------------------------------------------------------------------ N9a.5, N9a.6, N9a.8
+def gate_candidates(units):
+    n = 0
+    for role, src in units:
+        r = scan_source("<gl>", src, want_oracle=False)
+        lines = src.split("\n")
+        for d in r["hits"]:
+            if d["rule"] in CLAIM and classify(role, d["scope"], d["line"], lines)[0] == "CANDIDATE":
+                n += 1
+    return n
+
+
+def node_5():
+    banner("N9a.5  The claim on CRAM-path files (scope A = KERNEL + CRAM_PATH), class CANDIDATE")
+    U = S["U"]
+    tot = S["candA"]
+    P("per rule: claimed 0 | observed %s | total %d | units with a candidate %d" % (row(tot), sum(tot.values()), S["candA_files"]))
+    P("(R3 and R4 under F1; operand types not read: every R3/R4 candidate is a syntactic candidate)")
+    P()
+    P("-- short list of files that need attention and why (scope A, most candidates first)")
+    rows = []
+    for p in S["units"]:
+        u = U.get(p)
+        if u and u["role"] in ("KERNEL", "CRAM_PATH"):
+            c = cand_counts(u)
+            if sum(c.values()):
+                rows.append((-sum(c.values()), p, u, c))
+    rows.sort()
+    for neg, p, u, c in rows:
+        P("%s | role %s (%s) | candidates %d: %s" % (p, u["role"], u["ev"], -neg, row(c)))
+        shown = 0
+        for d in sorted(claim_hits(u), key=lambda d: (d["line"], d["rule"])):
+            if d["cls"] == "CANDIDATE" and shown < 3:
+                P("      " + hit_line(p, d))
+                shown += 1
+        P("      reading: syntactic candidate (operand types not read); needs a human read before it is called a violation")
+    P()
+    P("-- scope B (STATED_EXACT, class ATTENTION: the file states an exact discipline and still has a code hit)")
+    nb = 0
+    for p in S["units"]:
+        u = U.get(p)
+        if u and u["role"] == "STATED_EXACT":
+            c = collections.Counter(d["rule"] for d in claim_hits(u) if d["cls"] == "ATTENTION")
+            if sum(c.values()):
+                nb += 1
+                P("   %-100s %s" % (p, row(c)))
+    P("   units: %d" % nb)
+    P("-- scope C (UNSTATED, class OWNER: no stated role; the owner decides)")
+    nc, tc = 0, collections.Counter()
+    for p in S["units"]:
+        u = U.get(p)
+        if u and u["role"] == "UNSTATED":
+            c = collections.Counter(d["rule"] for d in claim_hits(u) if d["cls"] == "OWNER")
+            if sum(c.values()):
+                nc += 1
+                tc.update(c)
+    P("   units with an OWNER hit: %d | totals %s (per-hit rows are in the annex and in hits_all.tsv)" % (nc, row(tc)))
+    P()
+    P("-- gate-logic controls (the gate must be able to fail, and must not fail on allowed or text-only cases)")
+    gl = [("GL1 planted R1 in a CRAM_PATH unit", [("CRAM_PATH", "x = 0.5\n")], "FAIL"),
+          ("GL2 the same in a BASELINE unit", [("BASELINE", "x = 0.5\n")], "PASS"),
+          ("GL3 inside def baseline_ieee754_x in a CRAM_PATH unit", [("CRAM_PATH", "def baseline_ieee754_x():\n    return 0.5\n")], "PASS"),
+          ("GL4 inside def negative_control in a CRAM_PATH unit", [("CRAM_PATH", "def negative_control():\n    return 0.5\n")], "PASS"),
+          ("GL5 only in a comment in a CRAM_PATH unit", [("CRAM_PATH", "# 0.5\nx = 5\n")], "PASS")]
+    glok = 0
+    for name, units, want in gl:
+        n = gate_candidates(units)
+        got = "PASS" if n == 0 else "FAIL"
+        glok += 1 if got == want else 0
+        P("   %-58s candidates %d -> gate %s (expected %s) %s" % (name, n, got, want, "OK" if got == want else "WRONG"))
+    S["n5_gl"] = glok
+    ok = sum(tot.values()) == 0
+    S["n5"] = (ok, sum(tot.values()))
+    P()
+    P("N9a.5 gate: CANDIDATE hits of R1+R2+R3+R4+R5c+R6 in scope A = %d (%s) | gate-logic controls as expected %d / 5 -> %s" % (
+        sum(tot.values()), row(tot), glok, "PASS" if ok and glok == 5 else ("FAIL" if glok == 5 else "FAIL (controls)")))
+    S["n5_status"] = "PASS" if ok and glok == 5 else "FAIL"
+
+
+def node_6():
+    banner("N9a.6  The claim read literally: all units, no role excusal (all classes except TEXT)")
+    U = S["U"]
+    c = collections.Counter()
+    byrole = collections.defaultdict(collections.Counter)
+    for u in U.values():
+        for d in claim_hits(u):
+            c[d["rule"]] += 1
+            byrole[u["role"]][d["rule"]] += 1
+    P("claimed 0 each | observed %s | total %d" % (row(c), sum(c.values())))
+    for r in ROLES:
+        P("   role %-13s units %-4d %s total %d" % (r, sum(1 for u in U.values() if u["role"] == r), row(byrole[r]), sum(byrole[r].values())))
+    units_with = sum(1 for u in U.values() if claim_hits(u))
+    P("units with at least one code hit: %d of %d" % (units_with, len(U)))
+    S["n6"] = (sum(c.values()) == 0, sum(c.values()), c, units_with)
+    P("N9a.6 gate: total code hits (R1+R2+R3+R4+R5c+R6) over all %d units = %d -> %s" % (len(U), sum(c.values()), "PASS" if sum(c.values()) == 0 else "FAIL"))
+
+
+VARIANTS = (("F1", "F1 (primary)"), ("narrow", "narrow"), ("S3p", "S3'"), ("S4", "S4"), ("S5", "S5"))
+
+
+def node_8():
+    banner("N9a.8  Sensitivity to the definition of 'Fraction function'")
+    U = S["U"]
+    incl_bad = 0
+    nhits = 0
+    for u in U.values():
+        for d in u["res"]["ctx"]:
+            if d["rule"] in ("R3x", "R4x"):
+                nhits += 1
+                if not ((not d["narrow"] or d["F1"]) and (not d["F1"] or d["S3p"]) and (not d["S3p"] or d["S5"]) and (not d["F1"] or d["S4"])):
+                    incl_bad += 1
+    P("inclusion sanity over %d division hits (narrow <= F1 <= S3' <= S5 and F1 <= S4): violations %d" % (nhits, incl_bad))
+    base_cand = collections.Counter()
+    for u in U.values():
+        if u["role"] in ("KERNEL", "CRAM_PATH"):
+            for d in claim_hits(u):
+                if d["cls"] == "CANDIDATE" and d["rule"] in ("R1", "R2", "R5c", "R6"):
+                    base_cand[d["rule"]] += 1
+    P("variant-independent candidates in scope A (R1,R2,R5c,R6): %s total %d" % (row(base_cand), sum(base_cand.values())))
+    outs = {}
+    P("%-14s | scope A candidates R3 | R4 | gate outcome | scope C (all classes) R3 | R4" % "variant")
+    for key, label in VARIANTS:
+        c3 = c4 = a3 = a4 = 0
+        for u in U.values():
+            for d in u["res"]["ctx"]:
+                if d["rule"] in ("R3x", "R4x") and d[key]:
+                    if d["rule"] == "R3x":
+                        a3 += 1
+                    else:
+                        a4 += 1
+                    if u["role"] in ("KERNEL", "CRAM_PATH") and d["cls"] == "CANDIDATE":
+                        if d["rule"] == "R3x":
+                            c3 += 1
+                        else:
+                            c4 += 1
+        tot = sum(base_cand.values()) + c3 + c4
+        outs[key] = tot == 0
+        P("%-14s | %6d | %6d | %s (total %d) | %6d | %6d" % (label, c3, c4, "PASS" if tot == 0 else "FAIL", tot, a3, a4))
+    same = len(set(outs.values())) == 1
+    P("N9a.5 outcome identical under all five definitions: %s (%s)" % (same, ", ".join("%s=%s" % (k, "PASS" if v else "FAIL") for k, v in outs.items())))
+    S["n8"] = (incl_bad == 0 and same, incl_bad, same, outs)
+    P("N9a.8 gate: inclusion violations %d, outcome identical %s -> %s" % (incl_bad, same, "PASS" if incl_bad == 0 and same else "FAIL"))

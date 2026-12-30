@@ -169,11 +169,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**31 of 64 shards started, 20 ledger-complete; 10608 records; 674 ledger lines of 2543 assigned files.**
+**31 of 64 shards started, 20 ledger-complete; 10652 records; 677 ledger lines of 2543 assigned files.**
 
-Records by kind: result 2773, observation 1264, test_node 1111, definition 1028, rule 1003, theorem 821, law 387, identity 387, control 324, correction 259, decision 252, gate 235, open_question 225, lemma 214, ...
+Records by kind: result 2789, observation 1268, test_node 1121, definition 1029, rule 1005, theorem 821, law 389, identity 388, control 324, correction 259, decision 252, gate 242, open_question 225, lemma 214, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10608 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10652 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -205,7 +205,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | docs-reviews-01 | 31 | 19 | 939 | in progress |
 | docs-root-01 | 26 | 26 | 773 | complete |
 | engines-01 | 37 | 37 | 409 | complete |
-| evmisc-01 | 61 | 8 | 153 | in progress |
+| evmisc-01 | 61 | 10 | 184 | in progress |
 | evmisc-02 | 25 | 0 | 0 | not started |
 | foundations-01 | 46 | 46 | 702 | complete |
 | foundations-02 | 3 | 3 | 42 | complete |
@@ -239,7 +239,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | remainder-02 | 24 | 0 | 0 | not started |
 | rmt-01 | 156 | 85 | 606 | in progress |
 | rmt-02 | 16 | 16 | 144 | complete |
-| rsc-01 | 34 | 27 | 407 | in progress |
+| rsc-01 | 34 | 28 | 420 | in progress |
 | rsc-02 | 11 | 7 | 63 | in progress |
 | skills-01 | 43 | 43 | 587 | complete |
 | tools-01 | 34 | 23 | 662 | in progress |
@@ -649,7 +649,7 @@ Points of tension and friction found while collecting and testing. Each is state
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 20 of 64 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10608 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10652 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 6 of 19 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
