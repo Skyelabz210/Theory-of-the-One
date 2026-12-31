@@ -17,7 +17,8 @@ S2 the edge step: on 30030 phases, c = 1, 2, 8, 27, the winding read gains c awa
 S0 the instance contract (AGENTS.md), before any data: on every shell multiple the beams use and the reader shell 64, the standard sisters 260,
    365, 584, 819, 242 beside the two seated flanks pass the coverage gate, and T05, T08b, O8 and T03f pass.
 S3 mutant: the read with multiplier c + 1 in place of c is refused. A winding read that names no time in the history moves nothing and is counted;
-   with the true multiplier there are none.
+   with the true multiplier there are none. Mutant 2: both flanks spliced in from the same site one event later (equal residue agreement) are
+   refused at the binding gate: every reading carries its source and event, and the read checks them before the numbers.
 KILL: any of them fails."""
 print(PRE); print("sha256 of preregistration:", hashlib.sha256(PRE.encode()).hexdigest(), "\n"); t0 = time.time(); kill = []
 M = 30030; here = os.path.dirname(os.path.abspath(__file__)); real = subprocess.run
@@ -37,7 +38,7 @@ J = [(1, 2, 9), (2, 3, 9), (8, 9, 9), (27, 28, 9), (27, 26, 9), (27, 28, -9)]
 from contract_preflight import Contract
 shells = sorted({disc(*j)(x, y - NY // 2) for j in J for x in range(NX) for y in range(NY)} | {64})
 CT = Contract("the seated beams, every shell multiple they use", shells)
-def job(j): cm = disc(*j); a = run(cm, j[0]); o, (n, bad, _, _, skip), _ = seated(cm, j[0]); return a == parse(o), a, n, bad + skip
+def job(j): cm = disc(*j); a = run(cm, j[0]); o, (n, bad, _, _, skip, nb), _ = seated(cm, j[0]); return a == parse(o), a, n, bad + skip + nb
 with ThreadPoolExecutor(4) as ex: R = list(ex.map(job, J))
 print("outside -> inside, offset | displacement at x = 70, 85, 100 | same exact fractions as the control | winding reads | refused"); tot = 0
 for j, (eq, a, n, bad) in zip(J, R):
@@ -52,7 +53,9 @@ for c in (1, 2, 8, 27):
         rd = lambda v: (64 * (v[1] - v[0]) % lo, 64 * (v[0] - v[2]) % up); a, b = rd(t), rd(u); ok += a[0] == a[1] and b[0] == b[1] and b[0] - a[0] == c + (g == M - 1)
 print("S2 edge step gains c, and c + 1 at the wrap:", ok, "of", 4 * M); kill += [] if ok == 4 * M else ["S2"]
 for j in ((1, 2, 9), (27, 28, 9)):
-    _, _, inp = seated(disc(*j), j[0]); r = real([os.path.join(here, "lens_seat"), "1"], input=inp, capture_output=True, text=True); n, bad, cur, wrong, skip = map(int, r.stderr.split())
+    _, _, inp = seated(disc(*j), j[0]); r = real([os.path.join(here, "lens_seat"), "1"], input=inp, capture_output=True, text=True); n, bad, cur, wrong, skip, nb = map(int, r.stderr.split())
     print(f"S3 mutant multiplier c + 1 on {j[0]} -> {j[1]}: the site's own winding misread or refused at {wrong:,} of {cur:,}; delayed reads naming no time in the history, moved nothing: {skip:,}"); kill += [] if wrong == cur else ["S3"]
+    r = real([os.path.join(here, "lens_seat"), "2"], input=inp, capture_output=True, text=True); n, bad, cur, wrong, skip, nb = map(int, r.stderr.split())
+    print(f"S3 mutant 2 on {j[0]} -> {j[1]}: flanks from one event later refused at the binding gate {nb:,} times; the site's own winding refused at {wrong:,} of {cur:,}"); kill += [] if wrong == cur == nb else ["S3 binding"]
 print(f"\nKILL conditions hit: {len(kill)} {kill}   ({int(time.time()-t0)} s)")
 raise SystemExit(1 if kill else 0)
