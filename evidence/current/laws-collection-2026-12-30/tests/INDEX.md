@@ -59,6 +59,13 @@
 | CY6.5 | PASS | The same rule beyond the paper's window, to 10^8: pi(10^8) = 5,761,455 (oracle); the pairs (6k-1, 6k+1) with 6k + 1 <= 10^8 number 440,311 (the published count  | 6k + 1 <= 10^8 (k <= 16,666,666) |
 | CY6.6 | PASS | The same mechanism on the shells H dividing 36 (H = 6, 12, 18, 36, with anchors A = H + 1 = 7, 13, 19, 37, all prime): a twin product has r = X mod H = H - 1 an | H = 6, 12, 18, 36; twin pairs with 6k + 1 <= 10^7 |
 | CY6.7 | PASS | Admissible is not certified: of the k = 1 .. 1,666,666 with 6k + 1 <= 10^7, exactly 1,576,576 lie in the 35 admissible classes modulo 37 (15,765,765 of the 16,6 | k <= 1,666,666 and k <= 16,666,666 |
+| CY7.1 | PASS | The paper's ordinary-prime control, recomputed over the primes 37 < p <= 10^7, which number 664,567 (pi(10^7) = 664,579 less the 12 primes up to 37): every one  | primes 37 < p <= 10^7 |
+| CY7.2 | PASS | The image rule at 10^7 for four families of pairs (p, q(p)) with 5 <= p and q(p) <= 10^7: twin q = p + 2, cousin q = p + 4, sexy q = p + 6 and Sophie Germain q  | pairs with 5 <= p, q(p) <= 10^7 |
+| CY7.3 | PASS | The closed form for the three gap families: for a pair (p, p + 2g) with g = 1, 2, 3 and m = p + g, the product is X = m^2 - g^2, so 36K + r = m^2 - g^2 and, bec | all pairs at 10^7; k modulo 3 |
+| CY7.4 | PASS | The same four statements at 10^8 (new window): pi(10^8) = 5,761,455 (oracle); pairs 440,311, 440,257, 879,908 and 229,566 for twin, cousin, sexy and Sophie Germ | pairs with 5 <= p, q(p) <= 10^8 |
+| CY7.5 | PASS | The 18 is a count of the anchor field, not a property of twin pairs: the image of b -> b(b + c) over all b modulo 37 has (37 + 1)/2 = 19 values for each c = 2,  | A = 7, 13, 19, 37 and c = 2, 4, 6; the map b -> b(2b + 1) |
+| CY7.6 | PASS | Prospective (the pair range was not sieved for these gaps before this text was registered): for each even gap c in {8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 3 | pairs with 5 <= p, p + c <= 10^7, 19 gaps |
+| CY7.7 | PASS | The gap structure is indexed by the gap modulo the joint period 1,332 = 36 * 37: (R_c, S_c) depends on c modulo 36 and modulo 37 alone. Exhaustively over the 1, | all even c in 2 .. 2,664; pairs with 5 <= p, p + c <= 10^7 at five gaps |
 | L1.1 | PASS | check_proofs.py exits with status 0 | formal/universal, fresh temporary build, bundled Std (no Mathlib), Lean 4.27.0-r |
 | L1.2 | PASS | No printed line contains sorry, error or an axiom outside {propext, Classical.choice, Quot.sound} | all printed lines of the checker |
 | L1.3 | PASS | The number of modules reported equals the number of modules in the script's MODULES list (42) | module_theorem_counts of the receipt |

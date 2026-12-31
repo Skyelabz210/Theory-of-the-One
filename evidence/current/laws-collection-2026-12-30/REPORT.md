@@ -65,11 +65,12 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY4](tests/CY4/) | sign geometry of the cylinder: the four CRT sign maps, Proposition 3 at every shell, the 11-orbit, the double… | batch | 6 | 0 | 0 | 0 |
 | [CY5](tests/CY5/) | the Safe Basis in the 36 \| 37 spectrum: discrete logarithms, orders, characters and half-turns of the six la… | batch | 9 | 0 | 0 | 0 |
 | [CY6](tests/CY6/) | twin products on the 36 \| 37 cylinder: the exact identity, the 18-phase selection rule (Proposition 4) by al… | batch | 7 | 0 | 0 | 0 |
+| [CY7](tests/CY7/) | the ordinary-prime control and the product cells of prime pairs on the 36 \| 37 cylinder: twin, cousin, sexy… | batch | 7 | 0 | 0 | 0 |
 
-**Totals over 38 finished tests (excluding the replay table below):** PASS 384, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 39 finished tests (excluding the replay table below):** PASS 391, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 7 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6); not yet finished: CY7, CY8, CY9, CY10.
+Cylinder frame (36 | 37) tests finished: 8 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7); not yet finished: CY8, CY9, CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -502,9 +503,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**162 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 70 PENDING.**
+**166 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 74 PENDING.**
 
-<details open><summary>PENDING: 70 nodes</summary>
+<details open><summary>PENDING: 74 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -578,6 +579,10 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY5-D2 | CY5 | Hedge in the paper: 'specific to the 36-37 context, not universal prime labels'. Converted into the same replication: the table is recomputed at other anchors so that what is specific and w… | report per anchor which entries recur |
 | CY6-D1 | CY6 | Hedge in the paper: Proposition 4 is stated as a rule for twin primes on the 36-37 cylinder only. Converted into CY6.6, which measures what carries over to the shells H dividing 36 and find… | extend to the shells H dividing 36 for cousin and sexy products in CY7, where the anchor-containing pairs are (37,41), (31,37) and (37,43) |
 | CY6-D2 | CY6 | The uniformity statistic is below its expectation (19.7 and 18.1 against 34): a possible reading is that twin pairs are spread over the classes more evenly than chance. Hedge converted into… | state the two ratios side by side |
+| CY7-D1 | CY7 | Hedge from CY6-D2: 'twin pairs are spread more evenly than chance'. Converted into CY7.1, which recomputes both statistics and gates both dispersion ratios (chi-square over degrees of freed… | the under-dispersion is larger for the 432 cells than for the 35 twin classes; no claim is made about its cause (explicit-formula error terms of primes in progressions are the usual explana… |
+| CY7-D2 | CY7 | Scope of Proposition 4: the paper states the 18-phase rule for twin pairs. CY7.5 shows the 18 is the non-zero image of any quadratic modulo 37; CY6.6 shows the forbidden phase needs the anc… | state the rule in the report as the image rule R x S with exceptions, and Proposition 4 as its twin case |
+| CY7-D3 | CY7 | Hedge: 'some predicted cell of CY7.6 or CY7.7 might be empty at 10^7' (the twin count is 58,979 at 10^7 and, by the Hardy-Littlewood prediction, every other even gap has at least as many pa… | if a cell is empty: CY7b re-reads it at 10^8 and reports the least pair that fills it; if it stays empty, the node is a recorded FAIL with the window |
+| CY7-D4 | CY7 | Cross-frame instance: the image rule at the Safe Basis star (30,030, 30,031): X = p*q(p) read as (X mod 30,030, X mod 30,031) with R_M the image over units modulo 30,030 and S the image mod… | run after the collectors finish, with the four negative controls printed first because the Safe Basis tray is loaded there |
 
 </details>
 
@@ -1125,7 +1130,20 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(211 test-recorded frictions in total)
+<details><summary>CY7: 8</summary>
+
+- The 18-phase count of Proposition 4 is not specific to twin pairs: twin, cousin, sexy and Sophie Germain products all have 18 anchor values (CY7.5 gives the reason: the non-zero image of a quadratic modulo 37 has (37-1)/2 values). What is specific to twin pairs is the single spoke r = 35, and what makes the phase K = 35 forbidden is that 37 belongs to no twin pair (CY6.6). Proposition 4 stands as proved; this is a scope note on its reading.
+- The image rule R x S, the exception clause, the closed form K = (r + g^2) - m^2 and the indexing of the gap by its residue modulo 1,332 are mine, not the paper's. The containment of the observed cells in R x S plus the exceptions is a theorem (the Chinese-remainder theorem for the two lanes); the coverage (every cell occupied) is a numerical fact at the stated windows and rests on the equidistribution of prime pairs over residue classes, which is a conjecture in general.
+- The statistics are under-dispersed (chi-square about 85.2 on 431 degrees of freedom for the ordinary primes); the stated gate is the upper tail at a rational bound of 540, chosen generously above the Wilson-Hilferty point of about 527 for 0.1%.
+- The shell 36 reads only the Safe Basis lanes 2 and 3 of a pair product: the lane-5 factor of the Hardy-Littlewood singular series (for gaps divisible by 5) and the factors of 7, 11 and 13 are not visible in a cell (r, s); the gap corridors of the prime-family directive on the transport core 3003 therefore have only their lane-3 part here.
+- F-prospective: CY7.6 and CY7.7 were prospective. Their predictions came from the class maps and from trial division of numbers below 3,000 only; the sieve of the pair range was read after registration, and all 19 + 5 gaps held. At the gaps without a pair that contains 37 the smallest cell count was 1,120 (gap 12), 1,771 (38), 2,015 (28), 2,260 (40), 3,304 (74) and 1,676 (668); at the other gaps the smallest count is 1 (the exception cell of the single pair that contains 37). The smallest count among non-exception cells at those gaps was not printed, so the coverage margin there is not reported. The hedge CY7-D3 therefore closes with no empty cell at 10^7 and no CY7b is needed for it.
+- F-limit: 'a gap of 1,334 cannot be told from a gap of 2' is a statement about the support, the set of occupied cells, and nothing else. The pair counts differ (63,503 and 62,051 at 1,334 and 2,666 against 58,979 at 2) and so do the cell frequencies; the registered gate is on the set, the frequencies were not tested.
+- F-post-hoc: after the run, the printed pair counts at the 19 gaps were divided by the twin count: they agree with the Hardy-Littlewood ratio, the product over the odd primes p dividing the gap of (p-1)/(p-2), to within 7 per mille at every gap (gaps divisible by 3 near 2, gap 30 near 8/3, gap 74 = 2*37 near 36/35). This was computed from the printed counts and is not a registered gate. It shows the 'strong band' of the prime-family directive (gaps divisible by 6) as a factor 2 on the cylinder, and it shows that the anchor prime 37 enters a pair count only through the gap (the 36/35 at gap 74). Turning it into a test means registering the ratios with a rational bound before a 10^8 window is read (planned as CY7b, not run).
+- F-run: my first run of CY7 crashed before any gate was evaluated (two setup gates were called outside a node: a script bug). They were moved inside CY7.1 and the script was run again; the crash output is kept as out_attempt1_crash.txt. The preregistered text was not touched (the same sha256 is printed by both runs).
+
+</details>
+
+(219 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
@@ -1135,7 +1153,7 @@ Points of tension and friction found while collecting and testing. Each is state
 | CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14740 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 7 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 8 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 
