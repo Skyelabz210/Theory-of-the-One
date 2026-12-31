@@ -69,8 +69,9 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY8](tests/CY8/) | four-prime square shells on the 36 \| 37 cylinder: the paper's table and census recomputed, the local filters… | batch | 7 | 0 | 0 | 0 |
 | [CY9](tests/CY9/) | cubic closure H(H+1) = c^3 + 1 and the Mordell curve y^2 = x^3 + 80: the reduction as an exact identity, the… | batch | 7 | 0 | 0 | 0 |
 | [CY10](tests/CY10/) | depth and precision at the 36 \| 37 star: what the fixed pair cannot read, the dependent 37-adic tower and it… | batch | 7 | 0 | 0 | 0 |
+| [CY10b](tests/CY10b/) | follow-up to CY10: the tower for every adjacent pair, the inverse of the shell at powers of an anchor read by… | batch | 4 | 0 | 0 | 0 |
 
-**Totals over 42 finished tests (excluding the replay table below):** PASS 412, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 43 finished tests (excluding the replay table below):** PASS 416, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
 Cylinder frame (36 | 37) tests finished: 11 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8, CY9, CY10); not yet finished: none.
@@ -318,11 +319,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**43 of 53 shards started, 27 ledger-complete; 16148 records; 1363 ledger lines of 2545 assigned files.**
+**43 of 53 shards started, 27 ledger-complete; 16493 records; 1383 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3950, observation 1763, test_node 1756, theorem 1679, definition 1675, rule 1432, lemma 569, identity 520, control 458, law 422, gate 407, open_question 362, decision 334, correction 329, ...
+Records by kind: result 3985, theorem 1877, observation 1774, test_node 1767, definition 1749, rule 1438, lemma 570, identity 523, control 458, law 424, gate 407, open_question 364, decision 334, correction 331, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16148 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16493 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -352,13 +353,13 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
 | m-03 | 261 | 261 | 1318 | complete |
-| m-04 | 146 | 107 | 812 | in progress |
+| m-04 | 146 | 122 | 859 | in progress |
 | m-05 | 75 | 75 | 993 | complete |
 | m-06 | 105 | 105 | 743 | complete |
 | m-07 | 13 | 13 | 260 | complete |
 | m-08 | 64 | 25 | 242 | in progress |
-| m-09 | 100 | 59 | 285 | in progress |
-| m-10 | 71 | 14 | 334 | in progress |
+| m-09 | 100 | 64 | 311 | in progress |
+| m-10 | 71 | 14 | 606 | in progress |
 | on-01 | 66 | 66 | 255 | complete |
 | on-02 | 42 | 42 | 536 | complete |
 | on-03 | 20 | 15 | 402 | in progress |
@@ -506,9 +507,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**177 nodes: 52 PASS, 6 FAIL, 35 BLOCKED, 84 PENDING.**
+**180 nodes: 52 PASS, 6 FAIL, 35 BLOCKED, 87 PENDING.**
 
-<details open><summary>PENDING: 84 nodes</summary>
+<details open><summary>PENDING: 87 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -596,6 +597,9 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY10-D2 | CY10 | Hedge from the paper: error-free arithmetic is not a guarantee of valid input observations; provenance must accompany arbitrary-precision claims. Converted into the perturbation law of CY10… | SameSource binding and the defect check are what refuse the rest; these are the contract's controls O8 and T03f and are run in the CONNECT stage |
 | CY10-D3 | CY10 | The entry rungs of the primes other than 2, 3, 31, 37, 43 (and 59, 509 for the Safe Basis ladder) are reported and not gated in CY10.5; the freezing law is a theorem, so the open question i… | a descriptive census; it supports no claim about the ladder beyond the freezing law |
 | CY10-D4 | CY10 | Which of the two ladders belongs in the contract: the contract's lift is the adjacent product ladder P_(t+1) = P_t (P_t + 1), which by CY10.5 supplies no 37-adic digit beyond the first; the… | ask the owner once the CONNECT stage has run the instance |
+| CY10b-D1 | CY10b | Cross-frame CRAM instance: load the contract module, print the setup, run the four controls (T05, T08b, O8, T03f) first, declare the tower sisters 36 * 37^t (d = 6 with M) and 37^(t+1) (d =… | build cyl_harness.py in the CONNECT stage |
+| CY10b-D2 | CY10b | Hedge: whether the inverse by inspection at powers of an anchor is worth offering next to the contract's extended Euclid (pow(m, -1, a)). Converted into a design question for the owner with… | offer to the owner as an option only; the contract's rule stays -e c at n = 1 and extended Euclid otherwise |
+| CY10b-D3 | CY10b | The inverse by inspection is stated for e = +1 or -1. For a unit e with \|e\| > 1 the multiplier e^(-1) mod A is a unit but is not read by inspection; the tower then reads e k and k needs e… | only matters if a non-adjacent pair is ever declared |
 
 </details>
 
@@ -1210,14 +1214,28 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(257 test-recorded frictions in total)
+<details><summary>CY10b: 9</summary>
+
+- The inverse by inspection at powers of an anchor, -e c (1 + eA + ... + (eA)^(n-1)), is my derivation (a geometric series). The contract names only the case n = 1, where it is -e c. It is an identity, so these nodes test my implementation (oracle fidelity and mutation sensitivity) and add no evidence about the system.
+- The sister moduli of the tower are powers of one anchor (37^(t+1), 30,031^(t+1)) and the shells are the multiples H A^t; the December rule list says prime powers are not used. Nothing here uses primality (seven of the twelve anchors are composite), but whether powers of one anchor are admitted as sisters is the owner's call.
+- Non-adjacent pairs read e k, not k: the adjacency A - H = 1 is what makes the digit the winding itself; for a unit e the winding is recovered by multiplying with e^(-1), which is not read by inspection.
+- The brute-force lock counts are at small stars (full periods up to 4,235,364 pairs); the Safe Basis star's fraction 1/30,031^t is the same counting identity and is not brute-forced (its full period is above 10^13).
+- CY10b.4's reassembly (the sum of d_i 37^i) is an oracle that rebuilds floor(X / 36) mod 37^(t+1) from independent per-level readings. Used as a method, with digit i feeding digit i + 1, it would be the pattern the owner's earlier rule warns about. Route B reads the same residue with one subtraction and one multiplication by the inspection inverse from the single coprime sister 37^(t+1), so the cylinder frame's depth is a sister statement. The contract's own text already names 37 and 73 among its coprime sisters (d = 1), so the sister 37^(t+1) sits in the same class as those.
+- The prime-and-composite gate of CY10b.2 ('five prime and seven composite anchors') is a statement about which twelve pairs I chose, not about the system; its purpose is only to show that the identity does not use primality of the anchor.
+- The printed text 'refused as it must be: equal to the truth at [(1, 2, 1)]' (CY10b.1 m1) lists the one registered exception, the degenerate pair (1, 2) at n = 1, where -1 = 1 mod 2; read it as the registered exception, not as a failure of the guard.
+- The inverse by inspection at powers of an anchor remains my derivation (a geometric series) and an option to offer: the contract's rule stays -e c at n = 1 and extended Euclid (pow(m, -1, a)) otherwise. CY10b-D2 (an operation count against extended Euclid) was not run.
+- The run took 497 ms, including the five brute-force lock counts, which together visit 15,443,100 pairs (each count is printed with its own total in the out file).
+
+</details>
+
+(266 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 27 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16148 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16493 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
 | Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 11 of 11 finished |
