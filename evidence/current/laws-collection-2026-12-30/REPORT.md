@@ -67,11 +67,12 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY6](tests/CY6/) | twin products on the 36 \| 37 cylinder: the exact identity, the 18-phase selection rule (Proposition 4) by al… | batch | 7 | 0 | 0 | 0 |
 | [CY7](tests/CY7/) | the ordinary-prime control and the product cells of prime pairs on the 36 \| 37 cylinder: twin, cousin, sexy… | batch | 7 | 0 | 0 | 0 |
 | [CY8](tests/CY8/) | four-prime square shells on the 36 \| 37 cylinder: the paper's table and census recomputed, the local filters… | batch | 7 | 0 | 0 | 0 |
+| [CY8b](tests/CY8b/) | follow-up to CY8: the local-structure expectation for the joint count of the four-prime shells, the exact pha… | batch | 3 | 0 | 0 | 0 |
 | [CY9](tests/CY9/) | cubic closure H(H+1) = c^3 + 1 and the Mordell curve y^2 = x^3 + 80: the reduction as an exact identity, the… | batch | 7 | 0 | 0 | 0 |
 | [CY10](tests/CY10/) | depth and precision at the 36 \| 37 star: what the fixed pair cannot read, the dependent 37-adic tower and it… | batch | 7 | 0 | 0 | 0 |
 | [CY10b](tests/CY10b/) | follow-up to CY10: the tower for every adjacent pair, the inverse of the shell at powers of an anchor read by… | batch | 4 | 0 | 0 | 0 |
 
-**Totals over 43 finished tests (excluding the replay table below):** PASS 416, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 44 finished tests (excluding the replay table below):** PASS 419, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
 Cylinder frame (36 | 37) tests finished: 11 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8, CY9, CY10); not yet finished: none.
@@ -314,16 +315,22 @@ Each line is a verified statement with its source. Scope and window are part of 
    (595 declarations) in scratch copies. Not changed in the repository; the decision is the owner's. The all-orders, all-s forms are not tested.
 6. **Guard structure of the contract (N4b).** For single-tray +-1 mutants (47,106 of them) the first refusing gate and its text are predicted from the moduli alone with 0 disagreements. With the defect check (T03f) off, exactly these classes are admitted: adj:30031, low:30029, sis:23, ext:17, ext:19, star1, star2. With the T05 lifted-shell lock off, only adj:30031 at lifted states is admitted (1,990 mutants). The view locks and the pairwise locks are never the sole guard of any class. With every gate on, the contract refuses all of them (N4b.1, N4b.2, N4b.3).
 7. **The nine-phase agenda items that cannot be tested from this repository** are recorded as BLOCKED with the missing definition or source named (N1.7, N6.2d, N6.4b) and as owner decisions below; none is dismissed.
+8. **The owner's StarLift verifier, replayed (CY0).** `verify_starlift_prime_spectrum.py` replayed from a clean directory with `python3 -I`: 10 of 10 checks agree with the white paper number by number (45 gates). The white paper and the script are collected as shard `U08-starlift-cylinder` (279 records, `check_shard.py` errors=0). [CY0, U08]
+9. **Winding, sister trays and the local star pair (CY1, CY2, CY2b, CY3, CY3b).** The adjacent-anchor winding law, the cylinder as sister trays 36, 37, 73, 1332 of the untouched 30,030 tray under the unchanged contract module (four controls passed before any data), and the local star pair (36, 37) as a labelled analogue: all registered criteria pass except two that were my own registration errors (CY2.2 vacuity guard, CY3.7 gate wording), each recorded as FAIL and followed by a passing follow-up (CY2b, CY3b). The P - 1 witness has exact exception classes at the window edge (2P classes at all 49 even P from 4 to 100). [CY1 to CY3b]
+10. **Sign geometry, prime spectrum, twin products, other pair families (CY4 to CY7).** Proposition 3, the paper's role table, the unit-group involutions, the 18-phase twin rule (extended to 10^8 with the same 18 phases) and the ordinary-prime control reproduce exactly; the image rule (a product cell of R x S plus exception cells) holds for four pair families in two windows and at prospective gaps. The 18 of Proposition 4 is shared by every quadratic product family (a property of the family, not of the cylinder). [CY4 to CY7]
+11. **Four-prime shells (CY8, CY8b).** The paper's table, 32 alignments to k = 10^5, 2,005 wheel survivors and the phases recompute exactly; to k = 10^6 there are 165 alignments occupying all 17 allowed phases. The hexagram shells H = 6n(n - 1) have 171 alignments with n >= 5 up to n = 5,000,000 (49 up to 10^6 besides the shell n = 3, and 122 new), every one on one of the 24 phases the prime-37 filter allows (13 phases are excluded exactly, all 24 reachable phases occur), and the two families have the same alignment rate per wheel survivor at equal height (6.092 and 6.417 per thousand, exact Fisher p = 0.616: no difference detected). The local-structure expectation of the joint count passes its three-sigma band (133 against 113.846 in (10^5, 10^6]) but the naive independent expectation passes too (149.379): the registered test cannot say the local factors fit better. [CY8, CY8b]
+12. **Cubic closure and the Mordell curve (CY9).** The reduction H(H + 1) = c^3 + 1 to y^2 = x^3 + 80 holds as an exact identity; the eight points, the mirror H -> -1 - H, bounded scans (c and x to 3 x 10^7) and exponents 2 to 59 up to H <= 10^9 (only (11, 3, 36)) agree with the paper; the Safe Basis star and its lifts are not closed under it. Completeness of the integral points is outside any instrument here (BLOCKED, node CY9-D1: needs a certified routine or receipt). [CY9]
+13. **Depth and precision (CY10, CY10b).** The fixed pair (36, 37) has period 1,332 and exactly one observable modulus, 37; depth needs the dependent tower q = 37^t (12,025 tower checks, including the paper's 1,036). The tower identity r_t - s_t = q K_t (mod A q) holds for every adjacent pair (H, H + 1), composite anchors included (58,800 checks), so no primality is used; the contract's overlapping-sister read equals the paper's digit (9,620 of 9,620); the Safe Basis star carries the same tower; two reading routes agree on 18,000 of 18,000; the contract's adjacent product ladder keeps the prime valuations frozen after its entry rung, so it gives range, and the paper's tower gives depth (different axes). The inverse of the shell by inspection at powers of an anchor is my derivation (ARITHMETIC), offered as an option only. [CY10, CY10b]
 
 ## 3. The collection (every law, theorem, rule, gate, control, result, decision and retraction)
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**44 of 53 shards started, 29 ledger-complete; 18077 records; 1460 ledger lines of 2545 assigned files.**
+**46 of 53 shards started, 29 ledger-complete; 18985 records; 1514 ledger lines of 2545 assigned files.**
 
-Records by kind: result 4930, theorem 2176, observation 1908, definition 1834, test_node 1780, rule 1450, lemma 641, identity 527, control 459, law 428, gate 409, open_question 365, correction 342, decision 336, ...
+Records by kind: result 4955, theorem 2552, definition 2026, observation 1914, test_node 1884, rule 1471, lemma 769, identity 539, control 469, law 431, gate 418, open_question 367, correction 342, decision 341, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 18077 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 18985 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -339,7 +346,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | U08-starlift-cylinder | 2 | 2 | 279 | complete |
 | core-laws-01 | 44 | 44 | 633 | complete |
 | crc-03 | 118 | 0 | 0 | not started |
-| crc-05 | 128 | 0 | 0 | not started |
+| crc-05 | 128 | 14 | 94 | in progress |
 | crc-07 | 1 | 1 | 15 | complete |
 | crc-10 | 164 | 0 | 0 | not started |
 | crc-13 | 1 | 1 | 17 | complete |
@@ -349,8 +356,8 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | evmisc-01 | 61 | 13 | 267 | in progress |
 | foundations-01 | 46 | 46 | 702 | complete |
 | foundations-02 | 3 | 3 | 42 | complete |
-| lean-adapters-02 | 46 | 0 | 0 | not started |
-| lean-adapters-03 | 49 | 12 | 265 | in progress |
+| lean-adapters-02 | 46 | 22 | 389 | in progress |
+| lean-adapters-03 | 49 | 30 | 613 | in progress |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
 | m-03 | 261 | 261 | 1318 | complete |
 | m-04 | 146 | 146 | 910 | complete |
@@ -359,7 +366,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | m-07 | 13 | 13 | 260 | complete |
 | m-08 | 64 | 64 | 1264 | complete |
 | m-09 | 100 | 66 | 339 | in progress |
-| m-10 | 71 | 14 | 824 | in progress |
+| m-10 | 71 | 14 | 901 | in progress |
 | on-01 | 66 | 66 | 255 | complete |
 | on-02 | 42 | 42 | 536 | complete |
 | on-03 | 20 | 15 | 402 | in progress |
@@ -507,9 +514,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**180 nodes: 52 PASS, 6 FAIL, 35 BLOCKED, 87 PENDING.**
+**183 nodes: 52 PASS, 6 FAIL, 35 BLOCKED, 90 PENDING.**
 
-<details open><summary>PENDING: 87 nodes</summary>
+<details open><summary>PENDING: 90 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -600,6 +607,9 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY10b-D1 | CY10b | Cross-frame CRAM instance: load the contract module, print the setup, run the four controls (T05, T08b, O8, T03f) first, declare the tower sisters 36 * 37^t (d = 6 with M) and 37^(t+1) (d =… | build cyl_harness.py in the CONNECT stage |
 | CY10b-D2 | CY10b | Hedge: whether the inverse by inspection at powers of an anchor is worth offering next to the contract's extended Euclid (pow(m, -1, a)). Converted into a design question for the owner with… | offer to the owner as an option only; the contract's rule stays -e c at n = 1 and extended Euclid otherwise |
 | CY10b-D3 | CY10b | The inverse by inspection is stated for e = +1 or -1. For a unit e with \|e\| > 1 the multiplier e^(-1) mod A is a unit but is not read by inspection; the tower then reads e k and k needs e… | only matters if a non-adjacent pair is ever declared |
+| CY8b-D1 | CY8b | Hedge from the paper: the four-prime pattern is 'one explicit interpretation of the observation, not a necessary consequence of the StarLift law'. Converted into CY8b.1 (the dependence betw… | an absolute Bateman-Horn normalization needs logarithms; planned with exact rational bounds for the logarithms (CY8c), not in this batch |
+| CY8b-D2 | CY8b | A longer window for either family needs a larger exact oracle: n = 10^7 gives 2H + 1 up to 1.2 * 10^15 and needs primes to 3.5 * 10^7 (2,100,000 primes in about 4,300 blocks); not run here. | a window beyond 5,000,000 only if the counts here leave a question open |
+| CY8b-D3 | CY8b | Cross-frame instance of the filters: the same local-filter reading at the Safe Basis star (30,030, 30,031). Not run here. | run in the CONNECT stage |
 
 </details>
 
@@ -744,6 +754,16 @@ Points of tension and friction found while collecting and testing. Each is state
 - The first R01 to R26 replay used 3 worker processes where the documented budget is 2 (the longest script took 118,046 ms of a 1,800,000 ms limit; no timeouts), so only recorded milliseconds could differ.
 - Collectors sometimes report a ledger `records` count that differs from the number of records citing the file; the files are the source of truth and `check_shard.py --fix-counts` repairs the field.
 - The enriched register is several times larger than the 8 MB per-file push limit of the checkpointer; the package ships the per-shard record files, the derived indexes and a compact table, and regenerates the rest with one command (RESUME.md).
+- Cylinder frame: the contract fixes the star pair at (M, M + 1); the pair (36, 37) is not in it. The cylinder runs here as an analogue (the contract's own source text with two constants changed) and as sister trays 36, 37, 73, 1332 on the untouched 30,030 tray; it is never presented as the contract's own star. The owner's 24 Dec rule applies: sister trays are not called other moduli and S6 is not re-opened.
+- Cylinder frame: the shell 36 = 2^2 x 3^2 is not squarefree (the sister 36 has d = 6 with the tray), and the paper reads X >= 0 where the contract allows signed X (signed X is tested).
+- Cylinder frame: the sentence "a wrong reading at P + 1 always shows at P - 1" has exact exception classes at the window edge (2P classes at every even P tested, CY3/CY3b); reported as an exact finding, not a refutation.
+- Cylinder frame: two of my own registered expectations were wrong and stay recorded as FAIL (CY2.2 vacuity guard, CY3.7 gate wording); the follow-ups CY2b and CY3b passed.
+- Cylinder frame: the repository's prime-family directive says the lane 13 "fails" with "best delta 10.5%"; CY5.8 finds 13 of 115 (11.30%) at d = 11 in n <= 229. Different windows and measures; recorded, nothing dismissed.
+- Cylinder frame: the primitive roots of 37 among the six lanes are exactly {2, 5, 13} (post-hoc, found while piloting CY5; quadratic reciprocity explains the sign part and the cubes finish it). A prospective replication at other anchors (CY5c) is planned and not run; no pattern is claimed.
+- Cylinder frame: the 18 phases of Proposition 4 are shared by every quadratic product family (CY7); the four-prime pattern is "one explicit interpretation" in the paper, and the naive independence ratio 0.832 differs from the local-structure product 0.767 (CY8); the hexagram and square shells have unequal height at equal index (CY8b compares at equal height); 15 unoccupied hexagram phases at n <= 10^6 resolve as 13 excluded by the prime-37 filter plus two sampling gaps that closed by n = 5 x 10^6.
+- Cylinder frame: the completeness of the Mordell integral points is external to every instrument here (CY9-D1); the even-exponent argument is mine; the oddness test is redundant, not wrong; c = 11 in S6 is one coincidence; five stars only.
+- Cylinder frame: 37^t is literally a prime power, which the December rule list says is not used; the white paper is the later source and CY10b shows the tower reading uses no primality; whether the rule applies is the owner's decision. The contract's adjacent lift P' = P(P + 1) gives range, not 37-adic depth; at the base pair d = gcd(36, 37) = 1, so the pairwise lock cannot refuse a foreign splice there (it admits exactly 1/A^t at level t). My run-script blemishes in CY10 (the t = 0 'undetected' guard is a tautology; the rung census stops at 100,000 and prints '1 primes'; a gate-kit print quirk) are recorded in `tests/CY10/result.json`.
+- Cylinder frame: the checkpoint note of commit `b356aa6` says "38 gates" for CY10; the true count is 46 (corrected in the note of `6ac6a57`; the pushed message cannot be amended without rewriting history).
 
 ### Recorded by each test (`frictions` in its result.json)
 
@@ -1228,14 +1248,32 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(266 test-recorded frictions in total)
+<details><summary>CY8b: 13</summary>
+
+- CY8b.1 rests on the heuristic that the anchor pair and the twin pair are independent beyond the local congruence structure and the slow common decline of the prime density with the height (handled by the windows of width 10,000). It is a model of the census, not a theorem, and its gate is a three-sigma band that cannot separate S = 0.76 from S = 1 with about 130 joint counts; it can reject a gross error such as S = 1/2.
+- The joint counts up to k = 1,000,000 are known from CY8.4, so CY8b.1 is a test of a formula fixed before A_w and B_w were counted at k > 100,000, not a blind count; the blind parts are CY8b.2 and CY8b.3 beyond n = 1,000,000 and k = 1,000,000.
+- The class-uniform expectation of CY8b.2 assumes that primality of the four values does not depend on the class of n modulo 111 once the filters at 3 and 37 are applied (the Chinese-remainder theorem gives independence of the classes, not of primality); it is a model and its gates are one-sided at rational bounds.
+- The two families have different index spacing (H grows like 36 k^2 and like 6 n^2), so their counts are compared only as rates per wheel survivor at equal height, never as raw counts.
+- CY8b.1 passes its registered three-sigma band in both ranges but does not separate the local-structure model from the naive one: in (100,000, 1,000,000] the count is C = 133, the model with S = 0.762 predicts 113.846 (statistic 3.222, z about +1.8) and the naive S = 1 predicts 149.379 (statistic 1.796, z about -1.3); over (10,000, 1,000,000] the count is 157 against 137.653 and 180.617 (both within two sigma). Only the exclusion model S = 1/2 (74.689) fails. So the data are consistent with the local factors, and the registered test cannot say they fit better than no correction; the registered text said this (frictions) and the numbers confirm it.
+- CY8b.1 counts for k <= 1,000,000 are A = 13,256 and B = 13,783 (reported, not predicted); the wheel pass counts 158,685 (A) and 164,571 (B) agree with the exact expectations 158,692.444 and 164,588.603 to 0.01 percent, which checks the wheel code, not the model. The k <= 10,000 head (A = 294, B = 295, C = 8) is reported and not gated.
+- CY8b.1 S over 5 <= p <= 997 is 0.762130701 (checked inside the registered interval). The tail bound for p > 997 (f_p >= 1 - 16/(p - 4)^2 because each pair has at most four roots and the two pairs never share a root at a prime of 5 or more) is an analytic statement of mine; the run checks only the arithmetic 1 - 16/993 = 977/993 and the root counts up to 997, so the tail is argued, not computed.
+- CY8b.1 the model is a model of the census (independence beyond local congruences): a pass says the census is consistent with it at three sigma, not that it is a theorem, and nothing here derives the four-prime pattern from the StarLift law (the paper calls it one explicit interpretation).
+- CY8b.2 every one of the 24 reachable hexagram phases now occurs among the 171 alignments with n >= 5 (the two phases 10 and 30 that CY8.7 did not see appear in the extension). The 15 unoccupied phases of CY8.7 therefore resolve as the 13 phases the prime-37 filter excludes exactly plus two sampling gaps that closed; the 13 excluded phases are a property of the filter at 37, not a finding about primes.
+- CY8b.2 blind part: 122 new alignments on n = 1,000,001 .. 5,000,000 (30, 30, 30, 32 per million); survivors 21,330 against 21,388.944 (ratio 0.9972); 4-group chi-square 1.391 (bound 17) and r-split chi-square 0.236 (bound 11) on all 171; the 24-cell chi-square 20.295 (not gated, 23 degrees of freedom). The class-uniform expectation is a model (the Chinese-remainder theorem gives independent classes of n, not independent primality); both gates are one-sided at rational bounds.
+- CY8b.2 the shell n = 3 (H = 36, with H + 1 = 37 the filter prime itself) is the one registered exception; the structural gate covers n >= 5.
+- CY8b.3 equal-height rates are 6.092 alignments per thousand wheel survivors for the squares (249 of 40,867, k = 2 .. 2,041,241) and 6.417 for the hexagram shells (171 of 26,644, n = 5 .. 5,000,000); the exact two-sided Fisher p is 0.616. A p-value of 0.616 shows no detected difference, not equality; the prediction behind it (rate depends on the height only) is a heuristic of mine.
+- CY8b run: 391.6 s on one core (6 min 31 s), rc 0; the oracle's range assertion held at every call (largest n tested 2H + 1 = 299,999,940,000,001, square root 17,320,506 against a sieve to 17,400,000).
+
+</details>
+
+(279 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 29 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 18077 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 18985 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
 | Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 11 of 11 finished |
@@ -1253,6 +1291,12 @@ Open decisions that belong to the owner. This run did not act on any of them.
 5. Supply the sources the agenda names but the repository lacks: the NINE65_v7 files (`nnp_arrow_scale.py` v1.3 and the five named functions), the T21 to T37 ledger and the T08b generator (nodes N6-D2, N6.2d).
 6. Whether to record the law statements of the one uploaded log section that is not copied because it holds individual-specific values (statements only, without the values).
 7. Whether upload-derived records stay on this public branch. They quote at most 1,500 characters per law statement with their location; removing them would need a history rewrite, which this run will not do without asking.
+8. Whether (36, 37) should be a named secondary star in the contract. Today it is not, and the cylinder frame runs as an analogue and as sister trays 36, 37, 73, 1332 of the untouched 30,030 tray.
+9. Whether the contract's sentence "a wrong reading at P + 1 always shows at P - 1" should name the window-edge exception classes (2P classes, CY3 and CY3b) or require a sister m that does not divide P(P - 1).
+10. Whether powers of one anchor (the tower 37^t as shells or sisters) count as prime powers in the December rule sense; the white paper is the later source and CY10b shows the tower reading needs no primality.
+11. Whether the contract should name the dependent tower (depth) beside the adjacent product ladder (range), and whether to offer the inverse of the shell by inspection at powers of an anchor, -e*c*(1 + eA + ... + (eA)^(n-1)) for a star anchor A = cM + e (my derivation, grade ARITHMETIC, tested in CY10b; an option, not a change).
+12. A certified routine or receipt for the integral points of the Mordell curve y^2 = x^3 + 80 (CY9-D1 is BLOCKED here).
+13. Whether to launch the remaining stages (the 24 unfinished collector shards, CONNECT with the cylinder instance of each law, ADVERSARIAL). They use many agents; the owner asked on 2026-12-31 for fewer, and the account has a 5-hour usage limit.
 
 ## 9. Reproduce
 
