@@ -300,11 +300,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**33 of 65 shards started, 20 ledger-complete; 11063 records; 701 ledger lines of 2545 assigned files.**
+**33 of 53 shards started, 21 ledger-complete; 11129 records; 702 ledger lines of 2545 assigned files.**
 
-Records by kind: result 2901, observation 1317, test_node 1219, definition 1053, rule 1036, theorem 824, identity 406, law 393, control 330, correction 266, decision 257, gate 248, open_question 238, lemma 216, ...
+Records by kind: result 2901, observation 1319, test_node 1271, definition 1060, rule 1041, theorem 824, identity 406, law 393, control 330, correction 266, decision 257, gate 248, open_question 238, lemma 216, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 11063 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 11129 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -317,36 +317,30 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | U05-fifth2-offbyone | 2 | 2 | 298 | complete |
 | U06-briefing-cascade | 2 | 2 | 250 | complete |
 | U07-emission-census | 20 | 20 | 158 | complete |
-| U08-starlift-cylinder | 2 | 1 | 213 | in progress |
+| U08-starlift-cylinder | 2 | 2 | 279 | complete |
 | core-laws-01 | 44 | 44 | 633 | complete |
-| crc-01 | 104 | 0 | 0 | not started |
-| crc-02 | 36 | 0 | 0 | not started |
 | crc-03 | 118 | 0 | 0 | not started |
-| crc-04 | 66 | 0 | 0 | not started |
 | crc-05 | 128 | 0 | 0 | not started |
-| crc-06 | 39 | 0 | 0 | not started |
 | crc-07 | 1 | 0 | 0 | not started |
-| crc-08 | 81 | 0 | 0 | not started |
-| crc-09 | 34 | 0 | 0 | not started |
 | crc-10 | 164 | 0 | 0 | not started |
-| crc-11 | 15 | 0 | 0 | not started |
-| crc-12 | 108 | 0 | 0 | not started |
 | crc-13 | 1 | 0 | 0 | not started |
-| crc-14 | 9 | 0 | 0 | not started |
-| crc-15 | 25 | 0 | 0 | not started |
 | docs-reviews-01 | 31 | 19 | 939 | in progress |
 | docs-root-01 | 26 | 26 | 773 | complete |
 | engines-01 | 37 | 37 | 409 | complete |
 | evmisc-01 | 61 | 13 | 267 | in progress |
-| evmisc-02 | 25 | 0 | 0 | not started |
 | foundations-01 | 46 | 46 | 702 | complete |
 | foundations-02 | 3 | 3 | 42 | complete |
-| lean-adapters-01 | 14 | 0 | 0 | not started |
 | lean-adapters-02 | 46 | 0 | 0 | not started |
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
-| lean-universal-01 | 27 | 0 | 0 | not started |
-| lean-universal-02 | 30 | 0 | 0 | not started |
+| m-03 | 261 | 0 | 0 | not started |
+| m-04 | 146 | 0 | 0 | not started |
+| m-05 | 75 | 0 | 0 | not started |
+| m-06 | 105 | 0 | 0 | not started |
+| m-07 | 13 | 0 | 0 | not started |
+| m-08 | 64 | 0 | 0 | not started |
+| m-09 | 100 | 0 | 0 | not started |
+| m-10 | 71 | 0 | 0 | not started |
 | on-01 | 66 | 66 | 255 | complete |
 | on-02 | 42 | 42 | 536 | complete |
 | on-03 | 20 | 15 | 402 | in progress |
@@ -357,18 +351,12 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | on-08 | 31 | 31 | 312 | complete |
 | on-09 | 31 | 0 | 306 | not started |
 | on-10 | 42 | 1 | 41 | in progress |
-| on-11 | 18 | 0 | 0 | not started |
 | on-12 | 55 | 2 | 64 | in progress |
 | on-13 | 50 | 1 | 37 | in progress |
-| on-14 | 121 | 0 | 0 | not started |
-| rcp-01 | 12 | 0 | 0 | not started |
 | rcp-02 | 39 | 0 | 0 | not started |
 | rcp-03 | 21 | 0 | 0 | not started |
 | rcp-04 | 19 | 0 | 0 | not started |
-| rcp-05 | 46 | 0 | 0 | not started |
-| rcp-06 | 1 | 0 | 0 | not started |
 | remainder-01 | 56 | 9 | 154 | in progress |
-| remainder-02 | 24 | 0 | 0 | not started |
 | rmt-01 | 156 | 94 | 622 | in progress |
 | rmt-02 | 16 | 16 | 144 | complete |
 | rsc-01 | 34 | 29 | 442 | in progress |
@@ -1027,8 +1015,8 @@ Points of tension and friction found while collecting and testing. Each is state
 
 | stage | state |
 |---|---|
-| COLLECT (every law in the repository and the uploads) | 20 of 65 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 11063 records; it is rebuilt after the collectors finish |
+| COLLECT (every law in the repository and the uploads) | 21 of 53 shards ledger-complete |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 11129 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
 | Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 1 of 11 finished |

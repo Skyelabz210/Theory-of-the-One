@@ -7,7 +7,7 @@ root; `workbench/restore.py` rewrites it, so any directory works.
 
 | stage | input | script | output | done when |
 |---|---|---|---|---|
-| COLLECT | the repo at `4f1ea61...`, the uploads | `workbench/wf_collect2.js` (resume-aware; `wf_collect.js` is the first-pass version) | `collect/<shard>.records.jsonl`, `.ledger.jsonl`, `.lean_notes.jsonl` | `python3 -I work/check_shard.py <shard>` prints `errors=0` for all 64 shards |
+| COLLECT | the repo at `4f1ea61...`, the uploads | `workbench/wf_collect3.js` (resume-aware, a pool of 5 collectors at a time, args `{ids, pool}`; `python3 -I work/todo_shards.py` prints the ids still to collect, largest remaining work first; `wf_collect2.js` and `wf_collect.js` are the earlier versions) | `collect/<shard>.records.jsonl`, `.ledger.jsonl`, `.lean_notes.jsonl` | `python3 -I work/check_shard.py <shard>` prints `errors=0` for every shard of `work/shards_all.json` (53 shards after the merge of 2026-12-31: 31 unstarted shards were merged into 19 by `work/merge_shards.py` at the owner's request to use fewer agents; `work/shard_merges.json` maps old to new ids, `work/shards_all.before_merge.json` is the table before) |
 | TESTS (independent) | `workbench/briefs/<TID>.md` | `workbench/wf_tests2.js` (args.ids = TIDs without `result.json`) | `tests/<TID>/result.json` | `python3 -I work/check_result.py <TID>` prints `OK` |
 | REPLAY | the repo's own checkers | `tests/run_replay.py`, `tests/run_replay2.py`; R27 / L1 / R28 are `tests/R27`, `tests/L1`, `tests/R28` | `tests/replay/*.out`, `results.jsonl`, receipts | all rows recorded |
 | CONSOLIDATE | all shards | `workbench/consolidate.py` | `register/records.jsonl`, `name_index.json`, `exact_duplicates.json`, `coverage.json`, `lean_register.jsonl` | runs without error; coverage.json lists every assigned file |
@@ -96,3 +96,13 @@ Next, in order: N7b (the +d mutant of N7.3.3m); N9c (T30 and T30b through the co
 Waiting on the owner: the 11 original uploads and the census archive (anchor checks: N7.3.1, P3.6a, P4.6a, P5.6a, P6.6a, P7.6a, P8.6a), the ledger (T01..T49), the definitions listed as BLOCKED in each result.json
 (for example the 'forbidden carry ratio' of P6.5a and the 'clustering' measure of P6.1d), and the multi-agent stages (COLLECT, CONSOLIDATE, CONNECT, ADVERSARIAL), which need the owner's go-ahead.
 Note: `work/sync_pkg.py` never copies a `prereg.md`; copy new preregs into the package by hand (byte-identical) before syncing.
+
+## 6. The cylinder frame at the 36 | 37 star (owner's message of 2026-12-31)
+
+What: the StarLift cylinder (shell H = 36, anchor A = 37, X = 36K + r, K = r - s mod 37, joint period 1,332 = 36 x 37 = 11^3 + 1) as a second reference frame next to the Safe Basis (30,030). Sources: the owner's white paper and verifier (shard `U08-starlift-cylinder`, collected: 279 records, `check_shard.py` errors=0).
+How: `tests/cy_spec.py` (CY0), `tests/cy_spec2.py` ... hold the one source of each preregistration text, its nodes and its DAG; `tests/cy_gen.py <CY>` writes `<CY>/prereg.md` from them. NEVER rerun `cy_gen.py` for an id that is already in `tests/PREREG_LOG.tsv`
+(the text is hashed). Order of work for each test: generate prereg, register with `tests/prereg.py register <CY>` (chain the commands with `&&`), write `<CY>/run.py`, `python3 -I prereg.py run <CY>`, write `<CY>/mk.py`
+(run it from the `tests/` directory), `python3 -I work/check_result.py <CY>`. A CRAM run calls `cram_preflight.preflight` first (setup print and the four controls); a local star (36, 37) is never presented as the contract's own star: it is an analogue
+made by running the contract's own source text with two constants changed, and it is labelled so.
+Status at the last update: CY0 (replay of the owner's verifier, 10 of 10 PASS; the first run's CY0.2 FAIL was my own over-broad static check, recorded in `CY0/result.json`). Planned: CY1 to CY3 (winding law for every shell, sister trays 36/37/73/1332 under the unchanged contract, the local star pair and its P-1 witness), CY4 sign geometry, CY5 prime spectrum extension,
+CY6 twin products to 10^8, CY7 ordinary-prime control and the other prime-pair families, CY8 four-prime shells, CY9 cubic closure and Mordell, CY10 37-adic tower. The cylinder instance of each collected law is carried through the CONNECT packets (one field per law).

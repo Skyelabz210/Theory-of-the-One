@@ -2,12 +2,23 @@
 Exact text only; no numbers are produced here."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cy_spec
+import cy_spec, glob, importlib
+
+
+class _Specs:
+    FRAME = cy_spec.FRAME
+    T = dict(cy_spec.T)
+
+
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cy_spec[0-9]*.py"))):
+    _m = importlib.import_module(os.path.basename(_f)[:-3])
+    _Specs.T.update(_m.T)
+cy_spec_all = _Specs
 
 
 def prereg_text(tid):
-    t = cy_spec.T[tid]
-    L = ["# PREREG %s: %s (written before run.py exists)" % (tid, t["title"]), "", "Run kind: %s." % t["kind"], "", cy_spec.FRAME.strip(), "", t["frame_note"], "",
+    t = cy_spec_all.T[tid]
+    L = ["# PREREG %s: %s (written before run.py exists)" % (tid, t["title"]), "", "Run kind: %s." % t["kind"], "", cy_spec_all.FRAME.strip(), "", t["frame_note"], "",
          "## Nodes. Each is judged by its gate alone. A FAIL is reported as what holds, what is not observed in the window, and the next test, never as a refutation.", ""]
     for nid, claim, window, gate, pred, edge, laws in t["nodes"]:
         tail = "Predicted PASS." if pred == "PASS" else "Outcome not predicted (OPEN): the hedge is converted into this test; the run reports what holds, what does not, and classifies every exception."
@@ -24,7 +35,7 @@ def prereg_text(tid):
 
 
 def mk_spec(tid, rid_lookup=None):
-    t = cy_spec.T[tid]
+    t = cy_spec_all.T[tid]
     sp = {}
     for nid, claim, window, gate, pred, edge, laws in t["nodes"]:
         rids = rid_lookup(laws) if rid_lookup else []
