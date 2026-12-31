@@ -256,6 +256,163 @@
     "F-scope. CY2 reads only the first rung of the 30,030 star (|K_M| < 15,015, |X| below about 4.5 x 10^8); the larger X of the cylinder battery (the cylinder's own lifts) are in CY3."
    ]
   },
+  "CY2b": {
+   "title": "follow-up to CY2.2: a valid mutant for the K_overlap guard at sister 36",
+   "run_kind": "CRAM run",
+   "prereg_sha256": "a2d730af2091e6d6d91483f666beecbd5ad35e51b85f7d8f97c77a0a6ff90e73",
+   "criteria": [
+    {
+     "id": "CY2b.1",
+     "claim": "K_overlap at sister 36 equals (X // 30030) mod 6 at every X (no inverse is needed there: M/d = 5005 = 1 mod 6, so the factor is 1), and the mutant with the factor replaced by -1 (5 mod 6) disagrees with the oracle exactly at the X whose K_M = X // 30030 is not 0 or 3 mod 6 (because -q = q mod 6 only for q = 0 or 3), with the count of such X taken independently from the oracle.",
+     "rids": [],
+     "status": "PASS",
+     "window": "the 41,870 X of CY2.1 (all inside the first rung)",
+     "observed": "gates 6, mismatches 0 | 41,870 X; 0 exceptions; factor 1; the mutant disagrees at 27,656 X, the set equal to the independently defined one (27,656 X)",
+     "note": ""
+    }
+   ],
+   "connections": 0,
+   "dag": 0,
+   "frictions": [
+    "The mutant is a different one from the registered guard of CY2.2; CY2.2 keeps its recorded FAIL.",
+    "F-origin: CY2b exists because the registered guard of CY2.2 was wrong at sister 36 (my preregistration error: pow(5005, -1, 6) = 1, so leaving the factor out changes nothing). CY2.2 keeps its recorded FAIL; CY2b.1 adds a mutant that does differ (the factor replaced by -1, that is 5 mod 6) and shows that the read at sister 36 needs no inverse at all (M/d = 5005 = 1 mod 6).",
+    "F-observation: the mutant -1 agrees with the true read exactly where K_M = X // 30030 is 0 or 3 mod 6 (14,214 of the 41,870 X); it disagrees at 27,656 X, the set equal to the independently defined one."
+   ]
+  },
+  "CY3": {
+   "title": "the local star pair (36, 37): analogue of the contract, its controls, exhaustive states, the P-1 witness classes, the first lift",
+   "run_kind": "CRAM run",
+   "prereg_sha256": "234ce80ab72aa23de80594a7152c50c3413bccf837676eed090b40f926f4dfbf",
+   "criteria": [
+    {
+     "id": "CY3.0",
+     "claim": "Preflight passes for the agenda's five sisters (260, 365, 584, 819, 242) and the four controls run and pass: the configuration the analogue is compared with.",
+     "rids": [],
+     "status": "PASS",
+     "window": "the configuration",
+     "observed": "gates 1, mismatches 0 | preflight passed for the agenda's five sisters; R = 8,689,753,462,764",
+     "note": ""
+    },
+    {
+     "id": "CY3.1",
+     "claim": "Construction and fidelity of the analogue: (a) its source differs from the contract's source in exactly two lines (the S6 line and the M line), and the line count is the same; (b) the same in-memory loader run on the UNCHANGED source gives a module that agrees with the contract module on K_signed, boundary_X, the bound rung and the outcome (the gate that refuses, or admission) of every single-reading mutant (+1, and a foreign-source splice, on each reading present: the six lanes, the shell, the 30,031 and 30,029 readings, each of the five sisters, and each reading of the lifted star when there is one).",
+     "rids": [],
+     "status": "PASS",
+     "window": "3,000 values X = -10^15 + 666,666,666,667*i (i = 0..2,999) and the 34 values s*10^n (n = 9, 12, ..., 57, that is 17 exponents; s = +1, -1; the contract's own list), 3,034 values in all; the number of mutants compared is printed",
+     "observed": "gates 10, mismatches 0 | 2 lines differ ([24, 25]); 3,034 states and 103,150 mutants compared between the contract module and the unchanged-source copy, 0 disagreements",
+     "note": ""
+    },
+    {
+     "id": "CY3.2",
+     "claim": "The four controls on the analogue (shell 36, sisters 4, 9, 12, 18 overlapping with d = 4, 9, 12, 18, and 11, 13 coprime to 36 and to the witness 35), run before any other analogue data: T05, a +1 on each overlapping sister, is refused at (T05); T08b, every tray stepped by +1 (step_add) except one overlapping sister which stays, is refused at (T05); O8, a foreign-source splice on the 37 reading, the 35 reading and the readings of 11 and 13, is refused at (O8); T03f, +1 on the same four readings (nothing else locks them), is refused at (T03f); +1 on each reading of the lifted star (1,332, 1,333 and 1,331 readings; 40 states beyond rung 0) is refused at gate 4 (T05 or T03f, as in the contract's own control); the null mutants (shift by 36 on the shell reading, by 37 on the 37 reading) are admitted.",
+     "rids": [],
+     "status": "PASS",
+     "window": "210 states X = -612 + 6*i (i = 0..209, all inside rung 0) for T05 (840 mutants), T08b (840), O8 (840), T03f (840) and the null mutants (420); 40 states X = 7,000 + 21,001*i (i = 0..39, beyond rung 0) for the lifted pair (120 mutants)",
+     "observed": "gates 6, mismatches 0 | T05 {'T05': 840}, T08b {'T05': 840}, O8 {'O8': 840}, T03f {'T03f': 840}, null {'admit': 420}, lifted star {'T03f': 40, 'T05': 80}",
+     "note": ""
+    },
+    {
+     "id": "CY3.3",
+     "claim": "Rung 0 of the cylinder is exact and exhaustive: for every X in [-648, 683] (the 1,332 states of one period) the readings g = X mod 36 and a = X mod 37 give signed((g - a) mod 37) = X // 36 and X = g + 36*K; the analogue binds rung 0 for the 1,260 states with |K| <= 17 and rung 1 for the 72 states with |K| = 18 (the contract's window is -P//2 < K < P//2), and boundary_X returns X for all 1,332.",
+     "rids": [],
+     "status": "PASS",
+     "window": "all 1,332 states",
+     "observed": "gates 4, mismatches 0 | 1332 states: 1260 at rung 0 (|K| <= 17), 72 at rung 1 (|K| = 18); 0 failures; boundary_X exact for all",
+     "note": ""
+    },
+    {
+     "id": "CY3.4",
+     "claim": "The P - 1 witness at rung 0 of the cylinder, with the witness (35) as the only view: a shifted reading of the 37-anchor is admitted in exactly 72 of the 45,360 mutants (class A 2, class B 52, class C 18) and refused in all others; the formula D = d' - 2j (mod 35) predicts admission or refusal correctly in all 45,360; the independent model of the defect check (written from the contract's text, no contract code) gives the same verdict as the analogue on every mutant; a shifted reading of the 35-witness (shifts 1..34) is refused in all 42,840 mutants.",
+     "rids": [],
+     "status": "PASS",
+     "window": "every X in [-612, 647] (1,260 states) x anchor shifts 1..36 (45,360 mutants) and witness shifts 1..34 (42,840 mutants)",
+     "observed": "gates 9, mismatches 0 | 45,360 anchor mutants: 72 admitted (A 2, B 52, C 18), 2P = 72; formula wrong in 0, model differs in 0; 42,840 witness mutants, 0 admitted",
+     "note": ""
+    },
+    {
+     "id": "CY3.5",
+     "claim": "The first lift is exact and exhaustive: for every X in rung 1 of the cylinder (P = 1,332, anchor 1,333, witness 1,331; K in [-665, 665]) boundary_X recovers X; ingest binds rung 0 exactly when |X // 36| <= 17 and rung 1 otherwise (an independent test of 'the smallest rung whose window holds X'); the number of distinct K values read by the lifted pair is 1,331 = 11^3 = P - 1.",
+     "rids": [],
+     "status": "PASS",
+     "window": "all 1,772,892 states X in [-885,780, 887,111]",
+     "observed": "gates 6, mismatches 0 | 1,772,892 states: 1,260 at rung 0, 1,771,632 at rung 1; boundary_X, K_signed and the rung exact for all; 1,331 distinct K values at the lifted shell (11^3 = 1331)",
+     "note": ""
+    },
+    {
+     "id": "CY3.6",
+     "claim": "The P - 1 witness at rung 1. (S1) the natural analogue state, with views 35 and 1,331: every anchor-shift mutant at the edge is refused (0 admitted of 5,329,332), and so are the sample mutants (0 of 141,029). (S2) the witness 1,331 isolated (the base reading replaced by a reading mod 1, a device of this test): the admitted mutants are exactly the classes A (2 states), B (1,996) and C (666), 2,664 = 2 x 1,332 in all at the edge states, and in the sample exactly those that the class definitions contain; the independent model gives the S2 verdict on every mutant; the formula D = d' - 2j (mod 1,331) is correct in every mutant tested.",
+     "rids": [],
+     "status": "PASS",
+     "window": "all 4,001 states with q = X // 1,333 in {-665, -664, 664, 665} x every anchor shift 1..1,332 (5,329,332 mutants per scenario); plus the 20,147 states X = -885,780 + 88*i (i = 0..20,146) x shifts {1, 2, 3, 36, 37, 1331, 1332} (141,029 mutants per scenario)",
+     "observed": "gates 15, mismatches 0 | S1: 0 admitted of 5,329,332 edge and 0 of 141,029 sample mutants; S2 (witness 1331 isolated): 2664 admitted at the edge (A 2, B 1996, C 666) and 31 in the sample (predicted 31); model and formula agree with the analogue in all",
+     "note": ""
+    },
+    {
+     "id": "CY3.7",
+     "claim": "The same classes at the contract's own star (P = 30,030, unchanged contract, preflight run first for each configuration): with the single sister 30,030 (a reading equal to the shell reading, which passes the coverage gate and adds no defect information) the witness 30,029 is the only informative view and the admitted anchor-shift mutants include the 60,060 = 2 x 30,030 predicted ones: class A (2), B (45,043), C (15,015); with the agenda's five sisters (260, 365, 584, 819, 242) every one of these 60,060 mutants is refused, at the defect of the first sister in the configuration's order whose modulus does not divide 30,030 x 30,029 (here 260), as the formula D_m = 30,030*(d' - 30,031*j) mod m says; completeness of the three classes at 30,030 is not tested here (the window has 9 x 10^8 states): it rests on the algebra, which CY3.4, CY3.6 and CY3.9 test exhaustively at P = 36 and P = 1,332 and for every even P up to 100.",
+     "rids": [],
+     "status": "FAIL",
+     "window": "the 60,060 predicted (X, shift) pairs, and 2,000 other states X = -4.5*10^8 + 450,000*i (i = 0..1,999) x shifts {1, 2, 30,029, 30,030} (8,000 mutants), under both configurations",
+     "observed": "gates 13, mismatches ['five sisters: the refusing sister is 260 for each of the 68,060 mutants (the gate sentence read literally)'] | single sister: 60060 of 60060 predicted mutants admitted, 0 of 8000 other; five sisters: 0 admitted of 68060; refusing sister for the predicted mutants {260: 60060}; for the sample {260: 4000, 365: 4000}",
+     "note": ""
+    },
+    {
+     "id": "CY3.8",
+     "claim": "Two independent decoders of K agree inside every window: the anchor read signed((g - a) mod (P+1)) and the witness read signed((low - g) mod (P-1)) both equal X // P; and for even P the window -P//2 < K < P//2 holds exactly P - 1 values of K, so the witness alone decodes K one-to-one (35 values at P = 36, 1,331 at P = 1,332, 30,029 at P = 30,030).",
+     "rids": [],
+     "status": "PASS",
+     "window": "every X of the rung-0 window of 36 (1,260), every X of the rung-1 window (1,772,892 states, the 1,260 included), and the 100,000 states X = -4.5*10^8 + 9,000*i (i = 0..99,999) of the 30,030 window (through the contract module)",
+     "observed": "gates 9, mismatches 0 | anchor and witness reads equal X // P in all windows; window sizes (35, 1331, 30029) = P - 1 for each even P",
+     "note": ""
+    },
+    {
+     "id": "CY3.9",
+     "claim": "The class sizes at every even shell by an independent model (the defect check written from the contract's text, no contract code): for every even P in 4, 6, ..., 100, over every X of the window and every shift 1..P, the admitted single-anchor-shift mutants with the witness P - 1 as the only view are exactly 2P, split into classes of sizes 2, 3P/2 - 2 and P/2 by (d', q, a) as defined above; at P = 36 the model's admitted set equals the analogue's set of CY3.4.",
+     "rids": [],
+     "status": "PASS",
+     "window": "even P from 4 to 100 (49 values); X over the window of each P; shifts 1..P; the number of mutants examined is the sum over P of (P - 1)*P*P, which is 12,833,296",
+     "observed": "gates 4, mismatches 0 | 49 even shells, 12,833,296 mutants; admitted = 2P with the three class sizes at every one; the P = 36 set equals the analogue's (72 pairs)",
+     "note": ""
+    }
+   ],
+   "connections": 0,
+   "dag": 4,
+   "frictions": [
+    "The analogue is the contract's own code with two lines replaced (S6 = (2, 3), M = 36), plus a stand-in for Config. It is trusted only as far as CY3.1 shows that the loader reproduces the contract when given the contract's own constants; it is not the contract and is not offered as a CRAM run of the Safe Basis.",
+    "The contract's sentence says 'whatever the sisters are'. CY3.4 and CY3.6 (S2) use no other informative view, which is the strictest reading; CY3.7 adds the agenda's sisters. The contract's four controls shift a reading by +1, which the witness always refuses; the edge classes need shifts that make d' = +-2 or +-(P - 1), so they are outside what the four controls exercise. This is reported as a qualifier, not as a failure of the contract.",
+    "The contract's window is -P//2 < K < P//2, which excludes K = +-P/2; for P = 36 the 72 states with K = +-18 are bound to rung 1 by ingest although the 37-reading alone could still decode them.",
+    "Shell 36 is not squarefree (2^2 x 3^2), so the contract's lanes 2 and 3 cover only the squarefree part of the shell; the shell reading itself is mod 36.",
+    "The mod-1 reading of CY3.6 (S2) is a device that removes the base witness from the view set; the contract's own state always keeps it, so S1 (the natural state) is the case that matters for the contract.",
+    "F-prereg (CY3.7): the registered gate sentence \"the refusing sister is 260 each time\" was written over all 68,060 mutants, while the claim sentence says 260 for the 60,060 class mutants. The run printed both readings: {260: 60060} for the class mutants (ok) and 64,060 of 68,060 for the literal reading (MISMATCH): the 8,000 other mutants split {260: 4000, 365: 4000}, exactly as the formula D_m = P*(d' - (P+1)*j) mod m names the first non-zero sister for every one of the 68,060 mutants (the next gate, ok). CY3.7 is therefore a recorded FAIL on that one gate; the registered text is unchanged; the follow-up CY3b states the corrected gate.",
+    "F-run: the first attempt of this run (06:48:18Z, 28.8 s) crashed in CY3.6 with IndexError: the registered sample X = -885,780 + 88*i contains 15 states of rung 0 (i = 10,059..10,073, X from -588 to 644) that have no lifted star at ingest. Its files are kept (out_attempt1_crash.txt, run_meta_attempt1_crash.json, run_attempt1_crash.py, runner_stdout_attempt1_crash.txt); nodes CY3.0 to CY3.5 of that attempt printed the same gates as the rerun. Fix in run.py only: those 15 states are lifted with the contract's own _lifted() (transduction from the active pair); the lifted readings equal (X mod 1332, X mod 1333, X mod 1331) in all 15 (0 mismatches), and the registered count of 141,029 mutants per scenario stands. The registered window text did not name these states.",
+    "F-observation: the derived classes were reproduced exactly: P = 36 gives 72 = 2 + 52 + 18 (CY3.4, all 45,360 mutants); P = 1,332 with the witness 1,331 isolated gives 2,664 = 2 + 1,996 + 666 at the edge and 31 of 141,029 in the sample (31 predicted by the class definitions); P = 30,030 with the single sister 30,030 gives 60,060 = 2 + 45,043 + 15,015 (CY3.7); all 49 even P from 4 to 100 give 2P with sizes 2, 3P/2 - 2, P/2 (CY3.9, 12,833,296 mutants). Completeness at P = 30,030 over the whole window (9 x 10^8 states) is not tested directly; it rests on the algebra that CY3.4, CY3.6 and CY3.9 test exhaustively.",
+    "F-scope: the classes concern one shifted anchor reading. The contract's T03f control shifts by +1, which the witness always refuses (D = d' - 2j with d' = +1 or -(P) never equals 0 mod P - 1 for j in -1, 0, 1), so the four controls do not exercise the edge classes. With any sister in the configuration whose modulus does not divide P*(P - 1) (260 in the agenda's configuration) none of the 2P is admitted (CY3.7, five sisters: 0 of 68,060). The qualifier therefore concerns the sentence \"whatever the sisters are\" (exact only when every sister divides P*(P - 1), for example a single sister equal to the shell), not the configurations in use.",
+    "F-S2: the mod-1 reading of CY3.6 (S2) is a device of the test. The contract's own state keeps the base witness 35 at the lifted rung; S1 shows that the pair (35, 1331) refuses all of the 2,664 + 31 class mutants (0 admitted of 5,329,332 + 141,029). By the algebra D_35 = 2*(d' - 3*j) mod 35 is 2, 2 and -2 on the classes A, B, C (derived by hand, not printed by the run)."
+   ]
+  },
+  "CY3b": {
+   "title": "follow-up to CY3.7: the corrected gate on which sister refuses the edge-class mutants at P = 30,030",
+   "run_kind": "CRAM run",
+   "prereg_sha256": "4d6c2368282a8407dd25c3ef260abb8fa58772e81516545255770c4eabd7dd96",
+   "criteria": [
+    {
+     "id": "CY3b.1",
+     "claim": "Under the agenda's five sisters (260, 365, 584, 819, 242, in this order, then the witness 30,029 as the contract's last view) every one of the 68,060 mutants of CY3.7 is refused at a defect, and the refusing sister is the first view in that order whose modulus does not divide 30,030*(d' - 30,031*j) (d' = a' - a, j the wrap of the signed kappa): 260 for all 60,060 class mutants; and for the 8,000 others 260 for the shifts 1 and 30,030 and 365 for the shifts 2 and 30,029 at every one of the 2,000 states. A mutant that lists the views in the order 365, 260, 584, 819, 242, 30,029 names a different sister than the contract at 64,060 of the 68,060 mutants (the 60,060 class mutants and the 4,000 sample mutants with the shifts 1 and 30,030).",
+     "rids": [],
+     "status": "PASS",
+     "window": "the 60,060 class pairs (X, shift) of CY3.7, classes A 2, B 45,043, C 15,015, and the 8,000 pairs X = -4.5*10^8 + 450,000*i (i = 0..1,999) x shifts {1, 2, 30,029, 30,030}",
+     "observed": "gates 10, mismatches 0 | 68,060 mutants, 0 admitted; class mutants {260: 60060}; sample by (shift, sister) {(1, 260): 2000, (2, 365): 2000, (30029, 365): 2000, (30030, 260): 2000}; the formula names the refusing sister in all (differences 0); the reordered mutant differs at 64,060",
+     "note": ""
+    }
+   ],
+   "connections": 0,
+   "dag": 0,
+   "frictions": [
+    "CY3.7 keeps its recorded FAIL; CY3b.1 adds the corrected gate. The class split is the same one CY3.7 printed, so this node cannot count as independent confirmation of it.",
+    "F-origin: CY3b restates the corrected gate of CY3.7 (the refusing sister is 260 for the 60,060 class mutants only; the 8,000 others split by shift). CY3.7 keeps its recorded FAIL. The split was printed by CY3.7 before this node was written, so CY3b.1 is a restatement with a per-shift form of the prediction (computed by a formula-only script before registering), not an independent confirmation of the class split.",
+    "F-run: the first attempt of CY3b/run.py (06:52:34Z, 22 ms) stopped at a SyntaxError in my own script (an augmented assignment on a conditional expression) before any state was read; its output is kept as out_attempt1_syntax_error.txt; the rerun is the result."
+   ]
+  },
   "L1": {
    "title": "The repository's own Lean proof checker on formal/universal, Lean 4.27.0-rc1 (pinned)",
    "run_kind": "offline exact-integer batch",
@@ -5889,8 +6046,8 @@
   }
  ],
  "totals": {
-  "PASS": 351,
-  "FAIL": 25,
+  "PASS": 362,
+  "FAIL": 26,
   "BLOCKED": 18,
   "NOT_RUN": 2
  }

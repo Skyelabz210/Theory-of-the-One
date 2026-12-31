@@ -59,11 +59,14 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY0](tests/CY0/) | replay of the owner's verifier, number by number against the paper | batch | 10 | 0 | 0 | 0 |
 | [CY1](tests/CY1/) | adjacent-anchor winding law for every shell H, star anchors c*H +- 1, the joint step, observation fibres and… | batch | 7 | 0 | 0 | 0 |
 | [CY2](tests/CY2/) | the cylinder as sister trays 36, 37, 73, 1332 of the 30,030 tray, under the unchanged contract | CRAM run | 5 | 1 | 0 | 0 |
+| [CY2b](tests/CY2b/) | follow-up to CY2.2: a valid mutant for the K_overlap guard at sister 36 | CRAM run | 1 | 0 | 0 | 0 |
+| [CY3](tests/CY3/) | the local star pair (36, 37): analogue of the contract, its controls, exhaustive states, the P-1 witness clas… | CRAM run | 9 | 1 | 0 | 0 |
+| [CY3b](tests/CY3b/) | follow-up to CY3.7: the corrected gate on which sister refuses the edge-class mutants at P = 30,030 | CRAM run | 1 | 0 | 0 | 0 |
 
-**Totals over 32 finished tests (excluding the replay table below):** PASS 351, FAIL 25, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 35 finished tests (excluding the replay table below):** PASS 362, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 3 of 11 planned (CY0, CY1, CY2); not yet finished: CY3, CY4, CY5, CY6, CY7, CY8, CY9, CY10.
+Cylinder frame (36 | 37) tests finished: 4 of 11 planned (CY0, CY1, CY2, CY3); not yet finished: CY4, CY5, CY6, CY7, CY8, CY9, CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -280,6 +283,9 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
 - **CY2.2** `FAIL`  
   claim: The contract's own overlapping-sister read K_overlap at each cylinder sister gives K_M mod a, where K_M = X // 30030 is the winding over the 30,030 shell: sister 36 (d = 6, a = 6), sister 37 (d = 1, a = 37), sister 73 (d = 1, a = 73) and sister 1332 (d = gcd(30030, 1332) = 6, a = 222, m = 5005).  
   observed: gates 8, mismatches ['mutant sister 36 inverse factor left out (pow(5005, -1, 6) = 1)'] \| exceptions per sister {36: 0, 37: 0, 73: 0, 1332: 0}; mutant disagreements per sister {36: 0, 37: 39908, 73: 40448, 1332: 39908}; inverse factors {36: 1, 37: 29, 73: 46, 1332: 211}
+- **CY3.7** `FAIL`  
+  claim: The same classes at the contract's own star (P = 30,030, unchanged contract, preflight run first for each configuration): with the single sister 30,030 (a reading equal to the shell reading, which passes the coverage gate and adds no defect information) the witness 30,029 is the only informative vi…  
+  observed: gates 13, mismatches ['five sisters: the refusing sister is 260 for each of the 68,060 mutants (the gate sentence read literally)'] \| single sister: 60060 of 60060 predicted mutants admitted, 0 of 8000 other; five sisters: 0 admitted of 68060; refusing sister for the predicted mutants {260: 60060}…
 
 ## 2. Verified findings (curated; each cites its test)
 
@@ -305,11 +311,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**38 of 53 shards started, 23 ledger-complete; 12099 records; 826 ledger lines of 2545 assigned files.**
+**39 of 53 shards started, 23 ledger-complete; 12804 records; 898 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3105, observation 1393, test_node 1343, definition 1175, rule 1088, theorem 1070, identity 436, law 397, control 345, lemma 337, decision 277, correction 266, gate 253, open_question 248, ...
+Records by kind: result 3296, observation 1450, test_node 1374, definition 1235, theorem 1182, rule 1147, identity 443, law 403, lemma 396, control 357, decision 293, correction 282, open_question 279, gate 265, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 12099 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 12804 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -326,7 +332,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | core-laws-01 | 44 | 44 | 633 | complete |
 | crc-03 | 118 | 0 | 0 | not started |
 | crc-05 | 128 | 0 | 0 | not started |
-| crc-07 | 1 | 1 | 14 | complete |
+| crc-07 | 1 | 1 | 15 | complete |
 | crc-10 | 164 | 0 | 0 | not started |
 | crc-13 | 1 | 1 | 17 | complete |
 | docs-reviews-01 | 31 | 19 | 939 | in progress |
@@ -338,10 +344,10 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-02 | 46 | 0 | 0 | not started |
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
-| m-03 | 261 | 85 | 399 | in progress |
-| m-04 | 146 | 13 | 150 | in progress |
-| m-05 | 75 | 24 | 390 | in progress |
-| m-06 | 105 | 0 | 0 | not started |
+| m-03 | 261 | 117 | 593 | in progress |
+| m-04 | 146 | 26 | 283 | in progress |
+| m-05 | 75 | 36 | 528 | in progress |
+| m-06 | 105 | 15 | 239 | in progress |
 | m-07 | 13 | 0 | 0 | not started |
 | m-08 | 64 | 0 | 0 | not started |
 | m-09 | 100 | 0 | 0 | not started |
@@ -493,9 +499,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**153 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 61 PENDING.**
+**157 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 65 PENDING.**
 
-<details open><summary>PENDING: 61 nodes</summary>
+<details open><summary>PENDING: 65 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -560,6 +566,10 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY0-D2 | CY0 | The script is a reference verifier with finite windows (10^7, 10^5, 10^9 for the cubic shells) | run CY6 (10^8), CY8 (k <= 400,000), CY9 (c <= 10^7) |
 | CY1-D1 | CY1 | An identity failure in CY1.1 or CY1.3 is not expected; if one occurs it is an implementation error to find first | fix the harness, then rerun under a new id (CY1b) |
 | CY2-D1 | CY2 | If CY2.0 fails coverage for a configuration, the failing gate names the missing lane; sisters are then re-declared, never the Safe Basis | add the sister the gate names (sister_for) |
+| CY3-D1 | CY3 | Hedge in the contract text: 'a wrong reading at P + 1 always shows at P - 1, whatever the sisters are'. Converted into CY3.4, CY3.6, CY3.7 and CY3.9 with a derived prediction. | report to the owner as a qualifier (window edge; sisters whose modulus divides P(P-1) add nothing; the lifted rung is protected by the base witness); the owner decides whether the contract… |
+| CY3-D2 | CY3 | If the derived count differs from 2P, the derivation (not the contract) is wrong: list the admitted (X, shift) pairs not in classes A, B, C and re-derive | a follow-up test CY3b with the corrected derivation |
+| CY3-D3 | CY3 | Which sisters close the exceptions at P = 30,030: those with m not dividing 30,030 * 30,029 | state as a design note for sister selection |
+| CY3-D4 | CY3 | What the base witness adds at the lifted rung (CY3.6 S1 against S2): the pair of witnesses 35 and 1,331 together refuse what each leaves open | state as a design note; a general statement for every lift is the algebra D_m = P(d' - (P+1)j) mod m for each view m |
 
 </details>
 
@@ -1037,17 +1047,48 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(171 test-recorded frictions in total)
+<details><summary>CY2b: 3</summary>
+
+- The mutant is a different one from the registered guard of CY2.2; CY2.2 keeps its recorded FAIL.
+- F-origin: CY2b exists because the registered guard of CY2.2 was wrong at sister 36 (my preregistration error: pow(5005, -1, 6) = 1, so leaving the factor out changes nothing). CY2.2 keeps its recorded FAIL; CY2b.1 adds a mutant that does differ (the factor replaced by -1, that is 5 mod 6) and shows that the read at sister 36 needs no inverse at all (M/d = 5005 = 1 mod 6).
+- F-observation: the mutant -1 agrees with the true read exactly where K_M = X // 30030 is 0 or 3 mod 6 (14,214 of the 41,870 X); it disagrees at 27,656 X, the set equal to the independently defined one.
+
+</details>
+
+<details><summary>CY3: 10</summary>
+
+- The analogue is the contract's own code with two lines replaced (S6 = (2, 3), M = 36), plus a stand-in for Config. It is trusted only as far as CY3.1 shows that the loader reproduces the contract when given the contract's own constants; it is not the contract and is not offered as a CRAM run of the Safe Basis.
+- The contract's sentence says 'whatever the sisters are'. CY3.4 and CY3.6 (S2) use no other informative view, which is the strictest reading; CY3.7 adds the agenda's sisters. The contract's four controls shift a reading by +1, which the witness always refuses; the edge classes need shifts that make d' = +-2 or +-(P - 1), so they are outside what the four controls exercise. This is reported as a qualifier, not as a failure of the contract.
+- The contract's window is -P//2 < K < P//2, which excludes K = +-P/2; for P = 36 the 72 states with K = +-18 are bound to rung 1 by ingest although the 37-reading alone could still decode them.
+- Shell 36 is not squarefree (2^2 x 3^2), so the contract's lanes 2 and 3 cover only the squarefree part of the shell; the shell reading itself is mod 36.
+- The mod-1 reading of CY3.6 (S2) is a device that removes the base witness from the view set; the contract's own state always keeps it, so S1 (the natural state) is the case that matters for the contract.
+- F-prereg (CY3.7): the registered gate sentence "the refusing sister is 260 each time" was written over all 68,060 mutants, while the claim sentence says 260 for the 60,060 class mutants. The run printed both readings: {260: 60060} for the class mutants (ok) and 64,060 of 68,060 for the literal reading (MISMATCH): the 8,000 other mutants split {260: 4000, 365: 4000}, exactly as the formula D_m = P*(d' - (P+1)*j) mod m names the first non-zero sister for every one of the 68,060 mutants (the next gate, ok). CY3.7 is therefore a recorded FAIL on that one gate; the registered text is unchanged; the follow-up CY3b states the corrected gate.
+- F-run: the first attempt of this run (06:48:18Z, 28.8 s) crashed in CY3.6 with IndexError: the registered sample X = -885,780 + 88*i contains 15 states of rung 0 (i = 10,059..10,073, X from -588 to 644) that have no lifted star at ingest. Its files are kept (out_attempt1_crash.txt, run_meta_attempt1_crash.json, run_attempt1_crash.py, runner_stdout_attempt1_crash.txt); nodes CY3.0 to CY3.5 of that attempt printed the same gates as the rerun. Fix in run.py only: those 15 states are lifted with the contract's own _lifted() (transduction from the active pair); the lifted readings equal (X mod 1332, X mod 1333, X mod 1331) in all 15 (0 mismatches), and the registered count of 141,029 mutants per scenario stands. The registered window text did not name these states.
+- F-observation: the derived classes were reproduced exactly: P = 36 gives 72 = 2 + 52 + 18 (CY3.4, all 45,360 mutants); P = 1,332 with the witness 1,331 isolated gives 2,664 = 2 + 1,996 + 666 at the edge and 31 of 141,029 in the sample (31 predicted by the class definitions); P = 30,030 with the single sister 30,030 gives 60,060 = 2 + 45,043 + 15,015 (CY3.7); all 49 even P from 4 to 100 give 2P with sizes 2, 3P/2 - 2, P/2 (CY3.9, 12,833,296 mutants). Completeness at P = 30,030 over the whole window (9 x 10^8 states) is not tested directly; it rests on the algebra that CY3.4, CY3.6 and CY3.9 test exhaustively.
+- F-scope: the classes concern one shifted anchor reading. The contract's T03f control shifts by +1, which the witness always refuses (D = d' - 2j with d' = +1 or -(P) never equals 0 mod P - 1 for j in -1, 0, 1), so the four controls do not exercise the edge classes. With any sister in the configuration whose modulus does not divide P*(P - 1) (260 in the agenda's configuration) none of the 2P is admitted (CY3.7, five sisters: 0 of 68,060). The qualifier therefore concerns the sentence "whatever the sisters are" (exact only when every sister divides P*(P - 1), for example a single sister equal to the shell), not the configurations in use.
+- F-S2: the mod-1 reading of CY3.6 (S2) is a device of the test. The contract's own state keeps the base witness 35 at the lifted rung; S1 shows that the pair (35, 1331) refuses all of the 2,664 + 31 class mutants (0 admitted of 5,329,332 + 141,029). By the algebra D_35 = 2*(d' - 3*j) mod 35 is 2, 2 and -2 on the classes A, B, C (derived by hand, not printed by the run).
+
+</details>
+
+<details><summary>CY3b: 3</summary>
+
+- CY3.7 keeps its recorded FAIL; CY3b.1 adds the corrected gate. The class split is the same one CY3.7 printed, so this node cannot count as independent confirmation of it.
+- F-origin: CY3b restates the corrected gate of CY3.7 (the refusing sister is 260 for the 60,060 class mutants only; the 8,000 others split by shift). CY3.7 keeps its recorded FAIL. The split was printed by CY3.7 before this node was written, so CY3b.1 is a restatement with a per-shift form of the prediction (computed by a formula-only script before registering), not an independent confirmation of the class split.
+- F-run: the first attempt of CY3b/run.py (06:52:34Z, 22 ms) stopped at a SyntaxError in my own script (an augmented assignment on a conditional expression) before any state was read; its output is kept as out_attempt1_syntax_error.txt; the rerun is the result.
+
+</details>
+
+(187 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 23 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 12099 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 12804 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 3 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 4 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 
