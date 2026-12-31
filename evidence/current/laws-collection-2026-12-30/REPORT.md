@@ -62,11 +62,12 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY2b](tests/CY2b/) | follow-up to CY2.2: a valid mutant for the K_overlap guard at sister 36 | CRAM run | 1 | 0 | 0 | 0 |
 | [CY3](tests/CY3/) | the local star pair (36, 37): analogue of the contract, its controls, exhaustive states, the P-1 witness clas… | CRAM run | 9 | 1 | 0 | 0 |
 | [CY3b](tests/CY3b/) | follow-up to CY3.7: the corrected gate on which sister refuses the edge-class mutants at P = 30,030 | CRAM run | 1 | 0 | 0 | 0 |
+| [CY4](tests/CY4/) | sign geometry of the cylinder: the four CRT sign maps, Proposition 3 at every shell, the 11-orbit, the double… | batch | 6 | 0 | 0 | 0 |
 
-**Totals over 35 finished tests (excluding the replay table below):** PASS 362, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 36 finished tests (excluding the replay table below):** PASS 368, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 4 of 11 planned (CY0, CY1, CY2, CY3); not yet finished: CY4, CY5, CY6, CY7, CY8, CY9, CY10.
+Cylinder frame (36 | 37) tests finished: 5 of 11 planned (CY0, CY1, CY2, CY3, CY4); not yet finished: CY5, CY6, CY7, CY8, CY9, CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -311,11 +312,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**40 of 53 shards started, 23 ledger-complete; 13083 records; 963 ledger lines of 2545 assigned files.**
+**40 of 53 shards started, 23 ledger-complete; 14089 records; 1072 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3366, observation 1472, test_node 1404, definition 1271, theorem 1209, rule 1184, identity 447, lemma 406, law 404, control 372, decision 294, open_question 293, correction 286, gate 266, ...
+Records by kind: result 3586, observation 1564, test_node 1504, definition 1405, theorem 1297, rule 1273, lemma 476, identity 469, control 412, law 410, open_question 332, correction 309, gate 307, decision 301, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 13083 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14089 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -344,11 +345,11 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-02 | 46 | 0 | 0 | not started |
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
-| m-03 | 261 | 144 | 712 | in progress |
-| m-04 | 146 | 26 | 322 | in progress |
-| m-05 | 75 | 49 | 600 | in progress |
-| m-06 | 105 | 39 | 254 | in progress |
-| m-07 | 13 | 1 | 34 | in progress |
+| m-03 | 261 | 212 | 977 | in progress |
+| m-04 | 146 | 33 | 540 | in progress |
+| m-05 | 75 | 59 | 851 | in progress |
+| m-06 | 105 | 61 | 464 | in progress |
+| m-07 | 13 | 3 | 96 | in progress |
 | m-08 | 64 | 0 | 0 | not started |
 | m-09 | 100 | 0 | 0 | not started |
 | m-10 | 71 | 0 | 0 | not started |
@@ -499,9 +500,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**157 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 65 PENDING.**
+**158 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 66 PENDING.**
 
-<details open><summary>PENDING: 65 nodes</summary>
+<details open><summary>PENDING: 66 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -570,6 +571,7 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY3-D2 | CY3 | If the derived count differs from 2P, the derivation (not the contract) is wrong: list the admitted (X, shift) pairs not in classes A, B, C and re-derive | a follow-up test CY3b with the corrected derivation |
 | CY3-D3 | CY3 | Which sisters close the exceptions at P = 30,030: those with m not dividing 30,030 * 30,029 | state as a design note for sister selection |
 | CY3-D4 | CY3 | What the base witness adds at the lifted rung (CY3.6 S1 against S2): the pair of witnesses 35 and 1,331 together refuse what each leaves open | state as a design note; a general statement for every lift is the algebra D_m = P(d' - (P+1)j) mod m for each view m |
+| CY4-D1 | CY4 | Hedge in the paper: the Klein four-group is 'the' sign structure. Converted into CY4.6, which counts every involution of Z/1332 (8, not 4) and places the half-turn 667 of the prime 7 among… | state in the report that the Klein group is the two-lane subgroup of the 2-torsion of the unit group (the extra four need the factors 4 and 9 of the shell separately) |
 
 </details>
 
@@ -1078,17 +1080,28 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(187 test-recorded frictions in total)
+<details><summary>CY4: 6</summary>
+
+- The paper reads X as non-negative; the sign maps act on residues (r, s), so they are the same for signed X (the pair (r, s) is read for a signed X by floor division). CY4.2 works on residue states, not on X, for that reason.
+- The base-inversion formula K' = K - 2r - eps is not in the paper (it gives the full and the anchor maps only); it is derived here by the same substitution and tested like the other two.
+- The paper's statement that the CRT sign configurations form a Klein four-group is correct; CY4.6 adds that the 2-torsion of the unit group of Z/1332 is larger (order 8) because the shell is not squarefree. This is an addition, not a correction.
+- F-observation: the paper's remark that "the prime property is additional to the involution property" is exact: b = 2H + 1 inverts the anchor lane at all 199 shells H = 2..200 although b is composite at 122 of them (first H = 4, b = 9); the Cunningham-type coincidence at H = 36 (37 and 73 both prime) is a property of the integers 37 and 73, not of the involution.
+- F-observation: the half-turn 667 = 7^9 of the prime 7 in the paper's spectrum is one of the four involutions of Z/1332 that are not CRT sign maps of the two lanes (36, 37): it equals 3 mod 4, 1 mod 9 and 1 mod 37, so it inverts the sign mod 4 only; the half-turns 73 (primes 5 and 13) and 1331 (prime 11) are sign maps. The paper's 'role discrimination' remark says that 7's 9-step anchor cycle is not the 11-generated full inversion; CY4.6 adds that 667 is not any of the four CRT sign maps at all. This is an addition to the paper's sentence, not a correction of it.
+- F-scope: the paper reads X as non-negative while the contract allows signed X; every state in CY4 is a pair of residues (r, s), which is the same for a signed X (read by floor division), so the sign maps and Proposition 3 carry over unchanged. The base-inversion formula K' = K - 2r - eps is not in the paper; it was derived before the run and passed with the other two.
+
+</details>
+
+(193 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 23 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 13083 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14089 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 4 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 5 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 
