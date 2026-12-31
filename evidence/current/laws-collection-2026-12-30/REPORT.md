@@ -63,11 +63,13 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY3](tests/CY3/) | the local star pair (36, 37): analogue of the contract, its controls, exhaustive states, the P-1 witness clas… | CRAM run | 9 | 1 | 0 | 0 |
 | [CY3b](tests/CY3b/) | follow-up to CY3.7: the corrected gate on which sister refuses the edge-class mutants at P = 30,030 | CRAM run | 1 | 0 | 0 | 0 |
 | [CY4](tests/CY4/) | sign geometry of the cylinder: the four CRT sign maps, Proposition 3 at every shell, the 11-orbit, the double… | batch | 6 | 0 | 0 | 0 |
+| [CY5](tests/CY5/) | the Safe Basis in the 36 \| 37 spectrum: discrete logarithms, orders, characters and half-turns of the six la… | batch | 9 | 0 | 0 | 0 |
+| [CY6](tests/CY6/) | twin products on the 36 \| 37 cylinder: the exact identity, the 18-phase selection rule (Proposition 4) by al… | batch | 7 | 0 | 0 | 0 |
 
-**Totals over 36 finished tests (excluding the replay table below):** PASS 368, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 38 finished tests (excluding the replay table below):** PASS 384, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 5 of 11 planned (CY0, CY1, CY2, CY3, CY4); not yet finished: CY5, CY6, CY7, CY8, CY9, CY10.
+Cylinder frame (36 | 37) tests finished: 7 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6); not yet finished: CY7, CY8, CY9, CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -312,11 +314,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**40 of 53 shards started, 23 ledger-complete; 14089 records; 1072 ledger lines of 2545 assigned files.**
+**40 of 53 shards started, 23 ledger-complete; 14271 records; 1095 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3586, observation 1564, test_node 1504, definition 1405, theorem 1297, rule 1273, lemma 476, identity 469, control 412, law 410, open_question 332, correction 309, gate 307, decision 301, ...
+Records by kind: result 3594, observation 1581, test_node 1557, definition 1433, theorem 1314, rule 1290, lemma 483, identity 477, control 415, law 411, open_question 336, correction 312, gate 309, decision 306, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14089 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14271 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -346,10 +348,10 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
 | m-03 | 261 | 212 | 977 | in progress |
-| m-04 | 146 | 33 | 540 | in progress |
-| m-05 | 75 | 59 | 851 | in progress |
-| m-06 | 105 | 61 | 464 | in progress |
-| m-07 | 13 | 3 | 96 | in progress |
+| m-04 | 146 | 47 | 620 | in progress |
+| m-05 | 75 | 60 | 872 | in progress |
+| m-06 | 105 | 68 | 515 | in progress |
+| m-07 | 13 | 4 | 126 | in progress |
 | m-08 | 64 | 0 | 0 | not started |
 | m-09 | 100 | 0 | 0 | not started |
 | m-10 | 71 | 0 | 0 | not started |
@@ -500,9 +502,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**158 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 66 PENDING.**
+**162 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 70 PENDING.**
 
-<details open><summary>PENDING: 66 nodes</summary>
+<details open><summary>PENDING: 70 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -572,6 +574,10 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY3-D3 | CY3 | Which sisters close the exceptions at P = 30,030: those with m not dividing 30,030 * 30,029 | state as a design note for sister selection |
 | CY3-D4 | CY3 | What the base witness adds at the lifted rung (CY3.6 S1 against S2): the pair of witnesses 35 and 1,331 together refuse what each leaves open | state as a design note; a general statement for every lift is the algebra D_m = P(d' - (P+1)j) mod m for each view m |
 | CY4-D1 | CY4 | Hedge in the paper: the Klein four-group is 'the' sign structure. Converted into CY4.6, which counts every involution of Z/1332 (8, not 4) and places the half-turn 667 of the prime 7 among… | state in the report that the Klein group is the two-lane subgroup of the 2-torsion of the unit group (the extra four need the factors 4 and 9 of the shell separately) |
+| CY5-D1 | CY5 | Post-hoc observation found while piloting this test (not registered as a claim of the paper): the primitive roots of 37 among the Safe Basis are exactly {2, 5, 13}, the two parking lanes (2… | register CY5c after the CY5 result is on record |
+| CY5-D2 | CY5 | Hedge in the paper: 'specific to the 36-37 context, not universal prime labels'. Converted into the same replication: the table is recomputed at other anchors so that what is specific and w… | report per anchor which entries recur |
+| CY6-D1 | CY6 | Hedge in the paper: Proposition 4 is stated as a rule for twin primes on the 36-37 cylinder only. Converted into CY6.6, which measures what carries over to the shells H dividing 36 and find… | extend to the shells H dividing 36 for cousin and sexy products in CY7, where the anchor-containing pairs are (37,41), (31,37) and (37,43) |
+| CY6-D2 | CY6 | The uniformity statistic is below its expectation (19.7 and 18.1 against 34): a possible reading is that twin pairs are spread over the classes more evenly than chance. Hedge converted into… | state the two ratios side by side |
 
 </details>
 
@@ -1091,17 +1097,45 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(193 test-recorded frictions in total)
+<details><summary>CY5: 9</summary>
+
+- The paper's table is 'verified by exact powering'; CY5 repeats it by structure (logarithms, subgroups, the unit-group order histogram) and by direct definition (CY5.6), so a slip in one route would show as a disagreement with the other.
+- The repository's prime-family directive says that 13 'fails' the Ramanujan partition congruence and quotes 'best delta 10.5%'. For the partition function p(n) that is what CY5.8 finds (no offset works at 13; best 11.30% in this window, so the quoted percentage is window-dependent), but for Andrews' spt(n) the prime 13 does carry a congruence, spt(13n+6) = 0 mod 13. The two statements concern different functions and do not conflict; the scope is recorded here so that 'fails' is not read as 'carries no congruence of any kind'.
+- The classical column is tested only inside the stated windows (p to 3,000, spt to 700); the statements beyond are the cited theorems. Status: VERIFIED-IN-WINDOW, not PROVED here.
+- F-observation: the anchor inversion 73 is the half-turn of 243 of the 405 even-order units of Z/1332 (3/5), and each of the other six involutions of 593, 665, 667, 739, 1259, 1331 is the half-turn of exactly 27. The cause is the 2-part C2 x C2 x C4 of the unit group: the cyclic factor C4 sits on the anchor lane 37 (36 = 4*9), so its involution is the half-turn of every element of order 4. This explains why 5 and 13 (order 36) share the midpoint 73; it is a property of the integer 36 = 4*9, not of primality.
+- F-observation: the agenda sister 260 = 2^2*5*13 is 7*37 + 1, so the paper's identity 2^2*5*13 = 1 (mod 37) says that the agenda's sister reads 1 on the anchor and K = 7 on the cylinder; 365 = 5*73 and 584 = 8*73 carry the doubled anchor 73. Recorded as exact facts; no claim is made about why the agenda chose them.
+- F-post-hoc: the primitive roots of 37 among the Safe Basis are exactly {2, 5, 13} (the parking lanes 2 and 5 and the boundary lane 13). This appeared while piloting CY5 and is NOT a claim of the paper. With each prime a primitive root with probability 1/3 and a particular 3-set matching a given role grouping with chance 1 in 20, it has no evidential weight alone; it is converted into a prospective replication (DAG node CY5-D1, to be registered as CY5c before it is computed).
+- F-scope: the classical column is tested only inside its windows (p to 3,000, spt to 700); beyond them the statements are the cited theorems (Ramanujan; Andrews). Status VERIFIED-IN-WINDOW.
+- F-tension: the repository's prime-family directive says 13 'fails' the Ramanujan partition congruence and quotes a best offset of 10.5%. For p(n) this is confirmed (no offset of 13 vanishes; best 13/115 at offset 11 in this window, so the percentage is window-dependent and 10.5% is not reproduced here), but for Andrews' spt(n) the prime 13 does carry a congruence, spt(13n+6) = 0 mod 13. Both hold; they concern different functions. Recorded so that 'fails' is not read as 'carries no congruence of any kind'.
+- F-observation: the paper cautions that the denominator of B12 (2730) and the local closure 11^3 + 1 = 1332 are different theorems. CY5.9 confirms the arithmetic of the first (2730*11 = 30,030, the contract's one internal split) and tests nothing about causation, in line with the paper.
+
+</details>
+
+<details><summary>CY6: 9</summary>
+
+- The paper's example '(37,39)' is not of the form (6k-1,6k+1); the branch it stands for contains only composites (smallest 185 = 5*37), so the conclusion of Proposition 4 stands. This is a slip of the example, not of the statement.
+- The count sentence 'twin pairs, 5 <= p < p+2 <= 10^7: 58,979' is reproduced exactly; the published count 58,980 includes (3,5), which the paper excludes by writing 5 <= p.
+- The chi-square statistics (about 19.7 at 10^7 and 18.1 at 10^8, on 34 degrees of freedom) are below their expectation of 34; the upper tail is what the gate tests, since an extra exclusion would raise the statistic. Under-dispersion is the usual behaviour of prime counts in residue classes (their error terms are smaller than Poisson noise).
+- The exception clause in CY6.6 is mine: the first formulation was wrong at three shells and was refuted by the pilot before registration, as the CY6.6 text states.
+- F-prereg: the first formulation of the shell rule (CY6.6) always removed the phase H - 1 and was refuted by the pilot at H = 6, 12, 18 before registration; the registered text carries the exception clause and keeps the first formulation as the mutant (refused at three of four shells). The correction is mine, not the paper's.
+- F-observation: the paper's remark that its results are 'specific to the 36-37 context' is exact in a precise sense: the forbidden phase K = 35 of the 18-phase rule is forbidden because 37 is an isolated prime (35 and 39 are composite). On the shells H = 6, 12, 18 the anchors 7, 13, 19 belong to twin pairs ((5,7), (11,13), (17,19)), the phase H - 1 occurs, and the phase sets have (A+1)/2 members.
+- F-slip: the paper's second example '(37,39)' is not of the form (6k-1,6k+1); the branch it stands for contains only composites (smallest 185 = 5*37). The conclusion of Proposition 4 stands.
+- F-statistic: the chi-square values (1162754/58979 at 10^7 and 7991464/440311 at 10^8, about 19.7 and 18.1 on 34 degrees of freedom) are below their expectation; the gate tests the upper tail, the direction an extra exclusion would move. The ordinary-prime control over the 432 cells (CY7) will be compared side by side.
+- F-extension: the 10^8 window and the shells H dividing 36 go beyond the paper; the published twin counts 58,980 and 440,312 include (3,5), which the paper (and CY6) excludes.
+
+</details>
+
+(211 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 23 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14089 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14271 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 5 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 7 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 
