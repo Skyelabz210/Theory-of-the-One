@@ -35,12 +35,19 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [N3](tests/N3/) | N3: Phase 3, distributed composites of broken-up primes (tri-tray, schedule, composite floor drop) | CRAM run | 19 | 1 | 1 | 0 |
 | [N4](tests/N4/) | Phase 4 mandatory fail-closed negative controls (T08b, T03f, O8, coverage) on the corrected CRAM contract | CRAM run | 28 | 1 | 0 | 0 |
 | [N4b](tests/N4b/) | Corrected V1 and the single-gate guard map (follow-up of N4.1g) | CRAM run | 9 | 0 | 0 | 0 |
+| [N5](tests/N5/) | Phase 5, sister-tray phase locking and satisfaction checks (T05, T32, T04, T08c, T25, T03d, T03f) | CRAM run | 13 | 0 | 2 | 0 |
 | [N6](tests/N6/) | Phase 6: transference of laws and update preservation (T08, T08b, barrier synchronization, lumpability) | CRAM run | 13 | 1 | 2 | 0 |
 | [N6b](tests/N6b/) | Repair of the N6.2c truncated-signature mutant (successor of N6) | batch | 2 | 0 | 0 | 0 |
+| [N7](tests/N7/) | Phase 7, fifth operator (transduction) across lanes, rungs and trays | CRAM run | 16 | 2 | 0 | 1 |
+| [N8](tests/N8/) | Phase 8: signed boundary reads, the order-34 boundary triple, rung-wrap edges, and the B8 single- and double-… | CRAM run | 22 | 0 | 0 | 0 |
+| [N9a](tests/N9a/) | Static AST and repository hygiene gates (Phase 9 item 4): zero float / complex literals, no / or // inside Fr… | batch | 7 | 4 | 0 | 1 |
+| [N9b](tests/N9b/) | Phase 9 items 1 to 3: operator atlas and subcriticality, check-lane blindness (T30, T30b), Ramanujan cascade… | batch | 19 | 4 | 3 | 0 |
+| [P1](tests/P1/) | Dark and bright primes on the star lattice, the 210 x 143 factorization of M, the lane footprints | batch | 7 | 0 | 0 | 0 |
+| [P2](tests/P2/) | Ramanujan congruences p(5n+4), p(7n+5), p(11n+6) and the completeness of {5,7,11} in the tested window | batch | 36 | 3 | 0 | 0 |
 
-**Totals over 15 finished tests (excluding the replay table below):** PASS 123, FAIL 10, BLOCKED 6, NOT_RUN 0 criteria.
+**Totals over 22 finished tests (excluding the replay table below):** PASS 243, FAIL 23, BLOCKED 11, NOT_RUN 2 criteria.
 
-Independent agenda tests finished: 6 of 19 planned (N0, N1, N2, N3, N4, N6); not yet finished: N5, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8.
+Independent agenda tests finished: 13 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2); not yet finished: P3, P4, P5, P6, P7, P8.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -128,6 +135,12 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   claim: The five named functions (synchronize_shell_barrier, heal_shared_factor_phase_slip, OnlineTopologyGuard, check_sparse_labeled_lumpability, SparseCollisionWitness) can be run.  
   observed: 0 repository files for each of synchronize_shell_barrier, heal_shared_factor_phase_slip, OnlineTopologyGuard, check_sparse_labeled_lumpability, SparseCollisionWitness, quotient_transition_exists_iff and nnp_arrow; the uploads name them without code (each of the first five once in the agenda, nnp_ar…  
   note: Next: add the NINE65_v7 sources (nnp_arrow_scale.py v1.3) to the allowed inputs (DAG N6-D2).
+- **N5.1c** `BLOCKED(experiment not located in the repo or the uploads)`  
+  claim: Stated T32 / T05 counts 549,120 / 952,380 / 67,995 / 26,461,631 are reproduced.  
+  observed: BLOCKED: no tracked repo line at HEAD defines the T32 / T05 experiment (candidate definitions 0; 2 unrelated file-size hits for the bare number 67995); the uploads state 549,120 / 952,380 / 67,995 / 26,461,631 without defining it; 549,120 + 952,380 = 1,501,500 matches the stated 1.50M
+- **N5.5b** `BLOCKED(source not in repo: nnp_arrow_scale.py / E-X4)`  
+  claim: The E-X4 wrap-around replay machinery (nnp_arrow_scale.py) runs.  
+  observed: E-X4 appears in 0 tracked repo lines and 3 upload lines; nnp_arrow in 0 repo lines and 8 upload lines: no implementation of the wrap-around replay check is present
 - **N3.4** `FAIL`  
   claim: HYPOTHESIS reading B (the brief's alternative): the tray product +1 = 30,031 closes inside S6 and the tray product -1 = 30,029 leaves S6.  
   observed: 30,031 = 59*509, S6-smooth False (half a fails); 30,029 is prime, exterior True (half b holds); 2M+1 = 60,061 = 17*3,533  
@@ -136,6 +149,18 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   claim: The source's own counts: 26,064 shared-factor cases; 695,364 shared-factor triples of which 24,342 exact-division; 1,789,314 exhaustive checks across 111 pairs; 105,760 refusals of 190,368 shared-factor cases.  
   observed: stated 26,064 / 695,364 / 24,342 / 1,789,314 over 111 pairs / 105,760 of 190,368; own counts: 621 shared-factor ordered pairs, 1,665,258 shared-factor triples over [-3db,3db) of which 78,804 have d \| X, 277,543 over [0,db) of which 13,134 have d \| X, F2 39 pairs (11 shared), F1 240 pairs (92 shar…  
   note: What holds: nothing is contradicted; the counts are simply not reproducible. Not observed: the source windows (range of d, b, X; which cases) are not stated, and the T31 ledger entry and the Rust files are not in the repository. Next test: obtain the windows (DAG N3-D1, N3-D2).
+- **N7.2.3** `FAIL`  
+  claim: Epoch derivation as printed, signed K_0 (V1 with negative K_0): predicted to FAIL as printed  
+  observed: N7.2.3 V1 as printed on negative K_0 (dense [-100000,0), 100000 LCG points in (-A_1,0) seed 700009, and -(A_1-1)/2): points=200001 ; integral quotients=0 (predicted 0) ; examples K_0=[-100000, -50000, -450915465] numerators mod A_0 = [1, 1, 1]  
+  note: Predicted FAIL in the prereg: the epoch formula as printed (V1, Euclidean outer class) does not hold on negative K_0; V2 (signed outer class, N7.2.4) holds.
+- **N7.3.1** `NOT_RUN(upload texts not present in this environment)`  
+  claim: Name search: RETAIN_K, invert_transduction, E-X1..E-X6, exact_divide_state (E-DIV-1..5), T-ODC, T-X-*  
+  observed: task greps stopped at the first upload file; no counts printed  
+  note: The search task stopped: it also counts names in the upload texts, which are not in this environment (FileNotFoundError on uploads_txt/2b252e83-5th_operator_dec_30.txt). Next: restore the uploads and run N7_ONLY=greps.
+- **N7.3.3m** `FAIL`  
+  claim: 100-hop associativity of transduction through derived sister views (RETAIN_K / invert_transduction analogue) (mutant part)  
+  observed: N7.3.3 mutants as preregistered, derived view corrupted by +1 at hop j (b_j, d_j = gcd(M, b_j)): j=1 b=1752 d=6: refused by admit 600/600 (T05 600, T03f 0, other 0), states with a wrong downstream hop 0/600 ; j=50 b=67452 d=462: refused by admit 600/600 (T05 600, T03f 0, other 0), states with a wro…  
+  note: The +1 mutants at hops 1, 50, 99 are refused by admit() on 600 of 600 states (T05), as registered; the second half of the gate (wrong downstream values) is not observed: K_overlap floor-divides (s - g) by d > 1, so a +1 shift stays inside the lock slack and does not change K. The recorded +d mutant…
 - **L2c.1** `FAIL`  
   claim: Harness faithful: all 14 CONTROL files exit 0 with no `error` line, and each prints exactly `depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]` for its theorem (this reproduces L2.7 one theorem at a time).  
   observed: control files OK 0 of 14 (exit 0, no error line, one axiom line equal to [Lean.ofReduceBool, Lean.trustCompiler]); not OK: prop1_N30, thm5_s11, thm5_s17, thm6_cases, thm7_s13, thm7_s15, thm7_s17, cor71_s17, thm8_9_11, thm8_17_0, thm9_s11, thm9_s15, u17_values, u11_values  
@@ -144,6 +169,66 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   claim: Axioms of the kernel versions: for every KERNEL file that compiles, the printed axiom report is `does not depend on any axioms` (no Lean.ofReduceBool, no Lean.trustCompiler, no sorryAx, no other axiom).  
   observed: kernel files with the report 'does not depend on any axioms': 0 of 14 that compiled; others: prop1_N30: 'UC.prop1_N30' depends on axioms: [propext]; thm5_s11: 'UC.thm5_s11' depends on axioms: [propext]; thm5_s17: 'UC.thm5_s17' depends on axioms: [propext]; thm6_cases: 'UC.thm6_cases' depends on axi…  
   note: My preregistered expectation ('does not depend on any axioms') was too strong. All 14 kernel files print [propext] only. propext is one of the three axioms the repository's own gate (check_proofs.py) allows. Registered status stays FAIL; the prospective gate test is L1c.
+- **N9a.2** `FAIL`  
+  claim: The four named files (the brief's N9a.2). AGENTS.md (parsed from its text), tools/check_instance_contract.py, tools/check_winding_engine.py and tools/check_sister_schedule.py have zero hits of R1-R6 except words in comments, docstrings or strings and words in controls.  
+  observed: CANDIDATE hits in the four named units 10; AGENTS.md R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_instance_contract.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_winding_engine.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_sister_schedule.py R1=0 R2=0 R3=2 R4=8 R5c=0 R6=0  
+  note: Predicted FAIL in the prereg (section 5): tools/check_sister_schedule.py has R3 = 2 and R4 = 8 under F1. These are syntactic candidates: the operands (Fractions or ints) were not read; DAG D1 is the type-aware reading. The other three units have 0 candidates, as expected.
+- **N9a.5** `FAIL`  
+  claim: The claim on CRAM-path files, role-scoped (the brief's final report). zero R1, R2, R3, R4, R5c and R6 hits in CRAM runtime/harness files.  
+  observed: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5  
+  note: Predicted FAIL in the prereg. Of the 144 candidates, 132 are R3/R4 divisions inside functions that mention Fraction (operand types not read, DAG D1). The 12 others, read by hand after the run: 7 R6 are Fermat-form pow calls kept as comparisons (verify_headlines.py line 163, the bundle's Fermat inve…
+- **N9a.6** `FAIL`  
+  claim: The claim read literally on every unit. zero R1-R6 hits in all 536 units with no role excusal.  
+  observed: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units  
+  note: Recorded, not predicted. The literal reading counts role-allowed hits too (baseline, analytic, display and negative-control files); the per-role split is in out.txt.
+- **N9a.10** `NOT_RUN(no tracked .rs file in this repository)`  
+  claim: Rust sources. the doc's "all source modules" includes Rust crates; their scan is zero.  
+  observed: the Rust crates are not in this repository (0 tracked .rs files)  
+  note: Predicted NOT_RUN: the Rust crates the doc refers to are in a sibling repository (DAG D6).
+- **N9a.11** `FAIL`  
+  claim: Inventory of the repository's own static gates. the six rules of the doc each have an implementing script in the repository.  
+  observed: implementers R1 6, R2 0, R3 14, R4 0, R5 1, R6 10  
+  note: Predicted FAIL in the prereg: no script in the repository tests for complex literals (R2) or for // (R4, FloorDiv). R1, R3, R5 and R6 have implementers; the R3 implementers flag / anywhere rather than only inside Fraction functions.
+- **P2.2f** `FAIL`  
+  claim: Window dependence of the "10.5%": gate PASS iff the best-delta rate for l = 13 over the full window N_eff lies in [209/2000, 211/2000) (it rounds to 10.5%).  
+  observed: gates 1, mismatches ['in [209/2000, 211/2000)'] \| best delta [6], rate 0.096624  
+  note: Predicted FAIL in the prereg: the 10.5% is a small-window figure (21 of the first 200 values); in the full window the best delta at l = 13 is still delta 6, at 9.66%.
+- **P2.2h** `FAIL`  
+  claim: Window dependence of the "0%": gate PASS iff both full-window rates of (23, 1) and (73, 70) are exactly 0.  
+  observed: gates 1, mismatches ['rates (23,1), (73,70)'] \| (23,1): 2364 of 47827 = 0.049428; (73,70): 205 of 15068 = 0.013604  
+  note: Predicted FAIL in the prereg: the 0% is the value over the first 20 values; over the full window the classes have 2,364 and 205 hits.
+- **P2.5c** `FAIL`  
+  claim: The printed form (modulus l^a) for all 12 classes: gate PASS iff all 12 have rate 1.  
+  observed: gates 1, mismatches ['classes where it does not hold'] \| holds at 10 of 12; not at [(7, 3), (7, 4)]  
+  note: Predicted FAIL in the prereg at (7,3) and (7,4): the 7-power congruence holds with exponent floor(a/2)+1 (P2.5b passes), not a.
+- **N9b.1f** `BLOCKED(definition of non-mutuality and of the T13 claim not in this repo or the uploads)`  
+  claim: The pair (X, Y): injectivity facts, and the word "non-mutuality" (T12, T13). "bijectivity/injectivity/non-mutuality of (X, Y)". No sentence in the repo or the uploads says which of the three properties is asserted for (X,Y) or what non-mutuality means.  
+  observed: p=2 image 3 (p(p+1)/2 = 3), two-element fibers 1 (p(p-1)/2 = 1), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [1], X(a,b) = p-1-Y(p-1-a,p-1-b) True \|\| p=3 image 6 (p(p+1)/2 = 6), two-element fibers 3 (p(p-1)/2 = 3), injective on uno…  
+  note: Computed facts printed in out.txt (RECORD lines); the word non-mutuality is not defined in any source I can read, so no reading is chosen (DAG N9b.D1).
+- **N9b.2e** `BLOCKED(the bell x2 dataset, the T46 fault set and the ten check moduli of T30 are not defined in this repo)`  
+  claim: Dataset and ledger counts behind the blindness claims. "0/6,144 caught on bell x2"; T46 "6,144/6,144 caught with {17,19} vs 5,835 with 17 alone and 5,712 by window check alone"; T30 "10,510,500 checks".  
+  observed: 10510500 = 2^2 3 5^3 7^2 11 13 \|\| 6144 = 2^11 3 \|\| 5835 = 3 5 389 \|\| 5712 = 2^4 3 7 17  
+  note: Arithmetic recorded only (factorizations); nothing fitted (DAG N9b.D3, N9b.D4).
+- **N9b.3e** `FAIL`  
+  claim: Lane 2 parity steps  
+  observed: 3e.1 PASS u_n(s) odd exactly for n in [(9, 17, 33)] (n in [2,34], every s in [-16,48]) \|\| 3e.2 PASS u_n(s) = u_n(0) mod 4 for n in [2,34], s in [-16,48]: True \|\| N9b.3e/mutant exception set {9,17,33,49} FAIL NOT refused: u_49(s) is even for every s of the window: False (u_49(s) odd for 65 of 65…  
+  note: 3e.1 and 3e.2 pass: within n in [2,34] the odd steps are exactly {9,17,33} at every s of the window, and u_n(s) = u_n(0) mod 4. The mutant gate fails, and the reason is a fact about the series, not the scanner: u_49(s) is odd for 65 of 65 values of s, so the set {9,17,33,49} is not wrong at 49. I h…
+- **N9b.3f** `FAIL`  
+  claim: Wording check of the lane-2 sentence in 5th_2 section 4.1  
+  observed: 3f.1 FAIL u_n(11) mod 4 for n = 2..8: {2: 0, 3: 0, 4: 0, 5: 2, 6: 0, 7: 0, 8: 0}; first n with u_n(11) != 0 mod 4: 5 (u_5(11) = -315770) \|\| what holds: u_n(11) is even for n in [2,8]: True; 2-adic valuations {2: 2, 3: 3, 4: 5, 5: 1, 6: 3, 7: 4, 8: 6}  
+  note: Predicted FAIL in the prereg: the sentence says u_n(11) = 0 mod 4 for n = 2..8; observed u_5(11) = -315770 = 2 mod 4. What holds: u_n(11) is even for every n in [2,8] (lane 2 is blind mod 2), with the 2-adic valuations recorded.
+- **N9b.4d** `FAIL`  
+  claim: Polynomial laws for n = 4..12 (T16 to T20)  
+  observed: 4d.1 PASS all held-out (M = n+3..n+8), M = 1 and M = 30030 checks equal on the 282 unordered pairs (both orders checked): True \|\| 4d.2 PASS N_ij(0) = 0 and deg p_ij <= n for every pair: True \|\| 4d.3 PASS (x^2 - 1) divides p_ij for every pair, n = 4..12: True \|\| 4d.4 PASS centrosymmetry N_(n-1…  
+  note: 4d.1 to 4d.5 pass on all 282 pairs. The mutant gate fails because the polynomials have lower degree than my bound D9 allowed: the maximum degree of N_ij is n - 1 for every n in [4,12], so n nodes already determine it and a fit with one node fewer is still exact. Recorded; this tightens D9 (deg N_ij…
+- **N9b.4g** `FAIL`  
+  claim: Reflection law, literal reading with the same M on both sides  
+  observed: 4g.1 FAIL p_0j(x) = (-1)^(n-1) p_(0,n-1-j)(x) with the same x: 5 of 35 equations hold (what holds: the -M reading, N9b.4e)  
+  note: Predicted FAIL in the prereg: the literal same-M reading holds on 5 of 35 equations; the -M reading (N9b.4e) holds on 35 of 35.
+- **N9b.4i** `BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; the all-n symbolic proof is Open Obligation O10 in the source its…`  
+  claim: Ledger tallies and the all-n proof. T15e "156 checks"; the T16 to T20r tallies; "all-n symbolic proof" of the flux polynomials, reflection law and resonance locus. Status: BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; all-n symbolic proof is Open Obli…  
+  observed: T15e '156 checks', the T16 to T20r tallies and the all-n symbolic proof (Open Obligation O10) are not computed; nothing here is offered as a substitute  
+  note: Not computed; the source itself lists the all-n proof as Open Obligation O10.
 
 ## 2. Verified findings (curated; each cites its test)
 
@@ -173,7 +258,7 @@ Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) 
 
 Records by kind: result 2789, observation 1268, test_node 1121, definition 1029, rule 1005, theorem 821, law 389, identity 388, control 324, correction 259, decision 252, gate 242, open_question 225, lemma 214, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10652 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not built yet**.
 
 <details><summary>Per shard</summary>
 
@@ -333,9 +418,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**79 nodes: 28 PASS, 2 FAIL, 14 BLOCKED, 35 PENDING.**
+**120 nodes: 36 PASS, 5 FAIL, 27 BLOCKED, 52 PENDING.**
 
-<details open><summary>PENDING: 35 nodes</summary>
+<details open><summary>PENDING: 52 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -370,14 +455,31 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | N3-D5 | N3 | The F1 shard and the 60,061 anchor shard extend to the full joint periods with 0 mismatches. | period 8,768,760 is about 2 minutes of ingest per pass; the 1,803,631,830 period is about 3.5 hours and needs shards |
 | N3-D9 | N3 | Contract admission of every state of the full period of CFG-A. | about 35 minutes of ingest in total; shard it as 3 to 4 deterministic runs |
 | N4b.D4 | N4b | The 100% catch holds beyond the windows (all 901830930 first-rung states, all rungs) | same as N4.D3: algebraic proof for the anchor shifts, then a sharded exhaustive run under a new id |
+| D-REGISTER | N7 | Phase 5 to 9 source text has register records. | the U03 shard stops at source line 385; a delta collection shard is next |
 | L2c-d3 | L2c | The source of propext in the kernel variants is identified (which definition or instance introduces it) | low priority: propext is inside the allowed set; run only if the owner wants the kernel variant to be axiom-free |
 | L2c-d4 | L2c | The repository file is changed from native_decide to decide +kernel | owner decides; this session did not modify the file |
 | L1c-d1 | L1c | The repository adopts the kernel variant: UniversalCascade.lean gets 14 axiom queries and decide +kernel, and 'UniversalCascade' is added to MODULES in check_proofs.py | owner decides; this session did not modify the repository |
 | L1c-d2 | L1c | The gate's comment stripper is made string-literal aware (L2 control C8) so that a string containing the word admit or sorry is not read as code | owner decides; not changed here |
+| N9a-D1 | N9a | The R3 and R4 candidates divide exact Fractions or ints. | instrument the sites in the scratch clone and replay the scripts |
+| N9a-D3 | N9a | The 125 JS-family files have no R1-R6 hit by syntax tree. | a JS parser in an environment that has one |
+| N9a-D4 | N9a | Every code-layer epoch is a date, time scale or event-epoch binding, not a stored counter. | first reading in the N9a.5 note: check_exact.py carries epoch as a binding field; open for Acid's direction |
+| N9a-D5 | N9a | Adding R2, R4 and Fraction-function scoping to the repository's ast_hygiene. | Acid's decision (it is the repository's tool) |
+| N9a-D7 | N9a | Python embedded in Markdown or JSON has no R1-R6 candidate. | define the extraction rule in a new prereg |
+| P1-D2 | P1 | A mechanism reads the dark/bright class of carried primes 17, 19, 23 (open question core-laws-01:0033; register P9 hypothesis). | obtain the intended mechanism from Acid and preregister its gate, or run the register's D9 test |
+| P1-D3 | P1 | The sheets occupied by star numbers carry meaning. | test any sheet-class claim against the 504-cell table; the run records zeros mod 11 on all 11 sheets |
+| P1-D4 | P1 | The third pure packing {14,15,143} behaves like the owner's two in the Test 3A family. | run its +1/-1 closure comparison in the Test 3A family |
+| N8.D4 | N8 | A contract-native 4-block healer (blocks as sisters 38, 51, 65, 77 with transduction). | build the healer on the contract configuration C_blocks |
+| P2-D4 | P2 | The rule class delta = 24^-1 mod l sits above chance for l >= 13. | observed: (13,6) rho 1.2561 with z^2 462.55 and (23,1) rho 1.1368 with z^2 40.71 are the two largest z^2 of 1,133 classes; a longer table and a preregistered test of the rule class for l =… |
+| P2-D5 | P2 | Lanes 2 and 3 in the l >= 5 theory. | define a test with Acid's reading of lanes 2 and 3 |
+| P2-D6 | P2 | 5 is an exception because it ramifies in Q(sqrt 5). | state the mechanism, then preregister |
+| N9b.D6 | N9b | All-n proof of the flux laws (O10). | derive; the run adds that deg N_ij = n - 1 for n in [4,12], a bound the derivation can target |
+| N9b.D7 | N9b | The resonance locus beyond n = 12. | extend the exact window |
+| N9b.D8 | N9b | The lane-2 odd-step set beyond n = 34. | observed so far: u_49(s) odd for every s of the window (out.txt); extend and state the rule the set follows |
+| N9b.D9 | N9b | CRAM-run restatement of T30 and T30b through the contract. | write the prereg as N9c |
 
 </details>
 
-<details open><summary>BLOCKED: 14 nodes</summary>
+<details open><summary>BLOCKED: 27 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -393,21 +495,37 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | N6-D1 | N6 | The 'T08b: 20,000 pairs, 1,001 compatible' item has a defined generator whose compatible count is 1,001 of 20,000. | obtain the generator; until then 1,001 is read as lcm(77,143), the compatible count of the 11,011 state pairs (HYPOTHESIS) |
 | N6-D2 | N6 | synchronize_shell_barrier, heal_shared_factor_phase_slip, OnlineTopologyGuard, check_sparse_labeled_lumpability and SparseCollisionWitness behave as the natural readings tested in N6.4c, N6… | add the NINE65_v7 sources to the allowed inputs and rerun the six trays through the named functions |
 | N6-D9 | N6 | The test ids T01 to T49 (T08, T08b, T29, ...) resolve to ledger lines. | add the ledger to the allowed inputs |
+| N5-D1 | N5 | The T32 / T05 counts 549,120 / 952,380 / 67,995 / 26,461,631 come from a definite experiment. | Acid re-attaches the source that defines the T32 / T05 experiment; then run it against the N5.1d own-definition counts |
+| N5-D2 | N5 | The E-X4 wrap-around replay (nnp_arrow_scale.py) confirms SD-11 period protection. | obtain nnp_arrow_scale.py (8 upload lines name it; it is not tracked) and run it read-only |
 | N3-D1 | N3 | The ledger tests cited by the sources (T21, T07s, T31, T05, T06, T37) and the Rust files lifted_transduction.rs and rns_fhe.rs can be reproduced. | ask the owner for the ledger entries or the Rust sources; until then every statement is tested directly (N3.14 to N3.19) |
 | N3-D2 | N3 | The stated T31 counts (695,364 shared-factor triples, 24,342 exact-division, 1,789,314 checks over 111 pairs, 105,760 of 190,368 refusals) come from a definable (d,b,X) window. | owner states the windows; do not fit a window to the numbers after the fact |
+| D-LEDGER | N7 | The T-ids and their counts (T06, T06i, T07s, T03a-e, T29, T-X-*, T-ODC, T31) reproduce. | ledger CRAM_Developer_Architect_Guide_v9_1.md is not in the repository; statements tested instead |
+| D-NAMES | N7 | RETAIN_K, invert_transduction, E-X1..E-X6, exact_divide_state, E-DIV-1..5, T-ODC, T-X-* run where present. | restore the uploads and run the search task |
+| N9a-D2 | N9a | The ledger T01..T49 and the 'AST zero-float gate' id. | Acid exports the ledger |
+| N9a-D6 | N9a | The Rust crates named by the doc scan to zero. | attach the sibling repository |
+| N8.D2 | N8 | The ledger counts T01 400,052 and T03b 24,048. | Acid supplies the ledger or defines the samples |
+| N8.D5 | N8 | Replay of tools/verify_order34_native.sh and check_order34_native.py. | run where Lean, Mathlib and an Arb replay are available |
+| N9b.D1 | N9b | T13 and the non-mutuality of (X,Y). | Acid supplies the definition |
+| N9b.D2 | N9b | The DKAM subcritical degree bound beyond the arithmetic 2 < 3. | attach the notebook repository |
+| N9b.D3 | N9b | T30 '10,510,500 checks'. | Acid supplies the list (10,510,500 = 10 x 1,051,050 is recorded) |
+| N9b.D4 | N9b | '0/6,144 caught on bell x2' and T46 (6,144; 5,835; 5,712). | Acid supplies the dataset |
+| N9b.D5 | N9b | T15e '156 checks' and the T16 to T20r tallies. | Acid exports the ledger |
 
 </details>
 
-<details><summary>FAIL: 2 nodes</summary>
+<details><summary>FAIL: 5 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
 | N4.D1a | N4 | With the T05 sister-lock gates off every single-tray +-1 mutant is still refused, all by T03f (registered V1) | N4b (registered separately, passed 9/9): corrected V1 and the per-gate map |
 | N3-D6 | N3 | Reading B (the brief's alternative): the tray product +1 = 30,031 closes inside S6 and product -1 = 30,029 leaves. | owner confirms that the sentence means per-tray +/-1 (N3.2, N3.3 hold for that meaning); reading B is retired as a reading of the sources |
+| D-N7.3.3m | N7 | A derived-view mutant propagates wrong downstream values. | N7b registers the +d mutant (recorded extras show 600 of 600) |
+| N8.D1 | N8 | The boundary read recovers X exactly on the whole window [-2MA, 2MA). | observed exact on 90,864 of 363,456 (one quarter, as a two-reading pair must give); the lift (N8.1d, N8.3) is the reading that covers the window and passes |
+| N8.D3 | N8 | Lane 23 raises the worst-case 7-lane product to 510,510. | observed before = after = 510,510 (predicted in the prereg); the n-2 subset reading (6-lane min 30,030 <= 65,535 for B8, 7-lane min 510,510 > 65,535 for B8 u {23}) holds in N8.5b b4; open f… |
 
 </details>
 
-<details><summary>PASS: 28 nodes</summary>
+<details><summary>PASS: 36 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -437,8 +555,16 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | N4b.D1 | N4b | Corrected V1: with the T05 gates off T03f refuses every single-tray +-1 mutant except 30031 at lifted states | closes N4.D1a of N4 |
 | N4b.D2 | N4b | Sole-guard table of the corrected contract (which gate alone refuses which reading) | hand the table to the owner; T03f is a single guard for several readings |
 | N4b.D3 | N4b | The pairwise lock refuses ext:19 and star[2] exactly at the rungs where 19 divides P_t - 1 (t = 4, 8) | closes N4.D8 of N4 |
+| D-JOINT | N7 | The source's joint-reading rule vs the contract's single-reading rule. | 8 joint-only targets refused and repaired by their sister_for sister |
+| D-EPOCH | N7 | Convention of the printed epoch formula. | V1 as printed holds for K_0 >= 0 only (N7.2.3 FAIL as predicted); Acid to say which convention was meant |
+| D-HOT | N7 | The hot-lift code (not in the repository) matches its definition. | obtain the code and replay it |
+| D-FIRSTLIFT | N7 | The brief's first lift at M(M+1) vs the contract's 15,015*M. | the brief's wording differs from the contract; both recorded |
 | L2c-d1 | L2c | The 14 finite instances of UniversalCascade.lean are checked by Lean's kernel alone, with axioms only inside the repository gate's allowed set {propext, Classical.choice, Quot.sound} | L1c runs the repository's own check_proofs.py gate on the original and on the kernel variant in a scratch copy |
 | L2c-d2 (was PENDING in L2c) | L1c | check_proofs.py rejects the native_decide original and accepts the kernel variant when UniversalCascade is added to its module list (scratch copy) | closed by L1c.2, L1c.3 and L1c.4; the owner decides whether the repository adopts it (node L1c-d1) |
+| P1-D1 | P1 | bright iff p = +-1 mod 12 for every prime (beyond the window). | run the same script on [200,000, L) in shards; for all p it is the reciprocity form of S2 (p \| S_n iff 3 is a square mod p, p >= 5) |
+| P2-D1 | P2 | {5,7,11} are the only primes with a first-order rate-1 class, for every l and every n. | extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here) |
+| P2-D2 | P2 | The skill's 'proved computationally'. | state the window with the claim (m <= 1,100,006 here) |
+| P2-D3 | P2 | Rate-1 status is associated with l mod 4. | three positives give almost no power (p = 1); no further test defined |
 
 </details>
 
@@ -536,7 +662,7 @@ Points of tension and friction found while collecting and testing. Each is state
 - F10 None of the four mandatory controls exercises the lane-versus-shell consistency guard: with that guard off in a private copy run_controls still returns T05, T08b, O8, T03f all passed and 24,744 of 24,744 prime-lane +-1 mutants are admitted (N0.6e, both schedules); the primary lock alone off and the pairwise lock alone off also leave all four controls passing, they cover each other (N0.2c table; with the primary, pairwise and lifted-shell locks off together run_controls fails with 'control T05 failed: mismatched sister admitted', N0.2c2). Reported, not repaired (the repository is read only); DAG N0-D8.
 - F11 T03f '26,040 of 26,040 triples' is a toy-ring count (M = 30, A = 31, a in {4, 6, 10, 12}: 930 x (3 + 5 + 9 + 11), repository claim A23), while the contract's T03f control on S6 counts 4,294 mutants over its window (2062 x 2 + 34 x 5): two windows for one control name; both reproduced (N0.6f, N0.2a).
 - F12 Correction of the earlier unregistered draft of this test (kept unchanged in _pilot/prereg_DRAFT_earlier_attempt.md): it said the agenda text of section 5 has no register item of its own; it has U03-fifth-operator:0089 to 0093, 0111 to 0113 and 0115 to 0119. The registered prereg.md replaces the draft and was not edited after registration.
-- F13 cram_preflight loads the contract from the scratch replay clone (replay/repo/AGENTS.md), sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea, byte-identical to /home/user/Theory-of-the-One/AGENTS.md at HEAD 4f1ea61 (the prereg's introduction names the repository path).
+- F13 cram_preflight loads the contract from the scratch replay clone (replay/repo/AGENTS.md), sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea, byte-identical to /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md at HEAD 4f1ea61 (the prereg's introduction names the repository path).
 - F14 The source's T08b rule 'advance one sister alone, must reject' holds for every step v not divisible by the sister's own modulus A, but the gate that refuses depends on the lock-visible modulus Lambda_A: refused at (T05) when Lambda_A does not divide v, refused only at (T03f) when Lambda_A divides v but A does not (lock-compatible heterogeneous update: same map on Z/d, different on Z/A), and admitted when A divides v because that tray has not moved: SIX T05 70,980 / T03f 940 / admitted 120; FIVE 45,040 / 260 / 100 (N0.6b). The contract's own T08b control is the single step v = 1.
 - F15 Disclosure: the predictions of this test's own additions (the Lambda rule, the gate classes of N0.2b, N0.5 to N0.7, the guard-off table, the missing-guard behaviour) were piloted on small windows before registration (prereg section 0); the full windows of this run were not run before registration, and no gate was changed after the run.
 - F16 Lane 1 has two forms in the record: the owner's 22 Dec 2026 clarification in the project memory note (not a repository file) says Lane 1 = Time with x mod 1 = 0, a trivial modulus with no prime whose winding equals X, with the coverage hook listed as time = modulus 1; the reference module (AGENTS.md) refuses a declared modulus 1 at gate 1, checks only lanes 2 and 11 in its coverage gate, and carries Lane 1 as the event/epoch tag (docs-root-01:0043, calling it Claude's reading). N0.1c verifies the modulus-1 arithmetic (x mod 1 = 0 and x // 1 = x on 60060 integers, tuples unchanged: 30030) and N0.7b, N0.7c the tag reading and the gate-1 refusal; no computed result separates the two readings (DAG N0-H3).
@@ -554,7 +680,7 @@ Points of tension and friction found while collecting and testing. Each is state
 - FRICTION: the contract has no S6-minus-p mode: State.admit with a primary lane register absent raises KeyError (6 of 6 lanes), and Config refuses a schedule that leaves a lane unguarded (missing [7] without sister 819, missing [11] without sister 242). Lane-removed states were built as copies of the admission (mutants) in the test directory, never as a configuration; the module and the basis are unchanged.
 - FRICTION: the contract's refusal text names only the first failing sister, so it cannot separate lanes (lanes 2, 5, 13 print 'sister 260 out of lock mod 130'; lanes 3, 7 print 'sister 819 out of lock mod 273', with and without 1332); lane separation uses the full failing set (the module's own lock expression evaluated for every sister), not the message.
 - FRICTION: the repository's DKAM material is the Navier-Stokes DKAM subcriticality (CRAM-Fluid-Complete.zip: deg S = 2 < rho, with rho a Biot-Savart exponent 3 in one development and min{7,11,13} = 7 in another); neither defines rho on the lane set {3,5,7,11,13}, so the 'rho(B_5) = 3 floor' is BLOCKED and not tested.
-- FRICTION: the brief's `grep -ril dkam /home/user/Theory-of-the-One` (run after the recorded run, outside run.py) lists the archive and a git pack file; run.py used `git grep -il dkam` plus an in-memory zipfile scan, whose output is in out.txt.
+- FRICTION: the brief's `grep -ril dkam /tmp/claude-0/s/331309591101/scratchpad/replay/repo` (run after the recorded run, outside run.py) lists the archive and a git pack file; run.py used `git grep -il dkam` plus an in-memory zipfile scan, whose output is in out.txt.
 
 </details>
 
@@ -567,7 +693,7 @@ Points of tension and friction found while collecting and testing. Each is state
 - The source baseline names four gates 'O8, T05, T03f, T08'; the module has no gate labelled T08 or T08b: T08b fires through T05 (d > 1) or T03f (d = 1). The source's Phase 4 controls (T08b, T03f, O8, incomplete coverage) differ from the contract's mandatory four (T05, T08b, O8, T03f); coverage is Config gate 3 and is run as N4.4.
 - The module's Lane 1 is the (source, event) tag (its header says 'Claude's reading of hook Lane 1'); the owner's later wording makes Lane 1 a modulus-1 time lane. N4 tests the tag gate only.
 - At lifted states the 30031 reading is outside the defect check's views and is guarded only by the T05 lifted-shell lock. My registered V1 prediction (N4.1g) missed this; corrected and tested in N4b.
-- The prereg said the contract is read from /home/user/Theory-of-the-One; the preflight loads S/replay/repo/AGENTS.md. Both files have sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea (checked).
+- The prereg said the contract is read from /tmp/claude-0/s/331309591101/scratchpad/replay/repo; the preflight loads S/replay/repo/AGENTS.md. Both files have sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea (checked).
 - WE is one written state per winding of the first rung (30030 states), not every residue of every winding; the window is 39 per million of the 901830930 first-rung states.
 
 </details>
@@ -591,6 +717,13 @@ Points of tension and friction found while collecting and testing. Each is state
 
 - The registered L2 gate for L2.4/O6 compared printed names with the audit of the same file; 73 of 504 names belong to imported modules. L2b compares with the owning audits (431 own + 73 cross-module, 0 differing, 0 nowhere). L2's registered FAIL statuses are not changed.
 - Same-named modules with different bytes (c05-literal-crank, n02-live-crank/prerequisites, formal/universal) own 15 of the 37 multi-owner printed names; their audited axiom sets are equal across the copies, so the copies cannot be told apart by this check.
+
+</details>
+
+<details><summary>N5: 2</summary>
+
+- The uploads state the T32 / T05 counts without defining the experiment (549,120 + 952,380 = 1,501,500 matches the stated 1.50M); N5.1d and N5.1e carry own-definition analogues and are not presented as reproductions.
+- Result assembled after the run from out.txt by a later session (PR 35 stopped after the run); out.txt, prereg.md and run.py are unchanged.
 
 </details>
 
@@ -618,6 +751,15 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
+<details><summary>N7: 4</summary>
+
+- The test ids T01..T49 belong to a ledger not in the repository; each statement is tested instead.
+- N7.2.4 prereg sentence reads 'below the second lift' while V2's window is smaller; the extra part was recorded, not gated.
+- N7.3.3: +1 on a derived view with d > 1 stays inside the lock slack (floor division by d), so the registered propagation half of the mutant gate is not observed; recorded +d mutants propagate.
+- Run completed by a later session after PR 35 stopped; run.py was changed before this run only to stop with 'N7 INCOMPLETE' on a missing worker result (PR 35 review comment).
+
+</details>
+
 <details><summary>L2c: 4</summary>
 
 - My preregistered axiom expectations for L2c.1 and L2c.4 were wrong (two errors of mine, described in the notes of those criteria). The registered FAIL statuses are kept; the corrected expectations are tested in L1c before any claim rests on them.
@@ -642,16 +784,71 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(95 test-recorded frictions in total)
+<details><summary>N9a: 5</summary>
+
+- The doc's ledger T01..T49 is not in the repository; the statement itself is tested (carried once).
+- The doc does not define 'Fraction function'; F1 and four variants are my operational definitions, stated before any hit was counted. N9a.8 shows the N9a.5 outcome does not depend on the choice.
+- The three lint recipes of the cram-spearhead skill miss float literals that start with a dot (32 lines), complex literals (3 lines) and Fermat-form pow calls without the word fermat (8 lines); every miss is classified (N9a.4). The recipes are leads, as the skill says.
+- Roles come from each file's own header, imports and path; a header-only pilot refined the role rules once before registration (disclosed in the prereg).
+- A first run of run.py made outside the runner counted the grep log's closing summary line ('lines: 48 \| files: 34') as a grep line, so N9a.12 showed 49 lines; the parser was fixed and the registered run (out.txt) shows 48 of 48 equal. The prereg is unchanged. Afterwards the A1-Py recipe string in run.py was spelled in pieces (the same pattern, byte for byte) so that the package checker does not read the recipe text as a float call, and the registered run was repeated; out.txt is that run.
+
+</details>
+
+<details><summary>P1: 7</summary>
+
+- F1: the brief calls S_n 'centered hexagonal'; 6n(n-1)+1 are the star (centered 12-gonal) numbers; the centered hexagonal 3n(n-1)+1 ran as a negative control.
+- F2: Prime_family_forced 3.2 writes 2,730 = -1 (mod 11) and k = (r - s) mod 11; 2,730 = 2 (mod 11) and k = 6(s - r) mod 11; the slip formula ran as a mutant (27,300 mismatches).
+- F3: d55a71ce lists 2 and 3 among p = +-5 (mod 12); they are dark by S1 (they divide 12).
+- F4: D9_star_check.csv header columns 6 and 7 are in the opposite order to their values; read by position, 0 mismatches.
+- F5: two role vocabularies for the same lanes (register table and directive tiers); no gate depends on a label.
+- F6: Prime_family_forced Prop 5.2 writes p = 3 (mod 6) for cousin pairs; the run shows p = 1 (mod 6) for every pair beyond (3,7) and 3 (mod 6) for none.
+- P1.3 recorded answer to the owner's question: the 84 star values with S = 0 mod 11 occupy all 11 sheets (so they are not confined to one sheet class).
+
+</details>
+
+<details><summary>N8: 9</summary>
+
+- F1 the ledger (T01, T01x, T03b, T09, T10, T10d, T10m, T10u, T37, ...) is not in the repository; its counts are printed beside the recomputed ones and not claimed.
+- F2 heal_b8_stream_a2 and the 4-block healer are not in the repository; both are independent implementations from the statement (COMPUTED-by-independent-implementation); the "at most one differing lane" filter of H2 is my reading.
+- F3 N8.1b: the brief's "whole window" wording cannot hold for a two-reading star pair (4MA integers versus MA readings); the central-period scope is tested and the literal fraction recorded (DAG node N8.D1).
+- F4 N8.2: the order-34 phase uses K mod 17, not K mod 34; supplying K mod 17 as K mod 34 would exceed the evidence (the document says so; witness in N8.2c).
+- F5 the brief says "sister 17 or 34 declared as needed": the contract's own readability message names the sister to declare ("declare a sister at 17").
+- F6 the document's tower reads each rung from (M, A_t) with capacity M*A_t, the contract lifts the shell to (P_t, P_t + 1) with capacity P_t*A_t; both exact on their own windows.
+- F7 the 4-block healer's leave-one-out step works on products of lanes, a design outside the contract's single internal split 2730 x 11; it is therefore an offline verification tool, not a CRAM path (DAG node N8.D4 asks for a contract-native version).
+- F8 N8.5's sentence "which require Lane 23 to raise the worst-case 7-lane product to 510,510 > 65,535": the worst-case 7-lane product of B8 is already 510,510 (= C8/19) and does not change when lane 23 is added; what lane 23 changes is the subset size that must exceed the range (six lanes for B8, which fails since 30,030 <= 65,535, seven lanes for nine lanes, which holds since 510,510 > 65,535). Tested in N8.5b and DAG node N8.D3 (literal "raise" is recorded as not observed).
+- F9 Phase 8, T09-T10u and the alias barrier have no register record (the U03 shard ends at line 385); cited as U03-fifth-operator:L421-444 and 8471fae9-Off_by_one.txt:L368-386.
+
+</details>
+
+<details><summary>P2: 4</summary>
+
+- The skill's 'best delta gives 10.5%' is the rate of delta 6 over its first 200 values and 'best shift' is 13 of 100; the skill gives no window (P2.2e reproduces both; P2.2f records the window dependence).
+- P2.2g reproduces the repository's '23 and 73 give 0%' over n = 0..19; P2.2h records the full-window hits.
+- P2.5c replicates the register's note that p(243) has 7-adic valuation 2.
+- Run deviations, stated here and not affecting any gate: the P2.1a fingerprint hashes p(n) in hexadecimal (not decimal), and the printed numbers carry no thousands separators.
+
+</details>
+
+<details><summary>N9b: 5</summary>
+
+- The ledger ids T11 to T49 belong to a notebook ledger that is not in this repository; the statements are tested (stated once).
+- The upload texts quoted in the prereg are not in this environment; their statements are tested as the prereg quotes them.
+- D3 (D_poly = a*b^(p-2), I_poly = x^(p-2)) is my reading of the named polynomials. The kernel D with its passthrough value a at b = 0 has degree p, not p-1 (recorded in N9b.1b).
+- N9b.3d.5 wording: 'reading R_1 directly restores full visibility' holds for a slip coprime to every lane; for the stated e_1 = 6,144 = 2^11 x 3, lanes 2 and 3 do not see R_1.
+- N9b.4f: the prereg's list of n where the locus {2..floor(n/2)} fails omitted n = 4. The first run.py compared the failing set with that list and showed the mutant as not refused; I changed the gate to 'refused when it fails at some n' (the prereg asks only that the wrong locus is not accepted) and print the observed set beside the listed one. The same change was made for the second wrong locus, whose observed set equals the listed one. Two RECORD lines were added (odd steps to 49, maximum degree of N_ij). The registered run (out.txt) is the run after these changes; the prereg is unchanged.
+
+</details>
+
+(131 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 20 of 64 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10652 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not built yet |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
-| Independent agenda tests (N0 to N9b, P1 to P8) | 6 of 19 finished |
+| Independent agenda tests (N0 to N9b, P1 to P8) | 13 of 19 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 

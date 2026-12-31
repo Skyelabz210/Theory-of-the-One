@@ -6,7 +6,7 @@ Usage:  python3 -I restore.py --scratch DIR [--package PKGDIR] [--repo REPO_CHEC
   REPO_CHECKOUT_PATH  where the repository is checked out in the new container, if not /home/user/Theory-of-the-One (paths in records are rewritten to it)
   PKGDIR   the checkpoint folder (default: the folder that holds this script's parent, i.e. evidence/current/laws-collection-2026-12-30)
 
-It copies workbench/ -> DIR/work, collect/ -> DIR/collect, tests/ -> DIR/tests, connections/ -> DIR/connections, register/ -> DIR/register
+It copies the root documents (README.md, REPORT.md, RESUME.md, STATE.json, SKIPPED_FILES.tsv) -> DIR/work/pkg_root, workbench/ -> DIR/work, collect/ -> DIR/collect, tests/ -> DIR/tests, connections/ -> DIR/connections, register/ -> DIR/register
 (when present), unpacks workbench/virtual.tar.zst -> DIR/virtual, and rewrites the old scratch path inside text files
 (except prereg.md: those are hash-bound by tests/PREREG_LOG.tsv).
 It does NOT restore what was never pushed (see RESUME.md section 3): the uploaded documents, the extracted census archive, the Lean toolchain,
@@ -40,6 +40,12 @@ def main():
                 os.makedirs(os.path.dirname(t), exist_ok=True)
                 shutil.copy2(os.path.join(root, fn), t)
                 n += 1
+    pr = os.path.join(new, "work", "pkg_root")            # the root documents: ckpt.py and make_report.py read and write them here
+    os.makedirs(pr, exist_ok=True)
+    for fn in ("README.md", "REPORT.md", "RESUME.md", "STATE.json", "SKIPPED_FILES.tsv"):
+        if os.path.exists(os.path.join(pkg, fn)):
+            shutil.copy2(os.path.join(pkg, fn), os.path.join(pr, fn))
+            n += 1
     print("copied", n, "files into", new)
     vt = os.path.join(new, "work", "virtual.tar.zst")
     if os.path.exists(vt):

@@ -10,8 +10,8 @@
 | L1c.3 | PASS | The kernel variant is accepted: V2 exits 0 with status PASS in its report, 595 theorem declarations (581 + 14), the 581 original rows equal to the receipt, and  | repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four s |
 | L1c.4 | PASS | The gate is sensitive: V3 exits with status 1 and its last stderr line starts with `RuntimeError: Unexpected axioms in UC.cheat_native` and names Lean.ofReduceB | repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four s |
 | L1c.5 | PASS | Identity of the statements: deleting the 14 inserted query lines from V1's UniversalCascade.lean gives the original file byte for byte; V2's file differs from V | repository gate formal/universal/check_proofs.py of commit 4f1ea61 run in four s |
-| L2.1 | PASS | Every import edge of the 92 scope-A files falls in exactly one class (core / project with where-kind / external / unresolved); the parsed import lists equal Lea | 251 tracked .lean files of /home/user/Theory-of-the-One @ 4f1ea6198712233ea60247 |
-| L2.2 | PASS | Every compile-eligible scope-A file compiles (exit 0, zero error lines, <= 300 s) under Lean 4.27.0-rc1 -j1. | 251 tracked .lean files of /home/user/Theory-of-the-One @ 4f1ea6198712233ea60247 |
+| L2.1 | PASS | Every import edge of the 92 scope-A files falls in exactly one class (core / project with where-kind / external / unresolved); the parsed import lists equal Lea | 251 tracked .lean files of /tmp/claude-0/-home-claude/2c105237-b1a6-539e-8718-06 |
+| L2.2 | PASS | Every compile-eligible scope-A file compiles (exit 0, zero error lines, <= 300 s) under Lean 4.27.0-rc1 -j1. | 251 tracked .lean files of /tmp/claude-0/-home-claude/2c105237-b1a6-539e-8718-06 |
 | L2.3 | FAIL | After comment stripping, the 92 scope-A files contain zero sorry, admit, unsafe and zero axiom/constant/opaque declarations (the six tokens check_proofs.py reje | 92 scope-A files; comment-stripped text; word-boundary counts plus the repo's li |
 | L2.4 | FAIL | Every one of the 92 scope-A files has exactly one valid status; both TSV tables are written; every theorem name printed by a file's own `#print axioms` appears  | 92 scope-A rows; S/tests/L2/lean_sweep_table.tsv (209 rows incl. adapters) and l |
 | L2.5 | PASS | The six totals (files in scope, compiled pass, compiled fail, blocked by external import, blocked by unresolved module, not attempted) add up and equal the swee | 92 scope-A files |
@@ -113,6 +113,21 @@
 | N4b.3 | PASS | First refusing gate and its exact text are predicted from the moduli and the shift alone for every single-tray mutant; the only (rung, view) coincidences for ru | fresh windows: XA 1500 (integer LCG seed 424242, x in [-900000000, 900000000]),  |
 | N4b.4 | PASS | Sole guards beyond value shifts: tag-only mutants (authentic value, foreign tag) are refused by O8 and admitted when only O8 is off; an S6 lane shifted by +-1 i | XA, 1500 states |
 | N4b.5 | PASS | Power of the comparison: three deliberately wrong versions of my model (no lifted lock; 30031 seen by T03f at lifted states, the N4.1g assumption; view list wit | fresh windows: XA 1500 (integer LCG seed 424242, x in [-900000000, 900000000]),  |
+| N5.1a | PASS | Every written state is admitted and every sister lock s = x mod gcd(M, a) and pairwise lock holds. | configs A, B (and C, D where named) on W0 u W1 u W2 u W3 = 90,125 signed points |
+| N5.1b | PASS | Broken locks fail closed: every wrong sister value is refused by the contract. | every sister of A and B, every delta in [1, a-1] |
+| N5.1c | BLOCKED(experiment not located in the repo or the uploads) | Stated T32 / T05 counts 549,120 / 952,380 / 67,995 / 26,461,631 are reproduced. | tracked repo at HEAD and the upload texts |
+| N5.1d | PASS | The lock sees a lane-p fault iff p divides gcd(M, a) (T32 analogue, own definition). | every address of W0 and every lane fault, configs A and B and negative controls |
+| N5.1e | PASS | Inauthentic pairs (r, s) are exactly those with r != s mod gcd(u, v) (analogue of the 67,995). | Z/77 x Z/143 and the sister pairs of A |
+| N5.2 | PASS | Even sisters keep the parity of x (lane 2 parity) on their whole joint period. | configs A, B (and C, D where named) on W0 u W1 u W2 u W3 = 90,125 signed points |
+| N5.3 | PASS | Lane 11 sheet index k = 6(s - r0) mod 11 equals floor(x/2730) (T04). | W0 exhaustive and W1 to W3 |
+| N5.4 | PASS | The 22-state 2/11 hook tray (T08c) is a bijection onto x mod 22. | configs A, B (and C, D where named) on W0 u W1 u W2 u W3 = 90,125 signed points |
+| N5.5a | PASS | SD-11 arithmetic: 11^6, 13*17*19, product, coprimality, gcd and lcm with M. | exact arithmetic |
+| N5.5b | BLOCKED(source not in repo: nnp_arrow_scale.py / E-X4) | The E-X4 wrap-around replay machinery (nnp_arrow_scale.py) runs. | tracked repo and upload texts |
+| N5.5c | PASS | What the four SD-11 readings can and cannot reject (witness test). | seeded integer-LCG points and pairs as registered; config D |
+| N5.6a | PASS | D_a = (r_a - s - A kappa) mod a = 0 inside [0, M*A_ADJ) (T03d). | all 901,830,930 x of [0, M*A_ADJ) |
+| N5.6b | PASS | +-1 mutants on coprime views are flagged (T03f). | config C on 90,125 x |
+| N5.6c | PASS | The star lift happens before M*A_ADJ, at +15,015*M and -15,014*M - 1. | bisection through State.ingest; W2 |
+| N5.6d | PASS | Stated T03f toy numbers (30, 31) with views 4, 6, 10, 12: 26,040 of 26,040 inauthentic triples flagged. | toy (30, 31); analogue inside and outside the window |
 | N6.1 | PASS | Of the 4^4 * 6^6 = 11,943,936 map pairs (f on Z/4, g on Z/6) exactly 46,656 preserve every compatible pair, i.e. both maps descend to the same map on Z/gcd(4,6) | all 256 f x all 46,656 g = 11,943,936 pairs, literal enumeration, no sampling |
 | N6.2a | PASS | The 77/143 dependent-sister probe named in the agenda (U05-fifth2-offbyone:0143) is in the repository and its recorded PASS reproduces. | git grep (read only) at HEAD 4f1ea61; the clone's copy of dependent_sister_probe |
 | N6.2b | PASS | Z/77 x Z/143: 1,001 of 11,011 state pairs are compatible (= lcm(77,143)); F(x) = x^2 + 3x + 7 descends to Z/11 and preserves all of them; the census outputs L1  | all 11,011 state pairs; 220 residues for the descent of F; all 1,001 compatible  |
@@ -131,6 +146,131 @@
 | N6.6 | PASS | (CRAM run) The Update Law on the unchanged corrected contract module: sequential steps move every tray by the same map and are admitted; a tray moved differentl | configurations STD (260,365,584,819,242) and PAIR (77,143,260,819); 7 base state |
 | N6b.1 | PASS | Repair of the N6.2c mutant: a signature truncated to the first compatible pair merges classes (count above 1,002,001) while truncation to two or more consecutiv | all 5,929 x 20,449 = 121,242,121 affine map pairs on Z/77 x Z/143 by exact class |
 | N6b.2 | PASS | The same sets by literal pair enumeration on the 5,929 x 285 slice agree with the grouping counts. | f over all 5,929 affine maps of Z/77, g over 285 maps of Z/143 = 1,689,765 pairs |
+| N7.0 | PASS | Preflight, controls and implementation oracles (CRAM run) | as registered for N7.0 |
+| N7.1.1 | PASS | Classification and readability algebra over the 426 targets (C1 and C2) | as registered for N7.1.1 |
+| N7.1.2 | PASS | State.transduce is exact on every single-readable target (C1) | as registered for N7.1.2 |
+| N7.1.3 | PASS | Mutants: omitted K and under-resolved K (must fail, with exact closed-form counts) | as registered for N7.1.3 |
+| N7.1.4 | PASS | Unreadable and joint-only targets: refusal, collision witnesses, repair | as registered for N7.1.4 |
+| N7.1.5 | PASS | Exterior target through a declared sister: 34 and 60061 (C2) | as registered for N7.1.5 |
+| N7.1.6 | PASS | What each schedule sister guards (NEGATIVE CONTROL, never a candidate basis) | as registered for N7.1.6 |
+| N7.2.1 | PASS | Tower rungs, digit counts, per-rung K reads, rung binding (T03a-T03e) | as registered for N7.2.1 |
+| N7.2.2 | PASS | Epoch derivation as printed, nonnegative K_0 (V1) | as registered for N7.2.2 |
+| N7.2.3 | FAIL | Epoch derivation as printed, signed K_0 (V1 with negative K_0): predicted to FAIL as printed | as registered for N7.2.3 |
+| N7.2.4 | PASS | Epoch derivation with the signed outer class (V2), and the contract's own rung-1 winding | as registered for N7.2.4 |
+| N7.2.5 | PASS | Hot lift (36, 37) -> (72, 73) through an authentic mod-584 observation | as registered for N7.2.5 |
+| N7.2.6 | PASS | Star-orientation table of docs/WINDING_ENGINE.md (collisions and sign uniqueness) | as registered for N7.2.6 |
+| N7.2.7 | PASS | Counter-free clock (T29): dK = 1 strictly at r = M - 1 -> 0 | as registered for N7.2.7 |
+| N7.3.1 | NOT_RUN(upload texts not present in this environment) | Name search: RETAIN_K, invert_transduction, E-X1..E-X6, exact_divide_state (E-DIV-1..5), T-ODC, T-X-* | as registered for N7.3.1 |
+| N7.3.2 | PASS | Present items replayed read-only (FPD T31, winding engine, generalized K target transport) | as registered for N7.3.2 |
+| N7.3.3 | PASS | 100-hop associativity of transduction through derived sister views (RETAIN_K / invert_transduction analogue) | as registered for N7.3.3 |
+| N7.3.3m | FAIL | 100-hop associativity of transduction through derived sister views (RETAIN_K / invert_transduction analogue) (mutant part) | as registered for N7.3.3m |
+| N7.3.4 | PASS | Contract analogues of the fault gates (HYPOTHESIS mapping, not the named gates) | as registered for N7.3.4 |
+| N8.1a | PASS | the star-pair identity on the signed windows [-2MA, 2MA) (T01x) [offline batch inside the CRAM run] | signed windows [-2MA, 2MA) for M in {6, 36, 210}; /X/ <= 10^12 through the contr |
+| N8.1b | PASS | the signed boundary read X_hat = g + M*K_s, corrected scope [offline batch] | signed windows [-2MA, 2MA) for M in {6, 36, 210}; /X/ <= 10^12 through the contr |
+| N8.1c | PASS | sign-swapped (wrong orientation) mutants [offline batch] | signed windows [-2MA, 2MA) for M in {6, 36, 210}; /X/ <= 10^12 through the contr |
+| N8.1d | PASS | M = 30,030, signed /X/ <= 10^12 (T01) [CRAM run through the contract] | signed windows [-2MA, 2MA) for M in {6, 36, 210}; /X/ <= 10^12 through the contr |
+| N8.2a | PASS | the order-34 boundary triple and its definition (T37) [CRAM run] | one full signed period of 510,510 per configuration; far sources up to rung 5 |
+| N8.2b | PASS | the native read equals the oracle on a full signed period, three declared configurations [CRAM run] | one full signed period of 510,510 per configuration; far sources up to rung 5 |
+| N8.2c | PASS | what a missing guard lets through, and the collision witnesses [CRAM run] | one full signed period of 510,510 per configuration; far sources up to rung 5 |
+| N8.2d | PASS | far sources, the repository script's ten sources, the ordered tray [CRAM run] | one full signed period of 510,510 per configuration; far sources up to rung 5 |
+| N8.3a | PASS | rung-wrap and capacity-alias edges, document formulation (D) (T03b) [offline batch inside the CRAM run] | rungs t = 0..4, both formulations on their own windows |
+| N8.3b | PASS | the contract's lifted pair, formulation (C) [CRAM run through the contract] | rungs t = 0..4, both formulations on their own windows |
+| N8.4a | PASS | B8 setup, counts and the code distance [offline batch inside the CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4b | PASS | H1, the lanewise-hypothesis healer, on every single-fault word [offline batch inside the CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4c | PASS | H2, the 4-block healer, and H1 = H2 [offline batch inside the CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4d | PASS | T10u, no false corrections on uncorrupted words [offline batch inside the CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4e | PASS | T10m, lane 19 dropped (negative control: what lane 19 guards) [offline batch inside the CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4f | PASS | T10d detect-only [offline batch inside the CRAM run, plus CRAM-run contract routing] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4g | PASS | the alias barrier C8/19 = 510,510 and the rejection window [offline batch inside the CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4h | PASS | H1 through the contract on a deterministic subset [CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.4i | PASS | double-fault limits (recorded; internal consistency gated) [offline batch inside the CRAM run] | every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double- |
+| N8.5a | PASS | the pixel pair 9,970 and 40,000 [offline batch inside the CRAM run] | the 16-bit domain [0, 65,536) |
+| N8.5b | PASS | the 16-bit domain, B8 versus B8 u {23} [offline batch inside the CRAM run] | the 16-bit domain [0, 65,536) |
+| N8.5c | PASS | the exact 16-bit double-fault miscorrection / undetected counts [offline batch inside the CRAM run] | the 16-bit domain [0, 65,536) |
+| N9a.1 | PASS | Coverage, parse and role inventory (the brief's N9a.1). the scan covers every tracked Python module (and the contract module) and every unit gets one stated rol | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.2 | FAIL | The four named files (the brief's N9a.2). AGENTS.md (parsed from its text), tools/check_instance_contract.py, tools/check_winding_engine.py and tools/check_sist | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.3 | PASS | Mutation test of the scanner (the brief's N9a.3). the scanner flags what it should flag and nothing else. | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.4 | PASS | Lint recipe cross-check (the brief's N9a.4). the grep recipes of the skill (leads, not verdicts) and the AST scan agree on what they see; every difference has a | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.5 | FAIL | The claim on CRAM-path files, role-scoped (the brief's final report). zero R1, R2, R3, R4, R5c and R6 hits in CRAM runtime/harness files. | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.6 | FAIL | The claim read literally on every unit. zero R1-R6 hits in all 536 units with no role excusal. | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.7 | PASS | The scanner against its own oracle and against the repository's tool. the scanner counts what it says it counts. | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.8 | PASS | Sensitivity to the definition of "Fraction function". the verdict of N9a.5 does not depend on how "Fraction function" is operationalised. | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.9 | PASS | Shell sources and the Python inside them. the tracked shell scripts contain no R5 word and no Fermat pattern on a code line, and the Python they embed has no R1 | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.10 | NOT_RUN(no tracked .rs file in this repository) | Rust sources. the doc's "all source modules" includes Rust crates; their scan is zero. | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.11 | FAIL | Inventory of the repository's own static gates. the six rules of the doc each have an implementing script in the repository. | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9a.12 | PASS | Reproduction of the repository's own stated lint numbers (source-stated numbers versus observed). ast_hygiene.py over the four trees open-nodes-2026-12-26, one- | 536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, |
+| N9b.1a | PASS | Schema counts (arithmetic, COMPUTED). 12^5 = 248,832 and 12^6 = 2,985,984 (T14). Window: exact. | as registered for N9b.1a (exhaustive within its stated window) |
+| N9b.1b | PASS | Reduced polynomial degrees (D2, D3). A, S, M, Q, N, _ have degree <= 2 on B5; Q has degree 1 on F_2; D_poly degree p-1; I_poly degree p-2; X, Y degree p+1; C de | as registered for N9b.1b (exhaustive within its stated window) |
+| N9b.1c | PASS | Undefined(passthrough) ledger entries on D(a,0) and I(0). D(a,0) and I(0) are recorded as Undefined(passthrough). Window: every operator, every prime of S6, eve | as registered for N9b.1c (exhaustive within its stated window) |
+| N9b.1d | PASS | Subcriticality floor, arithmetic only (T33, D4). deg <= 2 < rho(B5) = 3. Window: B5 and the six degrees of N9b.1b. | as registered for N9b.1d (exhaustive within its stated window) |
+| N9b.1e | PASS | Squaring is 2-to-1 (T12). for prime p, r -> r^2 mod p is 2-to-1 on nonzero residues and hits (p+1)/2 values (7/13 mod 13, 19/37 mod 37). Window: p in {2,3,5,7,1 | as registered for N9b.1e (exhaustive within its stated window) |
+| N9b.1f | BLOCKED(definition of non-mutuality and of the T13 claim not | The pair (X, Y): injectivity facts, and the word "non-mutuality" (T12, T13). "bijectivity/injectivity/non-mutuality of (X, Y)". No sentence in the repo or the u | as registered for N9b.1f (exhaustive within its stated window) |
+| N9b.2a | PASS | T30 single-lane model: 1,051,050 attempts, A = 11 misses 750,750 | as registered for N9b.2a (exhaustive within its stated window) |
+| N9b.2b | PASS | Check moduli A = 17, 19, 23 miss 0; sweep | as registered for N9b.2b (exhaustive within its stated window) |
+| N9b.2c | PASS | T30b, 8-bit deltas | as registered for N9b.2c (exhaustive within its stated window) |
+| N9b.2d | PASS | Shared-factor blindness of a winding-based check (arithmetic form of the doc's bell x2 sentence). if a check target b divides the shell modulus (b in {3,5,11},  | as registered for N9b.2d (exhaustive within its stated window) |
+| N9b.2e | BLOCKED(the bell x2 dataset, the T46 fault set and the ten c | Dataset and ledger counts behind the blindness claims. "0/6,144 caught on bell x2"; T46 "6,144/6,144 caught with {17,19} vs 5,835 with 17 alone and 5,712 by win | as registered for N9b.2e (exhaustive within its stated window) |
+| N9b.3a | PASS | Cascade objects, closed forms and Table 3 | as registered for N9b.3a (exhaustive within its stated window) |
+| N9b.3b | PASS | Table VI lines and the cascade identity | as registered for N9b.3b (exhaustive within its stated window) |
+| N9b.3c | PASS | Defect series (Theorem 9), transduction and the gcds | as registered for N9b.3c (exhaustive within its stated window) |
+| N9b.3d | PASS | Lane blindness and unblinded-lane selection | as registered for N9b.3d (exhaustive within its stated window) |
+| N9b.3e | FAIL | Lane 2 parity steps | as registered for N9b.3e (exhaustive within its stated window) |
+| N9b.3f | FAIL | Wording check of the lane-2 sentence in 5th_2 section 4.1 | as registered for N9b.3f (exhaustive within its stated window) |
+| N9b.4a | PASS | Chain definition, Eulerian numbers, oracles | as registered for N9b.4a (exhaustive within its stated window) |
+| N9b.4b | PASS | Eulerian stationary law and eigenvalues M^-r (T15) | as registered for N9b.4b (exhaustive within its stated window) |
+| N9b.4c | PASS | Detailed balance for n <= 3, directed flux at n = 4, circulation (T16, T17c) | as registered for N9b.4c (exhaustive within its stated window) |
+| N9b.4d | FAIL | Polynomial laws for n = 4..12 (T16 to T20) | as registered for N9b.4d (exhaustive within its stated window) |
+| N9b.4e | PASS | Reflection law (T20r), reading with -M. the doc prints M^(n-1) J_{0,j}(M) = (-1)^(n-1) M^(n-1) J_{0,n-1-j} and "35/35 for n = 4..10". The repo checker (A16g) im | as registered for N9b.4e (exhaustive within its stated window) |
+| N9b.4f | PASS | Resonance locus (T20). the integer zeros M >= 2 of J_{0,n-2} are {2,...,floor((n-1)/2)}, through n = 12. Window: every integer M in [2, B_n], B_n the Cauchy bou | as registered for N9b.4f (exhaustive within its stated window) |
+| N9b.4g | FAIL | Reflection law, literal reading with the same M on both sides | as registered for N9b.4g (exhaustive within its stated window) |
+| N9b.4h | PASS | Dobrushin coefficient closed forms and limits (same source table, extra) | as registered for N9b.4h (exhaustive within its stated window) |
+| N9b.4i | BLOCKED(definition of the 156 checks of T15e and of the T16  | Ledger tallies and the all-n proof. T15e "156 checks"; the T16 to T20r tallies; "all-n symbolic proof" of the flux polynomials, reflection law and resonance loc | as registered for N9b.4i (exhaustive within its stated window) |
+| P1.1 | PASS | A prime divides some star number S_n = 6n(n-1)+1 exactly when p = +-1 mod 12 (bright); 2, 3 and p = 5, 7 mod 12 are dark. | all 17,984 primes p < 200,000, full period n in [0, p) each |
+| P1.2 | PASS | gcd(S_n, 210) = 1 for every integer n; residue sets of S_n mod 2, 3, 5, 7 are {1}, {1}, {1,2,3}, {1,2,3,6}. | n in [0, 210) (full period), periodicity on [-1000, 1000] |
+| P1.3 | PASS | Lanes 11 and 13 are bright with roots {5,7} mod 11 and {2,12} mod 13; the lattice image in the 2,730 x 11 foliation. | n in [0, p); n and x in [0, 30,030) |
+| P1.4 | PASS | M = 210 x 143 is the dark x bright factorization; the owner's trays {6,35,143} and {10,21,143} are two of the three dark/bright-pure matchings of S6. | x in [0, 30,030); all 16 factorizations of 210; all 15 matchings of S6 |
+| P1.5 | PASS | Primes 17..97: 9 bright and 10 dark; extension lanes 17, 19 dark; Dresden rim 23 bright. | the 19 primes in [17, 97] |
+| P1.6 | PASS | Law X3: the primes dividing 840 are exactly the dark primes up to 13. | S6 and the scales 24, 60, 120, 168 |
+| P1.7 | PASS | Dark/bright against the owner's groupings and the twin, cousin, sexy and Sophie Germain pair families. | groupings as listed; pairs with the larger member < 200,000 |
+| P2.1a | PASS | Gate (PASS needs all): len(T) = N_eff + 1; T[0..10] = [1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42]; T[100] = 190,569,292 (brief; repository oeis_compare_log). Printed | m <= N_eff = 1,100,006 (full table) |
+| P2.1b | PASS | Second method, exact: partitions into parts (dp[s] += dp[s - part], parts 1..300) for every n <= 300, equal to T on 301 of 301 values. | m <= N_eff = 1,100,006 (full table) |
+| P2.1c | PASS | Third method, exact: Euler's identity n p(n) = sum_{k=1}^{n} sigma(k) p(n - k) (sigma from an exact sieve), equality (not division) at every n in [1, 3000] and  | m <= N_eff = 1,100,006 (full table) |
+| P2.1d | PASS | Sanity: T[n+1] >= T[n] for all n, strictly for n >= 1; T[n] >= 1. | m <= N_eff = 1,100,006 (full table) |
+| P2.1e | PASS | Mutants that must be caught (the oracle can fail): (i) all signs plus, (ii) only the k(3k-1)/2 family, (iii) alternating every term instead of every pair, (iv)  | m <= N_eff = 1,100,006 (full table) |
+| P2.2a | PASS | Instrument oracle (precondition): the class statistics (count, hits, first failing n) by the slice method used for the big run equal, for all 1,161 classes, a d | m <= N_eff = 1,100,006 (full table) |
+| P2.2b | PASS | Headline gate: over all 1,161 classes of the window N_eff, the set {(l, delta) : r = 1} equals {(5,4), (7,5), (11,6)} exactly. | m <= N_eff = 1,100,006 (full table) |
+| P2.2c | PASS | The three classes: (i) count in the window = (N_eff - delta) // l + 1 for each (predicted at N_eff = N: 220,001, 157,144, 100,001) and hits = count; (ii) the su | m <= N_eff = 1,100,006 (full table) |
+| P2.2d | PASS | First failing index for every class outside the three (1,158 classes): each has a failing n inside the window (gate). Recorded: n_f = first failing n (progressi | m <= N_eff = 1,100,006 (full table) |
+| P2.2e | PASS | The repository's figures for l = 13, reproduced exactly from this table: (i) class (13, 6), n = 0..199 (200 values): 21 hits (the "21/200 = 10.5%" of A08c); (ii | m <= N_eff = 1,100,006 (full table) |
+| P2.2f | FAIL | Window dependence of the "10.5%": gate PASS iff the best-delta rate for l = 13 over the full window N_eff lies in [209/2000, 211/2000) (it rounds to 10.5%). | m <= N_eff = 1,100,006 (full table) |
+| P2.2g | PASS | "23 and 73 give 0%", reproduced at its window: the classes (23, 1) and (73, 70) over n = 0..19 (20 values each, A08e) have 0 hits each. | m <= N_eff = 1,100,006 (full table) |
+| P2.2h | FAIL | Window dependence of the "0%": gate PASS iff both full-window rates of (23, 1) and (73, 70) are exactly 0. | m <= N_eff = 1,100,006 (full table) |
+| P2.2i | PASS | The maximum non-1 rate over l > 11 and its distribution (the "what is not observed" statement; NOT a proof of completeness). | m <= N_eff = 1,100,006 (full table) |
+| P2.2j | PASS | Mutants of the classifier, each must fail to look Ramanujan: (i) the six shifted classes p(l n + delta + s), s = +1, -1, for (5,4), (7,5), (11,6) (literal m = l | m <= N_eff = 1,100,006 (full table) |
+| P2.2k | PASS | Extension of the primes (beyond the brief): for every prime l in (101, 10,000] (about 1,200 primes) and every delta in [0, l) find a failing index n with l n +  | m <= N_eff = 1,100,006 (full table) |
+| P2.3a | PASS | Gate: the primes of S6 that have a class with r = 1 are exactly {5, 7, 11}; lanes 2, 3, 13 have none; the extension lanes 17, 19 and the outer rim 23 have none. | m <= N_eff = 1,100,006 (full table) |
+| P2.3b | PASS | Tiers and pairs, computed from the statuses of P2.3a (not from the sources): gate: the measurement tier {5,7,11} equals the Ramanujan lanes; the fabric tier {2, | m <= N_eff = 1,100,006 (full table) |
+| P2.4a | PASS | Gate: for l in {5, 7, 11, 13} the computed (l mod 4, is -1 a quadratic residue) equals the skill's table {5: (1, yes), 7: (3, no), 11: (3, no), 13: (1, yes)}; f | m <= N_eff = 1,100,006 (full table) |
+| P2.4b | PASS | The relation as observed over the primes 5 <= l <= 101 (24 primes, 12 in each class mod 4): the 2 x 2 table [[Ramanujan and 3 mod 4, Ramanujan and 1 mod 4], [no | m <= N_eff = 1,100,006 (full table) |
+| P2.4c | PASS | The "pattern" is not a rule: gate PASS iff there is a Ramanujan prime with l = 1 (mod 4) (5) and a non-Ramanujan prime with l = 3 (mod 4) (the smallest is 3, th | m <= N_eff = 1,100,006 (full table) |
+| P2.4d | PASS | The Kronecker link, computed: the identity (1 - 24 delta / l) = (-1 / l) (24 delta - 1 / l) for every odd prime 5 <= l <= 101 and every delta (gate; the two con | m <= N_eff = 1,100,006 (full table) |
+| P2.4e | PASS | Mutant rule "(-1 / l) = +1 iff l = 3 (mod 4)": must disagree with the computed table at some l (gate; predicted at l = 5). ### P2.5 Prime-power forms (brief P2. | m <= N_eff = 1,100,006 (full table) |
+| P2.5a | PASS | Gate: p(25 n + 24) = 0 mod 25, p(49 n + 47) = 0 mod 49, p(121 n + 116) = 0 mod 121 for every n in the window (counts at N: 44,000; 22,449; 9,091 values). | m <= N_eff = 1,100,006 (full table) |
+| P2.5b | PASS | The tower of register record U06-briefing-cascade:0040 for l in {5, 7, 11}, a = 1..4, with delta_a = 24^-1 mod l^a (pow(24, -1, l^a)): for each the count, the m | m <= N_eff = 1,100,006 (full table) |
+| P2.5c | FAIL | The printed form (modulus l^a) for all 12 classes: gate PASS iff all 12 have rate 1. | m <= N_eff = 1,100,006 (full table) |
+| P2.5d | PASS | Mutants: the shifted classes delta_2 +- 1 for 25, 49, 121 and the modulus l^3 for the three a = 2 classes (p(25n+24) mod 125, p(49n+47) mod 343, p(121n+116) mod | m <= N_eff = 1,100,006 (full table) |
+| P2.6a | PASS | Exact identities (gate): 24*4 = 96 = 1 mod 5; 24*5 = 120 = 1 mod 7; 24*6 = 144 = 1 mod 11 and mod 13 (144 = 143 + 1 = 11*13 + 1); delta_rule(l) from pow(24, -1, | m <= N_eff = 1,100,006 (full table) |
+| P2.6b | PASS | Necessity in the window (gate): every class with r = 1 (l >= 5, from P2.2b) has 24 delta = 1 mod l. | m <= N_eff = 1,100,006 (full table) |
+| P2.6c | PASS | Sufficiency fails in the window (gate): for every prime 13 <= l <= 101 the class delta_rule(l) has r < 1. | m <= N_eff = 1,100,006 (full table) |
+| P2.6d | PASS | Table (gate: complete): for every prime l <= 101 (l >= 5 has a rule delta): l, delta_rule, rate of that class, rank of its rate among the l classes (1 + number  | m <= N_eff = 1,100,006 (full table) |
+| P2.6e | PASS | For l = 13: gate PASS iff the set of best deltas over the full window is {6} (the rule delta is the unique best delta). Not predicted (the repository's A08d has | m <= N_eff = 1,100,006 (full table) |
+| P2.6f | PASS | Mutants of the rule: delta' = -24^-1 mod l and delta' = 12^-1 mod l for l = 5, 7, 11 (classes (5,1), (7,2), (11,5) and (5,3), (7,3), (11,1)): all six rates < 1  | m <= N_eff = 1,100,006 (full table) |
+| P2.7a | PASS | Gate: the CRT offsets Delta in [0, M) with Delta = 4 (5), 5 (7), 6 (11) over the factors of M in {35, 55, 77, 385} are 19, 39, 61, 369 (brute-force search); p(M | m <= N_eff = 1,100,006 (full table) |
+| P2.7b | PASS | Mutants (gate: all < 1): Delta +- 1 for M = 385; the modulus 5,005 = 385 * 13 for the class (385, 369). - **P2.7c** The failure of the 13-composites is carried  | m <= N_eff = 1,100,006 (full table) |
+| P2.7c | PASS | The failure of the 13-composites is carried by lane 13 (recorded + gate): for the classes (65, 19), (65, 24), (91, 19): the hits of p = 0 mod 65 (resp. 91) equa | m <= N_eff = 1,100,006 (full table) |
+| P2.8a | PASS | Gate: among primes 5 <= l <= 101 the set {l : dim S_{l-1}(SL2(Z)) = 0} equals {l : some class has r = 1} = {5, 7, 11} (an observed equality of two finite sets,  | m <= N_eff = 1,100,006 (full table) |
+| P2.8b | PASS | Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if k = 2 mod 12 else floor(k/12); k odd or k = 2: 0) equals max(0, #{(a, b) : 4a + 6b = k} - | m <= N_eff = 1,100,006 (full table) |
+| P2.8c | PASS | Mutant formula "floor(k/12)" for all k >= 4 disagrees with the oracle at some k (gate). ## 3. What is recorded and not predicted Every rate other than the three | m <= N_eff = 1,100,006 (full table) |
 | R27.1 | PASS | Both generated files exist with size 23 * 1,400,001 * 4 bytes | primes 2147145001 and 2147024881, N = 1,400,000 (gen_q_series.c, gcc -O3 -march= |
 | R27.2 | PASS | sha256 of both generated files are listed in shared-series-arrays-sha256.txt | the two generated files |
 | R27.3 | PASS | Every regenerated row equals the stored array term by term | rows f0, f1, psi0, psi1, F0, F1, chi0, chi1, G0, G1, G2 for both primes, 1,400,0 |

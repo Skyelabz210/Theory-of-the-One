@@ -1,0 +1,757 @@
+{
+ "tid": "N9a",
+ "title": "Static AST and repository hygiene gates (Phase 9 item 4): zero float / complex literals, no / or // inside Fraction functions, no Garner-family words, no Fermat inverse",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "38a70d67555c40a07e85a0c280729af674f1d3d9391a364039b231637d054f2e",
+ "criteria": [
+  {
+   "id": "N9a.1",
+   "claim": "Coverage, parse and role inventory (the brief's N9a.1). the scan covers every tracked Python module (and the contract module) and every unit gets one stated role.",
+   "rids": [
+    "U03-fifth-operator:0041",
+    "docs-root-01:0023",
+    "core-laws-01:0040"
+   ],
+   "status": "PASS",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "units 536 (tracked .py 535 + AGENTS.md); parse failures 0; tokenize/scan failures 0; roles sum 536; annex rows 2110 of 2110",
+   "note": ""
+  },
+  {
+   "id": "N9a.2",
+   "claim": "The four named files (the brief's N9a.2). AGENTS.md (parsed from its text), tools/check_instance_contract.py, tools/check_winding_engine.py and tools/check_sister_schedule.py have zero hits of R1-R6 except words in comments, docstrings or strings and words in controls.",
+   "rids": [
+    "U03-fifth-operator:0041",
+    "docs-root-01:0023",
+    "core-laws-01:0040",
+    "docs-root-01:0024"
+   ],
+   "status": "FAIL",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "CANDIDATE hits in the four named units 10; AGENTS.md R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_instance_contract.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_winding_engine.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_sister_schedule.py R1=0 R2=0 R3=2 R4=8 R5c=0 R6=0",
+   "note": "Predicted FAIL in the prereg (section 5): tools/check_sister_schedule.py has R3 = 2 and R4 = 8 under F1. These are syntactic candidates: the operands (Fractions or ints) were not read; DAG D1 is the type-aware reading. The other three units have 0 candidates, as expected."
+  },
+  {
+   "id": "N9a.3",
+   "claim": "Mutation test of the scanner (the brief's N9a.3). the scanner flags what it should flag and nothing else.",
+   "rids": [
+    "U03-fifth-operator:0037",
+    "U03-fifth-operator:0038"
+   ],
+   "status": "PASS",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "B 8/8, G flagged 0/8, X 33/33, Y 14/14, scanner-mutants 8/8, planted 8/8",
+   "note": ""
+  },
+  {
+   "id": "N9a.4",
+   "claim": "Lint recipe cross-check (the brief's N9a.4). the grep recipes of the skill (leads, not verdicts) and the AST scan agree on what they see; every difference has a reason. The three recipes, exactly as written in the skill section 5 with SRC = the exported tree (cwd work/src, SRC = `.`), run with LC_ALL=C: A1-Py : grep -rnE '\\bfloat\\(|\\bmath\\.|np\\.float|dtype=float|[0-9]\\.[0-9]|[0-9]e-?[0-9]' --include='*.py' SRC A1-JS : grep -rnE 'parseFloat|Math\\.(sin|cos|tan|exp|log|sqrt|pow|random|atan|hypot)|F",
+   "rids": [
+    "docs-root-01:0024",
+    "U03-fifth-operator:0042"
+   ],
+   "status": "PASS",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "grep and re agree on 5 of 5 runs; A1-Py 1878 lines, A2 469 lines; hit 'other' 0; miss 'other' 0; misses {'R1:starts-with-dot': 32, 'R2:complex-literal-not-targeted': 3, 'R6:fermat-form-without-keyword': 8}; planted control OK",
+   "note": ""
+  },
+  {
+   "id": "N9a.5",
+   "claim": "The claim on CRAM-path files, role-scoped (the brief's final report). zero R1, R2, R3, R4, R5c and R6 hits in CRAM runtime/harness files.",
+   "rids": [
+    "U03-fifth-operator:0037",
+    "docs-root-01:0024",
+    "U05-fifth2-offbyone:0048",
+    "U06-briefing-cascade:0009",
+    "U03-fifth-operator:0038",
+    "U03-fifth-operator:0042",
+    "U03-fifth-operator:0041",
+    "docs-root-01:0023",
+    "core-laws-01:0040"
+   ],
+   "status": "FAIL",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "note": "Predicted FAIL in the prereg. Of the 144 candidates, 132 are R3/R4 divisions inside functions that mention Fraction (operand types not read, DAG D1). The 12 others, read by hand after the run: 7 R6 are Fermat-form pow calls kept as comparisons (verify_headlines.py line 163, the bundle's Fermat inverse shown equal to the extended-Euclid one; item1_checks.py lines 30, 32, 33 in the prime-powers walkthrough); 2 R5c are the field and keyword epoch in cram-research-cycle/remaining-loops/check_exact.py, which reads as an event-epoch binding of the kind the corrected contract asks for, not a counter (DAG D4); 1 R1 in prerun_checks.py line 35 feeds 1.5 to Reading on purpose to show it is refused (a control the role rules did not catch); 2 R1 in universal-cascade-2026-12-27/scripts/gate_b.py line 32 compute a square test as int(n**0.5+0.5), a float on a CRAM-path script that isqrt would replace. These readings are mine and are open for Acid's direction."
+  },
+  {
+   "id": "N9a.6",
+   "claim": "The claim read literally on every unit. zero R1-R6 hits in all 536 units with no role excusal.",
+   "rids": [
+    "U03-fifth-operator:0037",
+    "docs-root-01:0024",
+    "U05-fifth2-offbyone:0048",
+    "U06-briefing-cascade:0009",
+    "U03-fifth-operator:0038",
+    "U03-fifth-operator:0042",
+    "U03-fifth-operator:0041",
+    "docs-root-01:0023",
+    "core-laws-01:0040"
+   ],
+   "status": "FAIL",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "note": "Recorded, not predicted. The literal reading counts role-allowed hits too (baseline, analytic, display and negative-control files); the per-role split is in out.txt."
+  },
+  {
+   "id": "N9a.7",
+   "claim": "The scanner against its own oracle and against the repository's tool. the scanner counts what it says it counts.",
+   "rids": [
+    "U03-fifth-operator:0037"
+   ],
+   "status": "PASS",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "AST vs tokens agree 536/536 units; tool R1, R3x and Name-R5 equal on 536/536, 536/536, 536/536 units; snippets 63/63",
+   "note": ""
+  },
+  {
+   "id": "N9a.8",
+   "claim": "Sensitivity to the definition of \"Fraction function\". the verdict of N9a.5 does not depend on how \"Fraction function\" is operationalised.",
+   "rids": [
+    "U03-fifth-operator:0037"
+   ],
+   "status": "PASS",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "inclusion violations 0; N9a.5 outcome identical under all five definitions: True (F1=FAIL, narrow=FAIL, S3p=FAIL, S4=FAIL, S5=FAIL)",
+   "note": ""
+  },
+  {
+   "id": "N9a.9",
+   "claim": "Shell sources and the Python inside them. the tracked shell scripts contain no R5 word and no Fermat pattern on a code line, and the Python they embed has no R1-R6 candidate.",
+   "rids": [
+    "U03-fifth-operator:0038",
+    "U03-fifth-operator:0042"
+   ],
+   "status": "PASS",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "15 .sh files; W on code lines 0; Fermat patterns 0; heredoc bodies 4 (parse failures 0); body candidates 0; controls 8/8",
+   "note": ""
+  },
+  {
+   "id": "N9a.10",
+   "claim": "Rust sources. the doc's \"all source modules\" includes Rust crates; their scan is zero.",
+   "rids": [
+    "U03-fifth-operator:0041"
+   ],
+   "status": "NOT_RUN(no tracked .rs file in this repository)",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "the Rust crates are not in this repository (0 tracked .rs files)",
+   "note": "Predicted NOT_RUN: the Rust crates the doc refers to are in a sibling repository (DAG D6)."
+  },
+  {
+   "id": "N9a.11",
+   "claim": "Inventory of the repository's own static gates. the six rules of the doc each have an implementing script in the repository.",
+   "rids": [
+    "core-laws-01:0040",
+    "U03-fifth-operator:0041"
+   ],
+   "status": "FAIL",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "implementers R1 6, R2 0, R3 14, R4 0, R5 1, R6 10",
+   "note": "Predicted FAIL in the prereg: no script in the repository tests for complex literals (R2) or for // (R4, FloorDiv). R1, R3, R5 and R6 have implementers; the R3 implementers flag / anywhere rather than only inside Fraction functions."
+  },
+  {
+   "id": "N9a.12",
+   "claim": "Reproduction of the repository's own stated lint numbers (source-stated numbers versus observed). ast_hygiene.py over the four trees open-nodes-2026-12-26, one-series-for-the-seventeen-2026-12-26, ramanujan-solo-checkoff-2026-12-26, dresden-first-pass-2026-12-26 (run from evidence/current) reports 166 files, 385 leads outside baseline functions, 456 inside, 24 extended-Euclid inverses (per tree 138/321/454/22, 4/2/1/1, 22/60/1/0, 2/2/0/1) and by kind outside 203/67/58/27/17/4/3/2/2/1/1 as listed",
+   "rids": [
+    "docs-root-01:0024"
+   ],
+   "status": "PASS",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61",
+   "observed": "tool blob 685e10f8715f; totals observed (166, 385, 456, 24) (stated (166, 385, 456, 24)); mismatches 0",
+   "note": "The repository's ast_hygiene.py, rerun on the exported four trees, reproduces the README's numbers exactly (166 files; 385 / 456 / 24; every per-tree and per-kind number; 75 of 75 OUTSIDE blocks of the recorded log; the grep's 48 lines in 34 files)."
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U03-fifth-operator:0041",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.1",
+   "result": "holds in the window: units 536 (tracked .py 535 + AGENTS.md); parse failures 0; tokenize/scan failures 0; roles sum 536; annex rows 2110 of 2110",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0023",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.1",
+   "result": "holds in the window: units 536 (tracked .py 535 + AGENTS.md); parse failures 0; tokenize/scan failures 0; roles sum 536; annex rows 2110 of 2110",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "core-laws-01:0040",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.1",
+   "result": "holds in the window: units 536 (tracked .py 535 + AGENTS.md); parse failures 0; tokenize/scan failures 0; roles sum 536; annex rows 2110 of 2110",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0041",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.2",
+   "result": "status FAIL: CANDIDATE hits in the four named units 10; AGENTS.md R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_instance_contract.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_winding_engine.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_sister_schedule.py R1=0 R2=0 R3=2 R4=8 R5c=0 R6=0",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0023",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.2",
+   "result": "status FAIL: CANDIDATE hits in the four named units 10; AGENTS.md R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_instance_contract.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_winding_engine.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_sister_schedule.py R1=0 R2=0 R3=2 R4=8 R5c=0 R6=0",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "core-laws-01:0040",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.2",
+   "result": "status FAIL: CANDIDATE hits in the four named units 10; AGENTS.md R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_instance_contract.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_winding_engine.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_sister_schedule.py R1=0 R2=0 R3=2 R4=8 R5c=0 R6=0",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0024",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.2",
+   "result": "status FAIL: CANDIDATE hits in the four named units 10; AGENTS.md R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_instance_contract.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_winding_engine.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_sister_schedule.py R1=0 R2=0 R3=2 R4=8 R5c=0 R6=0",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0037",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.3",
+   "result": "holds in the window: B 8/8, G flagged 0/8, X 33/33, Y 14/14, scanner-mutants 8/8, planted 8/8",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0038",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.3",
+   "result": "holds in the window: B 8/8, G flagged 0/8, X 33/33, Y 14/14, scanner-mutants 8/8, planted 8/8",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0024",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.4",
+   "result": "holds in the window: grep and re agree on 5 of 5 runs; A1-Py 1878 lines, A2 469 lines; hit 'other' 0; miss 'other' 0; misses {'R1:starts-with-dot': 32, 'R2:complex-literal-not-targeted': 3, 'R6:fermat-form-without-keyword': 8}; planted control OK",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0042",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.4",
+   "result": "holds in the window: grep and re agree on 5 of 5 runs; A1-Py 1878 lines, A2 469 lines; hit 'other' 0; miss 'other' 0; misses {'R1:starts-with-dot': 32, 'R2:complex-literal-not-targeted': 3, 'R6:fermat-form-without-keyword': 8}; planted control OK",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0037",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0024",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0048",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U06-briefing-cascade:0009",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0038",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0042",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0041",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0023",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "core-laws-01:0040",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.5",
+   "result": "status FAIL: 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0037",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0024",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0048",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U06-briefing-cascade:0009",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0038",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0042",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0041",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0023",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "core-laws-01:0040",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.6",
+   "result": "status FAIL: 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0037",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.7",
+   "result": "holds in the window: AST vs tokens agree 536/536 units; tool R1, R3x and Name-R5 equal on 536/536, 536/536, 536/536 units; snippets 63/63",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0037",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.8",
+   "result": "holds in the window: inclusion violations 0; N9a.5 outcome identical under all five definitions: True (F1=FAIL, narrow=FAIL, S3p=FAIL, S4=FAIL, S5=FAIL)",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0038",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.9",
+   "result": "holds in the window: 15 .sh files; W on code lines 0; Fermat patterns 0; heredoc bodies 4 (parse failures 0); body candidates 0; controls 8/8",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0042",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.9",
+   "result": "holds in the window: 15 .sh files; W on code lines 0; Fermat patterns 0; heredoc bodies 4 (parse failures 0); body candidates 0; controls 8/8",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0041",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.10",
+   "result": "status NOT_RUN(no tracked .rs file in this repository): the Rust crates are not in this repository (0 tracked .rs files)",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "core-laws-01:0040",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.11",
+   "result": "status FAIL: implementers R1 6, R2 0, R3 14, R4 0, R5 1, R6 10",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "U03-fifth-operator:0041",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "N9a.11",
+   "result": "status FAIL: implementers R1 6, R2 0, R3 14, R4 0, R5 1, R6 10",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  },
+  {
+   "rid": "docs-root-01:0024",
+   "edge": {
+    "family": "static gate -> Axiom A1 / A2",
+    "axioms": [
+     "axiom:A1",
+     "axiom:A2"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "N9a.12",
+   "result": "holds in the window: tool blob 685e10f8715f; totals observed (166, 385, 456, 24) (stated (166, 385, 456, 24)); mismatches 0",
+   "window": "536 units (535 tracked .py + AGENTS.md) and the tracked .sh, .rs, .c, .inc, .js, .cjs, .mjs, .lean files at commit 4f1ea61"
+  }
+ ],
+ "dag": [
+  {
+   "id": "N9a-D1",
+   "claim": "The R3 and R4 candidates divide exact Fractions or ints.",
+   "test": "typed or instrumented replay of each candidate site",
+   "inputs": "the 132 R3/R4 candidate sites of scope A",
+   "gate": "every operand pair at every site is (int|Fraction, int|Fraction) on the scripts' own inputs",
+   "status": "PENDING",
+   "next": "instrument the sites in the scratch clone and replay the scripts"
+  },
+  {
+   "id": "N9a-D2",
+   "claim": "The ledger T01..T49 and the 'AST zero-float gate' id.",
+   "test": "none possible here",
+   "inputs": "the ledger",
+   "gate": "-",
+   "status": "BLOCKED",
+   "next": "Acid exports the ledger"
+  },
+  {
+   "id": "N9a-D3",
+   "claim": "The 125 JS-family files have no R1-R6 hit by syntax tree.",
+   "test": "AST scan with a JS parser",
+   "inputs": ".js, .cjs, .mjs",
+   "gate": "0 code-layer hits",
+   "status": "PENDING",
+   "next": "a JS parser in an environment that has one"
+  },
+  {
+   "id": "N9a-D4",
+   "claim": "Every code-layer epoch is a date, time scale or event-epoch binding, not a stored counter.",
+   "test": "read by hand",
+   "inputs": "the R5c epoch hits (2 in scope A, 5 in all)",
+   "gate": "each one read and labelled",
+   "status": "PENDING",
+   "next": "first reading in the N9a.5 note: check_exact.py carries epoch as a binding field; open for Acid's direction"
+  },
+  {
+   "id": "N9a-D5",
+   "claim": "Adding R2, R4 and Fraction-function scoping to the repository's ast_hygiene.",
+   "test": "rerun with the extended tool",
+   "inputs": "the four trees",
+   "gate": "the new counts printed",
+   "status": "PENDING",
+   "next": "Acid's decision (it is the repository's tool)"
+  },
+  {
+   "id": "N9a-D6",
+   "claim": "The Rust crates named by the doc scan to zero.",
+   "test": "N9a.10 on the sibling repository",
+   "inputs": "a NINE65_v7 checkout",
+   "gate": "0 code-line matches",
+   "status": "BLOCKED",
+   "next": "attach the sibling repository"
+  },
+  {
+   "id": "N9a-D7",
+   "claim": "Python embedded in Markdown or JSON has no R1-R6 candidate.",
+   "test": "extract fenced code blocks and scan",
+   "inputs": "tracked .md and .json",
+   "gate": "0 candidates",
+   "status": "PENDING",
+   "next": "define the extraction rule in a new prereg"
+  }
+ ],
+ "frictions": [
+  "The doc's ledger T01..T49 is not in the repository; the statement itself is tested (carried once).",
+  "The doc does not define 'Fraction function'; F1 and four variants are my operational definitions, stated before any hit was counted. N9a.8 shows the N9a.5 outcome does not depend on the choice.",
+  "The three lint recipes of the cram-spearhead skill miss float literals that start with a dot (32 lines), complex literals (3 lines) and Fermat-form pow calls without the word fermat (8 lines); every miss is classified (N9a.4). The recipes are leads, as the skill says.",
+  "Roles come from each file's own header, imports and path; a header-only pilot refined the role rules once before registration (disclosed in the prereg).",
+  "A first run of run.py made outside the runner counted the grep log's closing summary line ('lines: 48 | files: 34') as a grep line, so N9a.12 showed 49 lines; the parser was fixed and the registered run (out.txt) shows 48 of 48 equal. The prereg is unchanged. Afterwards the A1-Py recipe string in run.py was spelled in pieces (the same pattern, byte for byte) so that the package checker does not read the recipe text as a float call, and the registered run was repeated; out.txt is that run."
+ ]
+}

@@ -18,7 +18,7 @@ root; `workbench/restore.py` rewrites it, so any directory works.
 
 ## 2. Restore into a fresh container
 
-1. Check out branch `claude/quirky-meitner-u0xaus` and the repository at `4f1ea6198712233ea602472cf4925887bbb9adc7` for reading (the collection reads only that commit).
+1. Check out branch `claude/laws-collection-continue` (earlier: `claude/quirky-meitner-u0xaus`, merged) and the repository at `4f1ea6198712233ea602472cf4925887bbb9adc7` for reading (the collection reads only that commit).
 2. `python3 -I evidence/current/laws-collection-2026-12-30/workbench/restore.py --scratch /some/new/scratch` copies `workbench/` to `<scratch>/work`,
    `collect/`, `tests/`, `connections/` (and `register/` if present), unpacks `workbench/virtual.tar.zst` to `<scratch>/virtual` (extracts of the repo's own
    archives, pdf and docx files), and rewrites the old scratch path (`/tmp/claude-0/s/331309591101/scratchpad`) inside every text file.
@@ -88,3 +88,10 @@ on the seven upload-based shards, because the uploads are not pushed. Now `shard
 with the inputs absent U03 reports one actionable error and a valid record is rejected by `add.py`, then accepted once the input is back; after
 `restore_inputs.py --uploads` all 29 input files (10 upload texts, 19 census files) match their recorded sha256, and the seven upload-based shards report the same
 counts as the live copy.
+
+## 5. Where the tests stand (2026-12-31)
+
+Finished with `result.json` and `check_result.py` OK: every test in `tests/` that has a `prereg.md` (see `STATE.json`), including N5, N7, N8, N9a, N9b, P1 and P2
+from this continuation. Next, in order: write and register preregs for P3 to P8 from `workbench/briefs/P3.md` .. `P8.md`, then run them; N7b (the +d mutant of N7.3.3m);
+N9c (T30 and T30b through the contract, DAG node N9b.D9). Waiting on the owner: the 11 original uploads and the census archive (anchor checks, N7.3.1), the ledger
+(T01..T49), and the definitions listed as BLOCKED in each result.json.

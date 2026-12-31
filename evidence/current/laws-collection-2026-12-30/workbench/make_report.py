@@ -340,6 +340,7 @@ def main():
         print(text)
         return 0
     path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else HERE + "/pkg_root/REPORT.md"
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)   # work/pkg_root is not in the package; restore.py seeds it, but never rely on that
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
     if old != text:
         open(path + ".tmp", "w", encoding="utf-8").write(text)

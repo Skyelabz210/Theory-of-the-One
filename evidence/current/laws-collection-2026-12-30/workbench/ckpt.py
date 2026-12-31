@@ -7,7 +7,8 @@ Usage:  python3 -I ckpt.py --once            one checkpoint now (copy, commit, p
         python3 -I ckpt.py --once --with-register   also copy S/register (the consolidated register; final stages)
 
 What it does: copies the work product from the scratch directory S into a separate git worktree of the repository
-(S/ckpt_repo, local branch ckpt-laws, so the files never appear in the main checkout that the workers grep), under
+(S/ckpt_repo, on local branch ckpt-laws2 when it is created here; an older worktree may still be on ckpt-laws, and the push
+sends the worktree's HEAD either way, so the files never appear in the main checkout that the workers grep), under
 evidence/current/laws-collection-2026-12-30/, commits, and pushes to origin claude/quirky-meitner-u0xaus.
 Never copied: the extracted text of the owner's uploads, the extracted census archive, toolchains, virtual environments, the replay clone,
 binary or very large files (listed in SKIPPED_FILES.tsv). JSONL files are copied only when every line parses (a worker may be mid-write).
@@ -224,7 +225,7 @@ def _checkpoint(with_register=False, dry=False, note=""):
 def push():
     delay = 4
     for attempt in range(1, 6):
-        rc, out = run(["git", "push", "-u", "origin", "%s:%s" % (LOCAL, BRANCH)])
+        rc, out = run(["git", "push", "-u", "origin", "HEAD:%s" % BRANCH])   # HEAD, not LOCAL: a worktree made by an older version sits on ckpt-laws
         if rc == 0:
             rc2, head = run(["git", "rev-parse", "--short", "HEAD"])
             log("pushed %s (attempt %d)" % (head, attempt))

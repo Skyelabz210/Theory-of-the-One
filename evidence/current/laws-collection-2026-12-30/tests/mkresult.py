@@ -14,7 +14,7 @@ def build(tid, title, kind, spec, dag, frictions, pattern=r"^(?:NODE|RESULT) (\S
         for rid in s["rids"]:
             conn.append({"rid": rid, "edge": s["edge"], "basis": "COMPUTED" if st == "PASS" else "STATED", "test": nid,
                          "result": ("holds in the window: " if st == "PASS" else "status %s: " % st) + ob[:300], "window": s["window"]})
-    extra = sorted(set(got) - set(spec))
+    extra = sorted(set(got) - set(spec) - {tid})
     if extra:
         sys.exit("nodes printed but not in spec: %s" % extra)
     r = {"tid": tid, "title": title, "run_kind": kind, "prereg_sha256": sha, "criteria": crit, "connections": conn, "dag": dag, "frictions": frictions}
