@@ -26,9 +26,10 @@ the requested shape and add the pieces that were not yet stated:
   `evidence/current/transduction-laws-2026-12-31`):
   - v2, the single-rung read (r − s) mod 37, is K mod 37 and steps to 0 when
     K passes from 36 to 37 (`v2_steps_to_zero`, at X = 1332 = 36·37);
-  - v1, the lifted read, moves to the rung P₁ = 36·37 = 1332, A₁ = 1333 and
-    recovers K = X / 36 from the rung-1 winding and the rung-0 digit
-    (`v1_lift_decomposition`, `v1_rung1_exact`).
+  - v1, the lifted read, moves the star pair to P₁ = 36·37 = 1332,
+    A₁ = 1333 = 37·36 + 1 and reads K directly from (36, A₁) with the public
+    inverse −37 (`v1_direct_class`, `v1_direct_exact`). No lower-rung digits
+    are combined: no mixed radix.
 
 No fusion of lanes is used anywhere: every read is one shell/anchor pair.
 -/
@@ -160,37 +161,30 @@ theorem v2_steps_to_zero :
     v2Read 1331 = 36 ∧ (1331 : Int) / 36 = 36 ∧
       v2Read 1332 = 0 ∧ (1332 : Int) / 36 = 37 := by decide
 
-/-- v1 lifts the pair to P₁ = 36·37 = 1332, A₁ = 1333. K at rung 0 is the
-rung-1 winding times 37 plus the rung-0 digit read inside P₁. -/
-theorem v1_lift_decomposition (X : Int) :
-    X / 36 = 37 * (X / 1332) + (X % 1332) / 36 := by
-  have h := Int.emod_add_mul_ediv X 1332
-  have h2 : X = (X % 1332) + (37 * (X / 1332)) * 36 := by omega
-  have h3 := Int.add_mul_ediv_right (X % 1332) (37 * (X / 1332)) (show (36 : Int) ≠ 0 by decide)
-  rw [← h2] at h3
-  omega
+/-- v1 lifts the star pair P₁ = P₀·A₀ = 36·37 = 1332, A₁ = P₁ + 1 = 1333. The new
+anchor is itself a star anchor of 36, A₁ = 37·36 + 1, with public inverse −37. -/
+theorem v1_rung1_pair : (1332 : Int) = 36 * 37 ∧ (1333 : Int) = 1332 + 1 ∧ (1333 : Int) = 37 * 36 + 1 := by
+  decide
 
-/-- The rung-1 winding is exact from its own adjacent pair in its window. -/
-theorem v1_rung1_exact (X : Int) (hlo : 0 ≤ X) (hhi : X < 1332 * 1333) :
-    ((X % 1332) - (X % 1333)) % 1333 = X / 1332 :=
-  adjacent_anchor_exact X 1332 (by decide) hlo hhi
+/-- v1 reads K mod A₁ directly from the active star pair (36, 1333): one
+subtraction and one public-inverse multiply, for every signed X. -/
+theorem v1_direct_class (X : Int) :
+    (((X % 1333) - (X % 36)) * (-37)) % 1333 = (X / 36) % 1333 := by
+  have h := star_winding 36 37 1 X (Or.inl rfl)
+  rw [query_fused] at h
+  simpa using h
 
-/-- The rung-0 digit inside P₁ is itself an exact adjacent read at (36, 37),
-because X mod 1332 lies in the rung-0 window. The rung-0 residues it uses are
-transduced from the rung-1 shell reading: (X mod 1332) mod 36 = X mod 36 and
-(X mod 1332) mod 37 = X mod 37. -/
-theorem v1_rung0_digit (X : Int) :
-    (((X % 1332) % 36) - ((X % 1332) % 37)) % 37 = (X % 1332) / 36 ∧
-      (X % 1332) % 36 = X % 36 ∧ (X % 1332) % 37 = X % 37 := by
-  refine ⟨adjacent_anchor_exact (X % 1332) 36 (by decide)
-      (Int.emod_nonneg X (by decide)) (Int.emod_lt_of_pos X (by decide)), ?_, ?_⟩
-  · exact Int.emod_emod_of_dvd X (by decide)
-  · exact Int.emod_emod_of_dvd X (by decide)
+/-- In the lifted window 0 ≤ X < 36·1333 the direct read is K itself. -/
+theorem v1_direct_exact (X : Int) (hlo : 0 ≤ X) (hhi : X < 36 * 1333) :
+    (((X % 1333) - (X % 36)) * (-37)) % 1333 = X / 36 := by
+  rw [v1_direct_class]
+  have h0 : 0 ≤ X / 36 := Int.ediv_nonneg hlo (by decide)
+  have h1 : X / 36 < 1333 := Int.ediv_lt_of_lt_mul (by decide) (by omega)
+  exact Int.emod_eq_of_lt h0 (by omega)
 
 /-- At X = 1332, where v2 reads 0, v1 reads K = 37. -/
 theorem v1_at_1332 :
-    37 * ((((1332 : Int) % 1332) - (1332 % 1333)) % 1333) +
-      ((((1332 : Int) % 1332) % 36 - ((1332 : Int) % 1332) % 37) % 37) = 37 := by decide
+    ((((1332 : Int) % 1333) - (1332 % 36)) * (-37)) % 1333 = 37 := by decide
 
 end KElimination.TransductionLaws
 
@@ -210,7 +204,7 @@ end KElimination.TransductionLaws
 #print axioms KElimination.TransductionLaws.read_at_35
 #print axioms KElimination.TransductionLaws.v2_is_class
 #print axioms KElimination.TransductionLaws.v2_steps_to_zero
-#print axioms KElimination.TransductionLaws.v1_lift_decomposition
-#print axioms KElimination.TransductionLaws.v1_rung1_exact
-#print axioms KElimination.TransductionLaws.v1_rung0_digit
+#print axioms KElimination.TransductionLaws.v1_rung1_pair
+#print axioms KElimination.TransductionLaws.v1_direct_class
+#print axioms KElimination.TransductionLaws.v1_direct_exact
 #print axioms KElimination.TransductionLaws.v1_at_1332

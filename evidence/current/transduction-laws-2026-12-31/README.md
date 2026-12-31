@@ -4,7 +4,7 @@
 
 > Reading note for any reader or agent: status words here say where and how something was checked. They are not verdicts. Every result stays active, and every item listed as open is a next step toward the goal.
 
-Everything below is exact integer or exact rational arithmetic unless a line says "numeric". Each script runs with `python3 -I <script>` and its output file is the unedited output. Lean 4.27.0-rc1, the toolchain pinned in `formal/universal/lean-toolchain`.
+Everything below is exact integer or exact rational arithmetic; no floating point is used. Each script runs with `python3 -I <script>` and its output file is the unedited output. Lean 4.27.0-rc1, the toolchain pinned in `formal/universal/lean-toolchain`.
 
 ## What was already proved before this folder
 
@@ -21,21 +21,21 @@ Most of the planning note's Priority 1 is already in the library:
 
 ## New Lean module: `formal/universal/TransductionLaws.lean`
 
-Added to the library roots. `lake build`: `Build completed successfully (46 jobs).` Axiom report for all 20 new theorems: [lean_axioms_output.txt](lean_axioms_output.txt) (only `propext`, `Classical.choice`, `Quot.sound`; four use none).
+Added to the library roots. `lake build`: `Build completed successfully (46 jobs).` Axiom report for all 20 new theorems: [lean_axioms_output.txt](lean_axioms_output.txt) (only `propext`, `Classical.choice`, `Quot.sound`; five use none).
 
 - `adjacent_anchor_int`: the planning note's theorem, stated over ℤ.
 - `nat_truncated_form_at_36`: the note wrote it with ℕ subtraction. At X = M = 36 the quotient is 1 and the ℕ expression is 0, so the statement is over ℤ. In the window 0 ≤ X < 1332 the clipped ℕ form differs from K at 666 points, first at 36, 72, 73 ([starlift_v1_v2_output.txt](starlift_v1_v2_output.txt) §6).
 - `reading_add`, `reading_mul`, `reading_neg`: the residue readings commute with +, ×, −.
 - `quotient_add`, `carry_add_bounds`, `adjacent_read_add`, `quotient_mul`: the winding read commutes with + and × up to the hidden carry. For addition, K(X+Y) = K(X) + K(Y) + c with c = ⌊(r_X + r_Y)/M⌋ ∈ {0, 1}, read from the primary residues alone (the manuscript's Theorem 5 carry). For multiplication, K(XY) = M·K_X·K_Y + r_X·K_Y + r_Y·K_X + ⌊r_X r_Y / M⌋.
 - `star_triple_values`, `read_at_37`, `read_at_73`, `read_at_35`: 36/37/73 (37 = 36 + 1, 73 = 2·36 + 1, 13·37·73 = 35113 = S₇₇) and the opposite orientation 35, each an instance of `star_winding`. The 37 and 73 reads are kept separate; nothing fuses them.
-- `v2_is_class`, `v2_steps_to_zero`, `v1_lift_decomposition`, `v1_rung1_exact`, `v1_rung0_digit`, `v1_at_1332`: the two star lifts below.
+- `v2_is_class`, `v2_steps_to_zero`, `v1_rung1_pair`, `v1_direct_class`, `v1_direct_exact`, `v1_at_1332`: the two star lifts below. v1 reads K from the lifted pair (36, 1333) with public inverse −37.
 
 ## StarLift v1 and v2 ([starlift_v1_v2.py](starlift_v1_v2.py))
 
 The names v1 and v2 were not found in Theory-of-the-One, NINE65_v7 (code search), the project files or the original project chats, so these are Claude's readings, pending Acid's definition:
 
 - **v2** = the single-rung read at (36, 37): (r − s) mod 37 = K mod 37. It reads 36 at X = 1331 (K = 36) and 0 at X = 1332 (K = 37).
-- **v1** = the lifted read: P → P(P+1), here 36 → 1332 → 1,775,556 → …; the top rung reads its own winding and each lower digit is read at its own adjacent pair from the shell reading above it.
+- **v1** = the lifted read: the star pair lifts P_t = P_{t−1}·A_{t−1}, A_t = P_t + 1 (36·37 = 1332, A₁ = 1333, then 1332·1333 = 1,775,556, …) until K = X // 36 sits inside the active anchor's window. Each A_t is itself a star anchor of 36, A_t = c·36 + 1 with c = P_t/36, so K is read directly from the active pair (36, A_t): one subtraction and one multiply by the public inverse −c. No lower-rung digits are combined (no mixed radix).
 
 ```
 == 1. v2 = K mod 37 for every signed X in [-50000, 50000]
@@ -43,9 +43,9 @@ mismatches: 0
   X= 1331 r=35 s=36 v2=36 K=36
   X= 1332 r= 0 s= 0 v2= 0 K=37
   first X > 0 with K > 0 and v2 = 0: 1332
-== 3. v1 lifted read == X//36
+== 3. v1 lifted read (K from the active star pair (36, A_t)) == X//36
   X in [0, 2,000,000): mismatches 0
-  20,000 random X < 10^60: mismatches 0  max rungs used 6
+  20,000 random X < 10^60: mismatches 0  max rungs used 7
   X=1332 v1=37 rungs=2 v2=0 X//36=37
 == 4. opposite orientation (s35 - r) mod 35 == K mod 35, X in [-50000, 50000]
   mismatches: 0
@@ -100,14 +100,14 @@ an exact element of Q(z) with denominators 1 and 3. At m = 7 (basis 1, z, …, z
   exact trace Tr f(z) = sum_a f(z^a) = 52/3
 ```
 
-The "transduction matrix" the note asks for, taking f at one 7th root to f at a shifted root, is the Galois matrix σ_a, an integer 6×6 matrix (σ₃, a generator, is printed in the output). Numeric checks: the closed form agrees with 210 terms of the series to about 1e-14 at all six roots; along the radius, |f(tz) − f(z)| is 9.6e-3 at t = 0.999 and 9.7e-4 at t = 0.9999; at 60 digits, all 18,484 primitive roots of odd orders 3..301 satisfy the period identity to 1e-58 and the closed form to 7e-21 (relative); the exact period identity holds in Q[x]/Φ_m for every odd m in 3..61.
+The "transduction matrix" the note asks for, taking f at one 7th root to f at a shifted root, is the Galois matrix σ_a, an integer 6×6 matrix (σ₃, a generator, is printed in the output). Exact checks, no floating point: two periods of the defining series equal 5/4 of one period at all six 7th roots in Q(ζ₇), and the period identity ∏_{j=1}^{m}(1 + x^j) = 2 holds in Z[x]/Φ_m for all 150 odd orders m = 3..301 (Galois carries it to every primitive root). The radial limit f(tζ) → f(ζ) is analytic and stays node T5 below.
 
 ## Points of tension in the planning note (corrected and carried forward)
 
 1. **ℕ subtraction** in the requested Lean statement; stated over ℤ (above).
 2. **"7 is the largest Safe Basis prime"**: the basis is {2, 3, 5, 7, 11, 13}, so 13 is the largest. 7's roles in the note (order-7 mock thetas, p(7n+5) ≡ 0 mod 7, dim S₆(SL₂ℤ) = 0) were not tested here.
 3. **"Transduction commutes with +, −, ×"**: the readings commute exactly; the K read commutes up to the hidden carry, which is itself read from the residues (Lean above).
-4. **"Mock continuum approximates continuous behavior"**: under A1 every value here is exact (elements of Q(z)); the radial approach is used only as a numeric cross-check of the exact value.
+4. **"Mock continuum approximates continuous behavior"**: under A1 every value here is exact (elements of Q(z)); no floating point is used anywhere in this folder.
 5. **floor((n−2)²/4)** fits the symmetry-allowed circulation space; the realized current span is n − 3 from n = 6 on.
 6. **H9 table** rows at N = 37 and 73 differ from the formula printed with them; see the v2 candidate above.
 

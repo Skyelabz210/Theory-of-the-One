@@ -5,9 +5,11 @@ term(n+m) = term(n)/4 and the n-series converges to
 The value is computed exactly in Q(z) = Q[x]/Phi_m(x) with integer/Fraction coefficients.
 Reading note: status words are not verdicts; every result stays active."""
 from fractions import Fraction as Fr
-import cmath, math
+import math
 
+_CYC = {}
 def cyclotomic(m):
+    if m in _CYC: return _CYC[m]
     # Phi_m via x^m - 1 = prod_{d|m} Phi_d, exact integer polynomial division (coeffs low -> high)
     phis = {}
     for d in range(1, m+1):
@@ -16,6 +18,7 @@ def cyclotomic(m):
         for e in range(1, d):
             if d % e == 0: num = pdiv(num, phis[e])[0]
         phis[d] = num
+    _CYC[m] = phis[m]
     return phis[m]
 
 def trim(p):
@@ -63,25 +66,6 @@ def f_exact(m, a=1):     # f at z = zeta_m^a as a vector in the power basis 1, x
     d = len(mod) - 1
     return v + [Fr(0)]*(d - len(v)), mod
 
-def evaluate(v, m, a=1):
-    z = cmath.exp(2j*math.pi*1/m)
-    return sum(complex(float(c))*z**i for i, c in enumerate(v))
-
-def f_series(z, terms):  # the defining n-series, numerically
-    s, prod = 0, 1
-    for n in range(terms):
-        if n: prod *= (1 + z**n)
-        s += z**(n*n) / prod**2
-    return s
-
-def f_qseries_radial(z, t, N=4000):
-    q = t*z; s, prod = 0, 1
-    for n in range(N):
-        if n: prod *= (1 + q**n)
-        term = q**(n*n) / prod**2; s += term
-        if abs(term) < 1e-18 and n > 10: break
-    return s
-
 m = 7
 print("== 1. f at the primitive 7th roots, exact coordinates in the basis 1, z, ..., z^5 (z = e^{2 pi i/7})")
 vals = {}
@@ -101,42 +85,30 @@ for a in range(1, 7):
     ok &= img == vals[a]
     if a == 3: print("  sigma_3 (a generator of (Z/7)^*):"); [print("   ", [int(x) for x in row]) for row in S]
 print("  f(z^a) == sigma_a(f(z)) for a = 1..6:", ok)
-tr = sum(evaluate(vals[a], m).real for a in range(1, 7))
 # exact trace: Tr(z^i) = 6 if i == 0 else -1
 trace = sum(c * (6 if i == 0 else -1) for i, c in enumerate(vals[1]))
-print("  exact trace Tr f(z) = sum_a f(z^a) =", trace, "  float check", round(tr, 12))
-print("== 3. closed form vs the defining n-series (numeric, 3*7 and 30*7 terms)")
+print("  exact trace Tr f(z) = sum_a f(z^a) =", trace)
+print("== 3. exact: two periods of the defining n-series equal (1 + 1/4) times one period, at every 7th root")
 for a in range(1, 7):
-    z = cmath.exp(2j*math.pi*a/m); exact = evaluate(vals[a], m)
-    # evaluate exact vector at z^a: vals[a] is in basis of x = zeta_7, so evaluate at zeta_7
-    print(f"  a={a}: closed form {exact:.12f}  series(210 terms) {f_series(z, 210):.12f}  |diff| {abs(exact - f_series(z, 210)):.2e}")
-print("== 4. radial approach |f(t z) - f(z)| for z = e^{2 pi i/7}")
-z = cmath.exp(2j*math.pi/m); fz = evaluate(vals[1], m)
-for t in [0.9, 0.99, 0.999, 0.9999]:
-    print(f"  t={t}: |f(tz) - f(z)| = {abs(f_qseries_radial(z, t) - fz):.3e}")
-print("== 5. every odd order m = 3..301, every primitive root (mpmath, 60 digits): period identity and closed form")
-print("  exact: z^j (j=1..m) runs over all m-th roots w, so prod(1+w) = (-1)^m((-1)^m - 1) = 2 for odd m;")
-print("  with z^((n+m)^2) = z^(n^2) this gives term(n+m) = term(n)/4 and the closed form, for every odd m.")
-import mpmath
-mpmath.mp.dps = 60
-worstP = worstS = mpmath.mpf(0); count = 0
-for mm in range(3, 302, 2):
-    w = [mpmath.expjpi(mpmath.mpf(2*k)/mm) for k in range(mm)]
-    for a in range(1, mm):
-        if math.gcd(a, mm) != 1: continue
-        s, prod = mpmath.mpc(0), mpmath.mpc(1)
-        for n in range(2*mm):
-            if n: prod *= (1 + w[(a*n) % mm])
-            s += w[(a*n*n) % mm]/prod**2
-            if n == mm - 1: closed = 4*s/3
-            if n == mm: worstP = max(worstP, abs(prod - 2))
-        worstS = max(worstS, abs(s - (1 - mpmath.mpf(4)**-2)*closed)/abs(closed)); count += 1
-print(f"  {count} primitive roots; max |prod_(j=1..m)(1+z^j) - 2| = {mpmath.nstr(worstP, 5)}; max relative |series(2m) - (15/16) closed| = {mpmath.nstr(worstS, 5)}")
-print("== 6. exact period identity in Q[x]/Phi_m for every odd m = 3..61 (a = 1; Galois carries it to every primitive root)")
+    md = cyclotomic(m); tot1 = [Fr(0)]; tot2 = [Fr(0)]; prod = [Fr(1)]
+    for n in range(2*m):
+        if n:
+            k = (a*n) % m
+            prod = pmul(prod, [Fr(1)] + [Fr(0)]*(k-1) + [Fr(1)] if k else [Fr(2)], md)
+        term = pmul(xpow((a*n*n) % m, md), pinv(pmul(prod, prod, md), md), md)
+        add = lambda u, v: [(u[i] if i < len(u) else 0) + (v[i] if i < len(v) else 0) for i in range(max(len(u), len(v)))]
+        if n < m: tot1 = add(tot1, term)
+        tot2 = add(tot2, term)
+    print(f"  a={a}: series(2m) == (5/4) series(m) exactly: {trim(tot2) == trim([Fr(5, 4)*x for x in tot1])}")
+print("== 4. exact period identity prod_(j=1..m)(1 + x^j) = 2 in Z[x]/Phi_m, every odd m = 3..301")
+print("  (cyclic product in Z[x]/(x^m - 1), then reduced by Phi_m; z^((n+m)^2) = z^(n^2) since (n+m)^2 = n^2 mod m)")
 bad = []
-for mm in range(3, 62, 2):
-    md = cyclotomic(mm); P = [Fr(1)]
+for mm in range(3, 302, 2):
+    v = [0]*mm; v[0] = 1
     for j in range(1, mm+1):
-        P = pmul(P, pdiv([1] + [0]*(j % mm - 1) + [1] if j % mm else [2], md)[1], md)
-    if trim(P) != [Fr(2)]: bad.append(mm)
-print("  odd m in 3..61 where prod_(j=1..m)(1+x^j) mod Phi_m != 2:", bad if bad else "none")
+        k = j % mm
+        v = [v[i] + v[(i - k) % mm] for i in range(mm)]      # multiply by (1 + x^k) mod x^m - 1
+    rem = pdiv(v, cyclotomic(mm))[1]
+    if trim(rem) != [Fr(2)]: bad.append(mm)
+print("  odd m where the identity does not hold:", bad if bad else "none", f"({len(range(3, 302, 2))} orders checked)")
+print("  Galois carries the a = 1 identity to every primitive root of each order.")

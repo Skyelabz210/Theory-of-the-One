@@ -16,7 +16,7 @@ open KElimination.TransductionLaws
 #print axioms read_at_35
 #print axioms v2_is_class
 #print axioms v2_steps_to_zero
-#print axioms v1_lift_decomposition
-#print axioms v1_rung1_exact
-#print axioms v1_rung0_digit
+#print axioms v1_rung1_pair
+#print axioms v1_direct_class
+#print axioms v1_direct_exact
 #print axioms v1_at_1332
