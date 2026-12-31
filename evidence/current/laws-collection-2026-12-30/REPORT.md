@@ -57,11 +57,13 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | test | what | kind | PASS | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|---|
 | [CY0](tests/CY0/) | replay of the owner's verifier, number by number against the paper | batch | 10 | 0 | 0 | 0 |
+| [CY1](tests/CY1/) | adjacent-anchor winding law for every shell H, star anchors c*H +- 1, the joint step, observation fibres and… | batch | 7 | 0 | 0 | 0 |
+| [CY2](tests/CY2/) | the cylinder as sister trays 36, 37, 73, 1332 of the 30,030 tray, under the unchanged contract | CRAM run | 5 | 1 | 0 | 0 |
 
-**Totals over 30 finished tests (excluding the replay table below):** PASS 339, FAIL 24, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 32 finished tests (excluding the replay table below):** PASS 351, FAIL 25, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 1 of 11 planned (CY0); not yet finished: CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8, CY9, CY10.
+Cylinder frame (36 | 37) tests finished: 3 of 11 planned (CY0, CY1, CY2); not yet finished: CY3, CY4, CY5, CY6, CY7, CY8, CY9, CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -275,6 +277,9 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   claim: Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session).  
   observed: gates 0, mismatches 0 \| not run: inputs absent  
   note: Waiting on the uploads.
+- **CY2.2** `FAIL`  
+  claim: The contract's own overlapping-sister read K_overlap at each cylinder sister gives K_M mod a, where K_M = X // 30030 is the winding over the 30,030 shell: sister 36 (d = 6, a = 6), sister 37 (d = 1, a = 37), sister 73 (d = 1, a = 73) and sister 1332 (d = gcd(30030, 1332) = 6, a = 222, m = 5005).  
+  observed: gates 8, mismatches ['mutant sister 36 inverse factor left out (pow(5005, -1, 6) = 1)'] \| exceptions per sister {36: 0, 37: 0, 73: 0, 1332: 0}; mutant disagreements per sister {36: 0, 37: 39908, 73: 40448, 1332: 39908}; inverse factors {36: 1, 37: 29, 73: 46, 1332: 211}
 
 ## 2. Verified findings (curated; each cites its test)
 
@@ -300,11 +305,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**33 of 53 shards started, 21 ledger-complete; 11129 records; 702 ledger lines of 2545 assigned files.**
+**38 of 53 shards started, 23 ledger-complete; 12099 records; 826 ledger lines of 2545 assigned files.**
 
-Records by kind: result 2901, observation 1319, test_node 1271, definition 1060, rule 1041, theorem 824, identity 406, law 393, control 330, correction 266, decision 257, gate 248, open_question 238, lemma 216, ...
+Records by kind: result 3105, observation 1393, test_node 1343, definition 1175, rule 1088, theorem 1070, identity 436, law 397, control 345, lemma 337, decision 277, correction 266, gate 253, open_question 248, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 11129 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 12099 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -321,9 +326,9 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | core-laws-01 | 44 | 44 | 633 | complete |
 | crc-03 | 118 | 0 | 0 | not started |
 | crc-05 | 128 | 0 | 0 | not started |
-| crc-07 | 1 | 0 | 0 | not started |
+| crc-07 | 1 | 1 | 14 | complete |
 | crc-10 | 164 | 0 | 0 | not started |
-| crc-13 | 1 | 0 | 0 | not started |
+| crc-13 | 1 | 1 | 17 | complete |
 | docs-reviews-01 | 31 | 19 | 939 | in progress |
 | docs-root-01 | 26 | 26 | 773 | complete |
 | engines-01 | 37 | 37 | 409 | complete |
@@ -333,9 +338,9 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-02 | 46 | 0 | 0 | not started |
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
-| m-03 | 261 | 0 | 0 | not started |
-| m-04 | 146 | 0 | 0 | not started |
-| m-05 | 75 | 0 | 0 | not started |
+| m-03 | 261 | 85 | 399 | in progress |
+| m-04 | 146 | 13 | 150 | in progress |
+| m-05 | 75 | 24 | 390 | in progress |
 | m-06 | 105 | 0 | 0 | not started |
 | m-07 | 13 | 0 | 0 | not started |
 | m-08 | 64 | 0 | 0 | not started |
@@ -488,9 +493,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**151 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 59 PENDING.**
+**153 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 61 PENDING.**
 
-<details open><summary>PENDING: 59 nodes</summary>
+<details open><summary>PENDING: 61 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -553,6 +558,8 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | P5-D3 | P5 | 13 as a conductor: the star-lattice reach law (13/l) of U01-register-I-IV:0093. | test the reach law 24 S_n - 1 = (12n - 6)^2 - 13 against the classes n = (6 +- sqrt 13) 12^-1 mod l for primes to 10^5, preregistered |
 | CY0-D1 | CY0 | Any differing number between paper and receipt is a finding about the paper or the script, not a refutation of the law | ask the owner which of the two is intended; record both |
 | CY0-D2 | CY0 | The script is a reference verifier with finite windows (10^7, 10^5, 10^9 for the cubic shells) | run CY6 (10^8), CY8 (k <= 400,000), CY9 (c <= 10^7) |
+| CY1-D1 | CY1 | An identity failure in CY1.1 or CY1.3 is not expected; if one occurs it is an implementation error to find first | fix the harness, then rerun under a new id (CY1b) |
+| CY2-D1 | CY2 | If CY2.0 fails coverage for a configuration, the failing gate names the missing lane; sisters are then re-declared, never the Safe Basis | add the sister the gate names (sister_for) |
 
 </details>
 
@@ -1009,17 +1016,38 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(160 test-recorded frictions in total)
+<details><summary>CY1: 4</summary>
+
+- CY1.5 and CY1.6 answer 'readable' for the two residues (36, 37) alone. Inside the 30,030 tray more targets are readable because the other lanes exist; CY2 measures that on the same X.
+- K-Elimination is the owner's tested law; CY1.1 to CY1.3 are not offered as a new proof of it, only as a check that the implementation used here reads K correctly at 36 \| 37 and at its neighbours.
+- F-format (CY1). The first line of CY1/out.txt is the line that prints the sha256 of the preregistration text (the regeneration check), and the line that names the run kind is the second line; the registered output format says the first line names the run kind. No number is affected. CY2 and CY3 print the run-kind line first.
+- F-observation (CY1.4). In (b) the oracle's K moved at 594 of the 30,294 pairs (6 crossings per shell, 99 shells), and the single-tray mutant of (a) disagrees at 8,120,376 of the 8,211,258 triples, which equals 24 x (sum of H^2 over H = 2..100): the 37-reading missing a step of v disagrees exactly when v is not a multiple of H + 1.
+
+</details>
+
+<details><summary>CY2: 7</summary>
+
+- The contract's text fixes the star pair at (30,030, 30,031). A star at (36, 37) is not in that text. Here (36, 37) enters only as two sister readings of the 30,030 tray (36 with d = 6, 37 with d = 1), which the contract allows; the local star pair (36, 37) with its own lift is tested in CY3 as an analogue, labelled as such.
+- Shell 36 = 4 x 9 carries prime powers. As a sister that is allowed (sisters take arbitrary moduli); the primary lanes stay the primes 2 and 3.
+- The contract says a coprime sister is guarded by SameSource and the defect check. When an overlapping sister shares its prime (37 with 1332, 73 with 365 and 584) the pairwise lock refuses first; CY2.4 shows both cases, it does not question the contract.
+- F-prereg (CY2.2). The vacuity guard registered for CY2.2 ('the same read with the factor pow(M/d, -1, a) left out is run for each of the four sisters and must disagree with the oracle at one X or more') was wrong for sister 36: there M/d = 5005 and 5005 = 1 (mod 6), so the factor is 1 and the mutant equals the true read. The run printed 0 disagreements at 41,870 X for that mutant, so the node is recorded FAIL. This is my preregistration error and not a finding about the contract or the owner's work: the identity itself (K_overlap equals (X // 30030) mod a at every X) holds with 0 exceptions for all four sisters, and the mutants of sisters 37, 73 and 1332 disagree at 39,908, 40,448 and 39,908 X. The registered text is not edited; the follow-up CY2b registers a mutant that differs from the true factor at sister 36 (the factor replaced by -1, that is 5 mod 6).
+- F-design (CY2.4). In configuration B (sisters 36, 37, 73 without 1332) a changed reading of sister 37 is refused by T03f alone; in configuration A the same shifts are refused by T05, through the pairwise lock with sister 1332 (gcd 37), before the defect check is reached. The two guards overlap there, so removing either leaves the other. Sister 73 is locked by sisters 365 and 584 (gcd 73) in both configurations.
+- F-design (CY2.0). R is 321,520,878,122,268 with and without sister 1332: 222 = 2 x 3 x 37 divides the lcm already (37 from sister 37, 6 from sister 36). Sister 1332 therefore adds no resolution; what it adds is the division witness floor(X/36) mod 37 from one reading (CY2.1 B) and an extra lock.
+- F-scope. CY2 reads only the first rung of the 30,030 star (\|K_M\| < 15,015, \|X\| below about 4.5 x 10^8); the larger X of the cylinder battery (the cylinder's own lifts) are in CY3.
+
+</details>
+
+(171 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
-| COLLECT (every law in the repository and the uploads) | 21 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 11129 records; it is rebuilt after the collectors finish |
+| COLLECT (every law in the repository and the uploads) | 23 of 53 shards ledger-complete |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 12099 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 1 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 3 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 
