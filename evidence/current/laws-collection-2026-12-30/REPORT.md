@@ -316,11 +316,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**42 of 53 shards started, 26 ledger-complete; 15432 records; 1270 ledger lines of 2545 assigned files.**
+**42 of 53 shards started, 26 ledger-complete; 15467 records; 1274 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3796, observation 1716, test_node 1681, definition 1590, theorem 1487, rule 1397, lemma 558, identity 504, control 442, law 416, gate 381, open_question 344, decision 322, correction 319, ...
+Records by kind: result 3812, observation 1720, test_node 1682, definition 1592, theorem 1487, rule 1398, lemma 558, identity 506, control 445, law 416, gate 383, open_question 345, decision 323, correction 320, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15432 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15467 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -350,12 +350,12 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
 | m-03 | 261 | 237 | 1248 | in progress |
-| m-04 | 146 | 95 | 737 | in progress |
+| m-04 | 146 | 96 | 754 | in progress |
 | m-05 | 75 | 75 | 993 | complete |
 | m-06 | 105 | 105 | 743 | complete |
 | m-07 | 13 | 13 | 260 | complete |
 | m-08 | 64 | 8 | 172 | in progress |
-| m-09 | 100 | 33 | 118 | in progress |
+| m-09 | 100 | 36 | 136 | in progress |
 | m-10 | 71 | 0 | 0 | not started |
 | on-01 | 66 | 66 | 255 | complete |
 | on-02 | 42 | 42 | 536 | complete |
@@ -1172,7 +1172,7 @@ Points of tension and friction found while collecting and testing. Each is state
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 26 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15432 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15467 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
 | Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 9 of 11 finished |
