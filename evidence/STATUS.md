@@ -6,6 +6,10 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 # Evidence status — research draft
 
+## 31 December 2026 — transduction laws, StarLift v1 and v2, the n = 4 arrow, f at the 7th roots
+
+**Lean:** `formal/universal/TransductionLaws.lean` (20 theorems, axioms `propext`, `Classical.choice`, `Quot.sound` or none) states the adjacent-anchor read over ℤ, the carry laws of the K read under + and ×, the 36/37/73 star triple with the opposite orientation 35, and the single-rung (v2) and lifted (v1) star lifts at M = 36. **Executed:** exact checks of v1 and v2 (0 mismatches), the Holte n = 4 currents for M = 2..10,000, the ⌊(n−2)²/4⌋ circulation-space dimension for n = 2..40, and f at the 7th roots in Q(ζ₇) with its Galois matrix. [Record](current/transduction-laws-2026-12-31/README.md)
+
 ## 30 December 2026 — source papers
 
 Five of the owner's papers are added unchanged under [foundations/source-papers](../foundations/source-papers/README.md). They are stored as dated documents; `QMNF.lean` was not compiled for this addition, and no file under `formal/` or `adapters/` changes.

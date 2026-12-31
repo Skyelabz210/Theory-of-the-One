@@ -1,0 +1,36 @@
+== 1. f at the primitive 7th roots, exact coordinates in the basis 1, z, ..., z^5 (z = e^{2 pi i/7})
+  f(z^1) = [4, 4/3, 0, 4/3, 4/3, 8/3]
+  f(z^2) = [8/3, 0, 0, 4/3, -4/3, -4/3]
+  f(z^3) = [4, 8/3, 4/3, 4/3, 0, 4/3]
+  f(z^4) = [4/3, -8/3, -4/3, -8/3, -4/3, -4/3]
+  f(z^5) = [8/3, 0, -4/3, -4/3, 4/3, 0]
+  f(z^6) = [8/3, -4/3, 4/3, 0, 0, -4/3]
+  denominators that occur: [1, 3]
+== 2. Galois action sigma_a: z -> z^a, as an integer 6x6 matrix on the power basis; check f(z^a) = sigma_a(f(z))
+  sigma_3 (a generator of (Z/7)^*):
+    [1, 0, -1, 0, 0, 0]
+    [0, 0, -1, 0, 0, 1]
+    [0, 0, -1, 1, 0, 0]
+    [0, 1, -1, 0, 0, 0]
+    [0, 0, -1, 0, 0, 0]
+    [0, 0, -1, 0, 1, 0]
+  f(z^a) == sigma_a(f(z)) for a = 1..6: True
+  exact trace Tr f(z) = sum_a f(z^a) = 52/3   float check 17.333333333333
+== 3. closed form vs the defining n-series (numeric, 3*7 and 30*7 terms)
+  a=1: closed form 1.835346930855-1.557365789194j  series(210 terms) 1.835346930855-1.557365789194j  |diff| 2.00e-14
+  a=2: closed form 2.963361245275+2.456927187223j  series(210 terms) 2.963361245275+2.456927187223j  |diff| 8.88e-16
+  a=3: closed form 3.867958490537+2.663395605405j  series(210 terms) 3.867958490537+2.663395605405j  |diff| 3.38e-15
+  a=4: closed form 3.867958490537-2.663395605405j  series(210 terms) 3.867958490537-2.663395605405j  |diff| 1.29e-14
+  a=5: closed form 2.963361245275-2.456927187223j  series(210 terms) 2.963361245275-2.456927187223j  |diff| 1.07e-14
+  a=6: closed form 1.835346930855+1.557365789194j  series(210 terms) 1.835346930855+1.557365789194j  |diff| 7.41e-15
+== 4. radial approach |f(t z) - f(z)| for z = e^{2 pi i/7}
+  t=0.9: |f(tz) - f(z)| = 9.389e-01
+  t=0.99: |f(tz) - f(z)| = 8.783e-02
+  t=0.999: |f(tz) - f(z)| = 9.635e-03
+  t=0.9999: |f(tz) - f(z)| = 9.735e-04
+== 5. every odd order m = 3..301, every primitive root (mpmath, 60 digits): period identity and closed form
+  exact: z^j (j=1..m) runs over all m-th roots w, so prod(1+w) = (-1)^m((-1)^m - 1) = 2 for odd m;
+  with z^((n+m)^2) = z^(n^2) this gives term(n+m) = term(n)/4 and the closed form, for every odd m.
+  18484 primitive roots; max |prod_(j=1..m)(1+z^j) - 2| = 9.5911e-59; max relative |series(2m) - (15/16) closed| = 7.3894e-21
+== 6. exact period identity in Q[x]/Phi_m for every odd m = 3..61 (a = 1; Galois carries it to every primitive root)
+  odd m in 3..61 where prod_(j=1..m)(1+x^j) mod Phi_m != 2: none

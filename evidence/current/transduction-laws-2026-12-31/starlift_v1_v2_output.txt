@@ -1,0 +1,38 @@
+== 1. v2 = K mod 37 for every signed X in [-50000, 50000]
+mismatches: 0
+== 2. v2 around the steps (X, r, s, v2, K = X//36)
+  X=   34 r=34 s=34 v2= 0 K=0
+  X=   35 r=35 s=35 v2= 0 K=0
+  X=   36 r= 0 s=36 v2= 1 K=1
+  X=   37 r= 1 s= 0 v2= 1 K=1
+  X=   38 r= 2 s= 1 v2= 1 K=1
+  X=   71 r=35 s=34 v2= 1 K=1
+  X=   72 r= 0 s=35 v2= 2 K=2
+  X=   73 r= 1 s=36 v2= 2 K=2
+  X= 1330 r=34 s=35 v2=36 K=36
+  X= 1331 r=35 s=36 v2=36 K=36
+  X= 1332 r= 0 s= 0 v2= 0 K=37
+  X= 1333 r= 1 s= 1 v2= 0 K=37
+  X= 1368 r= 0 s=36 v2= 1 K=38
+  X= 2664 r= 0 s= 0 v2= 0 K=74
+  first X > 0 with K > 0 and v2 = 0: 1332
+== 3. v1 lifted read == X//36
+  X in [0, 2,000,000): mismatches 0
+  20,000 random X < 10^60: mismatches 0  max rungs used 6
+  X=1331 v1=36 rungs=1 v2=36 X//36=36
+  X=1332 v1=37 rungs=2 v2=0 X//36=37
+  X=1333 v1=37 rungs=2 v2=0 X//36=37
+  X=1775555 v1=49320 rungs=2 v2=36 X//36=49320
+  X=1775556 v1=49321 rungs=3 v2=0 X//36=49321
+  X=1000000000000000000000000000007 v1=27777777777777777777777777777 rungs=5 v2=27 X//36=27777777777777777777777777777
+== 4. opposite orientation (s35 - r) mod 35 == K mod 35, X in [-50000, 50000]
+  mismatches: 0
+== 5. anchor 73 = 2*36+1, inverse -2: ((s73 - r) * -2) mod 73 == K mod 73
+  mismatches: 0
+== 6. truncated N subtraction form ((r - s) clipped at 0) mod 37 vs K, X in [0, 1332)
+  differing points: 666  first: [36, 72, 73, 108, 109]
+== 7. Commensuration Arrow compendium H9 table rows (N, K, r, vA, table k_elim)
+  N=   36 r=0 vA=36 K=1 K mod 37=1  formula ((vA-r)*36) mod 37=1  table=1  floor(vA/36)=1
+  N=   37 r=1 vA=0 K=1 K mod 37=1  formula ((vA-r)*36) mod 37=1  table=0  floor(vA/36)=0
+  N=   73 r=1 vA=36 K=2 K mod 37=2  formula ((vA-r)*36) mod 37=2  table=1  floor(vA/36)=1
+  N=35113 r=13 vA=0 K=975 K mod 37=13  formula ((vA-r)*36) mod 37=13  table=13  floor(vA/36)=0
