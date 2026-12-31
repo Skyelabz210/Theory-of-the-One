@@ -225,6 +225,7 @@ for l in P101:
     R.rec("l = %d: min %s, max %s at %s, all m %s, rho %s" % (l, decimal_str(min(rs)), decimal_str(max(rs)), [d for d in range(l) if rs[d] == max(rs)], decimal_str(allz), decimal_str(l * allz)))
 
 R.node("P2.2j", "Classifier mutants do not look Ramanujan", W)
+skipped_iii = []
 for l, d in sorted(RAM):
     for s in (1, -1):
         v = T[d + s::l]; hh = sum(x % l == 0 for x in v)
@@ -232,13 +233,18 @@ for l, d in sorted(RAM):
     v = T[d::l]; hh = sum(x % (l + 1) == 0 for x in v)
     R.mutant("(ii) (%d,%d) tested mod %d" % (l, d, l + 1), hh < len(v), "%d of %d" % (hh, len(v)))
     m1 = 500000 + (d - 500000) % l
+    if m1 > NE:                                   # the time guard cut the table below this mutant's index: skip it, say so (reviewer finding on PR 40)
+        skipped_iii.append(m1)
+        continue
     T[m1] += 1
     now = {(a, e) for a in (5, 7, 11) for e in range(a) if stats(T, a, e)[2] is None}
     T[m1] -= 1
     R.mutant("(iii) one entry of (%d,%d)" % (l, d), now == RAM - {(l, d)}, "rate-1 set becomes %s" % sorted(now))
 now = [(l, d) for l in (2, 3, 5, 7, 11, 13) for d in range(l) if all((x + 1) % l == 0 for x in T[d::l])]
 R.mutant("(iv) table + 1", now == [], "rate-1 classes %s" % now)
-R.obs("13 mutant checks made")
+if skipped_iii:
+    R.not_run("N_eff = %d: mutant (iii) needs table indices %s and was skipped" % (NE, skipped_iii))
+R.obs("%d mutant checks made" % (13 - len(skipped_iii)))
 
 
 def survivors(l):

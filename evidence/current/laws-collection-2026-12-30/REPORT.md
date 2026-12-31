@@ -292,7 +292,7 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**32 of 64 shards started, 20 ledger-complete; 10850 records; 700 ledger lines of 2543 assigned files.**
+**32 of 65 shards started, 20 ledger-complete; 10850 records; 700 ledger lines of 2545 assigned files.**
 
 Records by kind: result 2825, observation 1285, test_node 1211, definition 1041, rule 1008, theorem 821, law 391, identity 391, control 329, correction 266, decision 255, gate 248, open_question 232, lemma 214, ...
 
@@ -309,6 +309,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | U05-fifth2-offbyone | 2 | 2 | 298 | complete |
 | U06-briefing-cascade | 2 | 2 | 250 | complete |
 | U07-emission-census | 20 | 20 | 158 | complete |
+| U08-starlift-cylinder | 2 | 0 | 0 | not started |
 | core-laws-01 | 44 | 44 | 633 | complete |
 | crc-01 | 104 | 0 | 0 | not started |
 | crc-02 | 36 | 0 | 0 | not started |
@@ -998,7 +999,7 @@ Points of tension and friction found while collecting and testing. Each is state
 
 | stage | state |
 |---|---|
-| COLLECT (every law in the repository and the uploads) | 20 of 64 shards ledger-complete |
+| COLLECT (every law in the repository and the uploads) | 20 of 65 shards ledger-complete |
 | CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10850 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
