@@ -28,7 +28,10 @@ P2 the long scale (sub-torus law, record 33.4): on the torus 4 x 5 x (the six la
    lane positions is F(1) = 4/3 times the 4 x 5 potential, at all 20 long sites. Mutant: 1 times it fails.
 G1 lensing: so on the long directions the mock theta source acts as 4/3 of a carry. The cone-lift lens (rule c = c0 + q h, box 60 x 62 x 73)
    with q = 4/3 pushes light toward it by 4/3 of the one-carry push 12871.55 within 3 per cent, both axes, mirror exact, energy exact.
-KILL: J0, J1, J2, J3, L1, L2, L3, P1 or P2 fails; an exact control of G1 fails. A failed prediction is listed as failed."""
+C0 the instance contract (AGENTS.md), before any data: for the shells 1 and 27 of J2, the standard sisters 260, 365, 584, 819, 242 beside the
+   two seated flanks pass the coverage gate, and T05, T08b, O8 and T03f pass. Every source J2 reads is ingested and admitted first (SameSource
+   and event binding, every lock, the defect check); the flank values spliced in from another source are refused at O8, every time.
+KILL: C0, J0, J1, J2, J3, L1, L2, L3, P1 or P2 fails; an exact control of G1 fails. A failed prediction is listed as failed."""
 from concurrent.futures import ProcessPoolExecutor
 from math import comb
 S6 = (2, 3, 5, 7, 11, 13); M = V = 30030
@@ -91,6 +94,8 @@ def job_lens(a):
 if __name__ == "__main__":
     print(PRE); print("sha256 of preregistration:", hashlib.sha256(PRE.encode()).hexdigest(), "\n"); t0 = time.time(); failed = []; kill = []
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else random.SystemRandom().randrange(2**32); rng = random.Random(seed); print("seed:", seed)
+    from contract_preflight import Contract
+    CT = Contract("Einstein's lambda under the mock theta function", (1, 27))
     def say(n, o, k=True): print(f"{n}: {bool(o)}"); (kill if k else failed).extend([] if o else [n])
     lens = ProcessPoolExecutor(4).map(job_lens, [(1, 1, 0, 7), (4, 3, 0, 7), (4, 3, 1, 7), (4, 3, 0, -7), (0, 3, 0, 7)])
     # ---- J0 the element ----
@@ -110,12 +115,12 @@ if __name__ == "__main__":
     say("J1", bad == 0 and mut == 0)
     # ---- J2 laps are windings on the corrected lift ----
     print("\n== J2 ==")
-    def trays(X, c): return X % M, X % (5 * (c * M - 1)), X % (13 * (c * M + 1))
+    def trays(X, c): return CT.trays(X, c)                                   # read only through an admitted state (AGENTS.md gate 4)
     def read(t, c):
         g, a, b = t; lo, up = c * M - 1, c * M + 1
         if (a - g) % 5 or (b - g) % 13: return None
         k = c * (a - g) % lo; return (g, k) if k == c * (g - b) % up else None
-    i4 = eu(4, q); ok = tot = ref = 0
+    i4 = eu(4, q); ok = tot = ref = o8 = 0
     for d in (15015, 1001, 455, 39):
         w = pow(z, M // d, q); P = [1]
         for j in range(1, d + 1): P.append(P[-1] * (1 + pow(w, j, q)) % q)
@@ -124,12 +129,13 @@ if __name__ == "__main__":
         for c in (1, 27):
             for _ in range(5000):
                 X = rng.randrange(M) + M * rng.randrange(c * M - 2); r = read(trays(X, c), c); g, K = r
-                ok += T(g) * pow(i4, (M // d) * K, q) % q == T(X); tot += 1
+                ok += T(g) * pow(i4, (M // d) * K, q) % q == T(X); tot += 1; o8 += CT.splice_refused(X, c)
                 t = trays(X, c); ref += read((t[0], (t[1] - 5 * M) % (5 * (c * M - 1)), t[2]), c) is None
         lap = [sum(T(n) for n in range(d * k, d * (k + 1))) % q for k in range(6)]; Wv = Wd(w, d, q)
         arch = all((sum(lap[:k]) + lap[k - 1] * eu(3, q)) % q == Wv * 4 * eu(3, q) % q for k in range(1, 6)) and lap[0] == Wv and all(lap[k + 1] == lap[k] * i4 % q for k in range(5))
         print(f"  order {d}: first lap = W, each lap a quarter of the last, K laps + a third of the last = (4/3) W for K = 1..5: {arch}"); ok += 0 if arch else -10**9
     print(f"T_X = T_g 4^(-(M/d)K), g and K read through both composite flanks, c = 1 and 27: {ok} of {tot}; stale lower tray refused {ref} of {tot}")
+    print(f"the seated flank values from another source, refused at the binding gate: {o8} of {tot}"); say("C0 foreign splice", o8 == tot)
     say("J2", ok == tot and ref == tot)
     # ---- J3 flank sign ----
     print("\n== J3 =="); b3 = m3 = 0

@@ -63,6 +63,7 @@ With h = t(M - t)/(2M), where t = (g + 1) mod M, the identity L1 h = carry - 1/M
 ## 5. How it was run
 
 - **Preregistration.** Every script prints its text and sha256 before its results. Mutants failed as they must.
+- **The instance contract.** Before any data, the lambda script loads the repository's `AGENTS.md` unchanged. For the shells 1 and 27 it declares the standard sisters 260, 365, 584, 819 and 242 beside the two seated flanks. The coverage gate passes with all six lanes guarded, and T05, T08b, O8 and T03f pass on each configuration. Every source the seated trays read is ingested and admitted first, and the same flank values taken from another source are refused at the binding gate, 40,000 of 40,000 sources. This was added after review, and both seeds were rerun: every other line of output is the same.
 - **One slip of mine.** The first call compared Psi with G, not with Gam, in L2, and reported 0 of 30,029. Fixed, and the first call is kept in `logs/first_calls/`.
 - **Second run.** A rerun from a clean folder at the same seed gave the same output, and a second seed passed every claim.
 - **Reworded before publishing.** The opening line of the preregistration was reworded before this record was published, and both seeds were rerun. The output matched line for line, apart from that line and its sha256. The first call's log carries the same rewording.

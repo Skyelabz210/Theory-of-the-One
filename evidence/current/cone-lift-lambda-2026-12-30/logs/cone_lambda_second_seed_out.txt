@@ -22,10 +22,21 @@ A7 the carry on the steps is flat: the windings gained round any small square of
 A8 two by two. The field at every site is the same number whichever way the site is read (upper neighbour alone, or both flanks as composites),
    on the lanes and on the control's 97236 sites. The seating changes what is refused: a reading that is one winding stale on the upper tray, and a
    wrong lane, pass the old read and are refused by the cone lift, every time.
-KILL: A0, A1, A2, A6, A7 or A8's equal fields fail; a certificate wider than 10^-20. A failed prediction is listed as failed.
-sha256 of preregistration: c9b35ca17f3a934b96a769de6f7157e62edbbee67635011ee666384ba975d4bd 
+P0 the instance contract (AGENTS.md), before any data: for the shell 1 and the reader shell 64, the standard sisters 260, 365, 584, 819, 242
+   beside the two seated flanks pass the coverage gate, and T05, T08b, O8 and T03f pass. Every source the seated trays read is ingested and
+   admitted first (SameSource and event binding, every lock, the defect check); the flank values spliced in from another source are refused at
+   O8 at all 30030 sites of A8.
+KILL: P0, A0, A1, A2, A6, A7 or A8's equal fields fail; a certificate wider than 10^-20. A failed prediction is listed as failed.
+sha256 of preregistration: e437276988fcd8f2677cece5dcd8136165b22500fc9374a121a9415751cde862 
 
 seed: 3013780657
+=== contract preflight (AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea): Einstein's lambda on the cone lift ===
+  shell 1M: sisters [260, 365, 584, 819, 242, 150145, 390403]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 64M: sisters [260, 365, 584, 819, 242, 9609595, 24984973]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  all four controls ran and passed on every configuration, before any data
+
 2016 classes for 30030 sites; rounds 190, 173; certified distance from the true field: phi 1 part in 10^33, G 1 part in 10^34
 G(0) = -0.096422065210961837413384 ; phi(0) = -1.096421590103195259656932
 
@@ -97,8 +108,10 @@ A7: True
 lanes, V = 30030: old read = cone read = the source at 30030; the equation through the cone lift's trays at 30030
   refused, one winding stale on the upper tray: old 0, cone lift 30030; wrong lane: old 0, cone lift 30030
 control, V = 97236: old read = cone read = the source at 97236, so every site keeps its address on 36, 37, 73 and its field value
+P0 the seated flank values from another source, refused at the binding gate: 30030 of 30030 sites
+P0 foreign splice: True
 A8 equal fields: True
 A8 refusals: True
 
 claims failed as written: ['A3']
-KILL conditions hit: 0 []   (5 s)
+KILL conditions hit: 0 []   (30 s)

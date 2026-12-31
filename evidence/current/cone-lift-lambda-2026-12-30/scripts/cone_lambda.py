@@ -28,9 +28,15 @@ A7 the carry on the steps is flat: the windings gained round any small square of
 A8 two by two. The field at every site is the same number whichever way the site is read (upper neighbour alone, or both flanks as composites),
    on the lanes and on the control's 97236 sites. The seating changes what is refused: a reading that is one winding stale on the upper tray, and a
    wrong lane, pass the old read and are refused by the cone lift, every time.
-KILL: A0, A1, A2, A6, A7 or A8's equal fields fail; a certificate wider than 10^-20. A failed prediction is listed as failed."""
+P0 the instance contract (AGENTS.md), before any data: for the shell 1 and the reader shell 64, the standard sisters 260, 365, 584, 819, 242
+   beside the two seated flanks pass the coverage gate, and T05, T08b, O8 and T03f pass. Every source the seated trays read is ingested and
+   admitted first (SameSource and event binding, every lock, the defect check); the flank values spliced in from another source are refused at
+   O8 at all 30030 sites of A8.
+KILL: P0, A0, A1, A2, A6, A7 or A8's equal fields fail; a certificate wider than 10^-20. A failed prediction is listed as failed."""
 print(PRE); print("sha256 of preregistration:", hashlib.sha256(PRE.encode()).hexdigest(), "\n"); t0 = time.time(); failed = []; kill = []
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else random.SystemRandom().randrange(2**32); rng = random.Random(seed); print("seed:", seed)
+from contract_preflight import Contract
+CT = Contract("Einstein's lambda on the cone lift", (1, 64))
 def say(n, o, k=False):
     print(f"{n}: {bool(o)}"); (kill if k else failed).extend([] if o else [n])
 def eu(a, m):
@@ -172,7 +178,7 @@ h = lambda g: Fr(((g + 1) % M) * (M - (g + 1) % M), 2 * M); okh = sum(h((g + 1) 
 print("carry's potential h = t(M-t)/(2M): L h = carry - 1/M at", okh, "of", M)
 
 print("\n== the machine: both flanks seated as composites ==")
-def trays(X, c): return X % M, X % (5 * (c * M - 1)), X % (13 * (c * M + 1))
+def trays(X, c): return CT.trays(X, c)                                           # read only through an admitted state (AGENTS.md gate 4)
 def read(t, c):
     g, a, b = t; lo, up = c * M - 1, c * M + 1
     if (a - g) % 5 or (b - g) % 13: return None
@@ -195,7 +201,7 @@ print("\n== A7 the carry on the steps is flat ==\nsmall squares with winding gai
 
 print("\n== A8 two by two: space x seating ==")
 q, f, g_, lam = FLD[0]; fv = f.reshape(-1); idx = lambda g: int(np.ravel_multi_index([g % p for p in S6], S6))
-same = right = stale_o = stale_n = lane_o = lane_n = 0
+same = right = stale_o = stale_n = lane_o = lane_n = o8 = 0
 for g in range(M):
     X = g + M * rng.randrange(1, M - 10); a, b = oread(old(X)), read(trays(X, 1), 1); same += a == b == (g, X // M)
     s = 0
@@ -203,10 +209,12 @@ for g in range(M):
         for d in (e[p], -e[p]): s += int(fv[idx(read(trays(X + d + M, 1), 1)[0])])
     right += (s - 12 * int(fv[idx(b[0])]) - lam * int(fv[idx(b[0])]) - (g == 0)) % q == 0
     stale_o += oread((X % M, (X - M) % (M + 1))) is None; stale_n += read((X % M, trays(X, 1)[1], (X - M) % (13 * (M + 1))), 1) is None
+    o8 += CT.splice_refused(X, 1)
     j = rng.choice(S6); gb = (g + rng.randrange(1, j) * e[j]) % M; lane_o += oread((gb, X % (M + 1))) is None; lane_n += read((gb,) + trays(X, 1)[1:], 1) is None
 print(f"lanes, V = {V}: old read = cone read = the source at {same}; the equation through the cone lift's trays at {right}\n  refused, one winding stale on the upper tray: old {stale_o}, cone lift {stale_n}; wrong lane: old {lane_o}, cone lift {lane_n}")
 VS = 97236; sm = sum(oread(old(x)) == read(trays(x, 1), 1) == (x % M, x // M) for x in range(VS))
 print(f"control, V = {VS}: old read = cone read = the source at {sm}, so every site keeps its address on 36, 37, 73 and its field value")
+print(f"P0 the seated flank values from another source, refused at the binding gate: {o8} of {M} sites"); say("P0 foreign splice", o8 == M, True)
 say("A8 equal fields", same == right == M and sm == VS, True); say("A8 refusals", stale_o == lane_o == 0 and stale_n == lane_n == M)
 print(f"\nclaims failed as written: {failed or 'none'}\nKILL conditions hit: {len(kill)} {kill}   ({int(time.time()-t0)} s)")
 raise SystemExit(1 if kill else 0)
