@@ -8,9 +8,33 @@ holds one carry is a site of multiple c + 1, and the size of the change is not s
 S1 every read exact, both flanks agree, no lane lock broken; the displacements and intensities are the same exact fractions as the control's for
    1 -> 2, 2 -> 3, 8 -> 9, 27 -> 28, 27 -> 26 and for the mirrored 27 -> 28.
 S2 the edge step: on 30030 phases, c = 1, 2, 8, 27, the winding read gains c away from the wrap and c + 1 at it.
-S3 mutant: the read with multiplier c + 1 in place of c is refused.
+S0 the instance contract (AGENTS.md), before any data: on every shell multiple the beams use and the reader shell 64, the standard sisters 260,
+   365, 584, 819, 242 beside the two seated flanks pass the coverage gate, and T05, T08b, O8 and T03f pass.
+S3 mutant: the read with multiplier c + 1 in place of c is refused. A winding read that names no time in the history moves nothing and is counted;
+   with the true multiplier there are none.
 KILL: any of them fails.
-sha256 of preregistration: f50a492e7cffc5b2133c6108cc2467a640f0ac48215475f82107bc6087435981 
+sha256 of preregistration: 9dc84241994382ae975c86af138ece064022326b03ea4a4bb03ea68348e54e56 
+
+=== contract preflight (AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea): the seated beams, every shell multiple they use ===
+  shell 1M: sisters [260, 365, 584, 819, 242, 150145, 390403]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 2M: sisters [260, 365, 584, 819, 242, 300295, 780793]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 3M: sisters [260, 365, 584, 819, 242, 450445, 1171183]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 8M: sisters [260, 365, 584, 819, 242, 1201195, 3123133]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 9M: sisters [260, 365, 584, 819, 242, 1351345, 3513523]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 26M: sisters [260, 365, 584, 819, 242, 3903895, 10150153]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 27M: sisters [260, 365, 584, 819, 242, 4054045, 10540543]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 28M: sisters [260, 365, 584, 819, 242, 4204195, 10930933]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 64M: sisters [260, 365, 584, 819, 242, 9609595, 24984973]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  all four controls ran and passed on every configuration, before any data
 
 outside -> inside, offset | displacement at x = 70, 85, 100 | same exact fractions as the control | winding reads | refused
    1 ->  2,   9 | -0.090617, -0.451950, -2.606985 | True | 10,184,970 | 0
@@ -21,7 +45,7 @@ outside -> inside, offset | displacement at x = 70, 85, 100 | same exact fractio
   27 -> 28,  -9 | -0.032138, -0.165245, -0.299372 | True | 275,005,812 | 0
 reads in all: 937,056,576
 S2 edge step gains c, and c + 1 at the wrap: 120120 of 120120
-S3 mutant multiplier c + 1 on 1 -> 2: the site's own winding misread or refused at 3,412,200 of 3,412,200
-S3 mutant multiplier c + 1 on 27 -> 28: the site's own winding misread or refused at 92,129,400 of 92,129,400
+S3 mutant multiplier c + 1 on 1 -> 2: the site's own winding misread or refused at 3,412,200 of 3,412,200; delayed reads naming no time in the history, moved nothing: 6,772,174
+S3 mutant multiplier c + 1 on 27 -> 28: the site's own winding misread or refused at 92,129,400 of 92,129,400; delayed reads naming no time in the history, moved nothing: 181,969,795
 
-KILL conditions hit: 0 []   (31 s)
+KILL conditions hit: 0 []   (42 s)
