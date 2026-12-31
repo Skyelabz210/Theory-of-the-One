@@ -68,11 +68,12 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY7](tests/CY7/) | the ordinary-prime control and the product cells of prime pairs on the 36 \| 37 cylinder: twin, cousin, sexy… | batch | 7 | 0 | 0 | 0 |
 | [CY8](tests/CY8/) | four-prime square shells on the 36 \| 37 cylinder: the paper's table and census recomputed, the local filters… | batch | 7 | 0 | 0 | 0 |
 | [CY9](tests/CY9/) | cubic closure H(H+1) = c^3 + 1 and the Mordell curve y^2 = x^3 + 80: the reduction as an exact identity, the… | batch | 7 | 0 | 0 | 0 |
+| [CY10](tests/CY10/) | depth and precision at the 36 \| 37 star: what the fixed pair cannot read, the dependent 37-adic tower and it… | batch | 7 | 0 | 0 | 0 |
 
-**Totals over 41 finished tests (excluding the replay table below):** PASS 405, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 42 finished tests (excluding the replay table below):** PASS 412, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 10 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8, CY9); not yet finished: CY10.
+Cylinder frame (36 | 37) tests finished: 11 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8, CY9, CY10); not yet finished: none.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -317,11 +318,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**43 of 53 shards started, 27 ledger-complete; 16094 records; 1360 ledger lines of 2545 assigned files.**
+**43 of 53 shards started, 27 ledger-complete; 16148 records; 1363 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3945, observation 1760, test_node 1752, definition 1670, theorem 1646, rule 1431, lemma 567, identity 519, control 458, law 422, gate 407, open_question 362, decision 334, correction 329, ...
+Records by kind: result 3950, observation 1763, test_node 1756, theorem 1679, definition 1675, rule 1432, lemma 569, identity 520, control 458, law 422, gate 407, open_question 362, decision 334, correction 329, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16094 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16148 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -356,8 +357,8 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | m-06 | 105 | 105 | 743 | complete |
 | m-07 | 13 | 13 | 260 | complete |
 | m-08 | 64 | 25 | 242 | in progress |
-| m-09 | 100 | 56 | 264 | in progress |
-| m-10 | 71 | 14 | 301 | in progress |
+| m-09 | 100 | 59 | 285 | in progress |
+| m-10 | 71 | 14 | 334 | in progress |
 | on-01 | 66 | 66 | 255 | complete |
 | on-02 | 42 | 42 | 536 | complete |
 | on-03 | 20 | 15 | 402 | in progress |
@@ -505,9 +506,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**173 nodes: 52 PASS, 6 FAIL, 35 BLOCKED, 80 PENDING.**
+**177 nodes: 52 PASS, 6 FAIL, 35 BLOCKED, 84 PENDING.**
 
-<details open><summary>PENDING: 80 nodes</summary>
+<details open><summary>PENDING: 84 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -591,6 +592,10 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY8-D4 | CY8 | Cross-frame instance of the filters: the same local-filter reading at the Safe Basis star (30,030, 30,031), where the shell is not a square multiple of 36 and the wheel primes are the lanes… | run after the collectors finish, with the four negative controls printed first because the Safe Basis tray is loaded there |
 | CY9-D2 | CY9 | Hedge: the all-exponent census is limited to H <= 1,000,000,000. Converted into the window extension for the exponent 3 (c up to 100,000,000, H up to 3.2 * 10^12) and the odd exponents 5 ..… | run after the battery (about 30 seconds); report the window as a rung, not a limit |
 | CY9-D3 | CY9 | Cross-frame: the same closure at the Safe Basis star (30,030, 30,031) is not closed (CY9.5); the instance planned in the CONNECT stage is the reading of the cylinder state X = 1,331 through… | run after the collectors finish |
+| CY10-D1 | CY10 | Hedge from the paper: 'profinite limits require an entire compatible family of readings, not a larger claim about one finite pair'. Converted into CY10.2 (the family compatibility and the r… | the cross-frame instance: declare the tower as sisters 36 * 37^t (d = 6) and 37^(t+1) (d = 1) on the Safe Basis tray with their pairwise locks (planned in the CONNECT stage, with the four c… |
+| CY10-D2 | CY10 | Hedge from the paper: error-free arithmetic is not a guarantee of valid input observations; provenance must accompany arbitrary-precision claims. Converted into the perturbation law of CY10… | SameSource binding and the defect check are what refuse the rest; these are the contract's controls O8 and T03f and are run in the CONNECT stage |
+| CY10-D3 | CY10 | The entry rungs of the primes other than 2, 3, 31, 37, 43 (and 59, 509 for the Safe Basis ladder) are reported and not gated in CY10.5; the freezing law is a theorem, so the open question i… | a descriptive census; it supports no claim about the ladder beyond the freezing law |
+| CY10-D4 | CY10 | Which of the two ladders belongs in the contract: the contract's lift is the adjacent product ladder P_(t+1) = P_t (P_t + 1), which by CY10.5 supplies no 37-adic digit beyond the first; the… | ask the owner once the CONNECT stage has run the instance |
 
 </details>
 
@@ -1188,17 +1193,34 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(245 test-recorded frictions in total)
+<details><summary>CY10: 12</summary>
+
+- The contract's lift is the adjacent product ladder, which freezes every valuation after the rung at which a prime enters (CY10.5); the paper's depth comes from a different object, the dependent tower H_t = 36 * 37^t, which the contract does not name. The tower fits the contract's pairwise lock (CY10.4) but is not in the contract's text.
+- The tower's levels are the base-37 digits of K_0 (K_t = floor(K_(t-1)/37)); the readings themselves are independent, each from its own pair with one subtraction and one exact division, and nothing is carried between levels. The oracle's base-37 expansion is only a check; this is stated because a winding read level by level with each digit feeding the next would be the mixed-radix pattern the owner's rules exclude, and the tower as read here does not do that.
+- The base level (36, 37) is a coprime pair: its lock admits every foreign splice (CY10.4), like the pair (30,030, 30,031); only the SameSource binding and the defect check can refuse one there.
+- 36^(-1) = 1,331 = 11^3 (mod 37^2) is an instance of the general identity P (P (P + 1) - 1) = 1 (mod (P + 1)^2), so it adds no evidence for the cubic closure of CY9.
+- F_4 = 353 * 1,697 * 4,709,377 is my extension of the paper's Fermat remark; the paper stops at F_3.
+- Prime powers: the tower's shells 36 * 37^t and sisters 37^(t+1) are built on powers of the prime 37, and the December rule list (the cram-spearhead skill, citing 'What Prime Powers Break') says prime powers are not used because they bring primality back and break reversibility and transduction. The white paper of 30 Dec is the later source and introduces the tower, so I took it as governing for the cylinder frame. The tests use no primality of 37 and no Fermat inverse, and the identity r_t - s_t = q K_t (mod A q) holds for every adjacent pair (H, A = H + 1) because H q = -q (mod A q); that generalization is registered as CY10b before it is run. Whether 37^t counts as a prime power in the owner's sense is the owner's call.
+- Two routes to the same digits: the tower reads digit t from the pair (r_t, s_t) under the lock mod 37^t, while the coprime sister 37^(t+1) read by the contract's d = 1 formula gives all digits 0 .. t at once, K_0 mod 37^(t+1) = (s_t - r_0) * 36^(-1), with 36^(-1) = -(1 + 37 + ... + 37^t) by inspection (CY10.3 checks the inverse with pow(36, -1, m) and the value 1,331 = -(1 + 37) mod 1,369 only; the repunit form for general t is not claimed here). The second route needs no digit stack, which is the form the owner's earlier rule asks for (each class on its own sister by one subtraction); the paper's level-by-level digits are independent readings, each from its own pair, and the base-37 expansion of K_0 is used only as an oracle.
+- CY10.2 guard m1 at t = 0: 'undetected' is a tautology there (every integer is divisible by q = 1); the content of that guard is the digit shift of -1 in 148 of 148 cases, and the detection at t >= 1 (1,148 of 1,148) is the fact that -1 is not 0 mod 37^t. The perturbation law (56 undetected, 33,696 detected) counts a theorem (d = q m shifts the digit by -m), not a discovery.
+- CY10.4's ratios 1, 1/37 and 1/1,369 are the counting identity N^2 / d (each residue class mod d has N / d members over a full period); the run confirms the arithmetic and the counting code and carries no empirical content beyond that. The structural point for the contract stands: the base pair (36, 37) has d = 1, so the pairwise lock cannot refuse a foreign splice there, exactly as at (30,030, 30,031).
+- CY10.5's entry census covers primes up to 100,000 only; entries at rungs 3 .. 8 are reported and not gated, a prime above 100,000 entering at any rung is outside it, and the printed phrase '1 primes' is my run-script wording. The freezing law itself is a theorem (CY10.5 gives its reason), so the 9,592 checks per ladder are consistency checks of the code and the two mutants, not blind predictions.
+- CY10.6: F_4 = 353 * 1,697 * 4,709,377 uses trial division to the square root like the rest of the batch (no Miller-Rabin, no Fermat test); the paper stops at F_3, so F_4 is my extension. F_3 = 17 * 98,801 is the paper's statement and is reproduced exactly.
+- Printing quirk of my gate kit: a guard whose job is to show that a test can say yes (CY10.1 m2) is printed as 'refused as it must be: accepted'; read it as: the guard behaved as registered.
+
+</details>
+
+(257 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 27 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16094 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 16148 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 10 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 11 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 
