@@ -1,0 +1,1548 @@
+{
+ "tid": "P3",
+ "title": "von Staudt-Clausen, Bernoulli denominators, level-one dimensions, Delta and tau, and the lane weights p - 1",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "6f2552f2b0c44095e4f572cb71055ba6f33eeff9b4c875ed7a605be1a4f40403",
+ "criteria": [
+  {
+   "id": "P3.1a",
+   "claim": "B_0..B_120 exactly as Fractions from sum_{j=0}^{m} C(m+1, j) B_j = 0 (m >= 1), B_0 = 1.",
+   "rids": [
+    "U03-fifth-operator:0020",
+    "U04-prime-family:0022",
+    "U04-prime-family:0160"
+   ],
+   "status": "PASS",
+   "window": "B_0..B_120 (oracle k <= 40)",
+   "observed": "gates 4, mismatches 0 | B_12 = -691/2730; B_60 numerator has 43 digits; D_60 = 56786730",
+   "note": ""
+  },
+  {
+   "id": "P3.1b",
+   "claim": "Oracle: the Akiyama-Tanigawa algorithm (a separate Fraction triangle) for B_0..B_40, equal to P3.1a at every k in [0, 40] except k = 1, where the two conventions give +1/2 and -1/2 (both printed).",
+   "rids": [
+    "U03-fifth-operator:0020",
+    "U04-prime-family:0022",
+    "U04-prime-family:0160"
+   ],
+   "status": "PASS",
+   "window": "B_0..B_120 (oracle k <= 40)",
+   "observed": "gates 1, mismatches 0 | 40 of 40 agree; B_1 = -1/2 vs 1/2",
+   "note": ""
+  },
+  {
+   "id": "P3.1c",
+   "claim": "von Staudt-Clausen in the window: for every even k in [2, 120] (60 weights): D_k = prod(k), and B_k + sum_{p in VSC(k)} 1/p is an integer (both checked, both printed as counts).",
+   "rids": [
+    "U03-fifth-operator:0020",
+    "U04-prime-family:0022",
+    "U04-prime-family:0160"
+   ],
+   "status": "PASS",
+   "window": "B_0..B_120 (oracle k <= 40)",
+   "observed": "gates 2, mismatches 0 | 60 of 60 denominators; 60 of 60 integral sums",
+   "note": ""
+  },
+  {
+   "id": "P3.1d",
+   "claim": "Mutants that must be caught: (i) the rule \"p | k\" in place of \"(p - 1) | k\" disagrees with D_k at some even k <= 120 (first k printed; predicted k = 2, since VSC(2) = {2, 3} while {p : p | 2} = {2}); (ii) the recurrence with C(m, j) in place of C(m + 1, j) disagrees with the oracle at some k <= 40; (iii) a copy of B with B_12 replaced by -691/2310 fails the P3.1c check at k = 12.",
+   "rids": [
+    "U03-fifth-operator:0020",
+    "U04-prime-family:0022",
+    "U04-prime-family:0160"
+   ],
+   "status": "PASS",
+   "window": "B_0..B_120 (oracle k <= 40)",
+   "observed": "gates 3, mismatches 0 | rule p | k first differs at k = 2; C(m, j) recurrence first differs at k = 2; 2310 refused",
+   "note": ""
+  },
+  {
+   "id": "P3.2a",
+   "claim": "D_12 = 2,730, VSC(12) = {2, 3, 5, 7, 13} = S6 minus {11}, 2,730 * 11 = 30,030 = M, and 30,030 / 2,730 = 11 exactly (integer division with zero remainder).",
+   "rids": [
+    "U04-prime-family:0022",
+    "U04-prime-family:0024",
+    "U04-prime-family:0035",
+    "U05-fifth2-offbyone:0020",
+    "U05-fifth2-offbyone:0032"
+   ],
+   "status": "PASS",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+   "observed": "gates 5, mismatches 0 | D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030",
+   "note": ""
+  },
+  {
+   "id": "P3.2b",
+   "claim": "The smallest even k with S6 contained in VSC(k) is k = 60; VSC(60) = {2, 3, 5, 7, 11, 13, 31, 61}; D_60 = 56,786,730 = 30,030 * 1,891 and 1,891 = 31 * 61 (the numbers of U04-prime-family:0023).",
+   "rids": [
+    "U04-prime-family:0023"
+   ],
+   "status": "PASS",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+   "observed": "gates 5, mismatches 0 | smallest k = 60; VSC(60) = [2, 3, 5, 7, 11, 13, 31, 61]; D_60 = 56786730 = 30030 * 1891",
+   "note": ""
+  },
+  {
+   "id": "P3.2c",
+   "claim": "No D_k has support exactly S6 (U04-prime-family:0023 (b)): for every even k in [2, 120] from the Bernoulli table, and for every even k in [2, 6,000] from the rule prod(k) (P3.1c makes the rule exact in the Bernoulli window; above 120 it is the theorem's statement used as a formula, said so in the output), support(D_k) != S6; also, every k with S6 in VSC(k) has 31 * 61 | D_k.",
+   "rids": [
+    "U04-prime-family:0023",
+    "U04-prime-family:0160"
+   ],
+   "status": "PASS",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+   "observed": "gates 3, mismatches 0 | 0 of 60 Bernoulli weights and 0 of 3000 rule weights have support S6; 100 weights contain S6, all with 31 * 61",
+   "note": ""
+  },
+  {
+   "id": "P3.2d",
+   "claim": "Lane-membership table for even k = 2..60 (which of 2, 3, 5, 7, 11, 13 lie in VSC(k)) and counts over even k in [2, 120]: lane 2: 60, lane 3: 60, lane 5: 30, lane 7: 20, lane 11: 12, lane 13: 10; weights with 11 in VSC(k) but not 13 (10 | k, 12 does not divide k): 10 of them (all multiples of 10 except 60 and 120); smallest k with 11 in VSC(k): 10.",
+   "rids": [
+    "U04-prime-family:0024",
+    "U06-briefing-cascade:0018"
+   ],
+   "status": "PASS",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+   "observed": "gates 3, mismatches 0 | counts {2: 60, 3: 60, 5: 30, 7: 20, 11: 12, 13: 10}; 11 without 13 at [10, 20, 30, 40, 50, 70, 80, 90, 100, 110]; first k with 11 = 10",
+   "note": ""
+  },
+  {
+   "id": "P3.2e",
+   "claim": "The words \"11 does not divide D_12 (verified through B_60 in T27)\" (U03-fifth-operator:0020): recorded, not gated: the list of even k <= 60 with 11 | D_k (predicted 10, 20, 30, 40, 50, 60) and the list with 11 not dividing D_k. The statement holds for D_12, which is what the record asserts; the printed list shows the exclusion is specific to weights with 10 not dividing k. See F2. ### P3.3 Dimensi",
+   "rids": [
+    "U03-fifth-operator:0020"
+   ],
+   "status": "PASS",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+   "observed": "gates 1, mismatches 0 | 11 | D_k at k = [10, 20, 30, 40, 50, 60] (D_10 = 66); 11 does not divide D_12 = 2730",
+   "note": "The record's words hold for D_12. 11 returns to D_k at every k = 0 mod 10 (D_10 = 66); the exclusion of 11 is a property of weight 12, not of every weight through 60 (friction F2)."
+  },
+  {
+   "id": "P3.3a",
+   "claim": "dim M_k for even k in [0, 120] by the formula (floor(k/12) + 1, except floor(k/12) when k = 2 mod 12), dim S_k = dim M_k - 1 for k >= 4 and 0 for k in {0, 2}; odd k: 0.",
+   "rids": [
+    "U03-fifth-operator:0017",
+    "U04-prime-family:0019",
+    "U04-prime-family:0020",
+    "U05-fifth2-offbyone:0017",
+    "U04-prime-family:0025",
+    "U05-fifth2-offbyone:0028"
+   ],
+   "status": "PASS",
+   "window": "even weights k <= 120; primes p <= 1000",
+   "observed": "gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+   "note": ""
+  },
+  {
+   "id": "P3.3b",
+   "claim": "Oracle: dim M_k = #{(a, b) >= 0 : 4a + 6b = k} (the monomials E4^a E6^b, M_* = C[E4, E6]) for every even k in [0, 120], equal to P3.3a at all 61 weights.",
+   "rids": [
+    "U03-fifth-operator:0017",
+    "U04-prime-family:0019",
+    "U04-prime-family:0020",
+    "U05-fifth2-offbyone:0017"
+   ],
+   "status": "PASS",
+   "window": "even weights k <= 120; primes p <= 1000",
+   "observed": "gates 1, mismatches 0 | 61 of 61 weights agree",
+   "note": ""
+  },
+  {
+   "id": "P3.3c",
+   "claim": "The set {k even in [0, 120] : dim S_k = 0} printed; predicted {0, 2, 4, 6, 8, 10, 14} (U04-prime-family:0019 lists \"4, 6, 8, 10, 14, ...\").",
+   "rids": [
+    "U04-prime-family:0019"
+   ],
+   "status": "PASS",
+   "window": "even weights k <= 120; primes p <= 1000",
+   "observed": "gates 1, mismatches 0 | dim S_k = 0 at k = [0, 2, 4, 6, 8, 10, 14]; dim S_16 = 1",
+   "note": "The list in U04-prime-family:0019 ends with '...'; the complete set in the window ends at 14 (friction F1)."
+  },
+  {
+   "id": "P3.3d",
+   "claim": "The lanes whose weight p - 1 has dim S_{p-1} = 0 and p >= 5: {5, 7, 11} exactly, and 13 is the first prime with dim S_{p-1} > 0 among all primes (checked over primes p <= 1,000 with dim from the formula).",
+   "rids": [
+    "U03-fifth-operator:0017",
+    "U04-prime-family:0019",
+    "U04-prime-family:0020",
+    "U05-fifth2-offbyone:0017",
+    "U04-prime-family:0026"
+   ],
+   "status": "PASS",
+   "window": "even weights k <= 120; primes p <= 1000",
+   "observed": "gates 2, mismatches 0 | p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)",
+   "note": ""
+  },
+  {
+   "id": "P3.4a",
+   "claim": "tau(n) for n <= 2,500 from Delta = q * (eta-cube series)^8, with prod (1 - q^n)^3 = sum_{k >= 0} (-1)^k (2k + 1) q^{k(k+1)/2} (Jacobi), squared three times. Oracle: an independent route, prod (1 - q^n) from Euler's pentagonal series, then the 24th power by repeated squaring (16 + 8), equal at every n <= 2,500.",
+   "rids": [
+    "U03-fifth-operator:0019",
+    "U04-prime-family:0025",
+    "U05-fifth2-offbyone:0018",
+    "U05-fifth2-offbyone:0028"
+   ],
+   "status": "PASS",
+   "window": "tau(n), n <= 2500",
+   "observed": "gates 3, mismatches 0 | 2500 of 2500 agree; tau(11) = 534612; tau(13) = -577738; tau(2500) = 719654867415880000",
+   "note": ""
+  },
+  {
+   "id": "P3.4b",
+   "claim": "Structure checks: tau(mn) = tau(m) tau(n) for every coprime pair m, n >= 2 with mn <= 2,500; tau(p^(j+1)) = tau(p) tau(p^j) - p^11 tau(p^(j-1)) for every prime power p^(j+1) <= 2,500; Deligne's bound tau(p)^2 <= 4 p^11 for every prime p <= 2,500 (an integer inequality). Mutant: a copy of tau with tau(1,000) increased by 1 must fail the multiplicativity check.",
+   "rids": [
+    "U03-fifth-operator:0019",
+    "U04-prime-family:0025",
+    "U05-fifth2-offbyone:0018",
+    "U05-fifth2-offbyone:0028"
+   ],
+   "status": "PASS",
+   "window": "tau(n), n <= 2500",
+   "observed": "gates 4, mismatches 0 | 4433 coprime pairs, 35 prime powers, 367 primes: 0 failures; mutant refused",
+   "note": ""
+  },
+  {
+   "id": "P3.4c",
+   "claim": "Classical congruences as I remember them, each tested on n <= 2,500 (first failing n printed if any; a failure here is FRICTION and the corrected form comes from P3.4d): (i) tau(n) = sigma_11(n) mod 691; (ii) tau(n) = n sigma_3(n) mod 7; (iii) tau(n) = n sigma_1(n) mod 5; (iv) tau(n) = n sigma_9(n) mod 25; (v) tau(n) = n^2 sigma_7(n) mod 27 for n prime to 3 (all n also printed); (vi) tau(n) = sigm",
+   "rids": [
+    "U03-fifth-operator:0019",
+    "U04-prime-family:0025",
+    "U05-fifth2-offbyone:0018",
+    "U05-fifth2-offbyone:0028"
+   ],
+   "status": "PASS",
+   "window": "tau(n), n <= 2500",
+   "observed": "gates 7, mismatches 0 | (i) holds; (ii) holds; (iii) holds; (iv) holds; (v) holds; (vi) holds; (vii) holds; least 2-adic valuation on n = 1 mod 8: 11",
+   "note": "All seven remembered forms hold in the window; (vi) holds with valuation 11 (mod 2^11) on n = 1 mod 8, three more powers of 2 than the form tested."
+  },
+  {
+   "id": "P3.4d",
+   "claim": "Form search (the brief's computed lane connection). For each l in {2, 3, 5, 7, 11, 13, 23, 691}: every form tau(n) = n^a sigma_b(n) mod l with a in [0, l - 1] and b odd in [1, 2l], tested on every n <= 2,500 prime to l (the forms that also hold on all n <= 2,500 are listed separately), plus for each l the vanishing form \"tau(n) = 0 mod l whenever (n/l) = -1\" (l odd). Recorded: the number of holdin",
+   "rids": [
+    "U03-fifth-operator:0019",
+    "U04-prime-family:0025",
+    "U05-fifth2-offbyone:0018",
+    "U05-fifth2-offbyone:0028",
+    "U01-register-I-IV:0110"
+   ],
+   "status": "PASS",
+   "window": "tau(n), n <= 2500",
+   "observed": "gates 2, mismatches 0 | forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms",
+   "note": "The vanishing form holds at l = 3 and l = 7 as well as at 23 (not predicted, no gate depends on it). At l = 691 the six holding forms are the two exponent classes of sigma_11, plus (11, 679) and (11, 1369) from sigma_b(n) = n^b sigma_{-b}(n)."
+  },
+  {
+   "id": "P3.4e",
+   "claim": "tau(p) mod p for p in S6, and the primes p <= 2,500 with p | tau(p).",
+   "rids": [
+    "U03-fifth-operator:0019",
+    "U04-prime-family:0025",
+    "U05-fifth2-offbyone:0018",
+    "U05-fifth2-offbyone:0028",
+    "U01-register-I-IV:0110"
+   ],
+   "status": "PASS",
+   "window": "tau(n), n <= 2500",
+   "observed": "gates 2, mismatches 0 | tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]",
+   "note": "Delta is non-ordinary (p | tau(p)) exactly at 2, 3, 5, 7 inside S6, the factors of 210 that U01-register-I-IV:0110 calls dark; 11 and 13 are ordinary. 2411 is the next such prime."
+  },
+  {
+   "id": "P3.5a",
+   "claim": "lcm(p - 1 : p in S6) = 60; the primes p with (p - 1) | 60 (from the 12 divisors of 60) are {2, 3, 5, 7, 11, 13, 31, 61}; 31 and 61 are the only ones beyond 13.",
+   "rids": [
+    "U04-prime-family:0023"
+   ],
+   "status": "PASS",
+   "window": "divisors of 60; even k <= 120",
+   "observed": "gates 3, mismatches 0 | lcm = 60; 12 divisors; primes [2, 3, 5, 7, 11, 13, 31, 61]",
+   "note": ""
+  },
+  {
+   "id": "P3.5b",
+   "claim": "Recorded only, no gate and no prediction: the list of even k <= 120 with VSC(k) contained in S6 (the weights whose Bernoulli denominator uses lanes of S6 only), and its largest member. ### P3.6 Source anchors (TESTSPEC anchor check) - **P3.6a** Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are n",
+   "rids": [
+    "U04-prime-family:0024"
+   ],
+   "status": "PASS",
+   "window": "divisors of 60; even k <= 120",
+   "observed": "gates 1, mismatches 0 | 22 weights: [2, 4, 6, 8, 10, 12, 14, 20, 24, 26, 34, 38, 50, 62, 68, 74, 76, 86, 94, 98, 114, 118]; largest 118",
+   "note": ""
+  },
+  {
+   "id": "P3.6a",
+   "claim": "Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. U04-prime-family:0019 writes dim S_k = 0 for k in {4, 6, 8, 10, 14, ...}. With the dimension formula the list of even k wit",
+   "rids": [
+    "U03-fifth-operator:0020",
+    "U04-prime-family:0022",
+    "U04-prime-family:0160",
+    "U03-fifth-operator:0017",
+    "U04-prime-family:0019",
+    "U04-prime-family:0020",
+    "U05-fifth2-offbyone:0017",
+    "U03-fifth-operator:0019",
+    "U04-prime-family:0025",
+    "U05-fifth2-offbyone:0018",
+    "U05-fifth2-offbyone:0028"
+   ],
+   "status": "BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session)",
+   "window": "upload texts",
+   "observed": "gates 0, mismatches 0 | not run: inputs absent",
+   "note": "Waiting on the uploads Prime_family_forced and the skill text."
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U03-fifth-operator:0020",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1a",
+   "result": "holds in the window: gates 4, mismatches 0 | B_12 = -691/2730; B_60 numerator has 43 digits; D_60 = 56786730",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0022",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1a",
+   "result": "holds in the window: gates 4, mismatches 0 | B_12 = -691/2730; B_60 numerator has 43 digits; D_60 = 56786730",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0160",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1a",
+   "result": "holds in the window: gates 4, mismatches 0 | B_12 = -691/2730; B_60 numerator has 43 digits; D_60 = 56786730",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U03-fifth-operator:0020",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | 40 of 40 agree; B_1 = -1/2 vs 1/2",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0022",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | 40 of 40 agree; B_1 = -1/2 vs 1/2",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0160",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | 40 of 40 agree; B_1 = -1/2 vs 1/2",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U03-fifth-operator:0020",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 60 of 60 denominators; 60 of 60 integral sums",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0022",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 60 of 60 denominators; 60 of 60 integral sums",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0160",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 60 of 60 denominators; 60 of 60 integral sums",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U03-fifth-operator:0020",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1d",
+   "result": "holds in the window: gates 3, mismatches 0 | rule p | k first differs at k = 2; C(m, j) recurrence first differs at k = 2; 2310 refused",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0022",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1d",
+   "result": "holds in the window: gates 3, mismatches 0 | rule p | k first differs at k = 2; C(m, j) recurrence first differs at k = 2; 2310 refused",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0160",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.1d",
+   "result": "holds in the window: gates 3, mismatches 0 | rule p | k first differs at k = 2; C(m, j) recurrence first differs at k = 2; 2310 refused",
+   "window": "B_0..B_120 (oracle k <= 40)"
+  },
+  {
+   "rid": "U04-prime-family:0022",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U04-prime-family:0024",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U04-prime-family:0035",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0020",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0032",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U04-prime-family:0023",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2b",
+   "result": "holds in the window: gates 5, mismatches 0 | smallest k = 60; VSC(60) = [2, 3, 5, 7, 11, 13, 31, 61]; D_60 = 56786730 = 30030 * 1891",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U04-prime-family:0023",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2c",
+   "result": "holds in the window: gates 3, mismatches 0 | 0 of 60 Bernoulli weights and 0 of 3000 rule weights have support S6; 100 weights contain S6, all with 31 * 61",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U04-prime-family:0160",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2c",
+   "result": "holds in the window: gates 3, mismatches 0 | 0 of 60 Bernoulli weights and 0 of 3000 rule weights have support S6; 100 weights contain S6, all with 31 * 61",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U04-prime-family:0024",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2d",
+   "result": "holds in the window: gates 3, mismatches 0 | counts {2: 60, 3: 60, 5: 30, 7: 20, 11: 12, 13: 10}; 11 without 13 at [10, 20, 30, 40, 50, 70, 80, 90, 100, 110]; first k with 11 = 10",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U06-briefing-cascade:0018",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2d",
+   "result": "holds in the window: gates 3, mismatches 0 | counts {2: 60, 3: 60, 5: 30, 7: 20, 11: 12, 13: 10}; 11 without 13 at [10, 20, 30, 40, 50, 70, 80, 90, 100, 110]; first k with 11 = 10",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U03-fifth-operator:0020",
+   "edge": {
+    "lanes": [
+     "11",
+     "13",
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.2e",
+   "result": "holds in the window: gates 1, mismatches 0 | 11 | D_k at k = [10, 20, 30, 40, 50, 60] (D_10 = 66); 11 does not divide D_12 = 2730",
+   "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c"
+  },
+  {
+   "rid": "U03-fifth-operator:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0019",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0020",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0025",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0028",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U03-fifth-operator:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | 61 of 61 weights agree",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0019",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | 61 of 61 weights agree",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0020",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | 61 of 61 weights agree",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | 61 of 61 weights agree",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0019",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3c",
+   "result": "holds in the window: gates 1, mismatches 0 | dim S_k = 0 at k = [0, 2, 4, 6, 8, 10, 14]; dim S_16 = 1",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U03-fifth-operator:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3d",
+   "result": "holds in the window: gates 2, mismatches 0 | p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0019",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3d",
+   "result": "holds in the window: gates 2, mismatches 0 | p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0020",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3d",
+   "result": "holds in the window: gates 2, mismatches 0 | p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3d",
+   "result": "holds in the window: gates 2, mismatches 0 | p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0026",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.3d",
+   "result": "holds in the window: gates 2, mismatches 0 | p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)",
+   "window": "even weights k <= 120; primes p <= 1000"
+  },
+  {
+   "rid": "U03-fifth-operator:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4a",
+   "result": "holds in the window: gates 3, mismatches 0 | 2500 of 2500 agree; tau(11) = 534612; tau(13) = -577738; tau(2500) = 719654867415880000",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U04-prime-family:0025",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4a",
+   "result": "holds in the window: gates 3, mismatches 0 | 2500 of 2500 agree; tau(11) = 534612; tau(13) = -577738; tau(2500) = 719654867415880000",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0018",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4a",
+   "result": "holds in the window: gates 3, mismatches 0 | 2500 of 2500 agree; tau(11) = 534612; tau(13) = -577738; tau(2500) = 719654867415880000",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0028",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4a",
+   "result": "holds in the window: gates 3, mismatches 0 | 2500 of 2500 agree; tau(11) = 534612; tau(13) = -577738; tau(2500) = 719654867415880000",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U03-fifth-operator:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 4433 coprime pairs, 35 prime powers, 367 primes: 0 failures; mutant refused",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U04-prime-family:0025",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 4433 coprime pairs, 35 prime powers, 367 primes: 0 failures; mutant refused",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0018",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 4433 coprime pairs, 35 prime powers, 367 primes: 0 failures; mutant refused",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0028",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 4433 coprime pairs, 35 prime powers, 367 primes: 0 failures; mutant refused",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U03-fifth-operator:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4c",
+   "result": "holds in the window: gates 7, mismatches 0 | (i) holds; (ii) holds; (iii) holds; (iv) holds; (v) holds; (vi) holds; (vii) holds; least 2-adic valuation on n = 1 mod 8: 11",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U04-prime-family:0025",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4c",
+   "result": "holds in the window: gates 7, mismatches 0 | (i) holds; (ii) holds; (iii) holds; (iv) holds; (v) holds; (vi) holds; (vii) holds; least 2-adic valuation on n = 1 mod 8: 11",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0018",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4c",
+   "result": "holds in the window: gates 7, mismatches 0 | (i) holds; (ii) holds; (iii) holds; (iv) holds; (v) holds; (vi) holds; (vii) holds; least 2-adic valuation on n = 1 mod 8: 11",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0028",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4c",
+   "result": "holds in the window: gates 7, mismatches 0 | (i) holds; (ii) holds; (iii) holds; (iv) holds; (v) holds; (vi) holds; (vii) holds; least 2-adic valuation on n = 1 mod 8: 11",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U03-fifth-operator:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4d",
+   "result": "holds in the window: gates 2, mismatches 0 | forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U04-prime-family:0025",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4d",
+   "result": "holds in the window: gates 2, mismatches 0 | forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0018",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4d",
+   "result": "holds in the window: gates 2, mismatches 0 | forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0028",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4d",
+   "result": "holds in the window: gates 2, mismatches 0 | forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U01-register-I-IV:0110",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4d",
+   "result": "holds in the window: gates 2, mismatches 0 | forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U03-fifth-operator:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4e",
+   "result": "holds in the window: gates 2, mismatches 0 | tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U04-prime-family:0025",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4e",
+   "result": "holds in the window: gates 2, mismatches 0 | tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0018",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4e",
+   "result": "holds in the window: gates 2, mismatches 0 | tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0028",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4e",
+   "result": "holds in the window: gates 2, mismatches 0 | tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U01-register-I-IV:0110",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.4e",
+   "result": "holds in the window: gates 2, mismatches 0 | tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]",
+   "window": "tau(n), n <= 2500"
+  },
+  {
+   "rid": "U04-prime-family:0023",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | lcm = 60; 12 divisors; primes [2, 3, 5, 7, 11, 13, 31, 61]",
+   "window": "divisors of 60; even k <= 120"
+  },
+  {
+   "rid": "U04-prime-family:0024",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P3.5b",
+   "result": "holds in the window: gates 1, mismatches 0 | 22 weights: [2, 4, 6, 8, 10, 12, 14, 20, 24, 26, 34, 38, 50, 62, 68, 74, 76, 86, 94, 98, 114, 118]; largest 118",
+   "window": "divisors of 60; even k <= 120"
+  },
+  {
+   "rid": "U03-fifth-operator:0020",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U04-prime-family:0022",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U04-prime-family:0160",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U03-fifth-operator:0017",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U04-prime-family:0019",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U04-prime-family:0020",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0017",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U03-fifth-operator:0019",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U04-prime-family:0025",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0018",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0028",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P3.6a",
+   "result": "status BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P3-D1",
+   "claim": "11 is excluded from the weight-12 Bernoulli denominator, and 2730 * 11 = M.",
+   "test": "P3.2a, P3.2e",
+   "inputs": "B_0..B_120",
+   "gate": "exact equality",
+   "status": "PASS",
+   "next": "11 divides D_k for every k = 0 mod 10; if the sheet role of 11 is meant to rest on weight 12 alone, say so with the weight"
+  },
+  {
+   "id": "P3-D2",
+   "claim": "No Bernoulli denominator has support exactly S6.",
+   "test": "P3.2c",
+   "inputs": "k <= 120 exact, k <= 6000 by the rule",
+   "gate": "0 weights with support S6",
+   "status": "PASS",
+   "next": "the statement for all k is the record's own proof (U04-prime-family:0160); nothing further to run"
+  },
+  {
+   "id": "P3-D3",
+   "claim": "Inside S6, the lanes where Delta is non-ordinary ({2,3,5,7}) are the dark lanes and the ordinary ones (11, 13) are the bright lanes.",
+   "test": "P3.4e",
+   "inputs": "tau(p), p <= 2500",
+   "gate": "exact list",
+   "status": "PASS",
+   "next": "test the same pairing beyond S6 (primes 17..2500: dark by the star-number rule against p | tau(p)); 2411 is a non-ordinary prime outside S6 to place"
+  },
+  {
+   "id": "P3-D4",
+   "claim": "The vanishing form tau(n) = 0 mod l at non-residues holds at l = 3, 7, 23 in the window.",
+   "test": "P3.4d",
+   "inputs": "n <= 2500",
+   "gate": "all non-residue n",
+   "status": "PENDING",
+   "next": "write the pairing argument for 3 and 7 (sigma_1 mod 3, sigma_3 mod 7: d and n/d have opposite characters) and preregister a longer window"
+  },
+  {
+   "id": "P3-D5",
+   "claim": "The bright lanes 11 and 13 admit no congruence of the shape n^a sigma_b mod l.",
+   "test": "P3.4d with its planted control",
+   "inputs": "n <= 2500",
+   "gate": "0 forms, control found",
+   "status": "PASS",
+   "next": "the search covers every a, b class mod l - 1, so for this shape the window is the only limit; extend n"
+  },
+  {
+   "id": "P3-D6",
+   "claim": "The weights whose Bernoulli denominator uses S6 lanes only.",
+   "test": "P3.5b",
+   "inputs": "even k <= 120",
+   "gate": "recorded (22 weights, largest 118)",
+   "status": "PENDING",
+   "next": "is the set unbounded? preregister a count to k = 10^5 by the rule"
+  },
+  {
+   "id": "P3-D7",
+   "claim": "Anchor check of every cited record against its upload text.",
+   "test": "P3.6a",
+   "inputs": "uploads",
+   "gate": "anchor string found",
+   "status": "BLOCKED",
+   "next": "attach Prime_family_forced and the skill text"
+  }
+ ],
+ "frictions": [
+  "F1. U04-prime-family:0019 lists dim S_k = 0 at k in {4, 6, 8, 10, 14, ...}; the complete set (even k <= 120) is {0, 2, 4, 6, 8, 10, 14}, so the '...' adds no further weight.",
+  "F2. U03-fifth-operator:0020: '11 does not divide D_12 (verified through B_60 in T27)'. True for D_12; 11 divides D_10, D_20, D_30, D_40, D_50, D_60.",
+  "F3. The first disagreement of the mutant rule p | k at k = 2 was predicted and observed.",
+  "F4. The Delta window is n <= 2500 (the brief says 2000) so that the non-ordinary prime 2411 lies inside it; every congruence node also printed its n <= 2000 count (0 failures).",
+  "F5. The prereg's P3.4c(vi) tested mod 2^8; the window shows the congruence on n = 1 mod 8 holds mod 2^11."
+ ]
+}

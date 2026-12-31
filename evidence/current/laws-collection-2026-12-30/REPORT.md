@@ -44,10 +44,16 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [N9b](tests/N9b/) | Phase 9 items 1 to 3: operator atlas and subcriticality, check-lane blindness (T30, T30b), Ramanujan cascade… | batch | 19 | 4 | 3 | 0 |
 | [P1](tests/P1/) | Dark and bright primes on the star lattice, the 210 x 143 factorization of M, the lane footprints | batch | 7 | 0 | 0 | 0 |
 | [P2](tests/P2/) | Ramanujan congruences p(5n+4), p(7n+5), p(11n+6) and the completeness of {5,7,11} in the tested window | batch | 36 | 3 | 0 | 0 |
+| [P3](tests/P3/) | von Staudt-Clausen, Bernoulli denominators, level-one dimensions, Delta and tau, and the lane weights p - 1 | batch | 20 | 0 | 1 | 0 |
+| [P4](tests/P4/) | Prime gaps, family pairs inside S6, uniqueness statements and gap corridors | batch | 17 | 0 | 1 | 0 |
+| [P5](tests/P5/) | Presence rules of the register against the prime family flags: association, sieve coupling and conductors | batch | 14 | 0 | 1 | 0 |
+| [P6](tests/P6/) | Saturation of the tiers and of M by primes, unit survival on power bases, the decimal scale, the forbidden-ca… | batch | 6 | 1 | 2 | 0 |
+| [P7](tests/P7/) | Lane arithmetic of S6: Fibonacci entry, Pisano, characters and splitting, groups, roles by cross-reference | batch | 13 | 0 | 1 | 0 |
+| [P8](tests/P8/) | Order 34, the outer primes, the Dresden sister and configuration, readability of the 426 targets | CRAM run | 10 | 0 | 1 | 0 |
 
-**Totals over 22 finished tests (excluding the replay table below):** PASS 243, FAIL 23, BLOCKED 11, NOT_RUN 2 criteria.
+**Totals over 28 finished tests (excluding the replay table below):** PASS 323, FAIL 24, BLOCKED 18, NOT_RUN 2 criteria.
 
-Independent agenda tests finished: 13 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2); not yet finished: P3, P4, P5, P6, P7, P8.
+Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -229,6 +235,38 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   claim: Ledger tallies and the all-n proof. T15e "156 checks"; the T16 to T20r tallies; "all-n symbolic proof" of the flux polynomials, reflection law and resonance locus. Status: BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; all-n symbolic proof is Open Obli…  
   observed: T15e '156 checks', the T16 to T20r tallies and the all-n symbolic proof (Open Obligation O10) are not computed; nothing here is offered as a substitute  
   note: Not computed; the source itself lists the all-n proof as Open Obligation O10.
+- **P3.6a** `BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session)`  
+  claim: Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. U04-prime-family:0019…  
+  observed: gates 0, mismatches 0 \| not run: inputs absent  
+  note: Waiting on the uploads Prime_family_forced and the skill text.
+- **P4.6a** `BLOCKED(the skill text and Prime_family_forced are not present in this session)`  
+  claim: The skill's family tables and gap-corridor percentages re-read from the skill text. BLOCKED(the skill text and Prime_family_forced are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. Section 0: the brief's correction text is…  
+  observed: gates 0, mismatches 0 \| not run: inputs absent  
+  note: Waiting on the skill text and Prime_family_forced.
+- **P5.6a** `BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session)`  
+  claim: The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. The association window starts at 17, not at 2 (section 1); the six lane prime…  
+  observed: gates 0, mismatches 0 \| not run: input absent  
+  note: Waiting on the upload 76fe3f32.
+- **P6.1d** `FAIL`  
+  claim: The missing classes of 30,030 at N = 150,000: exact histograms of r mod 3, 7, 11, 13 (and mod 5, 2 for completeness), and for each q in {3, 7, 11, 13} the dispersion D_q = sum over the q - 1 unit classes c mod q of (n_c - E)^2 / E with E = (number missing)/(q - 1), as an exact Fraction, and D_q / (…  
+  observed: gates 2, mismatches ['largest normalised dispersion'] \| D/(q-2): {3: '1.2711', 7: '0.2813', 11: '0.9799', 13: '1.0123'}; largest at q = 3  
+  note: Under my reading (largest exact dispersion over the four transport lanes), the missing classes spread most unevenly mod 3 (81 vs 96), with 13 second (1.0123 against 1.2711). The mod-13 histogram leans to the upper residues (classes 1..4 hold 40 of 177, classes 9..12 hold 70). 'Clustering in the 13-…
+- **P6.5a** `BLOCKED(definition not stated; no candidate of six matches all four)`  
+  claim: The skill's numbers as quoted by the brief, base [2, 3, 5, 7]: twin 75.0%, SG 68.75%, cousin 87.5%, sexy 93.75%, Goldbach 43.75%. The definition is not stated in any source available here. The run computes, for twin, cousin, sexy and SG on 210, six exactly stated candidates and prints each as a Fra…  
+  observed: gates 0, mismatches 0 \| full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}  
+  note: Without the definition no candidate gives all four numbers. K3 and K6 give twin 75.0% exactly, K1 and K5 give SG 68.75% exactly; none separates twin from cousin, which the skill's table does (75.0 vs 87.5).
+- **P6.6a** `BLOCKED(the skill text is not present in this session)`  
+  claim: The skill's saturation numbers, power-base percentages and forbidden-carry table re-read from the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before the run F1. "Clustering in the 13-lane" has no stated measure; P6.1d uses an exact dispersion statistic…  
+  observed: gates 0, mismatches 0 \| not run: input absent  
+  note: Waiting on the skill text.
+- **P7.6a** `BLOCKED(the skill text is not present in this session)`  
+  claim: The skill's Fibonacci table and tier sentences re-read in the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before the run F1. P7.4c: "7 is the only lane both Ramanujan and transport" names two lanes as written ({7, 11}); the form with VSC(12) names 7 alo…  
+  observed: gates 0, mismatches 0 \| not run: input absent  
+  note: Waiting on the skill text.
+- **P8.6a** `BLOCKED(the uploads are not present in this session)`  
+  claim: Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session). ## 3. Frictions known before the run F1. The corrected contract calls 23 a "declared carried/dependent register"; AGENTS.md has no separate carried slot, so 23 a…  
+  observed: gates 0, mismatches 0 \| not run: inputs absent  
+  note: Waiting on the uploads.
 
 ## 2. Verified findings (curated; each cites its test)
 
@@ -418,9 +456,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**120 nodes: 36 PASS, 5 FAIL, 27 BLOCKED, 52 PENDING.**
+**148 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 56 PENDING.**
 
-<details open><summary>PENDING: 52 nodes</summary>
+<details open><summary>PENDING: 56 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -476,10 +514,14 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | N9b.D7 | N9b | The resonance locus beyond n = 12. | extend the exact window |
 | N9b.D8 | N9b | The lane-2 odd-step set beyond n = 34. | observed so far: u_49(s) odd for every s of the window (out.txt); extend and state the rule the set follows |
 | N9b.D9 | N9b | CRAM-run restatement of T30 and T30b through the contract. | write the prereg as N9c |
+| P3-D4 | P3 | The vanishing form tau(n) = 0 mod l at non-residues holds at l = 3, 7, 23 in the window. | write the pairing argument for 3 and 7 (sigma_1 mod 3, sigma_3 mod 7: d and n/d have opposite characters) and preregister a longer window |
+| P3-D6 | P3 | The weights whose Bernoulli denominator uses S6 lanes only. | is the set unbounded? preregister a count to k = 10^5 by the rule |
+| P4-D4 | P4 | '7 bridge: verified 74% of gap-6 information' (U04-prime-family:0031, U06-briefing-cascade:0017). | needs the definition of 'gap-6 information' from the skill text or Acid; then preregister |
+| P5-D3 | P5 | 13 as a conductor: the star-lattice reach law (13/l) of U01-register-I-IV:0093. | test the reach law 24 S_n - 1 = (12n - 6)^2 - 13 against the classes n = (6 +- sqrt 13) 12^-1 mod l for primes to 10^5, preregistered |
 
 </details>
 
-<details open><summary>BLOCKED: 27 nodes</summary>
+<details open><summary>BLOCKED: 34 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -510,10 +552,17 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | N9b.D3 | N9b | T30 '10,510,500 checks'. | Acid supplies the list (10,510,500 = 10 x 1,051,050 is recorded) |
 | N9b.D4 | N9b | '0/6,144 caught on bell x2' and T46 (6,144; 5,835; 5,712). | Acid supplies the dataset |
 | N9b.D5 | N9b | T15e '156 checks' and the T16 to T20r tallies. | Acid exports the ledger |
+| P3-D7 | P3 | Anchor check of every cited record against its upload text. | attach Prime_family_forced and the skill text |
+| P4-D5 | P4 | Anchor re-read of the skill's family tables and percentages. | attach the skill text |
+| P5-D4 | P5 | Anchor re-read of the rules in the upload. | attach the upload |
+| P6-D4 | P6 | Forbidden carry ratios twin 75.0, SG 68.75, cousin 87.5, sexy 93.75, Goldbach 43.75 on [2,3,5,7]. | the definition is the missing input: read it in the skill text when attached, or ask Acid; the six candidates printed here are the starting table |
+| P6-D5 | P6 | Anchor re-read of the skill's numbers. | attach the skill text |
+| P7-D4 | P7 | Anchor re-read of the skill's Fibonacci table and tiers. | attach the skill text |
+| P8-D3 | P8 | Anchor re-read of the outer-prime statements in the uploads. | attach Arbitrary_Moduli_in_CRAM and the skill text |
 
 </details>
 
-<details><summary>FAIL: 5 nodes</summary>
+<details><summary>FAIL: 6 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -522,10 +571,11 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | D-N7.3.3m | N7 | A derived-view mutant propagates wrong downstream values. | N7b registers the +d mutant (recorded extras show 600 of 600) |
 | N8.D1 | N8 | The boundary read recovers X exactly on the whole window [-2MA, 2MA). | observed exact on 90,864 of 363,456 (one quarter, as a two-reading pair must give); the lift (N8.1d, N8.3) is the reading that covers the window and passes |
 | N8.D3 | N8 | Lane 23 raises the worst-case 7-lane product to 510,510. | observed before = after = 510,510 (predicted in the prereg); the n-2 subset reading (6-lane min 30,030 <= 65,535 for B8, 7-lane min 510,510 > 65,535 for B8 u {23}) holds in N8.5b b4; open f… |
+| P6-D2 | P6 | The 177 missing classes at 150,000 cluster in the 13-lane. | the dispersion is largest mod 3; mod 13 shows an upward lean (40 vs 70 in the outer four classes). Ask Acid what 'clustering' measures (lean, a gap, a run), then preregister that statistic… |
 
 </details>
 
-<details><summary>PASS: 36 nodes</summary>
+<details><summary>PASS: 52 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -565,6 +615,22 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | P2-D1 | P2 | {5,7,11} are the only primes with a first-order rate-1 class, for every l and every n. | extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here) |
 | P2-D2 | P2 | The skill's 'proved computationally'. | state the window with the claim (m <= 1,100,006 here) |
 | P2-D3 | P2 | Rate-1 status is associated with l mod 4. | three positives give almost no power (p = 1); no further test defined |
+| P3-D1 | P3 | 11 is excluded from the weight-12 Bernoulli denominator, and 2730 * 11 = M. | 11 divides D_k for every k = 0 mod 10; if the sheet role of 11 is meant to rest on weight 12 alone, say so with the weight |
+| P3-D2 | P3 | No Bernoulli denominator has support exactly S6. | the statement for all k is the record's own proof (U04-prime-family:0160); nothing further to run |
+| P3-D3 | P3 | Inside S6, the lanes where Delta is non-ordinary ({2,3,5,7}) are the dark lanes and the ordinary ones (11, 13) are the bright lanes. | test the same pairing beyond S6 (primes 17..2500: dark by the star-number rule against p \| tau(p)); 2411 is a non-ordinary prime outside S6 to place |
+| P3-D5 | P3 | The bright lanes 11 and 13 admit no congruence of the shape n^a sigma_b mod l. | the search covers every a, b class mod l - 1, so for this shape the window is the only limit; extend n |
+| P4-D1 | P4 | Mean gap <= 11 is 11/5 and mean gap over (11, 100] is 22/5: ratio exactly 2. | the window (11, 100] is the only one up to 10^6 giving exactly 2; if the doubling is meant to carry a structural reading, name what fixes 100 as the upper edge (one decade above the lane pr… |
+| P4-D2 | P4 | Uniqueness of (11, 13) and (7, 11) among twin and cousin pairs. | the lists can only change below 13 (S_R is {5, 7, 11}), so the window is complete; keep the scope 'both members >= 5' with the twin statement |
+| P4-D3 | P4 | Gap 30 is the strongest corridor and 2, 4, 8, 16 the weakest. | the transport core alone ties 6..30; the separation comes from parking lane 5. Re-read the skill's 33.2% / 24.9% with its denominator (P4.6) and preregister the comparison |
+| P5-D1 | P5 | Associations between presence rules and prime families are forced by the families' congruence conditions. | extend to 10^8 primes in a fresh run to tighten the band, and add the family B and C sign rules (L7, L8) as further rules |
+| P5-D2 | P5 | The conductors of the presence and sign rules lie in the dark lanes {2, 3, 5, 7}. | re-run on the upload text itself (P5.6a) so that no rule outside the extracted records is missed |
+| P6-D1 | P6 | M = 30030 is fully occupied by primes first at 464,561. | none needed in this window |
+| P6-D3 | P6 | Unit survival does not depend on the exponents of the base. | none; the CRT product shows why (only the prime support enters) |
+| P7-D1 | P7 | 7 and 11 are the lanes with composite Fibonacci entry (F(8) = 3 * 7, F(10) = 5 * 11). | the skill's 'analyzability is a composite phenomenon' needs an arithmetic statement before a test; ask Acid for one |
+| P7-D2 | P7 | The presence fields ramify only at dark lanes; 11 and 13 are unramified everywhere among the five fields. | none in this window |
+| P7-D3 | P7 | '7 bridge' in arithmetic form: {5, 7, 11} meet {3, 7, 11, 13} meet VSC(12) = {7}. | confirm with Acid that this is the reading of 'bridge' wanted; the brief's shorter form names {7, 11} |
+| P8-D1 | P8 | The outer prime 23 relates to S6 through 23 - 1 = 2 * 11 (lanes 2 and 11) and 23 + 1 = 2^3 * 3. | if the rim role of 23 is meant to rest on 22 = 2 * 11 (the lanes the sisters phase-lock to), state it and test it against 17 and 19 (16, 18) |
+| P8-D2 | P8 | Dresden readability: 154 of 426 targets readable under the Dresden configuration. | decide with Acid which of the refused targets the Dresden domain needs (e.g. 484, 1955), and declare their sister_for values |
 
 </details>
 
@@ -839,7 +905,59 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(131 test-recorded frictions in total)
+<details><summary>P3: 5</summary>
+
+- F1. U04-prime-family:0019 lists dim S_k = 0 at k in {4, 6, 8, 10, 14, ...}; the complete set (even k <= 120) is {0, 2, 4, 6, 8, 10, 14}, so the '...' adds no further weight.
+- F2. U03-fifth-operator:0020: '11 does not divide D_12 (verified through B_60 in T27)'. True for D_12; 11 divides D_10, D_20, D_30, D_40, D_50, D_60.
+- F3. The first disagreement of the mutant rule p \| k at k = 2 was predicted and observed.
+- F4. The Delta window is n <= 2500 (the brief says 2000) so that the non-ordinary prime 2411 lies inside it; every congruence node also printed its n <= 2000 count (0 failures).
+- F5. The prereg's P3.4c(vi) tested mod 2^8; the window shows the congruence on n = 1 mod 8 holds mod 2^11.
+
+</details>
+
+<details><summary>P4: 5</summary>
+
+- F1. The brief's own 'known correction' (mine) says 4.40 is only the mean over 19..37 and that broader windows give 1.5 to 1.7. The repository's window (11, 100] gives 22/5 exactly; broader windows give ratios that grow (2.78 at 10^3, 5.79 at 10^6). The brief's numbers are corrected here; the owner's statement holds with its window.
+- F2. U06-briefing-cascade:0037 prints 25.33 on the {13, 23, 73} line; the following gaps give 16/3 = 5.333333, which the record's own 2.00x needs. Read as a stray digit.
+- F3. U06-briefing-cascade:0038: (3, 5) also has exactly one member in {5, 7, 11}; the scope 'both members >= 5' of tools-01:0098 makes the statement exact.
+- F4. P4.1d: the n = 5 value 18/11 was computed by hand in the prereg and observed.
+- F5. SG r = 3 is the one SG prime with r = 0 mod 3; the mod-3 statement was gated for r > 3.
+
+</details>
+
+<details><summary>P5: 5</summary>
+
+- F1. The association window starts at 17; the six lane primes are shown one by one in P5.5a.
+- F2. The pair-flag predictions use the Hardy-Littlewood local model (a conjecture for twins); no pair came out left over, so no failure of that model is seen at 10^6.
+- F3. U02-register-V-VII:0007's p-values are over 66 primes; P5.3d compares by label only.
+- F4. Display only: the run prints p-values below 10^-6 as 'p < 10^-e' and others as 6-place decimals (the label rule uses the exact Fractions).
+- F5. The P5.6a reason contains a parenthesis, so mk.py reads the RESULT lines with a pattern that admits one; the printed lines are unchanged.
+
+</details>
+
+<details><summary>P6: 3</summary>
+
+- F1. 'Clustering in the 13-lane' has no stated measure; P6.1d used an exact dispersion statistic as my reading. Under it 3, not 13, is the most uneven lane; this is a statement about my reading, not about the skill's.
+- F2. No definition of 'forbidden carry ratio' exists in the sources available here; the six candidates are mine, and two numbers of the table (twin 75.0, SG 68.75) are each matched by some candidate.
+- F3. K1 gives 68.75% for twin, cousin and SG alike on 210, as computed by hand in the prereg.
+
+</details>
+
+<details><summary>P7: 2</summary>
+
+- F1. The brief's '7 is the only lane both Ramanujan and in the transport core' names {7, 11}; the form with VSC(12) names 7 alone. The brief's wording is corrected; the role stays as the owner states it.
+- F2. 'Stability is a prime phenomenon; analyzability is a composite phenomenon' has no arithmetic form here and is recorded as STATED.
+
+</details>
+
+<details><summary>P8: 2</summary>
+
+- F1. 23 and 37 are declared as d = 1 sisters, the AGENTS.md form of the corrected contract's 'declared carried/dependent register'; nothing beyond the readings is kept in State.
+- F2. 484 is refused under the Dresden configuration although 242 is a sister; a sister at 484 reads it.
+
+</details>
+
+(153 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
@@ -848,7 +966,7 @@ Points of tension and friction found while collecting and testing. Each is state
 | COLLECT (every law in the repository and the uploads) | 20 of 64 shards ledger-complete |
 | CONSOLIDATE (register, duplicates, coverage ledger) | not built yet |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
-| Independent agenda tests (N0 to N9b, P1 to P8) | 13 of 19 finished |
+| Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 

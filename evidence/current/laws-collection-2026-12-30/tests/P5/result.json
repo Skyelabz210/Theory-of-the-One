@@ -1,0 +1,1055 @@
+{
+ "tid": "P5",
+ "title": "Presence rules of the register against the prime family flags: association, sieve coupling and conductors",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "b8aa481cfc15dbb4a5b5f715f4fa20b803a175c744db179cba1df3395fe4c907",
+ "criteria": [
+  {
+   "id": "P5.1a",
+   "claim": "Residue classes that make each rule true: A on the 16 units mod 40, B on the 4 units mod 5, G on the 12 units mod 28, C on the 32 units mod 120; Dirichlet density = classes / units.",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057",
+    "core-laws-01:0011"
+   ],
+   "status": "PASS",
+   "window": "units mod 40, 5, 28, 120",
+   "observed": "gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120",
+   "note": ""
+  },
+  {
+   "id": "P5.1b",
+   "claim": "Observed presence counts over the 78,498 primes l <= 10^6 and over W, with the exact fraction and the binomial two-sided p against the density (Bonferroni over 4): gate: all four p > 1/80.",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes l <= 10^6 and W",
+   "observed": "gates 1, mismatches 0 | A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6",
+   "note": ""
+  },
+  {
+   "id": "P5.1c",
+   "claim": "The two forms of C1 agree on every prime 7 <= l <= 10^6: \"l mod 24 not in {7, 13}\" and \"not both (-2/l) = -1 and (-3/l) = +1\" (both with (5/l) = -1).",
+   "rids": [
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes 7 <= l <= 10^6",
+   "observed": "gates 1, mismatches 0 | 0 disagreements over 78495 primes",
+   "note": ""
+  },
+  {
+   "id": "P5.2a",
+   "claim": "Bright by (3/l) = +1 equals nt.divides_some_star for every prime 5 <= l <= 5,000, and 2, 3 are dark.",
+   "rids": [
+    "U02-register-V-VII:0001",
+    "U02-register-V-VII:0006"
+   ],
+   "status": "PASS",
+   "window": "primes 5 <= l <= 5000",
+   "observed": "gates 2, mismatches 0 | 0 disagreements over 667 primes; 2 and 3 divide no star number",
+   "note": ""
+  },
+  {
+   "id": "P5.2b",
+   "claim": "Flag counts on W (nine flags) recorded; gate: the twin-lower count on W equals the twin-lower count of P4 minus the twin-lower primes below 17 (3, 5, 11) plus those near the top whose partner exceeds 10^6 (computed, both printed): i.e. the count from this sieve equals a direct recount by trial-free lookup in a second, independently built sieve (nt.primes_upto(2,000,010) as a set).",
+   "rids": [
+    "U02-register-V-VII:0007"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216}",
+   "note": ""
+  },
+  {
+   "id": "P5.3a",
+   "claim": "Instrument oracles: on the sub-window 17 <= l <= 2,000, the fast Fisher p equals nt.fisher_two_sided for all 36 tables, and the fast binomial tail equals the direct Fraction sum for all 36.",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 2, mismatches 0 | 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes",
+   "note": ""
+  },
+  {
+   "id": "P5.3b",
+   "claim": "Predictions: for each of the 36 (rule, flag) pairs, predicted(R | F) with Q equals the one with Q'.",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 2, mismatches 0 | 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3",
+   "note": ""
+  },
+  {
+   "id": "P5.3c",
+   "claim": "The 36 Fisher tests on W (m = 36): table, p, label; and for each \"association in window\" the binomial band test against predicted(R | F): observed, predicted, difference, p, label.",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 1, mismatches 0 | 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19",
+   "note": "17 of the 36 rule x flag pairs show an association on 78,492 primes, every one at the rate the sieve predicts from residue classes alone (largest |observed - predicted| 0.0054, every binomial p above 0.30). None is left over: the presence rules carry no association with the prime families beyond the congruence conditions of the families."
+  },
+  {
+   "id": "P5.3d",
+   "claim": "The register's own test (U02-register-V-VII:0007: brightness does not predict presence for A, B, G, C over 66 primes) on W: the four (rule, bright) pairs are \"independent in window\" (Fisher, m = 36 as in P5.3c).",
+   "rids": [
+    "U02-register-V-VII:0007"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 1, mismatches 0 | A, B, G, C x bright: ['independent in window', 'independent in window', 'independent in window', 'independent in window']; predicted(R | bright) = ['1/2', '1/2', '1/2', '3/8']",
+   "note": "The register's own result (brightness does not predict presence, over 66 primes) holds on 78,492 primes for A, B, G and C."
+  },
+  {
+   "id": "P5.4a",
+   "claim": "Permuted rules: each of A, B, G, C with its truth values permuted over the primes of W by a Fisher-Yates shuffle driven by the exact LCG x_(k+1) = (6364136223846793005 x_k + 1442695040888963407) mod 2^64, x_0 = 1, j = x mod (i + 1). 36 Fisher tests (m = 36).",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 1, mismatches 0 | 36 of 36 independent; smallest Fisher p p = 0.055528",
+   "note": ""
+  },
+  {
+   "id": "P5.4b",
+   "claim": "Fake characters: rules (a/l) = -1 for a in {2, 3, 6, 11, 13} (conductors 8, 12, 24, 44, 13), 45 pairs (m = 45), full pipeline with Q = lcm(conductor, 30,030).",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 1, mismatches 0 | 11 associations, 11 explained by the sieve, 0 left over, 34 independent",
+   "note": ""
+  },
+  {
+   "id": "P5.4c",
+   "claim": "Planted association (power): rule P = B with every twin-lower prime l = 1 mod 4 set present, tested against twin-lower with the prediction of B (the residue part).",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "PASS",
+   "window": "primes 17 <= l <= 10^6 (78,492)",
+   "observed": "gates 2, mismatches 0 | planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over",
+   "note": "The pipeline has power: a planted rule that depends on the twin flag beyond residues is found and left over (p < 10^-818 against the sieve band)."
+  },
+  {
+   "id": "P5.5a",
+   "claim": "For l in S6 and for 17, 19, 23: (10/l), (5/l), (7/l) (Kronecker at l = 2), l mod 24, the presence of A, B, G, C (Legendre convention, 0 = absent), the nine flags, and membership in {5, 7, 11}.",
+   "rids": [
+    "U03-fifth-operator:0066",
+    "U03-fifth-operator:0088",
+    "U01-register-I-IV:0024"
+   ],
+   "status": "PASS",
+   "window": "l in S6 and 17, 19, 23",
+   "observed": "gates 3, mismatches 0 | L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7",
+   "note": ""
+  },
+  {
+   "id": "P5.5b",
+   "claim": "Conductors: the prime factors of 40, 5, 28, 120 lie in {2, 3, 5, 7}.",
+   "rids": [
+    "U01-register-I-IV:0024",
+    "U01-register-I-IV:0045",
+    "U01-register-I-IV:0049",
+    "U01-register-I-IV:0062",
+    "U01-register-I-IV:0078",
+    "U01-register-I-IV:0093"
+   ],
+   "status": "PASS",
+   "window": "conductors; U01 and U02 records",
+   "observed": "gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+   "note": "Every symbol in a register presence or sign record has d in {-3, -2, 2, 5, 7, 10}, primes {2, 3, 5, 7}: the dark lanes. 13 enters as a conductor only in U01-register-I-IV:0093, the star-lattice reach law (13/l), not a presence or sign rule."
+  },
+  {
+   "id": "P5.6a",
+   "claim": "The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. The association window starts at 17, not at 2 (section 1); the six lane primes are shown one by one in P5.5a instead. F2. The pair-flag predictions use the Hardy-Littlewood local",
+   "rids": [
+    "U01-register-I-IV:0033",
+    "U01-register-I-IV:0036",
+    "U01-register-I-IV:0039",
+    "U01-register-I-IV:0057"
+   ],
+   "status": "BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session)",
+   "window": "upload",
+   "observed": "gates 0, mismatches 0 | not run: input absent",
+   "note": "Waiting on the upload 76fe3f32."
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1a",
+   "result": "holds in the window: gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120",
+   "window": "units mod 40, 5, 28, 120"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1a",
+   "result": "holds in the window: gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120",
+   "window": "units mod 40, 5, 28, 120"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1a",
+   "result": "holds in the window: gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120",
+   "window": "units mod 40, 5, 28, 120"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1a",
+   "result": "holds in the window: gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120",
+   "window": "units mod 40, 5, 28, 120"
+  },
+  {
+   "rid": "core-laws-01:0011",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1a",
+   "result": "holds in the window: gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120",
+   "window": "units mod 40, 5, 28, 120"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6",
+   "window": "primes l <= 10^6 and W"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6",
+   "window": "primes l <= 10^6 and W"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6",
+   "window": "primes l <= 10^6 and W"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6",
+   "window": "primes l <= 10^6 and W"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.1c",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements over 78495 primes",
+   "window": "primes 7 <= l <= 10^6"
+  },
+  {
+   "rid": "U02-register-V-VII:0001",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 disagreements over 667 primes; 2 and 3 divide no star number",
+   "window": "primes 5 <= l <= 5000"
+  },
+  {
+   "rid": "U02-register-V-VII:0006",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 disagreements over 667 primes; 2 and 3 divide no star number",
+   "window": "primes 5 <= l <= 5000"
+  },
+  {
+   "rid": "U02-register-V-VII:0007",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.2b",
+   "result": "holds in the window: gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216}",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3a",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3b",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3b",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3b",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3b",
+   "result": "holds in the window: gates 2, mismatches 0 | 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3c",
+   "result": "holds in the window: gates 1, mismatches 0 | 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3c",
+   "result": "holds in the window: gates 1, mismatches 0 | 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3c",
+   "result": "holds in the window: gates 1, mismatches 0 | 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3c",
+   "result": "holds in the window: gates 1, mismatches 0 | 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U02-register-V-VII:0007",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.3d",
+   "result": "holds in the window: gates 1, mismatches 0 | A, B, G, C x bright: ['independent in window', 'independent in window', 'independent in window', 'independent in window']; predicted(R | bright) = ['1/2', '1/2', '1/2', '3/8']",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4a",
+   "result": "holds in the window: gates 1, mismatches 0 | 36 of 36 independent; smallest Fisher p p = 0.055528",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4a",
+   "result": "holds in the window: gates 1, mismatches 0 | 36 of 36 independent; smallest Fisher p p = 0.055528",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4a",
+   "result": "holds in the window: gates 1, mismatches 0 | 36 of 36 independent; smallest Fisher p p = 0.055528",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4a",
+   "result": "holds in the window: gates 1, mismatches 0 | 36 of 36 independent; smallest Fisher p p = 0.055528",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4b",
+   "result": "holds in the window: gates 1, mismatches 0 | 11 associations, 11 explained by the sieve, 0 left over, 34 independent",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4b",
+   "result": "holds in the window: gates 1, mismatches 0 | 11 associations, 11 explained by the sieve, 0 left over, 34 independent",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4b",
+   "result": "holds in the window: gates 1, mismatches 0 | 11 associations, 11 explained by the sieve, 0 left over, 34 independent",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4b",
+   "result": "holds in the window: gates 1, mismatches 0 | 11 associations, 11 explained by the sieve, 0 left over, 34 independent",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4c",
+   "result": "holds in the window: gates 2, mismatches 0 | planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4c",
+   "result": "holds in the window: gates 2, mismatches 0 | planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4c",
+   "result": "holds in the window: gates 2, mismatches 0 | planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.4c",
+   "result": "holds in the window: gates 2, mismatches 0 | planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over",
+   "window": "primes 17 <= l <= 10^6 (78,492)"
+  },
+  {
+   "rid": "U03-fifth-operator:0066",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7",
+   "window": "l in S6 and 17, 19, 23"
+  },
+  {
+   "rid": "U03-fifth-operator:0088",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7",
+   "window": "l in S6 and 17, 19, 23"
+  },
+  {
+   "rid": "U01-register-I-IV:0024",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7",
+   "window": "l in S6 and 17, 19, 23"
+  },
+  {
+   "rid": "U01-register-I-IV:0024",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+   "window": "conductors; U01 and U02 records"
+  },
+  {
+   "rid": "U01-register-I-IV:0045",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+   "window": "conductors; U01 and U02 records"
+  },
+  {
+   "rid": "U01-register-I-IV:0049",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+   "window": "conductors; U01 and U02 records"
+  },
+  {
+   "rid": "U01-register-I-IV:0062",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+   "window": "conductors; U01 and U02 records"
+  },
+  {
+   "rid": "U01-register-I-IV:0078",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+   "window": "conductors; U01 and U02 records"
+  },
+  {
+   "rid": "U01-register-I-IV:0093",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P5.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+   "window": "conductors; U01 and U02 records"
+  },
+  {
+   "rid": "U01-register-I-IV:0033",
+   "edge": {
+    "lanes": [
+     "5",
+     "7"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P5.6a",
+   "result": "status BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session): gates 0, mismatches 0 | not run: input absent",
+   "window": "upload"
+  },
+  {
+   "rid": "U01-register-I-IV:0036",
+   "edge": {
+    "lanes": [
+     "5",
+     "7"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P5.6a",
+   "result": "status BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session): gates 0, mismatches 0 | not run: input absent",
+   "window": "upload"
+  },
+  {
+   "rid": "U01-register-I-IV:0039",
+   "edge": {
+    "lanes": [
+     "5",
+     "7"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P5.6a",
+   "result": "status BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session): gates 0, mismatches 0 | not run: input absent",
+   "window": "upload"
+  },
+  {
+   "rid": "U01-register-I-IV:0057",
+   "edge": {
+    "lanes": [
+     "5",
+     "7"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P5.6a",
+   "result": "status BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session): gates 0, mismatches 0 | not run: input absent",
+   "window": "upload"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P5-D1",
+   "claim": "Associations between presence rules and prime families are forced by the families' congruence conditions.",
+   "test": "P5.3c with P5.4 controls",
+   "inputs": "78,492 primes",
+   "gate": "0 left over",
+   "status": "PASS",
+   "next": "extend to 10^8 primes in a fresh run to tighten the band, and add the family B and C sign rules (L7, L8) as further rules"
+  },
+  {
+   "id": "P5-D2",
+   "claim": "The conductors of the presence and sign rules lie in the dark lanes {2, 3, 5, 7}.",
+   "test": "P5.5b",
+   "inputs": "U01, U02 records",
+   "gate": "prime factors",
+   "status": "PASS",
+   "next": "re-run on the upload text itself (P5.6a) so that no rule outside the extracted records is missed"
+  },
+  {
+   "id": "P5-D3",
+   "claim": "13 as a conductor: the star-lattice reach law (13/l) of U01-register-I-IV:0093.",
+   "test": "none yet",
+   "inputs": "-",
+   "gate": "-",
+   "status": "PENDING",
+   "next": "test the reach law 24 S_n - 1 = (12n - 6)^2 - 13 against the classes n = (6 +- sqrt 13) 12^-1 mod l for primes to 10^5, preregistered"
+  },
+  {
+   "id": "P5-D4",
+   "claim": "Anchor re-read of the rules in the upload.",
+   "test": "P5.6a",
+   "inputs": "upload 76fe3f32",
+   "gate": "anchor found",
+   "status": "BLOCKED",
+   "next": "attach the upload"
+  }
+ ],
+ "frictions": [
+  "F1. The association window starts at 17; the six lane primes are shown one by one in P5.5a.",
+  "F2. The pair-flag predictions use the Hardy-Littlewood local model (a conjecture for twins); no pair came out left over, so no failure of that model is seen at 10^6.",
+  "F3. U02-register-V-VII:0007's p-values are over 66 primes; P5.3d compares by label only.",
+  "F4. Display only: the run prints p-values below 10^-6 as 'p < 10^-e' and others as 6-place decimals (the label rule uses the exact Fractions).",
+  "F5. The P5.6a reason contains a parenthesis, so mk.py reads the RESULT lines with a pattern that admits one; the printed lines are unchanged."
+ ]
+}

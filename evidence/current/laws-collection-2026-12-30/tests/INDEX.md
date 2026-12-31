@@ -271,6 +271,94 @@
 | P2.8a | PASS | Gate: among primes 5 <= l <= 101 the set {l : dim S_{l-1}(SL2(Z)) = 0} equals {l : some class has r = 1} = {5, 7, 11} (an observed equality of two finite sets,  | m <= N_eff = 1,100,006 (full table) |
 | P2.8b | PASS | Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if k = 2 mod 12 else floor(k/12); k odd or k = 2: 0) equals max(0, #{(a, b) : 4a + 6b = k} - | m <= N_eff = 1,100,006 (full table) |
 | P2.8c | PASS | Mutant formula "floor(k/12)" for all k >= 4 disagrees with the oracle at some k (gate). ## 3. What is recorded and not predicted Every rate other than the three | m <= N_eff = 1,100,006 (full table) |
+| P3.1a | PASS | B_0..B_120 exactly as Fractions from sum_{j=0}^{m} C(m+1, j) B_j = 0 (m >= 1), B_0 = 1. | B_0..B_120 (oracle k <= 40) |
+| P3.1b | PASS | Oracle: the Akiyama-Tanigawa algorithm (a separate Fraction triangle) for B_0..B_40, equal to P3.1a at every k in [0, 40] except k = 1, where the two convention | B_0..B_120 (oracle k <= 40) |
+| P3.1c | PASS | von Staudt-Clausen in the window: for every even k in [2, 120] (60 weights): D_k = prod(k), and B_k + sum_{p in VSC(k)} 1/p is an integer (both checked, both pr | B_0..B_120 (oracle k <= 40) |
+| P3.1d | PASS | Mutants that must be caught: (i) the rule "p / k" in place of "(p - 1) / k" disagrees with D_k at some even k <= 120 (first k printed; predicted k = 2, since VS | B_0..B_120 (oracle k <= 40) |
+| P3.2a | PASS | D_12 = 2,730, VSC(12) = {2, 3, 5, 7, 13} = S6 minus {11}, 2,730 * 11 = 30,030 = M, and 30,030 / 2,730 = 11 exactly (integer division with zero remainder). | even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c |
+| P3.2b | PASS | The smallest even k with S6 contained in VSC(k) is k = 60; VSC(60) = {2, 3, 5, 7, 11, 13, 31, 61}; D_60 = 56,786,730 = 30,030 * 1,891 and 1,891 = 31 * 61 (the n | even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c |
+| P3.2c | PASS | No D_k has support exactly S6 (U04-prime-family:0023 (b)): for every even k in [2, 120] from the Bernoulli table, and for every even k in [2, 6,000] from the ru | even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c |
+| P3.2d | PASS | Lane-membership table for even k = 2..60 (which of 2, 3, 5, 7, 11, 13 lie in VSC(k)) and counts over even k in [2, 120]: lane 2: 60, lane 3: 60, lane 5: 30, lan | even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c |
+| P3.2e | PASS | The words "11 does not divide D_12 (verified through B_60 in T27)" (U03-fifth-operator:0020): recorded, not gated: the list of even k <= 60 with 11 / D_k (predi | even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c |
+| P3.3a | PASS | dim M_k for even k in [0, 120] by the formula (floor(k/12) + 1, except floor(k/12) when k = 2 mod 12), dim S_k = dim M_k - 1 for k >= 4 and 0 for k in {0, 2}; o | even weights k <= 120; primes p <= 1000 |
+| P3.3b | PASS | Oracle: dim M_k = #{(a, b) >= 0 : 4a + 6b = k} (the monomials E4^a E6^b, M_* = C[E4, E6]) for every even k in [0, 120], equal to P3.3a at all 61 weights. | even weights k <= 120; primes p <= 1000 |
+| P3.3c | PASS | The set {k even in [0, 120] : dim S_k = 0} printed; predicted {0, 2, 4, 6, 8, 10, 14} (U04-prime-family:0019 lists "4, 6, 8, 10, 14, ..."). | even weights k <= 120; primes p <= 1000 |
+| P3.3d | PASS | The lanes whose weight p - 1 has dim S_{p-1} = 0 and p >= 5: {5, 7, 11} exactly, and 13 is the first prime with dim S_{p-1} > 0 among all primes (checked over p | even weights k <= 120; primes p <= 1000 |
+| P3.4a | PASS | tau(n) for n <= 2,500 from Delta = q * (eta-cube series)^8, with prod (1 - q^n)^3 = sum_{k >= 0} (-1)^k (2k + 1) q^{k(k+1)/2} (Jacobi), squared three times. Ora | tau(n), n <= 2500 |
+| P3.4b | PASS | Structure checks: tau(mn) = tau(m) tau(n) for every coprime pair m, n >= 2 with mn <= 2,500; tau(p^(j+1)) = tau(p) tau(p^j) - p^11 tau(p^(j-1)) for every prime  | tau(n), n <= 2500 |
+| P3.4c | PASS | Classical congruences as I remember them, each tested on n <= 2,500 (first failing n printed if any; a failure here is FRICTION and the corrected form comes fro | tau(n), n <= 2500 |
+| P3.4d | PASS | Form search (the brief's computed lane connection). For each l in {2, 3, 5, 7, 11, 13, 23, 691}: every form tau(n) = n^a sigma_b(n) mod l with a in [0, l - 1] a | tau(n), n <= 2500 |
+| P3.4e | PASS | tau(p) mod p for p in S6, and the primes p <= 2,500 with p / tau(p). | tau(n), n <= 2500 |
+| P3.5a | PASS | lcm(p - 1 : p in S6) = 60; the primes p with (p - 1) / 60 (from the 12 divisors of 60) are {2, 3, 5, 7, 11, 13, 31, 61}; 31 and 61 are the only ones beyond 13. | divisors of 60; even k <= 120 |
+| P3.5b | PASS | Recorded only, no gate and no prediction: the list of even k <= 120 with VSC(k) contained in S6 (the weights whose Bernoulli denominator uses lanes of S6 only), | divisors of 60; even k <= 120 |
+| P3.6a | BLOCKED(the uploads Prime_family_forced and the skill text a | Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are not pr | upload texts |
+| P4.1a | PASS | The repository's windows, exact: gaps after 2, 3, 5, 7, 11 are [1, 2, 2, 4, 2], mean 11/5; the 20 primes in (11, 100] have mean 22/5; ratio exactly 2; the five  | primes up to next_prime(10^6) |
+| P4.1b | PASS | The windows (primes <= 11, primes in (11, x]) for x = 100, 1,000, 10^4, 10^5, 10^6: exact mean, ratio to 11/5 as a Fraction and as a 6-place decimal. Printed; g | primes up to next_prime(10^6) |
+| P4.1c | PASS | Every x in [13, 10^6] for which the window (11, x] gives ratio exactly 2: the ratio is constant on each interval [p_k, p_(k+1)), so the run lists the intervals  | primes up to next_prime(10^6) |
+| P4.1d | PASS | First n primes against the next n primes, n = 1..200: ratio = (p_(2n+1) - p_(n+1)) / (p_(n+1) - 2) exact; table printed for n = 1..30 and every 10th n; every n  | primes up to next_prime(10^6) |
+| P4.1e | PASS | All pairs of consecutive equal-length windows among the first 200 primes (start i >= 1, length n >= 1, i + 2n <= 201): the number with ratio exactly 2, and the  | primes up to next_prime(10^6) |
+| P4.2a | PASS | {5, 7, 11}: following gaps [2, 4, 2], mean 8/3; {13, 23, 73}: following gaps [4, 6, 6], mean 16/3; ratio exactly 2. Preceding gaps also printed ({5, 7, 11}: [2, | primes <= 101; recorded to 10^6 |
+| P4.2b | PASS | Primes <= 101: mean following gap of S_R = 8/3 against the other 23 primes = (103 - 2 - 8)/23 = 93/23. | primes <= 101; recorded to 10^6 |
+| P4.3a | PASS | Oracle: the sieve agrees with trial division for every n <= 20,000. | p <= 10^6 |
+| P4.3b | PASS | Counts for p <= 10^6 of each of the eight flags and of the pairs; gate: the twin-pair count with p + 2 <= 10^6 is 8,169 (the published count of twin pairs below | p <= 10^6 |
+| P4.3c | PASS | The flag table for 2, 3, 5, 7, 11, 13, 17, 19, 23. | p <= 10^6 |
+| P4.3d | PASS | The forcing statements of U04-prime-family:0054 and :0057 in the window: every twin pair beyond (3, 5) has midpoint = 0 mod 6 (all pairs with p + 2 <= 10^6); ev | p <= 10^6 |
+| P4.4a | PASS | Twin pairs (p, p + 2) with p + 2 <= 10^6 by the number of members in S_R: count >= 1 occurs only at (3, 5) [one: 5], (5, 7) [two], (11, 13) [one: 11]. | pairs with larger member <= 10^6 |
+| P4.4b | PASS | Cousin pairs: both members in S_R only at (7, 11); exactly one at (3, 7) only. | pairs with larger member <= 10^6 |
+| P4.4c | PASS | Sexy pairs: both at (5, 11) only; exactly one at (7, 13) and (11, 17). SG pairs (p, 2p + 1): both at (5, 11); exactly one at (2, 5), (3, 7), (11, 23). | pairs with larger member <= 10^6 |
+| P4.5a | PASS | For even g = 2..30: the number of units r mod 3,003 with r + g also a unit, by direct count, equals 1,440 * prod over p in T of ((p - 2)/(p - 1) if p does not d | residues mod 3003 and 30030; prime pairs with p + g <= 10^6 |
+| P4.5b | PASS | The ordering on the transport core alone: the values tie in classes (g with only 3 / g among T: 6, 12, 18, 24, 30 tie; g with no prime of T: 2, 4, 8, 10, 16, 20 | residues mod 3003 and 30030; prime pairs with p + g <= 10^6 |
+| P4.5c | PASS | Measured on primes p <= 10^6 (pairs with p + g <= 10^6): the count of p with p + g prime for even g = 2..30. | residues mod 3003 and 30030; prime pairs with p + g <= 10^6 |
+| P4.6a | BLOCKED(the skill text and Prime_family_forced are not prese | The skill's family tables and gap-corridor percentages re-read from the skill text. BLOCKED(the skill text and Prime_family_forced are not present in this sessi | upload texts |
+| P5.1a | PASS | Residue classes that make each rule true: A on the 16 units mod 40, B on the 4 units mod 5, G on the 12 units mod 28, C on the 32 units mod 120; Dirichlet densi | units mod 40, 5, 28, 120 |
+| P5.1b | PASS | Observed presence counts over the 78,498 primes l <= 10^6 and over W, with the exact fraction and the binomial two-sided p against the density (Bonferroni over  | primes l <= 10^6 and W |
+| P5.1c | PASS | The two forms of C1 agree on every prime 7 <= l <= 10^6: "l mod 24 not in {7, 13}" and "not both (-2/l) = -1 and (-3/l) = +1" (both with (5/l) = -1). | primes 7 <= l <= 10^6 |
+| P5.2a | PASS | Bright by (3/l) = +1 equals nt.divides_some_star for every prime 5 <= l <= 5,000, and 2, 3 are dark. | primes 5 <= l <= 5000 |
+| P5.2b | PASS | Flag counts on W (nine flags) recorded; gate: the twin-lower count on W equals the twin-lower count of P4 minus the twin-lower primes below 17 (3, 5, 11) plus t | primes 17 <= l <= 10^6 (78,492) |
+| P5.3a | PASS | Instrument oracles: on the sub-window 17 <= l <= 2,000, the fast Fisher p equals nt.fisher_two_sided for all 36 tables, and the fast binomial tail equals the di | primes 17 <= l <= 10^6 (78,492) |
+| P5.3b | PASS | Predictions: for each of the 36 (rule, flag) pairs, predicted(R / F) with Q equals the one with Q'. | primes 17 <= l <= 10^6 (78,492) |
+| P5.3c | PASS | The 36 Fisher tests on W (m = 36): table, p, label; and for each "association in window" the binomial band test against predicted(R / F): observed, predicted, d | primes 17 <= l <= 10^6 (78,492) |
+| P5.3d | PASS | The register's own test (U02-register-V-VII:0007: brightness does not predict presence for A, B, G, C over 66 primes) on W: the four (rule, bright) pairs are "i | primes 17 <= l <= 10^6 (78,492) |
+| P5.4a | PASS | Permuted rules: each of A, B, G, C with its truth values permuted over the primes of W by a Fisher-Yates shuffle driven by the exact LCG x_(k+1) = (636413622384 | primes 17 <= l <= 10^6 (78,492) |
+| P5.4b | PASS | Fake characters: rules (a/l) = -1 for a in {2, 3, 6, 11, 13} (conductors 8, 12, 24, 44, 13), 45 pairs (m = 45), full pipeline with Q = lcm(conductor, 30,030). | primes 17 <= l <= 10^6 (78,492) |
+| P5.4c | PASS | Planted association (power): rule P = B with every twin-lower prime l = 1 mod 4 set present, tested against twin-lower with the prediction of B (the residue par | primes 17 <= l <= 10^6 (78,492) |
+| P5.5a | PASS | For l in S6 and for 17, 19, 23: (10/l), (5/l), (7/l) (Kronecker at l = 2), l mod 24, the presence of A, B, G, C (Legendre convention, 0 = absent), the nine flag | l in S6 and 17, 19, 23 |
+| P5.5b | PASS | Conductors: the prime factors of 40, 5, 28, 120 lie in {2, 3, 5, 7}. | conductors; U01 and U02 records |
+| P5.6a | BLOCKED(the upload 76fe3f32 (Working laws) is not present in | The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session). ## 3. Frictions known before th | upload |
+| P6.1a | PASS | phi of the five moduli: 8, 48, 480, 1,440, 5,760. | primes <= 10^6 |
+| P6.1b | PASS | Occupied counts at each N on the grid (table printed) and N*(m) for the five moduli. | primes <= 10^6 |
+| P6.1c | PASS | At N = 150,000: 3,003 has all 1,440 classes occupied; 30,030 has 5,760 - 177 = 5,583 occupied (177 missing; the brief's quotation of the skill: 96.9%). | primes <= 10^6 |
+| P6.1d | FAIL | The missing classes of 30,030 at N = 150,000: exact histograms of r mod 3, 7, 11, 13 (and mod 5, 2 for completeness), and for each q in {3, 7, 11, 13} the dispe | primes <= 10^6 |
+| P6.2a | PASS | On the bases 9 * 25 * 49 * 11 * 13 = 1,576,575, 27 * 25 * 49 * 11 * 13 = 4,729,725 and 27 * 125 * 49 * 11 * 13 = 23,648,625 (all three marked in full, no scaled | residues of the three power bases (counting only) |
+| P6.3a | PASS | Gaps 2, 4, 6, 12, 30 on the three moduli: marking = CRT product, 15 of 15. | residues mod 30030, 3003, 210 |
+| P6.4a | PASS | gcd(p, 10,000) for p in S6: 2 and 5 give p, the others 1; gcd(3,003, 10,000) = 1; 3,003 * 10 = 30,030; phi(3,003) = 1,440; 10,000 = 2^4 * 5^4. | S6 and 10000 |
+| P6.5a | BLOCKED(definition not stated; no candidate of six matches a | The skill's numbers as quoted by the brief, base [2, 3, 5, 7]: twin 75.0%, SG 68.75%, cousin 87.5%, sexy 93.75%, Goldbach 43.75%. The definition is not stated i | residues mod 210 |
+| P6.6a | BLOCKED(the skill text is not present in this session) | The skill's saturation numbers, power-base percentages and forbidden-carry table re-read from the skill text. BLOCKED(the skill text is not present in this sess | upload texts |
+| P7.1a | PASS | alpha(p) for p in S6: 3, 4, 5, 8, 10, 7, with F(alpha) = 2, 3, 5, 21 = 3 * 7, 55 = 5 * 11, 13; prime entry for 2, 3, 5, 13 and composite entry for 7 and 11 (the | S6; primes <= 100 (table) and <= 1000 (divisibility) |
+| P7.1b | PASS | Pisano periods of the lanes: pi(2..13) = 3, 8, 20, 16, 10, 28, and pi(30,030) = 1,680 = lcm of the six (U04-prime-family:0138), computed both directly (iteratin | S6; primes <= 100 (table) and <= 1000 (divisibility) |
+| P7.1c | PASS | Fibonacci numbers that are primes <= 100: {2, 3, 5, 13, 89}; 7 and 11 are not Fibonacci numbers. | S6; primes <= 100 (table) and <= 1000 (divisibility) |
+| P7.1d | PASS | alpha(p) divides p - (5/p) for every prime p <= 1,000 with p != 5 (Lagrange; MENTIONED, checked here), alpha(5) = 5; and pi(p) divides p - 1 when (5/p) = 1, 2(p | S6; primes <= 100 (table) and <= 1000 (divisibility) |
+| P7.2a | PASS | Kronecker (D/p) for p in S6 and D in {-1, 2, 3, 5, 6, 7, 10, 11, 13, -3, -4}, with p mod 4, 8, 12, 24: table printed. | p in S6 |
+| P7.2b | PASS | Splitting in the five fields, lane by lane, predicted (by hand, from the residues): Q(sqrt 5): inert, inert, ramified, inert, split, inert; Q(sqrt 10): ramified | p in S6 |
+| P7.2c | PASS | The ramified lanes of the three presence fields (discriminants 5, 40, 28) are {5}, {2, 5}, {2, 7}: all dark lanes; 11 and 13 are unramified in all five fields. | p in S6 |
+| P7.3a | PASS | Lane table: group order p - 1 = 1, 2, 4, 6, 10, 12; factorizations 1, 2, 2^2, 2 * 3, 2 * 5, 2^2 * 3; the lanes dividing p - 1: {}, {2}, {2}, {2, 3}, {2, 5}, {2, | S6; units mod 30030 |
+| P7.3b | PASS | phi(30,030) = 5,760 = 2^7 * 3^2 * 5, and the exponent of (Z/30,030)^* is lcm(1, 2, 4, 6, 10, 12) = 60 (so no element of order above 60, and some of order 60; ch | S6; units mod 30030 |
+| P7.3c | PASS | Roles recorded as STATED (no gate, no computation): 2 and 5 parking, 3 fabric and transport, 7 bridge, 11 shadow, 13 boundary, lane 1 time; tiers fabric {2, 3}, | S6; units mod 30030 |
+| P7.4a | PASS | "13 provides capacity not structure": 13 is outside {5, 7, 11} (P2.2b PASS) and is the first prime with dim S_{p-1} > 0 (P3.3d PASS). | results P2, P3, P4 |
+| P7.4b | PASS | "11 shadow": 11 is the lane outside VSC(12) (P3.2a PASS) and 2,730 * 11 = M. | results P2, P3, P4 |
+| P7.4c | PASS | "7 bridge": the brief writes "7 is the only lane that is both Ramanujan (5, 7, 11) and in the transport core". Computed here: {5, 7, 11} meet {3, 7, 11, 13} in  | results P2, P3, P4 |
+| P7.6a | BLOCKED(the skill text is not present in this session) | The skill's Fibonacci table and tier sentences re-read in the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before t | skill text |
+| P8.1a | PASS | Table for 17, 19, 23, 31, 37, 61, 71, 73: p mod 12 and bright/dark, twin/cousin/sexy neighbours among S6 and the eight, alpha(p) (rank of apparition), p - 1 and | the eight outer primes; primes <= 1000 |
+| P8.1b | PASS | (17, 19) is the first twin pair above 13, and (11, 13), (17, 19) are consecutive twin pairs. None of the eight is in {5, 7, 11} (P2.2b PASS: no other prime l <= | the eight outer primes; primes <= 1000 |
+| P8.1c | PASS | U02-register-V-VII:0046: the Dresden numbers 260, 365, 584, 780, 819, 11960, 18980 factor over {2, 3, 5, 7} and {13, 23, 73}, and 13, 23, 73 are bright. | the eight outer primes; primes <= 1000 |
+| P8.2a | PASS | 11,960 = 2^3 * 5 * 13 * 23; d = gcd(M, 11,960) = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23; 23 enters only through the reduced modulus (23 does not divi | Dresden configuration; 426 targets x 4096 sources |
+| P8.2b | PASS | Preflight of the Dresden configuration: sisters (260, 365, 584, 819, 242, 11960, 36, 530, 23, 37), extension (17, 19). | Dresden configuration; 426 targets x 4096 sources |
+| P8.2c | PASS | Readability of T426 under the Dresden configuration: the readable set printed (count among 1..420 and the six named targets). | Dresden configuration; 426 targets x 4096 sources |
+| P8.3a | PASS | gcd(30030, 34) = 2, h_34 = 17. On the five-sister schedule (260, 365, 584, 819, 242) transduce(34) is refused naming sister_for(34) = 17; with extension lane 17 | five-sister schedule and four extensions; 4096 sources |
+| P8.3b | PASS | 22 = 2 * 11 is in-basis: gcd(30030, 22) = 22, h = 1, transduce(22) = X mod 22 with no sister. | five-sister schedule and four extensions; 4096 sources |
+| P8.3c | PASS | Table for b = 2p, p prime <= 50, on the five-sister schedule: h_b, readable, sister_for(b). | five-sister schedule and four extensions; 4096 sources |
+| P8.3d | PASS | docs-reviews-01:0448: "the universal order-34 query is recoverable exactly when 17 / H" (H the quotient resolution). Checked on configurations: five sisters (R  | five-sister schedule and four extensions; 4096 sources |
+| P8.6a | BLOCKED(the uploads are not present in this session) | Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session). ## 3. Frictions known  | uploads |
 | R27.1 | PASS | Both generated files exist with size 23 * 1,400,001 * 4 bytes | primes 2147145001 and 2147024881, N = 1,400,000 (gen_q_series.c, gcc -O3 -march= |
 | R27.2 | PASS | sha256 of both generated files are listed in shared-series-arrays-sha256.txt | the two generated files |
 | R27.3 | PASS | Every regenerated row equals the stored array term by term | rows f0, f1, psi0, psi1, F0, F1, chi0, chi1, G0, G1, G2 for both primes, 1,400,0 |

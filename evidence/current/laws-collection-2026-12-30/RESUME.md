@@ -91,7 +91,8 @@ counts as the live copy.
 
 ## 5. Where the tests stand (2026-12-31)
 
-Finished with `result.json` and `check_result.py` OK: every test in `tests/` that has a `prereg.md` (see `STATE.json`), including N5, N7, N8, N9a, N9b, P1 and P2
-from this continuation. Next, in order: write and register preregs for P3 to P8 from `workbench/briefs/P3.md` .. `P8.md`, then run them; N7b (the +d mutant of N7.3.3m);
-N9c (T30 and T30b through the contract, DAG node N9b.D9). Waiting on the owner: the 11 original uploads and the census archive (anchor checks, N7.3.1), the ledger
-(T01..T49), and the definitions listed as BLOCKED in each result.json.
+Finished with `result.json` and `check_result.py` OK: every test in `tests/` that has a `prereg.md` (see `STATE.json`), including N5, N7, N8, N9a, N9b and P1 to P8 from this continuation.
+Next, in order: N7b (the +d mutant of N7.3.3m); N9c (T30 and T30b through the contract, DAG node N9b.D9); the DAG nodes marked PENDING in each result.json (for example P3-D4, P5-D3, P6-D2).
+Waiting on the owner: the 11 original uploads and the census archive (anchor checks: N7.3.1, P3.6a, P4.6a, P5.6a, P6.6a, P7.6a, P8.6a), the ledger (T01..T49), the definitions listed as BLOCKED in each result.json
+(for example the 'forbidden carry ratio' of P6.5a and the 'clustering' measure of P6.1d), and the multi-agent stages (COLLECT, CONSOLIDATE, CONNECT, ADVERSARIAL), which need the owner's go-ahead.
+Note: `work/sync_pkg.py` never copies a `prereg.md`; copy new preregs into the package by hand (byte-identical) before syncing.

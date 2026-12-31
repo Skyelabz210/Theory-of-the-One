@@ -1,0 +1,440 @@
+{
+ "tid": "P6",
+ "title": "Saturation of the tiers and of M by primes, unit survival on power bases, the decimal scale, the forbidden-carry table",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "79332f745bb8dcc23adfbf30726ba895df20fbe5c30e736c4076d29781d75a68",
+ "criteria": [
+  {
+   "id": "P6.1a",
+   "claim": "phi of the five moduli: 8, 48, 480, 1,440, 5,760.",
+   "rids": [
+    "U04-prime-family:0003",
+    "U04-prime-family:0037"
+   ],
+   "status": "PASS",
+   "window": "primes <= 10^6",
+   "observed": "gates 1, mismatches 0 | phi = [8, 48, 480, 1440, 5760]",
+   "note": ""
+  },
+  {
+   "id": "P6.1b",
+   "claim": "Occupied counts at each N on the grid (table printed) and N*(m) for the five moduli.",
+   "rids": [
+    "U03-fifth-operator:0016"
+   ],
+   "status": "PASS",
+   "window": "primes <= 10^6",
+   "observed": "gates 1, mismatches 0 | N* = {30: 31, 210: 419, 2310: 14557, 3003: 89519, 30030: 464561}",
+   "note": "N*(30030) = 464,561 exactly as U03-fifth-operator:0016 states; N* of 3003 is 89,519, inside the skill's 150,000."
+  },
+  {
+   "id": "P6.1c",
+   "claim": "At N = 150,000: 3,003 has all 1,440 classes occupied; 30,030 has 5,760 - 177 = 5,583 occupied (177 missing; the brief's quotation of the skill: 96.9%).",
+   "rids": [
+    "U03-fifth-operator:0016",
+    "U04-prime-family:0037"
+   ],
+   "status": "PASS",
+   "window": "primes <= 10^6",
+   "observed": "gates 2, mismatches 0 | 3003: 1440 of 1440 occupied; 30030: 177 missing, 5583 of 5760 occupied = 96.92%",
+   "note": ""
+  },
+  {
+   "id": "P6.1d",
+   "claim": "The missing classes of 30,030 at N = 150,000: exact histograms of r mod 3, 7, 11, 13 (and mod 5, 2 for completeness), and for each q in {3, 7, 11, 13} the dispersion D_q = sum over the q - 1 unit classes c mod q of (n_c - E)^2 / E with E = (number missing)/(q - 1), as an exact Fraction, and D_q / (q - 2).",
+   "rids": [
+    "U03-fifth-operator:0016"
+   ],
+   "status": "FAIL",
+   "window": "primes <= 10^6",
+   "observed": "gates 2, mismatches ['largest normalised dispersion'] | D/(q-2): {3: '1.2711', 7: '0.2813', 11: '0.9799', 13: '1.0123'}; largest at q = 3",
+   "note": "Under my reading (largest exact dispersion over the four transport lanes), the missing classes spread most unevenly mod 3 (81 vs 96), with 13 second (1.0123 against 1.2711). The mod-13 histogram leans to the upper residues (classes 1..4 hold 40 of 177, classes 9..12 hold 70). 'Clustering in the 13-lane' may name that lean or another measure; the statement stays open for Acid's definition."
+  },
+  {
+   "id": "P6.2a",
+   "claim": "On the bases 9 * 25 * 49 * 11 * 13 = 1,576,575, 27 * 25 * 49 * 11 * 13 = 4,729,725 and 27 * 125 * 49 * 11 * 13 = 23,648,625 (all three marked in full, no scaled-down analogue needed): twin survival (g = 2) = 33/128 and gap-6 survival = 33/64 on each, by marking and by the CRT product.",
+   "rids": [
+    "U04-prime-family:0056",
+    "U04-prime-family:0057"
+   ],
+   "status": "PASS",
+   "window": "residues of the three power bases (counting only)",
+   "observed": "gates 2, mismatches 0 | all three bases: twin 33/128 = 25.78%, gap-6 33/64 = 51.56%",
+   "note": ""
+  },
+  {
+   "id": "P6.3a",
+   "claim": "Gaps 2, 4, 6, 12, 30 on the three moduli: marking = CRT product, 15 of 15.",
+   "rids": [
+    "U04-prime-family:0056",
+    "U04-prime-family:0146"
+   ],
+   "status": "PASS",
+   "window": "residues mod 30030, 3003, 210",
+   "observed": "gates 1, mismatches 0 | 15 of 15; 30030 twin 33/128, gap-30 11/16; 210 twin 5/16",
+   "note": ""
+  },
+  {
+   "id": "P6.4a",
+   "claim": "gcd(p, 10,000) for p in S6: 2 and 5 give p, the others 1; gcd(3,003, 10,000) = 1; 3,003 * 10 = 30,030; phi(3,003) = 1,440; 10,000 = 2^4 * 5^4.",
+   "rids": [
+    "U04-prime-family:0037",
+    "U04-prime-family:0038"
+   ],
+   "status": "PASS",
+   "window": "S6 and 10000",
+   "observed": "gates 5, mismatches 0 | gcd(p, 10000) = [2, 1, 5, 1, 1, 1]; parking {2, 5}; transport {3, 7, 11, 13} coprime; gcd(3003, 10000) = 1",
+   "note": ""
+  },
+  {
+   "id": "P6.5a",
+   "claim": "The skill's numbers as quoted by the brief, base [2, 3, 5, 7]: twin 75.0%, SG 68.75%, cousin 87.5%, sexy 93.75%, Goldbach 43.75%. The definition is not stated in any source available here. The run computes, for twin, cousin, sexy and SG on 210, six exactly stated candidates and prints each as a Fraction and percent: K1 = 1 - (unit survival); K2 = 1 - (survival over all 210 residues: r and partner ",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0056",
+    "U04-prime-family:0057"
+   ],
+   "status": "BLOCKED(definition not stated; no candidate of six matches all four)",
+   "window": "residues mod 210",
+   "observed": "gates 0, mismatches 0 | full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}",
+   "note": "Without the definition no candidate gives all four numbers. K3 and K6 give twin 75.0% exactly, K1 and K5 give SG 68.75% exactly; none separates twin from cousin, which the skill's table does (75.0 vs 87.5)."
+  },
+  {
+   "id": "P6.6a",
+   "claim": "The skill's saturation numbers, power-base percentages and forbidden-carry table re-read from the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before the run F1. \"Clustering in the 13-lane\" has no stated measure; P6.1d uses an exact dispersion statistic as my reading and says so. F2. P6.5: no definition of \"forbidden carry ratio\" exists in the sources a",
+   "rids": [
+    "U03-fifth-operator:0016",
+    "U04-prime-family:0037"
+   ],
+   "status": "BLOCKED(the skill text is not present in this session)",
+   "window": "upload texts",
+   "observed": "gates 0, mismatches 0 | not run: input absent",
+   "note": "Waiting on the skill text."
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U04-prime-family:0003",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.1a",
+   "result": "holds in the window: gates 1, mismatches 0 | phi = [8, 48, 480, 1440, 5760]",
+   "window": "primes <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0037",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.1a",
+   "result": "holds in the window: gates 1, mismatches 0 | phi = [8, 48, 480, 1440, 5760]",
+   "window": "primes <= 10^6"
+  },
+  {
+   "rid": "U03-fifth-operator:0016",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | N* = {30: 31, 210: 419, 2310: 14557, 3003: 89519, 30030: 464561}",
+   "window": "primes <= 10^6"
+  },
+  {
+   "rid": "U03-fifth-operator:0016",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 3003: 1440 of 1440 occupied; 30030: 177 missing, 5583 of 5760 occupied = 96.92%",
+   "window": "primes <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0037",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | 3003: 1440 of 1440 occupied; 30030: 177 missing, 5583 of 5760 occupied = 96.92%",
+   "window": "primes <= 10^6"
+  },
+  {
+   "rid": "U03-fifth-operator:0016",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6.1d",
+   "result": "status FAIL: gates 2, mismatches ['largest normalised dispersion'] | D/(q-2): {3: '1.2711', 7: '0.2813', 11: '0.9799', 13: '1.0123'}; largest at q = 3",
+   "window": "primes <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0056",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | all three bases: twin 33/128 = 25.78%, gap-6 33/64 = 51.56%",
+   "window": "residues of the three power bases (counting only)"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | all three bases: twin 33/128 = 25.78%, gap-6 33/64 = 51.56%",
+   "window": "residues of the three power bases (counting only)"
+  },
+  {
+   "rid": "U04-prime-family:0056",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.3a",
+   "result": "holds in the window: gates 1, mismatches 0 | 15 of 15; 30030 twin 33/128, gap-30 11/16; 210 twin 5/16",
+   "window": "residues mod 30030, 3003, 210"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.3a",
+   "result": "holds in the window: gates 1, mismatches 0 | 15 of 15; 30030 twin 33/128, gap-30 11/16; 210 twin 5/16",
+   "window": "residues mod 30030, 3003, 210"
+  },
+  {
+   "rid": "U04-prime-family:0037",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "3",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.4a",
+   "result": "holds in the window: gates 5, mismatches 0 | gcd(p, 10000) = [2, 1, 5, 1, 1, 1]; parking {2, 5}; transport {3, 7, 11, 13} coprime; gcd(3003, 10000) = 1",
+   "window": "S6 and 10000"
+  },
+  {
+   "rid": "U04-prime-family:0038",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "3",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6.4a",
+   "result": "holds in the window: gates 5, mismatches 0 | gcd(p, 10000) = [2, 1, 5, 1, 1, 1]; parking {2, 5}; transport {3, 7, 11, 13} coprime; gcd(3003, 10000) = 1",
+   "window": "S6 and 10000"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6.5a",
+   "result": "status BLOCKED(definition not stated; no candidate of six matches all four): gates 0, mismatches 0 | full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}",
+   "window": "residues mod 210"
+  },
+  {
+   "rid": "U04-prime-family:0056",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6.5a",
+   "result": "status BLOCKED(definition not stated; no candidate of six matches all four): gates 0, mismatches 0 | full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}",
+   "window": "residues mod 210"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6.5a",
+   "result": "status BLOCKED(definition not stated; no candidate of six matches all four): gates 0, mismatches 0 | full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}",
+   "window": "residues mod 210"
+  },
+  {
+   "rid": "U03-fifth-operator:0016",
+   "edge": {
+    "lanes": [
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6.6a",
+   "result": "status BLOCKED(the skill text is not present in this session): gates 0, mismatches 0 | not run: input absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U04-prime-family:0037",
+   "edge": {
+    "lanes": [
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6.6a",
+   "result": "status BLOCKED(the skill text is not present in this session): gates 0, mismatches 0 | not run: input absent",
+   "window": "upload texts"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P6-D1",
+   "claim": "M = 30030 is fully occupied by primes first at 464,561.",
+   "test": "P6.1b",
+   "inputs": "primes to 10^6",
+   "gate": "N* exact",
+   "status": "PASS",
+   "next": "none needed in this window"
+  },
+  {
+   "id": "P6-D2",
+   "claim": "The 177 missing classes at 150,000 cluster in the 13-lane.",
+   "test": "P6.1d",
+   "inputs": "the 177 classes",
+   "gate": "my dispersion reading",
+   "status": "FAIL",
+   "next": "the dispersion is largest mod 3; mod 13 shows an upward lean (40 vs 70 in the outer four classes). Ask Acid what 'clustering' measures (lean, a gap, a run), then preregister that statistic with a shuffle control over unit classes"
+  },
+  {
+   "id": "P6-D3",
+   "claim": "Unit survival does not depend on the exponents of the base.",
+   "test": "P6.2a",
+   "inputs": "three bases",
+   "gate": "equal Fractions",
+   "status": "PASS",
+   "next": "none; the CRT product shows why (only the prime support enters)"
+  },
+  {
+   "id": "P6-D4",
+   "claim": "Forbidden carry ratios twin 75.0, SG 68.75, cousin 87.5, sexy 93.75, Goldbach 43.75 on [2,3,5,7].",
+   "test": "P6.5a",
+   "inputs": "residues mod 210",
+   "gate": "a candidate matching all four",
+   "status": "BLOCKED",
+   "next": "the definition is the missing input: read it in the skill text when attached, or ask Acid; the six candidates printed here are the starting table"
+  },
+  {
+   "id": "P6-D5",
+   "claim": "Anchor re-read of the skill's numbers.",
+   "test": "P6.6a",
+   "inputs": "skill text",
+   "gate": "anchor found",
+   "status": "BLOCKED",
+   "next": "attach the skill text"
+  }
+ ],
+ "frictions": [
+  "F1. 'Clustering in the 13-lane' has no stated measure; P6.1d used an exact dispersion statistic as my reading. Under it 3, not 13, is the most uneven lane; this is a statement about my reading, not about the skill's.",
+  "F2. No definition of 'forbidden carry ratio' exists in the sources available here; the six candidates are mine, and two numbers of the table (twin 75.0, SG 68.75) are each matched by some candidate.",
+  "F3. K1 gives 68.75% for twin, cousin and SG alike on 210, as computed by hand in the prereg."
+ ]
+}

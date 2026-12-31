@@ -1,0 +1,1144 @@
+{
+ "tid": "P4",
+ "title": "Prime gaps, family pairs inside S6, uniqueness statements and gap corridors",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "42e529a1532eedd66a83b8fb41277de11a77b55c4ca6437635ac49f2468a8ba8",
+ "criteria": [
+  {
+   "id": "P4.1a",
+   "claim": "The repository's windows, exact: gaps after 2, 3, 5, 7, 11 are [1, 2, 2, 4, 2], mean 11/5; the 20 primes in (11, 100] have mean 22/5; ratio exactly 2; the five primes 19, 23, 29, 31, 37 also have mean 22/5. Telescoping check: each mean equals (next prime after the window - first prime) / count.",
+   "rids": [
+    "U06-briefing-cascade:0037",
+    "tools-01:0049"
+   ],
+   "status": "PASS",
+   "window": "primes up to next_prime(10^6)",
+   "observed": "gates 7, mismatches 0 | mean <= 11 = 11/5; mean (11,100] = 22/5 over 20 primes; ratio 2; 19..37 mean 22/5",
+   "note": ""
+  },
+  {
+   "id": "P4.1b",
+   "claim": "The windows (primes <= 11, primes in (11, x]) for x = 100, 1,000, 10^4, 10^5, 10^6: exact mean, ratio to 11/5 as a Fraction and as a 6-place decimal. Printed; gate: the ratio is exactly 2 at x = 100 and not exactly 2 at the other four x.",
+   "rids": [
+    "U06-briefing-cascade:0037",
+    "tools-01:0049"
+   ],
+   "status": "PASS",
+   "window": "primes up to next_prime(10^6)",
+   "observed": "gates 1, mismatches 0 | ratios x=100: 2.000000, x=1000: 2.777467, x=10000: 3.711378, x=100000: 4.740794, x=1000000: 5.790846",
+   "note": "The ratio is exactly 2 for the window (11, 100] named by the repository (tools-01:0049) and grows with x: 2.777467 at 10^3, 5.790846 at 10^6. The statement holds with its window."
+  },
+  {
+   "id": "P4.1c",
+   "claim": "Every x in [13, 10^6] for which the window (11, x] gives ratio exactly 2: the ratio is constant on each interval [p_k, p_(k+1)), so the run lists the intervals (as [p_k, p_(k+1) - 1]). Recorded; gate: the list contains the interval holding x = 100 (i.e. [97, 100]).",
+   "rids": [
+    "U06-briefing-cascade:0037",
+    "tools-01:0049"
+   ],
+   "status": "PASS",
+   "window": "primes up to next_prime(10^6)",
+   "observed": "gates 1, mismatches 0 | 1 intervals: [(97, 100)]",
+   "note": "Among all upper windows (11, x] with x <= 10^6, x in [97, 100] is the only interval that gives exactly 2."
+  },
+  {
+   "id": "P4.1d",
+   "claim": "First n primes against the next n primes, n = 1..200: ratio = (p_(2n+1) - p_(n+1)) / (p_(n+1) - 2) exact; table printed for n = 1..30 and every 10th n; every n with ratio exactly 2 listed. Recorded; n = 5 compares 2..11 (mean 11/5) with 13..29 (gaps 4, 2, 4, 6, 2, mean 18/5), ratio 18/11, so n = 5 is not an exact-2 hit; gate: the n = 5 ratio is 18/11.",
+   "rids": [
+    "U06-briefing-cascade:0037",
+    "tools-01:0049"
+   ],
+   "status": "PASS",
+   "window": "primes up to next_prime(10^6)",
+   "observed": "gates 1, mismatches 0 | n = 5 ratio 18/11; exact-2 n: [1, 2, 3]",
+   "note": ""
+  },
+  {
+   "id": "P4.1e",
+   "claim": "All pairs of consecutive equal-length windows among the first 200 primes (start i >= 1, length n >= 1, i + 2n <= 201): the number with ratio exactly 2, and the hits that start at i = 1. Recorded only; gate: the count is computed twice (direct sums and telescoped values) and the two agree.",
+   "rids": [
+    "U06-briefing-cascade:0037",
+    "tools-01:0049"
+   ],
+   "status": "PASS",
+   "window": "primes up to next_prime(10^6)",
+   "observed": "gates 1, mismatches 0 | 47 exact-2 window pairs; at i = 1: [(1, 1), (1, 2), (1, 3)]",
+   "note": ""
+  },
+  {
+   "id": "P4.2a",
+   "claim": "{5, 7, 11}: following gaps [2, 4, 2], mean 8/3; {13, 23, 73}: following gaps [4, 6, 6], mean 16/3; ratio exactly 2. Preceding gaps also printed ({5, 7, 11}: [2, 2, 4]; {13, 23, 73}: [2, 4, 2]).",
+   "rids": [
+    "U06-briefing-cascade:0037"
+   ],
+   "status": "PASS",
+   "window": "primes <= 101; recorded to 10^6",
+   "observed": "gates 3, mismatches 0 | means 8/3 and 16/3 = 5.333333; ratio 2; preceding [2, 2, 4], [2, 4, 2]",
+   "note": ""
+  },
+  {
+   "id": "P4.2b",
+   "claim": "Primes <= 101: mean following gap of S_R = 8/3 against the other 23 primes = (103 - 2 - 8)/23 = 93/23.",
+   "rids": [
+    "U06-briefing-cascade:0037"
+   ],
+   "status": "PASS",
+   "window": "primes <= 101; recorded to 10^6",
+   "observed": "gates 2, mismatches 0 | S_R mean 8/3; rest (23 primes) mean 93/23 = 4.043478; at 10^6 rest mean 12.739575",
+   "note": ""
+  },
+  {
+   "id": "P4.3a",
+   "claim": "Oracle: the sieve agrees with trial division for every n <= 20,000.",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054",
+    "U04-prime-family:0057",
+    "U04-prime-family:0146",
+    "U06-briefing-cascade:0019"
+   ],
+   "status": "PASS",
+   "window": "p <= 10^6",
+   "observed": "gates 1, mismatches 0 | 0 disagreements over 20001 integers",
+   "note": ""
+  },
+  {
+   "id": "P4.3b",
+   "claim": "Counts for p <= 10^6 of each of the eight flags and of the pairs; gate: the twin-pair count with p + 2 <= 10^6 is 8,169 (the published count of twin pairs below 10^6, OEIS A007508; I state it from memory). The other counts are recorded.",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054",
+    "U04-prime-family:0057",
+    "U04-prime-family:0146",
+    "U06-briefing-cascade:0019"
+   ],
+   "status": "PASS",
+   "window": "p <= 10^6",
+   "observed": "gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498",
+   "note": ""
+  },
+  {
+   "id": "P4.3c",
+   "claim": "The flag table for 2, 3, 5, 7, 11, 13, 17, 19, 23.",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054",
+    "U04-prime-family:0057",
+    "U04-prime-family:0146",
+    "U06-briefing-cascade:0019"
+   ],
+   "status": "PASS",
+   "window": "p <= 10^6",
+   "observed": "gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]",
+   "note": ""
+  },
+  {
+   "id": "P4.3d",
+   "claim": "The forcing statements of U04-prime-family:0054 and :0057 in the window: every twin pair beyond (3, 5) has midpoint = 0 mod 6 (all pairs with p + 2 <= 10^6); every SG prime r > 3 has r = 2 mod 3, and every SG prime r > 5 has r mod 5 in {1, 3, 4} (r = 3 is the one SG prime with r = 0 mod 3, F5).",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054",
+    "U04-prime-family:0057",
+    "U04-prime-family:0146",
+    "U06-briefing-cascade:0019"
+   ],
+   "status": "PASS",
+   "window": "p <= 10^6",
+   "observed": "gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3",
+   "note": ""
+  },
+  {
+   "id": "P4.4a",
+   "claim": "Twin pairs (p, p + 2) with p + 2 <= 10^6 by the number of members in S_R: count >= 1 occurs only at (3, 5) [one: 5], (5, 7) [two], (11, 13) [one: 11].",
+   "rids": [
+    "U06-briefing-cascade:0038",
+    "U06-briefing-cascade:0039",
+    "tools-01:0053",
+    "tools-01:0098"
+   ],
+   "status": "PASS",
+   "window": "pairs with larger member <= 10^6",
+   "observed": "gates 2, mismatches 0 | exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]",
+   "note": "With the scope of tools-01:0098 (both members >= 5), (11, 13) is the only twin pair with exactly one member in {5, 7, 11}; without it, (3, 5) is a second one (F3)."
+  },
+  {
+   "id": "P4.4b",
+   "claim": "Cousin pairs: both members in S_R only at (7, 11); exactly one at (3, 7) only.",
+   "rids": [
+    "U06-briefing-cascade:0038",
+    "U06-briefing-cascade:0039",
+    "tools-01:0053",
+    "tools-01:0098"
+   ],
+   "status": "PASS",
+   "window": "pairs with larger member <= 10^6",
+   "observed": "gates 2, mismatches 0 | both: [(7, 11)]; exactly one: [(3, 7)]",
+   "note": ""
+  },
+  {
+   "id": "P4.4c",
+   "claim": "Sexy pairs: both at (5, 11) only; exactly one at (7, 13) and (11, 17). SG pairs (p, 2p + 1): both at (5, 11); exactly one at (2, 5), (3, 7), (11, 23).",
+   "rids": [
+    "U06-briefing-cascade:0038",
+    "U06-briefing-cascade:0039",
+    "tools-01:0053",
+    "tools-01:0098"
+   ],
+   "status": "PASS",
+   "window": "pairs with larger member <= 10^6",
+   "observed": "gates 4, mismatches 0 | sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]",
+   "note": ""
+  },
+  {
+   "id": "P4.5a",
+   "claim": "For even g = 2..30: the number of units r mod 3,003 with r + g also a unit, by direct count, equals 1,440 * prod over p in T of ((p - 2)/(p - 1) if p does not divide g, else 1).",
+   "rids": [
+    "U04-prime-family:0031",
+    "U04-prime-family:0146"
+   ],
+   "status": "PASS",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6",
+   "observed": "gates 2, mismatches 0 | 15 of 15 on 3003 and 15 of 15 on 30030; core g=2: 495, g=30: 990; S6 g=2: 1485, g=30: 3960",
+   "note": ""
+  },
+  {
+   "id": "P4.5b",
+   "claim": "The ordering on the transport core alone: the values tie in classes (g with only 3 | g among T: 6, 12, 18, 24, 30 tie; g with no prime of T: 2, 4, 8, 10, 16, 20 tie).",
+   "rids": [
+    "U04-prime-family:0031",
+    "U04-prime-family:0146"
+   ],
+   "status": "PASS",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6",
+   "observed": "gates 2, mismatches 0 | core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]; S6 strongest [30], weakest [2, 4, 8, 16]",
+   "note": "On the transport core alone, gaps tie in classes (6, 12, 18, 24, 30 tie). On S6 the parking lane 5 lifts 10, 20 and 30, making 30 the unique strongest and 2, 4, 8, 16 the weakest: the skill's ordering is the S6 ordering."
+  },
+  {
+   "id": "P4.5c",
+   "claim": "Measured on primes p <= 10^6 (pairs with p + g <= 10^6): the count of p with p + g prime for even g = 2..30.",
+   "rids": [
+    "U04-prime-family:0031",
+    "U04-prime-family:0146"
+   ],
+   "status": "PASS",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6",
+   "observed": "gates 2, mismatches 0 | counts {2: 8169, 4: 8144, 6: 16386, 8: 8242, 10: 10934, 12: 16378, 14: 9878, 16: 8210, 18: 16451, 20: 10971, 22: 9171, 24: 16342, 26: 8928, 28: 9784, 30: 21990}; order ascending [4, 2, 16, 8, 26, 22, 28, 14, 10, 20, 24, 12, 6, 18, 30]",
+   "note": "The shares printed are counts over pi(10^6); the skill's 33.2% and 24.9% use a denominator not available here (P4.6)."
+  },
+  {
+   "id": "P4.6a",
+   "claim": "The skill's family tables and gap-corridor percentages re-read from the skill text. BLOCKED(the skill text and Prime_family_forced are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. Section 0: the brief's correction text is off; the register's window (11, 100] gives ratio exactly 2. F2. U06-briefing-cascade:0037 prints \"25",
+   "rids": [
+    "U06-briefing-cascade:0037",
+    "tools-01:0049",
+    "U06-briefing-cascade:0038",
+    "U06-briefing-cascade:0039"
+   ],
+   "status": "BLOCKED(the skill text and Prime_family_forced are not present in this session)",
+   "window": "upload texts",
+   "observed": "gates 0, mismatches 0 | not run: inputs absent",
+   "note": "Waiting on the skill text and Prime_family_forced."
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1a",
+   "result": "holds in the window: gates 7, mismatches 0 | mean <= 11 = 11/5; mean (11,100] = 22/5 over 20 primes; ratio 2; 19..37 mean 22/5",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "tools-01:0049",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1a",
+   "result": "holds in the window: gates 7, mismatches 0 | mean <= 11 = 11/5; mean (11,100] = 22/5 over 20 primes; ratio 2; 19..37 mean 22/5",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | ratios x=100: 2.000000, x=1000: 2.777467, x=10000: 3.711378, x=100000: 4.740794, x=1000000: 5.790846",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "tools-01:0049",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | ratios x=100: 2.000000, x=1000: 2.777467, x=10000: 3.711378, x=100000: 4.740794, x=1000000: 5.790846",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1c",
+   "result": "holds in the window: gates 1, mismatches 0 | 1 intervals: [(97, 100)]",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "tools-01:0049",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1c",
+   "result": "holds in the window: gates 1, mismatches 0 | 1 intervals: [(97, 100)]",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1d",
+   "result": "holds in the window: gates 1, mismatches 0 | n = 5 ratio 18/11; exact-2 n: [1, 2, 3]",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "tools-01:0049",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1d",
+   "result": "holds in the window: gates 1, mismatches 0 | n = 5 ratio 18/11; exact-2 n: [1, 2, 3]",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1e",
+   "result": "holds in the window: gates 1, mismatches 0 | 47 exact-2 window pairs; at i = 1: [(1, 1), (1, 2), (1, 3)]",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "tools-01:0049",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.1e",
+   "result": "holds in the window: gates 1, mismatches 0 | 47 exact-2 window pairs; at i = 1: [(1, 1), (1, 2), (1, 3)]",
+   "window": "primes up to next_prime(10^6)"
+  },
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.2a",
+   "result": "holds in the window: gates 3, mismatches 0 | means 8/3 and 16/3 = 5.333333; ratio 2; preceding [2, 2, 4], [2, 4, 2]",
+   "window": "primes <= 101; recorded to 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.2b",
+   "result": "holds in the window: gates 2, mismatches 0 | S_R mean 8/3; rest (23 primes) mean 93/23 = 4.043478; at 10^6 rest mean 12.739575",
+   "window": "primes <= 101; recorded to 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3a",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements over 20001 integers",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3a",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements over 20001 integers",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3a",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements over 20001 integers",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3a",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements over 20001 integers",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3a",
+   "result": "holds in the window: gates 1, mismatches 0 | 0 disagreements over 20001 integers",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3b",
+   "result": "holds in the window: gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3c",
+   "result": "holds in the window: gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3c",
+   "result": "holds in the window: gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3c",
+   "result": "holds in the window: gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3c",
+   "result": "holds in the window: gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3c",
+   "result": "holds in the window: gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3d",
+   "result": "holds in the window: gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3d",
+   "result": "holds in the window: gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3d",
+   "result": "holds in the window: gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3d",
+   "result": "holds in the window: gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.3d",
+   "result": "holds in the window: gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0038",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4a",
+   "result": "holds in the window: gates 2, mismatches 0 | exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0039",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4a",
+   "result": "holds in the window: gates 2, mismatches 0 | exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "tools-01:0053",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4a",
+   "result": "holds in the window: gates 2, mismatches 0 | exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "tools-01:0098",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4a",
+   "result": "holds in the window: gates 2, mismatches 0 | exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0038",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4b",
+   "result": "holds in the window: gates 2, mismatches 0 | both: [(7, 11)]; exactly one: [(3, 7)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0039",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4b",
+   "result": "holds in the window: gates 2, mismatches 0 | both: [(7, 11)]; exactly one: [(3, 7)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "tools-01:0053",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4b",
+   "result": "holds in the window: gates 2, mismatches 0 | both: [(7, 11)]; exactly one: [(3, 7)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "tools-01:0098",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4b",
+   "result": "holds in the window: gates 2, mismatches 0 | both: [(7, 11)]; exactly one: [(3, 7)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0038",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4c",
+   "result": "holds in the window: gates 4, mismatches 0 | sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0039",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4c",
+   "result": "holds in the window: gates 4, mismatches 0 | sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "tools-01:0053",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4c",
+   "result": "holds in the window: gates 4, mismatches 0 | sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "tools-01:0098",
+   "edge": {
+    "lanes": [
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.4c",
+   "result": "holds in the window: gates 4, mismatches 0 | sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]",
+   "window": "pairs with larger member <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0031",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.5a",
+   "result": "holds in the window: gates 2, mismatches 0 | 15 of 15 on 3003 and 15 of 15 on 30030; core g=2: 495, g=30: 990; S6 g=2: 1485, g=30: 3960",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.5a",
+   "result": "holds in the window: gates 2, mismatches 0 | 15 of 15 on 3003 and 15 of 15 on 30030; core g=2: 495, g=30: 990; S6 g=2: 1485, g=30: 3960",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0031",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]; S6 strongest [30], weakest [2, 4, 8, 16]",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.5b",
+   "result": "holds in the window: gates 2, mismatches 0 | core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]; S6 strongest [30], weakest [2, 4, 8, 16]",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0031",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.5c",
+   "result": "holds in the window: gates 2, mismatches 0 | counts {2: 8169, 4: 8144, 6: 16386, 8: 8242, 10: 10934, 12: 16378, 14: 9878, 16: 8210, 18: 16451, 20: 10971, 22: 9171, 24: 16342, 26: 8928, 28: 9784, 30: 21990}; order ascending [4, 2, 16, 8, 26, 22, 28, 14, 10, 20, 24, 12, 6, 18, 30]",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "lanes": [
+     "3",
+     "7",
+     "11",
+     "13",
+     "2",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4.5c",
+   "result": "holds in the window: gates 2, mismatches 0 | counts {2: 8169, 4: 8144, 6: 16386, 8: 8242, 10: 10934, 12: 16378, 14: 9878, 16: 8210, 18: 16451, 20: 10971, 22: 9171, 24: 16342, 26: 8928, 28: 9784, 30: 21990}; order ascending [4, 2, 16, 8, 26, 22, 28, 14, 10, 20, 24, 12, 6, 18, 30]",
+   "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0037",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P4.6a",
+   "result": "status BLOCKED(the skill text and Prime_family_forced are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "tools-01:0049",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P4.6a",
+   "result": "status BLOCKED(the skill text and Prime_family_forced are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U06-briefing-cascade:0038",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P4.6a",
+   "result": "status BLOCKED(the skill text and Prime_family_forced are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  },
+  {
+   "rid": "U06-briefing-cascade:0039",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P4.6a",
+   "result": "status BLOCKED(the skill text and Prime_family_forced are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "upload texts"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P4-D1",
+   "claim": "Mean gap <= 11 is 11/5 and mean gap over (11, 100] is 22/5: ratio exactly 2.",
+   "test": "P4.1a-c",
+   "inputs": "primes to 10^6",
+   "gate": "exact Fractions",
+   "status": "PASS",
+   "next": "the window (11, 100] is the only one up to 10^6 giving exactly 2; if the doubling is meant to carry a structural reading, name what fixes 100 as the upper edge (one decade above the lane primes?) and test that reading"
+  },
+  {
+   "id": "P4-D2",
+   "claim": "Uniqueness of (11, 13) and (7, 11) among twin and cousin pairs.",
+   "test": "P4.4a-b",
+   "inputs": "pairs to 10^6",
+   "gate": "exact lists",
+   "status": "PASS",
+   "next": "the lists can only change below 13 (S_R is {5, 7, 11}), so the window is complete; keep the scope 'both members >= 5' with the twin statement"
+  },
+  {
+   "id": "P4-D3",
+   "claim": "Gap 30 is the strongest corridor and 2, 4, 8, 16 the weakest.",
+   "test": "P4.5b-c",
+   "inputs": "residues mod 3003, 30030; primes to 10^6",
+   "gate": "ordering",
+   "status": "PASS",
+   "next": "the transport core alone ties 6..30; the separation comes from parking lane 5. Re-read the skill's 33.2% / 24.9% with its denominator (P4.6) and preregister the comparison"
+  },
+  {
+   "id": "P4-D4",
+   "claim": "'7 bridge: verified 74% of gap-6 information' (U04-prime-family:0031, U06-briefing-cascade:0017).",
+   "test": "none defined",
+   "inputs": "-",
+   "gate": "-",
+   "status": "PENDING",
+   "next": "needs the definition of 'gap-6 information' from the skill text or Acid; then preregister"
+  },
+  {
+   "id": "P4-D5",
+   "claim": "Anchor re-read of the skill's family tables and percentages.",
+   "test": "P4.6a",
+   "inputs": "uploads",
+   "gate": "anchor found",
+   "status": "BLOCKED",
+   "next": "attach the skill text"
+  }
+ ],
+ "frictions": [
+  "F1. The brief's own 'known correction' (mine) says 4.40 is only the mean over 19..37 and that broader windows give 1.5 to 1.7. The repository's window (11, 100] gives 22/5 exactly; broader windows give ratios that grow (2.78 at 10^3, 5.79 at 10^6). The brief's numbers are corrected here; the owner's statement holds with its window.",
+  "F2. U06-briefing-cascade:0037 prints 25.33 on the {13, 23, 73} line; the following gaps give 16/3 = 5.333333, which the record's own 2.00x needs. Read as a stray digit.",
+  "F3. U06-briefing-cascade:0038: (3, 5) also has exactly one member in {5, 7, 11}; the scope 'both members >= 5' of tools-01:0098 makes the statement exact.",
+  "F4. P4.1d: the n = 5 value 18/11 was computed by hand in the prereg and observed.",
+  "F5. SG r = 3 is the one SG prime with r = 0 mod 3; the mod-3 statement was gated for r > 3."
+ ]
+}

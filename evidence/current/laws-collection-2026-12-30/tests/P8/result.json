@@ -1,0 +1,447 @@
+{
+ "tid": "P8",
+ "title": "Order 34, the outer primes, the Dresden sister and configuration, readability of the 426 targets",
+ "run_kind": "CRAM run",
+ "prereg_sha256": "9c80797437eaf8c3ba4d57bfab2b851dff112ebf77500b28e60c79f2200536f1",
+ "criteria": [
+  {
+   "id": "P8.1a",
+   "claim": "Table for 17, 19, 23, 31, 37, 61, 71, 73: p mod 12 and bright/dark, twin/cousin/sexy neighbours among S6 and the eight, alpha(p) (rank of apparition), p - 1 and p + 1 factorizations with the S6 lanes dividing each, and (5/p), (10/p), (7/p).",
+   "rids": [
+    "U05-fifth2-offbyone:0037",
+    "U05-fifth2-offbyone:0183"
+   ],
+   "status": "PASS",
+   "window": "the eight outer primes; primes <= 1000",
+   "observed": "gates 4, mismatches 0 | bright [23, 37, 61, 71, 73]; dark [17, 19, 31]; alpha [9, 18, 24, 30, 19, 15, 70, 37]; 23 - 1 = 2 * 11, 23 + 1 = 2^3 * 3",
+   "note": ""
+  },
+  {
+   "id": "P8.1b",
+   "claim": "(17, 19) is the first twin pair above 13, and (11, 13), (17, 19) are consecutive twin pairs. None of the eight is in {5, 7, 11} (P2.2b PASS: no other prime l <= 101 has a rate-1 class).",
+   "rids": [
+    "U06-briefing-cascade:0019",
+    "U06-briefing-cascade:0038"
+   ],
+   "status": "PASS",
+   "window": "the eight outer primes; primes <= 1000",
+   "observed": "gates 2, mismatches 0 | twin pairs [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43)]; next after (11, 13) is (17, 19); P2.2b PASS",
+   "note": ""
+  },
+  {
+   "id": "P8.1c",
+   "claim": "U02-register-V-VII:0046: the Dresden numbers 260, 365, 584, 780, 819, 11960, 18980 factor over {2, 3, 5, 7} and {13, 23, 73}, and 13, 23, 73 are bright.",
+   "rids": [
+    "U02-register-V-VII:0046"
+   ],
+   "status": "PASS",
+   "window": "the eight outer primes; primes <= 1000",
+   "observed": "gates 2, mismatches 0 | outer factors [13, 23, 73], residues mod 12 [1, 11, 1]",
+   "note": ""
+  },
+  {
+   "id": "P8.2a",
+   "claim": "11,960 = 2^3 * 5 * 13 * 23; d = gcd(M, 11,960) = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23; 23 enters only through the reduced modulus (23 does not divide 130). Also 11,960 = 46 * 260 = 920 * 13 (U04-prime-family:0136).",
+   "rids": [
+    "U04-prime-family:0136",
+    "U05-fifth2-offbyone:0047"
+   ],
+   "status": "PASS",
+   "window": "Dresden configuration; 426 targets x 4096 sources",
+   "observed": "gates 6, mismatches 0 | 11960 = [2, 2, 2, 5, 13, 23]; d = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23",
+   "note": "[CRAM run]"
+  },
+  {
+   "id": "P8.2b",
+   "claim": "Preflight of the Dresden configuration: sisters (260, 365, 584, 819, 242, 11960, 36, 530, 23, 37), extension (17, 19).",
+   "rids": [
+    "U05-fifth2-offbyone:0284"
+   ],
+   "status": "PASS",
+   "window": "Dresden configuration; 426 targets x 4096 sources",
+   "observed": "gates 2, mismatches 0 | guarded [2, 3, 5, 7, 11, 13]; R = 126594665989227435516; reduced moduli [2, 73, 292, 3, 11, 92, 6, 53, 23, 37, 17, 19]",
+   "note": "[CRAM run]"
+  },
+  {
+   "id": "P8.2c",
+   "claim": "Readability of T426 under the Dresden configuration: the readable set printed (count among 1..420 and the six named targets).",
+   "rids": [
+    "U03-fifth-operator:0131",
+    "U05-fifth2-offbyone:0047"
+   ],
+   "status": "PASS",
+   "window": "Dresden configuration; 426 targets x 4096 sources",
+   "observed": "gates 3, mismatches 0 | 154 of 426 readable (151 of 1..420); 630784 transductions, 0 disagreements; 272 refusals, all naming sister_for; 484 -> sister 484",
+   "note": "Under the Dresden configuration 154 of the 426 targets are readable by one reading each; every other target is refused with the sister that would read it. 484 needs K mod 22, which no single reading gives (242 gives K mod 11): sister_for(484) = 484 (F2). [CRAM run]"
+  },
+  {
+   "id": "P8.3a",
+   "claim": "gcd(30030, 34) = 2, h_34 = 17. On the five-sister schedule (260, 365, 584, 819, 242) transduce(34) is refused naming sister_for(34) = 17; with extension lane 17 declared, or with sister 34 declared, it is accepted and equals X mod 34 on the 4,096 sources of P8.2c.",
+   "rids": [
+    "U05-fifth2-offbyone:0037",
+    "U05-fifth2-offbyone:0075",
+    "U05-fifth2-offbyone:0281"
+   ],
+   "status": "PASS",
+   "window": "five-sister schedule and four extensions; 4096 sources",
+   "observed": "gates 3, mismatches 0 | refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements",
+   "note": "[CRAM run]"
+  },
+  {
+   "id": "P8.3b",
+   "claim": "22 = 2 * 11 is in-basis: gcd(30030, 22) = 22, h = 1, transduce(22) = X mod 22 with no sister.",
+   "rids": [
+    "U05-fifth2-offbyone:0047"
+   ],
+   "status": "PASS",
+   "window": "five-sister schedule and four extensions; 4096 sources",
+   "observed": "gates 2, mismatches 0 | h_22 = 1; 4096 transductions, 0 disagreements",
+   "note": "[CRAM run]"
+  },
+  {
+   "id": "P8.3c",
+   "claim": "Table for b = 2p, p prime <= 50, on the five-sister schedule: h_b, readable, sister_for(b).",
+   "rids": [
+    "U05-fifth2-offbyone:0047"
+   ],
+   "status": "PASS",
+   "window": "five-sister schedule and four extensions; 4096 sources",
+   "observed": "gates 2, mismatches 0 | readable for p in [2, 3, 5, 7, 11, 13]; h = sister_for = p for [17, 19, 23, 29, 31, 37, 41, 43, 47]",
+   "note": "[CRAM run]"
+  },
+  {
+   "id": "P8.3d",
+   "claim": "docs-reviews-01:0448: \"the universal order-34 query is recoverable exactly when 17 | H\" (H the quotient resolution). Checked on configurations: five sisters (R without 17), five sisters + extension 17, five + 34, five + 60061, five + 51: readable(34) is True exactly when 17 | R.",
+   "rids": [
+    "docs-reviews-01:0446",
+    "docs-reviews-01:0448"
+   ],
+   "status": "PASS",
+   "window": "five-sister schedule and four extensions; 4096 sources",
+   "observed": "gates 1, mismatches 0 | (readable 34, 17 | R): {'five': (False, False), 'ext17': (True, True), 'sis34': (True, True), 'sis60061': (True, True), 'sis51': (True, True)}",
+   "note": "Holds on the five configurations: the order-34 query is readable exactly when 17 divides R. [CRAM run]"
+  },
+  {
+   "id": "P8.6a",
+   "claim": "Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session). ## 3. Frictions known before the run F1. The corrected contract calls 23 a \"declared carried/dependent register\"; AGENTS.md has no separate carried slot, so 23 and 37 are declared as d = 1 sisters (as tools/replay_contract_controls.py's Dresden configuration doe",
+   "rids": [
+    "U05-fifth2-offbyone:0037",
+    "U05-fifth2-offbyone:0047"
+   ],
+   "status": "BLOCKED(the uploads are not present in this session)",
+   "window": "uploads",
+   "observed": "gates 0, mismatches 0 | not run: inputs absent",
+   "note": "Waiting on the uploads."
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U05-fifth2-offbyone:0037",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.1a",
+   "result": "holds in the window: gates 4, mismatches 0 | bright [23, 37, 61, 71, 73]; dark [17, 19, 31]; alpha [9, 18, 24, 30, 19, 15, 70, 37]; 23 - 1 = 2 * 11, 23 + 1 = 2^3 * 3",
+   "window": "the eight outer primes; primes <= 1000"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0183",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.1a",
+   "result": "holds in the window: gates 4, mismatches 0 | bright [23, 37, 61, 71, 73]; dark [17, 19, 31]; alpha [9, 18, 24, 30, 19, 15, 70, 37]; 23 - 1 = 2 * 11, 23 + 1 = 2^3 * 3",
+   "window": "the eight outer primes; primes <= 1000"
+  },
+  {
+   "rid": "U06-briefing-cascade:0019",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.1b",
+   "result": "holds in the window: gates 2, mismatches 0 | twin pairs [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43)]; next after (11, 13) is (17, 19); P2.2b PASS",
+   "window": "the eight outer primes; primes <= 1000"
+  },
+  {
+   "rid": "U06-briefing-cascade:0038",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.1b",
+   "result": "holds in the window: gates 2, mismatches 0 | twin pairs [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43)]; next after (11, 13) is (17, 19); P2.2b PASS",
+   "window": "the eight outer primes; primes <= 1000"
+  },
+  {
+   "rid": "U02-register-V-VII:0046",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.1c",
+   "result": "holds in the window: gates 2, mismatches 0 | outer factors [13, 23, 73], residues mod 12 [1, 11, 1]",
+   "window": "the eight outer primes; primes <= 1000"
+  },
+  {
+   "rid": "U04-prime-family:0136",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "13",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.2a",
+   "result": "holds in the window: gates 6, mismatches 0 | 11960 = [2, 2, 2, 5, 13, 23]; d = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23",
+   "window": "Dresden configuration; 426 targets x 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0047",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "13",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.2a",
+   "result": "holds in the window: gates 6, mismatches 0 | 11960 = [2, 2, 2, 5, 13, 23]; d = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23",
+   "window": "Dresden configuration; 426 targets x 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0284",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "13",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.2b",
+   "result": "holds in the window: gates 2, mismatches 0 | guarded [2, 3, 5, 7, 11, 13]; R = 126594665989227435516; reduced moduli [2, 73, 292, 3, 11, 92, 6, 53, 23, 37, 17, 19]",
+   "window": "Dresden configuration; 426 targets x 4096 sources"
+  },
+  {
+   "rid": "U03-fifth-operator:0131",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "13",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.2c",
+   "result": "holds in the window: gates 3, mismatches 0 | 154 of 426 readable (151 of 1..420); 630784 transductions, 0 disagreements; 272 refusals, all naming sister_for; 484 -> sister 484",
+   "window": "Dresden configuration; 426 targets x 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0047",
+   "edge": {
+    "lanes": [
+     "2",
+     "5",
+     "13",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.2c",
+   "result": "holds in the window: gates 3, mismatches 0 | 154 of 426 readable (151 of 1..420); 630784 transductions, 0 disagreements; 272 refusals, all naming sister_for; 484 -> sister 484",
+   "window": "Dresden configuration; 426 targets x 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0037",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.3a",
+   "result": "holds in the window: gates 3, mismatches 0 | refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements",
+   "window": "five-sister schedule and four extensions; 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0075",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.3a",
+   "result": "holds in the window: gates 3, mismatches 0 | refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements",
+   "window": "five-sister schedule and four extensions; 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0281",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.3a",
+   "result": "holds in the window: gates 3, mismatches 0 | refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements",
+   "window": "five-sister schedule and four extensions; 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0047",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.3b",
+   "result": "holds in the window: gates 2, mismatches 0 | h_22 = 1; 4096 transductions, 0 disagreements",
+   "window": "five-sister schedule and four extensions; 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0047",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.3c",
+   "result": "holds in the window: gates 2, mismatches 0 | readable for p in [2, 3, 5, 7, 11, 13]; h = sister_for = p for [17, 19, 23, 29, 31, 37, 41, 43, 47]",
+   "window": "five-sister schedule and four extensions; 4096 sources"
+  },
+  {
+   "rid": "docs-reviews-01:0446",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.3d",
+   "result": "holds in the window: gates 1, mismatches 0 | (readable 34, 17 | R): {'five': (False, False), 'ext17': (True, True), 'sis34': (True, True), 'sis60061': (True, True), 'sis51': (True, True)}",
+   "window": "five-sister schedule and four extensions; 4096 sources"
+  },
+  {
+   "rid": "docs-reviews-01:0448",
+   "edge": {
+    "lanes": [
+     "2",
+     "11"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P8.3d",
+   "result": "holds in the window: gates 1, mismatches 0 | (readable 34, 17 | R): {'five': (False, False), 'ext17': (True, True), 'sis34': (True, True), 'sis60061': (True, True), 'sis51': (True, True)}",
+   "window": "five-sister schedule and four extensions; 4096 sources"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0037",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P8.6a",
+   "result": "status BLOCKED(the uploads are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "uploads"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0047",
+   "edge": {
+    "lanes": [
+     "2"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P8.6a",
+   "result": "status BLOCKED(the uploads are not present in this session): gates 0, mismatches 0 | not run: inputs absent",
+   "window": "uploads"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P8-D1",
+   "claim": "The outer prime 23 relates to S6 through 23 - 1 = 2 * 11 (lanes 2 and 11) and 23 + 1 = 2^3 * 3.",
+   "test": "P8.1a",
+   "inputs": "eight outer primes",
+   "gate": "exact",
+   "status": "PASS",
+   "next": "if the rim role of 23 is meant to rest on 22 = 2 * 11 (the lanes the sisters phase-lock to), state it and test it against 17 and 19 (16, 18)"
+  },
+  {
+   "id": "P8-D2",
+   "claim": "Dresden readability: 154 of 426 targets readable under the Dresden configuration.",
+   "test": "P8.2c",
+   "inputs": "4096 sources",
+   "gate": "0 disagreements",
+   "status": "PASS",
+   "next": "decide with Acid which of the refused targets the Dresden domain needs (e.g. 484, 1955), and declare their sister_for values"
+  },
+  {
+   "id": "P8-D3",
+   "claim": "Anchor re-read of the outer-prime statements in the uploads.",
+   "test": "P8.6a",
+   "inputs": "uploads",
+   "gate": "anchor found",
+   "status": "BLOCKED",
+   "next": "attach Arbitrary_Moduli_in_CRAM and the skill text"
+  }
+ ],
+ "frictions": [
+  "F1. 23 and 37 are declared as d = 1 sisters, the AGENTS.md form of the corrected contract's 'declared carried/dependent register'; nothing beyond the readings is kept in State.",
+  "F2. 484 is refused under the Dresden configuration although 242 is a sister; a sister at 484 reads it."
+ ]
+}

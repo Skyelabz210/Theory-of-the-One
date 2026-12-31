@@ -3676,6 +3676,1222 @@
     "Run deviations, stated here and not affecting any gate: the P2.1a fingerprint hashes p(n) in hexadecimal (not decimal), and the printed numbers carry no thousands separators."
    ]
   },
+  "P3": {
+   "title": "von Staudt-Clausen, Bernoulli denominators, level-one dimensions, Delta and tau, and the lane weights p - 1",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "6f2552f2b0c44095e4f572cb71055ba6f33eeff9b4c875ed7a605be1a4f40403",
+   "criteria": [
+    {
+     "id": "P3.1a",
+     "claim": "B_0..B_120 exactly as Fractions from sum_{j=0}^{m} C(m+1, j) B_j = 0 (m >= 1), B_0 = 1.",
+     "rids": [
+      "U03-fifth-operator:0020",
+      "U04-prime-family:0022",
+      "U04-prime-family:0160"
+     ],
+     "status": "PASS",
+     "window": "B_0..B_120 (oracle k <= 40)",
+     "observed": "gates 4, mismatches 0 | B_12 = -691/2730; B_60 numerator has 43 digits; D_60 = 56786730",
+     "note": ""
+    },
+    {
+     "id": "P3.1b",
+     "claim": "Oracle: the Akiyama-Tanigawa algorithm (a separate Fraction triangle) for B_0..B_40, equal to P3.1a at every k in [0, 40] except k = 1, where the two conventions give +1/2 and -1/2 (both printed).",
+     "rids": [
+      "U03-fifth-operator:0020",
+      "U04-prime-family:0022",
+      "U04-prime-family:0160"
+     ],
+     "status": "PASS",
+     "window": "B_0..B_120 (oracle k <= 40)",
+     "observed": "gates 1, mismatches 0 | 40 of 40 agree; B_1 = -1/2 vs 1/2",
+     "note": ""
+    },
+    {
+     "id": "P3.1c",
+     "claim": "von Staudt-Clausen in the window: for every even k in [2, 120] (60 weights): D_k = prod(k), and B_k + sum_{p in VSC(k)} 1/p is an integer (both checked, both printed as counts).",
+     "rids": [
+      "U03-fifth-operator:0020",
+      "U04-prime-family:0022",
+      "U04-prime-family:0160"
+     ],
+     "status": "PASS",
+     "window": "B_0..B_120 (oracle k <= 40)",
+     "observed": "gates 2, mismatches 0 | 60 of 60 denominators; 60 of 60 integral sums",
+     "note": ""
+    },
+    {
+     "id": "P3.1d",
+     "claim": "Mutants that must be caught: (i) the rule \"p | k\" in place of \"(p - 1) | k\" disagrees with D_k at some even k <= 120 (first k printed; predicted k = 2, since VSC(2) = {2, 3} while {p : p | 2} = {2}); (ii) the recurrence with C(m, j) in place of C(m + 1, j) disagrees with the oracle at some k <= 40; (iii) a copy of B with B_12 replaced by -691/2310 fails the P3.1c check at k = 12.",
+     "rids": [
+      "U03-fifth-operator:0020",
+      "U04-prime-family:0022",
+      "U04-prime-family:0160"
+     ],
+     "status": "PASS",
+     "window": "B_0..B_120 (oracle k <= 40)",
+     "observed": "gates 3, mismatches 0 | rule p | k first differs at k = 2; C(m, j) recurrence first differs at k = 2; 2310 refused",
+     "note": ""
+    },
+    {
+     "id": "P3.2a",
+     "claim": "D_12 = 2,730, VSC(12) = {2, 3, 5, 7, 13} = S6 minus {11}, 2,730 * 11 = 30,030 = M, and 30,030 / 2,730 = 11 exactly (integer division with zero remainder).",
+     "rids": [
+      "U04-prime-family:0022",
+      "U04-prime-family:0024",
+      "U04-prime-family:0035",
+      "U05-fifth2-offbyone:0020",
+      "U05-fifth2-offbyone:0032"
+     ],
+     "status": "PASS",
+     "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+     "observed": "gates 5, mismatches 0 | D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030",
+     "note": ""
+    },
+    {
+     "id": "P3.2b",
+     "claim": "The smallest even k with S6 contained in VSC(k) is k = 60; VSC(60) = {2, 3, 5, 7, 11, 13, 31, 61}; D_60 = 56,786,730 = 30,030 * 1,891 and 1,891 = 31 * 61 (the numbers of U04-prime-family:0023).",
+     "rids": [
+      "U04-prime-family:0023"
+     ],
+     "status": "PASS",
+     "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+     "observed": "gates 5, mismatches 0 | smallest k = 60; VSC(60) = [2, 3, 5, 7, 11, 13, 31, 61]; D_60 = 56786730 = 30030 * 1891",
+     "note": ""
+    },
+    {
+     "id": "P3.2c",
+     "claim": "No D_k has support exactly S6 (U04-prime-family:0023 (b)): for every even k in [2, 120] from the Bernoulli table, and for every even k in [2, 6,000] from the rule prod(k) (P3.1c makes the rule exact in the Bernoulli window; above 120 it is the theorem's statement used as a formula, said so in the output), support(D_k) != S6; also, every k with S6 in VSC(k) has 31 * 61 | D_k.",
+     "rids": [
+      "U04-prime-family:0023",
+      "U04-prime-family:0160"
+     ],
+     "status": "PASS",
+     "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+     "observed": "gates 3, mismatches 0 | 0 of 60 Bernoulli weights and 0 of 3000 rule weights have support S6; 100 weights contain S6, all with 31 * 61",
+     "note": ""
+    },
+    {
+     "id": "P3.2d",
+     "claim": "Lane-membership table for even k = 2..60 (which of 2, 3, 5, 7, 11, 13 lie in VSC(k)) and counts over even k in [2, 120]: lane 2: 60, lane 3: 60, lane 5: 30, lane 7: 20, lane 11: 12, lane 13: 10; weights with 11 in VSC(k) but not 13 (10 | k, 12 does not divide k): 10 of them (all multiples of 10 except 60 and 120); smallest k with 11 in VSC(k): 10.",
+     "rids": [
+      "U04-prime-family:0024",
+      "U06-briefing-cascade:0018"
+     ],
+     "status": "PASS",
+     "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+     "observed": "gates 3, mismatches 0 | counts {2: 60, 3: 60, 5: 30, 7: 20, 11: 12, 13: 10}; 11 without 13 at [10, 20, 30, 40, 50, 70, 80, 90, 100, 110]; first k with 11 = 10",
+     "note": ""
+    },
+    {
+     "id": "P3.2e",
+     "claim": "The words \"11 does not divide D_12 (verified through B_60 in T27)\" (U03-fifth-operator:0020): recorded, not gated: the list of even k <= 60 with 11 | D_k (predicted 10, 20, 30, 40, 50, 60) and the list with 11 not dividing D_k. The statement holds for D_12, which is what the record asserts; the printed list shows the exclusion is specific to weights with 10 not dividing k. See F2. ### P3.3 Dimensi",
+     "rids": [
+      "U03-fifth-operator:0020"
+     ],
+     "status": "PASS",
+     "window": "even k <= 120 from the Bernoulli table; rule to k <= 6000 in P3.2c",
+     "observed": "gates 1, mismatches 0 | 11 | D_k at k = [10, 20, 30, 40, 50, 60] (D_10 = 66); 11 does not divide D_12 = 2730",
+     "note": "The record's words hold for D_12. 11 returns to D_k at every k = 0 mod 10 (D_10 = 66); the exclusion of 11 is a property of weight 12, not of every weight through 60 (friction F2)."
+    },
+    {
+     "id": "P3.3a",
+     "claim": "dim M_k for even k in [0, 120] by the formula (floor(k/12) + 1, except floor(k/12) when k = 2 mod 12), dim S_k = dim M_k - 1 for k >= 4 and 0 for k in {0, 2}; odd k: 0.",
+     "rids": [
+      "U03-fifth-operator:0017",
+      "U04-prime-family:0019",
+      "U04-prime-family:0020",
+      "U05-fifth2-offbyone:0017",
+      "U04-prime-family:0025",
+      "U05-fifth2-offbyone:0028"
+     ],
+     "status": "PASS",
+     "window": "even weights k <= 120; primes p <= 1000",
+     "observed": "gates 2, mismatches 0 | dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]",
+     "note": ""
+    },
+    {
+     "id": "P3.3b",
+     "claim": "Oracle: dim M_k = #{(a, b) >= 0 : 4a + 6b = k} (the monomials E4^a E6^b, M_* = C[E4, E6]) for every even k in [0, 120], equal to P3.3a at all 61 weights.",
+     "rids": [
+      "U03-fifth-operator:0017",
+      "U04-prime-family:0019",
+      "U04-prime-family:0020",
+      "U05-fifth2-offbyone:0017"
+     ],
+     "status": "PASS",
+     "window": "even weights k <= 120; primes p <= 1000",
+     "observed": "gates 1, mismatches 0 | 61 of 61 weights agree",
+     "note": ""
+    },
+    {
+     "id": "P3.3c",
+     "claim": "The set {k even in [0, 120] : dim S_k = 0} printed; predicted {0, 2, 4, 6, 8, 10, 14} (U04-prime-family:0019 lists \"4, 6, 8, 10, 14, ...\").",
+     "rids": [
+      "U04-prime-family:0019"
+     ],
+     "status": "PASS",
+     "window": "even weights k <= 120; primes p <= 1000",
+     "observed": "gates 1, mismatches 0 | dim S_k = 0 at k = [0, 2, 4, 6, 8, 10, 14]; dim S_16 = 1",
+     "note": "The list in U04-prime-family:0019 ends with '...'; the complete set in the window ends at 14 (friction F1)."
+    },
+    {
+     "id": "P3.3d",
+     "claim": "The lanes whose weight p - 1 has dim S_{p-1} = 0 and p >= 5: {5, 7, 11} exactly, and 13 is the first prime with dim S_{p-1} > 0 among all primes (checked over primes p <= 1,000 with dim from the formula).",
+     "rids": [
+      "U03-fifth-operator:0017",
+      "U04-prime-family:0019",
+      "U04-prime-family:0020",
+      "U05-fifth2-offbyone:0017",
+      "U04-prime-family:0026"
+     ],
+     "status": "PASS",
+     "window": "even weights k <= 120; primes p <= 1000",
+     "observed": "gates 2, mismatches 0 | p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)",
+     "note": ""
+    },
+    {
+     "id": "P3.4a",
+     "claim": "tau(n) for n <= 2,500 from Delta = q * (eta-cube series)^8, with prod (1 - q^n)^3 = sum_{k >= 0} (-1)^k (2k + 1) q^{k(k+1)/2} (Jacobi), squared three times. Oracle: an independent route, prod (1 - q^n) from Euler's pentagonal series, then the 24th power by repeated squaring (16 + 8), equal at every n <= 2,500.",
+     "rids": [
+      "U03-fifth-operator:0019",
+      "U04-prime-family:0025",
+      "U05-fifth2-offbyone:0018",
+      "U05-fifth2-offbyone:0028"
+     ],
+     "status": "PASS",
+     "window": "tau(n), n <= 2500",
+     "observed": "gates 3, mismatches 0 | 2500 of 2500 agree; tau(11) = 534612; tau(13) = -577738; tau(2500) = 719654867415880000",
+     "note": ""
+    },
+    {
+     "id": "P3.4b",
+     "claim": "Structure checks: tau(mn) = tau(m) tau(n) for every coprime pair m, n >= 2 with mn <= 2,500; tau(p^(j+1)) = tau(p) tau(p^j) - p^11 tau(p^(j-1)) for every prime power p^(j+1) <= 2,500; Deligne's bound tau(p)^2 <= 4 p^11 for every prime p <= 2,500 (an integer inequality). Mutant: a copy of tau with tau(1,000) increased by 1 must fail the multiplicativity check.",
+     "rids": [
+      "U03-fifth-operator:0019",
+      "U04-prime-family:0025",
+      "U05-fifth2-offbyone:0018",
+      "U05-fifth2-offbyone:0028"
+     ],
+     "status": "PASS",
+     "window": "tau(n), n <= 2500",
+     "observed": "gates 4, mismatches 0 | 4433 coprime pairs, 35 prime powers, 367 primes: 0 failures; mutant refused",
+     "note": ""
+    },
+    {
+     "id": "P3.4c",
+     "claim": "Classical congruences as I remember them, each tested on n <= 2,500 (first failing n printed if any; a failure here is FRICTION and the corrected form comes from P3.4d): (i) tau(n) = sigma_11(n) mod 691; (ii) tau(n) = n sigma_3(n) mod 7; (iii) tau(n) = n sigma_1(n) mod 5; (iv) tau(n) = n sigma_9(n) mod 25; (v) tau(n) = n^2 sigma_7(n) mod 27 for n prime to 3 (all n also printed); (vi) tau(n) = sigm",
+     "rids": [
+      "U03-fifth-operator:0019",
+      "U04-prime-family:0025",
+      "U05-fifth2-offbyone:0018",
+      "U05-fifth2-offbyone:0028"
+     ],
+     "status": "PASS",
+     "window": "tau(n), n <= 2500",
+     "observed": "gates 7, mismatches 0 | (i) holds; (ii) holds; (iii) holds; (iv) holds; (v) holds; (vi) holds; (vii) holds; least 2-adic valuation on n = 1 mod 8: 11",
+     "note": "All seven remembered forms hold in the window; (vi) holds with valuation 11 (mod 2^11) on n = 1 mod 8, three more powers of 2 than the form tested."
+    },
+    {
+     "id": "P3.4d",
+     "claim": "Form search (the brief's computed lane connection). For each l in {2, 3, 5, 7, 11, 13, 23, 691}: every form tau(n) = n^a sigma_b(n) mod l with a in [0, l - 1] and b odd in [1, 2l], tested on every n <= 2,500 prime to l (the forms that also hold on all n <= 2,500 are listed separately), plus for each l the vanishing form \"tau(n) = 0 mod l whenever (n/l) = -1\" (l odd). Recorded: the number of holdin",
+     "rids": [
+      "U03-fifth-operator:0019",
+      "U04-prime-family:0025",
+      "U05-fifth2-offbyone:0018",
+      "U05-fifth2-offbyone:0028",
+      "U01-register-I-IV:0110"
+     ],
+     "status": "PASS",
+     "window": "tau(n), n <= 2500",
+     "observed": "gates 2, mismatches 0 | forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms",
+     "note": "The vanishing form holds at l = 3 and l = 7 as well as at 23 (not predicted, no gate depends on it). At l = 691 the six holding forms are the two exponent classes of sigma_11, plus (11, 679) and (11, 1369) from sigma_b(n) = n^b sigma_{-b}(n)."
+    },
+    {
+     "id": "P3.4e",
+     "claim": "tau(p) mod p for p in S6, and the primes p <= 2,500 with p | tau(p).",
+     "rids": [
+      "U03-fifth-operator:0019",
+      "U04-prime-family:0025",
+      "U05-fifth2-offbyone:0018",
+      "U05-fifth2-offbyone:0028",
+      "U01-register-I-IV:0110"
+     ],
+     "status": "PASS",
+     "window": "tau(n), n <= 2500",
+     "observed": "gates 2, mismatches 0 | tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]",
+     "note": "Delta is non-ordinary (p | tau(p)) exactly at 2, 3, 5, 7 inside S6, the factors of 210 that U01-register-I-IV:0110 calls dark; 11 and 13 are ordinary. 2411 is the next such prime."
+    },
+    {
+     "id": "P3.5a",
+     "claim": "lcm(p - 1 : p in S6) = 60; the primes p with (p - 1) | 60 (from the 12 divisors of 60) are {2, 3, 5, 7, 11, 13, 31, 61}; 31 and 61 are the only ones beyond 13.",
+     "rids": [
+      "U04-prime-family:0023"
+     ],
+     "status": "PASS",
+     "window": "divisors of 60; even k <= 120",
+     "observed": "gates 3, mismatches 0 | lcm = 60; 12 divisors; primes [2, 3, 5, 7, 11, 13, 31, 61]",
+     "note": ""
+    },
+    {
+     "id": "P3.5b",
+     "claim": "Recorded only, no gate and no prediction: the list of even k <= 120 with VSC(k) contained in S6 (the weights whose Bernoulli denominator uses lanes of S6 only), and its largest member. ### P3.6 Source anchors (TESTSPEC anchor check) - **P3.6a** Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are n",
+     "rids": [
+      "U04-prime-family:0024"
+     ],
+     "status": "PASS",
+     "window": "divisors of 60; even k <= 120",
+     "observed": "gates 1, mismatches 0 | 22 weights: [2, 4, 6, 8, 10, 12, 14, 20, 24, 26, 34, 38, 50, 62, 68, 74, 76, 86, 94, 98, 114, 118]; largest 118",
+     "note": ""
+    },
+    {
+     "id": "P3.6a",
+     "claim": "Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. U04-prime-family:0019 writes dim S_k = 0 for k in {4, 6, 8, 10, 14, ...}. With the dimension formula the list of even k wit",
+     "rids": [
+      "U03-fifth-operator:0020",
+      "U04-prime-family:0022",
+      "U04-prime-family:0160",
+      "U03-fifth-operator:0017",
+      "U04-prime-family:0019",
+      "U04-prime-family:0020",
+      "U05-fifth2-offbyone:0017",
+      "U03-fifth-operator:0019",
+      "U04-prime-family:0025",
+      "U05-fifth2-offbyone:0018",
+      "U05-fifth2-offbyone:0028"
+     ],
+     "status": "BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session)",
+     "window": "upload texts",
+     "observed": "gates 0, mismatches 0 | not run: inputs absent",
+     "note": "Waiting on the uploads Prime_family_forced and the skill text."
+    }
+   ],
+   "connections": 74,
+   "dag": 7,
+   "frictions": [
+    "F1. U04-prime-family:0019 lists dim S_k = 0 at k in {4, 6, 8, 10, 14, ...}; the complete set (even k <= 120) is {0, 2, 4, 6, 8, 10, 14}, so the '...' adds no further weight.",
+    "F2. U03-fifth-operator:0020: '11 does not divide D_12 (verified through B_60 in T27)'. True for D_12; 11 divides D_10, D_20, D_30, D_40, D_50, D_60.",
+    "F3. The first disagreement of the mutant rule p | k at k = 2 was predicted and observed.",
+    "F4. The Delta window is n <= 2500 (the brief says 2000) so that the non-ordinary prime 2411 lies inside it; every congruence node also printed its n <= 2000 count (0 failures).",
+    "F5. The prereg's P3.4c(vi) tested mod 2^8; the window shows the congruence on n = 1 mod 8 holds mod 2^11."
+   ]
+  },
+  "P4": {
+   "title": "Prime gaps, family pairs inside S6, uniqueness statements and gap corridors",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "42e529a1532eedd66a83b8fb41277de11a77b55c4ca6437635ac49f2468a8ba8",
+   "criteria": [
+    {
+     "id": "P4.1a",
+     "claim": "The repository's windows, exact: gaps after 2, 3, 5, 7, 11 are [1, 2, 2, 4, 2], mean 11/5; the 20 primes in (11, 100] have mean 22/5; ratio exactly 2; the five primes 19, 23, 29, 31, 37 also have mean 22/5. Telescoping check: each mean equals (next prime after the window - first prime) / count.",
+     "rids": [
+      "U06-briefing-cascade:0037",
+      "tools-01:0049"
+     ],
+     "status": "PASS",
+     "window": "primes up to next_prime(10^6)",
+     "observed": "gates 7, mismatches 0 | mean <= 11 = 11/5; mean (11,100] = 22/5 over 20 primes; ratio 2; 19..37 mean 22/5",
+     "note": ""
+    },
+    {
+     "id": "P4.1b",
+     "claim": "The windows (primes <= 11, primes in (11, x]) for x = 100, 1,000, 10^4, 10^5, 10^6: exact mean, ratio to 11/5 as a Fraction and as a 6-place decimal. Printed; gate: the ratio is exactly 2 at x = 100 and not exactly 2 at the other four x.",
+     "rids": [
+      "U06-briefing-cascade:0037",
+      "tools-01:0049"
+     ],
+     "status": "PASS",
+     "window": "primes up to next_prime(10^6)",
+     "observed": "gates 1, mismatches 0 | ratios x=100: 2.000000, x=1000: 2.777467, x=10000: 3.711378, x=100000: 4.740794, x=1000000: 5.790846",
+     "note": "The ratio is exactly 2 for the window (11, 100] named by the repository (tools-01:0049) and grows with x: 2.777467 at 10^3, 5.790846 at 10^6. The statement holds with its window."
+    },
+    {
+     "id": "P4.1c",
+     "claim": "Every x in [13, 10^6] for which the window (11, x] gives ratio exactly 2: the ratio is constant on each interval [p_k, p_(k+1)), so the run lists the intervals (as [p_k, p_(k+1) - 1]). Recorded; gate: the list contains the interval holding x = 100 (i.e. [97, 100]).",
+     "rids": [
+      "U06-briefing-cascade:0037",
+      "tools-01:0049"
+     ],
+     "status": "PASS",
+     "window": "primes up to next_prime(10^6)",
+     "observed": "gates 1, mismatches 0 | 1 intervals: [(97, 100)]",
+     "note": "Among all upper windows (11, x] with x <= 10^6, x in [97, 100] is the only interval that gives exactly 2."
+    },
+    {
+     "id": "P4.1d",
+     "claim": "First n primes against the next n primes, n = 1..200: ratio = (p_(2n+1) - p_(n+1)) / (p_(n+1) - 2) exact; table printed for n = 1..30 and every 10th n; every n with ratio exactly 2 listed. Recorded; n = 5 compares 2..11 (mean 11/5) with 13..29 (gaps 4, 2, 4, 6, 2, mean 18/5), ratio 18/11, so n = 5 is not an exact-2 hit; gate: the n = 5 ratio is 18/11.",
+     "rids": [
+      "U06-briefing-cascade:0037",
+      "tools-01:0049"
+     ],
+     "status": "PASS",
+     "window": "primes up to next_prime(10^6)",
+     "observed": "gates 1, mismatches 0 | n = 5 ratio 18/11; exact-2 n: [1, 2, 3]",
+     "note": ""
+    },
+    {
+     "id": "P4.1e",
+     "claim": "All pairs of consecutive equal-length windows among the first 200 primes (start i >= 1, length n >= 1, i + 2n <= 201): the number with ratio exactly 2, and the hits that start at i = 1. Recorded only; gate: the count is computed twice (direct sums and telescoped values) and the two agree.",
+     "rids": [
+      "U06-briefing-cascade:0037",
+      "tools-01:0049"
+     ],
+     "status": "PASS",
+     "window": "primes up to next_prime(10^6)",
+     "observed": "gates 1, mismatches 0 | 47 exact-2 window pairs; at i = 1: [(1, 1), (1, 2), (1, 3)]",
+     "note": ""
+    },
+    {
+     "id": "P4.2a",
+     "claim": "{5, 7, 11}: following gaps [2, 4, 2], mean 8/3; {13, 23, 73}: following gaps [4, 6, 6], mean 16/3; ratio exactly 2. Preceding gaps also printed ({5, 7, 11}: [2, 2, 4]; {13, 23, 73}: [2, 4, 2]).",
+     "rids": [
+      "U06-briefing-cascade:0037"
+     ],
+     "status": "PASS",
+     "window": "primes <= 101; recorded to 10^6",
+     "observed": "gates 3, mismatches 0 | means 8/3 and 16/3 = 5.333333; ratio 2; preceding [2, 2, 4], [2, 4, 2]",
+     "note": ""
+    },
+    {
+     "id": "P4.2b",
+     "claim": "Primes <= 101: mean following gap of S_R = 8/3 against the other 23 primes = (103 - 2 - 8)/23 = 93/23.",
+     "rids": [
+      "U06-briefing-cascade:0037"
+     ],
+     "status": "PASS",
+     "window": "primes <= 101; recorded to 10^6",
+     "observed": "gates 2, mismatches 0 | S_R mean 8/3; rest (23 primes) mean 93/23 = 4.043478; at 10^6 rest mean 12.739575",
+     "note": ""
+    },
+    {
+     "id": "P4.3a",
+     "claim": "Oracle: the sieve agrees with trial division for every n <= 20,000.",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054",
+      "U04-prime-family:0057",
+      "U04-prime-family:0146",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "PASS",
+     "window": "p <= 10^6",
+     "observed": "gates 1, mismatches 0 | 0 disagreements over 20001 integers",
+     "note": ""
+    },
+    {
+     "id": "P4.3b",
+     "claim": "Counts for p <= 10^6 of each of the eight flags and of the pairs; gate: the twin-pair count with p + 2 <= 10^6 is 8,169 (the published count of twin pairs below 10^6, OEIS A007508; I state it from memory). The other counts are recorded.",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054",
+      "U04-prime-family:0057",
+      "U04-prime-family:0146",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "PASS",
+     "window": "p <= 10^6",
+     "observed": "gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498",
+     "note": ""
+    },
+    {
+     "id": "P4.3c",
+     "claim": "The flag table for 2, 3, 5, 7, 11, 13, 17, 19, 23.",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054",
+      "U04-prime-family:0057",
+      "U04-prime-family:0146",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "PASS",
+     "window": "p <= 10^6",
+     "observed": "gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]",
+     "note": ""
+    },
+    {
+     "id": "P4.3d",
+     "claim": "The forcing statements of U04-prime-family:0054 and :0057 in the window: every twin pair beyond (3, 5) has midpoint = 0 mod 6 (all pairs with p + 2 <= 10^6); every SG prime r > 3 has r = 2 mod 3, and every SG prime r > 5 has r mod 5 in {1, 3, 4} (r = 3 is the one SG prime with r = 0 mod 3, F5).",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054",
+      "U04-prime-family:0057",
+      "U04-prime-family:0146",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "PASS",
+     "window": "p <= 10^6",
+     "observed": "gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3",
+     "note": ""
+    },
+    {
+     "id": "P4.4a",
+     "claim": "Twin pairs (p, p + 2) with p + 2 <= 10^6 by the number of members in S_R: count >= 1 occurs only at (3, 5) [one: 5], (5, 7) [two], (11, 13) [one: 11].",
+     "rids": [
+      "U06-briefing-cascade:0038",
+      "U06-briefing-cascade:0039",
+      "tools-01:0053",
+      "tools-01:0098"
+     ],
+     "status": "PASS",
+     "window": "pairs with larger member <= 10^6",
+     "observed": "gates 2, mismatches 0 | exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]",
+     "note": "With the scope of tools-01:0098 (both members >= 5), (11, 13) is the only twin pair with exactly one member in {5, 7, 11}; without it, (3, 5) is a second one (F3)."
+    },
+    {
+     "id": "P4.4b",
+     "claim": "Cousin pairs: both members in S_R only at (7, 11); exactly one at (3, 7) only.",
+     "rids": [
+      "U06-briefing-cascade:0038",
+      "U06-briefing-cascade:0039",
+      "tools-01:0053",
+      "tools-01:0098"
+     ],
+     "status": "PASS",
+     "window": "pairs with larger member <= 10^6",
+     "observed": "gates 2, mismatches 0 | both: [(7, 11)]; exactly one: [(3, 7)]",
+     "note": ""
+    },
+    {
+     "id": "P4.4c",
+     "claim": "Sexy pairs: both at (5, 11) only; exactly one at (7, 13) and (11, 17). SG pairs (p, 2p + 1): both at (5, 11); exactly one at (2, 5), (3, 7), (11, 23).",
+     "rids": [
+      "U06-briefing-cascade:0038",
+      "U06-briefing-cascade:0039",
+      "tools-01:0053",
+      "tools-01:0098"
+     ],
+     "status": "PASS",
+     "window": "pairs with larger member <= 10^6",
+     "observed": "gates 4, mismatches 0 | sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]",
+     "note": ""
+    },
+    {
+     "id": "P4.5a",
+     "claim": "For even g = 2..30: the number of units r mod 3,003 with r + g also a unit, by direct count, equals 1,440 * prod over p in T of ((p - 2)/(p - 1) if p does not divide g, else 1).",
+     "rids": [
+      "U04-prime-family:0031",
+      "U04-prime-family:0146"
+     ],
+     "status": "PASS",
+     "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6",
+     "observed": "gates 2, mismatches 0 | 15 of 15 on 3003 and 15 of 15 on 30030; core g=2: 495, g=30: 990; S6 g=2: 1485, g=30: 3960",
+     "note": ""
+    },
+    {
+     "id": "P4.5b",
+     "claim": "The ordering on the transport core alone: the values tie in classes (g with only 3 | g among T: 6, 12, 18, 24, 30 tie; g with no prime of T: 2, 4, 8, 10, 16, 20 tie).",
+     "rids": [
+      "U04-prime-family:0031",
+      "U04-prime-family:0146"
+     ],
+     "status": "PASS",
+     "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6",
+     "observed": "gates 2, mismatches 0 | core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]; S6 strongest [30], weakest [2, 4, 8, 16]",
+     "note": "On the transport core alone, gaps tie in classes (6, 12, 18, 24, 30 tie). On S6 the parking lane 5 lifts 10, 20 and 30, making 30 the unique strongest and 2, 4, 8, 16 the weakest: the skill's ordering is the S6 ordering."
+    },
+    {
+     "id": "P4.5c",
+     "claim": "Measured on primes p <= 10^6 (pairs with p + g <= 10^6): the count of p with p + g prime for even g = 2..30.",
+     "rids": [
+      "U04-prime-family:0031",
+      "U04-prime-family:0146"
+     ],
+     "status": "PASS",
+     "window": "residues mod 3003 and 30030; prime pairs with p + g <= 10^6",
+     "observed": "gates 2, mismatches 0 | counts {2: 8169, 4: 8144, 6: 16386, 8: 8242, 10: 10934, 12: 16378, 14: 9878, 16: 8210, 18: 16451, 20: 10971, 22: 9171, 24: 16342, 26: 8928, 28: 9784, 30: 21990}; order ascending [4, 2, 16, 8, 26, 22, 28, 14, 10, 20, 24, 12, 6, 18, 30]",
+     "note": "The shares printed are counts over pi(10^6); the skill's 33.2% and 24.9% use a denominator not available here (P4.6)."
+    },
+    {
+     "id": "P4.6a",
+     "claim": "The skill's family tables and gap-corridor percentages re-read from the skill text. BLOCKED(the skill text and Prime_family_forced are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. Section 0: the brief's correction text is off; the register's window (11, 100] gives ratio exactly 2. F2. U06-briefing-cascade:0037 prints \"25",
+     "rids": [
+      "U06-briefing-cascade:0037",
+      "tools-01:0049",
+      "U06-briefing-cascade:0038",
+      "U06-briefing-cascade:0039"
+     ],
+     "status": "BLOCKED(the skill text and Prime_family_forced are not present in this session)",
+     "window": "upload texts",
+     "observed": "gates 0, mismatches 0 | not run: inputs absent",
+     "note": "Waiting on the skill text and Prime_family_forced."
+    }
+   ],
+   "connections": 54,
+   "dag": 5,
+   "frictions": [
+    "F1. The brief's own 'known correction' (mine) says 4.40 is only the mean over 19..37 and that broader windows give 1.5 to 1.7. The repository's window (11, 100] gives 22/5 exactly; broader windows give ratios that grow (2.78 at 10^3, 5.79 at 10^6). The brief's numbers are corrected here; the owner's statement holds with its window.",
+    "F2. U06-briefing-cascade:0037 prints 25.33 on the {13, 23, 73} line; the following gaps give 16/3 = 5.333333, which the record's own 2.00x needs. Read as a stray digit.",
+    "F3. U06-briefing-cascade:0038: (3, 5) also has exactly one member in {5, 7, 11}; the scope 'both members >= 5' of tools-01:0098 makes the statement exact.",
+    "F4. P4.1d: the n = 5 value 18/11 was computed by hand in the prereg and observed.",
+    "F5. SG r = 3 is the one SG prime with r = 0 mod 3; the mod-3 statement was gated for r > 3."
+   ]
+  },
+  "P5": {
+   "title": "Presence rules of the register against the prime family flags: association, sieve coupling and conductors",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "b8aa481cfc15dbb4a5b5f715f4fa20b803a175c744db179cba1df3395fe4c907",
+   "criteria": [
+    {
+     "id": "P5.1a",
+     "claim": "Residue classes that make each rule true: A on the 16 units mod 40, B on the 4 units mod 5, G on the 12 units mod 28, C on the 32 units mod 120; Dirichlet density = classes / units.",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057",
+      "core-laws-01:0011"
+     ],
+     "status": "PASS",
+     "window": "units mod 40, 5, 28, 120",
+     "observed": "gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120",
+     "note": ""
+    },
+    {
+     "id": "P5.1b",
+     "claim": "Observed presence counts over the 78,498 primes l <= 10^6 and over W, with the exact fraction and the binomial two-sided p against the density (Bonferroni over 4): gate: all four p > 1/80.",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes l <= 10^6 and W",
+     "observed": "gates 1, mismatches 0 | A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6",
+     "note": ""
+    },
+    {
+     "id": "P5.1c",
+     "claim": "The two forms of C1 agree on every prime 7 <= l <= 10^6: \"l mod 24 not in {7, 13}\" and \"not both (-2/l) = -1 and (-3/l) = +1\" (both with (5/l) = -1).",
+     "rids": [
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes 7 <= l <= 10^6",
+     "observed": "gates 1, mismatches 0 | 0 disagreements over 78495 primes",
+     "note": ""
+    },
+    {
+     "id": "P5.2a",
+     "claim": "Bright by (3/l) = +1 equals nt.divides_some_star for every prime 5 <= l <= 5,000, and 2, 3 are dark.",
+     "rids": [
+      "U02-register-V-VII:0001",
+      "U02-register-V-VII:0006"
+     ],
+     "status": "PASS",
+     "window": "primes 5 <= l <= 5000",
+     "observed": "gates 2, mismatches 0 | 0 disagreements over 667 primes; 2 and 3 divide no star number",
+     "note": ""
+    },
+    {
+     "id": "P5.2b",
+     "claim": "Flag counts on W (nine flags) recorded; gate: the twin-lower count on W equals the twin-lower count of P4 minus the twin-lower primes below 17 (3, 5, 11) plus those near the top whose partner exceeds 10^6 (computed, both printed): i.e. the count from this sieve equals a direct recount by trial-free lookup in a second, independently built sieve (nt.primes_upto(2,000,010) as a set).",
+     "rids": [
+      "U02-register-V-VII:0007"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216}",
+     "note": ""
+    },
+    {
+     "id": "P5.3a",
+     "claim": "Instrument oracles: on the sub-window 17 <= l <= 2,000, the fast Fisher p equals nt.fisher_two_sided for all 36 tables, and the fast binomial tail equals the direct Fraction sum for all 36.",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 2, mismatches 0 | 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes",
+     "note": ""
+    },
+    {
+     "id": "P5.3b",
+     "claim": "Predictions: for each of the 36 (rule, flag) pairs, predicted(R | F) with Q equals the one with Q'.",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 2, mismatches 0 | 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3",
+     "note": ""
+    },
+    {
+     "id": "P5.3c",
+     "claim": "The 36 Fisher tests on W (m = 36): table, p, label; and for each \"association in window\" the binomial band test against predicted(R | F): observed, predicted, difference, p, label.",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 1, mismatches 0 | 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19",
+     "note": "17 of the 36 rule x flag pairs show an association on 78,492 primes, every one at the rate the sieve predicts from residue classes alone (largest |observed - predicted| 0.0054, every binomial p above 0.30). None is left over: the presence rules carry no association with the prime families beyond the congruence conditions of the families."
+    },
+    {
+     "id": "P5.3d",
+     "claim": "The register's own test (U02-register-V-VII:0007: brightness does not predict presence for A, B, G, C over 66 primes) on W: the four (rule, bright) pairs are \"independent in window\" (Fisher, m = 36 as in P5.3c).",
+     "rids": [
+      "U02-register-V-VII:0007"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 1, mismatches 0 | A, B, G, C x bright: ['independent in window', 'independent in window', 'independent in window', 'independent in window']; predicted(R | bright) = ['1/2', '1/2', '1/2', '3/8']",
+     "note": "The register's own result (brightness does not predict presence, over 66 primes) holds on 78,492 primes for A, B, G and C."
+    },
+    {
+     "id": "P5.4a",
+     "claim": "Permuted rules: each of A, B, G, C with its truth values permuted over the primes of W by a Fisher-Yates shuffle driven by the exact LCG x_(k+1) = (6364136223846793005 x_k + 1442695040888963407) mod 2^64, x_0 = 1, j = x mod (i + 1). 36 Fisher tests (m = 36).",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 1, mismatches 0 | 36 of 36 independent; smallest Fisher p p = 0.055528",
+     "note": ""
+    },
+    {
+     "id": "P5.4b",
+     "claim": "Fake characters: rules (a/l) = -1 for a in {2, 3, 6, 11, 13} (conductors 8, 12, 24, 44, 13), 45 pairs (m = 45), full pipeline with Q = lcm(conductor, 30,030).",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 1, mismatches 0 | 11 associations, 11 explained by the sieve, 0 left over, 34 independent",
+     "note": ""
+    },
+    {
+     "id": "P5.4c",
+     "claim": "Planted association (power): rule P = B with every twin-lower prime l = 1 mod 4 set present, tested against twin-lower with the prediction of B (the residue part).",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "PASS",
+     "window": "primes 17 <= l <= 10^6 (78,492)",
+     "observed": "gates 2, mismatches 0 | planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over",
+     "note": "The pipeline has power: a planted rule that depends on the twin flag beyond residues is found and left over (p < 10^-818 against the sieve band)."
+    },
+    {
+     "id": "P5.5a",
+     "claim": "For l in S6 and for 17, 19, 23: (10/l), (5/l), (7/l) (Kronecker at l = 2), l mod 24, the presence of A, B, G, C (Legendre convention, 0 = absent), the nine flags, and membership in {5, 7, 11}.",
+     "rids": [
+      "U03-fifth-operator:0066",
+      "U03-fifth-operator:0088",
+      "U01-register-I-IV:0024"
+     ],
+     "status": "PASS",
+     "window": "l in S6 and 17, 19, 23",
+     "observed": "gates 3, mismatches 0 | L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7",
+     "note": ""
+    },
+    {
+     "id": "P5.5b",
+     "claim": "Conductors: the prime factors of 40, 5, 28, 120 lie in {2, 3, 5, 7}.",
+     "rids": [
+      "U01-register-I-IV:0024",
+      "U01-register-I-IV:0045",
+      "U01-register-I-IV:0049",
+      "U01-register-I-IV:0062",
+      "U01-register-I-IV:0078",
+      "U01-register-I-IV:0093"
+     ],
+     "status": "PASS",
+     "window": "conductors; U01 and U02 records",
+     "observed": "gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]",
+     "note": "Every symbol in a register presence or sign record has d in {-3, -2, 2, 5, 7, 10}, primes {2, 3, 5, 7}: the dark lanes. 13 enters as a conductor only in U01-register-I-IV:0093, the star-lattice reach law (13/l), not a presence or sign rule."
+    },
+    {
+     "id": "P5.6a",
+     "claim": "The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. The association window starts at 17, not at 2 (section 1); the six lane primes are shown one by one in P5.5a instead. F2. The pair-flag predictions use the Hardy-Littlewood local",
+     "rids": [
+      "U01-register-I-IV:0033",
+      "U01-register-I-IV:0036",
+      "U01-register-I-IV:0039",
+      "U01-register-I-IV:0057"
+     ],
+     "status": "BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session)",
+     "window": "upload",
+     "observed": "gates 0, mismatches 0 | not run: input absent",
+     "note": "Waiting on the upload 76fe3f32."
+    }
+   ],
+   "connections": 51,
+   "dag": 4,
+   "frictions": [
+    "F1. The association window starts at 17; the six lane primes are shown one by one in P5.5a.",
+    "F2. The pair-flag predictions use the Hardy-Littlewood local model (a conjecture for twins); no pair came out left over, so no failure of that model is seen at 10^6.",
+    "F3. U02-register-V-VII:0007's p-values are over 66 primes; P5.3d compares by label only.",
+    "F4. Display only: the run prints p-values below 10^-6 as 'p < 10^-e' and others as 6-place decimals (the label rule uses the exact Fractions).",
+    "F5. The P5.6a reason contains a parenthesis, so mk.py reads the RESULT lines with a pattern that admits one; the printed lines are unchanged."
+   ]
+  },
+  "P6": {
+   "title": "Saturation of the tiers and of M by primes, unit survival on power bases, the decimal scale, the forbidden-carry table",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "79332f745bb8dcc23adfbf30726ba895df20fbe5c30e736c4076d29781d75a68",
+   "criteria": [
+    {
+     "id": "P6.1a",
+     "claim": "phi of the five moduli: 8, 48, 480, 1,440, 5,760.",
+     "rids": [
+      "U04-prime-family:0003",
+      "U04-prime-family:0037"
+     ],
+     "status": "PASS",
+     "window": "primes <= 10^6",
+     "observed": "gates 1, mismatches 0 | phi = [8, 48, 480, 1440, 5760]",
+     "note": ""
+    },
+    {
+     "id": "P6.1b",
+     "claim": "Occupied counts at each N on the grid (table printed) and N*(m) for the five moduli.",
+     "rids": [
+      "U03-fifth-operator:0016"
+     ],
+     "status": "PASS",
+     "window": "primes <= 10^6",
+     "observed": "gates 1, mismatches 0 | N* = {30: 31, 210: 419, 2310: 14557, 3003: 89519, 30030: 464561}",
+     "note": "N*(30030) = 464,561 exactly as U03-fifth-operator:0016 states; N* of 3003 is 89,519, inside the skill's 150,000."
+    },
+    {
+     "id": "P6.1c",
+     "claim": "At N = 150,000: 3,003 has all 1,440 classes occupied; 30,030 has 5,760 - 177 = 5,583 occupied (177 missing; the brief's quotation of the skill: 96.9%).",
+     "rids": [
+      "U03-fifth-operator:0016",
+      "U04-prime-family:0037"
+     ],
+     "status": "PASS",
+     "window": "primes <= 10^6",
+     "observed": "gates 2, mismatches 0 | 3003: 1440 of 1440 occupied; 30030: 177 missing, 5583 of 5760 occupied = 96.92%",
+     "note": ""
+    },
+    {
+     "id": "P6.1d",
+     "claim": "The missing classes of 30,030 at N = 150,000: exact histograms of r mod 3, 7, 11, 13 (and mod 5, 2 for completeness), and for each q in {3, 7, 11, 13} the dispersion D_q = sum over the q - 1 unit classes c mod q of (n_c - E)^2 / E with E = (number missing)/(q - 1), as an exact Fraction, and D_q / (q - 2).",
+     "rids": [
+      "U03-fifth-operator:0016"
+     ],
+     "status": "FAIL",
+     "window": "primes <= 10^6",
+     "observed": "gates 2, mismatches ['largest normalised dispersion'] | D/(q-2): {3: '1.2711', 7: '0.2813', 11: '0.9799', 13: '1.0123'}; largest at q = 3",
+     "note": "Under my reading (largest exact dispersion over the four transport lanes), the missing classes spread most unevenly mod 3 (81 vs 96), with 13 second (1.0123 against 1.2711). The mod-13 histogram leans to the upper residues (classes 1..4 hold 40 of 177, classes 9..12 hold 70). 'Clustering in the 13-lane' may name that lean or another measure; the statement stays open for Acid's definition."
+    },
+    {
+     "id": "P6.2a",
+     "claim": "On the bases 9 * 25 * 49 * 11 * 13 = 1,576,575, 27 * 25 * 49 * 11 * 13 = 4,729,725 and 27 * 125 * 49 * 11 * 13 = 23,648,625 (all three marked in full, no scaled-down analogue needed): twin survival (g = 2) = 33/128 and gap-6 survival = 33/64 on each, by marking and by the CRT product.",
+     "rids": [
+      "U04-prime-family:0056",
+      "U04-prime-family:0057"
+     ],
+     "status": "PASS",
+     "window": "residues of the three power bases (counting only)",
+     "observed": "gates 2, mismatches 0 | all three bases: twin 33/128 = 25.78%, gap-6 33/64 = 51.56%",
+     "note": ""
+    },
+    {
+     "id": "P6.3a",
+     "claim": "Gaps 2, 4, 6, 12, 30 on the three moduli: marking = CRT product, 15 of 15.",
+     "rids": [
+      "U04-prime-family:0056",
+      "U04-prime-family:0146"
+     ],
+     "status": "PASS",
+     "window": "residues mod 30030, 3003, 210",
+     "observed": "gates 1, mismatches 0 | 15 of 15; 30030 twin 33/128, gap-30 11/16; 210 twin 5/16",
+     "note": ""
+    },
+    {
+     "id": "P6.4a",
+     "claim": "gcd(p, 10,000) for p in S6: 2 and 5 give p, the others 1; gcd(3,003, 10,000) = 1; 3,003 * 10 = 30,030; phi(3,003) = 1,440; 10,000 = 2^4 * 5^4.",
+     "rids": [
+      "U04-prime-family:0037",
+      "U04-prime-family:0038"
+     ],
+     "status": "PASS",
+     "window": "S6 and 10000",
+     "observed": "gates 5, mismatches 0 | gcd(p, 10000) = [2, 1, 5, 1, 1, 1]; parking {2, 5}; transport {3, 7, 11, 13} coprime; gcd(3003, 10000) = 1",
+     "note": ""
+    },
+    {
+     "id": "P6.5a",
+     "claim": "The skill's numbers as quoted by the brief, base [2, 3, 5, 7]: twin 75.0%, SG 68.75%, cousin 87.5%, sexy 93.75%, Goldbach 43.75%. The definition is not stated in any source available here. The run computes, for twin, cousin, sexy and SG on 210, six exactly stated candidates and prints each as a Fraction and percent: K1 = 1 - (unit survival); K2 = 1 - (survival over all 210 residues: r and partner ",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0056",
+      "U04-prime-family:0057"
+     ],
+     "status": "BLOCKED(definition not stated; no candidate of six matches all four)",
+     "window": "residues mod 210",
+     "observed": "gates 0, mismatches 0 | full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}",
+     "note": "Without the definition no candidate gives all four numbers. K3 and K6 give twin 75.0% exactly, K1 and K5 give SG 68.75% exactly; none separates twin from cousin, which the skill's table does (75.0 vs 87.5)."
+    },
+    {
+     "id": "P6.6a",
+     "claim": "The skill's saturation numbers, power-base percentages and forbidden-carry table re-read from the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before the run F1. \"Clustering in the 13-lane\" has no stated measure; P6.1d uses an exact dispersion statistic as my reading and says so. F2. P6.5: no definition of \"forbidden carry ratio\" exists in the sources a",
+     "rids": [
+      "U03-fifth-operator:0016",
+      "U04-prime-family:0037"
+     ],
+     "status": "BLOCKED(the skill text is not present in this session)",
+     "window": "upload texts",
+     "observed": "gates 0, mismatches 0 | not run: input absent",
+     "note": "Waiting on the skill text."
+    }
+   ],
+   "connections": 17,
+   "dag": 5,
+   "frictions": [
+    "F1. 'Clustering in the 13-lane' has no stated measure; P6.1d used an exact dispersion statistic as my reading. Under it 3, not 13, is the most uneven lane; this is a statement about my reading, not about the skill's.",
+    "F2. No definition of 'forbidden carry ratio' exists in the sources available here; the six candidates are mine, and two numbers of the table (twin 75.0, SG 68.75) are each matched by some candidate.",
+    "F3. K1 gives 68.75% for twin, cousin and SG alike on 210, as computed by hand in the prereg."
+   ]
+  },
+  "P7": {
+   "title": "Lane arithmetic of S6: Fibonacci entry, Pisano, characters and splitting, groups, roles by cross-reference",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "fce0db84aa0bb9a423f6f5d65d0ca387bb6ce0c93518284de5dc9ba1ef4543ba",
+   "criteria": [
+    {
+     "id": "P7.1a",
+     "claim": "alpha(p) for p in S6: 3, 4, 5, 8, 10, 7, with F(alpha) = 2, 3, 5, 21 = 3 * 7, 55 = 5 * 11, 13; prime entry for 2, 3, 5, 13 and composite entry for 7 and 11 (the skill's table as the brief quotes it).",
+     "rids": [
+      "U04-prime-family:0138"
+     ],
+     "status": "PASS",
+     "window": "S6; primes <= 100 (table) and <= 1000 (divisibility)",
+     "observed": "gates 3, mismatches 0 | alpha = [3, 4, 5, 8, 10, 7]; F(alpha) = [2, 3, 5, 21, 55, 13]; composite entry at 7 (21 = [3, 7]) and 11 (55 = [5, 11])",
+     "note": ""
+    },
+    {
+     "id": "P7.1b",
+     "claim": "Pisano periods of the lanes: pi(2..13) = 3, 8, 20, 16, 10, 28, and pi(30,030) = 1,680 = lcm of the six (U04-prime-family:0138), computed both directly (iterating mod 30,030) and as the lcm.",
+     "rids": [
+      "U04-prime-family:0138"
+     ],
+     "status": "PASS",
+     "window": "S6; primes <= 100 (table) and <= 1000 (divisibility)",
+     "observed": "gates 3, mismatches 0 | pi(p) = [3, 8, 20, 16, 10, 28]; pi(30030) = 1680 direct, lcm 1680",
+     "note": ""
+    },
+    {
+     "id": "P7.1c",
+     "claim": "Fibonacci numbers that are primes <= 100: {2, 3, 5, 13, 89}; 7 and 11 are not Fibonacci numbers.",
+     "rids": [
+      "U04-prime-family:0138"
+     ],
+     "status": "PASS",
+     "window": "S6; primes <= 100 (table) and <= 1000 (divisibility)",
+     "observed": "gates 2, mismatches 0 | Fibonacci primes <= 100: [2, 3, 5, 13, 89]; 7 and 11 are not Fibonacci numbers",
+     "note": ""
+    },
+    {
+     "id": "P7.1d",
+     "claim": "alpha(p) divides p - (5/p) for every prime p <= 1,000 with p != 5 (Lagrange; MENTIONED, checked here), alpha(5) = 5; and pi(p) divides p - 1 when (5/p) = 1, 2(p + 1) when (5/p) = -1 (p != 2, 5).",
+     "rids": [
+      "U04-prime-family:0138"
+     ],
+     "status": "PASS",
+     "window": "S6; primes <= 100 (table) and <= 1000 (divisibility)",
+     "observed": "gates 3, mismatches 0 | 0 failures of either divisibility over 168 primes",
+     "note": ""
+    },
+    {
+     "id": "P7.2a",
+     "claim": "Kronecker (D/p) for p in S6 and D in {-1, 2, 3, 5, 6, 7, 10, 11, 13, -3, -4}, with p mod 4, 8, 12, 24: table printed.",
+     "rids": [
+      "U02-register-V-VII:0006",
+      "core-laws-01:0011"
+     ],
+     "status": "PASS",
+     "window": "p in S6",
+     "observed": "gates 2, mismatches 0 | (5/p) = [-1, -1, 0, -1, 1, -1]; (-3/p) = [-1, 0, -1, 1, -1, 1]",
+     "note": ""
+    },
+    {
+     "id": "P7.2b",
+     "claim": "Splitting in the five fields, lane by lane, predicted (by hand, from the residues): Q(sqrt 5): inert, inert, ramified, inert, split, inert; Q(sqrt 10): ramified, split, ramified, inert, inert, split; Q(sqrt 7): ramified, split, inert, ramified, inert, inert; Q(i): ramified, inert, split, inert, inert, split; Q(sqrt -3): inert, ramified, inert, split, inert, split.",
+     "rids": [
+      "core-laws-01:0011"
+     ],
+     "status": "PASS",
+     "window": "p in S6",
+     "observed": "gates 1, mismatches 0 | Q(sqrt 5): inert inert ramified inert split inert; Q(sqrt 10): ramified split ramified inert inert split; Q(sqrt 7): ramified split inert ramified inert inert; Q(i): ramified inert split inert inert split; Q(sqrt -3): inert ramified inert split inert split",
+     "note": ""
+    },
+    {
+     "id": "P7.2c",
+     "claim": "The ramified lanes of the three presence fields (discriminants 5, 40, 28) are {5}, {2, 5}, {2, 7}: all dark lanes; 11 and 13 are unramified in all five fields.",
+     "rids": [
+      "core-laws-01:0011",
+      "U02-register-V-VII:0006"
+     ],
+     "status": "PASS",
+     "window": "p in S6",
+     "observed": "gates 2, mismatches 0 | ramified {'Q(sqrt 5)': [5], 'Q(sqrt 10)': [2, 5], 'Q(sqrt 7)': [2, 7], 'Q(i)': [2], 'Q(sqrt -3)': [3]}; inert-reading families per lane {2: ['B'], 3: ['B'], 5: ['G'], 7: ['A', 'B'], 11: ['A', 'G'], 13: ['B', 'G']}",
+     "note": "Read through core-laws-01:0011 (presence = l inert in Q(sqrt d)), the inert reading would place B at lanes 2 and 3 and G at lane 5; the register states its rules for primes where its Legendre symbol is defined, and the reading at 2 is outside it."
+    },
+    {
+     "id": "P7.3a",
+     "claim": "Lane table: group order p - 1 = 1, 2, 4, 6, 10, 12; factorizations 1, 2, 2^2, 2 * 3, 2 * 5, 2^2 * 3; the lanes dividing p - 1: {}, {2}, {2}, {2, 3}, {2, 5}, {2, 3}; smallest primitive root 1, 2, 2, 3, 2, 2.",
+     "rids": [
+      "U04-prime-family:0031"
+     ],
+     "status": "PASS",
+     "window": "S6; units mod 30030",
+     "observed": "gates 3, mismatches 0 | orders [1, 2, 4, 6, 10, 12]; lanes in p - 1: [[], [2], [2], [2, 3], [2, 5], [2, 3]]; primitive roots [1, 2, 2, 3, 2, 2]",
+     "note": ""
+    },
+    {
+     "id": "P7.3b",
+     "claim": "phi(30,030) = 5,760 = 2^7 * 3^2 * 5, and the exponent of (Z/30,030)^* is lcm(1, 2, 4, 6, 10, 12) = 60 (so no element of order above 60, and some of order 60; checked by computing the order of every unit).",
+     "rids": [
+      "U04-prime-family:0003"
+     ],
+     "status": "PASS",
+     "window": "S6; units mod 30030",
+     "observed": "gates 4, mismatches 0 | 5760 units; largest order 60, attained by 3072 units",
+     "note": ""
+    },
+    {
+     "id": "P7.3c",
+     "claim": "Roles recorded as STATED (no gate, no computation): 2 and 5 parking, 3 fabric and transport, 7 bridge, 11 shadow, 13 boundary, lane 1 time; tiers fabric {2, 3}, measurement {5, 7, 11}, boundary {13}. The node passes when the table is printed with every role marked STATED. ### P7.4 Arithmetic forms of the roles, by cross-reference (brief P7.4) - **P7.4a** \"13 provides capacity not structure\": 13 is",
+     "rids": [
+      "U04-prime-family:0031",
+      "U04-prime-family:0144",
+      "U06-briefing-cascade:0015",
+      "U06-briefing-cascade:0016",
+      "U06-briefing-cascade:0017",
+      "U06-briefing-cascade:0018",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "PASS",
+     "window": "S6; units mod 30030",
+     "observed": "gates 1, mismatches 0 | 7 roles recorded as STATED",
+     "note": "Roles are the owner's labels; nothing here computes them."
+    },
+    {
+     "id": "P7.4a",
+     "claim": "\"13 provides capacity not structure\": 13 is outside {5, 7, 11} (P2.2b PASS) and is the first prime with dim S_{p-1} > 0 (P3.3d PASS).",
+     "rids": [
+      "U04-prime-family:0026",
+      "U04-prime-family:0028",
+      "U05-fifth2-offbyone:0028"
+     ],
+     "status": "PASS",
+     "window": "results P2, P3, P4",
+     "observed": "gates 1, mismatches 0 | P2.2b PASS; P3.3d PASS",
+     "note": ""
+    },
+    {
+     "id": "P7.4b",
+     "claim": "\"11 shadow\": 11 is the lane outside VSC(12) (P3.2a PASS) and 2,730 * 11 = M.",
+     "rids": [
+      "U04-prime-family:0024",
+      "U05-fifth2-offbyone:0027"
+     ],
+     "status": "PASS",
+     "window": "results P2, P3, P4",
+     "observed": "gates 2, mismatches 0 | P3.2a PASS; 2730 * 11 = 30030",
+     "note": ""
+    },
+    {
+     "id": "P7.4c",
+     "claim": "\"7 bridge\": the brief writes \"7 is the only lane that is both Ramanujan (5, 7, 11) and in the transport core\". Computed here: {5, 7, 11} meet {3, 7, 11, 13} in {7, 11}, so as written it is two lanes, not one (F1). The exact form that singles out 7: {5, 7, 11} meet {3, 7, 11, 13} meet VSC(12) = {7} (11 is excluded from VSC(12)).",
+     "rids": [
+      "U06-briefing-cascade:0017",
+      "U06-briefing-cascade:0039",
+      "U04-prime-family:0031"
+     ],
+     "status": "PASS",
+     "window": "results P2, P3, P4",
+     "observed": "gates 3, mismatches 0 | S_R meet T = [7, 11]; meet VSC(12) = [7]; P4.4b PASS",
+     "note": "As the brief wrote it ('7 is the only lane both Ramanujan and transport') the set is {7, 11}; adding the weight-12 Bernoulli condition (VSC(12)) leaves 7 alone (F1)."
+    },
+    {
+     "id": "P7.6a",
+     "claim": "The skill's Fibonacci table and tier sentences re-read in the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before the run F1. P7.4c: \"7 is the only lane both Ramanujan and transport\" names two lanes as written ({7, 11}); the form with VSC(12) names 7 alone. Carried as a correction of the brief's wording. F2. The 'stability is a prime phenomenon (F(4) = ",
+     "rids": [
+      "U04-prime-family:0031",
+      "U04-prime-family:0144",
+      "U06-briefing-cascade:0015",
+      "U06-briefing-cascade:0016",
+      "U06-briefing-cascade:0017",
+      "U06-briefing-cascade:0018",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "BLOCKED(the skill text is not present in this session)",
+     "window": "skill text",
+     "observed": "gates 0, mismatches 0 | not run: input absent",
+     "note": "Waiting on the skill text."
+    }
+   ],
+   "connections": 33,
+   "dag": 4,
+   "frictions": [
+    "F1. The brief's '7 is the only lane both Ramanujan and in the transport core' names {7, 11}; the form with VSC(12) names 7 alone. The brief's wording is corrected; the role stays as the owner states it.",
+    "F2. 'Stability is a prime phenomenon; analyzability is a composite phenomenon' has no arithmetic form here and is recorded as STATED."
+   ]
+  },
+  "P8": {
+   "title": "Order 34, the outer primes, the Dresden sister and configuration, readability of the 426 targets",
+   "run_kind": "CRAM run",
+   "prereg_sha256": "9c80797437eaf8c3ba4d57bfab2b851dff112ebf77500b28e60c79f2200536f1",
+   "criteria": [
+    {
+     "id": "P8.1a",
+     "claim": "Table for 17, 19, 23, 31, 37, 61, 71, 73: p mod 12 and bright/dark, twin/cousin/sexy neighbours among S6 and the eight, alpha(p) (rank of apparition), p - 1 and p + 1 factorizations with the S6 lanes dividing each, and (5/p), (10/p), (7/p).",
+     "rids": [
+      "U05-fifth2-offbyone:0037",
+      "U05-fifth2-offbyone:0183"
+     ],
+     "status": "PASS",
+     "window": "the eight outer primes; primes <= 1000",
+     "observed": "gates 4, mismatches 0 | bright [23, 37, 61, 71, 73]; dark [17, 19, 31]; alpha [9, 18, 24, 30, 19, 15, 70, 37]; 23 - 1 = 2 * 11, 23 + 1 = 2^3 * 3",
+     "note": ""
+    },
+    {
+     "id": "P8.1b",
+     "claim": "(17, 19) is the first twin pair above 13, and (11, 13), (17, 19) are consecutive twin pairs. None of the eight is in {5, 7, 11} (P2.2b PASS: no other prime l <= 101 has a rate-1 class).",
+     "rids": [
+      "U06-briefing-cascade:0019",
+      "U06-briefing-cascade:0038"
+     ],
+     "status": "PASS",
+     "window": "the eight outer primes; primes <= 1000",
+     "observed": "gates 2, mismatches 0 | twin pairs [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43)]; next after (11, 13) is (17, 19); P2.2b PASS",
+     "note": ""
+    },
+    {
+     "id": "P8.1c",
+     "claim": "U02-register-V-VII:0046: the Dresden numbers 260, 365, 584, 780, 819, 11960, 18980 factor over {2, 3, 5, 7} and {13, 23, 73}, and 13, 23, 73 are bright.",
+     "rids": [
+      "U02-register-V-VII:0046"
+     ],
+     "status": "PASS",
+     "window": "the eight outer primes; primes <= 1000",
+     "observed": "gates 2, mismatches 0 | outer factors [13, 23, 73], residues mod 12 [1, 11, 1]",
+     "note": ""
+    },
+    {
+     "id": "P8.2a",
+     "claim": "11,960 = 2^3 * 5 * 13 * 23; d = gcd(M, 11,960) = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23; 23 enters only through the reduced modulus (23 does not divide 130). Also 11,960 = 46 * 260 = 920 * 13 (U04-prime-family:0136).",
+     "rids": [
+      "U04-prime-family:0136",
+      "U05-fifth2-offbyone:0047"
+     ],
+     "status": "PASS",
+     "window": "Dresden configuration; 426 targets x 4096 sources",
+     "observed": "gates 6, mismatches 0 | 11960 = [2, 2, 2, 5, 13, 23]; d = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23",
+     "note": "[CRAM run]"
+    },
+    {
+     "id": "P8.2b",
+     "claim": "Preflight of the Dresden configuration: sisters (260, 365, 584, 819, 242, 11960, 36, 530, 23, 37), extension (17, 19).",
+     "rids": [
+      "U05-fifth2-offbyone:0284"
+     ],
+     "status": "PASS",
+     "window": "Dresden configuration; 426 targets x 4096 sources",
+     "observed": "gates 2, mismatches 0 | guarded [2, 3, 5, 7, 11, 13]; R = 126594665989227435516; reduced moduli [2, 73, 292, 3, 11, 92, 6, 53, 23, 37, 17, 19]",
+     "note": "[CRAM run]"
+    },
+    {
+     "id": "P8.2c",
+     "claim": "Readability of T426 under the Dresden configuration: the readable set printed (count among 1..420 and the six named targets).",
+     "rids": [
+      "U03-fifth-operator:0131",
+      "U05-fifth2-offbyone:0047"
+     ],
+     "status": "PASS",
+     "window": "Dresden configuration; 426 targets x 4096 sources",
+     "observed": "gates 3, mismatches 0 | 154 of 426 readable (151 of 1..420); 630784 transductions, 0 disagreements; 272 refusals, all naming sister_for; 484 -> sister 484",
+     "note": "Under the Dresden configuration 154 of the 426 targets are readable by one reading each; every other target is refused with the sister that would read it. 484 needs K mod 22, which no single reading gives (242 gives K mod 11): sister_for(484) = 484 (F2). [CRAM run]"
+    },
+    {
+     "id": "P8.3a",
+     "claim": "gcd(30030, 34) = 2, h_34 = 17. On the five-sister schedule (260, 365, 584, 819, 242) transduce(34) is refused naming sister_for(34) = 17; with extension lane 17 declared, or with sister 34 declared, it is accepted and equals X mod 34 on the 4,096 sources of P8.2c.",
+     "rids": [
+      "U05-fifth2-offbyone:0037",
+      "U05-fifth2-offbyone:0075",
+      "U05-fifth2-offbyone:0281"
+     ],
+     "status": "PASS",
+     "window": "five-sister schedule and four extensions; 4096 sources",
+     "observed": "gates 3, mismatches 0 | refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements",
+     "note": "[CRAM run]"
+    },
+    {
+     "id": "P8.3b",
+     "claim": "22 = 2 * 11 is in-basis: gcd(30030, 22) = 22, h = 1, transduce(22) = X mod 22 with no sister.",
+     "rids": [
+      "U05-fifth2-offbyone:0047"
+     ],
+     "status": "PASS",
+     "window": "five-sister schedule and four extensions; 4096 sources",
+     "observed": "gates 2, mismatches 0 | h_22 = 1; 4096 transductions, 0 disagreements",
+     "note": "[CRAM run]"
+    },
+    {
+     "id": "P8.3c",
+     "claim": "Table for b = 2p, p prime <= 50, on the five-sister schedule: h_b, readable, sister_for(b).",
+     "rids": [
+      "U05-fifth2-offbyone:0047"
+     ],
+     "status": "PASS",
+     "window": "five-sister schedule and four extensions; 4096 sources",
+     "observed": "gates 2, mismatches 0 | readable for p in [2, 3, 5, 7, 11, 13]; h = sister_for = p for [17, 19, 23, 29, 31, 37, 41, 43, 47]",
+     "note": "[CRAM run]"
+    },
+    {
+     "id": "P8.3d",
+     "claim": "docs-reviews-01:0448: \"the universal order-34 query is recoverable exactly when 17 | H\" (H the quotient resolution). Checked on configurations: five sisters (R without 17), five sisters + extension 17, five + 34, five + 60061, five + 51: readable(34) is True exactly when 17 | R.",
+     "rids": [
+      "docs-reviews-01:0446",
+      "docs-reviews-01:0448"
+     ],
+     "status": "PASS",
+     "window": "five-sister schedule and four extensions; 4096 sources",
+     "observed": "gates 1, mismatches 0 | (readable 34, 17 | R): {'five': (False, False), 'ext17': (True, True), 'sis34': (True, True), 'sis60061': (True, True), 'sis51': (True, True)}",
+     "note": "Holds on the five configurations: the order-34 query is readable exactly when 17 divides R. [CRAM run]"
+    },
+    {
+     "id": "P8.6a",
+     "claim": "Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session). ## 3. Frictions known before the run F1. The corrected contract calls 23 a \"declared carried/dependent register\"; AGENTS.md has no separate carried slot, so 23 and 37 are declared as d = 1 sisters (as tools/replay_contract_controls.py's Dresden configuration doe",
+     "rids": [
+      "U05-fifth2-offbyone:0037",
+      "U05-fifth2-offbyone:0047"
+     ],
+     "status": "BLOCKED(the uploads are not present in this session)",
+     "window": "uploads",
+     "observed": "gates 0, mismatches 0 | not run: inputs absent",
+     "note": "Waiting on the uploads."
+    }
+   ],
+   "connections": 19,
+   "dag": 3,
+   "frictions": [
+    "F1. 23 and 37 are declared as d = 1 sisters, the AGENTS.md form of the corrected contract's 'declared carried/dependent register'; nothing beyond the readings is kept in State.",
+    "F2. 484 is refused under the Dresden configuration although 242 is a sister; a sister at 484 reads it."
+   ]
+  },
   "R27": {
    "title": "Regenerate the 1.4M-term series for both register primes and replay the closure laws (n11)",
    "run_kind": "offline exact-integer batch",
@@ -4327,9 +5543,9 @@
   }
  ],
  "totals": {
-  "PASS": 243,
-  "FAIL": 23,
-  "BLOCKED": 11,
+  "PASS": 323,
+  "FAIL": 24,
+  "BLOCKED": 18,
   "NOT_RUN": 2
  }
 }
