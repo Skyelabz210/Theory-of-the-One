@@ -46,14 +46,22 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [P2](tests/P2/) | Ramanujan congruences p(5n+4), p(7n+5), p(11n+6) and the completeness of {5,7,11} in the tested window | batch | 36 | 3 | 0 | 0 |
 | [P3](tests/P3/) | von Staudt-Clausen, Bernoulli denominators, level-one dimensions, Delta and tau, and the lane weights p - 1 | batch | 20 | 0 | 1 | 0 |
 | [P4](tests/P4/) | Prime gaps, family pairs inside S6, uniqueness statements and gap corridors | batch | 17 | 0 | 1 | 0 |
+| [P4b](tests/P4b/) | Sophie Germain flags for p <= 10^6 with the partner searched through 2,000,003 (follow-up to P4.3b) | batch | 6 | 0 | 0 | 0 |
 | [P5](tests/P5/) | Presence rules of the register against the prime family flags: association, sieve coupling and conductors | batch | 14 | 0 | 1 | 0 |
 | [P6](tests/P6/) | Saturation of the tiers and of M by primes, unit survival on power bases, the decimal scale, the forbidden-ca… | batch | 6 | 1 | 2 | 0 |
 | [P7](tests/P7/) | Lane arithmetic of S6: Fibonacci entry, Pisano, characters and splitting, groups, roles by cross-reference | batch | 13 | 0 | 1 | 0 |
 | [P8](tests/P8/) | Order 34, the outer primes, the Dresden sister and configuration, readability of the 426 targets | CRAM run | 10 | 0 | 1 | 0 |
 
-**Totals over 28 finished tests (excluding the replay table below):** PASS 323, FAIL 24, BLOCKED 18, NOT_RUN 2 criteria.
+### Cylinder frame (the StarLift cylinder at the 36 | 37 star)
+
+| test | what | kind | PASS | FAIL | BLOCKED | NOT_RUN |
+|---|---|---|---|---|---|---|
+| [CY0](tests/CY0/) | replay of the owner's verifier, number by number against the paper | batch | 10 | 0 | 0 | 0 |
+
+**Totals over 30 finished tests (excluding the replay table below):** PASS 339, FAIL 24, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
+Cylinder frame (36 | 37) tests finished: 1 of 11 planned (CY0); not yet finished: CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8, CY9, CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -292,11 +300,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**32 of 65 shards started, 20 ledger-complete; 10850 records; 700 ledger lines of 2545 assigned files.**
+**32 of 65 shards started, 20 ledger-complete; 10998 records; 700 ledger lines of 2545 assigned files.**
 
-Records by kind: result 2825, observation 1285, test_node 1211, definition 1041, rule 1008, theorem 821, law 391, identity 391, control 329, correction 266, decision 255, gate 248, open_question 232, lemma 214, ...
+Records by kind: result 2891, observation 1303, test_node 1211, definition 1053, rule 1020, theorem 824, identity 404, law 393, control 330, correction 266, decision 257, gate 248, open_question 232, lemma 215, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10850 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10998 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -309,7 +317,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | U05-fifth2-offbyone | 2 | 2 | 298 | complete |
 | U06-briefing-cascade | 2 | 2 | 250 | complete |
 | U07-emission-census | 20 | 20 | 158 | complete |
-| U08-starlift-cylinder | 2 | 0 | 0 | not started |
+| U08-starlift-cylinder | 2 | 0 | 148 | not started |
 | core-laws-01 | 44 | 44 | 633 | complete |
 | crc-01 | 104 | 0 | 0 | not started |
 | crc-02 | 36 | 0 | 0 | not started |
@@ -492,9 +500,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**148 nodes: 51 PASS, 6 FAIL, 34 BLOCKED, 57 PENDING.**
+**151 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 59 PENDING.**
 
-<details open><summary>PENDING: 57 nodes</summary>
+<details open><summary>PENDING: 59 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -555,6 +563,8 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | P3-D6 | P3 | The weights whose Bernoulli denominator uses S6 lanes only. | is the set unbounded? preregister a count to k = 10^5 by the rule |
 | P4-D4 | P4 | '7 bridge: verified 74% of gap-6 information' (U04-prime-family:0031, U06-briefing-cascade:0017). | needs the definition of 'gap-6 information' from the skill text or Acid; then preregister |
 | P5-D3 | P5 | 13 as a conductor: the star-lattice reach law (13/l) of U01-register-I-IV:0093. | test the reach law 24 S_n - 1 = (12n - 6)^2 - 13 against the classes n = (6 +- sqrt 13) 12^-1 mod l for primes to 10^5, preregistered |
+| CY0-D1 | CY0 | Any differing number between paper and receipt is a finding about the paper or the script, not a refutation of the law | ask the owner which of the two is intended; record both |
+| CY0-D2 | CY0 | The script is a reference verifier with finite windows (10^7, 10^5, 10^9 for the cubic shells) | run CY6 (10^8), CY8 (k <= 400,000), CY9 (c <= 10^7) |
 
 </details>
 
@@ -612,7 +622,7 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 
 </details>
 
-<details><summary>PASS: 51 nodes</summary>
+<details><summary>PASS: 52 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -667,6 +677,7 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | P7-D3 | P7 | '7 bridge' in arithmetic form: {5, 7, 11} meet {3, 7, 11, 13} meet VSC(12) = {7}. | confirm with Acid that this is the reading of 'bridge' wanted; the brief's shorter form names {7, 11} |
 | P8-D1 | P8 | The outer prime 23 relates to S6 through 23 - 1 = 2 * 11 (lanes 2 and 11) and 23 + 1 = 2^3 * 3. | if the rim role of 23 is meant to rest on 22 = 2 * 11 (the lanes the sisters phase-lock to), state it and test it against 17 and 19 (16, 18) |
 | P8-D2 | P8 | Dresden readability: 154 of 426 targets readable under the Dresden configuration. | decide with Acid which of the refused targets the Dresden domain needs (e.g. 484, 1955), and declare their sister_for values |
+| P4b-D1 | P4b | P4's recorded SG count of 4,324 in the 'flags' line is the pair count; the flag count the P4 preregistration defines is 7,746. | none for P4 (its gates never used the SG flag count); tests/P4/ERRATUM_2026-12-31.md points here |
 
 </details>
 
@@ -993,16 +1004,34 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(153 test-recorded frictions in total)
+<details><summary>P4b: 2</summary>
+
+- F1. The preregistration says '(32,787 numbers)' for range(20001, 2000004, 61); the exact size is 32,460. A counting slip in a stated size, not in a gate. The registered text is not edited.
+- F2. Source of the finding: the automated reviewer of PR 40 (comment on tests/P4/run.py line 142). It was checked against the code first. P4 itself is not edited; its result.json says 'SG 4324 pairs', which is right for pairs.
+
+</details>
+
+<details><summary>CY0: 5</summary>
+
+- The verifier is not a CRAM run: it loads the Safe Basis primes only as multipliers for the order table, and it never forms sister trays or lanes. It is replayed as the owner's own offline tool.
+- Windows are finite (primes to 10^7, k to 100,000, cubic shells to 10^9). The paper says so; this replay does not widen them (the later nodes do).
+- F-run. First run: CY0.2 reported FAIL because the gate counted the three bytes literals of the owner's sieve (b'\1', b'\0\0', b'\0', lines 22, 23, 26) as non-integer constants. The preregistration asks for no float literal; the gate was corrected to float and complex constants and the test was rerun. The first run's files are kept (out_first_run.txt, run_console_first_run.txt, run_meta_first_run.json); every other node gave the same numbers in both runs.
+- F-extra. Mutants (e) and (f) of the owner's script (depth digit; ladder) were run in addition to the four registered ones and are recorded only: both are refused at the check they break.
+- F-label. The receipt's sign labels map to the paper's words as quadratic_residue = positive (332,041) and quadratic_nonresidue = negative (332,526).
+
+</details>
+
+(160 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 20 of 65 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10850 records; it is rebuilt after the collectors finish |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10998 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 1 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 

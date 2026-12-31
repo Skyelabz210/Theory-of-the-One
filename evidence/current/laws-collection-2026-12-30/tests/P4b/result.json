@@ -1,0 +1,400 @@
+{
+ "tid": "P4b",
+ "title": "Sophie Germain flags for p <= 10^6 with the partner searched through 2,000,003 (follow-up to P4.3b)",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "908571d5f424f6e39ac53e3150d3b6a1f93e28dc48679e6b77b1b60909f40de7",
+ "criteria": [
+  {
+   "id": "P4b.1",
+   "claim": "The sieve to 2,000,003 agrees with trial division (n <= 20,000) and with Miller-Rabin (every 61st n up to 2,000,003).",
+   "rids": [
+    "U04-prime-family:0014"
+   ],
+   "status": "PASS",
+   "window": "n <= 2,000,003",
+   "observed": "gates 2, mismatches 0 | 0 disagreements over 20001 integers (trial division) and 32460 integers (Miller-Rabin); 148934 primes in the table",
+   "note": ""
+  },
+  {
+   "id": "P4b.2",
+   "claim": "The SG flag count for p <= 10^6 with the partner searched in the whole table is 7,746 = 7,742 (P5.2b) + 4 (p = 2, 3, 5, 11); an independent recount agrees.",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054",
+    "U04-prime-family:0057",
+    "U04-prime-family:0146",
+    "U06-briefing-cascade:0019"
+   ],
+   "status": "PASS",
+   "window": "p <= 10^6; partner <= 2,000,001",
+   "observed": "gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W",
+   "note": ""
+  },
+  {
+   "id": "P4b.3",
+   "claim": "The window effect: 4,324 SG flags have 2p + 1 <= 1,000,100 (P4's recorded value, equal to the safe-prime count) and 3,422 have a larger partner.",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054"
+   ],
+   "status": "PASS",
+   "window": "p <= 10^6",
+   "observed": "gates 3, mismatches 0 | 4324 + 3422 = 7746 SG flags; 4324 safe primes",
+   "note": ""
+  },
+  {
+   "id": "P4b.4",
+   "claim": "The other seven flags of P4.3b recomputed in the full table equal P4's recorded values; only the SG flag was affected.",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054",
+    "U04-prime-family:0057",
+    "U04-prime-family:0146",
+    "U06-briefing-cascade:0019"
+   ],
+   "status": "PASS",
+   "window": "p <= 10^6",
+   "observed": "gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}",
+   "note": ""
+  },
+  {
+   "id": "P4b.5",
+   "claim": "The eight flags on W = primes 17 <= p <= 10^6 equal the counts printed by P5.2b.",
+   "rids": [
+    "U04-prime-family:0014",
+    "U04-prime-family:0054"
+   ],
+   "status": "PASS",
+   "window": "17 <= p <= 10^6",
+   "observed": "gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321}",
+   "note": ""
+  },
+  {
+   "id": "P4b.6",
+   "claim": "Forcing statements over all 7,746 SG flags: p > 3 has p = 2 mod 3 and p > 5 has p mod 5 in {1, 3, 4}.",
+   "rids": [
+    "U04-prime-family:0054",
+    "U04-prime-family:0057"
+   ],
+   "status": "PASS",
+   "window": "7,746 SG primes",
+   "observed": "gates 2, mismatches 0 | 0 exceptions among 7746 SG primes; p = 3 is the SG prime with p = 0 mod 3",
+   "note": ""
+  }
+ ],
+ "connections": [
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.1",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 disagreements over 20001 integers (trial division) and 32460 integers (Miller-Rabin); 148934 primes in the table",
+   "window": "n <= 2,000,003"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.2",
+   "result": "holds in the window: gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W",
+   "window": "p <= 10^6; partner <= 2,000,001"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.2",
+   "result": "holds in the window: gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W",
+   "window": "p <= 10^6; partner <= 2,000,001"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.2",
+   "result": "holds in the window: gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W",
+   "window": "p <= 10^6; partner <= 2,000,001"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.2",
+   "result": "holds in the window: gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W",
+   "window": "p <= 10^6; partner <= 2,000,001"
+  },
+  {
+   "rid": "U06-briefing-cascade:0019",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.2",
+   "result": "holds in the window: gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W",
+   "window": "p <= 10^6; partner <= 2,000,001"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.3",
+   "result": "holds in the window: gates 3, mismatches 0 | 4324 + 3422 = 7746 SG flags; 4324 safe primes",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.3",
+   "result": "holds in the window: gates 3, mismatches 0 | 4324 + 3422 = 7746 SG flags; 4324 safe primes",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "family": "twin",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.4",
+   "result": "holds in the window: gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "family": "twin",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.4",
+   "result": "holds in the window: gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "family": "twin",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.4",
+   "result": "holds in the window: gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0146",
+   "edge": {
+    "family": "twin",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.4",
+   "result": "holds in the window: gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U06-briefing-cascade:0019",
+   "edge": {
+    "family": "twin",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.4",
+   "result": "holds in the window: gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}",
+   "window": "p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0014",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.5",
+   "result": "holds in the window: gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321}",
+   "window": "17 <= p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.5",
+   "result": "holds in the window: gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321}",
+   "window": "17 <= p <= 10^6"
+  },
+  {
+   "rid": "U04-prime-family:0054",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "3",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.6",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 exceptions among 7746 SG primes; p = 3 is the SG prime with p = 0 mod 3",
+   "window": "7,746 SG primes"
+  },
+  {
+   "rid": "U04-prime-family:0057",
+   "edge": {
+    "family": "SG",
+    "lanes": [
+     "3",
+     "5"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P4b.6",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 exceptions among 7746 SG primes; p = 3 is the SG prime with p = 0 mod 3",
+   "window": "7,746 SG primes"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P4b-D1",
+   "claim": "P4's recorded SG count of 4,324 in the 'flags' line is the pair count; the flag count the P4 preregistration defines is 7,746.",
+   "test": "P4b.2-P4b.4",
+   "inputs": "sieve to 2,000,003",
+   "gate": "exact counts and an independent recount",
+   "status": "PASS",
+   "next": "none for P4 (its gates never used the SG flag count); tests/P4/ERRATUM_2026-12-31.md points here"
+  }
+ ],
+ "frictions": [
+  "F1. The preregistration says '(32,787 numbers)' for range(20001, 2000004, 61); the exact size is 32,460. A counting slip in a stated size, not in a gate. The registered text is not edited.",
+  "F2. Source of the finding: the automated reviewer of PR 40 (comment on tests/P4/run.py line 142). It was checked against the code first. P4 itself is not edited; its result.json says 'SG 4324 pairs', which is right for pairs."
+ ]
+}

@@ -1,5 +1,111 @@
 {
  "tests": {
+  "CY0": {
+   "title": "replay of the owner's verifier, number by number against the paper",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "6470a265478091c21fc630218ac21a166f315e0d6e279c3be51dd85c1a36155a",
+   "criteria": [
+    {
+     "id": "CY0.1",
+     "claim": "The script file is the one the paper names: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503 (printed in the paper's section 10, Reproducibility), 8,220 bytes, 198 lines.",
+     "rids": [],
+     "status": "PASS",
+     "window": "the uploaded file",
+     "observed": "gates 3, mismatches 0 | file 0f3b639a-verify_starlift_prime_spectrum.py: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503, 8220 bytes, 198 lines",
+     "note": ""
+    },
+    {
+     "id": "CY0.2",
+     "claim": "Static check of the owner's script: standard library imports only (collections, math, json), no float literal, no float function, no random, no time, no network, no file writes.",
+     "rids": [],
+     "status": "PASS",
+     "window": "the whole file (AST)",
+     "observed": "gates 4, mismatches 0 | imports ['collections', 'json', 'math']; calls used ['AssertionError', 'Counter', 'all', 'any', 'bool', 'bytearray', 'dict', 'divmod', 'gcd', 'int', 'is_prime_exact', 'isqrt', 'len', 'main', 'max', 'min', 'order', 'pow', 'print', 'range', 'require', 'set', 'sieve', 'sorted', 'sum']; 0 float constants, 0 '/' operators",
+     "note": ""
+    },
+    {
+     "id": "CY0.3",
+     "claim": "The script runs to completion (exit 0) in a fresh empty directory with python3 -I, prints one JSON object whose status is PASS and whose ranges are {prime_upper_inclusive 10,000,000; square_index_upper_inclusive 100,000; cubic_shell_upper_inclusive 1,000,000,000}, and a second run prints byte-identical output (determinism).",
+     "rids": [],
+     "status": "PASS",
+     "window": "two full runs",
+     "observed": "gates 4, mismatches 0 | status PASS; receipt sha256 8e44db913b230c1e5b9c0ff885e1a8887dd2be8a7bb553699051187568b2a6a2 (both runs); the receipt is saved as receipt.json",
+     "note": ""
+    },
+    {
+     "id": "CY0.4",
+     "claim": "Section 1 and 2 numbers: joint_states = 1332; cubic_solutions = [[1,2,1],[36,37,11]]; the 8 listed Mordell points all satisfy y^2 = x^3 + 80.",
+     "rids": [],
+     "status": "PASS",
+     "window": "receipt fields joint_states, cubic_solutions, verified_mordell_points",
+     "observed": "gates 4, mismatches 0 | joint_states 1332; cubic solutions [[1, 2, 1], [36, 37, 11]]; 8 Mordell points, all substitute; completeness is external (as the field says)",
+     "note": ""
+    },
+    {
+     "id": "CY0.5",
+     "claim": "Safe Basis spectrum table (paper page 5): log2(q) mod 36 = 1, 26, 23, 32, 30, 11 for q = 2, 3, 5, 7, 11, 13; anchor orders mod 37 = 36, 18, 36, 9, 6, 36; Euler signs = -, +, -, +, +, -; joint orders mod 1332 = none, none, 36, 18, 6, 36; half-turns for 5, 7, 11, 13 = 73, 667, 1331, 73.",
+     "rids": [],
+     "status": "PASS",
+     "window": "receipt prime_orders",
+     "observed": "gates 7, mismatches 0 | log2 [1, 26, 23, 32, 30, 11]; orders mod 37 [36, 18, 36, 9, 6, 36]; joint orders [None, None, 36, 18, 6, 36]; half-turns [None, None, 73, 667, 1331, 73]; own recomputation equal",
+     "note": ""
+    },
+    {
+     "id": "CY0.6",
+     "claim": "Ordinary-prime control (page 6): 664,567 primes 37 < p <= 10^7; all 432 cells occupied; per-cell counts between 1,490 and 1,595; anchor quadratic signs 332,041 (positive) and 332,526 (negative).",
+     "rids": [],
+     "status": "PASS",
+     "window": "receipt prime_control",
+     "observed": "gates 5, mismatches 0 | 664567 primes, 432 cells occupied, per-cell 1490 to 1595, signs {'quadratic_nonresidue': 332526, 'quadratic_residue': 332041}",
+     "note": ""
+    },
+    {
+     "id": "CY0.7",
+     "claim": "Twin products (page 6): 58,979 twin pairs 5 <= p < p+2 <= 10^7; exactly 18 winding phases, equal to {0,2,3,6,8,9,10,11,15,20,24,25,26,27,29,32,33,36}; phase 36 has 1,679 pairs; the 17 two-root phases have between 3,292 and 3,464 pairs.",
+     "rids": [],
+     "status": "PASS",
+     "window": "receipt twin_products",
+     "observed": "gates 5, mismatches 0 | 58979 twin pairs; 18 phases; phase 36: 1679; the 17 others between 3292 and 3464; own recount equal",
+     "note": ""
+    },
+    {
+     "id": "CY0.8",
+     "claim": "Four-prime square shells (page 7): the wheel leaves 2,005 candidates and 32 alignments for 1 <= k <= 100,000; the first four k are 1, 6, 629, 4489 with K mod 37 = 1, 36, 0, 33; the fifth is k = 5854 with H = 1,233,695,376 and K mod 37 = 27.",
+     "rids": [],
+     "status": "PASS",
+     "window": "receipt square_shells",
+     "observed": "gates 5, mismatches 0 | 32 alignments, 2005 wheel survivors; first k [1, 6, 629, 4489] with K mod 37 [1, 36, 0, 33]; fifth k = 5854, H = 1233695376, K mod 37 = 27; all 32 hits re-verified",
+     "note": ""
+    },
+    {
+     "id": "CY0.9",
+     "claim": "Depth (page 9): 1,036 exact dependent-tower digit checks (t = 0..6); adjacent-ladder 37-adic valuations [0,1,1,1,1,1].",
+     "rids": [],
+     "status": "PASS",
+     "window": "receipt depth_checks, adjacent_ladder_37_valuations",
+     "observed": "gates 4, mismatches 0 | 1036 digit checks; ladder valuations [0, 1, 1, 1, 1, 1]; own ladder [0, 1, 1, 1, 1, 1]",
+     "note": ""
+    },
+    {
+     "id": "CY0.10",
+     "claim": "The verifier fails closed: four mutated copies, one change each, are all refused (non-zero exit with AssertionError): (a) P = 1332 -> 1331; (b) the StarLift check (r-s) % A == k -> (r+s) % A == k; (c) the Mordell point (4, 12) -> (4, 13); (d) len(hits)==32 -> len(hits)==33 (the slow one: the full sieve runs first).",
+     "rids": [],
+     "status": "PASS",
+     "window": "four mutant runs",
+     "observed": "gates 4, mismatches 0 | mutants a to d refused at the check they break; extras e and f: rc 1 and 1",
+     "note": ""
+    }
+   ],
+   "connections": 0,
+   "dag": 2,
+   "frictions": [
+    "The verifier is not a CRAM run: it loads the Safe Basis primes only as multipliers for the order table, and it never forms sister trays or lanes. It is replayed as the owner's own offline tool.",
+    "Windows are finite (primes to 10^7, k to 100,000, cubic shells to 10^9). The paper says so; this replay does not widen them (the later nodes do).",
+    "F-run. First run: CY0.2 reported FAIL because the gate counted the three bytes literals of the owner's sieve (b'\\1', b'\\0\\0', b'\\0', lines 22, 23, 26) as non-integer constants. The preregistration asks for no float literal; the gate was corrected to float and complex constants and the test was rerun. The first run's files are kept (out_first_run.txt, run_console_first_run.txt, run_meta_first_run.json); every other node gave the same numbers in both runs.",
+    "F-extra. Mutants (e) and (f) of the owner's script (depth digit; ladder) were run in addition to the four registered ones and are recorded only: both are refused at the check they break.",
+    "F-label. The receipt's sign labels map to the paper's words as quadratic_residue = positive (332,041) and quadratic_nonresidue = negative (332,526)."
+   ]
+  },
   "L1": {
    "title": "The repository's own Lean proof checker on formal/universal, Lean 4.27.0-rc1 (pinned)",
    "run_kind": "offline exact-integer batch",
@@ -4226,6 +4332,96 @@
     "F5. SG r = 3 is the one SG prime with r = 0 mod 3; the mod-3 statement was gated for r > 3."
    ]
   },
+  "P4b": {
+   "title": "Sophie Germain flags for p <= 10^6 with the partner searched through 2,000,003 (follow-up to P4.3b)",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "908571d5f424f6e39ac53e3150d3b6a1f93e28dc48679e6b77b1b60909f40de7",
+   "criteria": [
+    {
+     "id": "P4b.1",
+     "claim": "The sieve to 2,000,003 agrees with trial division (n <= 20,000) and with Miller-Rabin (every 61st n up to 2,000,003).",
+     "rids": [
+      "U04-prime-family:0014"
+     ],
+     "status": "PASS",
+     "window": "n <= 2,000,003",
+     "observed": "gates 2, mismatches 0 | 0 disagreements over 20001 integers (trial division) and 32460 integers (Miller-Rabin); 148934 primes in the table",
+     "note": ""
+    },
+    {
+     "id": "P4b.2",
+     "claim": "The SG flag count for p <= 10^6 with the partner searched in the whole table is 7,746 = 7,742 (P5.2b) + 4 (p = 2, 3, 5, 11); an independent recount agrees.",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054",
+      "U04-prime-family:0057",
+      "U04-prime-family:0146",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "PASS",
+     "window": "p <= 10^6; partner <= 2,000,001",
+     "observed": "gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W",
+     "note": ""
+    },
+    {
+     "id": "P4b.3",
+     "claim": "The window effect: 4,324 SG flags have 2p + 1 <= 1,000,100 (P4's recorded value, equal to the safe-prime count) and 3,422 have a larger partner.",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054"
+     ],
+     "status": "PASS",
+     "window": "p <= 10^6",
+     "observed": "gates 3, mismatches 0 | 4324 + 3422 = 7746 SG flags; 4324 safe primes",
+     "note": ""
+    },
+    {
+     "id": "P4b.4",
+     "claim": "The other seven flags of P4.3b recomputed in the full table equal P4's recorded values; only the SG flag was affected.",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054",
+      "U04-prime-family:0057",
+      "U04-prime-family:0146",
+      "U06-briefing-cascade:0019"
+     ],
+     "status": "PASS",
+     "window": "p <= 10^6",
+     "observed": "gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}",
+     "note": ""
+    },
+    {
+     "id": "P4b.5",
+     "claim": "The eight flags on W = primes 17 <= p <= 10^6 equal the counts printed by P5.2b.",
+     "rids": [
+      "U04-prime-family:0014",
+      "U04-prime-family:0054"
+     ],
+     "status": "PASS",
+     "window": "17 <= p <= 10^6",
+     "observed": "gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321}",
+     "note": ""
+    },
+    {
+     "id": "P4b.6",
+     "claim": "Forcing statements over all 7,746 SG flags: p > 3 has p = 2 mod 3 and p > 5 has p mod 5 in {1, 3, 4}.",
+     "rids": [
+      "U04-prime-family:0054",
+      "U04-prime-family:0057"
+     ],
+     "status": "PASS",
+     "window": "7,746 SG primes",
+     "observed": "gates 2, mismatches 0 | 0 exceptions among 7746 SG primes; p = 3 is the SG prime with p = 0 mod 3",
+     "note": ""
+    }
+   ],
+   "connections": 17,
+   "dag": 1,
+   "frictions": [
+    "F1. The preregistration says '(32,787 numbers)' for range(20001, 2000004, 61); the exact size is 32,460. A counting slip in a stated size, not in a gate. The registered text is not edited.",
+    "F2. Source of the finding: the automated reviewer of PR 40 (comment on tests/P4/run.py line 142). It was checked against the code first. P4 itself is not edited; its result.json says 'SG 4324 pairs', which is right for pairs."
+   ]
+  },
   "P5": {
    "title": "Presence rules of the register against the prime family flags: association, sieve coupling and conductors",
    "run_kind": "offline exact-integer batch",
@@ -5543,7 +5739,7 @@
   }
  ],
  "totals": {
-  "PASS": 323,
+  "PASS": 339,
   "FAIL": 24,
   "BLOCKED": 18,
   "NOT_RUN": 2

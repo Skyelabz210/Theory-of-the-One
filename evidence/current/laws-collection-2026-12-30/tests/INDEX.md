@@ -2,6 +2,16 @@
 
 | criterion | status | claim | window |
 |---|---|---|---|
+| CY0.1 | PASS | The script file is the one the paper names: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503 (printed in the paper's section 10, Reproduc | the uploaded file |
+| CY0.2 | PASS | Static check of the owner's script: standard library imports only (collections, math, json), no float literal, no float function, no random, no time, no network | the whole file (AST) |
+| CY0.3 | PASS | The script runs to completion (exit 0) in a fresh empty directory with python3 -I, prints one JSON object whose status is PASS and whose ranges are {prime_upper | two full runs |
+| CY0.4 | PASS | Section 1 and 2 numbers: joint_states = 1332; cubic_solutions = [[1,2,1],[36,37,11]]; the 8 listed Mordell points all satisfy y^2 = x^3 + 80. | receipt fields joint_states, cubic_solutions, verified_mordell_points |
+| CY0.5 | PASS | Safe Basis spectrum table (paper page 5): log2(q) mod 36 = 1, 26, 23, 32, 30, 11 for q = 2, 3, 5, 7, 11, 13; anchor orders mod 37 = 36, 18, 36, 9, 6, 36; Euler  | receipt prime_orders |
+| CY0.6 | PASS | Ordinary-prime control (page 6): 664,567 primes 37 < p <= 10^7; all 432 cells occupied; per-cell counts between 1,490 and 1,595; anchor quadratic signs 332,041  | receipt prime_control |
+| CY0.7 | PASS | Twin products (page 6): 58,979 twin pairs 5 <= p < p+2 <= 10^7; exactly 18 winding phases, equal to {0,2,3,6,8,9,10,11,15,20,24,25,26,27,29,32,33,36}; phase 36  | receipt twin_products |
+| CY0.8 | PASS | Four-prime square shells (page 7): the wheel leaves 2,005 candidates and 32 alignments for 1 <= k <= 100,000; the first four k are 1, 6, 629, 4489 with K mod 37 | receipt square_shells |
+| CY0.9 | PASS | Depth (page 9): 1,036 exact dependent-tower digit checks (t = 0..6); adjacent-ladder 37-adic valuations [0,1,1,1,1,1]. | receipt depth_checks, adjacent_ladder_37_valuations |
+| CY0.10 | PASS | The verifier fails closed: four mutated copies, one change each, are all refused (non-zero exit with AssertionError): (a) P = 1332 -> 1331; (b) the StarLift che | four mutant runs |
 | L1.1 | PASS | check_proofs.py exits with status 0 | formal/universal, fresh temporary build, bundled Std (no Mathlib), Lean 4.27.0-r |
 | L1.2 | PASS | No printed line contains sorry, error or an axiom outside {propext, Classical.choice, Quot.sound} | all printed lines of the checker |
 | L1.3 | PASS | The number of modules reported equals the number of modules in the script's MODULES list (42) | module_theorem_counts of the receipt |
@@ -310,6 +320,12 @@
 | P4.5b | PASS | The ordering on the transport core alone: the values tie in classes (g with only 3 / g among T: 6, 12, 18, 24, 30 tie; g with no prime of T: 2, 4, 8, 10, 16, 20 | residues mod 3003 and 30030; prime pairs with p + g <= 10^6 |
 | P4.5c | PASS | Measured on primes p <= 10^6 (pairs with p + g <= 10^6): the count of p with p + g prime for even g = 2..30. | residues mod 3003 and 30030; prime pairs with p + g <= 10^6 |
 | P4.6a | BLOCKED(the skill text and Prime_family_forced are not prese | The skill's family tables and gap-corridor percentages re-read from the skill text. BLOCKED(the skill text and Prime_family_forced are not present in this sessi | upload texts |
+| P4b.1 | PASS | The sieve to 2,000,003 agrees with trial division (n <= 20,000) and with Miller-Rabin (every 61st n up to 2,000,003). | n <= 2,000,003 |
+| P4b.2 | PASS | The SG flag count for p <= 10^6 with the partner searched in the whole table is 7,746 = 7,742 (P5.2b) + 4 (p = 2, 3, 5, 11); an independent recount agrees. | p <= 10^6; partner <= 2,000,001 |
+| P4b.3 | PASS | The window effect: 4,324 SG flags have 2p + 1 <= 1,000,100 (P4's recorded value, equal to the safe-prime count) and 3,422 have a larger partner. | p <= 10^6 |
+| P4b.4 | PASS | The other seven flags of P4.3b recomputed in the full table equal P4's recorded values; only the SG flag was affected. | p <= 10^6 |
+| P4b.5 | PASS | The eight flags on W = primes 17 <= p <= 10^6 equal the counts printed by P5.2b. | 17 <= p <= 10^6 |
+| P4b.6 | PASS | Forcing statements over all 7,746 SG flags: p > 3 has p = 2 mod 3 and p > 5 has p mod 5 in {1, 3, 4}. | 7,746 SG primes |
 | P5.1a | PASS | Residue classes that make each rule true: A on the 16 units mod 40, B on the 4 units mod 5, G on the 12 units mod 28, C on the 32 units mod 120; Dirichlet densi | units mod 40, 5, 28, 120 |
 | P5.1b | PASS | Observed presence counts over the 78,498 primes l <= 10^6 and over W, with the exact fraction and the binomial two-sided p against the density (Bonferroni over  | primes l <= 10^6 and W |
 | P5.1c | PASS | The two forms of C1 agree on every prime 7 <= l <= 10^6: "l mod 24 not in {7, 13}" and "not both (-2/l) = -1 and (-3/l) = +1" (both with (5/l) = -1). | primes 7 <= l <= 10^6 |

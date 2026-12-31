@@ -14,6 +14,8 @@ SHARDS = next((q for q in (S + "/work/shards_all.json", HERE + "/shards_all.json
 PACKETS = next((q for q in (S + "/work/t2/packets.json", HERE + "/t2/packets.json") if os.path.exists(q)), S + "/work/t2/packets.json")
 COMMIT = "4f1ea6198712233ea602472cf4925887bbb9adc7"
 PLANNED_T1 = ["N0", "N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9a", "N9b"] + ["P%d" % i for i in range(1, 9)]
+CYL = "Cylinder frame (the StarLift cylinder at the 36 | 37 star)"
+PLANNED_CY = ["CY%d" % i for i in range(0, 11)]
 
 
 def jload(p, default=None):
@@ -83,6 +85,8 @@ def load_tests():
 def group_of(tid):
     if tid.startswith("C-"):
         return "Connection tests (one per packet of the register)"
+    if re.match(r"^CY\d", tid):
+        return CYL
     if re.match(r"^[NP]\d", tid):
         return "Independent tests of the nine-phase agenda and of the prime-family claims"
     if tid.startswith("L"):
@@ -96,10 +100,12 @@ def section_tests(ids, res):
            "A FAIL names what did not hold in the registered window; it is not a verdict on a law or on the program.", ""]
     tot = collections.Counter()
     for g in ["Replays and regeneration", "Lean: the repository's own gate, the sweep outside it, and follow-ups",
-              "Independent tests of the nine-phase agenda and of the prime-family claims", "Connection tests (one per packet of the register)"]:
+              "Independent tests of the nine-phase agenda and of the prime-family claims", CYL, "Connection tests (one per packet of the register)"]:
         rows = [t for t in ids if group_of(t) == g]
         if g.startswith("Independent"):
             rows.sort(key=lambda t: (t[0], int(re.match(r"[NP](\d+)", t).group(1)), t))
+        elif g == CYL:
+            rows.sort(key=lambda t: (int(re.match(r"CY(\d+)", t).group(1)), t))
         if not rows:
             continue
         out += ["### " + g, "", "| test | what | kind | PASS | FAIL | BLOCKED | NOT_RUN |", "|---|---|---|---|---|---|---|"]
@@ -111,7 +117,8 @@ def section_tests(ids, res):
         out.append("")
     done = [t for t in PLANNED_T1 if t in res]
     out += ["**Totals over %d finished tests (excluding the replay table below):** PASS %d, FAIL %d, BLOCKED %d, NOT_RUN %d criteria." % (len(ids), tot["PASS"], tot["FAIL"], tot["BLOCKED"], tot["NOT_RUN"]), "",
-            "Independent agenda tests finished: %d of %d planned (%s); not yet finished: %s." % (len(done), len(PLANNED_T1), ", ".join(done) or "none", ", ".join(t for t in PLANNED_T1 if t not in res) or "none"), ""]
+            "Independent agenda tests finished: %d of %d planned (%s); not yet finished: %s." % (len(done), len(PLANNED_T1), ", ".join(done) or "none", ", ".join(t for t in PLANNED_T1 if t not in res) or "none"),
+            "Cylinder frame (36 | 37) tests finished: %d of %d planned (%s); not yet finished: %s." % (len([t for t in PLANNED_CY if t in res]), len(PLANNED_CY), ", ".join(t for t in PLANNED_CY if t in res) or "none", ", ".join(t for t in PLANNED_CY if t not in res) or "none"), ""]
     return out
 
 
@@ -317,6 +324,7 @@ def stage_table(ids, res):
             "| CONSOLIDATE (register, duplicates, coverage ledger) | %s |" % reg_text,
             "| Replays, regeneration, Lean gate and sweep | %d tests finished (%s) and the replay table |" % (len(side), ", ".join(side)),
             "| Independent agenda tests (N0 to N9b, P1 to P8) | %d of %d finished |" % (len(t1), len(PLANNED_T1)),
+            "| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | %d of %d finished |" % (len([t for t in PLANNED_CY if t in res]), len(PLANNED_CY)),
             "| CONNECT (edges to lanes and prime family, one test per packet) | %s |" % ("%d packets, %d connection tests finished" % (npk, len(ctests)) if npk else "not started (needs the consolidated register)"),
             "| ADVERSARIAL (independent re-derivation, completeness critic) | %s |" % ("%d result files" % adv if adv else "not started"), ""]
 

@@ -1,8 +1,8 @@
 {
  "files": 2545,
  "ledger_lines": 700,
- "note": "",
- "records": 10850,
+ "note": "review fixes on PR 40 (P2 mutant index guard, P4b Sophie Germain flags with errata), CY0 replay of the owner's StarLift verifier (10 of 10), cylinder group in the report",
+ "records": 10998,
  "shards": {
   "U01-register-I-IV": {
    "files": 1,
@@ -42,7 +42,7 @@
   "U08-starlift-cylinder": {
    "files": 2,
    "ledger_lines": 0,
-   "records": 0
+   "records": 148
   },
   "core-laws-01": {
    "files": 44,
@@ -334,6 +334,11 @@
  "shards_total": 65,
  "skipped_files": 0,
  "tests": {
+  "CY0": {
+   "out": true,
+   "prereg": true,
+   "result": true
+  },
   "L1": {
    "out": true,
    "prereg": true,
@@ -444,6 +449,11 @@
    "prereg": true,
    "result": true
   },
+  "P4b": {
+   "out": true,
+   "prereg": true,
+   "result": true
+  },
   "P5": {
    "out": true,
    "prereg": true,
@@ -475,5 +485,5 @@
    "result": true
   }
  },
- "time_utc": "2026-12-31T05:56:42Z"
+ "time_utc": "2026-12-31T06:04:30Z"
 }

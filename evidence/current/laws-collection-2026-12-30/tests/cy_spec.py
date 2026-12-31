@@ -25,12 +25,12 @@ T["CY0"] = dict(
                 "mutated copies (one change each) are run in their own directories. The paper's numbers below are typed here from the paper BEFORE the run and compared with the "
                 "script's printed JSON receipt. Where the paper and the receipt differ only in a label (for example 'positive' / 'quadratic_residue') that is recorded as a label difference, not as a failed number."),
     nodes=[
-        ("CY0.1", "The script file is the one the paper names: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503 (printed on page 11), 8,220 bytes, 198 lines.",
+        ("CY0.1", "The script file is the one the paper names: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503 (printed in the paper's section 10, Reproducibility), 8,220 bytes, 198 lines.",
          "the uploaded file", "equal sha256, byte count and line count", "PASS", dict(lanes=[], family="none"), ["StarLift", "reproducib"]),
         ("CY0.2", "Static check of the owner's script: standard library imports only (collections, math, json), no float literal, no float function, no random, no time, no network, no file writes.",
          "the whole file (AST)", "no violation", "PASS", dict(lanes=[], family="none"), ["standard library", "verifier"]),
-        ("CY0.3", "The script runs to completion (exit 0), prints one JSON object whose status is PASS, and a second run prints byte-identical output (determinism).",
-         "two full runs", "rc 0 twice, status PASS, identical sha256 of the two outputs", "PASS", dict(lanes=[], family="none"), ["fails closed", "verifier"]),
+        ("CY0.3", "The script runs to completion (exit 0) in a fresh empty directory with python3 -I, prints one JSON object whose status is PASS and whose ranges are {prime_upper_inclusive 10,000,000; square_index_upper_inclusive 100,000; cubic_shell_upper_inclusive 1,000,000,000}, and a second run prints byte-identical output (determinism).",
+         "two full runs", "rc 0 twice, status PASS, the three ranges, identical sha256 of the two outputs", "PASS", dict(lanes=[], family="none"), ["fails closed", "verifier"]),
         ("CY0.4", "Section 1 and 2 numbers: joint_states = 1332; cubic_solutions = [[1,2,1],[36,37,11]]; the 8 listed Mordell points all satisfy y^2 = x^3 + 80.",
          "receipt fields joint_states, cubic_solutions, verified_mordell_points", "exact equality; every point substituted again here", "PASS", dict(lanes=[11], family="none"), ["cubic", "Mordell", "Proposition 2"]),
         ("CY0.5", "Safe Basis spectrum table (paper page 5): log2(q) mod 36 = 1, 26, 23, 32, 30, 11 for q = 2, 3, 5, 7, 11, 13; anchor orders mod 37 = 36, 18, 36, 9, 6, 36; "
