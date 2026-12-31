@@ -236,15 +236,15 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   observed: T15e '156 checks', the T16 to T20r tallies and the all-n symbolic proof (Open Obligation O10) are not computed; nothing here is offered as a substitute  
   note: Not computed; the source itself lists the all-n proof as Open Obligation O10.
 - **P3.6a** `BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session)`  
-  claim: Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. U04-prime-family:0019…  
+  claim: Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session).  
   observed: gates 0, mismatches 0 \| not run: inputs absent  
   note: Waiting on the uploads Prime_family_forced and the skill text.
 - **P4.6a** `BLOCKED(the skill text and Prime_family_forced are not present in this session)`  
-  claim: The skill's family tables and gap-corridor percentages re-read from the skill text. BLOCKED(the skill text and Prime_family_forced are not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. Section 0: the brief's correction text is…  
+  claim: The skill's family tables and gap-corridor percentages re-read from the skill text. BLOCKED(the skill text and Prime_family_forced are not present in this session).  
   observed: gates 0, mismatches 0 \| not run: inputs absent  
   note: Waiting on the skill text and Prime_family_forced.
 - **P5.6a** `BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session)`  
-  claim: The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session). ## 3. Frictions known before the run (each becomes a printed check; none changes a gate) F1. The association window starts at 17, not at 2 (section 1); the six lane prime…  
+  claim: The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session).  
   observed: gates 0, mismatches 0 \| not run: input absent  
   note: Waiting on the upload 76fe3f32.
 - **P6.1d** `FAIL`  
@@ -256,15 +256,15 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   observed: gates 0, mismatches 0 \| full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}  
   note: Without the definition no candidate gives all four numbers. K3 and K6 give twin 75.0% exactly, K1 and K5 give SG 68.75% exactly; none separates twin from cousin, which the skill's table does (75.0 vs 87.5).
 - **P6.6a** `BLOCKED(the skill text is not present in this session)`  
-  claim: The skill's saturation numbers, power-base percentages and forbidden-carry table re-read from the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before the run F1. "Clustering in the 13-lane" has no stated measure; P6.1d uses an exact dispersion statistic…  
+  claim: The skill's saturation numbers, power-base percentages and forbidden-carry table re-read from the skill text. BLOCKED(the skill text is not present in this session).  
   observed: gates 0, mismatches 0 \| not run: input absent  
   note: Waiting on the skill text.
 - **P7.6a** `BLOCKED(the skill text is not present in this session)`  
-  claim: The skill's Fibonacci table and tier sentences re-read in the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before the run F1. P7.4c: "7 is the only lane both Ramanujan and transport" names two lanes as written ({7, 11}); the form with VSC(12) names 7 alo…  
+  claim: The skill's Fibonacci table and tier sentences re-read in the skill text. BLOCKED(the skill text is not present in this session).  
   observed: gates 0, mismatches 0 \| not run: input absent  
   note: Waiting on the skill text.
 - **P8.6a** `BLOCKED(the uploads are not present in this session)`  
-  claim: Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session). ## 3. Frictions known before the run F1. The corrected contract calls 23 a "declared carried/dependent register"; AGENTS.md has no separate carried slot, so 23 a…  
+  claim: Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session).  
   observed: gates 0, mismatches 0 \| not run: inputs absent  
   note: Waiting on the uploads.
 
@@ -456,9 +456,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**148 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 56 PENDING.**
+**148 nodes: 51 PASS, 6 FAIL, 34 BLOCKED, 57 PENDING.**
 
-<details open><summary>PENDING: 56 nodes</summary>
+<details open><summary>PENDING: 57 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -507,6 +507,7 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | P1-D3 | P1 | The sheets occupied by star numbers carry meaning. | test any sheet-class claim against the 504-cell table; the run records zeros mod 11 on all 11 sheets |
 | P1-D4 | P1 | The third pure packing {14,15,143} behaves like the owner's two in the Test 3A family. | run its +1/-1 closure comparison in the Test 3A family |
 | N8.D4 | N8 | A contract-native 4-block healer (blocks as sisters 38, 51, 65, 77 with transduction). | build the healer on the contract configuration C_blocks |
+| P2-D1 | P2 | {5,7,11} are the only primes with a first-order rate-1 class, for every l and every n. Observed so far: true for l <= 10,000 and m <= 1,100,006 (P2.2b and P2.2k pass in that window). | extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here) |
 | P2-D4 | P2 | The rule class delta = 24^-1 mod l sits above chance for l >= 13. | observed: (13,6) rho 1.2561 with z^2 462.55 and (23,1) rho 1.1368 with z^2 40.71 are the two largest z^2 of 1,133 classes; a longer table and a preregistered test of the rule class for l =… |
 | P2-D5 | P2 | Lanes 2 and 3 in the l >= 5 theory. | define a test with Acid's reading of lanes 2 and 3 |
 | P2-D6 | P2 | 5 is an exception because it ramifies in Q(sqrt 5). | state the mechanism, then preregister |
@@ -575,7 +576,7 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 
 </details>
 
-<details><summary>PASS: 52 nodes</summary>
+<details><summary>PASS: 51 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -612,7 +613,6 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | L2c-d1 | L2c | The 14 finite instances of UniversalCascade.lean are checked by Lean's kernel alone, with axioms only inside the repository gate's allowed set {propext, Classical.choice, Quot.sound} | L1c runs the repository's own check_proofs.py gate on the original and on the kernel variant in a scratch copy |
 | L2c-d2 (was PENDING in L2c) | L1c | check_proofs.py rejects the native_decide original and accepts the kernel variant when UniversalCascade is added to its module list (scratch copy) | closed by L1c.2, L1c.3 and L1c.4; the owner decides whether the repository adopts it (node L1c-d1) |
 | P1-D1 | P1 | bright iff p = +-1 mod 12 for every prime (beyond the window). | run the same script on [200,000, L) in shards; for all p it is the reciprocity form of S2 (p \| S_n iff 3 is a square mod p, p >= 5) |
-| P2-D1 | P2 | {5,7,11} are the only primes with a first-order rate-1 class, for every l and every n. | extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here) |
 | P2-D2 | P2 | The skill's 'proved computationally'. | state the window with the claim (m <= 1,100,006 here) |
 | P2-D3 | P2 | Rate-1 status is associated with l mod 4. | three positives give almost no power (p = 1); no further test defined |
 | P3-D1 | P3 | 11 is excluded from the weight-12 Bernoulli denominator, and 2730 * 11 = M. | 11 divides D_k for every k = 0 mod 10; if the sheet role of 11 is meant to rest on weight 12 alone, say so with the weight |

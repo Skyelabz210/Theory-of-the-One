@@ -280,7 +280,7 @@
   },
   {
    "id": "P2.4e",
-   "claim": "Mutant rule \"(-1 | l) = +1 iff l = 3 (mod 4)\": must disagree with the computed table at some l (gate; predicted at l = 5). ### P2.5 Prime-power forms (brief P2.5; information only, never a requirement) - **P2.5a**",
+   "claim": "Mutant rule \"(-1 | l) = +1 iff l = 3 (mod 4)\": must disagree with the computed table at some l (gate; predicted at l = 5).",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -331,7 +331,7 @@
   },
   {
    "id": "P2.5d",
-   "claim": "Mutants: the shifted classes delta_2 +- 1 for 25, 49, 121 and the modulus l^3 for the three a = 2 classes (p(25n+24) mod 125, p(49n+47) mod 343, p(121n+116) mod 1331): all must have rate < 1. ### P2.6 The rule 24 delta = 1 (mod l) (brief P2.6) - **P2.6a** Exact identities (gate): 24*4 = 96 = 1 mod 5; 24*5 = 120 = 1 mod 7; 24*6 = 144 = 1 mod 11 and mod 13 (144 = 143 + 1 = 11*13 + 1); delta_rule(l) ",
+   "claim": "Mutants: the shifted classes delta_2 +- 1 for 25, 49, 121 and the modulus l^3 for the three a = 2 classes (p(25n+24) mod 125, p(49n+47) mod 343, p(121n+116) mod 1331): all must have rate < 1.",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -344,7 +344,7 @@
   },
   {
    "id": "P2.6a",
-   "claim": "Exact identities (gate): 24*4 = 96 = 1 mod 5; 24*5 = 120 = 1 mod 7; 24*6 = 144 = 1 mod 11 and mod 13 (144 = 143 + 1 = 11*13 + 1); delta_rule(l) from pow(24, -1, l) equals the brute-force search for every prime 5 <= l <= 101; 24 has no inverse mod 2, 3. - **P2.6b** Necessity in the window (gate): every class with r = 1 (l >= 5, from P2.2b) has 24 delta = 1 mod l.",
+   "claim": "Exact identities (gate): 24*4 = 96 = 1 mod 5; 24*5 = 120 = 1 mod 7; 24*6 = 144 = 1 mod 11 and mod 13 (144 = 143 + 1 = 11*13 + 1); delta_rule(l) from pow(24, -1, l) equals the brute-force search for every prime 5 <= l <= 101; 24 has no inverse mod 2, 3.",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -383,7 +383,7 @@
   },
   {
    "id": "P2.6d",
-   "claim": "Table (gate: complete): for every prime l <= 101 (l >= 5 has a rule delta): l, delta_rule, rate of that class, rank of its rate among the l classes (1 + number of classes with strictly larger rate), whether it is the unique best delta, whether it is among the best. Recorded, not predicted. - **P2.6e** For l = 13: gate PASS iff the set of best deltas over the full window is {6} (the rule delta is t",
+   "claim": "Table (gate: complete): for every prime l <= 101 (l >= 5 has a rule delta): l, delta_rule, rate of that class, rank of its rate among the l classes (1 + number of classes with strictly larger rate), whether it is the unique best delta, whether it is among the best. Recorded, not predicted.",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -396,7 +396,7 @@
   },
   {
    "id": "P2.6e",
-   "claim": "For l = 13: gate PASS iff the set of best deltas over the full window is {6} (the rule delta is the unique best delta). Not predicted (the repository's A08d has delta = 6 best at n < 100; the casebook's 30,000,000-entry figure suggests the class is above chance, but nothing here is assumed). - **P2.6f** Mutants of the rule: delta' = -24^-1 mod l and delta' = 12^-1 mod l for l = 5, 7, 11 (classes (",
+   "claim": "For l = 13: gate PASS iff the set of best deltas over the full window is {6} (the rule delta is the unique best delta). Not predicted (the repository's A08d has delta = 6 best at n < 100; the casebook's 30,000,000-entry figure suggests the class is above chance, but nothing here is assumed).",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -409,7 +409,7 @@
   },
   {
    "id": "P2.6f",
-   "claim": "Mutants of the rule: delta' = -24^-1 mod l and delta' = 12^-1 mod l for l = 5, 7, 11 (classes (5,1), (7,2), (11,5) and (5,3), (7,3), (11,1)): all six rates < 1 (gate). ### P2.7 The composite package 385 = 5 * 7 * 11 (beyond the brief; register U04-prime-family:0033 \"PROVED by CRT\", U05-fifth2-offbyone:0031; 385 divides M with M / 385 = 78 = 2 * 3 * 13) - **P2.7a**",
+   "claim": "Mutants of the rule: delta' = -24^-1 mod l and delta' = 12^-1 mod l for l = 5, 7, 11 (classes (5,1), (7,2), (11,5) and (5,3), (7,3), (11,1)): all six rates < 1 (gate).",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -434,7 +434,7 @@
   },
   {
    "id": "P2.7b",
-   "claim": "Mutants (gate: all < 1): Delta +- 1 for M = 385; the modulus 5,005 = 385 * 13 for the class (385, 369). - **P2.7c** The failure of the 13-composites is carried by lane 13 (recorded + gate): for the classes (65, 19), (65, 24), (91, 19): the hits of p = 0 mod 65 (resp. 91) equal the hits of p = 0 mod 13 over the same class exactly (the other factor is Ramanujan: 24 = 4 mod 5, 19 = 5 mod 7), and all ",
+   "claim": "Mutants (gate: all < 1): Delta +- 1 for M = 385; the modulus 5,005 = 385 * 13 for the class (385, 369).",
    "rids": [
     "U04-prime-family:0033"
    ],
@@ -456,7 +456,7 @@
   },
   {
    "id": "P2.8a",
-   "claim": "Gate: among primes 5 <= l <= 101 the set {l : dim S_{l-1}(SL2(Z)) = 0} equals {l : some class has r = 1} = {5, 7, 11} (an observed equality of two finite sets, not a mechanism). Recorded: for l = 2, 3 (weights 1, 2, outside the theory's l >= 5) dim S = 0 and no class has r = 1: the equivalence is not claimed there. - **P2.8b** Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if ",
+   "claim": "Gate: among primes 5 <= l <= 101 the set {l : dim S_{l-1}(SL2(Z)) = 0} equals {l : some class has r = 1} = {5, 7, 11} (an observed equality of two finite sets, not a mechanism). Recorded: for l = 2, 3 (weights 1, 2, outside the theory's l >= 5) dim S = 0 and no class has r = 1: the equivalence is not claimed there.",
    "rids": [
     "U04-prime-family:0020",
     "U04-prime-family:0118",
@@ -469,7 +469,7 @@
   },
   {
    "id": "P2.8b",
-   "claim": "Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if k = 2 mod 12 else floor(k/12); k odd or k = 2: 0) equals max(0, #{(a, b) : 4a + 6b = k} - 1) (monomials E4^a E6^b) for every k <= 100 (gate). - **P2.8c** Mutant formula \"floor(k/12)\" for all k >= 4 disagrees with the oracle at some k (gate). ## 3. What is recorded and not predicted Every rate other than the three and the pooled",
+   "claim": "Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if k = 2 mod 12 else floor(k/12); k odd or k = 2: 0) equals max(0, #{(a, b) : 4a + 6b = k} - 1) (monomials E4^a E6^b) for every k <= 100 (gate).",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -482,7 +482,7 @@
   },
   {
    "id": "P2.8c",
-   "claim": "Mutant formula \"floor(k/12)\" for all k >= 4 disagrees with the oracle at some k (gate). ## 3. What is recorded and not predicted Every rate other than the three and the pooled/class statistics of P2.2i, P2.4d, P2.6d, P2.6e; the best deltas; the first-failure statistics; the 30,000,000-entry comparison of P2.2f; the pair statuses are computed from them. The run prints each number it records. No rec",
+   "claim": "Mutant formula \"floor(k/12)\" for all k >= 4 disagrees with the oracle at some k (gate).",
    "rids": [
     "U04-prime-family:0015",
     "U04-prime-family:0016",
@@ -1709,11 +1709,11 @@
  "dag": [
   {
    "id": "P2-D1",
-   "claim": "{5,7,11} are the only primes with a first-order rate-1 class, for every l and every n.",
+   "claim": "{5,7,11} are the only primes with a first-order rate-1 class, for every l and every n. Observed so far: true for l <= 10,000 and m <= 1,100,006 (P2.2b and P2.2k pass in that window).",
    "test": "P2.2b, P2.2k",
    "inputs": "longer table; l > 10,000",
    "gate": "pass: 0 survivors in each extended window",
-   "status": "PASS",
+   "status": "PENDING",
    "next": "extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here)"
   },
   {

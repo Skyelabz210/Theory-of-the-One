@@ -5,7 +5,7 @@ pre = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prereg.md")
 
 
 def claim(nid):
-    m = re.search(r"\*\*%s\*\* (.+?)(?:Predicted|Gate|$)" % re.escape(nid), pre, re.S)
+    m = re.search(r"\*\*%s\*\* (.+?)(?:Predicted|Gate|\n\s*-\s+\*\*|\n#|$)" % re.escape(nid), pre, re.S)
     return " ".join(m.group(1).split())[:400] if m else nid
 
 

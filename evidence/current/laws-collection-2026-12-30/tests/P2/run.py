@@ -156,6 +156,8 @@ R.eq("rate-1 classes", sorted(ones), sorted(RAM))
 R.obs("rate-1 classes %s of 1161" % sorted(ones))
 
 R.node("P2.2c", "Counts and hits of the three classes in three windows", W + "; m <= 300,000; n = 0..100,000")
+if not FULL:
+    R.not_run("time guard fired at N_eff = %d of %d; the full-window count and the n = 0..100,000 gates did not run" % (NE, N))
 R.eq("full counts = hits", [(CL[k][0], CL[k][1]) for k in sorted(RAM)], [(cnt(*k),) * 2 for k in sorted(RAM)])
 if FULL:
     R.eq("predicted counts", [CL[k][0] for k in sorted(RAM)], [220001, 157144, 100001])

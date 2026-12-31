@@ -254,7 +254,7 @@
 | P2.4b | PASS | The relation as observed over the primes 5 <= l <= 101 (24 primes, 12 in each class mod 4): the 2 x 2 table [[Ramanujan and 3 mod 4, Ramanujan and 1 mod 4], [no | m <= N_eff = 1,100,006 (full table) |
 | P2.4c | PASS | The "pattern" is not a rule: gate PASS iff there is a Ramanujan prime with l = 1 (mod 4) (5) and a non-Ramanujan prime with l = 3 (mod 4) (the smallest is 3, th | m <= N_eff = 1,100,006 (full table) |
 | P2.4d | PASS | The Kronecker link, computed: the identity (1 - 24 delta / l) = (-1 / l) (24 delta - 1 / l) for every odd prime 5 <= l <= 101 and every delta (gate; the two con | m <= N_eff = 1,100,006 (full table) |
-| P2.4e | PASS | Mutant rule "(-1 / l) = +1 iff l = 3 (mod 4)": must disagree with the computed table at some l (gate; predicted at l = 5). ### P2.5 Prime-power forms (brief P2. | m <= N_eff = 1,100,006 (full table) |
+| P2.4e | PASS | Mutant rule "(-1 / l) = +1 iff l = 3 (mod 4)": must disagree with the computed table at some l (gate; predicted at l = 5). | m <= N_eff = 1,100,006 (full table) |
 | P2.5a | PASS | Gate: p(25 n + 24) = 0 mod 25, p(49 n + 47) = 0 mod 49, p(121 n + 116) = 0 mod 121 for every n in the window (counts at N: 44,000; 22,449; 9,091 values). | m <= N_eff = 1,100,006 (full table) |
 | P2.5b | PASS | The tower of register record U06-briefing-cascade:0040 for l in {5, 7, 11}, a = 1..4, with delta_a = 24^-1 mod l^a (pow(24, -1, l^a)): for each the count, the m | m <= N_eff = 1,100,006 (full table) |
 | P2.5c | FAIL | The printed form (modulus l^a) for all 12 classes: gate PASS iff all 12 have rate 1. | m <= N_eff = 1,100,006 (full table) |
@@ -266,11 +266,11 @@
 | P2.6e | PASS | For l = 13: gate PASS iff the set of best deltas over the full window is {6} (the rule delta is the unique best delta). Not predicted (the repository's A08d has | m <= N_eff = 1,100,006 (full table) |
 | P2.6f | PASS | Mutants of the rule: delta' = -24^-1 mod l and delta' = 12^-1 mod l for l = 5, 7, 11 (classes (5,1), (7,2), (11,5) and (5,3), (7,3), (11,1)): all six rates < 1  | m <= N_eff = 1,100,006 (full table) |
 | P2.7a | PASS | Gate: the CRT offsets Delta in [0, M) with Delta = 4 (5), 5 (7), 6 (11) over the factors of M in {35, 55, 77, 385} are 19, 39, 61, 369 (brute-force search); p(M | m <= N_eff = 1,100,006 (full table) |
-| P2.7b | PASS | Mutants (gate: all < 1): Delta +- 1 for M = 385; the modulus 5,005 = 385 * 13 for the class (385, 369). - **P2.7c** The failure of the 13-composites is carried  | m <= N_eff = 1,100,006 (full table) |
+| P2.7b | PASS | Mutants (gate: all < 1): Delta +- 1 for M = 385; the modulus 5,005 = 385 * 13 for the class (385, 369). | m <= N_eff = 1,100,006 (full table) |
 | P2.7c | PASS | The failure of the 13-composites is carried by lane 13 (recorded + gate): for the classes (65, 19), (65, 24), (91, 19): the hits of p = 0 mod 65 (resp. 91) equa | m <= N_eff = 1,100,006 (full table) |
 | P2.8a | PASS | Gate: among primes 5 <= l <= 101 the set {l : dim S_{l-1}(SL2(Z)) = 0} equals {l : some class has r = 1} = {5, 7, 11} (an observed equality of two finite sets,  | m <= N_eff = 1,100,006 (full table) |
 | P2.8b | PASS | Oracle: dim S_k by the closed formula (k even >= 4: floor(k/12) - 1 if k = 2 mod 12 else floor(k/12); k odd or k = 2: 0) equals max(0, #{(a, b) : 4a + 6b = k} - | m <= N_eff = 1,100,006 (full table) |
-| P2.8c | PASS | Mutant formula "floor(k/12)" for all k >= 4 disagrees with the oracle at some k (gate). ## 3. What is recorded and not predicted Every rate other than the three | m <= N_eff = 1,100,006 (full table) |
+| P2.8c | PASS | Mutant formula "floor(k/12)" for all k >= 4 disagrees with the oracle at some k (gate). | m <= N_eff = 1,100,006 (full table) |
 | P3.1a | PASS | B_0..B_120 exactly as Fractions from sum_{j=0}^{m} C(m+1, j) B_j = 0 (m >= 1), B_0 = 1. | B_0..B_120 (oracle k <= 40) |
 | P3.1b | PASS | Oracle: the Akiyama-Tanigawa algorithm (a separate Fraction triangle) for B_0..B_40, equal to P3.1a at every k in [0, 40] except k = 1, where the two convention | B_0..B_120 (oracle k <= 40) |
 | P3.1c | PASS | von Staudt-Clausen in the window: for every even k in [2, 120] (60 weights): D_k = prod(k), and B_k + sum_{p in VSC(k)} 1/p is an integer (both checked, both pr | B_0..B_120 (oracle k <= 40) |
@@ -324,7 +324,7 @@
 | P5.4c | PASS | Planted association (power): rule P = B with every twin-lower prime l = 1 mod 4 set present, tested against twin-lower with the prediction of B (the residue par | primes 17 <= l <= 10^6 (78,492) |
 | P5.5a | PASS | For l in S6 and for 17, 19, 23: (10/l), (5/l), (7/l) (Kronecker at l = 2), l mod 24, the presence of A, B, G, C (Legendre convention, 0 = absent), the nine flag | l in S6 and 17, 19, 23 |
 | P5.5b | PASS | Conductors: the prime factors of 40, 5, 28, 120 lie in {2, 3, 5, 7}. | conductors; U01 and U02 records |
-| P5.6a | BLOCKED(the upload 76fe3f32 (Working laws) is not present in | The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session). ## 3. Frictions known before th | upload |
+| P5.6a | BLOCKED(the upload 76fe3f32 (Working laws) is not present in | The rules re-read in the upload text 76fe3f32 (Part I, L1 to L10, C1 to C4). BLOCKED(the upload is not present in this session). | upload |
 | P6.1a | PASS | phi of the five moduli: 8, 48, 480, 1,440, 5,760. | primes <= 10^6 |
 | P6.1b | PASS | Occupied counts at each N on the grid (table printed) and N*(m) for the five moduli. | primes <= 10^6 |
 | P6.1c | PASS | At N = 150,000: 3,003 has all 1,440 classes occupied; 30,030 has 5,760 - 177 = 5,583 occupied (177 missing; the brief's quotation of the skill: 96.9%). | primes <= 10^6 |
@@ -347,7 +347,7 @@
 | P7.4a | PASS | "13 provides capacity not structure": 13 is outside {5, 7, 11} (P2.2b PASS) and is the first prime with dim S_{p-1} > 0 (P3.3d PASS). | results P2, P3, P4 |
 | P7.4b | PASS | "11 shadow": 11 is the lane outside VSC(12) (P3.2a PASS) and 2,730 * 11 = M. | results P2, P3, P4 |
 | P7.4c | PASS | "7 bridge": the brief writes "7 is the only lane that is both Ramanujan (5, 7, 11) and in the transport core". Computed here: {5, 7, 11} meet {3, 7, 11, 13} in  | results P2, P3, P4 |
-| P7.6a | BLOCKED(the skill text is not present in this session) | The skill's Fibonacci table and tier sentences re-read in the skill text. BLOCKED(the skill text is not present in this session). ## 3. Frictions known before t | skill text |
+| P7.6a | BLOCKED(the skill text is not present in this session) | The skill's Fibonacci table and tier sentences re-read in the skill text. BLOCKED(the skill text is not present in this session). | skill text |
 | P8.1a | PASS | Table for 17, 19, 23, 31, 37, 61, 71, 73: p mod 12 and bright/dark, twin/cousin/sexy neighbours among S6 and the eight, alpha(p) (rank of apparition), p - 1 and | the eight outer primes; primes <= 1000 |
 | P8.1b | PASS | (17, 19) is the first twin pair above 13, and (11, 13), (17, 19) are consecutive twin pairs. None of the eight is in {5, 7, 11} (P2.2b PASS: no other prime l <= | the eight outer primes; primes <= 1000 |
 | P8.1c | PASS | U02-register-V-VII:0046: the Dresden numbers 260, 365, 584, 780, 819, 11960, 18980 factor over {2, 3, 5, 7} and {13, 23, 73}, and 13, 23, 73 are bright. | the eight outer primes; primes <= 1000 |
@@ -358,7 +358,7 @@
 | P8.3b | PASS | 22 = 2 * 11 is in-basis: gcd(30030, 22) = 22, h = 1, transduce(22) = X mod 22 with no sister. | five-sister schedule and four extensions; 4096 sources |
 | P8.3c | PASS | Table for b = 2p, p prime <= 50, on the five-sister schedule: h_b, readable, sister_for(b). | five-sister schedule and four extensions; 4096 sources |
 | P8.3d | PASS | docs-reviews-01:0448: "the universal order-34 query is recoverable exactly when 17 / H" (H the quotient resolution). Checked on configurations: five sisters (R  | five-sister schedule and four extensions; 4096 sources |
-| P8.6a | BLOCKED(the uploads are not present in this session) | Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session). ## 3. Frictions known  | uploads |
+| P8.6a | BLOCKED(the uploads are not present in this session) | Arbitrary_Moduli_in_CRAM and the skill text re-read for the outer-prime statements. BLOCKED(the uploads are not present in this session). | uploads |
 | R27.1 | PASS | Both generated files exist with size 23 * 1,400,001 * 4 bytes | primes 2147145001 and 2147024881, N = 1,400,000 (gen_q_series.c, gcc -O3 -march= |
 | R27.2 | PASS | sha256 of both generated files are listed in shared-series-arrays-sha256.txt | the two generated files |
 | R27.3 | PASS | Every regenerated row equals the stored array term by term | rows f0, f1, psi0, psi1, F0, F1, chi0, chi1, G0, G1, G2 for both primes, 1,400,0 |
