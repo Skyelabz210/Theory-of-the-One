@@ -67,11 +67,12 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY6](tests/CY6/) | twin products on the 36 \| 37 cylinder: the exact identity, the 18-phase selection rule (Proposition 4) by al… | batch | 7 | 0 | 0 | 0 |
 | [CY7](tests/CY7/) | the ordinary-prime control and the product cells of prime pairs on the 36 \| 37 cylinder: twin, cousin, sexy… | batch | 7 | 0 | 0 | 0 |
 | [CY8](tests/CY8/) | four-prime square shells on the 36 \| 37 cylinder: the paper's table and census recomputed, the local filters… | batch | 7 | 0 | 0 | 0 |
+| [CY9](tests/CY9/) | cubic closure H(H+1) = c^3 + 1 and the Mordell curve y^2 = x^3 + 80: the reduction as an exact identity, the… | batch | 7 | 0 | 0 | 0 |
 
-**Totals over 40 finished tests (excluding the replay table below):** PASS 398, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 41 finished tests (excluding the replay table below):** PASS 405, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 9 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8); not yet finished: CY9, CY10.
+Cylinder frame (36 | 37) tests finished: 10 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8, CY9); not yet finished: CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -316,11 +317,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**42 of 53 shards started, 26 ledger-complete; 15467 records; 1274 ledger lines of 2545 assigned files.**
+**42 of 53 shards started, 27 ledger-complete; 15640 records; 1327 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3812, observation 1720, test_node 1682, definition 1592, theorem 1487, rule 1398, lemma 558, identity 506, control 445, law 416, gate 383, open_question 345, decision 323, correction 320, ...
+Records by kind: result 3876, observation 1736, test_node 1717, definition 1605, theorem 1488, rule 1400, lemma 565, identity 513, control 449, law 418, gate 387, open_question 355, decision 324, correction 320, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15467 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15640 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -349,13 +350,13 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-02 | 46 | 0 | 0 | not started |
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
-| m-03 | 261 | 237 | 1248 | in progress |
-| m-04 | 146 | 96 | 754 | in progress |
+| m-03 | 261 | 261 | 1318 | complete |
+| m-04 | 146 | 106 | 784 | in progress |
 | m-05 | 75 | 75 | 993 | complete |
 | m-06 | 105 | 105 | 743 | complete |
 | m-07 | 13 | 13 | 260 | complete |
-| m-08 | 64 | 8 | 172 | in progress |
-| m-09 | 100 | 36 | 136 | in progress |
+| m-08 | 64 | 18 | 191 | in progress |
+| m-09 | 100 | 45 | 190 | in progress |
 | m-10 | 71 | 0 | 0 | not started |
 | on-01 | 66 | 66 | 255 | complete |
 | on-02 | 42 | 42 | 536 | complete |
@@ -504,9 +505,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**170 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 78 PENDING.**
+**173 nodes: 52 PASS, 6 FAIL, 35 BLOCKED, 80 PENDING.**
 
-<details open><summary>PENDING: 78 nodes</summary>
+<details open><summary>PENDING: 80 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -588,10 +589,12 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY8-D2 | CY8 | Hedge from the paper: the congruence filters 'are necessary conditions, not proof that infinitely many alignments exist'. Converted into the window counts of CY8.4: every one of the ten win… | the counts decline slowly (32 to 12); a decline is expected from the density of primes near 10^13 and is not a proof of finiteness; a longer window needs a larger exact oracle |
 | CY8-D3 | CY8 | Open question from CY8.2: the phases 12 and 25 are absent among the 31 alignments with k >= 2 up to 100,000. Converted into the phase census of CY8.4. | report the counts (12: 8, 25: 3); the class-uniform chi-square tests whether the 37-lane is equidistributed among the allowed classes |
 | CY8-D4 | CY8 | Cross-frame instance of the filters: the same local-filter reading at the Safe Basis star (30,030, 30,031), where the shell is not a square multiple of 36 and the wheel primes are the lanes… | run after the collectors finish, with the four negative controls printed first because the Safe Basis tray is loaded there |
+| CY9-D2 | CY9 | Hedge: the all-exponent census is limited to H <= 1,000,000,000. Converted into the window extension for the exponent 3 (c up to 100,000,000, H up to 3.2 * 10^12) and the odd exponents 5 ..… | run after the battery (about 30 seconds); report the window as a rung, not a limit |
+| CY9-D3 | CY9 | Cross-frame: the same closure at the Safe Basis star (30,030, 30,031) is not closed (CY9.5); the instance planned in the CONNECT stage is the reading of the cylinder state X = 1,331 through… | run after the collectors finish |
 
 </details>
 
-<details open><summary>BLOCKED: 34 nodes</summary>
+<details open><summary>BLOCKED: 35 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -629,6 +632,7 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | P6-D5 | P6 | Anchor re-read of the skill's numbers. | attach the skill text |
 | P7-D4 | P7 | Anchor re-read of the skill's Fibonacci table and tiers. | attach the skill text |
 | P8-D3 | P8 | Anchor re-read of the outer-prime statements in the uploads. | attach Arbitrary_Moduli_in_CRAM and the skill text |
+| CY9-D1 | CY9 | Hedge from the paper: the list of eight integral points is complete 'if the tabulation is accepted' (OEIS A179152 and published computations), not an independent computer-algebra certificat… | install a certified integral-points routine from an allowed package index and run it, or ask the owner for the receipt; until then the status of completeness is: reference-supported, not ce… |
 
 </details>
 
@@ -1165,17 +1169,36 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(231 test-recorded frictions in total)
+<details><summary>CY9: 14</summary>
+
+- The completeness of the list of eight integral points is external to this container (the paper says so itself); the scans in CY9.3 and CY9.7 are consistent with the list and are not a proof of it.
+- The paper's oddness test on the square root is redundant, not wrong: d = 4(c^3 + 1) + 1 is 1 modulo 4, so any exact root is odd.
+- The window claim 'H <= 10^9' rests on the exact inequality (10^6 + 1)^3 + 1 > 10^9 (10^9 + 1), which CY9.3 checks with exact integers.
+- The mirror points of the table (y < 0) are the paper's 'integral point families' (+-) and correspond to H -> -1 - H, the negated and swapped pair; the contract allows signed X, the paper reads H >= 1, and CY9.2 shows that the two readings are one set of eight points.
+- That the only closure root c >= 2 below 10^7 is the Safe Basis prime 11 is a census fact; no claim of a causal link is made, and a single coincidence cannot support one.
+- 'Closure is not necessary for every valid StarLift' is tested on five stars only (CY9.5).
+- Completeness of the eight integral points stays external: CY9.3 and CY9.7 scan every integer x from -4 to 30,000,000 (the first 10,000,000 in CY9.3, the next 20,000,000 prospectively in CY9.7) and every c up to 30,000,000, and find only the eight known points; that is consistent with the published list and is not a certificate. The node that would certify it (CY9-D1) is BLOCKED here for lack of a certified integral-points routine.
+- The even-exponent argument in CY9.4 ((2H + 1 - 2c^j)(2H + 1 + 2c^j) = 5 has only the split 1 * 5, so c = 1) is mine, not the paper's; it is elementary and the scan agrees with it, but it should be read as my addition and not as a claim of the paper.
+- The paper's separate oddness test on the square root is redundant (d = 4(c^3 + 1) + 1 is 1 modulo 4), not wrong; both roots found (3 and 73) are odd.
+- The paper reads H >= 1 and the contract allows a signed X: the eight points are four values of x with two signs, and y -> -y is H -> -1 - H, the star pair (36, 37) against its negated, swapped partner (-37, -36); the two readings are one set of points, which closes that point of friction between the paper and the contract without changing either.
+- That the only closure root c >= 2 up to 30,000,000 is the Safe Basis prime 11 (the shadow lane) is a census fact and one coincidence; no causal link is claimed, and the paper's own role-isolation section makes the same reservation.
+- 'Closure is not a necessary condition of a star' is tested on five stars only: (1, 2) and (36, 37) close; (1,332, 1,333), (30,030, 30,031) and (901,830,930, 901,830,931) do not (and P = 2, 6, 42 do not).
+- Blemishes in my run script (not in the registered text; the remaining components of each gate are real): the window gate of CY9.3(a) carries a component, 10 ** 6 ** 1 == 10 ** 6, that is always true and adds nothing; the label of the CY9.5 gate says 'the five stars' while it ranges over the eight values of P; the closing observation of CY9.7 has a garbled parenthesis (the scans cover c from 1 to 30,000,000 and x from -4 to 30,000,000 in two pieces). None of them changes a result.
+- The heuristic that about 1.6 * 10^-4 further solutions are expected beyond c = 10,000,000 is a prior reason for the prediction in CY9.7 and carries no weight as evidence.
+
+</details>
+
+(245 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
-| COLLECT (every law in the repository and the uploads) | 26 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15467 records; it is rebuilt after the collectors finish |
+| COLLECT (every law in the repository and the uploads) | 27 of 53 shards ledger-complete |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15640 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 9 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 10 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 

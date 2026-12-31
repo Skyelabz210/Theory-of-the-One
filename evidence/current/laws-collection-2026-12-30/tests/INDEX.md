@@ -73,6 +73,13 @@
 | CY8.5 | PASS | The paper's negative control and the separate information of the twin condition: H = 576 (k = 4) has the prime anchors 577 and 1,153 but H + 5 = 581 = 7 * 83 an | H = 576; k = 1 .. 100,000 |
 | CY8.6 | PASS | The paper's remark on the hexagram shells H = 6n(n-1) (the centred hexagram numbers 6n(n-1) + 1 are 1, 13, 37, 73, 121, 181 for n = 1 .. 6): the first positive  | n = 2 .. 200 (anchors), n = 2 .. 1,000 (residues) |
 | CY8.7 | PASS | Hedge from the paper (the pattern is 'one explicit interpretation', and hexagram shells 'are distinct from square shells'), converted into a prospective census: | n = 2 .. 1,000,000 |
+| CY9.1 | PASS | Proposition 2, the reduction, as an exact identity. For every pair of integers (H, c), with x = 4c and y = 4(2H + 1): y^2 - x^3 - 80 = 64 (H(H + 1) - c^3 - 1),  | -200 <= H, c <= 200; 1 <= H, c <= 200; the 41 * 41 mutant grid |
+| CY9.2 | PASS | The eight integral points of y^2 = x^3 + 80 by substitution: (-4, +-4), (1, +-9), (4, +-12), (44, +-292); all eight satisfy the equation, there are exactly eigh | all integral points with -4 <= x <= 60 and /y/ <= 400 |
+| CY9.3 | PASS | The bounded scans. (a) The paper's: for c = 1 .. 1,000,000 test whether d = 4(c^3 + 1) + 1 is an exact square; exactly two c occur, c = 1 (H = 1) and c = 11 (H  | c = 1 .. 1,000,000; c = 1 .. 10,000,000; x = -4 .. 10,000,000 |
+| CY9.4 | PASS | Every exponent. The closure with a general exponent e >= 2 is H(H + 1) = c^e + 1 with c >= 2. For H <= 1,000,000,000 the right side c^e is at most N = 1,000,000 | H <= 1,000,000,000; 2 <= e <= 59; c up to the stated bounds |
+| CY9.5 | PASS | Closure is a selection criterion, not a necessary condition of a star (the paper's sentence). The value P(P + 1) - 1 is a perfect power (exponents 2 .. 69) for  | P in {1, 2, 6, 36, 42, 1,332, 30,030, 901,830,930} |
+| CY9.6 | PASS | The closed shells below the paper's bound as a list, and the lane reading. Among the shells H = 1 .. 1,000,000,000 the last state H(H + 1) - 1 is a perfect powe | H = 1 .. 1,000,000,000; c = 2 .. 10,000,000 |
+| CY9.7 | PASS | Prospective extension, not scanned before this text was registered: for c = 10,000,001 .. 30,000,000 no d = 4(c^3 + 1) + 1 is an exact square, and for every int | c = 10,000,001 .. 30,000,000; x = 10,000,001 .. 30,000,000 |
 | L1.1 | PASS | check_proofs.py exits with status 0 | formal/universal, fresh temporary build, bundled Std (no Mathlib), Lean 4.27.0-r |
 | L1.2 | PASS | No printed line contains sorry, error or an axiom outside {propext, Classical.choice, Quot.sound} | all printed lines of the checker |
 | L1.3 | PASS | The number of modules reported equals the number of modules in the script's MODULES list (42) | module_theorem_counts of the receipt |
