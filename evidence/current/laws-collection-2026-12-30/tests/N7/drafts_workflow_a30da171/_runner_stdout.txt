@@ -1,0 +1,34 @@
+ran N7 rc 1 ms 304055
+fused 600/600 (T05 600, T03f 0, other 0), downstream wrong 600/600 ; +d at hop 50 (delta 462, b=67452): refused 600/600 (T05 600, T03f 0, other 0), downstream wrong 600/600 ; +d at hop 99 (delta 330, b=24090): refused 600/600 (T05 600, T03f 0, other 0), downstream wrong 600/600 ; +1 at the coprime hop b=73 (d=1) (delta 1, b=73): refused 600/600 (T05 600, T03f 0, other 0), downstream wrong 600/600
+N7.3.3 reading (derived, checked by the counts above): K_overlap divides (s - g) by d = gcd(M, b) with floor division, so a +1 shift of a derived view with d > 1 stays inside the lock slack and never changes the K read from it: it is caught by the T05 lock and does not propagate; a lock-preserving +d shift, or +1 at a coprime view, changes K, propagates, and is caught by admit
+N7.3.3 mutant: target 1752 (h=292) read from the derived view of 73 (h=73): refused by the divisibility gate 600 of 600 ; gate bypassed, wrong on 500 of 600
+---- task analogues (ms=0) ----
+N7.3.4 (1) float injection (E-X6 analogue): State.ingest(<float>) refused: gate 2: ingest takes an exact integer
+N7.3.4 (2) aliasing capacity (E-X2 analogue): the 20 smallest refused targets [16, 17, 19, 23, 25, 27, 29, 31, 32, 34, 36, 37, 38, 41, 43, 46, 47, 48, 49, 50] refused with 'gate 3 readability': 20 of 20
+N7.3.4 (3) phase-lock failure (E-X4 analogue): a sister shifted by +1 refused: 11 of 11 (T05 for d>1: 10, T03f for d=1: 1)
+N7.3.4 E-X1 (missing K) has no contract analogue: every transduction reads K; omission exists only as the mutant of N7.1.3. Mapping labelled HYPOTHESIS; E-X1..E-X6 stay BLOCKED in N7.3.1
+N7.1.2 (a) total states over the full periods of the five schedule sisters (tasks ['sw260', 'sw819', 'sw242', 'sw365', 'sw584a', 'sw584b']): 11441430 ; claimed total 60060 + 90090 + 330330 + 2192190 + 8768760 = 11441430 ; share 100.0000%
+---- gate verdicts by node (a node is PASS only if every contribution is True; N7.2.3 is expected to be FAIL: the printed identity, see prereg) ----
+NODE N7.0 PASS contributions=4 failing=[]
+NODE N7.1.1 PASS contributions=6 failing=[]
+NODE N7.1.2 PASS contributions=21 failing=[]
+NODE N7.1.3 PASS contributions=2 failing=[]
+NODE N7.1.4 PASS contributions=13 failing=[]
+NODE N7.1.5 PASS contributions=15 failing=[]
+NODE N7.1.6 PASS contributions=4 failing=[]
+NODE N7.2.1 PASS contributions=6 failing=[]
+NODE N7.2.2 PASS contributions=1 failing=[]
+NODE N7.2.3 FAIL contributions=1 failing=['V1 as printed holds on signed K_0 (prediction: it does not)']
+NODE N7.2.4 PASS contributions=1 failing=[]
+NODE N7.2.5 PASS contributions=1 failing=[]
+NODE N7.2.6 PASS contributions=1 failing=[]
+NODE N7.2.7 PASS contributions=11 failing=[]
+NODE N7.3.1 PASS contributions=1 failing=[]
+NODE N7.3.2 PASS contributions=1 failing=[]
+NODE N7.3.3 PASS contributions=1 failing=[]
+NODE N7.3.3m FAIL contributions=3 failing=['preregistered +1 mutants propagate wrong downstream values on a counted set']
+NODE N7.3.4 PASS contributions=1 failing=[]
+total wall ms=302858
+N7 SCRIPT COMPLETED
+
+runner exit 1

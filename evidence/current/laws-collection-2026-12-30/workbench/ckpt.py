@@ -20,8 +20,8 @@ S = "/tmp/claude-0/s/331309591101/scratchpad"
 REPO = "/home/user/Theory-of-the-One"
 CK = S + "/ckpt_repo"
 # PR #34 (branch claude/quirky-meitner-u0xaus) was merged into main at 19:09:22Z, so later work goes to a new branch cut from the latest main.
-# The remote branch name is read from S/ckpt_branch.txt (one line) so that a future switch is a configuration change.
-BRANCH = (open(S + "/ckpt_branch.txt").read().strip() if os.path.exists(S + "/ckpt_branch.txt") else "claude/quirky-meitner-u0xaus")
+# The remote branch name is read from S/work/ckpt_branch.txt (one line) so that a future switch is a configuration change.
+BRANCH = next((open(q).read().strip() for q in (S + "/work/ckpt_branch.txt", S + "/ckpt_branch.txt") if os.path.exists(q)), "claude/quirky-meitner-u0xaus")
 LOCAL = "ckpt-laws2"
 PKGREL = "evidence/current/laws-collection-2026-12-30"
 PKG = CK + "/" + PKGREL

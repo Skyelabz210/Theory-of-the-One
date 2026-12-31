@@ -195,18 +195,6 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   claim: Inventory of the repository's own static gates. the six rules of the doc each have an implementing script in the repository.  
   observed: implementers R1 6, R2 0, R3 14, R4 0, R5 1, R6 10  
   note: Predicted FAIL in the prereg: no script in the repository tests for complex literals (R2) or for // (R4, FloorDiv). R1, R3, R5 and R6 have implementers; the R3 implementers flag / anywhere rather than only inside Fraction functions.
-- **P2.2f** `FAIL`  
-  claim: Window dependence of the "10.5%": gate PASS iff the best-delta rate for l = 13 over the full window N_eff lies in [209/2000, 211/2000) (it rounds to 10.5%).  
-  observed: gates 1, mismatches ['in [209/2000, 211/2000)'] \| best delta [6], rate 0.096624  
-  note: Predicted FAIL in the prereg: the 10.5% is a small-window figure (21 of the first 200 values); in the full window the best delta at l = 13 is still delta 6, at 9.66%.
-- **P2.2h** `FAIL`  
-  claim: Window dependence of the "0%": gate PASS iff both full-window rates of (23, 1) and (73, 70) are exactly 0.  
-  observed: gates 1, mismatches ['rates (23,1), (73,70)'] \| (23,1): 2364 of 47827 = 0.049428; (73,70): 205 of 15068 = 0.013604  
-  note: Predicted FAIL in the prereg: the 0% is the value over the first 20 values; over the full window the classes have 2,364 and 205 hits.
-- **P2.5c** `FAIL`  
-  claim: The printed form (modulus l^a) for all 12 classes: gate PASS iff all 12 have rate 1.  
-  observed: gates 1, mismatches ['classes where it does not hold'] \| holds at 10 of 12; not at [(7, 3), (7, 4)]  
-  note: Predicted FAIL in the prereg at (7,3) and (7,4): the 7-power congruence holds with exponent floor(a/2)+1 (P2.5b passes), not a.
 - **N9b.1f** `BLOCKED(definition of non-mutuality and of the T13 claim not in this repo or the uploads)`  
   claim: The pair (X, Y): injectivity facts, and the word "non-mutuality" (T12, T13). "bijectivity/injectivity/non-mutuality of (X, Y)". No sentence in the repo or the uploads says which of the three properties is asserted for (X,Y) or what non-mutuality means.  
   observed: p=2 image 3 (p(p+1)/2 = 3), two-element fibers 1 (p(p-1)/2 = 1), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [1], X(a,b) = p-1-Y(p-1-a,p-1-b) True \|\| p=3 image 6 (p(p+1)/2 = 6), two-element fibers 3 (p(p-1)/2 = 3), injective on uno…  
@@ -235,6 +223,18 @@ Source: `result.json` of each test; text cut at 300 characters, the full text is
   claim: Ledger tallies and the all-n proof. T15e "156 checks"; the T16 to T20r tallies; "all-n symbolic proof" of the flux polynomials, reflection law and resonance locus. Status: BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; all-n symbolic proof is Open Obli…  
   observed: T15e '156 checks', the T16 to T20r tallies and the all-n symbolic proof (Open Obligation O10) are not computed; nothing here is offered as a substitute  
   note: Not computed; the source itself lists the all-n proof as Open Obligation O10.
+- **P2.2f** `FAIL`  
+  claim: Window dependence of the "10.5%": gate PASS iff the best-delta rate for l = 13 over the full window N_eff lies in [209/2000, 211/2000) (it rounds to 10.5%).  
+  observed: gates 1, mismatches ['in [209/2000, 211/2000)'] \| best delta [6], rate 0.096624  
+  note: Predicted FAIL in the prereg: the 10.5% is a small-window figure (21 of the first 200 values); in the full window the best delta at l = 13 is still delta 6, at 9.66%.
+- **P2.2h** `FAIL`  
+  claim: Window dependence of the "0%": gate PASS iff both full-window rates of (23, 1) and (73, 70) are exactly 0.  
+  observed: gates 1, mismatches ['rates (23,1), (73,70)'] \| (23,1): 2364 of 47827 = 0.049428; (73,70): 205 of 15068 = 0.013604  
+  note: Predicted FAIL in the prereg: the 0% is the value over the first 20 values; over the full window the classes have 2,364 and 205 hits.
+- **P2.5c** `FAIL`  
+  claim: The printed form (modulus l^a) for all 12 classes: gate PASS iff all 12 have rate 1.  
+  observed: gates 1, mismatches ['classes where it does not hold'] \| holds at 10 of 12; not at [(7, 3), (7, 4)]  
+  note: Predicted FAIL in the prereg at (7,3) and (7,4): the 7-power congruence holds with exponent floor(a/2)+1 (P2.5b passes), not a.
 - **P3.6a** `BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session)`  
   claim: Each record cited above re-read against its upload text (anchor string found at its line). BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session).  
   observed: gates 0, mismatches 0 \| not run: inputs absent  
@@ -292,11 +292,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**31 of 64 shards started, 20 ledger-complete; 10652 records; 677 ledger lines of 2543 assigned files.**
+**32 of 64 shards started, 20 ledger-complete; 10850 records; 700 ledger lines of 2543 assigned files.**
 
-Records by kind: result 2789, observation 1268, test_node 1121, definition 1029, rule 1005, theorem 821, law 389, identity 388, control 324, correction 259, decision 252, gate 242, open_question 225, lemma 214, ...
+Records by kind: result 2825, observation 1285, test_node 1211, definition 1041, rule 1008, theorem 821, law 391, identity 391, control 329, correction 266, decision 255, gate 248, open_question 232, lemma 214, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not built yet**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10850 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -328,7 +328,7 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | docs-reviews-01 | 31 | 19 | 939 | in progress |
 | docs-root-01 | 26 | 26 | 773 | complete |
 | engines-01 | 37 | 37 | 409 | complete |
-| evmisc-01 | 61 | 10 | 184 | in progress |
+| evmisc-01 | 61 | 13 | 267 | in progress |
 | evmisc-02 | 25 | 0 | 0 | not started |
 | foundations-01 | 46 | 46 | 702 | complete |
 | foundations-02 | 3 | 3 | 42 | complete |
@@ -358,12 +358,12 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | rcp-04 | 19 | 0 | 0 | not started |
 | rcp-05 | 46 | 0 | 0 | not started |
 | rcp-06 | 1 | 0 | 0 | not started |
-| remainder-01 | 56 | 0 | 102 | not started |
+| remainder-01 | 56 | 9 | 154 | in progress |
 | remainder-02 | 24 | 0 | 0 | not started |
-| rmt-01 | 156 | 85 | 606 | in progress |
+| rmt-01 | 156 | 94 | 622 | in progress |
 | rmt-02 | 16 | 16 | 144 | complete |
-| rsc-01 | 34 | 28 | 420 | in progress |
-| rsc-02 | 11 | 7 | 63 | in progress |
+| rsc-01 | 34 | 29 | 442 | in progress |
+| rsc-02 | 11 | 8 | 88 | in progress |
 | skills-01 | 43 | 43 | 587 | complete |
 | tools-01 | 34 | 23 | 662 | in progress |
 
@@ -373,29 +373,35 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 
 Source: `connections/*.jsonl`. An edge links one register item (or one Lean file, for L2) to a lane or a family with a **basis**: STATED (the source says it, quoted), COMPUTED (a test in this package computed it), MENTIONED (the item names the numeral or modulus; its role is not interpreted) or HYPOTHESIS. The lane labels are 1 (time), 2, 3, 5, 7, 11, 13 and M (the shell 30,030).
 
-**264 connection lines in 8 files.**
+**846 connection lines in 21 files.**
 
 ### By lane
 
 | lane | STATED | COMPUTED | MENTIONED | HYPOTHESIS | COMPUTED results |
 |---|---|---|---|---|---|
 | 1 | 3 | 5 | 2 | 0 | holds 5 |
-| 2 | 7 | 107 | 44 | 2 | fails 2, holds 104, recorded 1 |
-| 3 | 5 | 88 | 36 | 1 | fails 2, holds 84, not 1, recorded 1 |
-| 5 | 4 | 74 | 28 | 2 | holds 73, recorded 1 |
-| 7 | 5 | 74 | 23 | 2 | holds 73, recorded 1 |
-| 11 | 12 | 96 | 27 | 4 | holds 95, recorded 1 |
-| 13 | 4 | 65 | 18 | 2 | holds 64, recorded 1 |
+| 2 | 15 | 296 | 44 | 2 | fails 2, holds 293, recorded 1 |
+| 3 | 12 | 281 | 36 | 1 | fails 2, holds 277, not 1, recorded 1 |
+| 5 | 18 | 339 | 28 | 2 | holds 338, recorded 1 |
+| 7 | 26 | 342 | 23 | 2 | holds 341, recorded 1 |
+| 11 | 42 | 386 | 27 | 4 | holds 385, recorded 1 |
+| 13 | 32 | 283 | 18 | 2 | holds 282, recorded 1 |
 | M | 1 | 7 | 0 | 0 | holds 7 |
+| 17 | 1 | 55 | 0 | 0 | holds 55 |
+| 19 | 1 | 55 | 0 | 0 | holds 55 |
+| 23 | 1 | 10 | 0 | 0 | holds 10 |
 
 ### By prime-family attribute or protocol label
 
 | family or label | STATED | COMPUTED | MENTIONED | HYPOTHESIS |
 |---|---|---|---|---|
 | +1 side of the tri-tray stays internal | 0 | 1 | 0 | 0 |
+| 12-operator atlas and the subcriticality floor rho(B5) = 3 | 1 | 5 | 0 | 0 |
 | 36 = 35+1 hinge shell | 0 | 1 | 0 | 0 |
 | 77 and 143 share lane 11 (shared-quotient pullback 1,001) | 0 | 1 | 0 | 0 |
+| B8 extension-lane fault code | 0 | 51 | 0 | 0 |
 | Fermat mutant a^(m-2) on prime powers | 0 | 1 | 0 | 0 |
+| Holte carry-chain observer | 3 | 6 | 0 | 0 |
 | Lemma 7.2 kernel and image of multiplication by p on Z/p^k | 0 | 1 | 0 | 0 |
 | Lemma 7.3 unit group order and Euler | 0 | 1 | 0 | 0 |
 | Phase 2 protocol: Field/Compute domain separate from Sister/Addressin… | 0 | 1 | 0 | 0 |
@@ -404,23 +410,36 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 | R3 multiplication by a non-unit is a seam projection, not a movement… | 0 | 1 | 0 | 0 |
 | R4 Fermat/Euler are order statements, not transitions | 0 | 1 | 0 | 0 |
 | Ramanujan | 1 | 0 | 0 | 0 |
+| Ramanujan cascade defect recovery and lane blindness | 2 | 4 | 0 | 0 |
+| SD-11 E-X4 | 2 | 0 | 0 | 0 |
+| T32 / T05 stated counts | 5 | 0 | 0 | 0 |
+| check-lane blindness (shared factor with M) | 1 | 4 | 0 | 0 |
 | composite floor drop identity floor(X/d) mod b = (X mod (d*b)) // d (… | 0 | 1 | 0 | 0 |
+| defect equation | 0 | 11 | 0 | 0 |
 | dispatcher routes: unit-inverse route (gcd 1) and lift route | 0 | 1 | 0 | 0 |
+| extension lanes 17, 19 and rim 23 | 0 | 2 | 0 | 0 |
 | exterior star-anchor prime 17 (order-34 exit, A = 60,061 = 2M+1) | 0 | 1 | 0 | 0 |
 | exterior star-anchor prime 71, twin-prime partner of 73 | 0 | 1 | 0 | 0 |
+| fifth operator (transduction) | 3 | 16 | 0 | 0 |
 | lock modulus 73 between sisters 365 and 584 (73 does not divide M) | 0 | 1 | 0 | 0 |
 | negative control: non-coprime carriers {4,6,10} | 0 | 1 | 0 | 0 |
+| order-34 boundary triple (q17, phase34, phase10) | 0 | 20 | 0 | 0 |
 | pair lock mod 13 (260,819) | 0 | 1 | 0 | 0 |
 | pair lock mod 2 (260,242; 584,242) | 0 | 1 | 0 | 0 |
 | pair lock mod 4 = 2^2 (260,584; 260,1332; 584,1332) | 0 | 1 | 0 | 0 |
 | pair lock mod 5 (260,365) | 0 | 1 | 0 | 0 |
 | pair lock mod 9 = 3^2 (819,1332) | 0 | 1 | 0 | 0 |
+| pairwise lock criterion | 0 | 5 | 0 | 0 |
+| partition congruences | 2 | 42 | 0 | 0 |
 | phase lock: detects lane-p faults iff p \| d | 0 | 1 | 0 | 0 |
+| prime pair families | 0 | 1 | 0 | 0 |
 | prime power as dependent sister: depth a = A/gcd(M,A) | 0 | 1 | 0 | 0 |
 | prime power p^2 in the compute lane (zero divisors, sub-ideal trap) | 0 | 1 | 0 | 0 |
 | prime power p^k in the Field Layer | 0 | 1 | 0 | 0 |
 | reading B: star pair (M, M+1) and (M, M-1) as the +1 / -1 of the tray… | 0 | 0 | 0 | 1 |
+| rung tower A_t = P_t + 1 | 0 | 6 | 0 | 0 |
 | shared-factor floor-drop pairs (gcd 2, 11, 22) | 0 | 1 | 0 | 0 |
+| signed boundary read of the star pair | 0 | 8 | 0 | 0 |
 | sister 1332 (gcd with M = 6) separates lanes 3 and 7 | 0 | 1 | 0 | 0 |
 | sister 242 (gcd with M = 22): the only sister hooking lane 11 | 0 | 1 | 0 | 0 |
 | sister 260 (gcd with M = 130) | 0 | 1 | 0 | 0 |
@@ -428,7 +447,10 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 | sister 584 (gcd with M = 2) | 0 | 1 | 0 | 0 |
 | sister 819 (gcd with M = 273): the only sister hooking lanes 3 and 7 | 0 | 1 | 0 | 0 |
 | sister tray with composite or higher-power modulus: readable only whe… | 0 | 1 | 0 | 0 |
+| star lattice dark/bright | 0 | 2 | 0 | 0 |
+| star lift | 0 | 2 | 0 | 0 |
 | star readings A_ADJ = 30,031 and A_LOW = 30,029 inside cfg.R | 0 | 1 | 0 | 0 |
+| static gate -> Axiom A1 / A2 | 25 | 12 | 0 | 0 |
 | target 484 (gcd with M = 22): row 'coupled sisters 4 and 121' | 0 | 1 | 0 | 0 |
 | tray carrier 10 (second repacking {10,21,143}) | 0 | 1 | 0 | 0 |
 | tray carrier 143 (gcd with M = 143) | 0 | 1 | 0 | 0 |
@@ -447,8 +469,21 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 | N3.jsonl | 32 | COMPUTED 31, HYPOTHESIS 1 |
 | N4.jsonl | 36 | COMPUTED 32, MENTIONED 1, STATED 3 |
 | N4b.jsonl | 6 | COMPUTED 5, MENTIONED 1 |
+| N5.jsonl | 55 | COMPUTED 48, STATED 7 |
 | N6.jsonl | 30 | COMPUTED 28, HYPOTHESIS 2 |
 | N6b.jsonl | 1 | COMPUTED 1 |
+| N7.jsonl | 19 | COMPUTED 16, STATED 3 |
+| N8.jsonl | 85 | COMPUTED 85 |
+| N9a.jsonl | 37 | COMPUTED 12, STATED 25 |
+| N9b.jsonl | 26 | COMPUTED 19, STATED 7 |
+| P1.jsonl | 13 | COMPUTED 13 |
+| P2.jsonl | 99 | COMPUTED 94, STATED 5 |
+| P3.jsonl | 74 | COMPUTED 63, STATED 11 |
+| P4.jsonl | 54 | COMPUTED 50, STATED 4 |
+| P5.jsonl | 51 | COMPUTED 47, STATED 4 |
+| P6.jsonl | 17 | COMPUTED 11, STATED 6 |
+| P7.jsonl | 33 | COMPUTED 26, STATED 7 |
+| P8.jsonl | 19 | COMPUTED 17, STATED 2 |
 
 </details>
 
@@ -507,14 +542,14 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | P1-D3 | P1 | The sheets occupied by star numbers carry meaning. | test any sheet-class claim against the 504-cell table; the run records zeros mod 11 on all 11 sheets |
 | P1-D4 | P1 | The third pure packing {14,15,143} behaves like the owner's two in the Test 3A family. | run its +1/-1 closure comparison in the Test 3A family |
 | N8.D4 | N8 | A contract-native 4-block healer (blocks as sisters 38, 51, 65, 77 with transduction). | build the healer on the contract configuration C_blocks |
-| P2-D1 | P2 | {5,7,11} are the only primes with a first-order rate-1 class, for every l and every n. Observed so far: true for l <= 10,000 and m <= 1,100,006 (P2.2b and P2.2k pass in that window). | extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here) |
-| P2-D4 | P2 | The rule class delta = 24^-1 mod l sits above chance for l >= 13. | observed: (13,6) rho 1.2561 with z^2 462.55 and (23,1) rho 1.1368 with z^2 40.71 are the two largest z^2 of 1,133 classes; a longer table and a preregistered test of the rule class for l =… |
-| P2-D5 | P2 | Lanes 2 and 3 in the l >= 5 theory. | define a test with Acid's reading of lanes 2 and 3 |
-| P2-D6 | P2 | 5 is an exception because it ramifies in Q(sqrt 5). | state the mechanism, then preregister |
 | N9b.D6 | N9b | All-n proof of the flux laws (O10). | derive; the run adds that deg N_ij = n - 1 for n in [4,12], a bound the derivation can target |
 | N9b.D7 | N9b | The resonance locus beyond n = 12. | extend the exact window |
 | N9b.D8 | N9b | The lane-2 odd-step set beyond n = 34. | observed so far: u_49(s) odd for every s of the window (out.txt); extend and state the rule the set follows |
 | N9b.D9 | N9b | CRAM-run restatement of T30 and T30b through the contract. | write the prereg as N9c |
+| P2-D1 | P2 | {5,7,11} are the only primes with a first-order rate-1 class, for every l and every n. Observed so far: true for l <= 10,000 and m <= 1,100,006 (P2.2b and P2.2k pass in that window). | extend l beyond 10,000 and the table beyond 1,100,006; the all-l, all-n statement is the theory side (P3; literature pointers Kiming-Olsson 1992, Ahlgren-Boylan 2003, not read here) |
+| P2-D4 | P2 | The rule class delta = 24^-1 mod l sits above chance for l >= 13. | observed: (13,6) rho 1.2561 with z^2 462.55 and (23,1) rho 1.1368 with z^2 40.71 are the two largest z^2 of 1,133 classes; a longer table and a preregistered test of the rule class for l =… |
+| P2-D5 | P2 | Lanes 2 and 3 in the l >= 5 theory. | define a test with Acid's reading of lanes 2 and 3 |
+| P2-D6 | P2 | 5 is an exception because it ramifies in Q(sqrt 5). | state the mechanism, then preregister |
 | P3-D4 | P3 | The vanishing form tau(n) = 0 mod l at non-residues holds at l = 3, 7, 23 in the window. | write the pairing argument for 3 and 7 (sigma_1 mod 3, sigma_3 mod 7: d and n/d have opposite characters) and preregister a longer window |
 | P3-D6 | P3 | The weights whose Bernoulli denominator uses S6 lanes only. | is the set unbounded? preregister a count to k = 10^5 by the rule |
 | P4-D4 | P4 | '7 bridge: verified 74% of gap-6 information' (U04-prime-family:0031, U06-briefing-cascade:0017). | needs the definition of 'gap-6 information' from the skill text or Acid; then preregister |
@@ -728,7 +763,7 @@ Points of tension and friction found while collecting and testing. Each is state
 - F10 None of the four mandatory controls exercises the lane-versus-shell consistency guard: with that guard off in a private copy run_controls still returns T05, T08b, O8, T03f all passed and 24,744 of 24,744 prime-lane +-1 mutants are admitted (N0.6e, both schedules); the primary lock alone off and the pairwise lock alone off also leave all four controls passing, they cover each other (N0.2c table; with the primary, pairwise and lifted-shell locks off together run_controls fails with 'control T05 failed: mismatched sister admitted', N0.2c2). Reported, not repaired (the repository is read only); DAG N0-D8.
 - F11 T03f '26,040 of 26,040 triples' is a toy-ring count (M = 30, A = 31, a in {4, 6, 10, 12}: 930 x (3 + 5 + 9 + 11), repository claim A23), while the contract's T03f control on S6 counts 4,294 mutants over its window (2062 x 2 + 34 x 5): two windows for one control name; both reproduced (N0.6f, N0.2a).
 - F12 Correction of the earlier unregistered draft of this test (kept unchanged in _pilot/prereg_DRAFT_earlier_attempt.md): it said the agenda text of section 5 has no register item of its own; it has U03-fifth-operator:0089 to 0093, 0111 to 0113 and 0115 to 0119. The registered prereg.md replaces the draft and was not edited after registration.
-- F13 cram_preflight loads the contract from the scratch replay clone (replay/repo/AGENTS.md), sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea, byte-identical to /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md at HEAD 4f1ea61 (the prereg's introduction names the repository path).
+- F13 cram_preflight loads the contract from the scratch replay clone (replay/repo/AGENTS.md), sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea, byte-identical to /home/user/Theory-of-the-One/AGENTS.md at HEAD 4f1ea61 (the prereg's introduction names the repository path).
 - F14 The source's T08b rule 'advance one sister alone, must reject' holds for every step v not divisible by the sister's own modulus A, but the gate that refuses depends on the lock-visible modulus Lambda_A: refused at (T05) when Lambda_A does not divide v, refused only at (T03f) when Lambda_A divides v but A does not (lock-compatible heterogeneous update: same map on Z/d, different on Z/A), and admitted when A divides v because that tray has not moved: SIX T05 70,980 / T03f 940 / admitted 120; FIVE 45,040 / 260 / 100 (N0.6b). The contract's own T08b control is the single step v = 1.
 - F15 Disclosure: the predictions of this test's own additions (the Lambda rule, the gate classes of N0.2b, N0.5 to N0.7, the guard-off table, the missing-guard behaviour) were piloted on small windows before registration (prereg section 0); the full windows of this run were not run before registration, and no gate was changed after the run.
 - F16 Lane 1 has two forms in the record: the owner's 22 Dec 2026 clarification in the project memory note (not a repository file) says Lane 1 = Time with x mod 1 = 0, a trivial modulus with no prime whose winding equals X, with the coverage hook listed as time = modulus 1; the reference module (AGENTS.md) refuses a declared modulus 1 at gate 1, checks only lanes 2 and 11 in its coverage gate, and carries Lane 1 as the event/epoch tag (docs-root-01:0043, calling it Claude's reading). N0.1c verifies the modulus-1 arithmetic (x mod 1 = 0 and x // 1 = x on 60060 integers, tuples unchanged: 30030) and N0.7b, N0.7c the tag reading and the gate-1 refusal; no computed result separates the two readings (DAG N0-H3).
@@ -746,7 +781,7 @@ Points of tension and friction found while collecting and testing. Each is state
 - FRICTION: the contract has no S6-minus-p mode: State.admit with a primary lane register absent raises KeyError (6 of 6 lanes), and Config refuses a schedule that leaves a lane unguarded (missing [7] without sister 819, missing [11] without sister 242). Lane-removed states were built as copies of the admission (mutants) in the test directory, never as a configuration; the module and the basis are unchanged.
 - FRICTION: the contract's refusal text names only the first failing sister, so it cannot separate lanes (lanes 2, 5, 13 print 'sister 260 out of lock mod 130'; lanes 3, 7 print 'sister 819 out of lock mod 273', with and without 1332); lane separation uses the full failing set (the module's own lock expression evaluated for every sister), not the message.
 - FRICTION: the repository's DKAM material is the Navier-Stokes DKAM subcriticality (CRAM-Fluid-Complete.zip: deg S = 2 < rho, with rho a Biot-Savart exponent 3 in one development and min{7,11,13} = 7 in another); neither defines rho on the lane set {3,5,7,11,13}, so the 'rho(B_5) = 3 floor' is BLOCKED and not tested.
-- FRICTION: the brief's `grep -ril dkam /tmp/claude-0/s/331309591101/scratchpad/replay/repo` (run after the recorded run, outside run.py) lists the archive and a git pack file; run.py used `git grep -il dkam` plus an in-memory zipfile scan, whose output is in out.txt.
+- FRICTION: the brief's `grep -ril dkam /home/user/Theory-of-the-One` (run after the recorded run, outside run.py) lists the archive and a git pack file; run.py used `git grep -il dkam` plus an in-memory zipfile scan, whose output is in out.txt.
 
 </details>
 
@@ -759,7 +794,7 @@ Points of tension and friction found while collecting and testing. Each is state
 - The source baseline names four gates 'O8, T05, T03f, T08'; the module has no gate labelled T08 or T08b: T08b fires through T05 (d > 1) or T03f (d = 1). The source's Phase 4 controls (T08b, T03f, O8, incomplete coverage) differ from the contract's mandatory four (T05, T08b, O8, T03f); coverage is Config gate 3 and is run as N4.4.
 - The module's Lane 1 is the (source, event) tag (its header says 'Claude's reading of hook Lane 1'); the owner's later wording makes Lane 1 a modulus-1 time lane. N4 tests the tag gate only.
 - At lifted states the 30031 reading is outside the defect check's views and is guarded only by the T05 lifted-shell lock. My registered V1 prediction (N4.1g) missed this; corrected and tested in N4b.
-- The prereg said the contract is read from /tmp/claude-0/s/331309591101/scratchpad/replay/repo; the preflight loads S/replay/repo/AGENTS.md. Both files have sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea (checked).
+- The prereg said the contract is read from /home/user/Theory-of-the-One; the preflight loads S/replay/repo/AGENTS.md. Both files have sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea (checked).
 - WE is one written state per winding of the first rung (30030 states), not every residue of every winding; the window is 39 per million of the 901830930 first-rung states.
 
 </details>
@@ -886,15 +921,6 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-<details><summary>P2: 4</summary>
-
-- The skill's 'best delta gives 10.5%' is the rate of delta 6 over its first 200 values and 'best shift' is 13 of 100; the skill gives no window (P2.2e reproduces both; P2.2f records the window dependence).
-- P2.2g reproduces the repository's '23 and 73 give 0%' over n = 0..19; P2.2h records the full-window hits.
-- P2.5c replicates the register's note that p(243) has 7-adic valuation 2.
-- Run deviations, stated here and not affecting any gate: the P2.1a fingerprint hashes p(n) in hexadecimal (not decimal), and the printed numbers carry no thousands separators.
-
-</details>
-
 <details><summary>N9b: 5</summary>
 
 - The ledger ids T11 to T49 belong to a notebook ledger that is not in this repository; the statements are tested (stated once).
@@ -902,6 +928,15 @@ Points of tension and friction found while collecting and testing. Each is state
 - D3 (D_poly = a*b^(p-2), I_poly = x^(p-2)) is my reading of the named polynomials. The kernel D with its passthrough value a at b = 0 has degree p, not p-1 (recorded in N9b.1b).
 - N9b.3d.5 wording: 'reading R_1 directly restores full visibility' holds for a slip coprime to every lane; for the stated e_1 = 6,144 = 2^11 x 3, lanes 2 and 3 do not see R_1.
 - N9b.4f: the prereg's list of n where the locus {2..floor(n/2)} fails omitted n = 4. The first run.py compared the failing set with that list and showed the mutant as not refused; I changed the gate to 'refused when it fails at some n' (the prereg asks only that the wrong locus is not accepted) and print the observed set beside the listed one. The same change was made for the second wrong locus, whose observed set equals the listed one. Two RECORD lines were added (odd steps to 49, maximum degree of N_ij). The registered run (out.txt) is the run after these changes; the prereg is unchanged.
+
+</details>
+
+<details><summary>P2: 4</summary>
+
+- The skill's 'best delta gives 10.5%' is the rate of delta 6 over its first 200 values and 'best shift' is 13 of 100; the skill gives no window (P2.2e reproduces both; P2.2f records the window dependence).
+- P2.2g reproduces the repository's '23 and 73 give 0%' over n = 0..19; P2.2h records the full-window hits.
+- P2.5c replicates the register's note that p(243) has 7-adic valuation 2.
+- Run deviations, stated here and not affecting any gate: the P2.1a fingerprint hashes p(n) in hexadecimal (not decimal), and the printed numbers carry no thousands separators.
 
 </details>
 
@@ -964,7 +999,7 @@ Points of tension and friction found while collecting and testing. Each is state
 | stage | state |
 |---|---|
 | COLLECT (every law in the repository and the uploads) | 20 of 64 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not built yet |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 10850 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
