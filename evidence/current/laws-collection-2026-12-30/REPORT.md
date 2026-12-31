@@ -66,11 +66,12 @@ Source: `tests/<id>/result.json` (exact output in `tests/<id>/out.txt`; the clai
 | [CY5](tests/CY5/) | the Safe Basis in the 36 \| 37 spectrum: discrete logarithms, orders, characters and half-turns of the six la… | batch | 9 | 0 | 0 | 0 |
 | [CY6](tests/CY6/) | twin products on the 36 \| 37 cylinder: the exact identity, the 18-phase selection rule (Proposition 4) by al… | batch | 7 | 0 | 0 | 0 |
 | [CY7](tests/CY7/) | the ordinary-prime control and the product cells of prime pairs on the 36 \| 37 cylinder: twin, cousin, sexy… | batch | 7 | 0 | 0 | 0 |
+| [CY8](tests/CY8/) | four-prime square shells on the 36 \| 37 cylinder: the paper's table and census recomputed, the local filters… | batch | 7 | 0 | 0 | 0 |
 
-**Totals over 39 finished tests (excluding the replay table below):** PASS 391, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
+**Totals over 40 finished tests (excluding the replay table below):** PASS 398, FAIL 26, BLOCKED 18, NOT_RUN 2 criteria.
 
 Independent agenda tests finished: 19 of 19 planned (N0, N1, N2, N3, N4, N5, N6, N7, N8, N9a, N9b, P1, P2, P3, P4, P5, P6, P7, P8); not yet finished: none.
-Cylinder frame (36 | 37) tests finished: 8 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7); not yet finished: CY8, CY9, CY10.
+Cylinder frame (36 | 37) tests finished: 9 of 11 planned (CY0, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8); not yet finished: CY9, CY10.
 
 ### The repository's own checkers, replayed (R01 to R26, fresh clone of commit 4f1ea61)
 
@@ -315,11 +316,11 @@ Each line is a verified statement with its source. Scope and window are part of 
 
 Source: `collect/<shard>.records.jsonl` (one verbatim-anchored record per item) and `collect/<shard>.ledger.jsonl` (one line per assigned file); the file lists are in `workbench/shards_all.json`.
 
-**40 of 53 shards started, 24 ledger-complete; 14740 records; 1174 ledger lines of 2545 assigned files.**
+**42 of 53 shards started, 26 ledger-complete; 15432 records; 1270 ledger lines of 2545 assigned files.**
 
-Records by kind: result 3681, observation 1646, test_node 1587, definition 1501, theorem 1377, rule 1347, lemma 516, identity 483, control 427, law 411, gate 340, open_question 338, correction 317, decision 308, ...
+Records by kind: result 3796, observation 1716, test_node 1681, definition 1590, theorem 1487, rule 1397, lemma 558, identity 504, control 442, law 416, gate 381, open_question 344, decision 322, correction 319, ...
 
-Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14740 records; it is rebuilt after the collectors finish**.
+Consolidated register (duplicates folded, named ids, Lean declarations, coverage ledger; built by `workbench/consolidate.py` after the collectors finish): **not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15432 records; it is rebuilt after the collectors finish**.
 
 <details><summary>Per shard</summary>
 
@@ -348,13 +349,13 @@ Consolidated register (duplicates folded, named ids, Lean declarations, coverage
 | lean-adapters-02 | 46 | 0 | 0 | not started |
 | lean-adapters-03 | 49 | 0 | 0 | not started |
 | lean-adapters-04 | 32 | 0 | 0 | not started |
-| m-03 | 261 | 224 | 1110 | in progress |
-| m-04 | 146 | 78 | 682 | in progress |
+| m-03 | 261 | 237 | 1248 | in progress |
+| m-04 | 146 | 95 | 737 | in progress |
 | m-05 | 75 | 75 | 993 | complete |
-| m-06 | 105 | 81 | 608 | in progress |
-| m-07 | 13 | 12 | 186 | in progress |
-| m-08 | 64 | 0 | 0 | not started |
-| m-09 | 100 | 0 | 0 | not started |
+| m-06 | 105 | 105 | 743 | complete |
+| m-07 | 13 | 13 | 260 | complete |
+| m-08 | 64 | 8 | 172 | in progress |
+| m-09 | 100 | 33 | 118 | in progress |
 | m-10 | 71 | 0 | 0 | not started |
 | on-01 | 66 | 66 | 255 | complete |
 | on-02 | 42 | 42 | 536 | complete |
@@ -503,9 +504,9 @@ Source: `connections/*.jsonl`. An edge links one register item (or one Lean file
 
 Source: the `dag` list of each `result.json`. When a later test updates a node, the latest status is shown with the earlier one in parentheses.
 
-**166 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 74 PENDING.**
+**170 nodes: 52 PASS, 6 FAIL, 34 BLOCKED, 78 PENDING.**
 
-<details open><summary>PENDING: 74 nodes</summary>
+<details open><summary>PENDING: 78 nodes</summary>
 
 | node | test | claim | next action |
 |---|---|---|---|
@@ -583,6 +584,10 @@ Source: the `dag` list of each `result.json`. When a later test updates a node, 
 | CY7-D2 | CY7 | Scope of Proposition 4: the paper states the 18-phase rule for twin pairs. CY7.5 shows the 18 is the non-zero image of any quadratic modulo 37; CY6.6 shows the forbidden phase needs the anc… | state the rule in the report as the image rule R x S with exceptions, and Proposition 4 as its twin case |
 | CY7-D3 | CY7 | Hedge: 'some predicted cell of CY7.6 or CY7.7 might be empty at 10^7' (the twin count is 58,979 at 10^7 and, by the Hardy-Littlewood prediction, every other even gap has at least as many pa… | if a cell is empty: CY7b re-reads it at 10^8 and reports the least pair that fills it; if it stays empty, the node is a recorded FAIL with the window |
 | CY7-D4 | CY7 | Cross-frame instance: the image rule at the Safe Basis star (30,030, 30,031): X = p*q(p) read as (X mod 30,030, X mod 30,031) with R_M the image over units modulo 30,030 and S the image mod… | run after the collectors finish, with the four negative controls printed first because the Safe Basis tray is loaded there |
+| CY8-D1 | CY8 | Hedge from the paper: the four-prime pattern is 'one explicit interpretation of the observation, not a necessary consequence of the StarLift law'. Converted into CY8.5 (the twin condition c… | compare the observed counts with a Bateman-Horn prediction using exact rational bounds for the logarithms (planned CY8b); no claim of derivation from StarLift is made either way |
+| CY8-D2 | CY8 | Hedge from the paper: the congruence filters 'are necessary conditions, not proof that infinitely many alignments exist'. Converted into the window counts of CY8.4: every one of the ten win… | the counts decline slowly (32 to 12); a decline is expected from the density of primes near 10^13 and is not a proof of finiteness; a longer window needs a larger exact oracle |
+| CY8-D3 | CY8 | Open question from CY8.2: the phases 12 and 25 are absent among the 31 alignments with k >= 2 up to 100,000. Converted into the phase census of CY8.4. | report the counts (12: 8, 25: 3); the class-uniform chi-square tests whether the 37-lane is equidistributed among the allowed classes |
+| CY8-D4 | CY8 | Cross-frame instance of the filters: the same local-filter reading at the Safe Basis star (30,030, 30,031), where the shell is not a square multiple of 36 and the wheel primes are the lanes… | run after the collectors finish, with the four negative controls printed first because the Safe Basis tray is loaded there |
 
 </details>
 
@@ -1143,17 +1148,34 @@ Points of tension and friction found while collecting and testing. Each is state
 
 </details>
 
-(219 test-recorded frictions in total)
+<details><summary>CY8: 12</summary>
+
+- The paper states that the four-prime pattern is one explicit interpretation of the observation and not a consequence of the StarLift law; CY8 therefore tests the finite census, the congruence facts and the extension, and states nothing about a derivation of the pattern from StarLift.
+- The primality oracle is exact (trial division by every prime up to the square root, run as block gcds); it uses no Fermat test and no random bases. The window k <= 1,000,000 uses 97 percent of its range (the largest value 7.2 * 10^13 + 1 against 8.6 * 10^6 squared), and the oracle asserts the bound at every call.
+- The class-uniform chi-square rests on the heuristic that the lane 37 is independent of the other lanes of the wheel (the Chinese-remainder theorem makes the classes independent, the primality of the values does not have to be); it is a model of the census, not a theorem, and its gate is one-sided at a rational bound.
+- The paper's second sentence about the table ('the first three alignments exhibit winding phases +1, -1 and 0') uses signed residues for the phases (36 = -1); CY8.1 prints both readings.
+- The comparison of the observed alignment counts with the expectation from the local densities (a Bateman-Horn estimate) needs logarithms; it is deferred to a follow-up with exact rational bounds, because the batch uses exact integers and rationals only.
+- CY8.7 is an open census: 50 alignments on the hexagram shells up to n = 1,000,000 (H up to 6 * 10^12) against 165 on the square shells up to k = 1,000,000 (H up to 36 * 10^12). The two families are counted over different ranges of H, so the counts are not compared; the comparison at equal height is the follow-up CY8b.
+- CY8.7 phases: 22 of the 37 values of K = (r - s) mod 37 are occupied by the 50 hexagram alignments and 15 are not. This is not a finding: the set of phases that the prime-37 filter excludes for the hexagram family (r = 0 and r = 12 separately) was not registered before the run, and 50 alignments are few. CY8b computes the excluded set first and then extends the window.
+- The CY8.4 and CY8.7 gates print their exact differences as ratios of large integers; as decimals they are 2.383 per mille (20,085 survivors against 20,037.26) and 6.212 per mille (5,314 against 5,347.24 hexagram survivors), both far inside the registered 2 and 3 percent.
+- Post hoc, unregistered: the naive independence ratio C * 100,000 / (A * B) = 0.832 (32 observed, about 38.5 under naive independence) is not a null for this family, because the anchor pair and the twin pair constrain H jointly at the wheel primes (at the prime 5, A allows 3 classes of k, B allows 4 and both allow 2, so the factor is 5/6; at 11 it is 77/81). The product of the exact local factors over the primes 5 .. 97 is 0.767, which predicts about 29.5 alignments against the 32 observed. CY8b makes this comparison a registered test; until then 'the twin condition carries separate information' means only B != C and A != C.
+- The class-uniform chi-square (1501/82, about 18.3 on 16 degrees of freedom; the mean of the null is 16) is a one-sided gate at the rational bound 40 and no p-value is claimed. The model treats the lane 37 as independent of the other wheel lanes, which the Chinese-remainder theorem gives for the classes but not for primality.
+- H = 36 (n = 3 in the hexagram family, k = 1 in the square family) is the one shell shared by both censuses and is the first alignment of each list.
+- CY8.1 to CY8.6 were piloted and the pilot found no disagreement with the paper's table or counts, so CY8 has no failed node (contrast CY2.2 and CY3.7, where my registered guards were wrong). CY8.7 is the only prospective node: its formula-only predictions (mask sizes, density, survivor band) held; the alignment count is reported as OPEN.
+
+</details>
+
+(231 test-recorded frictions in total)
 
 ## 7. Where the run stands
 
 | stage | state |
 |---|---|
-| COLLECT (every law in the repository and the uploads) | 24 of 53 shards ledger-complete |
-| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 14740 records; it is rebuilt after the collectors finish |
+| COLLECT (every law in the repository and the uploads) | 26 of 53 shards ledger-complete |
+| CONSOLIDATE (register, duplicates, coverage ledger) | not current: the last build used 3980 records and 194 ledger lines, the collection now holds 15432 records; it is rebuilt after the collectors finish |
 | Replays, regeneration, Lean gate and sweep | 7 tests finished (R27, L1, R28, L2, L2b, L2c, L1c) and the replay table |
 | Independent agenda tests (N0 to N9b, P1 to P8) | 19 of 19 finished |
-| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 8 of 11 finished |
+| Cylinder frame at the 36 | 37 star (CY0 to CY10; shard U08) | 9 of 11 finished |
 | CONNECT (edges to lanes and prime family, one test per packet) | 66 packets, 0 connection tests finished |
 | ADVERSARIAL (independent re-derivation, completeness critic) | not started |
 

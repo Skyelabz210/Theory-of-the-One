@@ -750,6 +750,92 @@
     "F-run: my first run of CY7 crashed before any gate was evaluated (two setup gates were called outside a node: a script bug). They were moved inside CY7.1 and the script was run again; the crash output is kept as out_attempt1_crash.txt. The preregistered text was not touched (the same sha256 is printed by both runs)."
    ]
   },
+  "CY8": {
+   "title": "four-prime square shells on the 36 | 37 cylinder: the paper's table and census recomputed, the local filters of the primes 5, 7 and 37 as residue facts, an extension to k <= 10^6, the negative control, and the hexagram shells H = 6n(n-1) as a prospective census",
+   "run_kind": "offline exact-integer batch",
+   "prereg_sha256": "d6ff46a85d5d2051fb7c048bfb7b6ad988a3a01a81bcae440a7a40c9d4bd7e64",
+   "criteria": [
+    {
+     "id": "CY8.1",
+     "claim": "The five rows of the paper's table, recomputed: for k = 1, 6, 629, 4,489, 5,854 the shell H = 36k^2 is 36; 1,296; 14,243,076; 725,440,356; 1,233,695,376 and the four values H + 1, 2H + 1, H + 5, H + 7 are, as printed in the paper, (37, 73, 41, 43), (1,297, 2,593, 1,301, 1,303), (14,243,077; 28,486,153; 14,243,081; 14,243,083), (725,440,357; 1,450,880,713; 725,440,361; 725,440,363), (1,233,695,377; 2,467,390,753; 1,233,695,381; 1,233,695,383); all twenty values are prime by the exact oracle. The winding of the shell is read from the two lanes as K = (r - s) mod 37 with r = 0 and s = H mod 37, and equals k^2 mod 37: 1, 36, 0, 33, 27 (the paper's phases +1, -1, 0, 33 and 27); the first four phases are four different values, so the first three do not make a repeating three-state law (the paper's own remark). Vacuity guard: the oracle refuses the neighbours: for k = 6 the value H + 3 = 1,299 = 3 * 433 is composite, and H + 11 = 1,307 is prime but H + 9 = 1,305 is not.",
+     "rids": [],
+     "status": "PASS",
+     "window": "k = 1, 6, 629, 4,489, 5,854",
+     "observed": "gates 9, mismatches 0 | the five shells H = 36, 1,296, 14,243,076, 725,440,356, 1,233,695,376 have all four values prime (20 of 20); the winding read from the two lanes is 1, 36, 0, 33, 27 (signed 1, -1, 0, -4, -10); the first four are four different phases",
+     "note": ""
+    },
+    {
+     "id": "CY8.2",
+     "claim": "Recount over k = 1 .. 100,000 with no wheel (every k, every value decided by the oracle): exactly 32 alignments, k = 1, 6, 629, 4,489, 5,854, 7,079, 7,981, 9,451, 15,871, 16,246, 18,929, 20,151, 31,051, 33,616, 34,431, 34,579, 36,976, 41,014, 42,174, 44,211, 47,101, 56,484, 65,529, 76,824, 79,899, 83,694, 84,986, 90,011, 93,799, 95,479, 96,559, 99,104 (sha256 of the comma-joined list 3f5241429b1a2f02b734b6d7df033c980a3dbca0098faaf867e1453740ef0fb9). The owner's wheel leaves 2,005 survivors with k = 1 kept, and all 32 alignments are among them; a direct implementation of the same predicate (none of the four values shares a factor with the product of the primes 5 .. 97) gives the same set of survivors. The phases k^2 mod 37 of the 31 alignments with k >= 2 occupy 15 of the 17 allowed phases (the squares modulo 37 except 1 and 7): the phases 12 and 25 are not observed in this window (they are looked for in CY8.4). Vacuity guards: (m1) the wheel without the prime 37 leaves 2,233 survivors; (m2) the wheel without the prime 5 leaves 4,984; (m3) an oracle that trial-divides only by the 168 primes below 1,000 reports 442 alignments, of which 410 are false.",
+     "rids": [],
+     "status": "PASS",
+     "window": "k = 1 .. 100,000",
+     "observed": "gates 10, mismatches 0 | 32 alignments up to k = 100,000 (list and sha256 as registered), 2,005 wheel survivors by two implementations, all alignments among them; 15 of the 17 allowed phases occur (12 and 25 do not in this window); the three mutants refused",
+     "note": ""
+    },
+    {
+     "id": "CY8.3",
+     "claim": "The local filters of the paper, as exact residue facts. (prime 5) The values H + 1, H + 5, H + 7, 2H + 1 are divisible by 5 exactly at H = 4, 0, 3, 2 modulo 5, so all four can be prime only at H = 1 (mod 5), and then 4H + 1 = 0 (mod 5); for the square shells this is k = 1 or 4 (mod 5). (prime 37) Over k modulo 37, the prime 37 divides H + 1 at k = 1, 36, divides 2H + 1 and H + 5 at no k (1/2 = 19 and 5 are non-residues modulo 37), and divides H + 7 at k = 9, 28; 33 of the 37 classes of k remain, and the winding phase k^2 mod 37 takes 17 values (the 19 squares except 1 and 7). (prime 7) All four can be prime only at H = 1, 4, 5 (mod 7); for the square shells H = k^2 (mod 7) reaches only 1 and 4, that is k = 1, 2, 5, 6 (mod 7). All 32 alignments at k <= 100,000 satisfy the three filters, and for each of them 4H + 1 is divisible by 5 and larger than 5, so the chain of the second kind H + 1, 2H + 1 stops at length 2 whatever further primality tests are made. Vacuity guards: (m1) a mask that lets H = 4 (mod 5) through is refused: no k >= 2 with k = 2 or 3 (mod 5) is an alignment (H + 1 is a multiple of 5); (m2) the general mod-7 set {1, 4, 5} is needed: the square shells reach 2 of its 3 members, and the hexagram shells of CY8.7 reach H = 5 (mod 7) at n = 2 (H = 12).",
+     "rids": [],
+     "status": "PASS",
+     "window": "residues of H modulo 5, 7 and of k modulo 5, 7, 37; the 32 alignments",
+     "observed": "gates 10, mismatches 0 | prime 5 forces H = 1 (mod 5) and 4H + 1 = 0 (mod 5); prime 37 removes 4 of 37 classes of k and the phases 1 and 7 (17 remain); prime 7 allows H = 1, 4, 5 (square shells 1, 4); all 32 alignments obey them and every chain stops at length 2",
+     "note": ""
+    },
+    {
+     "id": "CY8.4",
+     "claim": "Extension to k = 1 .. 1,000,000 (ten times the paper's window; every value up to 72*10^12 + 1 is decided by trial division by all primes up to its square root). The owner's wheel leaves 20,085 survivors with k >= 2, against 20,037.26 expected from the exact product of the local densities (a difference of 2.4 per mille; gate: within 2 percent); there are 165 alignments (164 with k >= 2); their numbers in the ten consecutive windows of 100,000 are 32, 17, 19, 20, 10, 20, 13, 14, 8, 12; the sha256 of the comma-joined list of the 165 values of k is bd7dfd30df054a9cdfaf451cc193dd51d9097568ba989e402e872579a00c520d; every alignment has k = 1 or 4 (mod 5) (78 and 87), k = 1, 2, 5 or 6 (mod 7) (41, 43, 37, 44), a phase among the 17 allowed, and 4H + 1 divisible by 5; no alignment with k >= 2 has the phase 1 or 7; all 17 allowed phases occur among the 164, with the counts (phase: count) 0: 8, 3: 14, 4: 9, 9: 7, 10: 9, 11: 12, 12: 8, 16: 11, 21: 10, 25: 3, 26: 4, 27: 9, 28: 13, 30: 12, 33: 14, 34: 13, 36: 8 (the phases 12 and 25, not observed up to 100,000, occur 8 and 3 times); the chi-square of these 17 counts against the class-uniform expectation (the phase 0 has the weight 1/33, every other phase 2/33, because 33 classes of k remain) is exactly 1501/82 (about 18.3 on 16 degrees of freedom) and does not exceed 40, a rational bound just above the 0.1% point 39.25. Vacuity guard: the same statistic on a synthetic count vector that puts all 164 alignments on the phase 0 is far above 40, so the gate can fail; the run also prints the chi-square of the same counts against the equal-weight null on the 17 phases (weight 1/17 each), which is about 17.2 and does not separate the two nulls, so no claim about the weights is made beyond the gate.",
+     "rids": [],
+     "status": "PASS",
+     "window": "k = 1 .. 1,000,000",
+     "observed": "gates 13, mismatches 0 | 165 alignments up to k = 1,000,000 (windows 32, 17, 19, 20, 10, 20, 13, 14, 8, 12); 20,085 wheel survivors against the density expectation; all 17 allowed phases occur (12: 8 times, 25: 3 times); chi-square 1501/82 against the class-uniform expectation and 705/41 against the equal-weight null",
+     "note": ""
+    },
+    {
+     "id": "CY8.5",
+     "claim": "The paper's negative control and the separate information of the twin condition: H = 576 (k = 4) has the prime anchors 577 and 1,153 but H + 5 = 581 = 7 * 83 and H + 7 = 583 = 11 * 53 are composite. Over k = 1 .. 100,000 the anchor pair (H + 1, 2H + 1) is prime for A = 1,963 values of k, the twin pair (H + 5, H + 7) for B = 1,959, both for C = 32; so 1,931 shells have the anchor pair without the twin pair and 1,927 have the twin pair without the anchor pair: neither condition implies the other. The ratio C * 100,000 / (A * B) is exactly 3,200,000 / 3,845,517 (about 0.83, that is, 32 observed where independence would give about 38.5); no claim is made about its meaning. Vacuity guard: the statement 'the twin condition carries separate information' would fail if B = C or A = C; B - C = 1,927 and A - C = 1,931.",
+     "rids": [],
+     "status": "PASS",
+     "window": "H = 576; k = 1 .. 100,000",
+     "observed": "gates 6, mismatches 0 | the negative control H = 576 holds (577, 1,153 prime; 581 = 7 * 83, 583 = 11 * 53); A, B, C = 1,963, 1,959, 32: the twin condition carries separate information; C * 100,000 / (A * B) = 3200000/3845517",
+     "note": ""
+    },
+    {
+     "id": "CY8.6",
+     "claim": "The paper's remark on the hexagram shells H = 6n(n-1) (the centred hexagram numbers 6n(n-1) + 1 are 1, 13, 37, 73, 121, 181 for n = 1 .. 6): the first positive shell, n = 2, H = 12, has the anchors 13 (prime) and 25 = 5^2 (not prime); the first shell with H + 1 and 2H + 1 both prime is n = 3, H = 36, with the anchors 37 and 73; the shells n = 2 .. 200 with both anchors prime are the 27 values 3, 8, 11, 13, 20, 23, 31, 36, 43, 46, 48, 66, 68, 75, 78, 96, 98, 105, 110, 118, 121, 131, 135, 153, 160, 173, 190; 37 and 73 are consecutive centred hexagram numbers (n = 3 and 4); the shell H = 36 belongs to both the hexagram family (n = 3) and the square family (k = 1). On the cylinder the shell residue r = H mod 36 of a hexagram shell is 0 or 12 only (n(n-1) is even, so H = 6n(n-1) = 0 mod 36 when 3 divides n(n-1), and 12 otherwise); this is checked for all n = 2 .. 1,000. Vacuity guard: the square shells have r = 0 always, so the family is distinguished by the residue 12.",
+     "rids": [],
+     "status": "PASS",
+     "window": "n = 2 .. 200 (anchors), n = 2 .. 1,000 (residues)",
+     "observed": "gates 8, mismatches 0 | n = 2 fails (13, 25) and n = 3 is the first hexagram shell with both anchors prime (37, 73); 27 such shells up to n = 200; 37 and 73 are consecutive centred hexagram numbers; the shell residue is 0 or 12",
+     "note": ""
+    },
+    {
+     "id": "CY8.7",
+     "claim": "Hedge from the paper (the pattern is 'one explicit interpretation', and hexagram shells 'are distinct from square shells'), converted into a prospective census: the same four-prime pattern on the hexagram shells H = 6n(n-1), n = 2 .. 1,000,000 (no hexagram alignment was searched before this text was registered). Formula-only predictions: the numbers of residues of n modulo p for which none of H + 1, 2H + 1, H + 5, H + 7 is divisible by p are, for the primes 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 in order, 1, 4, 6, 11, 13, 13, 15, 25, 29, 31, 37, 39, 41, 51, 55, 59, 65, 63, 69, 77, 81, 87, 91 (n = 3 mod 5; n = 2, 3, 5, 6 mod 7; n = 0, 1, 2, 3, 9, 10 mod 11), so the wheel density is exactly 13,049,020,651,371,705,000 / 2,440,329,979,107,120,790,847 (about 0.00535) and about 5,347 wheel survivors are expected among n = 5 .. 1,000,000; the observed number must lie within 3 percent of the exact expectation. Structural gates: every alignment found has n = 3 (mod 5), n = 2, 3, 5 or 6 (mod 7), H = 0 or 12 (mod 36) and 4H + 1 divisible by 5 and larger than 5 (the chain stops), and is a wheel survivor unless n is 2, 3 or 4 (the exceptional shells whose values equal small primes). Outcome not predicted (OPEN): the number and the positions of the alignments; the run reports the count, the first alignments, the counts in the windows of 100,000, the residue r = 0 or 12 and the phase K = (r - s) mod 37 of each, and what is not observed (which of the 37 phases do not occur). Vacuity guard: the hexagram mask sizes differ from the square-shell mask sizes of CY8.2 at 18 of the 23 wheel primes (they are equal at 7, 13, 17, 73 and 79), so the hexagram shells are a different family on the wheel.",
+     "rids": [],
+     "status": "PASS",
+     "window": "n = 2 .. 1,000,000",
+     "observed": "gates 7, mismatches 0 | OPEN, reported: 50 alignments on the hexagram shells n = 2 .. 1,000,000 (5,314 survivors); the first [3, 453, 663, 1948, 17768, 22893, 31373, 43948, 47498, 47928, 79883, 84643]; per window of 100,000: [12, 7, 7, 5, 3, 6, 3, 3, 2, 2]; shell residue r = H mod 36 counts [(0, 32), (12, 18)]; phases K = (r - s) mod 37 occupied: 22 of 37 (not observed: [4, 5, 7, 10, 11, 13, 16, 17, 19, 21, 23, 29, 30, 31, 36])",
+     "note": "hedged node: outcome not predicted"
+    }
+   ],
+   "connections": 0,
+   "dag": 4,
+   "frictions": [
+    "The paper states that the four-prime pattern is one explicit interpretation of the observation and not a consequence of the StarLift law; CY8 therefore tests the finite census, the congruence facts and the extension, and states nothing about a derivation of the pattern from StarLift.",
+    "The primality oracle is exact (trial division by every prime up to the square root, run as block gcds); it uses no Fermat test and no random bases. The window k <= 1,000,000 uses 97 percent of its range (the largest value 7.2 * 10^13 + 1 against 8.6 * 10^6 squared), and the oracle asserts the bound at every call.",
+    "The class-uniform chi-square rests on the heuristic that the lane 37 is independent of the other lanes of the wheel (the Chinese-remainder theorem makes the classes independent, the primality of the values does not have to be); it is a model of the census, not a theorem, and its gate is one-sided at a rational bound.",
+    "The paper's second sentence about the table ('the first three alignments exhibit winding phases +1, -1 and 0') uses signed residues for the phases (36 = -1); CY8.1 prints both readings.",
+    "The comparison of the observed alignment counts with the expectation from the local densities (a Bateman-Horn estimate) needs logarithms; it is deferred to a follow-up with exact rational bounds, because the batch uses exact integers and rationals only.",
+    "CY8.7 is an open census: 50 alignments on the hexagram shells up to n = 1,000,000 (H up to 6 * 10^12) against 165 on the square shells up to k = 1,000,000 (H up to 36 * 10^12). The two families are counted over different ranges of H, so the counts are not compared; the comparison at equal height is the follow-up CY8b.",
+    "CY8.7 phases: 22 of the 37 values of K = (r - s) mod 37 are occupied by the 50 hexagram alignments and 15 are not. This is not a finding: the set of phases that the prime-37 filter excludes for the hexagram family (r = 0 and r = 12 separately) was not registered before the run, and 50 alignments are few. CY8b computes the excluded set first and then extends the window.",
+    "The CY8.4 and CY8.7 gates print their exact differences as ratios of large integers; as decimals they are 2.383 per mille (20,085 survivors against 20,037.26) and 6.212 per mille (5,314 against 5,347.24 hexagram survivors), both far inside the registered 2 and 3 percent.",
+    "Post hoc, unregistered: the naive independence ratio C * 100,000 / (A * B) = 0.832 (32 observed, about 38.5 under naive independence) is not a null for this family, because the anchor pair and the twin pair constrain H jointly at the wheel primes (at the prime 5, A allows 3 classes of k, B allows 4 and both allow 2, so the factor is 5/6; at 11 it is 77/81). The product of the exact local factors over the primes 5 .. 97 is 0.767, which predicts about 29.5 alignments against the 32 observed. CY8b makes this comparison a registered test; until then 'the twin condition carries separate information' means only B != C and A != C.",
+    "The class-uniform chi-square (1501/82, about 18.3 on 16 degrees of freedom; the mean of the null is 16) is a one-sided gate at the rational bound 40 and no p-value is claimed. The model treats the lane 37 as independent of the other wheel lanes, which the Chinese-remainder theorem gives for the classes but not for primality.",
+    "H = 36 (n = 3 in the hexagram family, k = 1 in the square family) is the one shell shared by both censuses and is the first alignment of each list.",
+    "CY8.1 to CY8.6 were piloted and the pilot found no disagreement with the paper's table or counts, so CY8 has no failed node (contrast CY2.2 and CY3.7, where my registered guards were wrong). CY8.7 is the only prospective node: its formula-only predictions (mask sizes, density, survivor band) held; the alignment count is reported as OPEN."
+   ]
+  },
   "L1": {
    "title": "The repository's own Lean proof checker on formal/universal, Lean 4.27.0-rc1 (pinned)",
    "run_kind": "offline exact-integer batch",
@@ -6383,7 +6469,7 @@
   }
  ],
  "totals": {
-  "PASS": 391,
+  "PASS": 398,
   "FAIL": 26,
   "BLOCKED": 18,
   "NOT_RUN": 2

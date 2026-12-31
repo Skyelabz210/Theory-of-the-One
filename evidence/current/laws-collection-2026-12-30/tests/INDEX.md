@@ -66,6 +66,13 @@
 | CY7.5 | PASS | The 18 is a count of the anchor field, not a property of twin pairs: the image of b -> b(b + c) over all b modulo 37 has (37 + 1)/2 = 19 values for each c = 2,  | A = 7, 13, 19, 37 and c = 2, 4, 6; the map b -> b(2b + 1) |
 | CY7.6 | PASS | Prospective (the pair range was not sieved for these gaps before this text was registered): for each even gap c in {8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 3 | pairs with 5 <= p, p + c <= 10^7, 19 gaps |
 | CY7.7 | PASS | The gap structure is indexed by the gap modulo the joint period 1,332 = 36 * 37: (R_c, S_c) depends on c modulo 36 and modulo 37 alone. Exhaustively over the 1, | all even c in 2 .. 2,664; pairs with 5 <= p, p + c <= 10^7 at five gaps |
+| CY8.1 | PASS | The five rows of the paper's table, recomputed: for k = 1, 6, 629, 4,489, 5,854 the shell H = 36k^2 is 36; 1,296; 14,243,076; 725,440,356; 1,233,695,376 and the | k = 1, 6, 629, 4,489, 5,854 |
+| CY8.2 | PASS | Recount over k = 1 .. 100,000 with no wheel (every k, every value decided by the oracle): exactly 32 alignments, k = 1, 6, 629, 4,489, 5,854, 7,079, 7,981, 9,45 | k = 1 .. 100,000 |
+| CY8.3 | PASS | The local filters of the paper, as exact residue facts. (prime 5) The values H + 1, H + 5, H + 7, 2H + 1 are divisible by 5 exactly at H = 4, 0, 3, 2 modulo 5,  | residues of H modulo 5, 7 and of k modulo 5, 7, 37; the 32 alignments |
+| CY8.4 | PASS | Extension to k = 1 .. 1,000,000 (ten times the paper's window; every value up to 72*10^12 + 1 is decided by trial division by all primes up to its square root). | k = 1 .. 1,000,000 |
+| CY8.5 | PASS | The paper's negative control and the separate information of the twin condition: H = 576 (k = 4) has the prime anchors 577 and 1,153 but H + 5 = 581 = 7 * 83 an | H = 576; k = 1 .. 100,000 |
+| CY8.6 | PASS | The paper's remark on the hexagram shells H = 6n(n-1) (the centred hexagram numbers 6n(n-1) + 1 are 1, 13, 37, 73, 121, 181 for n = 1 .. 6): the first positive  | n = 2 .. 200 (anchors), n = 2 .. 1,000 (residues) |
+| CY8.7 | PASS | Hedge from the paper (the pattern is 'one explicit interpretation', and hexagram shells 'are distinct from square shells'), converted into a prospective census: | n = 2 .. 1,000,000 |
 | L1.1 | PASS | check_proofs.py exits with status 0 | formal/universal, fresh temporary build, bundled Std (no Mathlib), Lean 4.27.0-r |
 | L1.2 | PASS | No printed line contains sorry, error or an axiom outside {propext, Classical.choice, Quot.sound} | all printed lines of the checker |
 | L1.3 | PASS | The number of modules reported equals the number of modules in the script's MODULES list (42) | module_theorem_counts of the receipt |
