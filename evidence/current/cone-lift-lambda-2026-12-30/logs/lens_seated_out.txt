@@ -1,0 +1,27 @@
+PREREGISTERED (30 Dec 2026). THE BEAM SEATED ON THE CONE LIFT.
+Control: the beam of the star-torus record (record section 26.5's set-up; its site multiples and windings were plain grid numbers).
+Here a site is the phase address g = x*141 + y < 30030, and a time index is a winding: the source is X = g + M(K+1). A site whose multiple is c
+reads on the shell cM: trays g, 5(cM-1), 13(cM+1). The law looks back c and 2c windings; those two sources are made by stepping all trays, and
+the history is looked up at the winding READ from them, by both flanks, never at a loop count.
+WHERE THE MULTIPLE COMES FROM. An edge step of shell cM costs c windings, and c + 1 when it crosses the wrap (record G5: 8 and 9). So a site that
+holds one carry is a site of multiple c + 1, and the size of the change is not set by hand: 1 -> 2 on shell 1, 27 -> 28 on shell 27.
+S1 every read exact, both flanks agree, no lane lock broken; the displacements and intensities are the same exact fractions as the control's for
+   1 -> 2, 2 -> 3, 8 -> 9, 27 -> 28, 27 -> 26 and for the mirrored 27 -> 28.
+S2 the edge step: on 30030 phases, c = 1, 2, 8, 27, the winding read gains c away from the wrap and c + 1 at it.
+S3 mutant: the read with multiplier c + 1 in place of c is refused.
+KILL: any of them fails.
+sha256 of preregistration: f50a492e7cffc5b2133c6108cc2467a640f0ac48215475f82107bc6087435981 
+
+outside -> inside, offset | displacement at x = 70, 85, 100 | same exact fractions as the control | winding reads | refused
+   1 ->  2,   9 | -0.090617, -0.451950, -2.606985 | True | 10,184,970 | 0
+   2 ->  3,   9 | +0.318886, +0.905021, +0.731728 | True | 20,370,387 | 0
+   8 ->  9,   9 | +0.099590, +0.509404, +0.874412 | True | 81,482,889 | 0
+  27 -> 28,   9 | +0.032138, +0.165245, +0.299372 | True | 275,005,812 | 0
+  27 -> 26,   9 | -0.027343, -0.175128, -0.319704 | True | 275,006,706 | 0
+  27 -> 28,  -9 | -0.032138, -0.165245, -0.299372 | True | 275,005,812 | 0
+reads in all: 937,056,576
+S2 edge step gains c, and c + 1 at the wrap: 120120 of 120120
+S3 mutant multiplier c + 1 on 1 -> 2: the site's own winding misread or refused at 3,412,200 of 3,412,200
+S3 mutant multiplier c + 1 on 27 -> 28: the site's own winding misread or refused at 92,129,400 of 92,129,400
+
+KILL conditions hit: 0 []   (31 s)

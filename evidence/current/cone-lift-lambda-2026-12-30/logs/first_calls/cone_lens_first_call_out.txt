@@ -1,0 +1,47 @@
+PREREGISTERED (30 Dec 2026). LENSING ON THE CONE LIFT WITH THE STRENGTH READ FROM THE CARRY.
+In the control the step between x and y had weight (1/4)(1 - a(h(x) + h(y))), h the source's potential, a = 1 set by hand.
+Here: an edge step of shell c0 costs c0 windings, and one carry adds exactly 1 (S2 of the seated run). A winding field obeys L k = source with the
+carry as source, one unit per wrap (record 26, T2a), so the carry's field h is already counted in windings. RULE R (mine): the multiple at x is
+c(x) = c0 + h(x). The step between x and y then has weight (1/4) c0^2/(c(x) c(y)), exact, and no number is chosen: a is 1/c0, and c0 is the shell seated.
+Same packet, same box, same measure as the control (push in millionths of the forward momentum, + = toward).
+Fields: 'star' = the control's own; 'long' = the source on the lift's long directions (long_field.py).
+R0 the control's +10,756.73 comes back from the control's field and weight.
+R1 star field, shell 1, rule R: toward, and within 15 per cent of the control. So a = 1 was one carry on shell 1.
+R2 long field, shell 1, b = 5, 7, 9, 11 on the first axis and 7 on the second: toward in all five; larger than R1 at b = 7 by 2 to 15 per cent
+   (no background, no tide); the two axes agree to 1 part in 1000 (control: 2.2 per cent apart).
+R3 shell 2 with one carry gives half the push of shell 1 within 15 per cent; shell 2 with two carries gives shell 1's push exactly.
+R4 without the field: the carry kept at its own site alone (c = 2 there, 1 elsewhere) gives under a tenth of the push at b = 7.
+R5 exact controls: energy the same whole number throughout; no carry, exactly 0; b = 0, exactly 0; mirror, exactly opposite.
+KILL: R0 or R5 fails.
+sha256 of preregistration: 398048bd4f43c53523fa934f11dbbc677e9db9b090a346cb4755a059acc8773e 
+
+field | shell c0 | carries | axis | offset | push in millionths (+ = toward) | forward momentum kept
+  old  | 1 | 1 | 36 |   7 | +10756.73 | +1.003833
+  star | 1 | 1 | 36 |   7 | +10496.45 | +1.003805
+  star | 1 | 1 | 37 |   7 | +10742.19 | +1.003805
+  long | 1 | 1 | 36 |   7 | +11925.12 | +1.003457
+  long | 1 | 1 | 36 |   5 | +10337.07 | +1.004554
+  long | 1 | 1 | 36 |   9 | +11915.85 | +1.002382
+  long | 1 | 1 | 36 |  11 | +10669.80 | +1.001476
+  long | 1 | 1 | 37 |   7 | +12042.03 | +1.003465
+  long | 2 | 1 | 36 |   7 | +5997.82 | +1.001769
+  long | 2 | 2 | 36 |   7 | +11925.12 | +1.003457
+  long | 1 | 0 | 36 |   7 | +0.00 | +1.000000
+  long | 1 | 1 | 36 |   0 | +0.00 | +1.006087
+  long | 1 | 1 | 36 |  -7 | +11925.12 | +1.003457
+  site | 1 | 1 | 36 |   7 | +225.75 | +0.999938
+R0 control back: True
+R1 rule R over the control: +0.97580: True
+R2 toward in all five: True
+R2 long over star: +1.13610: True
+R2 second axis over first: +1.009804 (star field: +1.023411): False
+R3 shell 2, one carry, over shell 1: +0.50295: True
+R3 shell 2, two carries = shell 1 exactly: True
+R4 carry at its own site alone, over the field's push: +0.01893: True
+R5 energy: True
+R5 no carry: exactly 0: True
+R5 offset 0: exactly 0: True
+R5 mirror: True
+
+claims failed as written: ['R2 second axis over first: +1.009804 (star field: +1.023411)']
+KILL conditions hit: 0 []   (32 s)
