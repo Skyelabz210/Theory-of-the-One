@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Einstein's lambda on the star torus 36 x 37 x 73: the identities, at every site, read through the CRAM trays.
 Exact integers only. The judge field is Z/q for two primes q = 1 mod 97236; inverses by extended Euclid."""
-import hashlib, random, time
+import sys, hashlib, random, time
 from fractions import Fraction as Fr
 from math import gcd
 import numpy as np
@@ -212,3 +212,4 @@ for q in qs:
     r1 = (fpsi * ((mu + lam) % q) % q == fG * mu % q)[nz]; r2 = (((fpsi - fG) % q) == (lam * imu % q * iml % q))[nz]
     print("A7 mode ratio mu/(mu+lambda) on", int(r1.sum()), "; gap lambda/(mu(mu+lambda)) times the source weight on", int(r2.sum()), "of", V - 1, f"   ({int(time.time() - t0)} s)"); want("A7", r1.all() and r2.all())
 print("\nKILL conditions hit:", len(kill), kill)
+sys.exit(1 if kill else 0)

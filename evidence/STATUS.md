@@ -8,7 +8,7 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 ## 30 December 2026 — Einstein's lambda on the star torus 36 x 37 x 73, and lensing by a gradual weight
 
-One record folder is added under `evidence/current/`: [the star torus and lambda](current/star-torus-lambda-2026-12-30/README.md), with its [report](current/star-torus-lambda-2026-12-30/REPORT.md). The equation (L - lambda) phi = delta_0 with lambda = 1/V is checked at all 97,236 sites, read through the trays; the potentials are certified in whole numbers; a shell multiple changed from 27 to 28 moves the record's beam toward the disc, where 1 to 2 had moved it away. It continues the 29 December record on branch `claude/updated-winding-cone-lift-2026-12-29`. Nothing in this folder is Lean-checked, and no file under `formal/` changes.
+One record folder is added under `evidence/current/`: [the star torus and lambda](current/star-torus-lambda-2026-12-30/README.md), with its [report](current/star-torus-lambda-2026-12-30/REPORT.md). The equation (L - lambda) phi = delta_0 with lambda = 1/V is checked at all 97,236 sites, read through the trays; the potentials are certified in whole numbers; a shell multiple changed from 27 to 28 moves the record's beam toward the disc, where 1 to 2 had moved it away. It continues the 29 December record on branch `claude/updated-winding-cone-lift-2026-12-29`. It is the control run on the earlier star-lift object; the corrected object is the shell with both of its flanks. Nothing in this folder is Lean-checked, and no file under `formal/` changes.
 
 ## 30 December 2026 — source papers
 

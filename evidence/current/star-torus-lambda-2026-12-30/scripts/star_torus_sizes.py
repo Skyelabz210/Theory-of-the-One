@@ -176,3 +176,4 @@ o = all(cnt[c][0] and cnt[c][1] for c in range(1, 12)) and all(cnt[c][0] == V fo
 print("B4 both signs for c = 1..11, all positive from 12:", o); failed += [] if o else ["B4"]
 print("\nclaims failed as written:", failed or "none"); print("KILL conditions hit:", len(kill), kill, f"  ({int(time.time()-t0)} s)")
 import pickle; pickle.dump({"S": S, "V": V, "G": fg, "phi": fp}, open("fields.pkl", "wb"))
+sys.exit(1 if kill else 0)

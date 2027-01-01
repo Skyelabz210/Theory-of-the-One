@@ -1,5 +1,7 @@
 # Einstein's lambda on the star torus 36 x 37 x 73
 
+> **Control run.** This record uses the earlier star-lift object, the trays 36, 37 and 73 as three directions. The corrected object is the shell with both of its flanks (record of 29 December, sections 23 to 25). These results are kept as the control that the run on the corrected lift, `evidence/current/cone-lift-lambda-2026-12-30` (pull request 39), is compared with.
+
 30 December 2026. Exact whole numbers and rationals throughout. Readings and predictions marked "mine" are Claude's.
 
 ## Results first
@@ -43,6 +45,8 @@ L is the sum of the neighbours minus 2d times the site, so its levels are -mu wi
 | exchanged-axes field is source-free up to its images | identity | 59,049 integer sites | exceptions equal the predicted image set |
 | pull at a point, share per axis, isotropy, phi against G | size | whole-number certificate | tables below |
 | signs of L + c | size | enclosed levels | c = 12 is the turn |
+
+**Why the identities are exact.** Each mode e_k of the torus has L e_k = -mu_k e_k with mu_k >= 0, so mu_k + lambda > 0 and phi = -(1/V) sum e_k/(mu_k + lambda) exists and is the only solution. Then (L - lambda) phi = (1/V) sum e_k = delta_0, over the rationals. The two fields check the program and the machine's reads against that; they are not what the identity rests on.
 
 **The machine path.** Primary {2, 3, 5, 7, 11, 13}, address 30030. Flanks 30029 and 30031; K read by one subtraction on each, the two agreeing on every source. Star trays 36 (shares 6 with the primary), 37, 73, and the standard seven sisters, which hook all six lanes. The addresses on 36, 37 and 73 come from the address and K by transduction and equal the trays' own readings on 97,236 of 97,236 sources. A step on one tray (2701, 2628, 91908) is a new source read on its own; it moved one tray and rested the others on 20,000 of 20,000. The four controls refused: T05, T08b, O8, T03f.
 
@@ -149,5 +153,5 @@ Each step between x and y has weight (1/4)(1 - a(h(x) + h(y))), h = -G from sect
 
 - **Preregistration.** Every script prints its text and sha256 before its results. Predictions that failed as written: two in section 2.3 with three follow-up misses, one in 3.1 (at ratio 2 the nearest screen, x = 70, reads toward at 4 -> 8 and 8 -> 16), one in 3.2, one in 3.3.
 - **One program error.** The first registered lensing run stopped on its own overflow guard. The field's scale assumed no multiple below the outer one, and 27 -> 26 has one. The scale now follows the smallest multiple. The text and its hash are unchanged, and the stopped log is kept. I saw the ladder's values in a diagnostic call between the two.
-- **Where numbers are cut.** The certificate's candidate and the two weight tables (1/2^14, once) are floored when they are made; everything after is exact. A table at 1/2^20 moves the push by 0.09 per cent. Printed decimals are views of exact fractions.
+- **Where numbers are cut.** The certificate's candidate and the two weight tables (1/2^14, once) are cut to whole numbers when they are made; everything after is exact. In section 3.3 the amount taken off each weight is what is floored; flooring the weight itself gives +10,759.49 in place of +10,756.73 at offset 7. A table at 1/2^20 moves the push by 0.09 per cent. Printed decimals are views of exact fractions.
 - **Judge fields.** 200111689 and 200403397, both 1 mod 97,236, drawn at random; inverses by extended Euclid.

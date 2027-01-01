@@ -47,5 +47,5 @@ if __name__ == "__main__":
     for b in (9, 14, 18, 24, 30): print(f"  {b:2d} | {row(R['hill', b])} | {mil(R['hill', b][2][0] * b, 4)} | {[mil(x[1] / y[1]) for x, y in zip(R['hill', b], R['ctl'])]}")
     say("C5 hill: toward on all screens at every b", all(x[0] > 0 for b in (9, 14, 18, 24, 30) for x in R["hill", b])); say("C5 falls with b from 14 on at x = 100", R["hill", 14][2][0] > R["hill", 18][2][0] > R["hill", 24][2][0] > R["hill", 30][2][0])
     print("\nno steady part, 1 -> 2:", row(R["dc", 1]), "; 27 -> 28:", row(R["dc", 27])); say("C6 same signs as the record's pulse", all((a[0] > 0) == (b[0] > 0) for c in (1, 27) for a, b in zip(R["dc", c], R["lad", c])))
-    print(f"\nclaims failed as written: {failed or 'none'}\nKILL conditions hit: {len(kill)} {kill}   ({int(time.time()-t0)} s)")
+    print(f"\nclaims failed as written: {failed or 'none'}\nKILL conditions hit: {len(kill)} {kill}   ({int(time.time()-t0)} s)"); raise SystemExit(1 if kill else 0)
 def job(kind, c0, k, b, pk): return run((disc if kind == "disc" else hill)(c0, k, b), c0, kind=pk)
