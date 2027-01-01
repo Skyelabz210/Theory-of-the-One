@@ -30,6 +30,8 @@ The broader organizing criterion is exact observability: a requested result is r
 
 For the fixed six-lane configuration, start with the [Safe Basis, phase locking, sister trays and fifth-operator proof guide](docs/WINDING_ENGINE.md). It links the proofs here to the matching CRAM geometry and Rust transduction in NINE65.
 
+For an end-to-end operating sequence, admission checklist, and explicit do/don't rules, see the [CRAM Operator Walkthrough](docs/CRAM_OPERATOR_WALKTHROUGH.md). It is written against the current instance contract and distinguishes proved results, reference tests, source replays, and compiled integration.
+
 ## Prime observables: fixed-capacity fluid breakthrough
 
 CRAM can preserve a digit the next nonlinear collision needs without carrying a reconstructed fraction. At the prime-11 pole into step 2050, the chosen center is evaluated at the original ring capacity while the true state's uncertainty is tracked separately. Both fixed-register profiles certify through **step 2062** there, including **431 pressure poles**. Reading one more authentic digit of the starting density moves the first refusal from 2063 to [2076](evidence/current/cram-research-cycle/cram-fluid-loop/step-2063-source-digit-trade/README.md). With four more digits after that and a lossless packed shape, both profiles certify through **step 2108**, across **440 poles**, and first refuse at [2109](evidence/current/cram-research-cycle/cram-fluid-loop/step-2076-compact-shape/README.md), in a smaller stored state than the original. [Result, uploads, and reproduction](evidence/current/cram-research-cycle/prime-observables/README.md).
