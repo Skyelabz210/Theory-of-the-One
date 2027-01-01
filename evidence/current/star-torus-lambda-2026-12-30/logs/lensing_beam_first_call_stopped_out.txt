@@ -1,0 +1,51 @@
+PREREGISTERED (30 Dec 2026). LENSING, PART A: THE RECORD'S BEAM WITH A GRADUAL SHELL MULTIPLE.
+Set-up of the record's section 26.5, unchanged: two open directions, weight 1/4, 121 x 141 sites, a beam sent along +x from x = 22, disc or
+hill centred at x = 55 a distance b above the axis, intensity summed over windings on the screens x = 70, 85, 100. Only the multiples change.
+phi(x,K) = (1/4)(four neighbours at K-c) + phi(x,K-c) - phi(x,K-2c), c = c(x). With an outer multiple c0 the run is c0 times longer in
+windings and the pulse is the record's (1+z)^8 read at c0 samples per step, ((1-z^(2c0))/(1-z))^8. Positive = toward the region.
+WHY THE SIGN SHOULD TURN (mine; written before the ladder). At a fixed frequency w the law is, exactly,
+(four neighbours) - 4 phi = -16 sin^2(c w/2) phi: a still medium of index sin(c w/2)/sin(c0 w/2), about c/c0. Doubling is index 2: a disc of
+index 2 is a strong lens, the light it takes in crosses over and is thrown wide, and what is left on the axis side is the shadow's edge.
+A step 27 -> 28 is index 28/27: a weak push toward the slower side.
+JUDGE. c0 = 1 with multiple 2 gives the record's -0.090, -0.451, -2.606 (seen in a first call of this program, before this text).
+C1 (ladder). Disc of radius 7 at b = 9, multiple c0 + 1, for c0 = 1, 2, 3, 4, 6, 8, 12, 18, 27. Prediction: toward the disc on all three
+   screens for every c0 >= 8. The c0 where the sign turns is reported, not predicted.
+C2 (weak limit). displacement x c0 at 18 and at 27 agree to 15 per cent on every screen.
+C3 (controls, exact). c = c0 everywhere: exactly 0. The disc mirrored below the axis: exactly the opposite.
+C4 (opposite sign). A disc with multiple 26 in 27 moves the beam away on all three screens.
+C5 (gradual hill, node P-index-1). c = 27 + floor(27/r), r the distance to the centre, at b = 9, 14, 18, 24, 30: toward on all three screens,
+   and at x = 100 the displacement falls as b grows from 14 on. Reported: displacement x b.
+C6 (pulse without its steady part, factor (1-z^c0)^2): the same signs as C1 at c0 = 1 and at c0 = 27.
+KILL: the judge or C3 fails. A failed prediction is listed as failed.
+sha256 of preregistration: 649829b06e9bf43429e10f33ccd12891d5a1ce7c3fd6ba9fc7ce74cf1d22d51b 
+
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/root/w/lensing_beam.py", line 51, in job
+    def job(kind, c0, k, b, pk): return run((disc if kind == "disc" else hill)(c0, k, b), c0, kind=pk)
+                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/w/lens_lib.py", line 18, in run
+    out = subprocess.run([exe], input=inp, capture_output=True, text=True, check=True).stdout.split("\n"); over, nm = map(int, out[0].split()); assert over == 0, "word too short"
+                                                                                                                                                       ^^^^^^^^^
+AssertionError: word too short
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/w/lensing_beam.py", line 34, in <module>
+    R = {k: v.result() for k, v in jobs.items()}; row = lambda r, p=6: ", ".join(mil(x[0], p) for x in r); failed = []; kill = []
+            ~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+AssertionError: word too short
+
+real	0m17.322s
+user	1m0.743s
+sys	0m0.327s
