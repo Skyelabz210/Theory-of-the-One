@@ -10,6 +10,10 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 Two record folders are added under `evidence/current/`. [Lambda on the cone lift](current/cone-lift-lambda-2026-12-30/README.md), with its [report](current/cone-lift-lambda-2026-12-30/REPORT.md): on the shell with both flanks held together the equation holds at all 30,030 lane sites, 1/V is read as the excess of one loop of the shell, and a lens whose strength is one carry per shell turns light toward the source. [Lambda under the mock theta function](current/mock-theta-lambda-2026-12-30/README.md), with its [report](current/mock-theta-lambda-2026-12-30/REPORT.md): read through the element of the Safe Basis ring that carries Ramanujan's f, whose values at the characters are f's radial limits, the equation holds at every site, the background is (4/3)/V with 4/3 = f(1), and at the long scale the source is exactly 4/3 of a carry. The run on trays 36, 37, 73 (pull request 36) is the control for both. Nothing in these folders is Lean-checked, and no file under `formal/` changes.
 
+## 30 December 2026 — Einstein's lambda on the star torus 36 x 37 x 73, and lensing by a gradual weight
+
+One record folder is added under `evidence/current/`: [the star torus and lambda](current/star-torus-lambda-2026-12-30/README.md), with its [report](current/star-torus-lambda-2026-12-30/REPORT.md). The equation (L - lambda) phi = delta_0 with lambda = 1/V is checked at all 97,236 sites, read through the trays; the potentials are certified in whole numbers; a shell multiple changed from 27 to 28 moves the record's beam toward the disc, where 1 to 2 had moved it away. It continues the 29 December record on branch `claude/updated-winding-cone-lift-2026-12-29`. Nothing in this folder is Lean-checked, and no file under `formal/` changes.
+
 ## 30 December 2026 — source papers
 
 Five of the owner's papers are added unchanged under [foundations/source-papers](../foundations/source-papers/README.md). They are stored as dated documents; `QMNF.lean` was not compiled for this addition, and no file under `formal/` or `adapters/` changes.

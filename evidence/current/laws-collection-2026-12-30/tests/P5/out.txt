@@ -1,0 +1,228 @@
+P5 [offline exact-integer batch (not a CRAM run)]
+
+== P5.1a ==
+  claim: Residue classes of each rule and their Dirichlet densities
+  window: units mod 40, 5, 28, 120
+   A mod 40: 8 of 16 classes [7, 11, 17, 19, 21, 23, 29, 33]
+   B mod 5: 2 of 4 classes [2, 3]
+   G mod 28: 6 of 12 classes [5, 11, 13, 15, 17, 23]
+   C mod 120: 12 of 32 classes [17, 23, 43, 47, 53, 67, 73, 77, 83, 97, 107, 113]
+  GATE densities ok | got [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(3, 8)] | want [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(3, 8)]
+  observed: A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120
+
+== P5.1b ==
+  claim: Observed presence counts against the densities
+  window: primes l <= 10^6 and W
+   A: 39273 of 78498 (all primes), 39271 of 78492 on W = 0.500318, density 1/2, binomial p = 0.861160
+   B: 39287 of 78498 (all primes), 39283 of 78492 on W = 0.500471, density 1/2, binomial p = 0.794430
+   G: 39321 of 78498 (all primes), 39318 of 78492 on W = 0.500917, density 1/2, binomial p = 0.609761
+   C: 29464 of 78498 (all primes), 29462 of 78492 on W = 0.375350, density 3/8, binomial p = 0.839329
+  GATE within band ok | got [True, True, True, True] | want [True, True, True, True]
+  observed: A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6
+
+== P5.1c ==
+  claim: The two forms of C1 agree
+  window: primes 7 <= l <= 10^6
+  GATE disagreements ok | got [] | want []
+  observed: 0 disagreements over 78495 primes
+
+== P5.2a ==
+  claim: Bright by (3/l) = +1 equals divides_some_star
+  window: primes 5 <= l <= 5000
+  GATE disagreements ok | got [] | want []
+  GATE 2, 3 dark ok | got [False, False] | want [False, False]
+  observed: 0 disagreements over 667 primes; 2 and 3 divide no star number
+
+== P5.2b ==
+  claim: Flag counts on W; recount in an independent prime set
+  window: W
+  GATE counts agree ok | got {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216} | want {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216}
+  recorded: twin-lower on W counts l <= 10^6 with l + 2 prime (partner may exceed 10^6): 8166; P4's twin pairs with p + 2 <= 10^6 were 8169
+  observed: flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216}
+
+== P5.3a ==
+  claim: Fast Fisher and binomial equal the direct exact computations
+  window: 17 <= l <= 2000
+  GATE Fisher mismatches ok | got 0 | want 0
+  GATE binomial mismatches ok | got 0 | want 0
+  observed: 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes
+
+== P5.3b ==
+  claim: Predictions with Q = lcm(f, 30030) equal those with Q' = lcm(f, 210); (B, twin-lower) = 1/3
+  window: 36 pairs
+   predicted(R | F): A|twin-lower 1/2; A|twin-upper 1/2; A|cousin-lower 1/2; A|cousin-upper 1/2; A|sexy-lower 1/2; A|sexy-upper 1/2; A|SG 1/2; A|safe 1/2; A|bright 1/2; B|twin-lower 1/3; B|twin-upper 1/3; B|cousin-lower 2/3; B|cousin-upper 2/3; B|sexy-lower 2/3; B|sexy-upper 2/3; B|SG 1/3; B|safe 2/3; B|bright 1/2; G|twin-lower 1/2; G|twin-upper 1/2; G|cousin-lower 1/2; G|cousin-upper 1/2; G|sexy-lower 1/2; G|sexy-upper 1/2; G|SG 1/2; G|safe 2/5; G|bright 1/2; C|twin-lower 1/3; C|twin-upper 1/6; C|cousin-lower 1/3; C|cousin-upper 2/3; C|sexy-lower 1/2; C|sexy-upper 1/2; C|SG 1/3; C|safe 2/3; C|bright 3/8
+  GATE agree ok | got 36 | want 36
+  GATE (B, twin-lower) ok | got 1/3 | want 1/3
+  observed: 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3
+
+== P5.3c ==
+  claim: 36 Fisher tests on W; every association checked against the sieve prediction
+  window: W, m = 36
+   A  x twin-lower   [[4073,35198],[4093,35128]] Fisher p = 0.770088: independent in window
+   A  x twin-upper   [[4115,35156],[4051,35170]] Fisher p = 0.497726: independent in window
+   A  x cousin-lower [[4079,35192],[4062,35159]] Fisher p = 0.897536: independent in window
+   A  x cousin-upper [[4059,35212],[4083,35138]] Fisher p = 0.734262: independent in window
+   A  x sexy-lower   [[8220,31051],[8162,31059]] Fisher p = 0.679751: independent in window
+   A  x sexy-upper   [[8181,31090],[8203,31018]] Fisher p = 0.778677: independent in window
+   A  x SG           [[3854,35417],[3888,35333]] Fisher p = 0.649190: independent in window
+   A  x safe         [[2183,37088],[2138,37083]] Fisher p = 0.511031: independent in window
+   A  x bright       [[19643,19628],[19573,19648]] Fisher p = 0.748034: independent in window
+   B  x twin-lower   [[2734,36549],[5432,33777]] Fisher p < 10^-222: association in window | observed 0.334802, predicted 1/3, diff 0.001469, binomial p = 0.778183: explained by the sieve
+   B  x twin-upper   [[2735,36548],[5431,33778]] Fisher p < 10^-222: association in window | observed 0.334925, predicted 1/3, diff 0.001591, binomial p = 0.760243: explained by the sieve
+   B  x cousin-lower [[5439,33844],[2702,36507]] Fisher p < 10^-227: association in window | observed 0.668099, predicted 2/3, diff 0.001433, binomial p = 0.786887: explained by the sieve
+   B  x cousin-upper [[5384,33899],[2758,36451]] Fisher p < 10^-208: association in window | observed 0.661262, predicted 2/3, diff -0.005404, binomial p = 0.300961: explained by the sieve
+   B  x sexy-lower   [[10940,28343],[5442,33767]] Fisher p < 10^-513: association in window | observed 0.667806, predicted 2/3, diff 0.001139, binomial p = 0.759144: explained by the sieve
+   B  x sexy-upper   [[10941,28342],[5443,33766]] Fisher p < 10^-513: association in window | observed 0.667785, predicted 2/3, diff 0.001118, binomial p = 0.765469: explained by the sieve
+   B  x SG           [[2597,36686],[5145,34064]] Fisher p < 10^-208: association in window | observed 0.335443, predicted 1/3, diff 0.002109, binomial p = 0.699687: explained by the sieve
+   B  x safe         [[2871,36412],[1450,37759]] Fisher p < 10^-110: association in window | observed 0.664429, predicted 2/3, diff -0.002237, binomial p = 0.759171: explained by the sieve
+   B  x bright       [[19652,19631],[19564,19645]] Fisher p = 0.715810: independent in window
+   G  x twin-lower   [[4090,35228],[4076,35098]] Fisher p = 1.000000: independent in window
+   G  x twin-upper   [[4139,35179],[4027,35147]] Fisher p = 0.256814: independent in window
+   G  x cousin-lower [[4027,35291],[4114,35060]] Fisher p = 0.237049: independent in window
+   G  x cousin-upper [[4162,35156],[3980,35194]] Fisher p = 0.050599: independent in window
+   G  x sexy-lower   [[8236,31082],[8146,31028]] Fisher p = 0.604316: independent in window
+   G  x sexy-upper   [[8233,31085],[8151,31023]] Fisher p = 0.654212: independent in window
+   G  x SG           [[3918,35400],[3824,35350]] Fisher p = 0.344306: independent in window
+   G  x safe         [[1708,37610],[2613,36561]] Fisher p < 10^-45: association in window | observed 0.395278, predicted 2/5, diff -0.004721, binomial p = 0.534571: explained by the sieve
+   G  x bright       [[19660,19658],[19556,19618]] Fisher p = 0.819310: independent in window
+   C  x twin-lower   [[2734,26728],[5432,43598]] Fisher p < 10^-15: association in window | observed 0.334802, predicted 1/3, diff 0.001469, binomial p = 0.778183: explained by the sieve
+   C  x twin-upper   [[1380,28082],[6786,42244]] Fisher p < 10^-401: association in window | observed 0.168993, predicted 1/6, diff 0.002326, binomial p = 0.572630: explained by the sieve
+   C  x cousin-lower [[2712,26750],[5429,43601]] Fisher p < 10^-16: association in window | observed 0.333128, predicted 1/3, diff -0.000204, binomial p = 0.971869: explained by the sieve
+   C  x cousin-upper [[5384,24078],[2758,46272]] Fisher p < 10^-665: association in window | observed 0.661262, predicted 2/3, diff -0.005404, binomial p = 0.300961: explained by the sieve
+   C  x sexy-lower   [[8185,21277],[8197,40833]] Fisher p < 10^-291: association in window | observed 0.499633, predicted 1/2, diff -0.000366, binomial p = 0.931512: explained by the sieve
+   C  x sexy-upper   [[8243,21219],[8141,40889]] Fisher p < 10^-307: association in window | observed 0.503112, predicted 1/2, diff 0.003112, binomial p = 0.430076: explained by the sieve
+   C  x SG           [[2597,26865],[5145,43885]] Fisher p < 10^-13: association in window | observed 0.335443, predicted 1/3, diff 0.002109, binomial p = 0.699687: explained by the sieve
+   C  x safe         [[2871,26591],[1450,47580]] Fisher p < 10^-341: association in window | observed 0.664429, predicted 2/3, diff -0.002237, binomial p = 0.759171: explained by the sieve
+   C  x bright       [[14736,14726],[24480,24550]] Fisher p = 0.813523: independent in window
+  GATE left over ok | got [] | want []
+  observed: 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19
+
+== P5.3d ==
+  claim: Brightness against presence (U02-register-V-VII:0007) on W
+  window: W, m = 36
+  GATE labels ok | got ['independent in window', 'independent in window', 'independent in window', 'independent in window'] | want ['independent in window', 'independent in window', 'independent in window', 'independent in window']
+  observed: A, B, G, C x bright: ['independent in window', 'independent in window', 'independent in window', 'independent in window']; predicted(R | bright) = ['1/2', '1/2', '1/2', '3/8']
+
+== P5.4a ==
+  claim: Permuted rules: no association
+  window: W, m = 36
+  GATE associations ok | got [] | want []
+  observed: 36 of 36 independent; smallest Fisher p p = 0.055528
+
+== P5.4b ==
+  claim: Fake characters a = 2, 3, 6, 11, 13: none left over
+  window: W, m = 45
+   (2/l) x twin-lower   [[4071,35201],[4095,35125]] Fisher p = 0.734589: independent in window
+   (2/l) x twin-upper   [[4098,35174],[4068,35152]] Fisher p = 0.779034: independent in window
+   (2/l) x cousin-lower [[4112,35160],[4029,35191]] Fisher p = 0.367368: independent in window
+   (2/l) x cousin-upper [[4029,35243],[4113,35107]] Fisher p = 0.297493: independent in window
+   (2/l) x sexy-lower   [[8180,31092],[8202,31018]] Fisher p = 0.778665: independent in window
+   (2/l) x sexy-upper   [[8260,31012],[8124,31096]] Fisher p = 0.272287: independent in window
+   (2/l) x SG           [[3921,35351],[3821,35399]] Fisher p = 0.260480: independent in window
+   (2/l) x safe         [[2132,37140],[2189,37031]] Fisher p = 0.355839: independent in window
+   (2/l) x bright       [[19639,19633],[19577,19643]] Fisher p = 0.797189: independent in window
+   (3/l) x twin-lower   [[4045,35231],[4121,35095]] Fisher p = 0.337749: independent in window
+   (3/l) x twin-upper   [[4045,35231],[4121,35095]] Fisher p = 0.337749: independent in window
+   (3/l) x cousin-lower [[4139,35137],[4002,35214]] Fisher p = 0.128034: independent in window
+   (3/l) x cousin-upper [[4003,35273],[4139,35077]] Fisher p = 0.096466: independent in window
+   (3/l) x sexy-lower   [[8160,31116],[8222,30994]] Fisher p = 0.515728: independent in window
+   (3/l) x sexy-upper   [[8224,31052],[8160,31056]] Fisher p = 0.654216: independent in window
+   (3/l) x SG           [[3832,35444],[3910,35306]] Fisher p = 0.320429: independent in window
+   (3/l) x safe         [[0,39276],[4321,34895]] Fisher p < 10^-1356: association in window | observed 0.000000, predicted 0, diff 0.000000, binomial p = 1.000000: explained by the sieve
+   (3/l) x bright       [[0,39276],[39216,0]] Fisher p < 10^-23625: association in window | observed 0.000000, predicted 0, diff 0.000000, binomial p = 1.000000: explained by the sieve
+   (6/l) x twin-lower   [[4098,35184],[4068,35142]] Fisher p = 0.797028: independent in window
+   (6/l) x twin-upper   [[4071,35211],[4095,35115]] Fisher p = 0.717045: independent in window
+   (6/l) x cousin-lower [[4105,35177],[4036,35174]] Fisher p = 0.475163: independent in window
+   (6/l) x cousin-upper [[4106,35176],[4036,35174]] Fisher p = 0.467980: independent in window
+   (6/l) x sexy-lower   [[8220,31062],[8162,31048]] Fisher p = 0.712209: independent in window
+   (6/l) x sexy-upper   [[8208,31074],[8176,31034]] Fisher p = 0.888246: independent in window
+   (6/l) x SG           [[3845,35437],[3897,35313]] Fisher p = 0.480043: independent in window
+   (6/l) x safe         [[2132,37150],[2189,37021]] Fisher p = 0.347743: independent in window
+   (6/l) x bright       [[19639,19643],[19577,19633]] Fisher p = 0.852757: independent in window
+   (11/l) x twin-lower   [[4086,35239],[4080,35087]] Fisher p = 0.906934: independent in window
+   (11/l) x twin-upper   [[4103,35222],[4063,35104]] Fisher p = 0.788016: independent in window
+   (11/l) x cousin-lower [[4098,35227],[4043,35124]] Fisher p = 0.656426: independent in window
+   (11/l) x cousin-upper [[4030,35295],[4112,35055]] Fisher p = 0.251306: independent in window
+   (11/l) x sexy-lower   [[8228,31097],[8154,31013]] Fisher p = 0.718776: independent in window
+   (11/l) x sexy-upper   [[8244,31081],[8140,31027]] Fisher p = 0.532923: independent in window
+   (11/l) x SG           [[3938,35387],[3804,35363]] Fisher p = 0.157792: independent in window
+   (11/l) x safe         [[1914,37411],[2407,36760]] Fisher p < 10^-14: association in window | observed 0.442953, predicted 4/9, diff -0.001491, binomial p = 0.854259: explained by the sieve
+   (11/l) x bright       [[19653,19672],[19563,19604]] Fisher p = 0.937411: independent in window
+   (13/l) x twin-lower   [[3743,35510],[4423,34816]] Fisher p < 10^-14: association in window | observed 0.458363, predicted 5/11, diff 0.003818, binomial p = 0.490863: explained by the sieve
+   (13/l) x twin-upper   [[3734,35519],[4432,34807]] Fisher p < 10^-15: association in window | observed 0.457261, predicted 5/11, diff 0.002716, binomial p = 0.624897: explained by the sieve
+   (13/l) x cousin-lower [[4503,34750],[3638,35601]] Fisher p < 10^-23: association in window | observed 0.553126, predicted 6/11, diff 0.007671, binomial p = 0.167577: explained by the sieve
+   (13/l) x cousin-upper [[4462,34791],[3680,35559]] Fisher p < 10^-19: association in window | observed 0.548022, predicted 6/11, diff 0.002568, binomial p = 0.648200: explained by the sieve
+   (13/l) x sexy-lower   [[7514,31739],[8868,30371]] Fisher p < 10^-32: association in window | observed 0.458674, predicted 5/11, diff 0.004128, binomial p = 0.289543: explained by the sieve
+   (13/l) x sexy-upper   [[7384,31869],[9000,30239]] Fisher p < 10^-45: association in window | observed 0.450683, predicted 5/11, diff -0.003861, binomial p = 0.322927: explained by the sieve
+   (13/l) x SG           [[3551,35702],[4191,35048]] Fisher p < 10^-13: association in window | observed 0.458667, predicted 5/11, diff 0.004121, binomial p = 0.472156: explained by the sieve
+   (13/l) x safe         [[2381,36872],[1940,37299]] Fisher p < 10^-11: association in window | observed 0.551029, predicted 6/11, diff 0.005575, binomial p = 0.463452: explained by the sieve
+   (13/l) x bright       [[19658,19595],[19558,19681]] Fisher p = 0.506767: independent in window
+  GATE left over ok | got [] | want []
+  observed: 11 associations, 11 explained by the sieve, 0 left over, 34 independent
+
+== P5.4c ==
+  claim: Planted association is found and left over
+  window: W, twin-lower
+   Pl x twin-lower   [[5440,36549],[2726,33777]] Fisher p < 10^-141: association in window | observed 0.666176, predicted 1/3, diff 0.332843, binomial p < 10^-818: left over
+  GATE Fisher label ok | got association in window | want association in window
+  GATE band label ok | got left over | want left over
+  observed: planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over
+
+== P5.5a ==
+  claim: Lane footprint for S6 and 17, 19, 23; L9
+  window: l in S6 and 17, 19, 23
+   l =  2: (10/l), (5/l), (7/l) = [0, -1, 1], l mod 24 =  2, present ['B', 'C'], flags ['SG'], in {5,7,11}: False
+   l =  3: (10/l), (5/l), (7/l) = [1, -1, 1], l mod 24 =  3, present ['B', 'C'], flags ['twin-lower', 'cousin-lower', 'SG'], in {5,7,11}: False
+   l =  5: (10/l), (5/l), (7/l) = [0, 0, -1], l mod 24 =  5, present ['G'], flags ['twin-lower', 'twin-upper', 'sexy-lower', 'SG', 'safe'], in {5,7,11}: True
+   l =  7: (10/l), (5/l), (7/l) = [-1, -1, 0], l mod 24 =  7, present ['A', 'B'], flags ['twin-upper', 'cousin-lower', 'cousin-upper', 'sexy-lower', 'safe'], in {5,7,11}: True
+   l = 11: (10/l), (5/l), (7/l) = [-1, 1, -1], l mod 24 = 11, present ['A', 'G'], flags ['twin-lower', 'cousin-upper', 'sexy-lower', 'sexy-upper', 'SG', 'safe', 'bright'], in {5,7,11}: True
+   l = 13: (10/l), (5/l), (7/l) = [1, -1, -1], l mod 24 = 13, present ['B', 'G'], flags ['twin-upper', 'cousin-lower', 'sexy-lower', 'sexy-upper', 'bright'], in {5,7,11}: False
+   l = 17: (10/l), (5/l), (7/l) = [-1, -1, -1], l mod 24 = 17, present ['A', 'B', 'G', 'C'], flags ['twin-lower', 'cousin-upper', 'sexy-lower', 'sexy-upper'], in {5,7,11}: False
+   l = 19: (10/l), (5/l), (7/l) = [-1, 1, 1], l mod 24 = 19, present ['A'], flags ['twin-upper', 'cousin-lower', 'sexy-upper'], in {5,7,11}: False
+   l = 23: (10/l), (5/l), (7/l) = [-1, -1, -1], l mod 24 = 23, present ['A', 'B', 'G', 'C'], flags ['cousin-upper', 'sexy-lower', 'sexy-upper', 'SG', 'safe', 'bright'], in {5,7,11}: False
+  GATE l = 5 symbols ok | got [0, 0] | want [0, 0]
+  GATE l = 5 absent ok | got [False, False, False] | want [False, False, False]
+  GATE l = 7 symbol and G absent ok | got [0, False] | want [0, False]
+  recorded: l = 2: the register's Legendre symbol is not defined; the Kronecker values are printed above
+  observed: L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7
+
+== P5.5b ==
+  claim: Conductor primes lie in {2,3,5,7}; symbols in register presence and sign records
+  window: conductors; U01 and U02 records
+  GATE conductor primes ok | got [2, 3, 5, 7] | want [2, 3, 5, 7]
+  GATE prime factors of symbols in presence/sign records ok | got [] | want []
+   (-4/l): 2 records, first U01-register-I-IV:0078; in presence/sign records: False
+   (-3/l): 5 records, first U01-register-I-IV:0057; in presence/sign records: True
+   (-2/l): 12 records, first U01-register-I-IV:0057; in presence/sign records: True
+   (2/l): 1 records, first U01-register-I-IV:0062; in presence/sign records: True
+   (3/l): 1 records, first U02-register-V-VII:0001; in presence/sign records: False
+   (5/l): 5 records, first U01-register-I-IV:0036; in presence/sign records: True
+   (7/l): 1 records, first U01-register-I-IV:0039; in presence/sign records: True
+   (10/l): 5 records, first U01-register-I-IV:0033; in presence/sign records: True
+   (13/l): 1 records, first U01-register-I-IV:0093; in presence/sign records: False
+  recorded: symbols anywhere in U01/U02: [-4, -3, -2, 2, 3, 5, 7, 10, 13]; with 11 or 13 in d: {13: ['U01-register-I-IV:0093']}
+  observed: conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]
+
+== P5.6a ==
+  claim: Rules re-read in the upload text 76fe3f32
+  window: upload
+  observed: not run: input absent
+  elapsed 179512 ms
+
+##### SUMMARY #####
+RESULT P5.1a PASS | gates 1, mismatches 0 | A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120
+RESULT P5.1b PASS | gates 1, mismatches 0 | A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6
+RESULT P5.1c PASS | gates 1, mismatches 0 | 0 disagreements over 78495 primes
+RESULT P5.2a PASS | gates 2, mismatches 0 | 0 disagreements over 667 primes; 2 and 3 divide no star number
+RESULT P5.2b PASS | gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216}
+RESULT P5.3a PASS | gates 2, mismatches 0 | 36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes
+RESULT P5.3b PASS | gates 2, mismatches 0 | 36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3
+RESULT P5.3c PASS | gates 1, mismatches 0 | 17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19
+RESULT P5.3d PASS | gates 1, mismatches 0 | A, B, G, C x bright: ['independent in window', 'independent in window', 'independent in window', 'independent in window']; predicted(R | bright) = ['1/2', '1/2', '1/2', '3/8']
+RESULT P5.4a PASS | gates 1, mismatches 0 | 36 of 36 independent; smallest Fisher p p = 0.055528
+RESULT P5.4b PASS | gates 1, mismatches 0 | 11 associations, 11 explained by the sieve, 0 left over, 34 independent
+RESULT P5.4c PASS | gates 2, mismatches 0 | planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over
+RESULT P5.5a PASS | gates 3, mismatches 0 | L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7
+RESULT P5.5b PASS | gates 2, mismatches 0 | conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]
+RESULT P5.6a BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session) | gates 0, mismatches 0 | not run: input absent
+nodes 15, FAIL 0

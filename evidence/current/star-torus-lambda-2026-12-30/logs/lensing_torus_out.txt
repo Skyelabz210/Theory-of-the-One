@@ -1,0 +1,43 @@
+PREREGISTERED (30 Dec 2026). LENSING, PART B: A SMOOTH WEIGHT ON THE STAR TORUS 36 x 37 x 73.
+Law: phi(K+1) - 2 phi(K) + phi(K-1) = sum over the six steps of w (phi(neighbour) - phi). With w = 1/4 everywhere this is the flat law of the record
+in three directions. Here the step between x and y has w = (1/4)(1 - a (h(x) + h(y))), h = -G the certified potential of the unit source of
+part B in units of one source, floored once to 1/2^14 when the weight table is written; everything after that is whole numbers. a is set by hand
+(a = 1 unless said), as the record's node H1 says; the shape is the source's own. A wave packet runs along the 73 axis past the source at offset b
+on the 36 axis or the 37 axis: binomial envelope of 17 sites in each direction, wavelength 8, from z = -16, for 66 steps.
+THE MEASURE. P_e(K) = sum phi(K; x) phi(K+1; x+e) - phi(K+1; x) phi(K; x+e) is the momentum along the step e. On a uniform weight it is conserved
+exactly for every step e, since a shifted solution is a solution; it counts all the light, so it does not depend on where a screen stands.
+push = -(sign of b) P_e(end)/P_z(start), positive towards the source.
+E1 energy: sum (phi(K+1)-phi(K))^2 + sum over steps w (step of phi(K+1)) (step of phi(K)) is the same whole number at every checked K.
+E2 controls, exact: a = 0 gives push 0 at every K; b = 0 gives push 0; b -> -b gives the opposite.
+E3 the packet is pushed towards the source at b = 5, 7, 9, 11 on the 36 axis and at 7 on the 37 axis.
+E4 with the weight's sign reversed (a = -1, faster near the source) it is pushed away.
+E5 half the strength gives half the push within 15 per cent (a = 1/2, b = 7).   E6 the push falls with b from 5 to 11.
+E7 the push at b = 7 on the 36 axis and on the 37 axis agree to 5 per cent.   E8 the packet's mean position over |x| <= 17 has also moved towards the source at b = 7.
+KILL: E1 or E2 fails. A failed prediction is listed as failed.
+sha256 of preregistration: d91c9109de773697212b0b575449062f2b279001b0c455d39eff507c2e195e60 
+
+  a | axis | b | push at steps 0, 11, 22, ..., 66 in millionths of the forward momentum (+ = toward) | mean position | forward momentum kept | least and greatest weight x 2^14
+  1 | 36 |   7 | +0.00, +877.84, +2877.30, +6765.62, +10104.22, +10741.64, +10756.73 | +0.302418 | +1.003833 | (2741, 4115)
+  1 | 36 |   5 | +0.00, +800.02, +2705.15, +6411.00, +9026.10, +9514.85, +9534.42 | +0.299211 | +1.004947 | (2741, 4115)
+  1 | 36 |   9 | +0.00, +848.12, +2658.83, +6117.39, +9677.56, +10421.37, +10435.91 | +0.316701 | +1.002773 | (2741, 4115)
+  1 | 36 |  11 | +0.00, +731.34, +2202.39, +4899.19, +8102.44, +8931.34, +8939.07 | +0.296197 | +1.001905 | (2741, 4115)
+  1 | 37 |   7 | +0.00, +910.51, +2943.17, +6872.58, +10258.66, +10944.74, +10997.57 | +0.457580 | +1.003837 | (2741, 4115)
+  0 | 36 |   7 | +0.00, +0.00, +0.00, +0.00, +0.00, +0.00, +0.00 | +0.333362 | +1.000000 | (4096, 4096)
+  1 | 36 |   0 | +0.00, +0.00, +0.00, +0.00, +0.00, +0.00, +0.00 | +0.000000 | +1.006507 | (2741, 4115)
+  1 | 36 |  -7 | +0.00, +877.84, +2877.30, +6765.62, +10104.22, +10741.64, +10756.73 | -0.302418 | +1.003833 | (2741, 4115)
+  -1 | 36 |   7 | +0.00, -874.85, -2856.77, -6605.46, -9589.69, -10304.65, -10370.52 | +0.365212 | +0.995939 | (4078, 5452)
+  1/2 | 36 |   7 | +0.00, +440.65, +1438.26, +3363.00, +4984.44, +5323.31, +5340.86 | +0.317579 | +1.001963 | (3419, 4106)
+E1 energy the same whole number at 7 checks in every run: True
+E2 uniform weight: exactly 0: True
+E2 b = 0: exactly 0: True
+E2 mirror: exactly opposite: True
+E3 toward the source in all five: True
+E4 reversed weight: away: True
+E5 half strength gives +0.4965 of the push: True
+E6 falls with b: False
+E7 axis 37 over axis 36 = +1.0223: True
+E8 mean position moved toward against the uniform run: True
+push x b at b = 5, 7, 9, 11: ['+47672.12', '+75297.11', '+93923.25', '+98329.86']
+
+claims failed as written: ['E6 falls with b']
+KILL conditions hit: 0 []   (28 s)

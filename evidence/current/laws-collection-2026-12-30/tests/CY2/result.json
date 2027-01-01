@@ -1,0 +1,83 @@
+{
+ "tid": "CY2",
+ "title": "the cylinder as sister trays 36, 37, 73, 1332 of the 30,030 tray, under the unchanged contract",
+ "run_kind": "CRAM run",
+ "prereg_sha256": "ed827a0b8f9e93e6d7b2153f4274856531ea4b7f36cf6b326597a6640597d811",
+ "criteria": [
+  {
+   "id": "CY2.0",
+   "claim": "Preflight passes for configuration A and for configuration B: coverage holds (the union of guarded primes is S6, lanes 2 and 11 are hooked), all four controls run and pass, and the printed readability R equals the lcm of the reduced moduli computed here (including 30,031 and 30,029).",
+   "rids": [],
+   "status": "PASS",
+   "window": "the two configurations",
+   "observed": "gates 7, mismatches 0 | R = 321,520,878,122,268 in A and in B; both configurations guard all six lanes",
+   "note": ""
+  },
+  {
+   "id": "CY2.1",
+   "claim": "The cylinder winding K36 = (X // 36) mod 37 is read three ways and all agree for signed X: (A) (s36 - s37) mod 37 from the two sister readings; (B) (s1332 // 36) from the sister 1332 reading (the division family: floor(X/d) mod b from a reading at d*b); (C) the integer oracle.",
+   "rids": [],
+   "status": "PASS",
+   "window": "X in the union of: 40,000 values -10^7 + 500*i (i = 0..39,999), every X in [-700, 700], and X = 36m + t, 37m + t, 1332m + t for |m| <= 40, t in {-1, 0, 1}; the number of distinct X is 41,870. Vacuity guard: the opposite orientation (s37 - s36) mod 37 is run on the same X and must disagree with the oracle at one X or more",
+   "observed": "gates 6, mismatches 0 | 41,870 X, 0 disagreements among the three reads, 0 refusals at ingest; mutant disagrees at 40,590 X",
+   "note": ""
+  },
+  {
+   "id": "CY2.2",
+   "claim": "The contract's own overlapping-sister read K_overlap at each cylinder sister gives K_M mod a, where K_M = X // 30030 is the winding over the 30,030 shell: sister 36 (d = 6, a = 6), sister 37 (d = 1, a = 37), sister 73 (d = 1, a = 73) and sister 1332 (d = gcd(30030, 1332) = 6, a = 222, m = 5005).",
+   "rids": [],
+   "status": "FAIL",
+   "window": "the same 41,870 X (all inside the first rung). Vacuity guard: the same read with the factor pow(M/d, -1, a) left out is run for each of the four sisters and must disagree with the oracle at one X or more",
+   "observed": "gates 8, mismatches ['mutant sister 36 inverse factor left out (pow(5005, -1, 6) = 1)'] | exceptions per sister {36: 0, 37: 0, 73: 0, 1332: 0}; mutant disagreements per sister {36: 0, 37: 39908, 73: 40448, 1332: 39908}; inverse factors {36: 1, 37: 29, 73: 46, 1332: 211}",
+   "note": ""
+  },
+  {
+   "id": "CY2.3",
+   "claim": "Transduction (fifth operator) under configuration A: each target b with h_b = b / gcd(30030, b) covered by one reading returns X mod b exactly; each other target is refused by gate 3 with the message naming the sister to declare. Predicted readable: all 18 divisors of 1,332, 73, 5, 7, 11, 13. Predicted refused: 2664 (declare a sister at 2664), 17, 19, 23, 29 (declare a sister at b).",
+   "rids": [],
+   "status": "PASS",
+   "window": "targets b in {1,2,3,4,6,9,12,18,36,37,74,111,148,222,333,444,666,1332, 73, 5, 7, 11, 13, 2664, 17, 19, 23, 29}; the X of CY2.1. Vacuity guard: for the refused target 2664 (h = 444) the formula is applied anyway with q = K mod 222 read from sister 1332 (the winding class it does not hold) and must disagree with the oracle at one X or more",
+   "observed": "gates 7, mismatches 0 | 23 readable targets, 5 refused ([17, 19, 23, 29, 2664]); 963,010 transductions compared; forced reading of 2664 disagrees at 20,934 X",
+   "note": ""
+  },
+  {
+   "id": "CY2.4",
+   "claim": "Guard map. A reading of a cylinder sister shifted by +1, +36, +37 or +1332 (same source and event) is refused by exactly the gate that a model written from the contract's text predicts (first failing check in the order: SameSource, lane agreement, lock with the shell reading mod d, pairwise locks mod gcd in the order of the readings, defect check). In configuration A sisters 36, 37 and 1332 lock one another (gcd 36, 37, 36) and sister 73 is locked by 365 and 584, so every shift that changes a residue is refused by T05 before the defect check; in configuration B (no 1332) a changed reading of sister 37 meets no lock (gcd 1 with every other reading) and is refused by T03f. A shift that is 0 modulo the sister's modulus is no change and is admitted. Predicted table (each cell over 200 states): configuration A, 16 cells: T05 in 11, admitted in the 5 null cells (36 with +36 and +1332; 37 with +37 and +1332; 1332 with +1332); configuration B, 12 cells: T05 in 6 (36 with +1 and +37; 73 with +1, +36, +37, +1332), T03f in 2 (37 with +1 and +36), admitted in the 4 null cells (36 with +36 and +1332; 37 with +37 and +1332). In mutants: A 3,200 = 2,200 T05 + 1,000 admitted; B 2,400 = 1,200 T05 + 400 T03f + 800 admitted.",
+   "rids": [],
+   "status": "PASS",
+   "window": "sisters 36, 37, 73, 1332 (A) and 36, 37, 73 (B) x four shifts (+1, +36, +37, +1332) x 200 states X = -2*10^8 + 2,000,003*i (i = 0..199); the table (sister, shift, gate) is printed",
+   "observed": "gates 32, mismatches 0 | A {'T05': 2200, 'admit': 1000}; B {'T03f': 400, 'T05': 1200, 'admit': 800}; changed readings admitted 0; null shifts refused 0",
+   "note": ""
+  },
+  {
+   "id": "CY2.5",
+   "claim": "X and X + 1332 have identical readings on sisters 36, 37 and 1332 and on lanes 2 and 3 (1332 = 4 x 9 x 37), and are separated by lanes 5, 7, 11 and 13 (1332 mod 5, 7, 11, 13 = 2, 2, 1, 6).",
+   "rids": [],
+   "status": "PASS",
+   "window": "5,000 values X = -10^7 + 4,001*i (i = 0..4,999)",
+   "observed": "gates 5, mismatches 0 | 5000 pairs; equal readings: lanes {2: 5000, 3: 5000, 5: 0, 7: 0, 11: 0, 13: 0}, sisters {36: 5000, 37: 5000, 1332: 5000}; shell readings equal in 0 pairs",
+   "note": ""
+  }
+ ],
+ "connections": [],
+ "dag": [
+  {
+   "id": "CY2-D1",
+   "claim": "If CY2.0 fails coverage for a configuration, the failing gate names the missing lane; sisters are then re-declared, never the Safe Basis",
+   "test": "the preflight output",
+   "inputs": "the cylinder as sister trays 36, 37, 73, 1332 of the 30,030 tray, under the unchanged contract",
+   "gate": "the named gate",
+   "status": "PENDING",
+   "next": "add the sister the gate names (sister_for)"
+  }
+ ],
+ "frictions": [
+  "The contract's text fixes the star pair at (30,030, 30,031). A star at (36, 37) is not in that text. Here (36, 37) enters only as two sister readings of the 30,030 tray (36 with d = 6, 37 with d = 1), which the contract allows; the local star pair (36, 37) with its own lift is tested in CY3 as an analogue, labelled as such.",
+  "Shell 36 = 4 x 9 carries prime powers. As a sister that is allowed (sisters take arbitrary moduli); the primary lanes stay the primes 2 and 3.",
+  "The contract says a coprime sister is guarded by SameSource and the defect check. When an overlapping sister shares its prime (37 with 1332, 73 with 365 and 584) the pairwise lock refuses first; CY2.4 shows both cases, it does not question the contract.",
+  "F-prereg (CY2.2). The vacuity guard registered for CY2.2 ('the same read with the factor pow(M/d, -1, a) left out is run for each of the four sisters and must disagree with the oracle at one X or more') was wrong for sister 36: there M/d = 5005 and 5005 = 1 (mod 6), so the factor is 1 and the mutant equals the true read. The run printed 0 disagreements at 41,870 X for that mutant, so the node is recorded FAIL. This is my preregistration error and not a finding about the contract or the owner's work: the identity itself (K_overlap equals (X // 30030) mod a at every X) holds with 0 exceptions for all four sisters, and the mutants of sisters 37, 73 and 1332 disagree at 39,908, 40,448 and 39,908 X. The registered text is not edited; the follow-up CY2b registers a mutant that differs from the true factor at sister 36 (the factor replaced by -1, that is 5 mod 6).",
+  "F-design (CY2.4). In configuration B (sisters 36, 37, 73 without 1332) a changed reading of sister 37 is refused by T03f alone; in configuration A the same shifts are refused by T05, through the pairwise lock with sister 1332 (gcd 37), before the defect check is reached. The two guards overlap there, so removing either leaves the other. Sister 73 is locked by sisters 365 and 584 (gcd 73) in both configurations.",
+  "F-design (CY2.0). R is 321,520,878,122,268 with and without sister 1332: 222 = 2 x 3 x 37 divides the lcm already (37 from sister 37, 6 from sister 36). Sister 1332 therefore adds no resolution; what it adds is the division witness floor(X/36) mod 37 from one reading (CY2.1 B) and an extra lock.",
+  "F-scope. CY2 reads only the first rung of the 30,030 star (|K_M| < 15,015, |X| below about 4.5 x 10^8); the larger X of the cylinder battery (the cylinder's own lifts) are in CY3."
+ ]
+}

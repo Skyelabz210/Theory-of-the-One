@@ -1,0 +1,524 @@
+{
+ "R1 atoms: genuine states refused of 60060": {
+  "predicted": "0",
+  "observed": "0",
+  "match": true
+ },
+ "R1 atoms: controls, refused, wrong reads, faults admitted": {
+  "predicted": "(True, 0, 0, 0)",
+  "observed": "(True, 0, 0, 0)",
+  "match": true
+ },
+ "R2 packings with all four controls passed": {
+  "predicted": "(203, 203)",
+  "observed": "(203, 203)",
+  "match": true
+ },
+ "R2 genuine states refused, wrong reads, faults admitted": {
+  "predicted": "(0, 0, 0)",
+  "observed": "(0, 0, 0)",
+  "match": true
+ },
+ "R2 must fail (6, 35, 11): distinct addresses": {
+  "predicted": "2310",
+  "observed": "2310",
+  "match": true
+ },
+ "R2 must fail (6, 10, 143): distinct addresses": {
+  "predicted": "4290",
+  "observed": "4290",
+  "match": true
+ },
+ "R3 by atoms": {
+  "predicted": "203",
+  "observed": "203",
+  "match": true
+ },
+ "R3 by whole trays": {
+  "recorded": 26,
+  "list": [
+   [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   [
+    2,
+    3,
+    5,
+    11,
+    91
+   ],
+   [
+    2,
+    3,
+    7,
+    11,
+    65
+   ],
+   [
+    2,
+    5,
+    7,
+    11,
+    39
+   ],
+   [
+    2,
+    5,
+    11,
+    13,
+    21
+   ],
+   [
+    3,
+    5,
+    7,
+    11,
+    26
+   ],
+   [
+    3,
+    5,
+    7,
+    13,
+    22
+   ],
+   [
+    3,
+    7,
+    10,
+    11,
+    13
+   ],
+   [
+    5,
+    6,
+    7,
+    11,
+    13
+   ],
+   [
+    2,
+    5,
+    11,
+    273
+   ],
+   [
+    2,
+    11,
+    21,
+    65
+   ],
+   [
+    3,
+    5,
+    22,
+    91
+   ],
+   [
+    3,
+    7,
+    11,
+    130
+   ],
+   [
+    3,
+    7,
+    22,
+    65
+   ],
+   [
+    3,
+    10,
+    11,
+    91
+   ],
+   [
+    5,
+    6,
+    11,
+    91
+   ],
+   [
+    5,
+    7,
+    22,
+    39
+   ],
+   [
+    5,
+    11,
+    21,
+    26
+   ],
+   [
+    5,
+    13,
+    21,
+    22
+   ],
+   [
+    6,
+    7,
+    11,
+    65
+   ],
+   [
+    7,
+    10,
+    11,
+    39
+   ],
+   [
+    10,
+    11,
+    13,
+    21
+   ],
+   [
+    5,
+    22,
+    273
+   ],
+   [
+    10,
+    11,
+    273
+   ],
+   [
+    11,
+    21,
+    130
+   ],
+   [
+    21,
+    22,
+    65
+   ]
+  ]
+ },
+ "R4 2->4 shell kept: nearest refused genuine source; admitted iff K = 0 mod 2": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R5 2->4 shell rebuilt on 2M": {
+  "predicted": "accepted",
+  "observed": "gate 3 coverage: lane 2 not hooked",
+  "match": false
+ },
+ "R4 3->9 shell kept: nearest refused genuine source; admitted iff K = 0 mod 3": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R5 3->9 shell rebuilt on 3M": {
+  "predicted": "accepted",
+  "observed": "accepted, four controls pass",
+  "match": true
+ },
+ "R4 5->25 shell kept: nearest refused genuine source; admitted iff K = 0 mod 5": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R5 5->25 shell rebuilt on 5M": {
+  "predicted": "refused",
+  "observed": "gate 3 coverage: sisters guard [2, 3, 7, 11, 13], missing [25]",
+  "match": true
+ },
+ "R4 7->49 shell kept: nearest refused genuine source; admitted iff K = 0 mod 7": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R5 7->49 shell rebuilt on 7M": {
+  "predicted": "refused",
+  "observed": "gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [49]",
+  "match": true
+ },
+ "R4 11->121 shell kept: nearest refused genuine source; admitted iff K = 0 mod 11": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R5 11->121 shell rebuilt on 11M": {
+  "predicted": "accepted",
+  "observed": "gate 3 coverage: lane 11 not hooked",
+  "match": false
+ },
+ "R4 13->169 shell kept: nearest refused genuine source; admitted iff K = 0 mod 13": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R5 13->169 shell rebuilt on 13M": {
+  "predicted": "refused",
+  "observed": "gate 3 coverage: sisters guard [2, 3, 5, 7, 11], missing [169]",
+  "match": true
+ },
+ "R6 swap 13->17 shell kept: nearest refused, admitted iff K = 0 mod 17": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R6 swap 13->17 shell rebuilt": {
+  "predicted": "missing [17]",
+  "observed": "gate 3 coverage: sisters guard [2, 3, 5, 7, 11], missing [17]",
+  "match": true
+ },
+ "R6 swap 11->19 shell kept: nearest refused, admitted iff K = 0 mod 19": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R6 swap 11->19 shell rebuilt": {
+  "predicted": "missing [19]",
+  "observed": "gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [19]",
+  "match": true
+ },
+ "R6 swap 2->23 shell kept: nearest refused, admitted iff K = 0 mod 23": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R6 swap 2->23 shell rebuilt": {
+  "predicted": "missing [23]",
+  "observed": "gate 3 coverage: sisters guard [3, 5, 7, 11, 13], missing [23]",
+  "match": true
+ },
+ "R6 grow by a fused lane 17: nearest refused; admitted iff K = 0 mod 17": {
+  "predicted": "(-1, 30030, True)",
+  "observed": "(-1, 30030, True)",
+  "match": true
+ },
+ "R6 lane 17 read from the source: refused of 601": {
+  "predicted": "0",
+  "observed": "0",
+  "match": true
+ },
+ "R7 digits in the lanes: nearest refused above zero": {
+  "predicted": "1",
+  "observed": "1",
+  "match": true
+ },
+ "R7 digits equal lanes": {
+  "recorded": 22
+ },
+ "R7 digits are a one-to-one label": {
+  "predicted": "30030",
+  "observed": "30030",
+  "match": true
+ },
+ "R7 fused read of target 17: wrong iff K*M nonzero mod 17; nearest above": {
+  "predicted": "(True, 30030)",
+  "observed": "(True, 30030)",
+  "match": true
+ },
+ "R7 fused read of target 37: wrong iff K*M nonzero mod 37; nearest above": {
+  "predicted": "(True, 30030)",
+  "observed": "(True, 30030)",
+  "match": true
+ },
+ "R7 fused read of target 242: wrong iff K*M nonzero mod 242; nearest above": {
+  "predicted": "(True, 30030)",
+  "observed": "(True, 30030)",
+  "match": true
+ },
+ "R7 fused read of target 260: wrong iff K*M nonzero mod 260; nearest above": {
+  "predicted": "(True, 30030)",
+  "observed": "(True, 30030)",
+  "match": true
+ },
+ "R7 boundary read": {
+  "recorded": 30030
+ },
+ "R8 m = 2..400: every nonzero reading invertible iff prime": {
+  "predicted": "399",
+  "observed": "399",
+  "match": true
+ },
+ "R8 m = 2..400: undo on what is left iff squarefree": {
+  "predicted": "399",
+  "observed": "399",
+  "match": true
+ },
+ "R8 m = 2..400: a repeated multiplier loses at most once iff squarefree": {
+  "predicted": "399",
+  "observed": "399",
+  "match": true
+ },
+ "R8 p^2: p-1 readings cannot be undone, two losses": {
+  "predicted": "True",
+  "observed": "True",
+  "match": true
+ },
+ "R8 all 63 divisors of M above 1 undo on what is left": {
+  "predicted": "True",
+  "observed": "True",
+  "match": true
+ },
+ "R9 atoms right on every unit": {
+  "predicted": "6",
+  "observed": "6",
+  "match": true
+ },
+ "R9 composite divisors right on every unit, of 57": {
+  "predicted": "0",
+  "observed": "0",
+  "match": true
+ },
+ "R9 atoms: what Fermat hands back as the inverse of 0": {
+  "predicted": "[1, 0, 0, 0, 0, 0]",
+  "observed": "[1, 0, 0, 0, 0, 0]",
+  "match": true
+ },
+ "R9 atoms: extended Euclid refuses 0": {
+  "predicted": "6",
+  "observed": "6",
+  "match": true
+ },
+ "R9 m = 2..1200: passes that are not prime": {
+  "predicted": "[561, 1105]",
+  "observed": "[561, 1105]",
+  "match": true
+ },
+ "R9 in the read: sisters that go wrong": {
+  "predicted": "[584, 1332, 390403]",
+  "observed": "[584, 1332, 390403]",
+  "match": true
+ },
+ "R9 controls with Fermat": {
+  "recorded": "control: transduction to 37 disagrees with the oracle at -15000"
+ },
+ "R9 bare star read: c = 1 both signs right, c = 2 upper wrong": {
+  "predicted": "(True, True, False)",
+  "observed": "(True, True, False)",
+  "match": true
+ },
+ "R10 digit-by-digit addition right, ordered pairs of 901,800,900": {
+  "predicted": "84324240",
+  "observed": "84324240",
+  "match": true
+ },
+ "R10 mul": {
+  "recorded": 308846
+ },
+ "R10 writes": {
+  "recorded": [
+   388954,
+   450450
+  ]
+ },
+ "R10 spread": {
+  "recorded": [
+   0,
+   360360,
+   300300,
+   180180,
+   120120,
+   60060,
+   30030
+  ]
+ },
+ "R11 both methods agree, 17 and 19": {
+  "predicted": "203",
+  "observed": "203",
+  "match": true
+ },
+ "R11 packings that still heal with 17, 19": {
+  "predicted": "6",
+  "observed": "6",
+  "match": true
+ },
+ "R11 packings that heal with the two flanks instead": {
+  "predicted": "(202, [(30030,)])",
+  "observed": "(202, [(30030,)])",
+  "match": true
+ },
+ "R11 packings that heal with schedule and seats on the whole common range": {
+  "predicted": "203",
+  "observed": "203",
+  "match": true
+ },
+ "R11 mutant drop 13": {
+  "recorded": [
+   2,
+   2310
+  ]
+ },
+ "R12 inverse by inspection on every seat": {
+  "predicted": "512",
+  "observed": "512",
+  "match": true
+ },
+ "R12 seat pairs that meet coverage alone, of 4096": {
+  "predicted": "729",
+  "observed": "729",
+  "match": true
+ },
+ "R12 prime power seats: by-inspection value right on the reduced modulus, of 48": {
+  "predicted": "0",
+  "observed": "0",
+  "match": true
+ },
+ "R12 contract, his seats 5, 13 with the schedule": {
+  "predicted": "pass",
+  "observed": "four controls pass",
+  "match": true
+ },
+ "R12 contract, his seats alone": {
+  "predicted": "missing [2, 3, 7, 11]",
+  "observed": "gate 3 coverage: sisters guard [5, 13], missing [2, 3, 7, 11]",
+  "match": true
+ },
+ "R12 contract, seats 165 and 182 alone": {
+  "predicted": "pass",
+  "observed": "four controls pass",
+  "match": true
+ },
+ "R12 contract, seats 30030 and 30030": {
+  "predicted": "pass",
+  "observed": "four controls pass",
+  "match": true
+ },
+ "R12 contract, prime power seats 25 and 169 with the schedule": {
+  "predicted": "pass",
+  "observed": "four controls pass",
+  "match": true
+ },
+ "R12 wrong primary value refused inside the lift: one-sided 30031, both flanks": {
+  "predicted": "(0, 70000)",
+  "observed": "(0, 70000)",
+  "match": true
+ },
+ "R13 length = gcd of p-1 over the atoms inside": {
+  "predicted": "49",
+  "observed": "49",
+  "match": true
+ },
+ "R14 maps on tray 6 that keep lanes 2 and 3 separate, of 46656": {
+  "predicted": "108",
+  "observed": "108",
+  "match": true
+ },
+ "R14 polynomial maps of degree up to 2 all keep them": {
+  "predicted": "True",
+  "observed": "True",
+  "match": true
+ },
+ "R15 least degree, brute force": {
+  "predicted": "{3: 1, 5: 3, 7: 5, 6: 1, 10: 3, 15: 3}",
+  "observed": "{3: 1, 5: 3, 7: 5, 6: 1, 10: 3, 15: 3}",
+  "match": true
+ },
+ "R15 lane law (largest atom decides) equals brute force": {
+  "predicted": "True",
+  "observed": "True",
+  "match": true
+ }
+}

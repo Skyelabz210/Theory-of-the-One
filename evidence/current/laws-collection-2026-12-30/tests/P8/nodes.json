@@ -1,0 +1,123 @@
+[
+ {
+  "id": "P8.1a",
+  "claim": "Outer primes: bright/dark, neighbours, alpha, p -+ 1 lanes, characters [offline]",
+  "window": "17, 19, 23, 31, 37, 61, 71, 73",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "bright [23, 37, 61, 71, 73]; dark [17, 19, 31]; alpha [9, 18, 24, 30, 19, 15, 70, 37]; 23 - 1 = 2 * 11, 23 + 1 = 2^3 * 3"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.1b",
+  "claim": "(17, 19) is the first twin pair above 13; none of the eight is in {5, 7, 11} (P2.2b) [offline]",
+  "window": "primes <= 1000; P2 result",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "twin pairs [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43)]; next after (11, 13) is (17, 19); P2.2b PASS"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.1c",
+  "claim": "Dresden numbers factor over {2,3,5,7} and {13, 23, 73}, all bright (U02-register-V-VII:0046) [offline]",
+  "window": "seven numbers",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "outer factors [13, 23, 73], residues mod 12 [1, 11, 1]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.2a",
+  "claim": "11960 = 2^3 5 13 23; d = 130; reduced 92 = 4 * 23; 46 * 260 = 920 * 13",
+  "window": "11960",
+  "gates": 6,
+  "bad": [],
+  "obs": [
+   "11960 = [2, 2, 2, 5, 13, 23]; d = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.2b",
+  "claim": "Dresden configuration preflight: coverage and the four controls",
+  "window": "C_dresden",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "guarded [2, 3, 5, 7, 11, 13]; R = 126594665989227435516; reduced moduli [2, 73, 292, 3, 11, 92, 6, 53, 23, 37, 17, 19]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.2c",
+  "claim": "Readability of the 426 targets under the Dresden configuration; transduce = X mod b; refusals name sister_for",
+  "window": "4096 sources",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "154 of 426 readable (151 of 1..420); 630784 transductions, 0 disagreements; 272 refusals, all naming sister_for; 484 -> sister 484"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.3a",
+  "claim": "transduce(34): refused on five sisters naming 17; accepted with extension 17 or sister 34",
+  "window": "4096 sources",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.3b",
+  "claim": "22 is in-basis: h = 1, transduce(22) = X mod 22 with no sister",
+  "window": "4096 sources",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "h_22 = 1; 4096 transductions, 0 disagreements"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.3c",
+  "claim": "b = 2p, p <= 50, on five sisters: readable exactly for p in S6",
+  "window": "p prime <= 50",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "readable for p in [2, 3, 5, 7, 11, 13]; h = sister_for = p for [17, 19, 23, 29, 31, 37, 41, 43, 47]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.3d",
+  "claim": "readable(34) exactly when 17 | R (docs-reviews-01:0448)",
+  "window": "five configurations",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "(readable 34, 17 | R): {'five': (False, False), 'ext17': (True, True), 'sis34': (True, True), 'sis60061': (True, True), 'sis51': (True, True)}"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P8.6a",
+  "claim": "Arbitrary_Moduli_in_CRAM and the skill text re-read",
+  "window": "uploads",
+  "gates": 0,
+  "bad": [],
+  "obs": [
+   "not run: inputs absent"
+  ],
+  "status": "BLOCKED(the uploads are not present in this session)"
+ }
+]

@@ -1,0 +1,172 @@
+prereg sha256 1f412b0bc1987ad760cea45b27afb53b4b824c90cfcefa3e08f46f4237e67400
+contract module sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+run.py sha256 98657975e71f8e109c0b8905d1acbe973572869997673ee020bfdacf18235ea8
+
+== setup: primary S6, M = 30030; sister : gcd : atoms guarded
+   260 130 [2, 5, 13]
+   365 5 [5]
+   584 2 [2]
+   819 273 [3, 7, 13]
+   242 22 [2, 11]
+   1332 6 [2, 3]
+   150145 5 [5]
+   390403 13 [13]
+  offsets: every source is a written state read directly; reads run: K by overlap, transduction, sheet, boundary
+  controls on the atoms: {'distinct primary tuples': 30030, 'T05 incompatible pair refused': True, 'T08b single-tray step refused': True, 'O8 foreign splice refused': True, 'T03f off-by-one caught': '4294/4294', 'oracle (transduction, boundary read)': 'agree'}
+
+== R1 atoms, every address of two laps below and two above
+  [as predicted] R1 atoms: genuine states refused of 60060: 0
+  [as predicted] R1 atoms: controls, refused, wrong reads, faults admitted: (True, 0, 0, 0)
+    {'T': (2, 3, 5, 7, 11, 13), 'controls': True, 'refused': 0, 'wrong': 0, 'faults': 350, 'fault_admitted': 0}
+
+== R2 packings through the contract
+  [as predicted] R2 packings with all four controls passed: (203, 203)
+  [as predicted] R2 genuine states refused, wrong reads, faults admitted: (0, 0, 0)
+    states per packing 199 ; faults tried 368550 ; targets (4, 9, 22, 37, 59, 242, 260, 365, 1332, 30029, 150145, 390403, 60060)
+  [as predicted] R2 must fail (6, 35, 11): distinct addresses: 2310
+  [as predicted] R2 must fail (6, 10, 143): distinct addresses: 4290
+
+== R3 coverage: counted by atoms, then by whole trays
+  [as predicted] R3 by atoms: 203
+  by whole trays: 26 of 203; composite ones 25 ; fewest trays (21, 22, 65) ; all with 3 trays [(5, 22, 273), (10, 11, 273), (11, 21, 130), (21, 22, 65)]
+
+== R4, R5 prime powers in a primary lane
+  [as predicted] R4 2->4 shell kept: nearest refused genuine source; admitted iff K = 0 mod 2: (-1, 30030, True)
+      X = 30030: shell reading 0, lane 4 holds 2, the shell says 0; as a sister lock mod gcd(M,4) = 2 it agrees
+  [MISS] R5 2->4 shell rebuilt on 2M: gate 3 coverage: lane 2 not hooked   predicted accepted
+  [as predicted] R4 3->9 shell kept: nearest refused genuine source; admitted iff K = 0 mod 3: (-1, 30030, True)
+      X = 30030: shell reading 0, lane 9 holds 6, the shell says 0; as a sister lock mod gcd(M,9) = 3 it agrees
+  [as predicted] R5 3->9 shell rebuilt on 3M: accepted, four controls pass
+  [as predicted] R4 5->25 shell kept: nearest refused genuine source; admitted iff K = 0 mod 5: (-1, 30030, True)
+      X = 30030: shell reading 0, lane 25 holds 5, the shell says 0; as a sister lock mod gcd(M,25) = 5 it agrees
+  [as predicted] R5 5->25 shell rebuilt on 5M: gate 3 coverage: sisters guard [2, 3, 7, 11, 13], missing [25]
+  [as predicted] R4 7->49 shell kept: nearest refused genuine source; admitted iff K = 0 mod 7: (-1, 30030, True)
+      X = 30030: shell reading 0, lane 49 holds 42, the shell says 0; as a sister lock mod gcd(M,49) = 7 it agrees
+  [as predicted] R5 7->49 shell rebuilt on 7M: gate 3 coverage: sisters guard [2, 3, 5, 11, 13], missing [49]
+  [as predicted] R4 11->121 shell kept: nearest refused genuine source; admitted iff K = 0 mod 11: (-1, 30030, True)
+      X = 30030: shell reading 0, lane 121 holds 22, the shell says 0; as a sister lock mod gcd(M,121) = 11 it agrees
+  [MISS] R5 11->121 shell rebuilt on 11M: gate 3 coverage: lane 11 not hooked   predicted accepted
+  [as predicted] R4 13->169 shell kept: nearest refused genuine source; admitted iff K = 0 mod 13: (-1, 30030, True)
+      X = 30030: shell reading 0, lane 169 holds 117, the shell says 0; as a sister lock mod gcd(M,169) = 13 it agrees
+  [as predicted] R5 13->169 shell rebuilt on 13M: gate 3 coverage: sisters guard [2, 3, 5, 7, 11], missing [169]
+
+== R6 DynCRT
+  [as predicted] R6 swap 13->17 shell kept: nearest refused, admitted iff K = 0 mod 17: (-1, 30030, True)
+  [as predicted] R6 swap 13->17 shell rebuilt: gate 3 coverage: sisters guard [2, 3, 5, 7, 11], missing [17]
+      going back to lane 13: from the new lanes alone one state meets up to 13 different readings; from the seated sisters it is still read (some sister holds 13: [260, 819, 390403])
+  [as predicted] R6 swap 11->19 shell kept: nearest refused, admitted iff K = 0 mod 19: (-1, 30030, True)
+  [as predicted] R6 swap 11->19 shell rebuilt: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [19]
+      going back to lane 11: from the new lanes alone one state meets up to 11 different readings; from the seated sisters it is still read (some sister holds 11: [242])
+  [as predicted] R6 swap 2->23 shell kept: nearest refused, admitted iff K = 0 mod 23: (-1, 30030, True)
+  [as predicted] R6 swap 2->23 shell rebuilt: gate 3 coverage: sisters guard [3, 5, 7, 11, 13], missing [23]
+      going back to lane 2: from the new lanes alone one state meets up to 2 different readings; from the seated sisters it is still read (some sister holds 2: [260, 584, 242, 1332])
+  [as predicted] R6 grow by a fused lane 17: nearest refused; admitted iff K = 0 mod 17: (-1, 30030, True)
+  [as predicted] R6 lane 17 read from the source: refused of 601: 0
+
+== R7 Garner / mixed radix in the slots
+  [as predicted] R7 digits in the lanes: nearest refused above zero: 1
+    below zero -2 ; sources whose digits happen to equal their lane readings 22 of 30030 ; X = 1: lanes [np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] digits [np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]
+  [as predicted] R7 digits are a one-to-one label: 30030
+  [as predicted] R7 fused read of target 17: wrong iff K*M nonzero mod 17; nearest above: (True, 30030)
+      wrong 180 of 210; at X = 30030 the fuse gives 0, the source reads 8; at X = -1 it gives 7, the source reads 16
+  [as predicted] R7 fused read of target 37: wrong iff K*M nonzero mod 37; nearest above: (True, 30030)
+      wrong 180 of 210; at X = 30030 the fuse gives 0, the source reads 23; at X = -1 it gives 22, the source reads 36
+  [as predicted] R7 fused read of target 242: wrong iff K*M nonzero mod 242; nearest above: (True, 30030)
+      wrong 180 of 210; at X = 30030 the fuse gives 0, the source reads 22; at X = -1 it gives 21, the source reads 241
+  [as predicted] R7 fused read of target 260: wrong iff K*M nonzero mod 260; nearest above: (True, 30030)
+      wrong 120 of 210; at X = 30030 the fuse gives 0, the source reads 130; at X = -1 it gives 129, the source reads 259
+    digits read once at the boundary, first lap: right 30030 of 30030 (15 subtract-multiply writes per read)
+
+== R8 what a tray can undo
+  [as predicted] R8 m = 2..400: every nonzero reading invertible iff prime: 399
+  [as predicted] R8 m = 2..400: undo on what is left iff squarefree: 399
+  [as predicted] R8 m = 2..400: a repeated multiplier loses at most once iff squarefree: 399
+    tray | nonzero readings with no inverse | readings that cannot be undone on what is left | losses under repetition
+    2 0 0 [] 1
+    3 0 0 [] 1
+    5 0 0 [] 1
+    7 0 0 [] 1
+    11 0 0 [] 1
+    13 0 0 [] 1
+    6 3 0 [] 1
+    10 5 0 [] 1
+    15 6 0 [] 1
+    35 10 0 [] 1
+    143 22 0 [] 1
+    4 1 1 [2] 2
+    9 2 2 [3, 6] 2
+    25 4 4 [5, 10, 15, 20] 2
+    49 6 6 [7, 14, 21, 28] 2
+    121 10 10 [11, 22, 33, 44] 2
+    169 12 12 [13, 26, 39, 52] 2
+    8 3 3 [2, 4, 6] 3
+    27 8 8 [3, 6, 9, 12] 3
+    36 23 15 [2, 3, 6, 10] 2
+    242 131 20 [11, 22, 33, 44] 2
+  [as predicted] R8 p^2: p-1 readings cannot be undone, two losses: True
+  [as predicted] R8 all 63 divisors of M above 1 undo on what is left: True
+    smallest cases: tray 6, u = 2: 2*x merges [(0, 3), (1, 4), (2, 5)] both to [0, 2, 4] ; 2*2*2 mod 6 = 2 ; underneath lane 2 reads 0 and lane 3 reads 2. tray 4, u = 2: 2*2 mod 4 = 0 , and 2*v*2 mod 4 = [0, 0, 0, 0] never 2
+    the same source-level multipliers merge whichever packing holds them: 24269 of 30029 on 30030; on the atoms the loss shows as a lane reading 0
+
+== R9 Fermat
+  [as predicted] R9 atoms right on every unit: 6
+  [as predicted] R9 composite divisors right on every unit, of 57: 0
+    smallest: tray 6, x = 5: 5^4 mod 6 = 1 , inverse is 5. Per tray wrong units: {6: 1, 10: 3, 14: 5, 15: 4, 35: 20, 143: 116, 1001: 640, 30030: 5759}
+  [as predicted] R9 atoms: what Fermat hands back as the inverse of 0: [1, 0, 0, 0, 0, 0]
+  [as predicted] R9 atoms: extended Euclid refuses 0: 6
+  [as predicted] R9 m = 2..1200: passes that are not prime: [561, 1105]
+  [as predicted] R9 in the read: sisters that go wrong: [584, 1332, 390403]
+    wrong reads of 199 : {260: 0, 365: 0, 584: 193, 819: 0, 242: 0, 1332: 190, 150145: 0, 390403: 195} ; reduced moduli {260: 2, 365: 73, 584: 292, 819: 3, 242: 11, 1332: 222, 150145: 30029, 390403: 30031}
+    the contract's own oracle with Fermat in the read: control: transduction to 37 disagrees with the oracle at -15000
+  [as predicted] R9 bare star read: c = 1 both signs right, c = 2 upper wrong: (True, True, False)
+    c = 1..40, right on 40 of 80: [30029, 30031, 90089, 120121, 150151, 180179, 180181, 210209, 240241, 270269, 270271, 300299, 300301, 330329, 330331, 390389, 390391, 420419, 420421, 450451, 540539, 540541, 570569, 600601, 660659, 660661, 690689, 750749, 810809, 840839, 840841, 870871, 930931, 960961, 990989, 1021019, 1051051, 1081079, 1141139, 1201201]
+
+== R10 digits as state
+  [as predicted] R10 digit-by-digit addition right, ordered pairs of 901,800,900: 84324240
+    digit-by-digit multiplication right 308846
+    smallest: 1 + 1: digits (1,0,..) + (1,0,..) give [0, 0, 0, 0, 0, 0] ; 2 has digits [0, 1, 0, 0, 0, 0]
+    register writes that are not the source reading: 388954 of 450450; digits changed by one wrong lane: [0, 360360, 300300, 180180, 120120, 60060, 30030] by count 0..6, total 2462460 over 1051050 faults; a lane reading changes 1
+
+== R11 healing
+  [as predicted] R11 both methods agree, 17 and 19: 203
+  [as predicted] R11 packings that still heal with 17, 19: 6
+    they are [(2, 3, 5, 7, 11, 13), (2, 7, 11, 13, 15), (3, 5, 11, 13, 14), (3, 7, 10, 11, 13), (5, 6, 7, 11, 13), (11, 13, 14, 15)]
+    smallest confusable pair for (6, 35, 143) : (0, 1938) differ in 2 units
+    smallest confusable pair for (2, 3, 7, 11, 65) : (0, 7854) differ in 2 units
+    smallest confusable pair for (2, 5, 11, 13, 21) : (0, 24310) differ in 2 units
+  [as predicted] R11 packings that heal with the two flanks instead: (202, [(30030,)])
+    least distance by packing size: {1: 2, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3} ; confusable pair for 30030: (0, 30029)
+  [as predicted] R11 packings that heal with schedule and seats on the whole common range: 203
+    least distances {3: 203}
+    prime power lanes + 17, 19 on [0,30030): {4: 3, 9: 3, 25: 3, 49: 3, 121: 3, 169: 3}  on their own [0,pM): {4: 3, 9: 3, 25: 2, 49: 2, 121: 2, 169: 2}
+    must fail, atom 13 dropped: (2, 2310)
+
+== R12 flank seats
+  [as predicted] R12 inverse by inspection on every seat: 512
+  [as predicted] R12 seat pairs that meet coverage alone, of 4096: 729
+  [as predicted] R12 prime power seats: by-inspection value right on the reduced modulus, of 48: 0
+  [as predicted] R12 contract, his seats 5, 13 with the schedule: four controls pass
+  [as predicted] R12 contract, his seats alone: gate 3 coverage: sisters guard [5, 13], missing [2, 3, 7, 11]
+  [as predicted] R12 contract, seats 165 and 182 alone: four controls pass
+  [as predicted] R12 contract, seats 30030 and 30030: four controls pass
+  [as predicted] R12 contract, prime power seats 25 and 169 with the schedule: four controls pass
+  [as predicted] R12 wrong primary value refused inside the lift: one-sided 30031, both flanks: (0, 70000)
+    the older one-sided lift has one read of K and nothing to compare it with; the seat locks 5 and 13 alone see 32000 of 70000 ; must agree when nothing is wrong: True
+
+== R13 transform length
+  [as predicted] R13 length = gcd of p-1 over the atoms inside: 49
+     {2: 1, 3: 2, 5: 4, 7: 6, 11: 10, 13: 12, 6: 1, 10: 1, 14: 1, 22: 1, 26: 1, 15: 2, 21: 2, 33: 2, 39: 2, 35: 2, 55: 2, 65: 4, 77: 2, 91: 6, 143: 2, 30: 1, 42: 1, 66: 1, 78: 1, 70: 1, 110: 1, 130: 1, 105: 2}
+     prime powers: {4: 1, 9: 2, 25: 4, 49: 6, 121: 10, 169: 12}
+     primitive root exists (orders alone) on composites: [6, 10, 14, 22, 26]
+
+== R14 maps on tray 6
+  [as predicted] R14 maps on tray 6 that keep lanes 2 and 3 separate, of 46656: 108
+  [as predicted] R14 polynomial maps of degree up to 2 all keep them: True
+    a map that does not: x -> x//2 on tray 6: [0, 0, 1, 1, 2, 2] False
+
+== R15 degree of the inverse
+  [as predicted] R15 least degree, brute force: {3: 1, 5: 3, 7: 5, 6: 1, 10: 3, 15: 3}
+  [as predicted] R15 lane law (largest atom decides) equals brute force: True
+    by the lane law: 14 -> 5 , 35 -> 5 (more than 2), 143 -> 11 , 30030 -> 11 ; 6 -> 1 (lane 2 needs degree 0, lane 3 degree 1)
+
+predictions met 62 missed 2 ['R5 2->4 shell rebuilt on 2M', 'R5 11->121 shell rebuilt on 11M']

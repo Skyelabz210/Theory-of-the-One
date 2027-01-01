@@ -1,0 +1,244 @@
+[
+ {
+  "id": "N8.1a",
+  "claim": "Star-pair identity K_read = e(g - s) mod A = floor(X/M) mod A on [-2MA, 2MA) for M in 6, 36, 210, both orientations (T01x)",
+  "window": "six windows, 363,456 integers [offline]",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "363456 integers, 0 mismatches by both routes; pow(M,-1,A) = -e mod A on 6 of 6 pairs"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.1b",
+  "claim": "Signed boundary read X_hat = g + M*K_s equals X exactly on the central period (|K| <= (A-1)/2), M*A integers per window",
+  "window": "six windows [offline]",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "exact on 90864 of 363456 (= 1/4); j counts M(A+1)/2, MA, MA, M(A-1)/2"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.1c",
+  "claim": "Wrong orientation K' = (-e)(g - s) mod A agrees only where K = 0 mod A",
+  "window": "six windows [offline]",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "mutant agrees on 2016, disagrees on 361440 of 363456"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.1d",
+  "claim": "S6 star pair both orientations: K = floor(X/M) mod A, boundary read X exact through the lift, wrong orientation refused (T01)",
+  "window": "C_B8; 200,000 LCG integers of [-10^12, 10^12] + boundary list",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "200051 sources x 2 orientations: 0 failures; sign-swap wrong on {'adj': 200035, 'low': 200036}, no-lift wrong on {'adj': 199952, 'low': 199956}"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.2a",
+  "claim": "Order-34 boundary triple: X = -1, 0, 30,030 give (q17, phase34) = (16,33), (0,0), (1,8), phase10 = 9, 0, 0 (T37)",
+  "window": "definition and three contract configurations",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "(16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.2b",
+  "claim": "X mod 34 = (r + 8 q17) mod 34 for every signed X with the 17 reading declared",
+  "window": "X in [-255,255, 255,255) (one full period), C_60061, C_ext17, C_sis34",
+  "gates": 6,
+  "bad": [],
+  "obs": [
+   "0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.2c",
+  "claim": "What a missing guard lets through, and the collision witnesses",
+  "window": "C_none stride, the window, witnesses",
+  "gates": 7,
+  "bad": [],
+  "obs": [
+   "C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.2d",
+  "claim": "Far sources, the repository script's ten sources, the ordered tray",
+  "window": "20,001 signed sources up to 10^150 in C_60061 and C_ext17; ten sources in C_60061",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.3a",
+  "claim": "Rung t, read from (M, A_t), wraps at X = j*M*A_t while rung t+1 resolves K = j*A_t (document formulation, T03b)",
+  "window": "t = 0, 1, 2 gated, t = 3, 4 recorded, j = 1, 2, 3, both signs [offline]",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "rung t wraps 9 of 9, rung t+1 resolves 9 of 9, mirror 9 of 9; digits 5, 9, 18, 36, 72, 144"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.3b",
+  "claim": "The contract's lifted pair (formulation C): binding, its own alias boundary, the no-lift control",
+  "window": "the 9 X of N8.3a and negatives; X = j*P_(t+1)",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "18 of 18 bound exactly; alias boundary 9 of 9 lifted; no-lift reads 0 on 3 of 3; admit of star-dropped state: gate 4 (T03f): defect D_260 != 0"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4a",
+  "claim": "B8 setup: C8 = 9,699,690, 69 single classes, ball 70, counts, d_min = 3",
+  "window": "codewords of [0, 30,030) [offline]",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4b",
+  "claim": "H1 (70 lanewise hypotheses) heals all 2,072,070 single-fault words, 0 wrong, 0 ambiguous",
+  "window": "exhaustive [offline]",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4c",
+  "claim": "H2 (4-block leave-one-out) heals all single faults; H1 = H2",
+  "window": "exhaustive [offline]",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4d",
+  "claim": "No false corrections on the 30,030 clean words (T10u)",
+  "window": "clean words [offline] + contract Model S",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4e",
+  "claim": "Lane 19 dropped: 1,513,050 words ambiguous or empty (T10m; NEGATIVE CONTROL)",
+  "window": "H1 on lanes {2..17} [offline]",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4f",
+  "claim": "Detect-only: 60,330,270 single and double fault words all fail the no-fault check (T10d)",
+  "window": "exhaustive [offline]; contract Model R on singles, clean and a stride of doubles",
+  "gates": 7,
+  "bad": [],
+  "obs": [
+   "60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4g",
+  "claim": "Alias barrier C8/19 = 510,510: Y in [30,030, 510,510) rejected; 510,510 is the first alias",
+  "window": "Y exhaustive [offline]",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4h",
+  "claim": "H1 through the contract on X = 211*i (690,690 admissions)",
+  "window": "143 X x 69 classes x 70 hypotheses, Model R",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.4i",
+  "claim": "Double faults within distance 1 of another codeword = 6 * N3",
+  "window": "all 1,940 double classes [offline]",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.5a",
+  "claim": "9,970 and 40,000 are at Hamming distance 2 in B8, 3 with lane 23",
+  "window": "the pair",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "differ only on 17 and 19 (deltas 9, 9); lane 23 gives 3 vs 11, distance 3"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.5b",
+  "claim": "B8 has distance 2 on [0, 65,536); B8 + {23} has distance 3",
+  "window": "all D in [1, 65,535]; brute force on X = 1009*i",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "B8 distance 2 (six D values, 121686 pairs), B8+23 distance 3"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "N8.5c",
+  "claim": "Exact 16-bit undetected / ambiguous counts for B8 and B8 + {23}",
+  "window": "65,536 words x all single and double classes [offline]",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "B8: 0 undetected singles, 243372 undetected doubles; B8+23: 0 and 0"
+  ],
+  "status": "PASS"
+ }
+]

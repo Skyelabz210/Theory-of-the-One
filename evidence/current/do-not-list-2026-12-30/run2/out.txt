@@ -1,0 +1,87 @@
+prereg sha256 1d143425317da4f80553e8ffb8907e3961f2066cbdc24ea1bf3b44cd420abaeb
+contract sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+oracle p(200) = 3972999029388 (Hardy-Ramanujan table: 3972999029388)
+
+== Q1 the step in his proof, per tray
+  [MISS] Q1 F5 = a^2+2b^2 only zero on: [5, 7, 13]   predicted [5, 13]
+  [as predicted] Q1 F7 = a^2+b^2 only zero on: [3, 7, 11]
+  [as predicted] Q1 tray 25: the solutions are exactly the pairs of multiples of 5: (25, True)
+  [as predicted] Q1 tray 49: the solutions are exactly the pairs of multiples of 7: (49, True)
+  [as predicted] Q1 tray 169: the solutions are exactly the pairs of multiples of 13: (169, True)
+  [as predicted] Q1 tray 121: the solutions are exactly the pairs of multiples of 11: (121, True)
+  [as predicted] Q1 tray 9: the solutions are exactly the pairs of multiples of 3: (9, True)
+    squarefree 35 form 1 : solutions 9 = product of lane counts 9
+    squarefree 65 form 2 : solutions 1 = product of lane counts 1
+    squarefree 15 form 2 : solutions 5 = product of lane counts 5
+    squarefree 10 form 2 : solutions 2 = product of lane counts 2
+    nonzero solutions, smallest per lane: F5 {2: [(0, 1)], 3: [(1, 1), (1, 2)], 11: [(1, 4), (1, 7)]} F7 {2: [(1, 1)], 5: [(1, 2), (1, 3)], 13: [(1, 5), (1, 8)]}
+
+== Q2 his conjecture through the contract, each delta as a sister
+  [as predicted] Q2 delta 5 (lambda 4): admitted, exact, zero, terms: (4000, 4000, 4000, 4000)
+  [as predicted] Q2 delta 25 (lambda 24): admitted, exact, zero, terms: (800, 800, 800, 800)
+  [as predicted] Q2 delta 125 (lambda 99): admitted, exact, zero, terms: (160, 160, 160, 160)
+  [as predicted] Q2 delta 625 (lambda 599): admitted, exact, zero, terms: (32, 32, 32, 32)
+  [as predicted] Q2 delta 7 (lambda 5): admitted, exact, zero, terms: (2857, 2857, 2857, 2857)
+  [as predicted] Q2 delta 49 (lambda 47): admitted, exact, zero, terms: (408, 408, 408, 408)
+  [as predicted] Q2 delta 343 (lambda 243): admitted, exact, zero, terms: (58, 58, 32, 58)
+  [as predicted] Q2 delta 2401 (lambda 2301): admitted, exact, zero, terms: (8, 8, 0, 8)
+  [as predicted] Q2 delta 11 (lambda 6): admitted, exact, zero, terms: (1818, 1818, 1818, 1818)
+  [as predicted] Q2 delta 121 (lambda 116): admitted, exact, zero, terms: (165, 165, 165, 165)
+  [as predicted] Q2 delta 1331 (lambda 721): admitted, exact, zero, terms: (15, 15, 15, 15)
+  [as predicted] Q2 delta 35 (lambda 19): admitted, exact, zero, terms: (571, 571, 571, 571)
+  [as predicted] Q2 delta 385 (lambda 369): admitted, exact, zero, terms: (51, 51, 51, 51)
+  [as predicted] Q2 delta 1715 (lambda 929): admitted, exact, zero, terms: (12, 12, 6, 12)
+
+== Q3 the same moduli as primary lanes, shell kept
+  [as predicted] Q3 lane 5 -> 25: partition sources admitted iff K*M = 0 mod 25: (154, 800, True)
+  [as predicted] Q3 lane 7 -> 49: partition sources admitted iff K*M = 0 mod 49: (59, 408, True)
+  [as predicted] Q3 lane 11 -> 121: partition sources admitted iff K*M = 0 mod 121: (12, 165, True)
+  [as predicted] Q3 lane 7 -> 343: partition sources admitted iff K*M = 0 mod 343: (0, 58, True)
+
+== Q4 ladder moduli as flank seats
+  [as predicted] Q4 seats 5 x 30029, 5 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (4000, True)
+  [as predicted] Q4 seats 25 x 30029, 25 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (800, False)
+  [as predicted] Q4 seats 7 x 30029, 7 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (2857, True)
+  [as predicted] Q4 seats 49 x 30029, 49 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (408, False)
+  [as predicted] Q4 seats 343 x 30029, 343 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (58, False)
+  [as predicted] Q4 seats 11 x 30029, 11 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (1818, True)
+  [as predicted] Q4 seats 121 x 30029, 121 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (165, False)
+  [as predicted] Q4 seats 35 x 30029, 35 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (571, True)
+  [as predicted] Q4 seats 385 x 30029, 385 x 30031: controls pass, read exact, inverse by inspection iff squarefree: (51, True)
+
+== Q5 where the 7 shortfall sits
+    lane 5: (power b, least valuation on the progression, terms): [(1, 1, 4000), (2, 2, 800), (3, 3, 160), (4, 4, 32), (5, 5, 6)]
+    lane 7: (power b, least valuation on the progression, terms): [(1, 1, 2857), (2, 2, 408), (3, 2, 58), (4, 3, 8), (5, 3, 1)]
+    lane 11: (power b, least valuation on the progression, terms): [(1, 1, 1818), (2, 2, 165), (3, 3, 15)]
+  [as predicted] Q5 least valuation on 7^b equals floor(b/2)+1, b = 1..5: [(1, 1), (2, 2), (3, 2), (4, 3), (5, 3)]
+  [as predicted] Q5 sister 343: lane 7 reads 0, reading mod 49 is 0, failing terms: (58, 58, 26)
+    first failing terms (n, r mod 343, q = K mod 49, X mod 343): [(243, 84, 19, 245), (586, 238, 13, 294), (1272, 175, 11, 196), (2644, 210, 9, 196)] ; M mod 343 = 189 = 27 x 7
+  [as predicted] Q5 his record: p(343m+243)/49 = 5 p(7m+5)/7 (mod 7): (58, True)
+    lane 5, depth 3: next digit p(125m+99)/125 mod 5 by m mod 5: {0: [0, 1, 2, 3, 4], 1: [0, 1, 2, 3, 4], 2: [0, 1, 2, 3, 4], 3: [0, 1, 2, 3, 4], 4: [0]}
+    lane 11, depth 2: next digit p(121m+116)/121 mod 11 by m mod 11: {0: [1, 3, 4, 5, 6, 7, 8, 9, 10], 1: [0, 1, 2, 4, 6, 8, 9, 10], 2: [0, 1, 2, 3, 4, 5, 7, 8, 10], 3: [0, 1, 2, 3, 6, 7, 8, 10], 4: [0, 2, 3, 4, 5, 6, 7, 9, 10], 5: [0], 6: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10], 7: [1, 3, 4, 5, 6, 7, 8, 9, 10], 8: [0, 1, 3, 4, 5, 6, 8, 9, 10], 9: [0, 1, 3, 5, 6, 7, 8, 10], 10: [0, 2, 3, 4, 5, 6, 7, 8, 10]}
+    lane 7, depth 2: next digit p(49m+47)/49 mod 7 by m mod 7: {0: [0, 1, 2, 3, 4, 5, 6], 1: [0, 1, 2, 3, 4, 5, 6], 2: [0, 1, 2, 3, 4, 5, 6], 3: [0, 1, 2, 3, 4, 5, 6], 4: [0, 1, 2, 3, 4, 5, 6], 5: [0, 1, 2, 3, 4, 5, 6], 6: [0, 1, 2, 3, 4, 5, 6]}
+
+== Q6 lanes that carry no congruence
+    q 2: zero per mille by class n mod q: [504, 506]
+    q 3: zero per mille by class n mod q: [332, 344, 325]
+    q 13: zero per mille by class n mod q: [60, 83, 81, 77, 77, 76, 115, 65, 75, 79, 72, 90, 79]
+    q 17: zero per mille by class n mod q: [41, 60, 50, 58, 59, 61, 53, 60, 56, 60, 55, 54, 56, 53, 49, 63, 58]
+    q 19: zero per mille by class n mod q: [53, 45, 37, 64, 48, 47, 51, 50, 45, 58, 63, 53, 46, 57, 50, 65, 65, 54, 56]
+    q 23: zero per mille by class n mod q: [42, 42, 49, 40, 37, 47, 34, 41, 48, 47, 43, 32, 48, 40, 34, 25, 50, 48, 44, 34, 39, 44, 48]
+    q 5: zero per mille by class n mod q: [206, 202, 203, 209, 1000]
+    q 7: zero per mille by class n mod q: [131, 163, 144, 160, 152, 1000, 161]
+    q 11: zero per mille by class n mod q: [93, 86, 93, 90, 89, 92, 1000, 101, 111, 100, 100]
+  [as predicted] Q6 no class at 1000 per mille for 2, 3, 13, 17, 19, 23: []
+  [as predicted] Q6 every class nonzero at least once (2, 3, 13): True
+    on the progression 5n+4: counts of p mod 2, 3, 13 by residue: {2: [2099, 1901], 3: [1361, 1327, 1312], 13: [328, 317, 322, 295, 323, 304, 287, 316, 301, 306, 306, 325, 270]}
+    on the progression 7n+5: counts of p mod 2, 3, 13 by residue: {2: [1430, 1427], 3: [966, 940, 951], 13: [231, 225, 212, 236, 218, 242, 221, 220, 196, 227, 197, 222, 210]}
+    on the progression 11n+6: counts of p mod 2, 3, 13 by residue: {2: [916, 902], 3: [597, 619, 602], 13: [185, 141, 141, 145, 146, 129, 119, 140, 141, 112, 136, 148, 135]}
+  [as predicted] Q6 every residue of 2, 3, 13 appears on each congruence progression: True
+  [as predicted] Q6 moduli m <= 60 with a class where m | p(mn+c), n < 12000: [5, 7, 11, 25, 35, 49, 55]
+    classes: {5: [4], 7: [5], 11: [6], 25: [24], 35: [19], 49: [19, 33, 40, 47], 55: [39]}
+
+== Q7 controls that must fail
+  [as predicted] Q7 claim 343 | p(343m+243) for all m: False
+    13 | p(13n+6), n < 2600: hits 21 of 200 (source: 21 of 200)
+
+predictions met 41 missed 1 ['Q1 F5 = a^2+2b^2 only zero on']

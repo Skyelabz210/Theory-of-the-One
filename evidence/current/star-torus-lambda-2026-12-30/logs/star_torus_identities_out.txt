@@ -1,0 +1,68 @@
+PREREGISTERED (30 Dec 2026). EINSTEIN'S LAMBDA ON THE STAR TORUS 36 x 37 x 73, PART A: THE IDENTITIES.
+Setting. V = 97236 sites. L = (sum of the six neighbours) - 6 (the sign with no positive level). lambda = 1/V.
+phi solves (L - lambda) phi = delta_0. G solves L G = delta_0 - 1/V with sum G = 0. psi = phi - mean phi.
+Both are solved axis by axis in Z/q for two primes q = 1 mod V, where every root of unity the three axes need exists.
+A statement that holds in Z/q at every site for both q is recorded as an identity. No size is read here (part B does sizes).
+CRAM path. Every site is a written source X = site + V t with its own random t, loaded once on the Safe Basis (six lanes,
+address g), both flanks 30029 and 30031, the star trays 36, 37, 73 and the standard seven sisters. K is read by one subtraction
+on each flank at the read; the addresses on 36, 37 and 73 come from (g, K) by transduction; the equation is evaluated at those.
+A1. (L - lambda) phi = delta_0 and L G = delta_0 - 1/V at every one of the V sites, sources read through the trays.
+A2. mean phi = -1 (from -1/(V lambda)); L(phi - G) = lambda psi at every site, and phi - G is not constant.
+A3 (sub-torus law, could fail for phi). Summed over two axes, G is the ring's t(N-t)/(2N) - (N^2-1)/(12N), and phi is the ring's own
+    solution at the same lambda = 1/V (V of the torus, not 1/N), solved separately in rationals. All 36 + 37 + 73 values each.
+    Mutant: the ring solved at lambda = 1/N.
+A4. Flux out of any box: [0 in B] - |B|/V for G and [0 in B] + lambda sum_B phi for phi. Centred cubes of half-side 1..17 and 400
+    random boxes with unequal sides, wrapping allowed. Mutant: background 1/(V+1).
+A5 (the tide is source-free, mine). Read G on integer coordinates. T(x,y,z) = G(x,y,z) - G(y,x,z), axes 36 and 73 exchanged, and the
+    same for 36 with 37 and 37 with 73. Then L T = 0 at every integer site, the source included, except at the image sources:
+    points on the lattice of one ordering and not of the other. Computed as a set over 0..80 in both exchanged coordinates.
+    Proof: both terms carry the same delta at 0 and the same background; they differ only in where the images sit.
+A6. L + c I (that is lambda = -c) on this torus: singular exactly at c = 1, 2, 3, 4 with 2, 2, 2, 1 null modes, and invertible for
+    c = 5..13. Proof: a level is a sum of three real cyclotomic numbers from fields of coprime conductors 36, 37, 73, so it is a whole
+    number only if each part is; on 37 and 73 only the zero mode is, and on 36 the whole levels are 0, 1, 2, 3, 4.
+A7. (L - lambda) mode by mode: the ratio of the k-th mode of psi to that of G is mu/(mu + lambda), and the gap is
+    lambda/(V mu (mu + lambda)), for all V - 1 nonzero modes.
+MUTANTS that must fail: lambda = 0 (no solution); the residual of phi at lambda = 1/(V+1); the lane step of tray 36 off by one.
+CONTROLS before the run (instance contract): T05 incompatible pair refused; T08b one tray stepped alone refused; O8 foreign source
+refused; T03f off-by-one defect refused.
+KILL: any site, box, value or mode where a stated equality fails; any passing mutant; any control that admits.
+sha256 of preregistration: 85a87e4de1d537519453782283965177652bf44d8a5ccda801988572eb2ec7bf
+seed: 1362953060 
+
+setup: primary {2,3,5,7,11,13}, address 30030; flanks 30029, 30031; star trays 36 (shares 6), 37, 73; standard seven (34, 57, 115, 203, 341, 481, 584)
+lanes hooked by the overlapping sisters: [2, 3, 5, 7, 11, 13]
+controls: clean source admitted True | T05: T05 lock | T08b: T03f defect | O8: O8 source binding | T03f: T03f defect
+lane steps on V: {36: 2701, 37: 2628, 73: 91908} ; each moves its own tray by one: True 
+
+judge primes q = 1 mod V: [200111689, 200403397]
+
+==== q = 200111689 ====
+modes with mu = 0: 1 (the constant mode only) ; modes with mu + lambda = 0: 0 ; so lambda = 0 has no solution: True
+addresses by transduction = the star trays' own readings on 97236 of 97236 sources
+A1 (L - lambda) phi = delta_0 at 97236 of 97236 sites; L G = delta_0 - 1/V at 97236 of 97236; mutant step on tray 36: 0
+lane steps through the trays (a step is a new source, read on its own): one tray moves by one, the others rest, on 20000 of 20000
+mutant lambda = 1/(V+1): residual zero at 0 sites
+A2 mean phi = -1: True ; sum G = 0: True ; L(phi - G) = lambda psi at 97236 of 97236 ; phi - G constant: False
+A3 marginals: G on 146 of 146; phi at lambda = 1/V on 146 of 146; mutant (ring at 1/N) on 0
+A4 box flux: G on 417 of 417; phi on 417 of 417; mutant background 1/(V+1): 0
+A5 tide of axes 36 and 73: L T = 0 at 19673 of 19683 integer sites, the source included: True; exceptions = the image sources: True; nearest [(0, 36, 0), (36, 0, 0)]
+A5 tide of axes 36 and 37: L T = 0 at 19667 of 19683 integer sites, the source included: True; exceptions = the image sources: True; nearest [(0, 36, 0), (36, 0, 0)]
+A5 tide of axes 37 and 73: L T = 0 at 19673 of 19683 integer sites, the source included: True; exceptions = the image sources: True; nearest [(0, 37, 0), (37, 0, 0)]
+A6 null modes of L + c, c = 1..13: [2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+A7 mode ratio mu/(mu+lambda) on 97235 ; gap lambda/(mu(mu+lambda)) times the source weight on 97235 of 97235    (1 s)
+
+==== q = 200403397 ====
+modes with mu = 0: 1 (the constant mode only) ; modes with mu + lambda = 0: 0 ; so lambda = 0 has no solution: True
+addresses by transduction = the star trays' own readings on 97236 of 97236 sources
+A1 (L - lambda) phi = delta_0 at 97236 of 97236 sites; L G = delta_0 - 1/V at 97236 of 97236; mutant step on tray 36: 0
+mutant lambda = 1/(V+1): residual zero at 0 sites
+A2 mean phi = -1: True ; sum G = 0: True ; L(phi - G) = lambda psi at 97236 of 97236 ; phi - G constant: False
+A3 marginals: G on 146 of 146; phi at lambda = 1/V on 146 of 146; mutant (ring at 1/N) on 0
+A4 box flux: G on 417 of 417; phi on 417 of 417; mutant background 1/(V+1): 0
+A5 tide of axes 36 and 73: L T = 0 at 19673 of 19683 integer sites, the source included: True; exceptions = the image sources: True; nearest [(0, 36, 0), (36, 0, 0)]
+A5 tide of axes 36 and 37: L T = 0 at 19667 of 19683 integer sites, the source included: True; exceptions = the image sources: True; nearest [(0, 36, 0), (36, 0, 0)]
+A5 tide of axes 37 and 73: L T = 0 at 19673 of 19683 integer sites, the source included: True; exceptions = the image sources: True; nearest [(0, 37, 0), (37, 0, 0)]
+A6 null modes of L + c, c = 1..13: [2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+A7 mode ratio mu/(mu+lambda) on 97235 ; gap lambda/(mu(mu+lambda)) times the source weight on 97235 of 97235    (3 s)
+
+KILL conditions hit: 0 []

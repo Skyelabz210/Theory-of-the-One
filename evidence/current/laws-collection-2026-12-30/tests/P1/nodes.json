@@ -1,0 +1,79 @@
+[
+ {
+  "id": "P1.1",
+  "claim": "A prime p < 200,000 divides some S_n exactly when p = +-1 mod 12; 2, 3 and p = 5, 7 mod 12 are dark",
+  "window": "all primes p < 200,000, n in [0,p) each",
+  "gates": 20,
+  "bad": [],
+  "obs": [
+   "17984 of 17984 primes scanned, 0 exceptions to C12, chi and Jacobi; bright 8961, dark 9023"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P1.2",
+  "claim": "gcd(S_n, 210) = 1 for every n; residue sets of S_n mod 2, 3, 5, 7",
+  "window": "n in [0,210) (full period); periodicity on [-1000,1000]",
+  "gates": 10,
+  "bad": [],
+  "obs": [
+   "0 of 210 classes violate; residue sets [[1], [1], [1, 2, 3], [1, 2, 3, 6]]; T_n violates at 210 of 210"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P1.3",
+  "claim": "Lanes 11 and 13: root classes, multiplicity, and the 2,730 x 11 foliation",
+  "window": "n in [0,p); n and x in [0,30030)",
+  "gates": 15,
+  "bad": [],
+  "obs": [
+   "roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P1.4",
+  "claim": "M = 210 x 143, the exhaustive CRT bijection and the coprime splits of the dark tray",
+  "window": "x in [0,30030); all splits and matchings",
+  "gates": 11,
+  "bad": [],
+  "obs": [
+   "16, 14, 7 splits; 3 pure of 15 matchings; 44 of 143"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P1.5",
+  "claim": "Primes 17..97: 9 bright, 10 dark; 17 and 19 dark; 23 bright",
+  "window": "the 19 primes in [17,97]",
+  "gates": 6,
+  "bad": [],
+  "obs": [
+   "9 bright, 10 dark; 17 dark, 19 dark, 23 bright (23 | S_7 = 253)"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P1.6",
+  "claim": "Law X3: the primes dividing 840 are the dark primes up to 13",
+  "window": "S6 and the scales 24, 60, 120, 168",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "840 = 2^3*3*5*7; dark S6 lanes [2, 3, 5, 7]; chi [0, 0, -1, -1, 1, 1]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P1.7",
+  "claim": "Dark/bright against the owner's groupings and the pair families",
+  "window": "groupings as listed; pairs with the larger member < 200,000",
+  "gates": 7,
+  "bad": [],
+  "obs": [
+   "twin 0 mixed; cousin beyond (3,7) all mixed; sexy all mixed; SG dark safe primes only (2,5), (3,7)"
+  ],
+  "status": "PASS"
+ }
+]
