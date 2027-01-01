@@ -1,0 +1,1586 @@
+P2 run: Ramanujan congruences p(5n+4), p(7n+5), p(11n+6) and the completeness of S_R = {5,7,11} in the tested window.
+Run kind: offline exact-integer batch (not a CRAM run): no S6 lanes, no sisters, no contract module, no cram_preflight.
+Target window: m = 0..30,006 (N = 11*100,000 + 6 = 121*9,090 + 116). Exact integers and Fractions only; one process; time guard 900 s on the table build.
+  table built: N_eff = 30,006 = N (guard not fired), 0 s
+  residue lists mod the 26 primes <= 101 built, 0 s
+
+== P2.1a [offline exact-integer batch] == the exact table
+  gate len(T) = N_eff + 1 got 30007 | want 30007 | OK
+  gate T[0..10] got [1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42] | want [1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42] | OK
+  gate T[100] got 190,569,292 | want 190,569,292 | OK
+  printed (not gated): p(200) = 3,972,999,029,388 (match True), p(300) = 9,253,082,936,723,602 (match True), p(1000) = 24,061,467,864,032,622,473,692,149,727,991 (match True)
+  printed: p(N_eff) has 188 digits and bit length 624; sha256 of the stream 'n p(n)\n', n = 0..N_eff: 779d9bb1bc879b5c52c8b38fbc51f8e6be2a095b57e75f36b4d9e8fe7ba3abf8
+RESULT P2.1a PASS | len 30,007; T[0..10] as stated; T[100] = 190,569,292; p(N_eff) 188 digits; table 0 s
+  (run time so far 0 s)
+
+== P2.1b [offline exact-integer batch] == second method: partitions into parts 1..300
+  gate dp = T on n <= 300 got 301 | want 301 | OK
+RESULT P2.1b PASS | dp table equals T on 301 of 301 values
+  (run time so far 0 s)
+
+== P2.1c [offline exact-integer batch] == third method: n p(n) = sum sigma(k) p(n-k)
+  gate identity on [1, 3000] got 3000 | want 3000 | OK
+  gate identity at the 33 points j*(N_eff//32) and N_eff got 33 | want 33 | OK
+RESULT P2.1c PASS | Euler's sigma identity holds at 3,000 of 3,000 small n and 33 of 33 large points (last 30,006)
+  (run time so far 1 s)
+
+== P2.1d [offline exact-integer batch] == monotone sanity
+  gate non-monotone steps got 0 | want 0 | OK
+  gate entries < 1 got 0 | want 0 | OK
+RESULT P2.1d PASS | T strictly increasing from n = 1 and positive: 0 violations, 0 entries < 1
+  (run time so far 1 s)
+
+== P2.1e [offline exact-integer batch] == mutants of the oracle
+  mutant allplus  first disagreement with the dp table at n = 5
+  mutant only_a   first disagreement with the dp table at n = 2
+  mutant alt      first disagreement with the dp table at n = 2
+  mutant p0       first disagreement with the dp table at n = 0
+  mutant single-entry corruption at m0 = 15,007: identity at N_eff holds: False ; difference 15,336 = sigma(N_eff - m0) = 15,336
+  gate mutants caught got 5 | want 5 | OK
+RESULT P2.1e PASS | 5 of 5 mutants caught (four recurrences, one single-entry corruption)
+  (run time so far 1 s)
+
+== P2.2a [offline exact-integer batch] == instrument oracle: slice method vs direct double loop on m <= 20,000, and the repository's A08 figures
+  gate classes where slice != direct loop (1,161 classes) got 0 | want 0 | OK
+  gate A08c (13,6) n <= 199 hits got 21 | want 21 | OK
+  gate A08d hits per delta n <= 99 got {0: 2, 1: 7, 2: 6, 3: 8, 4: 3, 5: 8, 6: 13, 7: 5, 8: 10, 9: 5, 10: 9, 11: 10, 12: 10} | want {0: 2, 1: 7, 2: 6, 3: 8, 4: 3, 5: 8, 6: 13, 7: 5, 8: 10, 9: 5, 10: 9, 11: 10, 12: 10} | OK
+  gate A08e (23,1), (73,70) n <= 19 hits got (0, 0) | want (0, 0) | OK
+RESULT P2.2a PASS | slice = direct loop on all 1,161 classes (0 mismatches); A08c 21 of 200, A08d best 13 of 100 at delta 6, A08e 0 and 0
+  (run time so far 2 s)
+
+== P2.2b [offline exact-integer batch] == headline: classes with rate 1 over l <= 101
+  gate number of primes <= 101 and classes got (26, 1161) | want (26, 1161) | OK
+  gate {(l, delta) : r = 1} got [(5, 4), (7, 5), (11, 6)] | want [(5, 4), (7, 5), (11, 6)] | OK
+  full table: l delta count hits rate decimal first_failing_n
+  T l=2 d=0 count=15,004 hits=7,559 rate=7559/15004 dec=0.503798 ff=0
+  T l=2 d=1 count=15,003 hits=7,541 rate=7541/15003 dec=0.502632 ff=0
+  T l=3 d=0 count=10,003 hits=3,305 rate=3305/10003 dec=0.330400 ff=0
+  T l=3 d=1 count=10,002 hits=3,389 rate=3389/10002 dec=0.338832 ff=0
+  T l=3 d=2 count=10,002 hits=3,318 rate=553/1667 dec=0.331733 ff=0
+  T l=5 d=0 count=6,002 hits=1,226 rate=613/3001 dec=0.204265 ff=0
+  T l=5 d=1 count=6,002 hits=1,210 rate=605/3001 dec=0.201599 ff=0
+  T l=5 d=2 count=6,001 hits=1,230 rate=1230/6001 dec=0.204965 ff=0
+  T l=5 d=3 count=6,001 hits=1,255 rate=1255/6001 dec=0.209131 ff=0
+  T l=5 d=4 count=6,001 hits=6,001 rate=1/1 dec=1.000000 ff=None
+  T l=7 d=0 count=4,287 hits=566 rate=566/4287 dec=0.132027 ff=0
+  T l=7 d=1 count=4,287 hits=693 rate=231/1429 dec=0.161651 ff=0
+  T l=7 d=2 count=4,287 hits=612 rate=204/1429 dec=0.142757 ff=0
+  T l=7 d=3 count=4,287 hits=674 rate=674/4287 dec=0.157219 ff=0
+  T l=7 d=4 count=4,287 hits=647 rate=647/4287 dec=0.150921 ff=0
+  T l=7 d=5 count=4,286 hits=4,286 rate=1/1 dec=1.000000 ff=None
+  T l=7 d=6 count=4,286 hits=660 rate=330/2143 dec=0.153989 ff=0
+  T l=11 d=0 count=2,728 hits=261 rate=261/2728 dec=0.095674 ff=0
+  T l=11 d=1 count=2,728 hits=230 rate=115/1364 dec=0.084310 ff=0
+  T l=11 d=2 count=2,728 hits=251 rate=251/2728 dec=0.092008 ff=0
+  T l=11 d=3 count=2,728 hits=241 rate=241/2728 dec=0.088343 ff=0
+  T l=11 d=4 count=2,728 hits=237 rate=237/2728 dec=0.086876 ff=0
+  T l=11 d=5 count=2,728 hits=249 rate=249/2728 dec=0.091275 ff=0
+  T l=11 d=6 count=2,728 hits=2,728 rate=1/1 dec=1.000000 ff=None
+  T l=11 d=7 count=2,728 hits=269 rate=269/2728 dec=0.098607 ff=0
+  T l=11 d=8 count=2,728 hits=292 rate=73/682 dec=0.107038 ff=1
+  T l=11 d=9 count=2,728 hits=266 rate=133/1364 dec=0.097507 ff=0
+  T l=11 d=10 count=2,727 hits=274 rate=274/2727 dec=0.100476 ff=0
+  T l=13 d=0 count=2,309 hits=161 rate=161/2309 dec=0.069727 ff=0
+  T l=13 d=1 count=2,309 hits=178 rate=178/2309 dec=0.077089 ff=0
+  T l=13 d=2 count=2,309 hits=192 rate=192/2309 dec=0.083152 ff=0
+  T l=13 d=3 count=2,308 hits=179 rate=179/2308 dec=0.077556 ff=0
+  T l=13 d=4 count=2,308 hits=174 rate=87/1154 dec=0.075389 ff=0
+  T l=13 d=5 count=2,308 hits=176 rate=44/577 dec=0.076256 ff=0
+  T l=13 d=6 count=2,308 hits=268 rate=67/577 dec=0.116117 ff=0
+  T l=13 d=7 count=2,308 hits=162 rate=81/1154 dec=0.070190 ff=0
+  T l=13 d=8 count=2,308 hits=172 rate=43/577 dec=0.074523 ff=0
+  T l=13 d=9 count=2,308 hits=199 rate=199/2308 dec=0.086221 ff=0
+  T l=13 d=10 count=2,308 hits=175 rate=175/2308 dec=0.075823 ff=0
+  T l=13 d=11 count=2,308 hits=207 rate=207/2308 dec=0.089688 ff=0
+  T l=13 d=12 count=2,308 hits=190 rate=95/1154 dec=0.082322 ff=0
+  T l=17 d=0 count=1,766 hits=72 rate=36/883 dec=0.040770 ff=0
+  T l=17 d=1 count=1,766 hits=111 rate=111/1766 dec=0.062853 ff=0
+  T l=17 d=2 count=1,765 hits=97 rate=97/1765 dec=0.054957 ff=0
+  T l=17 d=3 count=1,765 hits=95 rate=19/353 dec=0.053824 ff=0
+  T l=17 d=4 count=1,765 hits=111 rate=111/1765 dec=0.062889 ff=0
+  T l=17 d=5 count=1,765 hits=120 rate=24/353 dec=0.067988 ff=0
+  T l=17 d=6 count=1,765 hits=102 rate=102/1765 dec=0.057790 ff=0
+  T l=17 d=7 count=1,765 hits=113 rate=113/1765 dec=0.064022 ff=0
+  T l=17 d=8 count=1,765 hits=102 rate=102/1765 dec=0.057790 ff=0
+  T l=17 d=9 count=1,765 hits=115 rate=23/353 dec=0.065155 ff=0
+  T l=17 d=10 count=1,765 hits=100 rate=20/353 dec=0.056657 ff=0
+  T l=17 d=11 count=1,765 hits=100 rate=20/353 dec=0.056657 ff=0
+  T l=17 d=12 count=1,765 hits=103 rate=103/1765 dec=0.058356 ff=0
+  T l=17 d=13 count=1,765 hits=98 rate=98/1765 dec=0.055524 ff=0
+  T l=17 d=14 count=1,765 hits=80 rate=16/353 dec=0.045325 ff=0
+  T l=17 d=15 count=1,765 hits=110 rate=22/353 dec=0.062322 ff=0
+  T l=17 d=16 count=1,765 hits=113 rate=113/1765 dec=0.064022 ff=0
+  T l=19 d=0 count=1,580 hits=78 rate=39/790 dec=0.049367 ff=0
+  T l=19 d=1 count=1,580 hits=67 rate=67/1580 dec=0.042405 ff=0
+  T l=19 d=2 count=1,580 hits=70 rate=7/158 dec=0.044303 ff=0
+  T l=19 d=3 count=1,580 hits=97 rate=97/1580 dec=0.061392 ff=0
+  T l=19 d=4 count=1,580 hits=71 rate=71/1580 dec=0.044936 ff=0
+  T l=19 d=5 count=1,580 hits=72 rate=18/395 dec=0.045569 ff=0
+  T l=19 d=6 count=1,579 hits=74 rate=74/1579 dec=0.046865 ff=0
+  T l=19 d=7 count=1,579 hits=78 rate=78/1579 dec=0.049398 ff=0
+  T l=19 d=8 count=1,579 hits=67 rate=67/1579 dec=0.042431 ff=0
+  T l=19 d=9 count=1,579 hits=101 rate=101/1579 dec=0.063964 ff=0
+  T l=19 d=10 count=1,579 hits=100 rate=100/1579 dec=0.063331 ff=0
+  T l=19 d=11 count=1,579 hits=86 rate=86/1579 dec=0.054464 ff=0
+  T l=19 d=12 count=1,579 hits=69 rate=69/1579 dec=0.043698 ff=0
+  T l=19 d=13 count=1,579 hits=85 rate=85/1579 dec=0.053831 ff=0
+  T l=19 d=14 count=1,579 hits=86 rate=86/1579 dec=0.054464 ff=0
+  T l=19 d=15 count=1,579 hits=93 rate=93/1579 dec=0.058898 ff=0
+  T l=19 d=16 count=1,579 hits=107 rate=107/1579 dec=0.067764 ff=0
+  T l=19 d=17 count=1,579 hits=84 rate=84/1579 dec=0.053198 ff=0
+  T l=19 d=18 count=1,579 hits=88 rate=88/1579 dec=0.055731 ff=0
+  T l=23 d=0 count=1,305 hits=55 rate=11/261 dec=0.042145 ff=0
+  T l=23 d=1 count=1,305 hits=53 rate=53/1305 dec=0.040613 ff=0
+  T l=23 d=2 count=1,305 hits=65 rate=13/261 dec=0.049808 ff=0
+  T l=23 d=3 count=1,305 hits=60 rate=4/87 dec=0.045977 ff=0
+  T l=23 d=4 count=1,305 hits=47 rate=47/1305 dec=0.036015 ff=0
+  T l=23 d=5 count=1,305 hits=55 rate=11/261 dec=0.042145 ff=0
+  T l=23 d=6 count=1,305 hits=46 rate=46/1305 dec=0.035249 ff=0
+  T l=23 d=7 count=1,305 hits=53 rate=53/1305 dec=0.040613 ff=0
+  T l=23 d=8 count=1,305 hits=63 rate=7/145 dec=0.048275 ff=0
+  T l=23 d=9 count=1,305 hits=64 rate=64/1305 dec=0.049042 ff=0
+  T l=23 d=10 count=1,305 hits=51 rate=17/435 dec=0.039080 ff=0
+  T l=23 d=11 count=1,305 hits=43 rate=43/1305 dec=0.032950 ff=0
+  T l=23 d=12 count=1,305 hits=60 rate=4/87 dec=0.045977 ff=0
+  T l=23 d=13 count=1,305 hits=51 rate=17/435 dec=0.039080 ff=0
+  T l=23 d=14 count=1,305 hits=46 rate=46/1305 dec=0.035249 ff=0
+  T l=23 d=15 count=1,304 hits=41 rate=41/1304 dec=0.031441 ff=0
+  T l=23 d=16 count=1,304 hits=65 rate=65/1304 dec=0.049846 ff=0
+  T l=23 d=17 count=1,304 hits=59 rate=59/1304 dec=0.045245 ff=0
+  T l=23 d=18 count=1,304 hits=61 rate=61/1304 dec=0.046779 ff=0
+  T l=23 d=19 count=1,304 hits=48 rate=6/163 dec=0.036809 ff=0
+  T l=23 d=20 count=1,304 hits=50 rate=25/652 dec=0.038343 ff=0
+  T l=23 d=21 count=1,304 hits=53 rate=53/1304 dec=0.040644 ff=0
+  T l=23 d=22 count=1,304 hits=57 rate=57/1304 dec=0.043711 ff=0
+  T l=29 d=0 count=1,035 hits=40 rate=8/207 dec=0.038647 ff=0
+  T l=29 d=1 count=1,035 hits=40 rate=8/207 dec=0.038647 ff=0
+  T l=29 d=2 count=1,035 hits=50 rate=10/207 dec=0.048309 ff=0
+  T l=29 d=3 count=1,035 hits=40 rate=8/207 dec=0.038647 ff=0
+  T l=29 d=4 count=1,035 hits=23 rate=1/45 dec=0.022222 ff=0
+  T l=29 d=5 count=1,035 hits=39 rate=13/345 dec=0.037681 ff=0
+  T l=29 d=6 count=1,035 hits=28 rate=28/1035 dec=0.027053 ff=0
+  T l=29 d=7 count=1,035 hits=37 rate=37/1035 dec=0.035748 ff=0
+  T l=29 d=8 count=1,035 hits=45 rate=1/23 dec=0.043478 ff=0
+  T l=29 d=9 count=1,035 hits=32 rate=32/1035 dec=0.030917 ff=0
+  T l=29 d=10 count=1,035 hits=38 rate=38/1035 dec=0.036714 ff=0
+  T l=29 d=11 count=1,035 hits=40 rate=8/207 dec=0.038647 ff=0
+  T l=29 d=12 count=1,035 hits=31 rate=31/1035 dec=0.029951 ff=0
+  T l=29 d=13 count=1,035 hits=37 rate=37/1035 dec=0.035748 ff=0
+  T l=29 d=14 count=1,035 hits=42 rate=14/345 dec=0.040579 ff=0
+  T l=29 d=15 count=1,035 hits=36 rate=4/115 dec=0.034782 ff=0
+  T l=29 d=16 count=1,035 hits=33 rate=11/345 dec=0.031884 ff=0
+  T l=29 d=17 count=1,035 hits=30 rate=2/69 dec=0.028985 ff=0
+  T l=29 d=18 count=1,035 hits=39 rate=13/345 dec=0.037681 ff=0
+  T l=29 d=19 count=1,035 hits=32 rate=32/1035 dec=0.030917 ff=0
+  T l=29 d=20 count=1,035 hits=29 rate=29/1035 dec=0.028019 ff=0
+  T l=29 d=21 count=1,034 hits=38 rate=19/517 dec=0.036750 ff=0
+  T l=29 d=22 count=1,034 hits=27 rate=27/1034 dec=0.026112 ff=0
+  T l=29 d=23 count=1,034 hits=32 rate=16/517 dec=0.030947 ff=0
+  T l=29 d=24 count=1,034 hits=34 rate=17/517 dec=0.032882 ff=0
+  T l=29 d=25 count=1,034 hits=41 rate=41/1034 dec=0.039651 ff=0
+  T l=29 d=26 count=1,034 hits=33 rate=3/94 dec=0.031914 ff=1
+  T l=29 d=27 count=1,034 hits=39 rate=39/1034 dec=0.037717 ff=0
+  T l=29 d=28 count=1,034 hits=28 rate=14/517 dec=0.027079 ff=0
+  T l=31 d=0 count=968 hits=30 rate=15/484 dec=0.030991 ff=0
+  T l=31 d=1 count=968 hits=33 rate=3/88 dec=0.034090 ff=0
+  T l=31 d=2 count=968 hits=32 rate=4/121 dec=0.033057 ff=0
+  T l=31 d=3 count=968 hits=33 rate=3/88 dec=0.034090 ff=0
+  T l=31 d=4 count=968 hits=26 rate=13/484 dec=0.026859 ff=0
+  T l=31 d=5 count=968 hits=38 rate=19/484 dec=0.039256 ff=0
+  T l=31 d=6 count=968 hits=28 rate=7/242 dec=0.028925 ff=0
+  T l=31 d=7 count=968 hits=22 rate=1/44 dec=0.022727 ff=0
+  T l=31 d=8 count=968 hits=38 rate=19/484 dec=0.039256 ff=0
+  T l=31 d=9 count=968 hits=17 rate=17/968 dec=0.017561 ff=0
+  T l=31 d=10 count=968 hits=39 rate=39/968 dec=0.040289 ff=0
+  T l=31 d=11 count=968 hits=46 rate=23/484 dec=0.047520 ff=0
+  T l=31 d=12 count=968 hits=41 rate=41/968 dec=0.042355 ff=0
+  T l=31 d=13 count=968 hits=31 rate=31/968 dec=0.032024 ff=0
+  T l=31 d=14 count=968 hits=23 rate=23/968 dec=0.023760 ff=0
+  T l=31 d=15 count=968 hits=36 rate=9/242 dec=0.037190 ff=0
+  T l=31 d=16 count=968 hits=36 rate=9/242 dec=0.037190 ff=0
+  T l=31 d=17 count=968 hits=32 rate=4/121 dec=0.033057 ff=0
+  T l=31 d=18 count=968 hits=30 rate=15/484 dec=0.030991 ff=0
+  T l=31 d=19 count=968 hits=28 rate=7/242 dec=0.028925 ff=0
+  T l=31 d=20 count=968 hits=34 rate=17/484 dec=0.035123 ff=0
+  T l=31 d=21 count=968 hits=35 rate=35/968 dec=0.036157 ff=0
+  T l=31 d=22 count=968 hits=30 rate=15/484 dec=0.030991 ff=0
+  T l=31 d=23 count=968 hits=37 rate=37/968 dec=0.038223 ff=0
+  T l=31 d=24 count=968 hits=38 rate=19/484 dec=0.039256 ff=0
+  T l=31 d=25 count=968 hits=23 rate=23/968 dec=0.023760 ff=0
+  T l=31 d=26 count=968 hits=31 rate=31/968 dec=0.032024 ff=0
+  T l=31 d=27 count=968 hits=28 rate=7/242 dec=0.028925 ff=0
+  T l=31 d=28 count=968 hits=36 rate=9/242 dec=0.037190 ff=0
+  T l=31 d=29 count=968 hits=28 rate=7/242 dec=0.028925 ff=0
+  T l=31 d=30 count=967 hits=28 rate=28/967 dec=0.028955 ff=0
+  T l=37 d=0 count=811 hits=21 rate=21/811 dec=0.025893 ff=0
+  T l=37 d=1 count=811 hits=18 rate=18/811 dec=0.022194 ff=0
+  T l=37 d=2 count=811 hits=21 rate=21/811 dec=0.025893 ff=0
+  T l=37 d=3 count=811 hits=24 rate=24/811 dec=0.029593 ff=0
+  T l=37 d=4 count=811 hits=19 rate=19/811 dec=0.023427 ff=0
+  T l=37 d=5 count=811 hits=18 rate=18/811 dec=0.022194 ff=0
+  T l=37 d=6 count=811 hits=26 rate=26/811 dec=0.032059 ff=0
+  T l=37 d=7 count=811 hits=21 rate=21/811 dec=0.025893 ff=0
+  T l=37 d=8 count=811 hits=27 rate=27/811 dec=0.033292 ff=0
+  T l=37 d=9 count=811 hits=21 rate=21/811 dec=0.025893 ff=0
+  T l=37 d=10 count=811 hits=24 rate=24/811 dec=0.029593 ff=0
+  T l=37 d=11 count=811 hits=27 rate=27/811 dec=0.033292 ff=0
+  T l=37 d=12 count=811 hits=15 rate=15/811 dec=0.018495 ff=0
+  T l=37 d=13 count=811 hits=22 rate=22/811 dec=0.027127 ff=0
+  T l=37 d=14 count=811 hits=25 rate=25/811 dec=0.030826 ff=0
+  T l=37 d=15 count=811 hits=18 rate=18/811 dec=0.022194 ff=0
+  T l=37 d=16 count=811 hits=20 rate=20/811 dec=0.024660 ff=0
+  T l=37 d=17 count=811 hits=18 rate=18/811 dec=0.022194 ff=0
+  T l=37 d=18 count=811 hits=21 rate=21/811 dec=0.025893 ff=0
+  T l=37 d=19 count=811 hits=17 rate=17/811 dec=0.020961 ff=0
+  T l=37 d=20 count=811 hits=27 rate=27/811 dec=0.033292 ff=0
+  T l=37 d=21 count=811 hits=27 rate=27/811 dec=0.033292 ff=0
+  T l=37 d=22 count=811 hits=21 rate=21/811 dec=0.025893 ff=0
+  T l=37 d=23 count=811 hits=26 rate=26/811 dec=0.032059 ff=0
+  T l=37 d=24 count=811 hits=14 rate=14/811 dec=0.017262 ff=0
+  T l=37 d=25 count=811 hits=23 rate=23/811 dec=0.028360 ff=0
+  T l=37 d=26 count=811 hits=18 rate=18/811 dec=0.022194 ff=0
+  T l=37 d=27 count=811 hits=27 rate=27/811 dec=0.033292 ff=0
+  T l=37 d=28 count=811 hits=19 rate=19/811 dec=0.023427 ff=0
+  T l=37 d=29 count=811 hits=23 rate=23/811 dec=0.028360 ff=0
+  T l=37 d=30 count=811 hits=20 rate=20/811 dec=0.024660 ff=0
+  T l=37 d=31 count=811 hits=32 rate=32/811 dec=0.039457 ff=0
+  T l=37 d=32 count=811 hits=27 rate=27/811 dec=0.033292 ff=0
+  T l=37 d=33 count=811 hits=12 rate=12/811 dec=0.014796 ff=0
+  T l=37 d=34 count=811 hits=26 rate=26/811 dec=0.032059 ff=0
+  T l=37 d=35 count=811 hits=23 rate=23/811 dec=0.028360 ff=0
+  T l=37 d=36 count=811 hits=20 rate=20/811 dec=0.024660 ff=0
+  T l=41 d=0 count=732 hits=11 rate=11/732 dec=0.015027 ff=0
+  T l=41 d=1 count=732 hits=15 rate=5/244 dec=0.020491 ff=0
+  T l=41 d=2 count=732 hits=17 rate=17/732 dec=0.023224 ff=0
+  T l=41 d=3 count=732 hits=12 rate=1/61 dec=0.016393 ff=0
+  T l=41 d=4 count=732 hits=18 rate=3/122 dec=0.024590 ff=0
+  T l=41 d=5 count=732 hits=17 rate=17/732 dec=0.023224 ff=0
+  T l=41 d=6 count=732 hits=20 rate=5/183 dec=0.027322 ff=0
+  T l=41 d=7 count=732 hits=21 rate=7/244 dec=0.028688 ff=0
+  T l=41 d=8 count=732 hits=18 rate=3/122 dec=0.024590 ff=0
+  T l=41 d=9 count=732 hits=24 rate=2/61 dec=0.032786 ff=0
+  T l=41 d=10 count=732 hits=14 rate=7/366 dec=0.019125 ff=0
+  T l=41 d=11 count=732 hits=16 rate=4/183 dec=0.021857 ff=0
+  T l=41 d=12 count=732 hits=18 rate=3/122 dec=0.024590 ff=0
+  T l=41 d=13 count=732 hits=19 rate=19/732 dec=0.025956 ff=0
+  T l=41 d=14 count=732 hits=17 rate=17/732 dec=0.023224 ff=0
+  T l=41 d=15 count=732 hits=17 rate=17/732 dec=0.023224 ff=0
+  T l=41 d=16 count=732 hits=13 rate=13/732 dec=0.017759 ff=0
+  T l=41 d=17 count=732 hits=21 rate=7/244 dec=0.028688 ff=0
+  T l=41 d=18 count=732 hits=20 rate=5/183 dec=0.027322 ff=0
+  T l=41 d=19 count=732 hits=23 rate=23/732 dec=0.031420 ff=0
+  T l=41 d=20 count=732 hits=25 rate=25/732 dec=0.034153 ff=0
+  T l=41 d=21 count=732 hits=13 rate=13/732 dec=0.017759 ff=0
+  T l=41 d=22 count=732 hits=15 rate=5/244 dec=0.020491 ff=0
+  T l=41 d=23 count=732 hits=15 rate=5/244 dec=0.020491 ff=0
+  T l=41 d=24 count=732 hits=15 rate=5/244 dec=0.020491 ff=0
+  T l=41 d=25 count=732 hits=23 rate=23/732 dec=0.031420 ff=0
+  T l=41 d=26 count=732 hits=21 rate=7/244 dec=0.028688 ff=0
+  T l=41 d=27 count=732 hits=20 rate=5/183 dec=0.027322 ff=0
+  T l=41 d=28 count=732 hits=22 rate=11/366 dec=0.030054 ff=0
+  T l=41 d=29 count=732 hits=15 rate=5/244 dec=0.020491 ff=0
+  T l=41 d=30 count=732 hits=20 rate=5/183 dec=0.027322 ff=0
+  T l=41 d=31 count=732 hits=18 rate=3/122 dec=0.024590 ff=0
+  T l=41 d=32 count=732 hits=15 rate=5/244 dec=0.020491 ff=0
+  T l=41 d=33 count=732 hits=23 rate=23/732 dec=0.031420 ff=0
+  T l=41 d=34 count=732 hits=18 rate=3/122 dec=0.024590 ff=0
+  T l=41 d=35 count=732 hits=15 rate=5/244 dec=0.020491 ff=1
+  T l=41 d=36 count=731 hits=19 rate=19/731 dec=0.025991 ff=0
+  T l=41 d=37 count=731 hits=21 rate=21/731 dec=0.028727 ff=0
+  T l=41 d=38 count=731 hits=13 rate=13/731 dec=0.017783 ff=0
+  T l=41 d=39 count=731 hits=21 rate=21/731 dec=0.028727 ff=0
+  T l=41 d=40 count=731 hits=20 rate=20/731 dec=0.027359 ff=0
+  T l=43 d=0 count=698 hits=7 rate=7/698 dec=0.010028 ff=0
+  T l=43 d=1 count=698 hits=6 rate=3/349 dec=0.008595 ff=0
+  T l=43 d=2 count=698 hits=19 rate=19/698 dec=0.027220 ff=0
+  T l=43 d=3 count=698 hits=19 rate=19/698 dec=0.027220 ff=0
+  T l=43 d=4 count=698 hits=16 rate=8/349 dec=0.022922 ff=0
+  T l=43 d=5 count=698 hits=17 rate=17/698 dec=0.024355 ff=0
+  T l=43 d=6 count=698 hits=14 rate=7/349 dec=0.020057 ff=0
+  T l=43 d=7 count=698 hits=25 rate=25/698 dec=0.035816 ff=0
+  T l=43 d=8 count=698 hits=17 rate=17/698 dec=0.024355 ff=0
+  T l=43 d=9 count=698 hits=15 rate=15/698 dec=0.021489 ff=0
+  T l=43 d=10 count=698 hits=9 rate=9/698 dec=0.012893 ff=0
+  T l=43 d=11 count=698 hits=17 rate=17/698 dec=0.024355 ff=0
+  T l=43 d=12 count=698 hits=20 rate=10/349 dec=0.028653 ff=0
+  T l=43 d=13 count=698 hits=18 rate=9/349 dec=0.025787 ff=0
+  T l=43 d=14 count=698 hits=11 rate=11/698 dec=0.015759 ff=0
+  T l=43 d=15 count=698 hits=15 rate=15/698 dec=0.021489 ff=0
+  T l=43 d=16 count=698 hits=18 rate=9/349 dec=0.025787 ff=0
+  T l=43 d=17 count=698 hits=9 rate=9/698 dec=0.012893 ff=0
+  T l=43 d=18 count=698 hits=15 rate=15/698 dec=0.021489 ff=0
+  T l=43 d=19 count=698 hits=12 rate=6/349 dec=0.017191 ff=0
+  T l=43 d=20 count=698 hits=19 rate=19/698 dec=0.027220 ff=0
+  T l=43 d=21 count=698 hits=19 rate=19/698 dec=0.027220 ff=0
+  T l=43 d=22 count=698 hits=14 rate=7/349 dec=0.020057 ff=0
+  T l=43 d=23 count=698 hits=13 rate=13/698 dec=0.018624 ff=0
+  T l=43 d=24 count=698 hits=14 rate=7/349 dec=0.020057 ff=0
+  T l=43 d=25 count=698 hits=16 rate=8/349 dec=0.022922 ff=0
+  T l=43 d=26 count=698 hits=20 rate=10/349 dec=0.028653 ff=0
+  T l=43 d=27 count=698 hits=19 rate=19/698 dec=0.027220 ff=1
+  T l=43 d=28 count=698 hits=16 rate=8/349 dec=0.022922 ff=0
+  T l=43 d=29 count=698 hits=11 rate=11/698 dec=0.015759 ff=0
+  T l=43 d=30 count=698 hits=15 rate=15/698 dec=0.021489 ff=0
+  T l=43 d=31 count=698 hits=13 rate=13/698 dec=0.018624 ff=0
+  T l=43 d=32 count=698 hits=19 rate=19/698 dec=0.027220 ff=0
+  T l=43 d=33 count=698 hits=18 rate=9/349 dec=0.025787 ff=0
+  T l=43 d=34 count=698 hits=15 rate=15/698 dec=0.021489 ff=0
+  T l=43 d=35 count=698 hits=17 rate=17/698 dec=0.024355 ff=0
+  T l=43 d=36 count=697 hits=14 rate=14/697 dec=0.020086 ff=0
+  T l=43 d=37 count=697 hits=11 rate=11/697 dec=0.015781 ff=0
+  T l=43 d=38 count=697 hits=19 rate=19/697 dec=0.027259 ff=1
+  T l=43 d=39 count=697 hits=14 rate=14/697 dec=0.020086 ff=0
+  T l=43 d=40 count=697 hits=19 rate=19/697 dec=0.027259 ff=0
+  T l=43 d=41 count=697 hits=20 rate=20/697 dec=0.028694 ff=0
+  T l=43 d=42 count=697 hits=11 rate=11/697 dec=0.015781 ff=0
+  T l=47 d=0 count=639 hits=14 rate=14/639 dec=0.021909 ff=0
+  T l=47 d=1 count=639 hits=20 rate=20/639 dec=0.031298 ff=0
+  T l=47 d=2 count=639 hits=13 rate=13/639 dec=0.020344 ff=0
+  T l=47 d=3 count=639 hits=12 rate=4/213 dec=0.018779 ff=0
+  T l=47 d=4 count=639 hits=18 rate=2/71 dec=0.028169 ff=0
+  T l=47 d=5 count=639 hits=16 rate=16/639 dec=0.025039 ff=0
+  T l=47 d=6 count=639 hits=9 rate=1/71 dec=0.014084 ff=0
+  T l=47 d=7 count=639 hits=20 rate=20/639 dec=0.031298 ff=0
+  T l=47 d=8 count=639 hits=13 rate=13/639 dec=0.020344 ff=0
+  T l=47 d=9 count=639 hits=13 rate=13/639 dec=0.020344 ff=0
+  T l=47 d=10 count=639 hits=15 rate=5/213 dec=0.023474 ff=0
+  T l=47 d=11 count=639 hits=7 rate=7/639 dec=0.010954 ff=0
+  T l=47 d=12 count=639 hits=16 rate=16/639 dec=0.025039 ff=0
+  T l=47 d=13 count=639 hits=14 rate=14/639 dec=0.021909 ff=0
+  T l=47 d=14 count=639 hits=15 rate=5/213 dec=0.023474 ff=0
+  T l=47 d=15 count=639 hits=8 rate=8/639 dec=0.012519 ff=0
+  T l=47 d=16 count=639 hits=14 rate=14/639 dec=0.021909 ff=0
+  T l=47 d=17 count=639 hits=9 rate=1/71 dec=0.014084 ff=0
+  T l=47 d=18 count=639 hits=17 rate=17/639 dec=0.026604 ff=0
+  T l=47 d=19 count=639 hits=15 rate=5/213 dec=0.023474 ff=0
+  T l=47 d=20 count=639 hits=6 rate=2/213 dec=0.009389 ff=0
+  T l=47 d=21 count=638 hits=20 rate=10/319 dec=0.031347 ff=0
+  T l=47 d=22 count=638 hits=16 rate=8/319 dec=0.025078 ff=0
+  T l=47 d=23 count=638 hits=19 rate=19/638 dec=0.029780 ff=0
+  T l=47 d=24 count=638 hits=8 rate=4/319 dec=0.012539 ff=0
+  T l=47 d=25 count=638 hits=21 rate=21/638 dec=0.032915 ff=0
+  T l=47 d=26 count=638 hits=14 rate=7/319 dec=0.021943 ff=0
+  T l=47 d=27 count=638 hits=14 rate=7/319 dec=0.021943 ff=0
+  T l=47 d=28 count=638 hits=10 rate=5/319 dec=0.015673 ff=0
+  T l=47 d=29 count=638 hits=18 rate=9/319 dec=0.028213 ff=0
+  T l=47 d=30 count=638 hits=16 rate=8/319 dec=0.025078 ff=0
+  T l=47 d=31 count=638 hits=13 rate=13/638 dec=0.020376 ff=0
+  T l=47 d=32 count=638 hits=22 rate=1/29 dec=0.034482 ff=0
+  T l=47 d=33 count=638 hits=11 rate=1/58 dec=0.017241 ff=0
+  T l=47 d=34 count=638 hits=18 rate=9/319 dec=0.028213 ff=0
+  T l=47 d=35 count=638 hits=7 rate=7/638 dec=0.010971 ff=0
+  T l=47 d=36 count=638 hits=7 rate=7/638 dec=0.010971 ff=0
+  T l=47 d=37 count=638 hits=17 rate=17/638 dec=0.026645 ff=0
+  T l=47 d=38 count=638 hits=18 rate=9/319 dec=0.028213 ff=0
+  T l=47 d=39 count=638 hits=8 rate=4/319 dec=0.012539 ff=0
+  T l=47 d=40 count=638 hits=13 rate=13/638 dec=0.020376 ff=0
+  T l=47 d=41 count=638 hits=17 rate=17/638 dec=0.026645 ff=0
+  T l=47 d=42 count=638 hits=14 rate=7/319 dec=0.021943 ff=0
+  T l=47 d=43 count=638 hits=14 rate=7/319 dec=0.021943 ff=0
+  T l=47 d=44 count=638 hits=15 rate=15/638 dec=0.023510 ff=0
+  T l=47 d=45 count=638 hits=12 rate=6/319 dec=0.018808 ff=0
+  T l=47 d=46 count=638 hits=20 rate=10/319 dec=0.031347 ff=0
+  T l=53 d=0 count=567 hits=6 rate=2/189 dec=0.010582 ff=0
+  T l=53 d=1 count=567 hits=12 rate=4/189 dec=0.021164 ff=0
+  T l=53 d=2 count=567 hits=9 rate=1/63 dec=0.015873 ff=0
+  T l=53 d=3 count=567 hits=11 rate=11/567 dec=0.019400 ff=0
+  T l=53 d=4 count=567 hits=14 rate=2/81 dec=0.024691 ff=0
+  T l=53 d=5 count=567 hits=7 rate=1/81 dec=0.012345 ff=0
+  T l=53 d=6 count=567 hits=8 rate=8/567 dec=0.014109 ff=0
+  T l=53 d=7 count=567 hits=4 rate=4/567 dec=0.007054 ff=0
+  T l=53 d=8 count=567 hits=11 rate=11/567 dec=0.019400 ff=0
+  T l=53 d=9 count=566 hits=12 rate=6/283 dec=0.021201 ff=0
+  T l=53 d=10 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=11 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=12 count=566 hits=11 rate=11/566 dec=0.019434 ff=0
+  T l=53 d=13 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=14 count=566 hits=16 rate=8/283 dec=0.028268 ff=0
+  T l=53 d=15 count=566 hits=7 rate=7/566 dec=0.012367 ff=0
+  T l=53 d=16 count=566 hits=6 rate=3/283 dec=0.010600 ff=0
+  T l=53 d=17 count=566 hits=13 rate=13/566 dec=0.022968 ff=0
+  T l=53 d=18 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=19 count=566 hits=6 rate=3/283 dec=0.010600 ff=0
+  T l=53 d=20 count=566 hits=12 rate=6/283 dec=0.021201 ff=0
+  T l=53 d=21 count=566 hits=8 rate=4/283 dec=0.014134 ff=0
+  T l=53 d=22 count=566 hits=9 rate=9/566 dec=0.015901 ff=0
+  T l=53 d=23 count=566 hits=7 rate=7/566 dec=0.012367 ff=0
+  T l=53 d=24 count=566 hits=11 rate=11/566 dec=0.019434 ff=0
+  T l=53 d=25 count=566 hits=13 rate=13/566 dec=0.022968 ff=0
+  T l=53 d=26 count=566 hits=14 rate=7/283 dec=0.024734 ff=0
+  T l=53 d=27 count=566 hits=11 rate=11/566 dec=0.019434 ff=0
+  T l=53 d=28 count=566 hits=8 rate=4/283 dec=0.014134 ff=0
+  T l=53 d=29 count=566 hits=7 rate=7/566 dec=0.012367 ff=0
+  T l=53 d=30 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=31 count=566 hits=7 rate=7/566 dec=0.012367 ff=0
+  T l=53 d=32 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=33 count=566 hits=12 rate=6/283 dec=0.021201 ff=0
+  T l=53 d=34 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=35 count=566 hits=12 rate=6/283 dec=0.021201 ff=0
+  T l=53 d=36 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=37 count=566 hits=6 rate=3/283 dec=0.010600 ff=0
+  T l=53 d=38 count=566 hits=8 rate=4/283 dec=0.014134 ff=0
+  T l=53 d=39 count=566 hits=8 rate=4/283 dec=0.014134 ff=0
+  T l=53 d=40 count=566 hits=11 rate=11/566 dec=0.019434 ff=0
+  T l=53 d=41 count=566 hits=11 rate=11/566 dec=0.019434 ff=0
+  T l=53 d=42 count=566 hits=12 rate=6/283 dec=0.021201 ff=0
+  T l=53 d=43 count=566 hits=13 rate=13/566 dec=0.022968 ff=0
+  T l=53 d=44 count=566 hits=13 rate=13/566 dec=0.022968 ff=0
+  T l=53 d=45 count=566 hits=5 rate=5/566 dec=0.008833 ff=0
+  T l=53 d=46 count=566 hits=9 rate=9/566 dec=0.015901 ff=0
+  T l=53 d=47 count=566 hits=12 rate=6/283 dec=0.021201 ff=0
+  T l=53 d=48 count=566 hits=8 rate=4/283 dec=0.014134 ff=0
+  T l=53 d=49 count=566 hits=10 rate=5/283 dec=0.017667 ff=0
+  T l=53 d=50 count=566 hits=16 rate=8/283 dec=0.028268 ff=0
+  T l=53 d=51 count=566 hits=11 rate=11/566 dec=0.019434 ff=0
+  T l=53 d=52 count=566 hits=14 rate=7/283 dec=0.024734 ff=1
+  T l=59 d=0 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=1 count=509 hits=9 rate=9/509 dec=0.017681 ff=0
+  T l=59 d=2 count=509 hits=4 rate=4/509 dec=0.007858 ff=0
+  T l=59 d=3 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=4 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=5 count=509 hits=1 rate=1/509 dec=0.001964 ff=0
+  T l=59 d=6 count=509 hits=9 rate=9/509 dec=0.017681 ff=0
+  T l=59 d=7 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=8 count=509 hits=2 rate=2/509 dec=0.003929 ff=0
+  T l=59 d=9 count=509 hits=11 rate=11/509 dec=0.021611 ff=0
+  T l=59 d=10 count=509 hits=8 rate=8/509 dec=0.015717 ff=0
+  T l=59 d=11 count=509 hits=6 rate=6/509 dec=0.011787 ff=0
+  T l=59 d=12 count=509 hits=9 rate=9/509 dec=0.017681 ff=0
+  T l=59 d=13 count=509 hits=10 rate=10/509 dec=0.019646 ff=0
+  T l=59 d=14 count=509 hits=6 rate=6/509 dec=0.011787 ff=0
+  T l=59 d=15 count=509 hits=9 rate=9/509 dec=0.017681 ff=0
+  T l=59 d=16 count=509 hits=8 rate=8/509 dec=0.015717 ff=0
+  T l=59 d=17 count=509 hits=10 rate=10/509 dec=0.019646 ff=0
+  T l=59 d=18 count=509 hits=9 rate=9/509 dec=0.017681 ff=0
+  T l=59 d=19 count=509 hits=12 rate=12/509 dec=0.023575 ff=0
+  T l=59 d=20 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=21 count=509 hits=10 rate=10/509 dec=0.019646 ff=0
+  T l=59 d=22 count=509 hits=10 rate=10/509 dec=0.019646 ff=0
+  T l=59 d=23 count=509 hits=6 rate=6/509 dec=0.011787 ff=0
+  T l=59 d=24 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=25 count=509 hits=6 rate=6/509 dec=0.011787 ff=0
+  T l=59 d=26 count=509 hits=12 rate=12/509 dec=0.023575 ff=0
+  T l=59 d=27 count=509 hits=3 rate=3/509 dec=0.005893 ff=0
+  T l=59 d=28 count=509 hits=4 rate=4/509 dec=0.007858 ff=0
+  T l=59 d=29 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=30 count=509 hits=10 rate=10/509 dec=0.019646 ff=0
+  T l=59 d=31 count=509 hits=7 rate=7/509 dec=0.013752 ff=0
+  T l=59 d=32 count=509 hits=12 rate=12/509 dec=0.023575 ff=0
+  T l=59 d=33 count=509 hits=2 rate=2/509 dec=0.003929 ff=0
+  T l=59 d=34 count=509 hits=11 rate=11/509 dec=0.021611 ff=0
+  T l=59 d=35 count=508 hits=10 rate=5/254 dec=0.019685 ff=0
+  T l=59 d=36 count=508 hits=3 rate=3/508 dec=0.005905 ff=0
+  T l=59 d=37 count=508 hits=5 rate=5/508 dec=0.009842 ff=0
+  T l=59 d=38 count=508 hits=9 rate=9/508 dec=0.017716 ff=0
+  T l=59 d=39 count=508 hits=6 rate=3/254 dec=0.011811 ff=0
+  T l=59 d=40 count=508 hits=14 rate=7/254 dec=0.027559 ff=0
+  T l=59 d=41 count=508 hits=13 rate=13/508 dec=0.025590 ff=0
+  T l=59 d=42 count=508 hits=9 rate=9/508 dec=0.017716 ff=0
+  T l=59 d=43 count=508 hits=10 rate=5/254 dec=0.019685 ff=0
+  T l=59 d=44 count=508 hits=13 rate=13/508 dec=0.025590 ff=0
+  T l=59 d=45 count=508 hits=9 rate=9/508 dec=0.017716 ff=0
+  T l=59 d=46 count=508 hits=11 rate=11/508 dec=0.021653 ff=0
+  T l=59 d=47 count=508 hits=6 rate=3/254 dec=0.011811 ff=0
+  T l=59 d=48 count=508 hits=8 rate=2/127 dec=0.015748 ff=0
+  T l=59 d=49 count=508 hits=6 rate=3/254 dec=0.011811 ff=0
+  T l=59 d=50 count=508 hits=13 rate=13/508 dec=0.025590 ff=0
+  T l=59 d=51 count=508 hits=4 rate=1/127 dec=0.007874 ff=0
+  T l=59 d=52 count=508 hits=8 rate=2/127 dec=0.015748 ff=0
+  T l=59 d=53 count=508 hits=12 rate=3/127 dec=0.023622 ff=0
+  T l=59 d=54 count=508 hits=11 rate=11/508 dec=0.021653 ff=1
+  T l=59 d=55 count=508 hits=5 rate=5/508 dec=0.009842 ff=0
+  T l=59 d=56 count=508 hits=7 rate=7/508 dec=0.013779 ff=0
+  T l=59 d=57 count=508 hits=6 rate=3/254 dec=0.011811 ff=0
+  T l=59 d=58 count=508 hits=6 rate=3/254 dec=0.011811 ff=0
+  T l=61 d=0 count=492 hits=10 rate=5/246 dec=0.020325 ff=0
+  T l=61 d=1 count=492 hits=10 rate=5/246 dec=0.020325 ff=0
+  T l=61 d=2 count=492 hits=12 rate=1/41 dec=0.024390 ff=0
+  T l=61 d=3 count=492 hits=6 rate=1/82 dec=0.012195 ff=0
+  T l=61 d=4 count=492 hits=4 rate=1/123 dec=0.008130 ff=0
+  T l=61 d=5 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=6 count=492 hits=7 rate=7/492 dec=0.014227 ff=0
+  T l=61 d=7 count=492 hits=7 rate=7/492 dec=0.014227 ff=0
+  T l=61 d=8 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=9 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=10 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=11 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=12 count=492 hits=8 rate=2/123 dec=0.016260 ff=0
+  T l=61 d=13 count=492 hits=4 rate=1/123 dec=0.008130 ff=0
+  T l=61 d=14 count=492 hits=6 rate=1/82 dec=0.012195 ff=0
+  T l=61 d=15 count=492 hits=8 rate=2/123 dec=0.016260 ff=0
+  T l=61 d=16 count=492 hits=8 rate=2/123 dec=0.016260 ff=0
+  T l=61 d=17 count=492 hits=11 rate=11/492 dec=0.022357 ff=0
+  T l=61 d=18 count=492 hits=10 rate=5/246 dec=0.020325 ff=0
+  T l=61 d=19 count=492 hits=2 rate=1/246 dec=0.004065 ff=0
+  T l=61 d=20 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=21 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=22 count=492 hits=11 rate=11/492 dec=0.022357 ff=0
+  T l=61 d=23 count=492 hits=12 rate=1/41 dec=0.024390 ff=0
+  T l=61 d=24 count=492 hits=7 rate=7/492 dec=0.014227 ff=0
+  T l=61 d=25 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=26 count=492 hits=12 rate=1/41 dec=0.024390 ff=0
+  T l=61 d=27 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=28 count=492 hits=11 rate=11/492 dec=0.022357 ff=0
+  T l=61 d=29 count=492 hits=14 rate=7/246 dec=0.028455 ff=0
+  T l=61 d=30 count=492 hits=11 rate=11/492 dec=0.022357 ff=0
+  T l=61 d=31 count=492 hits=8 rate=2/123 dec=0.016260 ff=0
+  T l=61 d=32 count=492 hits=11 rate=11/492 dec=0.022357 ff=0
+  T l=61 d=33 count=492 hits=4 rate=1/123 dec=0.008130 ff=0
+  T l=61 d=34 count=492 hits=10 rate=5/246 dec=0.020325 ff=0
+  T l=61 d=35 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=36 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=37 count=492 hits=7 rate=7/492 dec=0.014227 ff=0
+  T l=61 d=38 count=492 hits=1 rate=1/492 dec=0.002032 ff=0
+  T l=61 d=39 count=492 hits=10 rate=5/246 dec=0.020325 ff=0
+  T l=61 d=40 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=41 count=492 hits=8 rate=2/123 dec=0.016260 ff=0
+  T l=61 d=42 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=43 count=492 hits=7 rate=7/492 dec=0.014227 ff=0
+  T l=61 d=44 count=492 hits=10 rate=5/246 dec=0.020325 ff=0
+  T l=61 d=45 count=492 hits=7 rate=7/492 dec=0.014227 ff=0
+  T l=61 d=46 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=47 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=48 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=49 count=492 hits=7 rate=7/492 dec=0.014227 ff=0
+  T l=61 d=50 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=51 count=492 hits=1 rate=1/492 dec=0.002032 ff=0
+  T l=61 d=52 count=492 hits=9 rate=3/164 dec=0.018292 ff=0
+  T l=61 d=53 count=492 hits=5 rate=5/492 dec=0.010162 ff=0
+  T l=61 d=54 count=492 hits=13 rate=13/492 dec=0.026422 ff=0
+  T l=61 d=55 count=492 hits=6 rate=1/82 dec=0.012195 ff=0
+  T l=61 d=56 count=491 hits=10 rate=10/491 dec=0.020366 ff=0
+  T l=61 d=57 count=491 hits=9 rate=9/491 dec=0.018329 ff=0
+  T l=61 d=58 count=491 hits=8 rate=8/491 dec=0.016293 ff=0
+  T l=61 d=59 count=491 hits=6 rate=6/491 dec=0.012219 ff=0
+  T l=61 d=60 count=491 hits=10 rate=10/491 dec=0.020366 ff=0
+  T l=67 d=0 count=448 hits=7 rate=1/64 dec=0.015625 ff=0
+  T l=67 d=1 count=448 hits=5 rate=5/448 dec=0.011160 ff=0
+  T l=67 d=2 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=3 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=4 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=5 count=448 hits=4 rate=1/112 dec=0.008928 ff=0
+  T l=67 d=6 count=448 hits=2 rate=1/224 dec=0.004464 ff=0
+  T l=67 d=7 count=448 hits=10 rate=5/224 dec=0.022321 ff=0
+  T l=67 d=8 count=448 hits=9 rate=9/448 dec=0.020089 ff=0
+  T l=67 d=9 count=448 hits=9 rate=9/448 dec=0.020089 ff=0
+  T l=67 d=10 count=448 hits=7 rate=1/64 dec=0.015625 ff=0
+  T l=67 d=11 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=12 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=13 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=14 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=15 count=448 hits=11 rate=11/448 dec=0.024553 ff=0
+  T l=67 d=16 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=17 count=448 hits=3 rate=3/448 dec=0.006696 ff=0
+  T l=67 d=18 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=19 count=448 hits=10 rate=5/224 dec=0.022321 ff=0
+  T l=67 d=20 count=448 hits=4 rate=1/112 dec=0.008928 ff=0
+  T l=67 d=21 count=448 hits=9 rate=9/448 dec=0.020089 ff=0
+  T l=67 d=22 count=448 hits=11 rate=11/448 dec=0.024553 ff=0
+  T l=67 d=23 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=24 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=25 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=26 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=27 count=448 hits=4 rate=1/112 dec=0.008928 ff=0
+  T l=67 d=28 count=448 hits=7 rate=1/64 dec=0.015625 ff=0
+  T l=67 d=29 count=448 hits=3 rate=3/448 dec=0.006696 ff=0
+  T l=67 d=30 count=448 hits=4 rate=1/112 dec=0.008928 ff=0
+  T l=67 d=31 count=448 hits=5 rate=5/448 dec=0.011160 ff=0
+  T l=67 d=32 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=33 count=448 hits=7 rate=1/64 dec=0.015625 ff=0
+  T l=67 d=34 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=35 count=448 hits=10 rate=5/224 dec=0.022321 ff=0
+  T l=67 d=36 count=448 hits=7 rate=1/64 dec=0.015625 ff=0
+  T l=67 d=37 count=448 hits=2 rate=1/224 dec=0.004464 ff=0
+  T l=67 d=38 count=448 hits=10 rate=5/224 dec=0.022321 ff=0
+  T l=67 d=39 count=448 hits=10 rate=5/224 dec=0.022321 ff=0
+  T l=67 d=40 count=448 hits=5 rate=5/448 dec=0.011160 ff=0
+  T l=67 d=41 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=42 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=43 count=448 hits=7 rate=1/64 dec=0.015625 ff=0
+  T l=67 d=44 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=45 count=448 hits=9 rate=9/448 dec=0.020089 ff=0
+  T l=67 d=46 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=47 count=448 hits=6 rate=3/224 dec=0.013392 ff=1
+  T l=67 d=48 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=49 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=50 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=51 count=448 hits=8 rate=1/56 dec=0.017857 ff=0
+  T l=67 d=52 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=53 count=448 hits=6 rate=3/224 dec=0.013392 ff=0
+  T l=67 d=54 count=448 hits=5 rate=5/448 dec=0.011160 ff=0
+  T l=67 d=55 count=448 hits=12 rate=3/112 dec=0.026785 ff=0
+  T l=67 d=56 count=448 hits=7 rate=1/64 dec=0.015625 ff=0
+  T l=67 d=57 count=448 hits=10 rate=5/224 dec=0.022321 ff=0
+  T l=67 d=58 count=447 hits=5 rate=5/447 dec=0.011185 ff=0
+  T l=67 d=59 count=447 hits=11 rate=11/447 dec=0.024608 ff=0
+  T l=67 d=60 count=447 hits=13 rate=13/447 dec=0.029082 ff=0
+  T l=67 d=61 count=447 hits=11 rate=11/447 dec=0.024608 ff=0
+  T l=67 d=62 count=447 hits=6 rate=2/149 dec=0.013422 ff=0
+  T l=67 d=63 count=447 hits=10 rate=10/447 dec=0.022371 ff=0
+  T l=67 d=64 count=447 hits=4 rate=4/447 dec=0.008948 ff=0
+  T l=67 d=65 count=447 hits=7 rate=7/447 dec=0.015659 ff=0
+  T l=67 d=66 count=447 hits=3 rate=1/149 dec=0.006711 ff=0
+  T l=71 d=0 count=423 hits=4 rate=4/423 dec=0.009456 ff=0
+  T l=71 d=1 count=423 hits=10 rate=10/423 dec=0.023640 ff=0
+  T l=71 d=2 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=3 count=423 hits=3 rate=1/141 dec=0.007092 ff=0
+  T l=71 d=4 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=5 count=423 hits=10 rate=10/423 dec=0.023640 ff=0
+  T l=71 d=6 count=423 hits=10 rate=10/423 dec=0.023640 ff=0
+  T l=71 d=7 count=423 hits=4 rate=4/423 dec=0.009456 ff=0
+  T l=71 d=8 count=423 hits=6 rate=2/141 dec=0.014184 ff=0
+  T l=71 d=9 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=10 count=423 hits=12 rate=4/141 dec=0.028368 ff=0
+  T l=71 d=11 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=12 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=13 count=423 hits=8 rate=8/423 dec=0.018912 ff=0
+  T l=71 d=14 count=423 hits=6 rate=2/141 dec=0.014184 ff=0
+  T l=71 d=15 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=16 count=423 hits=9 rate=1/47 dec=0.021276 ff=0
+  T l=71 d=17 count=423 hits=9 rate=1/47 dec=0.021276 ff=0
+  T l=71 d=18 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=19 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=20 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=21 count=423 hits=2 rate=2/423 dec=0.004728 ff=0
+  T l=71 d=22 count=423 hits=11 rate=11/423 dec=0.026004 ff=0
+  T l=71 d=23 count=423 hits=4 rate=4/423 dec=0.009456 ff=0
+  T l=71 d=24 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=25 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=26 count=423 hits=10 rate=10/423 dec=0.023640 ff=0
+  T l=71 d=27 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=28 count=423 hits=4 rate=4/423 dec=0.009456 ff=0
+  T l=71 d=29 count=423 hits=6 rate=2/141 dec=0.014184 ff=0
+  T l=71 d=30 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=31 count=423 hits=4 rate=4/423 dec=0.009456 ff=0
+  T l=71 d=32 count=423 hits=11 rate=11/423 dec=0.026004 ff=0
+  T l=71 d=33 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=34 count=423 hits=4 rate=4/423 dec=0.009456 ff=0
+  T l=71 d=35 count=423 hits=6 rate=2/141 dec=0.014184 ff=0
+  T l=71 d=36 count=423 hits=9 rate=1/47 dec=0.021276 ff=0
+  T l=71 d=37 count=423 hits=14 rate=14/423 dec=0.033096 ff=0
+  T l=71 d=38 count=423 hits=9 rate=1/47 dec=0.021276 ff=0
+  T l=71 d=39 count=423 hits=9 rate=1/47 dec=0.021276 ff=0
+  T l=71 d=40 count=423 hits=6 rate=2/141 dec=0.014184 ff=0
+  T l=71 d=41 count=423 hits=7 rate=7/423 dec=0.016548 ff=0
+  T l=71 d=42 count=423 hits=5 rate=5/423 dec=0.011820 ff=0
+  T l=71 d=43 count=423 hits=7 rate=7/423 dec=0.016548 ff=1
+  T l=71 d=44 count=423 hits=8 rate=8/423 dec=0.018912 ff=0
+  T l=71 d=45 count=422 hits=8 rate=4/211 dec=0.018957 ff=0
+  T l=71 d=46 count=422 hits=7 rate=7/422 dec=0.016587 ff=0
+  T l=71 d=47 count=422 hits=8 rate=4/211 dec=0.018957 ff=0
+  T l=71 d=48 count=422 hits=6 rate=3/211 dec=0.014218 ff=0
+  T l=71 d=49 count=422 hits=5 rate=5/422 dec=0.011848 ff=0
+  T l=71 d=50 count=422 hits=4 rate=2/211 dec=0.009478 ff=0
+  T l=71 d=51 count=422 hits=9 rate=9/422 dec=0.021327 ff=0
+  T l=71 d=52 count=422 hits=8 rate=4/211 dec=0.018957 ff=0
+  T l=71 d=53 count=422 hits=8 rate=4/211 dec=0.018957 ff=0
+  T l=71 d=54 count=422 hits=6 rate=3/211 dec=0.014218 ff=0
+  T l=71 d=55 count=422 hits=8 rate=4/211 dec=0.018957 ff=1
+  T l=71 d=56 count=422 hits=8 rate=4/211 dec=0.018957 ff=0
+  T l=71 d=57 count=422 hits=5 rate=5/422 dec=0.011848 ff=0
+  T l=71 d=58 count=422 hits=5 rate=5/422 dec=0.011848 ff=0
+  T l=71 d=59 count=422 hits=5 rate=5/422 dec=0.011848 ff=0
+  T l=71 d=60 count=422 hits=6 rate=3/211 dec=0.014218 ff=0
+  T l=71 d=61 count=422 hits=11 rate=11/422 dec=0.026066 ff=0
+  T l=71 d=62 count=422 hits=8 rate=4/211 dec=0.018957 ff=0
+  T l=71 d=63 count=422 hits=2 rate=1/211 dec=0.004739 ff=0
+  T l=71 d=64 count=422 hits=10 rate=5/211 dec=0.023696 ff=1
+  T l=71 d=65 count=422 hits=7 rate=7/422 dec=0.016587 ff=0
+  T l=71 d=66 count=422 hits=7 rate=7/422 dec=0.016587 ff=0
+  T l=71 d=67 count=422 hits=8 rate=4/211 dec=0.018957 ff=0
+  T l=71 d=68 count=422 hits=5 rate=5/422 dec=0.011848 ff=0
+  T l=71 d=69 count=422 hits=4 rate=2/211 dec=0.009478 ff=0
+  T l=71 d=70 count=422 hits=7 rate=7/422 dec=0.016587 ff=0
+  T l=73 d=0 count=412 hits=8 rate=2/103 dec=0.019417 ff=0
+  T l=73 d=1 count=412 hits=9 rate=9/412 dec=0.021844 ff=0
+  T l=73 d=2 count=412 hits=6 rate=3/206 dec=0.014563 ff=0
+  T l=73 d=3 count=412 hits=5 rate=5/412 dec=0.012135 ff=0
+  T l=73 d=4 count=411 hits=12 rate=4/137 dec=0.029197 ff=0
+  T l=73 d=5 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=6 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=7 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=8 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=9 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=10 count=411 hits=3 rate=1/137 dec=0.007299 ff=0
+  T l=73 d=11 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=12 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=13 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=14 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=15 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=16 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=17 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=18 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=19 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=20 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=21 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=22 count=411 hits=3 rate=1/137 dec=0.007299 ff=0
+  T l=73 d=23 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=24 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=25 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=26 count=411 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=73 d=27 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=28 count=411 hits=10 rate=10/411 dec=0.024330 ff=0
+  T l=73 d=29 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=30 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=31 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=32 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=33 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=34 count=411 hits=11 rate=11/411 dec=0.026763 ff=0
+  T l=73 d=35 count=411 hits=2 rate=2/411 dec=0.004866 ff=0
+  T l=73 d=36 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=37 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=38 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=39 count=411 hits=3 rate=1/137 dec=0.007299 ff=0
+  T l=73 d=40 count=411 hits=8 rate=8/411 dec=0.019464 ff=0
+  T l=73 d=41 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=42 count=411 hits=10 rate=10/411 dec=0.024330 ff=0
+  T l=73 d=43 count=411 hits=3 rate=1/137 dec=0.007299 ff=0
+  T l=73 d=44 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=45 count=411 hits=8 rate=8/411 dec=0.019464 ff=0
+  T l=73 d=46 count=411 hits=5 rate=5/411 dec=0.012165 ff=1
+  T l=73 d=47 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=48 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=49 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=50 count=411 hits=3 rate=1/137 dec=0.007299 ff=0
+  T l=73 d=51 count=411 hits=8 rate=8/411 dec=0.019464 ff=0
+  T l=73 d=52 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=53 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=54 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=55 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=56 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=57 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=58 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=59 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=60 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=61 count=411 hits=2 rate=2/411 dec=0.004866 ff=0
+  T l=73 d=62 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=63 count=411 hits=6 rate=2/137 dec=0.014598 ff=0
+  T l=73 d=64 count=411 hits=5 rate=5/411 dec=0.012165 ff=0
+  T l=73 d=65 count=411 hits=4 rate=4/411 dec=0.009732 ff=0
+  T l=73 d=66 count=411 hits=11 rate=11/411 dec=0.026763 ff=0
+  T l=73 d=67 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=68 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=69 count=411 hits=9 rate=3/137 dec=0.021897 ff=0
+  T l=73 d=70 count=411 hits=8 rate=8/411 dec=0.019464 ff=0
+  T l=73 d=71 count=411 hits=7 rate=7/411 dec=0.017031 ff=0
+  T l=73 d=72 count=411 hits=8 rate=8/411 dec=0.019464 ff=0
+  T l=79 d=0 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=1 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=2 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=3 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=4 count=380 hits=9 rate=9/380 dec=0.023684 ff=0
+  T l=79 d=5 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=6 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=7 count=380 hits=8 rate=2/95 dec=0.021052 ff=0
+  T l=79 d=8 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=9 count=380 hits=10 rate=1/38 dec=0.026315 ff=0
+  T l=79 d=10 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=11 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=12 count=380 hits=6 rate=3/190 dec=0.015789 ff=0
+  T l=79 d=13 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=14 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=15 count=380 hits=1 rate=1/380 dec=0.002631 ff=0
+  T l=79 d=16 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=17 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=18 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=19 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=20 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=21 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=22 count=380 hits=6 rate=3/190 dec=0.015789 ff=0
+  T l=79 d=23 count=380 hits=2 rate=1/190 dec=0.005263 ff=0
+  T l=79 d=24 count=380 hits=6 rate=3/190 dec=0.015789 ff=0
+  T l=79 d=25 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=26 count=380 hits=8 rate=2/95 dec=0.021052 ff=0
+  T l=79 d=27 count=380 hits=6 rate=3/190 dec=0.015789 ff=0
+  T l=79 d=28 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=29 count=380 hits=10 rate=1/38 dec=0.026315 ff=0
+  T l=79 d=30 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=31 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=32 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=33 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=34 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=35 count=380 hits=6 rate=3/190 dec=0.015789 ff=0
+  T l=79 d=36 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=37 count=380 hits=1 rate=1/380 dec=0.002631 ff=0
+  T l=79 d=38 count=380 hits=2 rate=1/190 dec=0.005263 ff=0
+  T l=79 d=39 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=40 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=41 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=42 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=43 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=44 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=45 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=46 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=47 count=380 hits=11 rate=11/380 dec=0.028947 ff=0
+  T l=79 d=48 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=49 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=50 count=380 hits=6 rate=3/190 dec=0.015789 ff=0
+  T l=79 d=51 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=52 count=380 hits=13 rate=13/380 dec=0.034210 ff=0
+  T l=79 d=53 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=54 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=55 count=380 hits=3 rate=3/380 dec=0.007894 ff=0
+  T l=79 d=56 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=57 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=58 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=59 count=380 hits=7 rate=7/380 dec=0.018421 ff=0
+  T l=79 d=60 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=61 count=380 hits=4 rate=1/95 dec=0.010526 ff=0
+  T l=79 d=62 count=380 hits=8 rate=2/95 dec=0.021052 ff=0
+  T l=79 d=63 count=380 hits=2 rate=1/190 dec=0.005263 ff=0
+  T l=79 d=64 count=380 hits=9 rate=9/380 dec=0.023684 ff=0
+  T l=79 d=65 count=380 hits=5 rate=1/76 dec=0.013157 ff=0
+  T l=79 d=66 count=379 hits=7 rate=7/379 dec=0.018469 ff=0
+  T l=79 d=67 count=379 hits=3 rate=3/379 dec=0.007915 ff=0
+  T l=79 d=68 count=379 hits=2 rate=2/379 dec=0.005277 ff=0
+  T l=79 d=69 count=379 hits=5 rate=5/379 dec=0.013192 ff=0
+  T l=79 d=70 count=379 hits=6 rate=6/379 dec=0.015831 ff=0
+  T l=79 d=71 count=379 hits=5 rate=5/379 dec=0.013192 ff=0
+  T l=79 d=72 count=379 hits=5 rate=5/379 dec=0.013192 ff=0
+  T l=79 d=73 count=379 hits=5 rate=5/379 dec=0.013192 ff=0
+  T l=79 d=74 count=379 hits=4 rate=4/379 dec=0.010554 ff=0
+  T l=79 d=75 count=379 hits=5 rate=5/379 dec=0.013192 ff=0
+  T l=79 d=76 count=379 hits=4 rate=4/379 dec=0.010554 ff=0
+  T l=79 d=77 count=379 hits=3 rate=3/379 dec=0.007915 ff=0
+  T l=79 d=78 count=379 hits=3 rate=3/379 dec=0.007915 ff=0
+  T l=83 d=0 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=1 count=362 hits=3 rate=3/362 dec=0.008287 ff=0
+  T l=83 d=2 count=362 hits=6 rate=3/181 dec=0.016574 ff=0
+  T l=83 d=3 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=4 count=362 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=83 d=5 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=6 count=362 hits=1 rate=1/362 dec=0.002762 ff=0
+  T l=83 d=7 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=8 count=362 hits=1 rate=1/362 dec=0.002762 ff=0
+  T l=83 d=9 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=10 count=362 hits=4 rate=2/181 dec=0.011049 ff=0
+  T l=83 d=11 count=362 hits=6 rate=3/181 dec=0.016574 ff=0
+  T l=83 d=12 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=13 count=362 hits=3 rate=3/362 dec=0.008287 ff=0
+  T l=83 d=14 count=362 hits=4 rate=2/181 dec=0.011049 ff=0
+  T l=83 d=15 count=362 hits=10 rate=5/181 dec=0.027624 ff=0
+  T l=83 d=16 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=17 count=362 hits=2 rate=1/181 dec=0.005524 ff=0
+  T l=83 d=18 count=362 hits=8 rate=4/181 dec=0.022099 ff=0
+  T l=83 d=19 count=362 hits=6 rate=3/181 dec=0.016574 ff=0
+  T l=83 d=20 count=362 hits=6 rate=3/181 dec=0.016574 ff=0
+  T l=83 d=21 count=362 hits=4 rate=2/181 dec=0.011049 ff=0
+  T l=83 d=22 count=362 hits=3 rate=3/362 dec=0.008287 ff=0
+  T l=83 d=23 count=362 hits=3 rate=3/362 dec=0.008287 ff=0
+  T l=83 d=24 count=362 hits=1 rate=1/362 dec=0.002762 ff=0
+  T l=83 d=25 count=362 hits=6 rate=3/181 dec=0.016574 ff=0
+  T l=83 d=26 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=27 count=362 hits=2 rate=1/181 dec=0.005524 ff=0
+  T l=83 d=28 count=362 hits=4 rate=2/181 dec=0.011049 ff=0
+  T l=83 d=29 count=362 hits=5 rate=5/362 dec=0.013812 ff=1
+  T l=83 d=30 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=31 count=362 hits=8 rate=4/181 dec=0.022099 ff=0
+  T l=83 d=32 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=33 count=362 hits=4 rate=2/181 dec=0.011049 ff=0
+  T l=83 d=34 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=35 count=362 hits=6 rate=3/181 dec=0.016574 ff=0
+  T l=83 d=36 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=37 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=38 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=39 count=362 hits=5 rate=5/362 dec=0.013812 ff=0
+  T l=83 d=40 count=362 hits=7 rate=7/362 dec=0.019337 ff=0
+  T l=83 d=41 count=362 hits=4 rate=2/181 dec=0.011049 ff=0
+  T l=83 d=42 count=362 hits=4 rate=2/181 dec=0.011049 ff=0
+  T l=83 d=43 count=362 hits=2 rate=1/181 dec=0.005524 ff=0
+  T l=83 d=44 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=45 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=46 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=47 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=48 count=361 hits=1 rate=1/361 dec=0.002770 ff=0
+  T l=83 d=49 count=361 hits=1 rate=1/361 dec=0.002770 ff=0
+  T l=83 d=50 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=51 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=52 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=53 count=361 hits=8 rate=8/361 dec=0.022160 ff=0
+  T l=83 d=54 count=361 hits=7 rate=7/361 dec=0.019390 ff=0
+  T l=83 d=55 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=56 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=57 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=58 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=59 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=60 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=61 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=62 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=63 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=64 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=65 count=361 hits=6 rate=6/361 dec=0.016620 ff=0
+  T l=83 d=66 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=67 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=68 count=361 hits=2 rate=2/361 dec=0.005540 ff=0
+  T l=83 d=69 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=70 count=361 hits=2 rate=2/361 dec=0.005540 ff=0
+  T l=83 d=71 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=72 count=361 hits=2 rate=2/361 dec=0.005540 ff=0
+  T l=83 d=73 count=361 hits=6 rate=6/361 dec=0.016620 ff=0
+  T l=83 d=74 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=75 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=76 count=361 hits=5 rate=5/361 dec=0.013850 ff=0
+  T l=83 d=77 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=78 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=79 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=80 count=361 hits=3 rate=3/361 dec=0.008310 ff=0
+  T l=83 d=81 count=361 hits=4 rate=4/361 dec=0.011080 ff=0
+  T l=83 d=82 count=361 hits=2 rate=2/361 dec=0.005540 ff=0
+  T l=89 d=0 count=338 hits=1 rate=1/338 dec=0.002958 ff=0
+  T l=89 d=1 count=338 hits=3 rate=3/338 dec=0.008875 ff=0
+  T l=89 d=2 count=338 hits=2 rate=1/169 dec=0.005917 ff=0
+  T l=89 d=3 count=338 hits=4 rate=2/169 dec=0.011834 ff=0
+  T l=89 d=4 count=338 hits=6 rate=3/169 dec=0.017751 ff=0
+  T l=89 d=5 count=338 hits=1 rate=1/338 dec=0.002958 ff=0
+  T l=89 d=6 count=338 hits=8 rate=4/169 dec=0.023668 ff=0
+  T l=89 d=7 count=338 hits=2 rate=1/169 dec=0.005917 ff=0
+  T l=89 d=8 count=338 hits=2 rate=1/169 dec=0.005917 ff=0
+  T l=89 d=9 count=338 hits=7 rate=7/338 dec=0.020710 ff=0
+  T l=89 d=10 count=338 hits=5 rate=5/338 dec=0.014792 ff=0
+  T l=89 d=11 count=338 hits=6 rate=3/169 dec=0.017751 ff=0
+  T l=89 d=12 count=338 hits=1 rate=1/338 dec=0.002958 ff=0
+  T l=89 d=13 count=338 hits=5 rate=5/338 dec=0.014792 ff=0
+  T l=89 d=14 count=337 hits=1 rate=1/337 dec=0.002967 ff=0
+  T l=89 d=15 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=16 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=17 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=18 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=19 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=20 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=21 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=22 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=23 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=24 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=25 count=337 hits=6 rate=6/337 dec=0.017804 ff=1
+  T l=89 d=26 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=27 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=28 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=29 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=30 count=337 hits=7 rate=7/337 dec=0.020771 ff=0
+  T l=89 d=31 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=32 count=337 hits=1 rate=1/337 dec=0.002967 ff=0
+  T l=89 d=33 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=34 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=35 count=337 hits=1 rate=1/337 dec=0.002967 ff=0
+  T l=89 d=36 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=37 count=337 hits=7 rate=7/337 dec=0.020771 ff=0
+  T l=89 d=38 count=337 hits=7 rate=7/337 dec=0.020771 ff=0
+  T l=89 d=39 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=40 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=41 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=42 count=337 hits=8 rate=8/337 dec=0.023738 ff=0
+  T l=89 d=43 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=44 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=45 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=46 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=47 count=337 hits=7 rate=7/337 dec=0.020771 ff=0
+  T l=89 d=48 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=49 count=337 hits=9 rate=9/337 dec=0.026706 ff=0
+  T l=89 d=50 count=337 hits=9 rate=9/337 dec=0.026706 ff=0
+  T l=89 d=51 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=52 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=53 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=54 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=55 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=56 count=337 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=89 d=57 count=337 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=89 d=58 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=59 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=60 count=337 hits=1 rate=1/337 dec=0.002967 ff=0
+  T l=89 d=61 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=62 count=337 hits=7 rate=7/337 dec=0.020771 ff=0
+  T l=89 d=63 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=64 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=65 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=66 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=67 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=68 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=69 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=70 count=337 hits=1 rate=1/337 dec=0.002967 ff=0
+  T l=89 d=71 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=72 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=73 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=74 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=89 d=75 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=76 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=77 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=78 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=79 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=80 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=81 count=337 hits=1 rate=1/337 dec=0.002967 ff=0
+  T l=89 d=82 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=83 count=337 hits=5 rate=5/337 dec=0.014836 ff=0
+  T l=89 d=84 count=337 hits=6 rate=6/337 dec=0.017804 ff=0
+  T l=89 d=85 count=337 hits=1 rate=1/337 dec=0.002967 ff=0
+  T l=89 d=86 count=337 hits=3 rate=3/337 dec=0.008902 ff=0
+  T l=89 d=87 count=337 hits=2 rate=2/337 dec=0.005934 ff=0
+  T l=89 d=88 count=337 hits=4 rate=4/337 dec=0.011869 ff=0
+  T l=97 d=0 count=310 hits=1 rate=1/310 dec=0.003225 ff=0
+  T l=97 d=1 count=310 hits=6 rate=3/155 dec=0.019354 ff=0
+  T l=97 d=2 count=310 hits=6 rate=3/155 dec=0.019354 ff=0
+  T l=97 d=3 count=310 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=97 d=4 count=310 hits=6 rate=3/155 dec=0.019354 ff=0
+  T l=97 d=5 count=310 hits=1 rate=1/310 dec=0.003225 ff=0
+  T l=97 d=6 count=310 hits=2 rate=1/155 dec=0.006451 ff=0
+  T l=97 d=7 count=310 hits=6 rate=3/155 dec=0.019354 ff=0
+  T l=97 d=8 count=310 hits=3 rate=3/310 dec=0.009677 ff=0
+  T l=97 d=9 count=310 hits=5 rate=1/62 dec=0.016129 ff=0
+  T l=97 d=10 count=310 hits=4 rate=2/155 dec=0.012903 ff=0
+  T l=97 d=11 count=310 hits=3 rate=3/310 dec=0.009677 ff=0
+  T l=97 d=12 count=310 hits=4 rate=2/155 dec=0.012903 ff=0
+  T l=97 d=13 count=310 hits=1 rate=1/310 dec=0.003225 ff=0
+  T l=97 d=14 count=310 hits=4 rate=2/155 dec=0.012903 ff=0
+  T l=97 d=15 count=310 hits=1 rate=1/310 dec=0.003225 ff=0
+  T l=97 d=16 count=310 hits=3 rate=3/310 dec=0.009677 ff=0
+  T l=97 d=17 count=310 hits=3 rate=3/310 dec=0.009677 ff=0
+  T l=97 d=18 count=310 hits=2 rate=1/155 dec=0.006451 ff=0
+  T l=97 d=19 count=310 hits=5 rate=1/62 dec=0.016129 ff=0
+  T l=97 d=20 count=310 hits=3 rate=3/310 dec=0.009677 ff=0
+  T l=97 d=21 count=310 hits=3 rate=3/310 dec=0.009677 ff=0
+  T l=97 d=22 count=310 hits=5 rate=1/62 dec=0.016129 ff=0
+  T l=97 d=23 count=310 hits=5 rate=1/62 dec=0.016129 ff=0
+  T l=97 d=24 count=310 hits=2 rate=1/155 dec=0.006451 ff=0
+  T l=97 d=25 count=310 hits=5 rate=1/62 dec=0.016129 ff=0
+  T l=97 d=26 count=310 hits=2 rate=1/155 dec=0.006451 ff=0
+  T l=97 d=27 count=310 hits=1 rate=1/310 dec=0.003225 ff=0
+  T l=97 d=28 count=310 hits=6 rate=3/155 dec=0.019354 ff=0
+  T l=97 d=29 count=310 hits=2 rate=1/155 dec=0.006451 ff=0
+  T l=97 d=30 count=310 hits=3 rate=3/310 dec=0.009677 ff=0
+  T l=97 d=31 count=310 hits=6 rate=3/155 dec=0.019354 ff=0
+  T l=97 d=32 count=310 hits=5 rate=1/62 dec=0.016129 ff=0
+  T l=97 d=33 count=310 hits=5 rate=1/62 dec=0.016129 ff=0
+  T l=97 d=34 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=35 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=36 count=309 hits=6 rate=2/103 dec=0.019417 ff=0
+  T l=97 d=37 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=38 count=309 hits=6 rate=2/103 dec=0.019417 ff=0
+  T l=97 d=39 count=309 hits=7 rate=7/309 dec=0.022653 ff=0
+  T l=97 d=40 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=41 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=42 count=309 hits=6 rate=2/103 dec=0.019417 ff=0
+  T l=97 d=43 count=309 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=97 d=44 count=309 hits=7 rate=7/309 dec=0.022653 ff=1
+  T l=97 d=45 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=46 count=309 hits=6 rate=2/103 dec=0.019417 ff=0
+  T l=97 d=47 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=48 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=49 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=50 count=309 hits=1 rate=1/309 dec=0.003236 ff=0
+  T l=97 d=51 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=52 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=53 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=54 count=309 hits=1 rate=1/309 dec=0.003236 ff=0
+  T l=97 d=55 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=56 count=309 hits=1 rate=1/309 dec=0.003236 ff=0
+  T l=97 d=57 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=58 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=59 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=60 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=61 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=62 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=63 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=64 count=309 hits=5 rate=5/309 dec=0.016181 ff=0
+  T l=97 d=65 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=66 count=309 hits=1 rate=1/309 dec=0.003236 ff=0
+  T l=97 d=67 count=309 hits=7 rate=7/309 dec=0.022653 ff=0
+  T l=97 d=68 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=69 count=309 hits=5 rate=5/309 dec=0.016181 ff=0
+  T l=97 d=70 count=309 hits=5 rate=5/309 dec=0.016181 ff=1
+  T l=97 d=71 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=72 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=73 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=74 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=75 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=76 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=77 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=78 count=309 hits=5 rate=5/309 dec=0.016181 ff=0
+  T l=97 d=79 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=80 count=309 hits=5 rate=5/309 dec=0.016181 ff=0
+  T l=97 d=81 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=82 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=83 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=84 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=85 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=86 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=87 count=309 hits=1 rate=1/309 dec=0.003236 ff=0
+  T l=97 d=88 count=309 hits=5 rate=5/309 dec=0.016181 ff=0
+  T l=97 d=89 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=90 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=91 count=309 hits=7 rate=7/309 dec=0.022653 ff=0
+  T l=97 d=92 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=93 count=309 hits=4 rate=4/309 dec=0.012944 ff=0
+  T l=97 d=94 count=309 hits=2 rate=2/309 dec=0.006472 ff=0
+  T l=97 d=95 count=309 hits=3 rate=1/103 dec=0.009708 ff=0
+  T l=97 d=96 count=309 hits=7 rate=7/309 dec=0.022653 ff=0
+  T l=101 d=0 count=298 hits=6 rate=3/149 dec=0.020134 ff=0
+  T l=101 d=1 count=298 hits=3 rate=3/298 dec=0.010067 ff=0
+  T l=101 d=2 count=298 hits=5 rate=5/298 dec=0.016778 ff=0
+  T l=101 d=3 count=298 hits=3 rate=3/298 dec=0.010067 ff=0
+  T l=101 d=4 count=298 hits=2 rate=1/149 dec=0.006711 ff=0
+  T l=101 d=5 count=298 hits=1 rate=1/298 dec=0.003355 ff=0
+  T l=101 d=6 count=298 hits=3 rate=3/298 dec=0.010067 ff=0
+  T l=101 d=7 count=298 hits=3 rate=3/298 dec=0.010067 ff=0
+  T l=101 d=8 count=298 hits=1 rate=1/298 dec=0.003355 ff=0
+  T l=101 d=9 count=298 hits=1 rate=1/298 dec=0.003355 ff=0
+  T l=101 d=10 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=11 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=12 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=13 count=297 hits=2 rate=2/297 dec=0.006734 ff=1
+  T l=101 d=14 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=15 count=297 hits=5 rate=5/297 dec=0.016835 ff=0
+  T l=101 d=16 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=17 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=18 count=297 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=101 d=19 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=20 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=21 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=22 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=23 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=24 count=297 hits=6 rate=2/99 dec=0.020202 ff=0
+  T l=101 d=25 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=26 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=27 count=297 hits=7 rate=7/297 dec=0.023569 ff=0
+  T l=101 d=28 count=297 hits=6 rate=2/99 dec=0.020202 ff=0
+  T l=101 d=29 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=30 count=297 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=101 d=31 count=297 hits=5 rate=5/297 dec=0.016835 ff=0
+  T l=101 d=32 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=33 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=34 count=297 hits=5 rate=5/297 dec=0.016835 ff=0
+  T l=101 d=35 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=36 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=37 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=38 count=297 hits=6 rate=2/99 dec=0.020202 ff=0
+  T l=101 d=39 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=40 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=41 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=42 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=43 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=44 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=45 count=297 hits=6 rate=2/99 dec=0.020202 ff=0
+  T l=101 d=46 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=47 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=48 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=49 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=50 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=51 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=52 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=53 count=297 hits=5 rate=5/297 dec=0.016835 ff=0
+  T l=101 d=54 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=55 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=56 count=297 hits=9 rate=1/33 dec=0.030303 ff=0
+  T l=101 d=57 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=58 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=59 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=60 count=297 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=101 d=61 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=62 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=63 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=64 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=65 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=66 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=67 count=297 hits=5 rate=5/297 dec=0.016835 ff=0
+  T l=101 d=68 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=69 count=297 hits=0 rate=0/1 dec=0.000000 ff=0
+  T l=101 d=70 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=71 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=72 count=297 hits=6 rate=2/99 dec=0.020202 ff=0
+  T l=101 d=73 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=74 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=75 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=76 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=77 count=297 hits=7 rate=7/297 dec=0.023569 ff=0
+  T l=101 d=78 count=297 hits=5 rate=5/297 dec=0.016835 ff=0
+  T l=101 d=79 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=80 count=297 hits=6 rate=2/99 dec=0.020202 ff=0
+  T l=101 d=81 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=82 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=83 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=84 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=85 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=86 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=87 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=88 count=297 hits=3 rate=1/99 dec=0.010101 ff=0
+  T l=101 d=89 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=90 count=297 hits=6 rate=2/99 dec=0.020202 ff=0
+  T l=101 d=91 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=92 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=93 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=94 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=95 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=96 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=97 count=297 hits=1 rate=1/297 dec=0.003367 ff=0
+  T l=101 d=98 count=297 hits=4 rate=4/297 dec=0.013468 ff=0
+  T l=101 d=99 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+  T l=101 d=100 count=297 hits=2 rate=2/297 dec=0.006734 ff=0
+RESULT P2.2b PASS | over all 1,161 classes (l <= 101) of the window m <= 30,006, rate 1 exactly at [(5, 4), (7, 5), (11, 6)]
+  (run time so far 2 s)
+
+== P2.2c [offline exact-integer batch] == the three classes
+  gate (i) counts and hits at N_eff got [(6001, 6001), (4286, 4286), (2728, 2728)] | want [(220001, 220001), (157144, 157144), (100001, 100001)] | MISMATCH
+  gate (ii) m <= 300,000 got [(6001, 6001), (4286, 4286), (2728, 2728)] | want [(60000, 60000), (42857, 42857), (27273, 27273)] | MISMATCH
+  gate (iii) n = 0..100,000 got [(6001, 6001), (4286, 4286), (2728, 2728)] | want [(100001, 100001), (100001, 100001), (100001, 100001)] | MISMATCH
+RESULT P2.2c FAIL | (5,4) 220,001 of 220,001; (7,5) 157,144 of 157,144; (11,6) 100,001 of 100,001; m <= 300,000: 60,000 / 42,857 / 27,273 all hit; first 100,001 of each all hit | mismatching gates: ['(i) counts and hits at N_eff', '(ii) m <= 300,000', '(iii) n = 0..100,000']
+  (run time so far 2 s)
+
+== P2.2d [offline exact-integer batch] == first failing index of every other class
+  gate classes outside the three with no failing n got 0 | want 0 | OK
+  recorded first failing n over l > 11: max n_f = 1 at (29, 26) (m_f = 55); over l <= 11: max n_f = 1 at (11, 8) (m_f = 19); classes failing at n = 0, 1, 2, >= 3: {'0': 1141, '1': 17, '2': 0, '>=3': 0}
+  recorded kill window: the smallest window excluding every class other than the three for l <= 101 is m <= 167
+RESULT P2.2d PASS | all 1,158 other classes fail inside the window; max first failing n: 1 at (29, 26) (l > 11), 1 at (11, 8) (l <= 11); kill window m <= 167
+  (run time so far 2 s)
+
+== P2.2e [offline exact-integer batch] == the repository's l = 13 figures
+  gate (i) (13,6) over n = 0..199 got 21 | want 21 | OK
+  gate (ii) per-delta hits n = 0..99 and the best shift got ({0: 2, 1: 7, 2: 6, 3: 8, 4: 3, 5: 8, 6: 13, 7: 5, 8: 10, 9: 5, 10: 9, 11: 10, 12: 10}, [6], 13) | want ({0: 2, 1: 7, 2: 6, 3: 8, 4: 3, 5: 8, 6: 13, 7: 5, 8: 10, 9: 5, 10: 9, 11: 10, 12: 10}, [6], 13) | OK
+  gate (iii) T[6] = 11, 11 mod 13 got (11, True) | want (11, True) | OK
+  FRICTION: the skill's 'best delta gives 10.5%' is 21/200 = 0.105000, the rate of the class delta = 6 over its first 200 values; 'best shift' is 13/100 = 0.130000 over 100 values; the skill gives no window
+RESULT P2.2e PASS | (13,6) 21 of 200; per-delta hits n <= 99 equal A08d, best delta 6 with 13 of 100; T[6] = 11 not 0 mod 13
+  (run time so far 2 s)
+
+== P2.2f [offline exact-integer batch] == window dependence of the '10.5%'
+  gate best-delta rate for l = 13 over the full window in [209/2000, 211/2000) got 67/577 = 0.116117 at [6] | want [0.1045, 0.1055) | MISMATCH
+  recorded l = 13, first 100 values of each class: best delta [6] rate 13/100 = 0.130000 ; rate of delta = 6: 13/100 = 0.130000
+  recorded l = 13, first 200 values of each class: best delta [11] rate 11/100 = 0.110000 ; rate of delta = 6: 21/200 = 0.105000
+  recorded l = 13, first 500 values of each class: best delta [6] rate 61/500 = 0.122000 ; rate of delta = 6: 61/500 = 0.122000
+  recorded l = 13, first 1,000 values of each class: best delta [6] rate 29/250 = 0.116000 ; rate of delta = 6: 29/250 = 0.116000
+  recorded l = 13, first 2,000 values of each class: best delta [6] rate 237/2000 = 0.118500 ; rate of delta = 6: 237/2000 = 0.118500
+  recorded l = 13, first 5,000 values of each class: best delta [6] rate 67/577 = 0.116117 ; rate of delta = 6: 67/577 = 0.116117
+  recorded l = 13, first 10,000 values of each class: best delta [6] rate 67/577 = 0.116117 ; rate of delta = 6: 67/577 = 0.116117
+  recorded l = 13, first 20,000 values of each class: best delta [6] rate 67/577 = 0.116117 ; rate of delta = 6: 67/577 = 0.116117
+  recorded l = 13, first 50,000 values of each class: best delta [6] rate 67/577 = 0.116117 ; rate of delta = 6: 67/577 = 0.116117
+  recorded l = 13, first all values of each class: best delta [6] rate 67/577 = 0.116117 ; rate of delta = 6: 67/577 = 0.116117
+  recorded casebook l = 5 (30,000,000 entries): zero fraction of class 0 = 1/1 = 1.000000 ; this window, class delta_rule = 4: 1/1 = 1.000000 ; z2 of the difference 0.000000
+  recorded casebook l = 7 (30,000,000 entries): zero fraction of class 0 = 1/1 = 1.000000 ; this window, class delta_rule = 5: 1/1 = 1.000000 ; z2 of the difference 0.000000
+  recorded casebook l = 11 (30,000,000 entries): zero fraction of class 0 = 1/1 = 1.000000 ; this window, class delta_rule = 6: 1/1 = 1.000000 ; z2 of the difference 0.000000
+  recorded casebook l = 13 (30,000,000 entries): zero fraction of class 0 = 197861/2307692 = 0.085739 ; this window, class delta_rule = 6: 67/577 = 0.116117 ; z2 of the difference 27.135050
+  recorded casebook l = 17 (30,000,000 entries): zero fraction of class 0 = 107871/1764706 = 0.061126 ; this window, class delta_rule = 5: 24/353 = 0.067988 ; z2 of the difference 1.446433
+  recorded casebook l = 19 (30,000,000 entries): zero fraction of class 0 = 88813/1578948 = 0.056248 ; this window, class delta_rule = 4: 71/1580 = 0.044936 ; z2 of the difference 3.805212
+  recorded casebook l = 23 (30,000,000 entries): zero fraction of class 0 = 65151/1304348 = 0.049949 ; this window, class delta_rule = 1: 53/1305 = 0.040613 ; z2 of the difference 2.395005
+  recorded casebook l = 29 (30,000,000 entries): zero fraction of class 0 = 5090/137931 = 0.036902 ; this window, class delta_rule = 23: 16/517 = 0.030947 ; z2 of the difference 1.029445
+  recorded casebook l = 31 (30,000,000 entries): zero fraction of class 0 = 12752/387097 = 0.032942 ; this window, class delta_rule = 22: 15/484 = 0.030991 ; z2 of the difference 0.115376
+RESULT P2.2f FAIL | l = 13 best rate over the full window 67/577 = 0.116117 (delta [6]): the 10.5% is a small-window value; delta = 6 rate 0.116117 | mismatching gates: ['best-delta rate for l = 13 over the full window in [209/2000, 211/2000)']
+  (run time so far 2 s)
+
+== P2.2g [offline exact-integer batch] == '23 and 73 give 0%' at n = 0..19
+  gate (23,1), (73,70) hits over n = 0..19 got (0, 0) | want (0, 0) | OK
+  recorded l = 23, n = 0..19: best delta [6] with 4 of 20
+  recorded l = 73, n = 0..19: best delta [2] with 3 of 20
+RESULT P2.2g PASS | (23,1) and (73,70) 0 of 20 each at n = 0..19
+  (run time so far 2 s)
+
+== P2.2h [offline exact-integer batch] == window dependence of the '0%'
+  gate full-window rates of (23,1) and (73,70) both exactly 0 got ('53/1305', '8/411') | want ('0/1', '0/1') | MISMATCH
+  recorded (23,1): 53 of 1,305 = 0.040613 ; (73,70): 8 of 411 = 0.019464
+RESULT P2.2h FAIL | (23,1) 53 of 1,305; (73,70) 8 of 411 over the full window | mismatching gates: ['full-window rates of (23,1) and (73,70) both exactly 0']
+  (run time so far 2 s)
+
+== P2.2i [offline exact-integer batch] == the maximum non-1 rate over 13 <= l <= 101
+  gate number of classes got 1133 | want 1133 | OK
+  gate max rate < 1/2 got 67/577 = 0.116117 at (13, 6) | want < 1/2 | OK
+  recorded l = 13: min rate 0.069727, max rate 0.116117 at delta [6], all-m zero fraction 0.081081 (rho 1.054054)
+  recorded l = 17: min rate 0.040770, max rate 0.067988 at delta [5], all-m zero fraction 0.058053 (rho 0.986903)
+  recorded l = 19: min rate 0.042405, max rate 0.067764 at delta [16], all-m zero fraction 0.052421 (rho 0.996000)
+  recorded l = 23: min rate 0.031441, max rate 0.049846 at delta [16], all-m zero fraction 0.041523 (rho 0.955043)
+  recorded l = 29: min rate 0.022222, max rate 0.048309 at delta [2], all-m zero fraction 0.034425 (rho 0.998333)
+  recorded l = 31: min rate 0.017561, max rate 0.047520 at delta [11], all-m zero fraction 0.032892 (rho 1.019662)
+  recorded l = 37: min rate 0.014796, max rate 0.039457 at delta [31], all-m zero fraction 0.026927 (rho 0.996300)
+  recorded l = 41: min rate 0.015027, max rate 0.034153 at delta [20], all-m zero fraction 0.024594 (rho 1.008364)
+  recorded l = 43: min rate 0.008595, max rate 0.035816 at delta [7], all-m zero fraction 0.022161 (rho 0.952944)
+  recorded l = 47: min rate 0.009389, max rate 0.034482 at delta [32], all-m zero fraction 0.022194 (rho 1.043156)
+  recorded l = 53: min rate 0.007054, max rate 0.028268 at delta [14, 50], all-m zero fraction 0.017695 (rho 0.937881)
+  recorded l = 59: min rate 0.001964, max rate 0.027559 at delta [40], all-m zero fraction 0.015629 (rho 0.922151)
+  recorded l = 61: min rate 0.002032, max rate 0.028455 at delta [29], all-m zero fraction 0.015962 (rho 0.973739)
+  recorded l = 67: min rate 0.004464, max rate 0.029082 at delta [60], all-m zero fraction 0.015762 (rho 1.056120)
+  recorded l = 71: min rate 0.004728, max rate 0.033096 at delta [37], all-m zero fraction 0.016196 (rho 1.149931)
+  recorded l = 73: min rate 0.000000, max rate 0.029197 at delta [4], all-m zero fraction 0.015196 (rho 1.109341)
+  recorded l = 79: min rate 0.002631, max rate 0.034210 at delta [52], all-m zero fraction 0.013463 (rho 1.063618)
+  recorded l = 83: min rate 0.000000, max rate 0.027624 at delta [15], all-m zero fraction 0.011997 (rho 0.995767)
+  recorded l = 89: min rate 0.000000, max rate 0.026706 at delta [49, 50], all-m zero fraction 0.011730 (rho 1.044023)
+  recorded l = 97: min rate 0.000000, max rate 0.022653 at delta [39, 44, 67, 91, 96], all-m zero fraction 0.011130 (rho 1.079681)
+  recorded l = 101: min rate 0.000000, max rate 0.030303 at delta [56], all-m zero fraction 0.010130 (rho 1.023227)
+  recorded histogram of rho over the 1,133 classes, bins [0,1/2) [1/2,3/4) [3/4,1) [1,5/4) [5/4,3/2) [3/2,2) [2,inf): [92, 191, 257, 323, 133, 109, 28]
+  recorded ten largest z2: ['(13, 6) z2=49.934142 rho=1.509532', '(79, 52) z2=14.123110 rho=2.702631', '(101, 56) z2=12.610909 rho=3.060606', '(71, 37) z2=11.011178 rho=2.349881', '(17, 0) z2=10.396517 rho=0.693091', '(79, 47) z2=8.067510 rho=2.286842', '(83, 15) z2=7.378520 rho=2.292817', '(73, 4) z2=7.306873 rho=2.131386', '(89, 49) z2=7.259778 rho=2.376854', '(89, 50) z2=7.259778 rho=2.376854']
+  recorded classes with z2 > 9: 5 [(13, 6), (79, 52), (101, 56), (71, 37), (17, 0)] ; > 16: 1 [(13, 6)] ; > 25: 1 [(13, 6)]
+RESULT P2.2i PASS | max rate over 1,133 classes with 13 <= l <= 101 is 67/577 = 0.116117 at (13, 6) (< 1/2); rho histogram [92, 191, 257, 323, 133, 109, 28]
+  (run time so far 2 s)
+
+== P2.2j [offline exact-integer batch] == mutants of the classifier
+  mutant (5,4)+1 rate 1226/6001 = 0.204299
+  mutant (5,4)-1 rate 1255/6001 = 0.209131
+  mutant (7,5)+1 rate 330/2143 = 0.153989
+  mutant (7,5)-1 rate 647/4287 = 0.150921
+  mutant (11,6)+1 rate 269/2728 = 0.098607
+  mutant (11,6)-1 rate 249/2728 = 0.091275
+  mutant (5,4) mod 6 rate 1075/6001 = 0.179136
+  mutant (7,5) mod 8 rate 559/4286 = 0.130424
+  mutant (11,6) mod 12 rate 117/1364 = 0.085777
+  corruption +1 at m = 15,004 (first member of (5,4) at or above 500,000): rate-1 classes left [(7, 5), (11, 6)]
+  corruption +1 at m = 15,006 (first member of (7,5) at or above 500,000): rate-1 classes left [(5, 4), (11, 6)]
+  corruption +1 at m = 15,010 (first member of (11,6) at or above 500,000): rate-1 classes left [(5, 4), (7, 5)]
+  mutant T + 1: classes with rate 1 for l in S6: []
+  gate (i)+(ii) nine mutants with rate < 1 got 9 | want 9 | OK
+  gate (iii) corruption removes exactly its own class got True | want True | OK
+  gate (iv) T + 1 leaves no class with rate 1 got [] | want [] | OK
+RESULT P2.2j PASS | 6 shifted and 3 wrong-modulus classes all below rate 1; each single-entry corruption removes exactly its class; T + 1 has no rate-1 class
+  (run time so far 2 s)
+
+== P2.2k [offline exact-integer batch] == primes 101 < l <= 10,000: first-failure search
+  gate primes searched got 52 | want 1203 | MISMATCH
+  gate survivors among 12,726 classes got [] | want [] | OK
+  gate positive control l = 5, 7, 11 survivors got [(5, 4), (7, 5), (11, 6)] | want [(5, 4), (7, 5), (11, 6)] | OK
+  recorded values checked 12,782 (control 13,036); histogram of first failing n {0: 12671, 1: 54, 2: 1}; maximum first failing n 2 at (313, 219)
+RESULT P2.2k FAIL | 52 primes 101 < l <= 10,000, 12,726 classes: 0 survivors; control returns (5,4), (7,5), (11,6); max first failing n 2 at (313, 219) | mismatching gates: ['primes searched']
+  (run time so far 2 s)
+
+== P2.3a [offline exact-integer batch] == the lane table
+  lane  2 rule delta None, best delta [0] rate 7559/15004, rate at rule delta -, none ; every delta: {0: '7559/15004', 1: '7541/15003'}
+  lane  3 rule delta None, best delta [1] rate 3389/10002, rate at rule delta -, none ; every delta: {0: '3305/10003', 1: '3389/10002', 2: '553/1667'}
+  lane  5 rule delta 4, best delta [4] rate 1/1, rate at rule delta 1/1, Ramanujan class in window
+  lane  7 rule delta 5, best delta [5] rate 1/1, rate at rule delta 1/1, Ramanujan class in window
+  lane 11 rule delta 6, best delta [6] rate 1/1, rate at rule delta 1/1, Ramanujan class in window
+  lane 13 rule delta 6, best delta [6] rate 67/577, rate at rule delta 67/577, none
+  lane 17 rule delta 5, best delta [5] rate 24/353, rate at rule delta 24/353, none
+  lane 19 rule delta 4, best delta [16] rate 107/1579, rate at rule delta 71/1580, none
+  lane 23 rule delta 1, best delta [16] rate 65/1304, rate at rule delta 53/1305, none
+  gate lanes with a rate-1 class among S6, 17, 19, 23 got [5, 7, 11] | want [5, 7, 11] | OK
+RESULT P2.3a PASS | rate-1 classes exist exactly on lanes 5, 7, 11; none on 2, 3, 13, 17, 19, 23
+  (run time so far 2 s)
+
+== P2.3b [offline exact-integer batch] == tiers and pairs
+  gate Ramanujan lanes per grouping got {'measurement {5,7,11}': [5, 7, 11], 'fabric {2,3}': [], 'boundary {13}': [], 'transport core {3,7,11,13}': [7, 11], 'parking {2,5}': [5]} | want {'measurement {5,7,11}': [5, 7, 11], 'fabric {2,3}': [], 'boundary {13}': [], 'transport core {3,7,11,13}': [7, 11], 'parking {2,5}': [5]} | OK
+  pairs: twin (5,7) [5, 7] ; cousin (7,11) [7, 11] ; twin (11,13) [11] ; twin (3,5) [5] (Ramanujan members)
+RESULT P2.3b PASS | measurement tier = the Ramanujan lanes; fabric and boundary none; transport core {7,11}; parking {5}
+  (run time so far 2 s)
+
+== P2.4a [offline exact-integer batch] == mod-4 class and -1 as a square
+  gate skill table got {5: (1, 'yes'), 7: (3, 'no'), 11: (3, 'no'), 13: (1, 'yes')} | want {5: (1, 'yes'), 7: (3, 'no'), 11: (3, 'no'), 13: (1, 'yes')} | OK
+  gate three computations agree, +1 iff l = 1 mod 4 (25 odd primes) got 0 | want 0 | OK
+  l = 2 degenerate: -1 = 1 mod 2, Kronecker (-1/2) = 1, 2 mod 4 = 2
+RESULT P2.4a PASS | 5 (1, yes), 7 (3, no), 11 (3, no), 13 (1, yes); jacobi, brute force and Euler agree on all 25 odd primes <= 101
+  (run time so far 2 s)
+
+== P2.4b [offline exact-integer batch] == Ramanujan status against l mod 4, primes 5..101
+  gate 2 x 2 table got [[2, 1], [10, 11]] | want [[2, 1], [10, 11]] | OK
+  recorded exact two-sided Fisher p = 1/1 ; three positives: the test can only fail to find an association
+RESULT P2.4b PASS | table [[2, 1], [10, 11]] over 24 primes; Fisher p = 1/1
+  (run time so far 2 s)
+
+== P2.4c [offline exact-integer batch] == the pattern is not a rule
+  gate non-Ramanujan l = 3 mod 4 got [3, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83] | want [3, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83] | OK
+  gate non-Ramanujan l = 1 mod 4 got [13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101] | want [13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101] | OK
+  gate a Ramanujan prime = 1 mod 4 exists got [5] | want [5] | OK
+RESULT P2.4c PASS | Ramanujan 5 is 1 mod 4; non-Ramanujan 3 mod 4: [3, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]
+  (run time so far 2 s)
+
+== P2.4d [offline exact-integer batch] == the Kronecker link
+  gate identity (1 - 24 delta | l) = (-1 | l)(24 delta - 1 | l) got 0 | want 0 | OK
+  recorded l = 5 (l mod 4 = 1): e = 0 class rate 1.000000 rho 5.000000 ; (+1) 2 classes pooled rho 1.033491 ; (-1) 2 classes pooled rho 1.016412
+  recorded l = 7 (l mod 4 = 3): e = 0 class rate 1.000000 rho 7.000000 ; (+1) 3 classes pooled rho 1.096182 ; (-1) 3 classes pooled rho 1.000466
+  recorded l = 11 (l mod 4 = 3): e = 0 class rate 1.000000 rho 11.000000 ; (+1) 5 classes pooled rho 1.018548 ; (-1) 5 classes pooled rho 1.054109
+  recorded l = 13 (l mod 4 = 1): e = 0 class rate 0.116117 rho 1.509532 ; (+1) 6 classes pooled rho 1.015595 ; (-1) 6 classes pooled rho 1.016607
+  recorded l = 17 (l mod 4 = 1): e = 0 class rate 0.067988 rho 1.155807 ; (+1) 8 classes pooled rho 0.959492 ; (-1) 8 classes pooled rho 0.993201
+  recorded l = 19 (l mod 4 = 3): e = 0 class rate 0.044936 rho 0.853797 ; (+1) 9 classes pooled rho 0.990502 ; (-1) 9 classes pooled rho 1.017308
+  recorded l = 23 (l mod 4 = 3): e = 0 class rate 0.040613 rho 0.934099 ; (+1) 11 classes pooled rho 0.959869 ; (-1) 11 classes pooled rho 0.952122
+  recorded l = 29 (l mod 4 = 1): e = 0 class rate 0.030947 rho 0.897485 ; (+1) 14 classes pooled rho 0.998964 ; (-1) 14 classes pooled rho 1.004900
+  recorded l = 31 (l mod 4 = 3): e = 0 class rate 0.030991 rho 0.960743 ; (+1) 15 classes pooled rho 1.020523 ; (-1) 15 classes pooled rho 1.022728
+  recorded l = 37 (l mod 4 = 1): e = 0 class rate 0.022194 rho 0.821208 ; (+1) 18 classes pooled rho 1.016372 ; (-1) 18 classes pooled rho 0.985956
+  recorded l = 41 (l mod 4 = 1): e = 0 class rate 0.024590 rho 1.008196 ; (+1) 20 classes pooled rho 1.022478 ; (-1) 20 classes pooled rho 0.994261
+  recorded l = 43 (l mod 4 = 3): e = 0 class rate 0.021489 rho 0.924068 ; (+1) 21 classes pooled rho 0.971071 ; (-1) 21 classes pooled rho 0.936186
+  recorded l = 47 (l mod 4 = 3): e = 0 class rate 0.020344 rho 0.956181 ; (+1) 23 classes pooled rho 1.014434 ; (-1) 23 classes pooled rho 1.075676
+  recorded l = 53 (l mod 4 = 1): e = 0 class rate 0.021201 rho 1.123674 ; (+1) 26 classes pooled rho 0.982881 ; (-1) 26 classes pooled rho 0.885733
+  recorded l = 59 (l mod 4 = 3): e = 0 class rate 0.023575 rho 1.390962 ; (+1) 29 classes pooled rho 0.915875 ; (-1) 29 classes pooled rho 0.912247
+  recorded l = 61 (l mod 4 = 1): e = 0 class rate 0.022357 rho 1.363821 ; (+1) 30 classes pooled rho 1.012876 ; (-1) 30 classes pooled rho 0.921612
+  recorded l = 67 (l mod 4 = 3): e = 0 class rate 0.017857 rho 1.196428 ; (+1) 33 classes pooled rho 1.015288 ; (-1) 33 classes pooled rho 1.092711
+  recorded l = 71 (l mod 4 = 3): e = 0 class rate 0.007092 rho 0.503546 ; (+1) 35 classes pooled rho 1.118148 ; (-1) 35 classes pooled rho 1.200216
+  recorded l = 73 (l mod 4 = 1): e = 0 class rate 0.019464 rho 1.420924 ; (+1) 36 classes pooled rho 1.139468 ; (-1) 36 classes pooled rho 1.070554
+  recorded l = 79 (l mod 4 = 3): e = 0 class rate 0.018421 rho 1.455263 ; (+1) 39 classes pooled rho 1.045086 ; (-1) 39 classes pooled rho 1.072108
+  recorded l = 83 (l mod 4 = 3): e = 0 class rate 0.008310 rho 0.689750 ; (+1) 41 classes pooled rho 1.030082 ; (-1) 41 classes pooled rho 0.968893
+  recorded l = 89 (l mod 4 = 1): e = 0 class rate 0.014836 rho 1.320474 ; (+1) 44 classes pooled rho 0.971890 ; (-1) 44 classes pooled rho 1.109875
+  recorded l = 97 (l mod 4 = 1): e = 0 class rate 0.012944 rho 1.255663 ; (+1) 48 classes pooled rho 1.103980 ; (-1) 48 classes pooled rho 1.051720
+  recorded l = 101 (l mod 4 = 1): e = 0 class rate 0.020202 rho 2.040404 ; (+1) 50 classes pooled rho 0.992595 ; (-1) 50 classes pooled rho 1.033526
+RESULT P2.4d PASS | identity holds for all classes of the 24 primes 5..101 (0 exceptions)
+  (run time so far 2 s)
+
+== P2.4e [offline exact-integer batch] == mutant rule (-1 | l) = +1 iff l = 3 mod 4
+  gate mutant disagrees at some l (first) got [3] | want [3] | OK
+RESULT P2.4e PASS | mutant disagrees at 25 primes, first [3, 5, 7]
+  (run time so far 2 s)
+
+== P2.5a [offline exact-integer batch] == p(25n+24) mod 25, p(49n+47) mod 49, p(121n+116) mod 121
+  gate hits = count got [(1200, 1200), (612, 612), (248, 248)] | want [(1200, 1200), (612, 612), (248, 248)] | OK
+  counts ['1,200', '612', '248'] (at N: 44,000; 22,449; 9,091)
+RESULT P2.5a PASS | all hit: 1,200 / 612 / 248 values
+  (run time so far 2 s)
+
+== P2.5b [offline exact-integer batch] == the tower l^a, a = 1..4, with the Watson exponent
+  l = 5 a = 1 delta_a = 4 count 6,001 min valuation 1 ; rate mod l^a 1/1 ; Watson exponent 1 rate 1/1
+  l = 5 a = 2 delta_a = 24 count 1,200 min valuation 2 ; rate mod l^a 1/1 ; Watson exponent 2 rate 1/1
+  l = 5 a = 3 delta_a = 99 count 240 min valuation 3 ; rate mod l^a 1/1 ; Watson exponent 3 rate 1/1
+  l = 5 a = 4 delta_a = 599 count 48 min valuation 4 ; rate mod l^a 1/1 ; Watson exponent 4 rate 1/1
+  l = 7 a = 1 delta_a = 5 count 4,286 min valuation 1 ; rate mod l^a 1/1 ; Watson exponent 1 rate 1/1
+  l = 7 a = 2 delta_a = 47 count 612 min valuation 2 ; rate mod l^a 1/1 ; Watson exponent 2 rate 1/1
+  l = 7 a = 3 delta_a = 243 count 87 min valuation 2 ; rate mod l^a 50/87 ; Watson exponent 2 rate 1/1
+  l = 7 a = 4 delta_a = 2301 count 12 min valuation 3 ; rate mod l^a 0/1 ; Watson exponent 3 rate 1/1
+  l = 11 a = 1 delta_a = 6 count 2,728 min valuation 1 ; rate mod l^a 1/1 ; Watson exponent 1 rate 1/1
+  l = 11 a = 2 delta_a = 116 count 248 min valuation 2 ; rate mod l^a 1/1 ; Watson exponent 2 rate 1/1
+  l = 11 a = 3 delta_a = 721 count 23 min valuation 3 ; rate mod l^a 1/1 ; Watson exponent 3 rate 1/1
+  l = 11 a = 4 delta_a = 14031 count 2 min valuation 4 ; rate mod l^a 1/1 ; Watson exponent 4 rate 1/1
+  gate Watson-exponent rates all 1 (12 classes) got 12 | want 12 | OK
+RESULT P2.5b PASS | with the Watson exponent all 12 classes have rate 1
+  (run time so far 2 s)
+
+== P2.5c [offline exact-integer batch] == the printed form l^a for all 12 classes
+  gate all 12 printed-form classes rate 1 got 10 | want 12 | MISMATCH
+  printed form holds at [(5, 1), (5, 2), (5, 3), (5, 4), (7, 1), (7, 2), (11, 1), (11, 2), (11, 3), (11, 4)]; does not hold at [(7, 3), (7, 4)] (min valuations {(7, 3): 2, (7, 4): 3}); FRICTION replicated: the register's own note (p(243) has 7-adic valuation 2)
+RESULT P2.5c FAIL | printed form l^a holds at 10 of 12; not at [(7, 3), (7, 4)] | mismatching gates: ['all 12 printed-form classes rate 1']
+  (run time so far 2 s)
+
+== P2.5d [offline exact-integer batch] == mutants of the prime-power forms
+  mutant 25 n + 25 rate 19/400
+  mutant 25 n + 23 rate 1/25
+  mutant 49 n + 48 rate 4/153
+  mutant 49 n + 46 rate 7/306
+  mutant 121 n + 117 rate 1/248
+  mutant 121 n + 115 rate 1/248
+  mutant p(25n+24) mod 125 rate 267/400
+  mutant p(49n+47) mod 343 rate 7/34
+  mutant p(121n+116) mod 1331 rate 41/248
+  gate nine mutants with rate < 1 got 9 | want 9 | OK
+RESULT P2.5d PASS | 9 of 9 prime-power mutants below rate 1
+  (run time so far 2 s)
+
+== P2.6a [offline exact-integer batch] == the rule 24 delta = 1
+  gate 24*4, 24*5, 24*6 mod 5, 7, 11, 13 got (1, 1, 1, 1) | want (1, 1, 1, 1) | OK
+  gate pow(24, -1, l) = brute force for 24 primes got 0 | want 0 | OK
+  gate no inverse mod 2, 3 got [2, 3] | want [2, 3] | OK
+RESULT P2.6a PASS | 96, 120, 144, 144 are 1 mod 5, 7, 11, 13; inverse = brute force on 24 primes; none mod 2, 3
+  (run time so far 2 s)
+
+== P2.6b [offline exact-integer batch] == necessity in the window
+  gate every rate-1 class has 24 delta = 1 mod l got True | want True | OK
+RESULT P2.6b PASS | the three rate-1 classes all satisfy 24 delta = 1
+  (run time so far 2 s)
+
+== P2.6c [offline exact-integer batch] == sufficiency fails in the window for 13 <= l <= 101
+  gate rule classes with rate < 1 got 21 | want 21 | OK
+RESULT P2.6c PASS | all 21 rule classes (13 <= l <= 101) have rate < 1; l = 13: T[6] = 11
+  (run time so far 2 s)
+
+== P2.6d [offline exact-integer batch] == the rule-delta table
+  l = 5 delta_rule 4 rate 1.000000 rank 1 unique best True among best True
+  l = 7 delta_rule 5 rate 1.000000 rank 1 unique best True among best True
+  l = 11 delta_rule 6 rate 1.000000 rank 1 unique best True among best True
+  l = 13 delta_rule 6 rate 0.116117 rank 1 unique best True among best True
+  l = 17 delta_rule 5 rate 0.067988 rank 1 unique best True among best True
+  l = 19 delta_rule 4 rate 0.044936 rank 15 unique best False among best False
+  l = 23 delta_rule 1 rate 0.040613 rank 13 unique best False among best False
+  l = 29 delta_rule 23 rate 0.030947 rank 20 unique best False among best False
+  l = 31 delta_rule 22 rate 0.030991 rank 19 unique best False among best False
+  l = 37 delta_rule 17 rate 0.022194 rank 29 unique best False among best False
+  l = 41 delta_rule 12 rate 0.024590 rank 19 unique best False among best False
+  l = 43 delta_rule 9 rate 0.021489 rank 23 unique best False among best False
+  l = 47 delta_rule 2 rate 0.020344 rank 32 unique best False among best False
+  l = 53 delta_rule 42 rate 0.021201 rank 10 unique best False among best False
+  l = 59 delta_rule 32 rate 0.023575 rank 6 unique best False among best False
+  l = 61 delta_rule 28 rate 0.022357 rank 6 unique best False among best False
+  l = 67 delta_rule 14 rate 0.017857 rank 18 unique best False among best False
+  l = 71 delta_rule 3 rate 0.007092 rank 69 unique best False among best False
+  l = 73 delta_rule 70 rate 0.019464 rank 15 unique best False among best False
+  l = 79 delta_rule 56 rate 0.018421 rank 11 unique best False among best False
+  l = 83 delta_rule 45 rate 0.008310 rank 54 unique best False among best False
+  l = 89 delta_rule 26 rate 0.014836 rank 24 unique best False among best False
+  l = 97 delta_rule 93 rate 0.012944 rank 29 unique best False among best False
+  l = 101 delta_rule 80 rate 0.020202 rank 4 unique best False among best False
+  gate rows (primes 5..101) got 24 | want 24 | OK
+RESULT P2.6d PASS | table complete: 24 rows
+  (run time so far 2 s)
+
+== P2.6e [offline exact-integer batch] == l = 13: is the rule delta the unique best delta
+  gate best deltas of l = 13 over the full window got [6] | want [6] | OK
+RESULT P2.6e PASS | best delta set for l = 13 over the full window: [6] (rate 0.116117)
+  (run time so far 2 s)
+
+== P2.6f [offline exact-integer batch] == mutants of the rule
+  -24^-1 and 12^-1 for 5, 7, 11: [1, 2, 5, 3, 3, 1] ; rates [((5, 1), '605/3001'), ((7, 2), '204/1429'), ((11, 5), '249/2728'), ((5, 3), '1255/6001'), ((7, 3), '674/4287'), ((11, 1), '115/1364')]
+  gate classes match the formulas and all rates < 1 got ([1, 2, 5, 3, 3, 1], 6) | want ([1, 2, 5, 3, 3, 1], 6) | OK
+RESULT P2.6f PASS | six rule mutants all below rate 1
+  (run time so far 2 s)
+
+== P2.7a [offline exact-integer batch] == the composite package 385
+  gate CRT offsets by search got [[19], [39], [61], [369]] | want [[19], [39], [61], [369]] | OK
+  gate p(Mn + Delta) = 0 mod M for every n got [(35, True), (55, True), (77, True), (385, True)] | want [(35, True), (55, True), (77, True), (385, True)] | OK
+RESULT P2.7a PASS | offsets 19, 39, 61, 369; all hit: ['35: 857', '55: 545', '77: 389', '385: 77']
+  (run time so far 2 s)
+
+== P2.7b [offline exact-integer batch] == mutants of the package
+  gate three mutants with rate < 1 got 3 | want 3 | OK
+RESULT P2.7b PASS | Delta + 1, Delta - 1 and modulus 5,005 rates ['0/1', '0/1', '10/77']
+  (run time so far 2 s)
+
+== P2.7c [offline exact-integer batch] == the 13-composites are carried by lane 13
+  class (65,19): count 462, hits mod 65 43, hits mod 13 43, n = 0..49: 3 of 50
+  class (65,24): count 462, hits mod 65 46, hits mod 13 46, n = 0..49: 8 of 50
+  class (91,19): count 330, hits mod 91 32, hits mod 13 32, n = 0..49: 8 of 50
+  gate hits mod M = hits mod 13, rate < 1 got [((65, 19), True, True), ((65, 24), True, True), ((91, 19), True, True)] | want [((65, 19), True, True), ((65, 24), True, True), ((91, 19), True, True)] | OK
+  gate A08i 8/50 for (65,24) and (91,19) got (8, 8) | want (8, 8) | OK
+RESULT P2.7c PASS | 13-composite hits equal their lane-13 hits; A08i 8 of 50 for (65,24) and (91,19) reproduced
+  (run time so far 2 s)
+
+== P2.8a [offline exact-integer batch] == cusp-form dimension next to the classification
+  gate {l : dim S_(l-1) = 0} = Ramanujan primes got ([5, 7, 11], [5, 7, 11]) | want ([5, 7, 11], [5, 7, 11]) | OK
+  recorded l = 2, 3: dim S_1 = 0, dim S_2 = 0, no rate-1 class; the equivalence is not claimed there
+RESULT P2.8a PASS | dim S_(l-1) = 0 exactly for l in {5, 7, 11} = the rate-1 primes
+  (run time so far 2 s)
+
+== P2.8b [offline exact-integer batch] == dimension oracle
+  gate closed formula = monomial count for k <= 100 got [] | want [] | OK
+RESULT P2.8b PASS | closed formula equals the E4^a E6^b count on all k <= 100
+  (run time so far 2 s)
+
+== P2.8c [offline exact-integer batch] == mutant dimension formula
+  gate floor(k/12) disagrees at some k got True | want True | OK
+RESULT P2.8c PASS | mutant floor(k/12) disagrees at 52 values of k, first [13, 14, 15]
+  (run time so far 2 s)
+
+##### SUMMARY #####
+NODE P2.1a PASS | len 30,007; T[0..10] as stated; T[100] = 190,569,292; p(N_eff) 188 digits; table 0 s
+NODE P2.1b PASS | dp table equals T on 301 of 301 values
+NODE P2.1c PASS | Euler's sigma identity holds at 3,000 of 3,000 small n and 33 of 33 large points (last 30,006)
+NODE P2.1d PASS | T strictly increasing from n = 1 and positive: 0 violations, 0 entries < 1
+NODE P2.1e PASS | 5 of 5 mutants caught (four recurrences, one single-entry corruption)
+NODE P2.2a PASS | slice = direct loop on all 1,161 classes (0 mismatches); A08c 21 of 200, A08d best 13 of 100 at delta 6, A08e 0 and 0
+NODE P2.2b PASS | over all 1,161 classes (l <= 101) of the window m <= 30,006, rate 1 exactly at [(5, 4), (7, 5), (11, 6)]
+NODE P2.2c FAIL | (5,4) 220,001 of 220,001; (7,5) 157,144 of 157,144; (11,6) 100,001 of 100,001; m <= 300,000: 60,000 / 42,857 / 27,273 all hit; first 100,001 of each all hit | mismatching gates: ['(i) counts and hits at N_eff', '(ii) m <= 300,000', '(iii) n = 0..100,000']
+NODE P2.2d PASS | all 1,158 other classes fail inside the window; max first failing n: 1 at (29, 26) (l > 11), 1 at (11, 8) (l <= 11); kill window m <= 167
+NODE P2.2e PASS | (13,6) 21 of 200; per-delta hits n <= 99 equal A08d, best delta 6 with 13 of 100; T[6] = 11 not 0 mod 13
+NODE P2.2f FAIL | l = 13 best rate over the full window 67/577 = 0.116117 (delta [6]): the 10.5% is a small-window value; delta = 6 rate 0.116117 | mismatching gates: ['best-delta rate for l = 13 over the full window in [209/2000, 211/2000)']
+NODE P2.2g PASS | (23,1) and (73,70) 0 of 20 each at n = 0..19
+NODE P2.2h FAIL | (23,1) 53 of 1,305; (73,70) 8 of 411 over the full window | mismatching gates: ['full-window rates of (23,1) and (73,70) both exactly 0']
+NODE P2.2i PASS | max rate over 1,133 classes with 13 <= l <= 101 is 67/577 = 0.116117 at (13, 6) (< 1/2); rho histogram [92, 191, 257, 323, 133, 109, 28]
+NODE P2.2j PASS | 6 shifted and 3 wrong-modulus classes all below rate 1; each single-entry corruption removes exactly its class; T + 1 has no rate-1 class
+NODE P2.2k FAIL | 52 primes 101 < l <= 10,000, 12,726 classes: 0 survivors; control returns (5,4), (7,5), (11,6); max first failing n 2 at (313, 219) | mismatching gates: ['primes searched']
+NODE P2.3a PASS | rate-1 classes exist exactly on lanes 5, 7, 11; none on 2, 3, 13, 17, 19, 23
+NODE P2.3b PASS | measurement tier = the Ramanujan lanes; fabric and boundary none; transport core {7,11}; parking {5}
+NODE P2.4a PASS | 5 (1, yes), 7 (3, no), 11 (3, no), 13 (1, yes); jacobi, brute force and Euler agree on all 25 odd primes <= 101
+NODE P2.4b PASS | table [[2, 1], [10, 11]] over 24 primes; Fisher p = 1/1
+NODE P2.4c PASS | Ramanujan 5 is 1 mod 4; non-Ramanujan 3 mod 4: [3, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83]
+NODE P2.4d PASS | identity holds for all classes of the 24 primes 5..101 (0 exceptions)
+NODE P2.4e PASS | mutant disagrees at 25 primes, first [3, 5, 7]
+NODE P2.5a PASS | all hit: 1,200 / 612 / 248 values
+NODE P2.5b PASS | with the Watson exponent all 12 classes have rate 1
+NODE P2.5c FAIL | printed form l^a holds at 10 of 12; not at [(7, 3), (7, 4)] | mismatching gates: ['all 12 printed-form classes rate 1']
+NODE P2.5d PASS | 9 of 9 prime-power mutants below rate 1
+NODE P2.6a PASS | 96, 120, 144, 144 are 1 mod 5, 7, 11, 13; inverse = brute force on 24 primes; none mod 2, 3
+NODE P2.6b PASS | the three rate-1 classes all satisfy 24 delta = 1
+NODE P2.6c PASS | all 21 rule classes (13 <= l <= 101) have rate < 1; l = 13: T[6] = 11
+NODE P2.6d PASS | table complete: 24 rows
+NODE P2.6e PASS | best delta set for l = 13 over the full window: [6] (rate 0.116117)
+NODE P2.6f PASS | six rule mutants all below rate 1
+NODE P2.7a PASS | offsets 19, 39, 61, 369; all hit: ['35: 857', '55: 545', '77: 389', '385: 77']
+NODE P2.7b PASS | Delta + 1, Delta - 1 and modulus 5,005 rates ['0/1', '0/1', '10/77']
+NODE P2.7c PASS | 13-composite hits equal their lane-13 hits; A08i 8 of 50 for (65,24) and (91,19) reproduced
+NODE P2.8a PASS | dim S_(l-1) = 0 exactly for l in {5, 7, 11} = the rate-1 primes
+NODE P2.8b PASS | closed formula equals the E4^a E6^b count on all k <= 100
+NODE P2.8c PASS | mutant floor(k/12) disagrees at 52 values of k, first [13, 14, 15]
+TOTAL nodes 39: {'PASS': 34, 'FAIL': 5} ; N_eff = 30,006 ; run time 2 s

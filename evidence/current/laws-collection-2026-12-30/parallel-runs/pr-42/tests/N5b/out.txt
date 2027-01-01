@@ -1,0 +1,16 @@
+N5b: offline exact-integer batch (not a CRAM run); no contract preflight. Rebuilds, first run before this prereg (disclosed in prereg.md).
+N5b.1 pairs 14 ; lcms [330330, 60060, 2192190, 8768760, 90090, 2762760, 510510, 11741730, 1001, 1332, 2628, 180, 36, 24] ; checks 26461631 (stated 26,461,631) ; authentic refused 0 ; K wrong 0 ; MUTANT sign-flipped inverse wrong on 26131072
+RESULT N5b.1 PASS | checks 26461631, refused 0, K wrong 0, mutant wrong 26131072
+N5b.2 inauthentic grid pairs 67995 (stated 67,995) ; refused by the lock 67995 ; realised-vs-lock control on 10 pairs: 0 disagreements ; MUTANT lock d/q admits 24815 inauthentic
+RESULT N5b.2 PASS | inauthentic 67995, refused 67995, control disagreements 0 on 10 pairs, mutant admits 24815
+N5b.3 stride 7 (4290 start values): checks 1501500 ; locked caught 549120 ; locked missed 0 ; unlocked missed 952380 ; unlocked caught 0
+N5b.3 first 4290 (4290 start values): checks 1501500 ; locked caught 549120 ; locked missed 0 ; unlocked missed 952380 ; unlocked caught 0
+N5b.3 single-lane check: fault words that differ on a lane other than p (or not on p): 0 of 150150 ; MUTANT lock gcd(d,2) misses 531960 locked faults
+RESULT N5b.3 PASS | checks 1,501,500, locked caught 549120, locked missed 0, unlocked missed 952380, unlocked caught 0 (both start sets equal: True); mutant misses 531960
+N5b.4 M=36 period M(M+1)=1332 authentic 1332: hop right 1332, refused 0 ; replays 13320 refused (E-X4) 13320 ; MUTANT check removed refuses 0
+N5b.5 M=36 per = Sigma/gcd(M(M+1), Sigma) = 7438784639 (gcd 1): SD-11 readings repeat at j = per on 1332 of 1332 ; SD-11 refuses 0 ; next rung mod 1333 refuses 1332 of 1332 ; authentic refused by the next rung 0
+N5b.4 M=30030 period M(M+1)=901830930 authentic 20000: hop right 20000, refused 0 ; replays 200000 refused (E-X4) 200000 ; MUTANT check removed refuses 0
+N5b.5 M=30030 per = Sigma/gcd(M(M+1), Sigma) = 52019473 (gcd 143): SD-11 readings repeat at j = per on 20000 of 20000 ; SD-11 refuses 0 ; next rung mod 901830931 refuses 20000 of 20000 ; authentic refused by the next rung 0
+RESULT N5b.4 PASS | M = 36: 13,320 of 13,320 replays refused; M = 30,030: 200,000 of 200,000; no authentic state refused; check removed refuses 0
+RESULT N5b.5 PASS | per 7,438,784,639 (M = 36) and 52,019,473 (M = 30,030): SD-11 refuses 0 at j = per, the next rung refuses all, 0 authentic refused
+TOTAL nodes 5: PASS 5, FAIL 0 ; run time 13 s

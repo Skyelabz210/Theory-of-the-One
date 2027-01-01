@@ -1,0 +1,138 @@
+P1 run: dark and bright primes on the star lattice S_n = 6n(n-1)+1, the 210 x 143 factorization of M = 30,030, the lane footprints.
+Run kind: offline exact-integer batch (NOT a CRAM run: the script loads no S6 lane state, no sister and no K through the contract module; it is arithmetic over residues, primes and characters).
+Exactness: Python integers and Fractions only; no floats, no random module, no Fermat inverse; one process; every sweep exhaustive over its printed window.
+
+##### Source slips declared before the run (FRICTION), each exhibited by computation #####
+  F1 star numbers 6n(n-1)+1, n = 1..8: [1, 13, 37, 73, 121, 181, 253, 337] ; centered hexagonal 3n(n-1)+1, n = 1..8: [1, 7, 19, 37, 61, 91, 127, 169] (the brief's name 'centered hexagonal' belongs to the second list; the register's formula is used)
+  F2 2730 = 11*248 + 2, so 2730 = 2 (mod 11), not -1; pow(2730, -1, 11) = 6; the slip form k = (r - s) mod 11 is run as mutant k1 in P1.3c
+  F3 2 mod 12 = 2 and 3 mod 12 = 3 (neither is +-5 = 5 or 7 mod 12); both are dark by S1 (S_n = 1 mod 12)
+  F4 D9_star_check.csv header columns 6 and 7 are read by position (column 6 holds the least n, column 7 holds yes/no); checked in P1.1 (ii)
+  F5 two role vocabularies (register lattice table: 2 parking, 3, 5, 7 guts, 11 shadow, 13 boundary; directive tiers fabric {2,3}, measurement {5,7,11}, boundary {13}, parking {2,5}); no gate depends on a label; P1.7 crosses each grouping
+  F6 Prop 5.2 'p = 3 (mod 6)' for cousin pairs beyond (3,7): checked in P1.7 b
+
+======== P1.1 Dark/bright classification of every prime p < 200,000 by the full period n in [0, p) ========
+  ok   a1 sieve pi(x): pi(10^3, 10^4, 10^5, 2x10^5) = [168, 1229, 9592, 17984] (reference [168, 1229, 9592, 17984])
+  ok   a2 sieve vs trial division below 3,000: disagreements 0
+  ok   a3 first terms: S_1..S_8 = [1, 13, 37, 73, 121, 181, 253, 337] (register 1, 13, 37, 73, 121, 181, 253, 337)
+  ok   a4 identities S_n = 12 T_(n-1) + 1 and 2S_n + 1 = 3(2n-1)^2, n = 1..3,000: violations 0 of 3,000
+  scan: 17,984 primes, each over the full period n in [0, p) (about 1,709,600,813 evaluations); started at 0 s
+    progress: 0 primes done, p = 2, 0 s
+    progress: 4000 primes done, p = 37831, 9 s
+    progress: 8000 primes done, p = 81817, 42 s
+    progress: 12000 primes done, p = 128201, 101 s
+    progress: 16000 primes done, p = 176087, 213 s
+  scan finished: 17,984 of 17,984 primes covered (100%), 289 s
+  ok   a5 root formula n = (6 +- r) 12^-1, r^2 = 12 (mod p), vs scan: bright primes 5..2,000: 146, differing root sets 0
+  ok   b classification scan = C12: exceptions 0 of 17,984 (first [])
+  ok   b2 primes 2 and 3 dark: S_n mod 2 for n = 0, 1: [1, 1] ; S_n mod 3 for n = 0, 1, 2: [1, 1, 1] ; R(2) = 0, R(3) = 0
+  ok   c chi(p) = (12/p) and Jacobi (3/p): chi exceptions 0, Jacobi (3/p) exceptions 0 (p >= 5: 17,982 primes)
+  ok   d structure R(p) in {0, 2}, I(p) = (p+1)/2 (p >= 5); R = 0, I = 1 (p = 2, 3): exceptions 0
+  e counts p < 100,000: p=2: 1, p=3: 1, 1 mod 12: 2,374, 5 mod 12: 2,409, 7 mod 12: 2,410, 11 mod 12: 2,397 ; bright 4,771 = n(1)+n(11), dark 4,821 = 2+n(5)+n(7), total 9,592
+  e counts p < 200,000: p=2: 1, p=3: 1, 1 mod 12: 4,472, 5 mod 12: 4,505, 7 mod 12: 4,516, 11 mod 12: 4,489 ; bright 8,961 = n(1)+n(11), dark 9,023 = 2+n(5)+n(7), total 17,984
+  ok   e class counts add up: bright = n(1) + n(11), dark = 2 + n(5) + n(7), sum = window, at 10^5 and 2x10^5
+  ok   f mutants refused: M1 (1 mod 12) 4,489 (= n(11) 4,489); M2 (p >= 5) 9,021 (= n(5)+n(7) 9,021); M3 (+-1 mod 8) 9,036; M4 (1 mod 4) 8,994; M5 (+-1 mod 12 or 2, 3) 2; M6 (n < 60) 8,904 (bright primes with least n >= 60: 8,904); M7 (centered hexagonal, p < 3,000) 217 of 430
+  ok   g equivalent control n in [1, p] (p < 30,000): differences 0 over 3,245 primes
+  (i) register S4 range: primes <= 2,000: 303 (stated 303); primes 5..2,000: 301 (stated 301): bright 146 (stated 146 = 46 + 100), dark 155 (stated 155, = +-5 mod 12); exceptions in the range 0
+  (ii) D9_star_check.csv: 299 rows with p <= 10,000 (stated 299): bright 157 (stated 157), dark 142 (stated 142); rows whose class, mod 12, least n (column 6), yes/no (column 7) or star index differ from the recomputation: 0
+       rows with p > 10,000: 238 (class only): 174 inside the scan window, 64 outside (compared with C12 and chi); class differences 0
+  recorded: cumulative counts and bright share (exact)
+    x = 100: primes 25, bright 11, dark 14, bright share 11/25
+    x = 1,000: primes 168, bright 78, dark 90, bright share 13/28
+    x = 10,000: primes 1,229, bright 607, dark 622, bright share 607/1229
+    x = 100,000: primes 9,592, bright 4,771, dark 4,821, bright share 4771/9592
+    x = 200,000: primes 17,984, bright 8,961, dark 9,023, bright share 8961/17984
+  recorded: least(p) for the first 20 bright primes: [(11, 5), (13, 2), (23, 7), (37, 3), (47, 22), (59, 22), (61, 12), (71, 17), (73, 4), (83, 26), (97, 15), (107, 51), (109, 45), (131, 16), (157, 67), (167, 18), (179, 57), (181, 6), (191, 92), (193, 35)]
+RESULT P1.1 PASS | 17,984 primes p < 200,000 scanned over the full period: 0 exceptions to C12 (0), chi (0), Jacobi (0), structure (0); bright 8,961, dark 9,023; M1 4,489 = n(11), M2 9,021 = n(5)+n(7), M5 2, M6 8,904, M7 217; n in [1, p] control 0 differences; S4 range 303 / 301 / 146 bright / 155 dark; D9 rows <= 10,000: 299, bright 157, 0 differences
+  (node P1.1 done; run time so far 294 s)
+
+======== P1.2 gcd(S_n, 210) = 1 for every n, residues of S_n mod 2, 3, 5, 7 ========
+  ok   a gcd over the full period n in [0, 210), periodicity on [-1000, 1000]: violations 0 of 210 ; periodicity mismatches 0 of 2,001
+  ok   b residue sets: mod 2 [1], mod 3 [1], mod 5 [1, 2, 3], mod 7 [1, 2, 3, 6] (sizes [1, 1, 3, 4]); mod 11 [0, 1, 2, 4, 5, 7], mod 13 [0, 1, 4, 6, 8, 11, 12]; S_n mod 210 takes 12 distinct values, all among the 48 units
+  ok   c S1 and S2: S_n mod 12 != 1: 0 of 36; S_n mod 36 rule violations: 0 of 36; S2 identity violations: 0 of 2,001
+  ok   d mutants refused: violations of 210: {'T_n = 6n(n-1)': 210, 'U_n = 6n(n-1)+5': 102, 'V_n = S_n+6': 60, 'H_n = 3n(n-1)+1': 60}
+RESULT P1.2 PASS | gcd(S_n, 210) = 1 on all 210 classes (0 violations, 0 periodicity mismatches); residues mod 2 {1}, 3 {1}, 5 {1,2,3}, 7 {1,2,3,6}; 12 values mod 210; mutants T 210, U 102, V 60, H 60 of 210
+  (node P1.2 done; run time so far 294 s)
+
+======== P1.3 Lanes 11 and 13: root classes, multiplicity, the 2,730 x 11 foliation ========
+  ok   a roots and residues: roots mod 11 [5, 7], mod 13 [2, 12]; residues mod 11 [0, 1, 2, 4, 5, 7] (6 of 11), mod 13 [0, 1, 4, 6, 8, 11, 12] (7 of 13); S_5 = 121 = 11^2; S_2 = 13; bright primes below 11: []; least(11) = 5, least(13) = 2
+  p = 11: preimages per attained residue {0: 2, 1: 2, 2: 2, 4: 2, 5: 1, 7: 2} ; c = (p-1)/2 = 5 has the single preimage [6] (1/2 mod p = 6); residue 0 has [5, 7] = {n, 1-n}
+  p = 13: preimages per attained residue {0: 2, 1: 2, 4: 2, 6: 1, 8: 2, 11: 2, 12: 2} ; c = (p-1)/2 = 6 has the single preimage [7] (1/2 mod p = 7); residue 0 has [2, 12] = {n, 1-n}
+  ok   b multiplicity: over n in [0, 30,030): #{11 | S_n} = 5,460, #{13 | S_n} = 4,620, #{143 | S_n} = 840 (stated 5,460, 4,620, 840)
+  ok   c foliation k = 6(s - r) mod 11 = floor(x/2730): pow(2730, -1, 11) = 6; mismatches 0 of 30,030; MUTANT k1 (r - s) mod 11 (slip F2) 27,300, k2 6(r - s) 27,300, k3 2(s - r) 27,300
+  ok   d image of the lattice in the foliation: distinct values 504 (predicted 504 = 1*1*3*4*6*7); distinct cells (r, k) 504; distinct shell residues r 84 (predicted 84), cells per r [6]; A = 6 x residues mod 11 = [0, 1, 2, 6, 8, 9]; translate rule holds for every r: True; values with S_n = 0 (mod 11): 84
+  ok   e mutants refused: claimed {5,6} vs [5, 7], {2,11} vs [2, 12], altered set [0,1,2,4,5,8] vs [0, 1, 2, 4, 5, 7], H_n roots mod 11 [] vs [5, 7]
+  recorded: the 504 values per sheet k = 0..10: [50, 45, 47, 46, 47, 44, 44, 48, 43, 47, 43]
+  recorded: the 84 values with S_n = 0 (mod 11) per sheet: [8, 8, 8, 9, 6, 9, 7, 8, 5, 9, 7] ; occupied sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (all 11: True)
+  recorded: occupied sheets in SD-11 = {0,1,3,4,5,9} (squares mod 11): [0, 1, 3, 4, 5, 9] ; split: residues {1,3,4,5,9} [1, 3, 4, 5, 9], non-residues {2,6,7,8,10} [2, 6, 7, 8, 10], 0: True
+RESULT P1.3 PASS | roots mod 11 {5,7}, mod 13 {2,12}; images 6 of 11 and 7 of 13; single preimage at (p-1)/2; counts 5,460 / 4,620 / 840 on [0, 30,030); k = 6(s - r) mod 11 = floor(x/2730) on 30,030 of 30,030, slip k1 wrong on 27,300; 504 values in 504 cells over 84 shell residues, 6 sheets each; zero-mod-11 values on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  (node P1.3 done; run time so far 294 s)
+
+======== P1.4 M = 210 x 143, the exhaustive CRT bijection, coprime splits of the dark tray ========
+  ok   a dark and bright lanes: dark lanes [2, 3, 5, 7] product 210; bright lanes [11, 13] product 143; product 30030; gcd 1
+  ok   b bijection and own-tray lane reads: distinct (x mod 210, x mod 143): 30,030 of 30,030 cells; lane reads differing 0 of 180,180
+  ok   c splits of 210: ordered 16, nontrivial 14, unordered 7: type 1+3 [(2, 105), (3, 70), (5, 42), (7, 30)], type 2+2 [(6, 35), (10, 21), (14, 15)]; every tri-tray (a, b, 143) has 30,030 distinct triples: True
+  ok   d perfect matchings: matchings 15, pure 3: [(6, 35, 143), (10, 21, 143), (14, 15, 143)]; pure ones have 2 free trays: True; classes n mod 143 meeting a zero divisor 44 of 143 (4/13); mixed 12, each with exactly 1 free tray: True
+  e successors of (6, 35, 143): +1 -> [(7, [7], 'internal'), (36, [2, 2, 3, 3], 'internal'), (144, [2, 2, 2, 2, 3, 3], 'internal')] ; -1 -> [(5, [5], 'internal'), (34, [2, 17], 'external'), (142, [2, 71], 'external')]
+  e successors of (10, 21, 143): +1 -> [(11, [11], 'internal'), (22, [2, 11], 'internal'), (144, [2, 2, 2, 2, 3, 3], 'internal')] ; -1 -> [(9, [3, 3], 'internal'), (20, [2, 2, 5], 'internal'), (142, [2, 71], 'external')]
+  e successors of (14, 15, 143): +1 -> [(15, [3, 5], 'internal'), (16, [2, 2, 2, 2], 'internal'), (144, [2, 2, 2, 2, 3, 3], 'internal')] ; -1 -> [(13, [13], 'internal'), (14, [2, 7], 'internal'), (142, [2, 71], 'external')]
+  ok   e successors of {6,35,143}: +1: 7, 36 = 2^2*3^2, 144 = 2^4*3^2 internal over {2,3,7}; -1: 5 internal, 34 = 2*17, 142 = 2*71 external; 71, 73 twin primes; 60,061 = 2M+1 = 17*3,533: True
+  ok   f mutants refused: distinct tuples {'{4,6,10}': 60, '{6,10,143}': 4290, '{10,14,143}': 10010, '{6,15,143}': 4290} (all < 30,030); H_n bright lanes [7, 13]; owner trays pure under H_n: 0 of 2
+  recorded: 2,730 = 210 x 13 = 2730; distinct pairs (S_n mod 210, S_n mod 143) over n in [0, 30,030): 504 (prediction 504 = 12 x 42)
+RESULT P1.4 PASS | dark lanes {2,3,5,7} = 210, bright {11,13} = 143; 30,030 distinct (mod 210, mod 143) pairs; 16 / 14 / 7 splits (4 + 3); 3 pure matchings of 15 = {6,35,143}, {10,21,143}, {14,15,143}; 44 of 143 classes hit; mutant tuples 60, 4,290, 10,010, 4,290; 504 lattice pairs
+  (node P1.4 done; run time so far 294 s)
+
+======== P1.5 The primes 17..97 and the named outer primes ========
+  ok   a classes: 19 primes; scan = C12 = chi: True; bright [23, 37, 47, 59, 61, 71, 73, 83, 97]; dark [17, 19, 29, 31, 41, 43, 53, 67, 79, 89]
+  p = 17, p mod 12 =  5, dark  , least n None, witness -
+  p = 19, p mod 12 =  7, dark  , least n None, witness -
+  p = 23, p mod 12 = 11, bright, least n 7, witness S_7 = 253 = 11*23
+  p = 29, p mod 12 =  5, dark  , least n None, witness -
+  p = 31, p mod 12 =  7, dark  , least n None, witness -
+  p = 37, p mod 12 =  1, bright, least n 3, witness S_3 = 37 = 37
+  p = 41, p mod 12 =  5, dark  , least n None, witness -
+  p = 43, p mod 12 =  7, dark  , least n None, witness -
+  p = 47, p mod 12 = 11, bright, least n 22, witness S_22 = 2773 = 47*59
+  p = 53, p mod 12 =  5, dark  , least n None, witness -
+  p = 59, p mod 12 = 11, bright, least n 22, witness S_22 = 2773 = 47*59
+  p = 61, p mod 12 =  1, bright, least n 12, witness S_12 = 793 = 13*61
+  p = 67, p mod 12 =  7, dark  , least n None, witness -
+  p = 71, p mod 12 = 11, bright, least n 17, witness S_17 = 1633 = 23*71
+  p = 73, p mod 12 =  1, bright, least n 4, witness S_4 = 73 = 73
+  p = 79, p mod 12 =  7, dark  , least n None, witness -
+  p = 83, p mod 12 = 11, bright, least n 26, witness S_26 = 3901 = 47*83
+  p = 89, p mod 12 =  5, dark  , least n None, witness -
+  p = 97, p mod 12 =  1, bright, least n 15, witness S_15 = 1261 = 13*97
+  ok   b statements of the brief: first four bright after 13 [23, 37, 47, 59]; first six dark [17, 19, 29, 31, 41, 43]; 17 dark True, 19 dark True, 23 bright True (23 mod 12 = 11); S_7 = 253 = 11*23; S_3 = 37; S_4 = 73; least n minimal with witness for every bright prime: True
+  ok   c mutants refused: mod 4 discrepancies 10 of 19; mod 6 discrepancies 10 of 19
+  recorded: first 20 bright after 13: [23, 37, 47, 59, 61, 71, 73, 83, 97, 107, 109, 131, 157, 167, 179, 181, 191, 193, 227, 229]
+  recorded: first 20 dark after 13: [17, 19, 29, 31, 41, 43, 53, 67, 79, 89, 101, 103, 113, 127, 137, 139, 149, 151, 163, 173]
+RESULT P1.5 PASS | 19 primes 17..97: 9 bright [23, 37, 47, 59, 61, 71, 73, 83, 97], 10 dark [17, 19, 29, 31, 41, 43, 53, 67, 79, 89]; 17 and 19 dark, 23 bright (least n 7, S_7 = 253 = 11*23); mutants mod 4 10, mod 6 10
+  (node P1.5 done; run time so far 294 s)
+
+======== P1.6 Law X3 (840) and the dark primes up to 13 ========
+  ok   a lcm and the dark set: lcm(24,60,120,168) = 840, lcm(24,120,168) = 840; primes dividing 840 [2, 3, 5, 7]; scan-dark primes <= 13 [2, 3, 5, 7]; primes <= 13 not dividing 840 [11, 13]
+  ok   b chi on S6: chi(2, 3, 5, 7, 11, 13) = [0, 0, -1, -1, 1, 1]
+  ok   c mutants refused: lcm(24,60,120) = 120 primes [2, 3, 5]; lcm(24,168) = 168 primes [2, 3, 7]; both differ from [2, 3, 5, 7]
+RESULT P1.6 PASS | 840 = 2^3*3*5*7, primes {2,3,5,7} = the scan-dark lanes; chi on S6 = [0, 0, -1, -1, 1, 1]; mutants 120 {2,3,5} and 168 {2,3,7} differ
+  (node P1.6 done; run time so far 294 s)
+
+======== P1.7 Dark/bright against the owner's groupings of S6 and the pair families ========
+  ok   a grouping counts (dark, bright): scan [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)] ; C12 [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)] ; stated [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)]
+  ok   b pair families: twin pairs 2,160, mixed 0, p = 5 mod 6 beyond (3,5): True; cousin pairs beyond (3,7) 2,134, all mixed True, p = 1 mod 6 for all True, p = 3 mod 6 for 0 (F6); sexy pairs p >= 5 all mixed True; Sophie Germain p >= 5: safe prime 11 mod 12 and bright True; dark safe primes [(2, 5), (3, 7)]
+  ok   c mutant mod 4 refused: mixed twin pairs under mod 4: 2,160; same-class cousin pairs under mod 4: 2,134
+  recorded: twin pairs 2,160, patterns (lower first; D dark, B bright) {'BB': 1092, 'DD': 1068}
+  recorded: cousin pairs 2,135, patterns (lower first; D dark, B bright) {'BD': 1053, 'DB': 1081, 'DD': 1}
+  recorded: sexy pairs 4,295, patterns (lower first; D dark, B bright) {'BD': 2131, 'DB': 2164}
+  recorded: Sophie Germain pairs 1,171, patterns (lower first; D dark, B bright) {'BB': 580, 'DB': 589, 'DD': 2}
+RESULT P1.7 PASS | grouping counts [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)] equal C12; twins 2,160 none mixed; cousins beyond (3,7) 2,134 all mixed, p = 1 mod 6 for all, 3 mod 6 for 0; sexy all mixed; SG exceptions [(2, 5), (3, 7)]
+  (node P1.7 done; run time so far 294 s)
+
+##### SUMMARY (one line per node) #####
+NODE P1.1 PASS | 17,984 primes p < 200,000 scanned over the full period: 0 exceptions to C12 (0), chi (0), Jacobi (0), structure (0); bright 8,961, dark 9,023; M1 4,489 = n(11), M2 9,021 = n(5)+n(7), M5 2, M6 8,904, M7 217; n in [1, p] control 0 differences; S4 range 303 / 301 / 146 bright / 155 dark; D9 rows <= 10,000: 299, bright 157, 0 differences
+NODE P1.2 PASS | gcd(S_n, 210) = 1 on all 210 classes (0 violations, 0 periodicity mismatches); residues mod 2 {1}, 3 {1}, 5 {1,2,3}, 7 {1,2,3,6}; 12 values mod 210; mutants T 210, U 102, V 60, H 60 of 210
+NODE P1.3 PASS | roots mod 11 {5,7}, mod 13 {2,12}; images 6 of 11 and 7 of 13; single preimage at (p-1)/2; counts 5,460 / 4,620 / 840 on [0, 30,030); k = 6(s - r) mod 11 = floor(x/2730) on 30,030 of 30,030, slip k1 wrong on 27,300; 504 values in 504 cells over 84 shell residues, 6 sheets each; zero-mod-11 values on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+NODE P1.4 PASS | dark lanes {2,3,5,7} = 210, bright {11,13} = 143; 30,030 distinct (mod 210, mod 143) pairs; 16 / 14 / 7 splits (4 + 3); 3 pure matchings of 15 = {6,35,143}, {10,21,143}, {14,15,143}; 44 of 143 classes hit; mutant tuples 60, 4,290, 10,010, 4,290; 504 lattice pairs
+NODE P1.5 PASS | 19 primes 17..97: 9 bright [23, 37, 47, 59, 61, 71, 73, 83, 97], 10 dark [17, 19, 29, 31, 41, 43, 53, 67, 79, 89]; 17 and 19 dark, 23 bright (least n 7, S_7 = 253 = 11*23); mutants mod 4 10, mod 6 10
+NODE P1.6 PASS | 840 = 2^3*3*5*7, primes {2,3,5,7} = the scan-dark lanes; chi on S6 = [0, 0, -1, -1, 1, 1]; mutants 120 {2,3,5} and 168 {2,3,7} differ
+NODE P1.7 PASS | grouping counts [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)] equal C12; twins 2,160 none mixed; cousins beyond (3,7) 2,134 all mixed, p = 1 mod 6 for all, 3 mod 6 for 0; sexy all mixed; SG exceptions [(2, 5), (3, 7)]
+TOTAL nodes 7: PASS 7, FAIL 0 ; run time 294 s

@@ -1,0 +1,67 @@
+
+=== N5.6b off-by-one mutants flagged: config C (23, 37 sisters; 17, 19 extension lanes; 30,031 adj; 30,029 low), +-1 on every reading of 90,125 states ===
+  preflight's own T03f control on config C: 12678/12678 ; T05: True ; O8: True ; T08b: True
+  contract, config C: 1,081,500 +-1 mutants (90,125 states x 6 readings x 2 signs) in 15 s ; admitted: 0
+  ok    all 1,081,500 mutants refused, 0 admitted (expected 1,081,500 = 90,125 x 12)
+  sister 23  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    sister 23: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    sister 23 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  sister 37  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    sister 37: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    sister 37 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  lane 17    first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    lane 17: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    lane 17 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  lane 19    first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    lane 19: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    lane 19 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  adj 30031  first failing gate {'T03f': 133648, 'T05-lifted': 46602} ; MUTANT_LockOnly (T03f removed) admits 133,648 of 180,250
+  ok    adj 30031: refused at T03f in the 66,824 unlifted states (x2 signs) and at the lifted-pair lock T05 in the 23,301 lifted states (x2) (predicted from the code: the adjacent reading is part of the lifted-pair lock)
+  ok    adj 30031 MUTANT_LockOnly admits 133,648 unlifted-state mutants (T03f is their only guard); lifted ones stay refused at T05
+  low 30029  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    low 30029: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    low 30029 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  window W0 (30,030 states): adj mutants by first failing gate {'T03f': 60060}
+  window W1 (30,030 states): adj mutants by first failing gate {'T03f': 60060}
+  window W2 (30,030 states): adj mutants by first failing gate {'T03f': 13526, 'T05-lifted': 46534}
+  window W3 (35 states): adj mutants by first failing gate {'T03f': 2, 'T05-lifted': 68}
+  O8 foreign-source splices of the same six readings on W0: 180,180 splices in 0 s, by first failing gate {'O8': 180180, 'ADMITTED': 0}
+  ok    all 180,180 foreign-source splices (30,030 x 6) refused at O8
+  RESULT N5.6b PASS | config C: 1,081,500 +-1 mutants on 23, 37, 17, 19, 30,031, 30,029 over 90,125 states, 0 admitted; T03f is the first gate for every reading except the adjacent reading of the 23,301 lifted states (T05 lifted-pair lock); MUTANT_LockOnly admits 1,034,898 of them; 180,180 foreign splices refused at O8
+TIME 5_6b 16.42 s
+
+=== N5.6a defect equation D_a = (r_a - s - A*kappa) mod a = 0 inside [0, M*A_ADJ), kappa = (g - s) mod M: exhaustive sweep, contract windows, outside-window closed form ===
+  ok    numpy sweep worker equals the plain-Python oracle on 4 ranges of 3,000 x (counts of kappa errors, D != 0 and the three mutants, 4 views): equal
+    sweep progress: 150 of 902 chunks, 150,000,000 x done, 14 s
+    sweep progress: 300 of 902 chunks, 300,000,000 x done, 27 s
+    sweep progress: 450 of 902 chunks, 450,000,000 x done, 41 s
+    sweep progress: 600 of 902 chunks, 600,000,000 x done, 55 s
+    sweep progress: 750 of 902 chunks, 750,000,000 x done, 72 s
+    sweep progress: 900 of 902 chunks, 900,000,000 x done, 88 s
+    sweep progress: 902 of 902 chunks, 901,830,930 x done, 88 s
+  ok    exhaustive sweep covered 901,830,930 of 901,830,930 x of [0, M*A_ADJ) = [0, 901,830,930) (share covered 100%)
+  ok    (g - s) mod M = floor(x / 30,031) for every x: 0 exceptions in 901,830,930 x
+  ok    view 30029: D_30029 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 30029 MUTANT sign-flipped kappa: D != 0 for 901,770,868 of 901,830,930 x (closed form 901,770,868, from q = floor(x/A) and D' = A(2q - M) mod 30029)
+  ok    view 30029 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 23: D_23 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 23 MUTANT sign-flipped kappa: D != 0 for 862,610,444 of 901,830,930 x (closed form 862,610,444, from q = floor(x/A) and D' = A(2q - M) mod 23)
+  ok    view 23 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 37: D_37 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 37 MUTANT sign-flipped kappa: D != 0 for 877,445,758 of 901,830,930 x (closed form 877,445,758, from q = floor(x/A) and D' = A(2q - M) mod 37)
+  ok    view 37 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 584: D_584 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 584 MUTANT sign-flipped kappa: D != 0 for 898,707,706 of 901,830,930 x (closed form 898,707,706, from q = floor(x/A) and D' = A(2q - M) mod 584)
+  ok    view 584 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  contract config C, window W0: 30,030 states, 300,300 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 0 of the 0 states with kappa != 0
+  contract config C, window W1: 30,030 states, 300,300 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 30,029 of the 30,029 states with kappa != 0
+  contract config C, window W2: 30,030 states, 323,567 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 26,648 of the 26,648 states with kappa != 0
+  contract config C, window W3: 35 states, 384 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 34 of the 34 states with kappa != 0
+  ok    contract (config C, 90,125 states of W0, W1, W2, W3, 1 s): all admitted; independent D recomputed from the readings = 0 for every view; kappa = floor(x/A) and boundary_X = x everywhere (0 exceptions)
+  ok    contract windows MUTANT sign-flipped kappa: D != 0 in 56,711 of the 56,711 states with kappa != 0 (every one)
+  outside-window sample: W2 (30,030) + W3 (35) + 3,000 seeded points in [-10^24, 10^24] (LCG seed 5600) = 33,065 states, 26,301 with E != 0, 396,780 (state, modulus) checks over the 12 moduli [260, 365, 584, 819, 242, 1332, 23, 37, 17, 19, 30029, 1771561]
+  ok    D without E = (M*A*E) mod a (E = floor(x / (M*A))): closed form equals the direct value in 396,780 of 396,780 checks (0 differences)
+  ok    D with E (kappa + M*E) = 0 in 396,780 of 396,780 checks (0 nonzero)
+  ok    NEGATIVE CONTROL without E: D != 0 in 302,527 of 396,780 checks, 26,301 of 33,065 states have a nonzero D; with the wrong sign of E: D != 0 in 285,981 checks
+  RESULT N5.6a PASS | exhaustive over all 901,830,930 x of [0, M*A_ADJ): (g - s) mod M = floor(x/A) with 0 exceptions, D = 0 for views 30,029, 23, 37, 584 (0 nonzero); sign-flipped kappa gives D != 0 for 901,770,868 / 862,610,444 / 877,445,758 / 898,707,706 of 901,830,930 x on those views, adjacent reading +-1 for 100%; contract config C on 90,125 states: 0 nonzero D; outside the window D without E = M*A*E mod a in 396,780 of 396,780 checks and D with E = 0
+TIME 5_6a 90.44 s
