@@ -1,0 +1,53 @@
+PREREGISTERED (30 Dec 2026). FOLLOW-UP TO THE FIRST CALLS.
+What the first calls showed. (1) The background's own field in a cube is -|x|^2/(6 N^3); it had been taken off with the wrong sign, which doubled it.
+A third cube gave it away: differences between cubes went as 1/N^3.7 where the next image term goes as 1/N^5. The sign is put right here and in
+long_field.py. (2) The packet's two axes differed by 1 per cent because the box was 36 wide one way and 37 the other, and the packet, 17 wide at
+offset 7, reaches the wall at 18, where the field folds back.
+F5 with the next image term, order 4, taken off by its exact 1/N^5 scaling between cubes 73 and 97, a third cube not used to find it (side 61)
+   has (61 minus result)/(73 minus result) = (73/61)^5 = 2.455 within 5 per cent at r = 4..10.
+F6 the pull is an inverse square: 4 pi (r + 1/2)^2 x pull is within 3 per cent of 1 for r = 6..16 and the excess falls as 1/(r + 1/2)^2.
+F7 in a box 60 x 62 x 73 the push at offset 7 is the same on the two axes to 1 part in 1000, and toward the source at 5, 7, 9, 11.
+F8 the wide box's push at offset 7 is above the narrow box's: the wall held some back.
+F9 push x offset / one-sided share at 5, 7, 9, 11: reported, not predicted.
+KILL: energy or an exact control fails.
+sha256 of preregistration: b12f6588ea79e31b51712c266dfcf09abdaf14bdd4550b31cad47ad64f1d1b80 
+
+F5 (61 minus result)/(73 minus result), r = 4..10: ['2.457', '2.458', '2.458', '2.459', '2.460', '2.461', '2.463']
+F5: True
+  r | pull, long directions | x 4 pi (r+1/2)^2 | control's three axes x the same
+  0 | 0.166666667 | 0.52360 | 0.52359, 0.52359, 0.52361
+  1 | 0.043175029 | 1.22075 | 1.22041, 1.22045, 1.22094
+  2 | 0.015344184 | 1.20513 | 1.20358, 1.20374, 1.20601
+  3 | 0.007256263 | 1.11701 | 1.11273, 1.11316, 1.11939
+  4 | 0.004187792 | 1.06566 | 1.05643, 1.05735, 1.07063
+  5 | 0.002736377 | 1.04019 | 1.02304, 1.02475, 1.04906
+  6 | 0.001934352 | 1.02700 | 0.99814, 1.00100, 1.04128
+  7 | 0.001442299 | 1.01950 | 0.97411, 0.97859, 1.04078
+  8 | 0.001117742 | 1.01482 | 0.94696, 0.95363, 1.04473
+  9 | 0.000892045 | 1.01168 | 0.91405, 0.92362, 1.05183
+ 10 | 0.000728621 | 1.00946 | 0.87315, 0.88651, 1.06131
+ 11 | 0.000606431 | 1.00783 | 0.82199, 0.84024, 1.07266
+ 12 | 0.000512653 | 1.00659 | 0.75802, 0.78256, 1.08538
+ 13 | 0.000439097 | 1.00563 | 0.67823, 0.71082, 1.09900
+ 14 | 0.000380332 | 1.00487 | 0.57896, 0.62188, 1.11301
+ 15 | 0.000332637 | 1.00426 | 0.45563, 0.51186, 1.12686
+ 16 | 0.000293394 | 1.00376 | 0.30249, 0.37591, 1.13994
+excess x (r+1/2)^2, r = 6..16: ['1.1409', '1.0969', '1.0708', '1.0543', '1.0432', '1.0354', '1.0299', '1.0259', '1.0234', '1.0224', '1.0232']
+F6: True
+box | carries | axis | offset | push in millionths
+  (60, 62, 73) | 1 | 1 |   7 | 12871.55
+  (60, 62, 73) | 1 | 2 |   7 | 12875.13
+  (60, 62, 73) | 1 | 1 |   5 | 10916.14
+  (60, 62, 73) | 1 | 1 |   9 | 13401.92
+  (60, 62, 73) | 1 | 1 |  11 | 12854.48
+  (60, 62, 73) | 1 | 1 |  -7 | 12871.55
+  (60, 62, 73) | 0 | 1 |   7 | 0.00
+  (36, 37, 73) | 1 | 1 |   7 | 12089.22
+F7 second axis over first 1.000278: True
+F7 toward: True
+F8 wide over narrow 1.06471: True
+F9 push / one-sided share, and that x offset, at 5, 7, 9, 11: [('10922.', '54612.'), ('12872.', '90101.'), ('13402.', '120617.'), ('12854.', '141399.')]
+exact controls: True
+
+claims failed as written: none
+KILL conditions hit: 0 []   (141 s)

@@ -1,0 +1,88 @@
+PREREGISTERED (30 Dec 2026). EINSTEIN'S LAMBDA UNDER THE MOCK THETA FUNCTION, IN RESIDUE SPACE.
+Asked on 30 Dec: Einstein's lambda in residue space under the mock theta function, which does the converting to the continuum itself.
+His record's route (17 Dec note, steps 8 to 11; 29 Dec record, 26.1 and 26.3): the continuous readings of the Safe Basis are its characters;
+at a character of order d, f's radial limit is a finite value; one element of the Safe Basis ring carries all of them:
+  F(U) = 2 sum_{m=1..12M} chi(m) (1/2 - m/(12M)) U^(-(m^2-1)/24),  U^M = 1,  chi(m) = +1, -1 for m = 1, 5 mod 6, else 0.
+'Under the mock theta' (mine): the field is read through F, Psi = F * phi (convolution on the residue ring), so that at every character the
+Einstein mode factor is multiplied by f's own continuum value there. Space: the six lanes (V = M = 30030) and the phase ring of the shell.
+J0 the element (record 26.3 R5, my code): 3024 nonzero coefficients; 6M F_0 = 400400; F(1) = 4/3, which is f at q = 1, the sum of the laps 4^-n.
+J1 F at a character of odd order d is f there, (4/3) W_d; at even order it is the compensated value -4 W_d. One root of each of the 64 orders.
+   Mutant: the character 1/zeta in place of zeta fits nowhere.
+J2 laps are windings on the corrected lift: T_X = T_g 4^(-(M/d)K) with g and K read through 5(cM-1) and 13(cM+1), c = 1 and 27, against T_X from the
+   integer X, 4 orders, 20000 sources each; K laps plus a third of the last lap give (4/3) W_d for K = 1..5 (Archimedes). A stale tray is refused.
+J3 the flanks carry f with their own sign: 2 W_h = e Theta_h at h = cM + e, c = 1, 2 (record 25.2, my code). Mutant sign -e fits nowhere.
+L1 on the six lanes, in two fields: (L - lambda) Psi = F and L Gam = F - F(1)/V at all 30030 sites; mean Psi = -4/3. So under the mock theta the
+   background is forced at (4/3)/V, not 1/V. Mutant: background 1/V fails at every site.
+L2 mode by mode: Psi-hat = F-hat phi-hat on all 30030 characters, and Psi-hat/Gam-hat = mu/(mu + lambda) on the 30029 nonzero ones (Test 4 of the
+   pass passes through the mock theta unchanged).
+L3 the phase ring and the carry: (L1 - lambda) (F * phi1) = F; with h = t(M - t)/(2M), t = (g + 1) mod M, L1 h = carry - 1/M and
+   L1 (F * h) = F * carry - F(1)/M, at all 30030 phases.
+P1 pull: the flux of Gam out of any box = the mock theta charge inside it minus |B| F(1)/V (r = 0..6 and 150 random boxes). The charge inside the
+   box of half-side r is reported.
+P2 the long scale (sub-torus law, record 33.4): on the torus 4 x 5 x (the six lanes), with F placed on the lanes, the field summed over the 30030
+   lane positions is F(1) = 4/3 times the 4 x 5 potential, at all 20 long sites. Mutant: 1 times it fails.
+G1 lensing: so on the long directions the mock theta source acts as 4/3 of a carry. The cone-lift lens (rule c = c0 + q h, box 60 x 62 x 73)
+   with q = 4/3 pushes light toward it by 4/3 of the one-carry push 12871.55 within 3 per cent, both axes, mirror exact, energy exact.
+KILL: J0, J1, J2, J3, L1, L2, L3, P1 or P2 fails; an exact control of G1 fails. A failed prediction is listed as failed.
+sha256 of preregistration: bca7edc908fabda531faf40a9babf28064e3c72312df37d21e31e892bcaf63e4 
+
+seed: 454596980
+
+== J0 ==
+nonzero coefficients 3024; 6M F_0 = 400400; 6M F_(M-1) = -640640; F(1) = 4/3
+J0: True
+
+== J1 ==
+field 912881971: F at one root of each of 64 orders against f (odd) and the compensated value (even): failures 0; mutant 1/zeta fits 0
+J1: True
+
+== J2 ==
+  order 15015: first lap = W, each lap a quarter of the last, K laps + a third of the last = (4/3) W for K = 1..5: True
+  order 1001: first lap = W, each lap a quarter of the last, K laps + a third of the last = (4/3) W for K = 1..5: True
+  order 455: first lap = W, each lap a quarter of the last, K laps + a third of the last = (4/3) W for K = 1..5: True
+  order 39: first lap = W, each lap a quarter of the last, K laps + a third of the last = (4/3) W for K = 1..5: True
+T_X = T_g 4^(-(M/d)K), g and K read through both composite flanks, c = 1 and 27: 40000 of 40000; stale lower tray refused 40000 of 40000
+J2: True
+
+== J3 ==
+  h = 30029 (e = -1): 2 W_h = e Theta_h: True
+  h = 30031 (e = +1): 2 W_h = e Theta_h: True
+  h = 60059 (e = -1): 2 W_h = e Theta_h: True
+  h = 60061 (e = +1): 2 W_h = e Theta_h: True
+J3: True
+
+== L1, L2, L3, P1 ==
+field 867176311: (L - lambda) Psi = F at 30030 of 30030; L Gam = F - (4/3)/V at 30030; mutant background 1/V at 0; mean Psi = -4/3: True
+L1: True
+   Psi-hat = F-hat phi-hat on 30030 of 30030 characters; Psi-hat/Gam-hat = mu/(mu + lambda) on 0 of 30029
+L2: False
+   phase ring: (L1 - lambda)(F * phi1) = F at 30030; L1 h = carry - 1/M at 30030; L1 (F * h) = F * carry - (4/3)/M at 30030, of 30030
+L3: True
+   charge of the mock theta inside the box of half-side r = 0..6: ['20/9', '-8', '-4', '-4', '-4/3', '0', '4/3'] 
+   flux = charge inside - |B|(4/3)/V on 157 of 157 boxes
+P1: True
+field 996605611: (L - lambda) Psi = F at 30030 of 30030; L Gam = F - (4/3)/V at 30030; mutant background 1/V at 0; mean Psi = -4/3: True
+L1: True
+   Psi-hat = F-hat phi-hat on 30030 of 30030 characters; Psi-hat/Gam-hat = mu/(mu + lambda) on 0 of 30029
+L2: False
+   phase ring: (L1 - lambda)(F * phi1) = F at 30030; L1 h = carry - 1/M at 30030; L1 (F * h) = F * carry - (4/3)/M at 30030, of 30030
+L3: True
+
+== P2 ==
+field 815734921: summed over the lane positions, the field of F on 4 x 5 x lanes = (4/3) x the 4 x 5 potential at 20 of 20; mutant 1 x at 0
+P2: True
+
+== G1 lensing ==
+  strength 1, axis 1, offset   7: push +12871.55 millionths; energy exact True
+  strength 4/3, axis 1, offset   7: push +17103.99 millionths; energy exact True
+  strength 4/3, axis 2, offset   7: push +17108.72 millionths; energy exact True
+  strength 4/3, axis 1, offset  -7: push +17103.99 millionths; energy exact True
+  strength 0, axis 1, offset   7: push +0.00 millionths; energy exact True
+  4/3 strength over one carry: +1.32882
+G1 one carry reproduces: True
+G1 controls: True
+G1 4/3 of a carry within 3 per cent: True
+G1 axes agree +1.000276: True
+
+claims failed as written: none
+KILL conditions hit: 2 ['L2', 'L2']   (36 s)
