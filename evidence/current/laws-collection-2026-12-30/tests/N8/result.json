@@ -1,58 +1,60 @@
 {
  "tid": "N8",
- "title": "Phase 8: signed / boundary / wrap-around positions, the order-34 boundary triple, rung-wrap edges, and the B8 single- and double-fault counts",
+ "title": "Phase 8: signed boundary reads, the order-34 boundary triple, rung-wrap edges, and the B8 single- and double-fault counts",
  "run_kind": "CRAM run",
  "prereg_sha256": "9f6be6d27ae30d57a390ca5fb4c59eb9749b9cc670fcfa0343f9b89d7967f57f",
  "criteria": [
   {
    "id": "N8.1a",
-   "claim": "For M in {6, 36, 210} and A = M +- 1, K_read = e(g - s) mod A = floor(X/M) mod A on every X of [-2MA, 2MA) (T01x, 363,456 checks), and pow(M, -1, A) = -e by inspection.",
+   "claim": "the star-pair identity on the signed windows [-2MA, 2MA) (T01x) [offline batch inside the CRAM run]",
    "rids": [
-    "U05-fifth2-offbyone:0179",
-    "U05-fifth2-offbyone:0103",
-    "U03-fifth-operator:0030"
+    "U05-fifth2-offbyone:0178",
+    "U05-fifth2-offbyone:0179"
    ],
    "status": "PASS",
-   "window": "six windows [-2MA, 2MA), 363,456 integers, exhaustive",
-   "observed": "6 windows, 363,456 checks (stated T01x 363,456); K_read = floor(X/M) mod A with 0 mismatches; extended-Euclid inverse = -e by inspection on all six pairs",
-   "note": null
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030",
+   "observed": "gates 3, mismatches 0 | 363456 integers, 0 mismatches by both routes; pow(M,-1,A) = -e mod A on 6 of 6 pairs",
+   "note": ""
   },
   {
    "id": "N8.1b",
-   "claim": "Corrected scope (F3): the signed boundary read X_hat = g + M*K_s recovers X exactly on the central M*A integers of each window and aliases by -j*M*A elsewhere; unsigned mutant recovers [0, MA).",
+   "claim": "the signed boundary read X_hat = g + M*K_s, corrected scope [offline batch]",
    "rids": [
+    "U05-fifth2-offbyone:0178",
     "U05-fifth2-offbyone:0179"
    ],
    "status": "PASS",
-   "window": "the same six windows",
-   "observed": "signed read recovers X on exactly M*A of the 4MA integers of each window: 90,864 of 363,456 (= 1/4); others alias by -j*M*A, j counts equal the closed form; unsigned mutant recovers exactly [0, MA)",
-   "note": "Scope corrected before the run (FRICTION F3): the literal whole-window reading is DAG node N8.D1 (FAIL by pigeonhole, 90,864 of 363,456)."
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030",
+   "observed": "gates 3, mismatches 0 | exact on 90864 of 363456 (= 1/4); j counts M(A+1)/2, MA, MA, M(A-1)/2",
+   "note": "The literal whole-window reading is DAG node N8.D1 (recorded: exact on 90,864 of 363,456, by pigeonhole)."
   },
   {
    "id": "N8.1c",
-   "claim": "The wrong orientation K' = (-e)(g - s) mod A agrees with floor(X/M) mod A only where K = 0 mod A (4M per window).",
+   "claim": "sign-swapped (wrong orientation) mutants [offline batch]",
    "rids": [
+    "U05-fifth2-offbyone:0178",
     "U05-fifth2-offbyone:0179"
    ],
    "status": "PASS",
-   "window": "the same six windows",
-   "observed": "mutant agrees on 2,016 and disagrees on 361,440 of 363,456 (4M and 4M(A-1) per window); correct formula 0 disagreements",
-   "note": null
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030",
+   "observed": "gates 3, mismatches 0 | mutant agrees on 2016, disagrees on 361440 of 363456",
+   "note": ""
   },
   {
    "id": "N8.1d",
-   "claim": "Through the contract on the S6 star pair (A = 30,031 and 30,029): K_star = floor(X/M) mod A in both orientations, boundary_X = X through the lift, the wrong orientation refused (T01).",
+   "claim": "M = 30,030, signed |X| <= 10^12 (T01) [CRAM run through the contract]",
    "rids": [
-    "U05-fifth2-offbyone:0178"
+    "U05-fifth2-offbyone:0178",
+    "U05-fifth2-offbyone:0179"
    ],
    "status": "PASS",
-   "window": "200,000 LCG values of [-10^12, 10^12] (seed 20261230) + 51 boundary points, config C_B8",
-   "observed": "200,051 X (200,000 LCG + 51 boundary), 400,102 checks; 0 refused, K_star = floor(X/M) mod A both orientations, boundary_X = X, K_signed = floor(X/P), rungs {0: 95, 1: 199956}; wrong orientation refused on all; sign-swapped mutant 200,035 / 200,036 and no-lift mutant 199,952 / 199,956 disagreements equal their independent counts",
-   "note": "The ledger's 400,052 checks (T01) are printed beside, not claimed (F1); 2 x (200,000 + 51) = 400,102 here."
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030",
+   "observed": "gates 3, mismatches 0 | 200051 sources x 2 orientations: 0 failures; sign-swap wrong on {'adj': 200035, 'low': 200036}, no-lift wrong on {'adj': 199952, 'low': 199956}",
+   "note": ""
   },
   {
    "id": "N8.2a",
-   "claim": "The order-34 boundary triple: X = -1, 0, 30,030 give (q17, phase34) = (16, 33), (0, 0), (1, 8) and phase10 9, 0, 0, by definition and through the contract (T37).",
+   "claim": "the order-34 boundary triple and its definition (T37) [CRAM run]",
    "rids": [
     "U05-fifth2-offbyone:0183",
     "U05-fifth2-offbyone:0037",
@@ -61,353 +63,1313 @@
     "docs-root-01:0175"
    ],
    "status": "PASS",
-   "window": "three points, configs C_60061, C_ext17, C_sis34",
-   "observed": "definition gives (16, 33), (0, 0), (1, 8), phase10 9, 0, 0; identical through C_60061, C_ext17, C_sis34; M mod 34 = 8, h_34 = 17",
-   "note": null
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5",
+   "observed": "gates 5, mismatches 0 | (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34",
+   "note": ""
   },
   {
    "id": "N8.2b",
-   "claim": "With target 34 readable (sister 60,061, extension lane 17, or sister 34), X mod 34 = (r + 8*q17) mod 34 with q17 = K mod 17 on every signed X; the repository reader k = 15(u - r) mod 17 is exact.",
+   "claim": "the native read equals the oracle on a full signed period, three declared configurations [CRAM run]",
    "rids": [
+    "U05-fifth2-offbyone:0183",
+    "U05-fifth2-offbyone:0037",
     "docs-root-01:0359",
-    "docs-root-01:0175",
-    "U05-fifth2-offbyone:0183"
+    "docs-root-01:0358",
+    "docs-root-01:0175"
    ],
    "status": "PASS",
-   "window": "X in [-255,255, 255,255) = 510,510 integers (one full period of (X mod M, K mod 17)) in each of three configurations",
-   "observed": "3 configurations x 510,510 X (one full period): transduce(34), q17 and transduce(10) exact, 510,510 distinct (X mod M, q17); reader k = 15(u - r) mod 17 exact; mutants -k and 9 disagree on 480,480 and 480,480",
-   "note": null
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5",
+   "observed": "gates 6, mismatches 0 | 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480",
+   "note": ""
   },
   {
    "id": "N8.2c",
-   "claim": "Without a guard target 34 is refused at gate 3 ('declare a sister at 17'); the unguarded read and two mutants are wrong on 480,480 of 510,510; collision witnesses and the O8 splice behave as the document states.",
+   "claim": "what a missing guard lets through, and the collision witnesses [CRAM run]",
    "rids": [
+    "U05-fifth2-offbyone:0183",
+    "U05-fifth2-offbyone:0037",
     "docs-root-01:0359",
-    "docs-root-01:0358"
+    "docs-root-01:0358",
+    "docs-root-01:0175"
    ],
    "status": "PASS",
-   "window": "C_none stride X = -255,255 + 509 i (1,003); oracle window 510,510; named witnesses",
-   "observed": "C_none refuses target 34 at gate 3 on 1,003 of 1,003 ('declare a sister at 17'); unguarded g mod 34 wrong on 480,480 of 510,510; mutants 480,480 each; witnesses (0, M*60061), (0, M(M+1)), (1, 30031) as stated; the splice is refused at O8 and would read 8 instead of 0",
-   "note": null
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5",
+   "observed": "gates 7, mismatches 0 | C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8",
+   "note": ""
   },
   {
    "id": "N8.2d",
-   "claim": "Far sources to 10^150 are read exactly (transduce(34), q17, boundary_X) and the repository script's ten sources give the ordered tray [X mod b] for b in 34, 7066, 4, 34, 10.",
+   "claim": "far sources, the repository script's ten sources, the ordered tray [CRAM run]",
    "rids": [
     "U05-fifth2-offbyone:0183",
-    "U05-fifth2-offbyone:0037"
+    "U05-fifth2-offbyone:0037",
+    "docs-root-01:0359",
+    "docs-root-01:0358",
+    "docs-root-01:0175"
    ],
    "status": "PASS",
-   "window": "20,001 signed sources +-i*10^146, i = 0..10,000, in C_60061 and C_ext17; ten named sources in C_60061",
-   "observed": "20,001 signed sources to 10^150 exact in C_60061 and C_ext17; ten script sources give the tray [X mod b]; 0 vs M*60061 differ only at target 4 (0 vs 2)",
-   "note": null
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5",
+   "observed": "gates 3, mismatches 0 | 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b",
+   "note": ""
   },
   {
    "id": "N8.3a",
-   "claim": "Document formulation (D): rung t read from (M, A_t) wraps to 0 at X = j*M*A_t and rung t+1 resolves K = j*A_t; signed mirror; three mutants fail (T03b).",
+   "claim": "rung-wrap and capacity-alias edges, document formulation (D) (T03b) [offline batch inside the CRAM run]",
    "rids": [
     "U05-fifth2-offbyone:0103",
     "U05-fifth2-offbyone:0107",
     "U05-fifth2-offbyone:0108"
    ],
    "status": "PASS",
-   "window": "t = 0, 1, 2 gated, t = 3, 4 recorded; j = 1, 2, 3 and negatives; exact big integers",
-   "observed": "A_0..A_5 have 5, 9, 18, 36, 72, 144 digits; rung t wraps to 0 at j*M*A_t in 9 of 9 and rung t+1 reads K = j*A_t in 9 of 9; mirror 9 of 9; three mutants fail 9 of 9 each",
-   "note": null
+   "window": "rungs t = 0..4, both formulations on their own windows",
+   "observed": "gates 3, mismatches 0 | rung t wraps 9 of 9, rung t+1 resolves 9 of 9, mirror 9 of 9; digits 5, 9, 18, 36, 72, 144",
+   "note": ""
   },
   {
    "id": "N8.3b",
-   "claim": "Contract formulation (C): ingest binds the smallest rung with |floor(X/P)| < P/2 and recovers X; the lifted-pair alias j*P_{t+1} is resolved by a higher rung; the rung-0 silent read is wrong without the lift.",
+   "claim": "the contract's lifted pair, formulation (C) [CRAM run through the contract]",
    "rids": [
+    "U05-fifth2-offbyone:0103",
     "U05-fifth2-offbyone:0107",
     "U05-fifth2-offbyone:0108"
    ],
    "status": "PASS",
-   "window": "18 points j*M*A_t (+-), 9 alias points j*P_{t+1}, t = 0, 1, 2; capacity table t = 0..4",
-   "observed": "18 of 18 bound at the smallest rung with K_signed = floor(X/P) and boundary_X = X; alias j*P_{t+1} 9 of 9 recovered by a higher rung; rung-0 silent read wrong 3 of 3; star-dropped states: ['T03f', 'T03f', 'T03f']",
-   "note": null
+   "window": "rungs t = 0..4, both formulations on their own windows",
+   "observed": "gates 3, mismatches 0 | 18 of 18 bound exactly; alias boundary 9 of 9 lifted; no-lift reads 0 on 3 of 3; admit of star-dropped state: gate 4 (T03f): defect D_260 != 0",
+   "note": ""
   },
   {
    "id": "N8.4a",
-   "claim": "B8 = S6 u {17, 19}: C8 = 9,699,690, 69 single classes, ball 70, 2,072,070 single and 58,258,200 double fault words, d_min = 3.",
+   "claim": "B8 setup, counts and the code distance [offline batch inside the CRAM run]",
    "rids": [
     "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
     "U04-prime-family:0043",
-    "U06-briefing-cascade:0020",
-    "U06-briefing-cascade:0066"
-   ],
-   "status": "PASS",
-   "window": "all 30,030 codewords, all 2,072,070 single-fault words, all D in [1, 30,029]",
-   "observed": "C8 = 9,699,690 = 38*51*65*77; counts 69 / 70 / 2,072,070 / 1,940 / 58,258,200 / 60,330,270; 30,030 distinct codewords, 2,072,070 distinct single-fault words, none a codeword; max agree 5 so d_min = 3; N3 = 1,307,269",
-   "note": null
-  },
-  {
-   "id": "N8.4b",
-   "claim": "H1 (70 lanewise hypotheses) heals all 2,072,070 single-fault words, 0 wrong, 0 ambiguous.",
-   "rids": [
-    "U06-briefing-cascade:0020",
     "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "exhaustive, 69 classes x 30,030 words x 70 hypotheses",
-   "observed": "H1 heals 2,072,070 of 2,072,070 single-fault words, 0 wrong / 0 ambiguous / 0 empty, every class 30,030 of 30,030, the injected hypothesis passes alone, equal to the ball-inversion oracle; halved-delta mutant leaves 1,051,050 EMPTY",
-   "note": null
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 4, mismatches 0 | C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3",
+   "note": ""
+  },
+  {
+   "id": "N8.4b",
+   "claim": "H1, the lanewise-hypothesis healer, on every single-fault word [offline batch inside the CRAM run]",
+   "rids": [
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
+   ],
+   "status": "PASS",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 4, mismatches 0 | 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty",
+   "note": ""
   },
   {
    "id": "N8.4c",
-   "claim": "H2 (4-block leave-one-out, blocks 38, 51, 65, 77) heals all single-fault words, equals H1, localises the faulted lane; leave-one-out minimum 125,970 > 30,030.",
+   "claim": "H2, the 4-block healer, and H1 = H2 [offline batch inside the CRAM run]",
    "rids": [
-    "U06-briefing-cascade:0066"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "exhaustive, 2,072,070 single-fault + 30,030 clean words",
-   "observed": "leave-one-out products 255,255 / 190,190 / 149,226 / 125,970; H2 heals 2,072,070 of 2,072,070 (0 wrong / ambiguous / empty), equals H1 on 2,102,100 of 2,102,100, localises the injected lane on all; without the filter 592,930 AMBIGUOUS",
-   "note": null
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 5, mismatches 0 | H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous",
+   "note": ""
   },
   {
    "id": "N8.4d",
-   "claim": "T10u: no false corrections on uncorrupted words.",
+   "claim": "T10u, no false corrections on uncorrupted words [offline batch inside the CRAM run]",
    "rids": [
-    "U06-briefing-cascade:0020"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "all 30,030 clean words",
-   "observed": "0 false corrections: H1 CLEAN on 30,030 of 30,030, H2 CLEAN on 30,030; without the no-fault hypothesis EMPTY on 30,030 of 30,030; contract admits 30,030 of 30,030",
-   "note": null
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 3, mismatches 0 | 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty",
+   "note": ""
   },
   {
    "id": "N8.4e",
-   "claim": "T10m (negative control, lane 19 dropped): 1,513,050 words ambiguous or empty.",
+   "claim": "T10m, lane 19 dropped (negative control: what lane 19 guards) [offline batch inside the CRAM run]",
    "rids": [
-    "U06-briefing-cascade:0020"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "P7: 51 classes x 30,030 = 1,531,530 words; P8: 69 classes x 30,030 = 2,072,070 words",
-   "observed": "lane 19 dropped: 1,513,050 of 1,531,530 single-fault words ambiguous or empty (source 1,513,050), 18,480 healed; with all 69 classes again 1,513,050 (540,540 lane-19 faults unseen); oracle = H1' on every word; first-pass mutant WRONG on 1,051,050",
-   "note": "The source's 1,513,050 is reproduced exactly under the reading 'single faults of the seven lanes {2,...,17}' and again over all 69 classes with lane-19 faults passing unseen."
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 5, mismatches 0 | lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed",
+   "note": ""
   },
   {
    "id": "N8.4f",
-   "claim": "T10d detect-only: 60,330,270 single- and double-fault words all fail the no-fault check, 0 misses; the contract refuses them.",
+   "claim": "T10d detect-only [offline batch inside the CRAM run, plus CRAM-run contract routing]",
    "rids": [
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
     "U06-briefing-cascade:0020",
-    "U04-prime-family:0043"
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "exhaustive 2,009 classes x 30,030; contract on all singles + clean + 601,400 stride doubles (X = 97 i)",
-   "observed": "NF flags 60,330,270 of 60,330,270 (2,009 classes all 30,030 of 30,030); contract refuses 2,072,070 singles and 601,400 stride doubles at T03f, admits 30,030 clean, agreement 2,703,500 of 2,703,500; seven-lane mutants miss 1,818,042 and 1,702,986 doubles; one check lane misses 2,358,582 / 2,183,466",
-   "note": null
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 7, mismatches 0 | 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean",
+   "note": ""
   },
   {
    "id": "N8.4g",
-   "claim": "Alias barrier C8/19 = 510,510: every Y in [30,030, 510,510) is rejected and 510,510 is the first alias; per-lane barriers C8/p.",
+   "claim": "the alias barrier C8/19 = 510,510 and the rejection window [offline batch inside the CRAM run]",
    "rids": [
-    "U06-briefing-cascade:0020"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "Y in [30,030, 510,510) and [510,510, 540,540); per lane Y in [30,030, C8/p]; recorded [30,030, 1,100,000)",
-   "observed": "barrier C8/19 = 510,510; 480,480 of 480,480 Y in [30,030, 510,510) rejected; first alias 510,510 (X = 0 via lane 19), all 30,030 of [510,510, 540,540) alias; per-lane barriers exact; 150,150 Y of [30,030, 1,100,000) within distance 1; lane-19-dropped mutant lets 480,480 through",
-   "note": null
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 5, mismatches 0 | 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered",
+   "note": ""
   },
   {
    "id": "N8.4h",
-   "claim": "H1 through the contract on a deterministic subset equals the list NF and heals every word.",
+   "claim": "H1 through the contract on a deterministic subset [CRAM run]",
    "rids": [
-    "U06-briefing-cascade:0020"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "X = 211 i (143) x 69 classes = 9,867 words x 70 hypotheses = 690,690 admissions",
-   "observed": "690,690 contract admissions equal the list NF; H1 through the contract heals 9,867 of 9,867 with exactly the injected hypothesis; clean 143 of 143; next-lane mutant heals 7,293",
-   "note": "The next-lane mutant still heals 7,293 words: for those a different hypothesis lands on the injected correction once shifted onto the next lane (recorded)."
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 4, mismatches 0 | 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0",
+   "note": ""
   },
   {
    "id": "N8.4i",
-   "claim": "Double-fault limits: words within distance 1 of another codeword = 6 x N3 (recorded; internal consistency gated).",
+   "claim": "double-fault limits (recorded; internal consistency gated) [offline batch inside the CRAM run]",
    "rids": [
-    "U06-briefing-cascade:0020"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0066",
+    "U06-briefing-cascade:0020",
+    "U04-prime-family:0043",
+    "U04-prime-family:0044"
    ],
    "status": "PASS",
-   "window": "all 1,940 double classes x 30,030 = 58,258,200 words",
-   "observed": "7,843,614 of 58,258,200 double-fault words lie within distance 1 of another codeword (= 6 x N3, N3 = 1,307,269); 50,414,586 are detected-uncorrectable",
-   "note": null
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes",
+   "observed": "gates 1, mismatches 0 | miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586",
+   "note": ""
   },
   {
    "id": "N8.5a",
-   "claim": "9,970 and 40,000 are 16-bit values at Hamming distance 2 on B8 (lanes 17, 19 only) and distance 3 with lane 23.",
+   "claim": "the pixel pair 9,970 and 40,000 [offline batch inside the CRAM run]",
    "rids": [
-    "U05-fifth2-offbyone:0029"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0020"
    ],
    "status": "PASS",
-   "window": "the named pair",
-   "observed": "40,000 - 9,970 = 30,030; the words differ only on lanes 17 and 19 (deltas 9, 9); lane 23 separates them (3 vs 11)",
-   "note": null
+   "window": "the 16-bit domain [0, 65,536)",
+   "observed": "gates 3, mismatches 0 | differ only on 17 and 19 (deltas 9, 9); lane 23 gives 3 vs 11, distance 3",
+   "note": ""
   },
   {
    "id": "N8.5b",
-   "claim": "On [0, 65,536) B8 has minimum distance 2 and B8 u {23} distance 3; the 'n-2 subset' reading holds; the literal 'raise' of the worst-case 7-lane product is not observed (equal 510,510).",
+   "claim": "the 16-bit domain, B8 versus B8 u {23} [offline batch inside the CRAM run]",
    "rids": [
-    "U05-fifth2-offbyone:0029"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0020"
    ],
    "status": "PASS",
-   "window": "all D in [1, 65,535]; brute force X = 1009 i against all Y",
-   "observed": "16-bit minimum distance B8 = 2, B8 u {23} = 3; 6 differences with six-lane agreement, 121,686 pairs at distance 2; min 6-lane product of B8 30,030 <= 65,535, min 7-lane product of B8 u {23} 510,510 > 65,535; worst-case 7-lane product 510,510 before and after lane 23",
-   "note": "b5 passes as the gate states (the two worst-case 7-lane products are equal); the literal word 'raise' is therefore reported not observed in DAG node N8.D3."
+   "window": "the 16-bit domain [0, 65,536)",
+   "observed": "gates 4, mismatches 0 | B8 distance 2 (six D values, 121686 pairs), B8+23 distance 3",
+   "note": "Gate b5 records that the worst-case 7-lane product is 510,510 for B8 and for B8 u {23}; the literal word 'raise' is DAG node N8.D3."
   },
   {
    "id": "N8.5c",
-   "claim": "Exact 16-bit undetected double faults: B8 = 2 x pairs at distance 2 (> 0), B8 u {23} = 0; ball keys of B8 u {23} all distinct.",
+   "claim": "the exact 16-bit double-fault miscorrection / undetected counts [offline batch inside the CRAM run]",
    "rids": [
-    "U05-fifth2-offbyone:0029"
+    "U05-fifth2-offbyone:0029",
+    "U06-briefing-cascade:0020"
    ],
    "status": "PASS",
-   "window": "exhaustive 65,536 words x 1,940 (B8) and 3,458 (B8 u {23}) double classes, 69 and 91 single classes",
-   "observed": "B8 on 16 bits: 0 undetected singles, 243,372 undetected doubles = 2 x 121,686 distance-2 pairs, 243,372 words in two balls; B8 u {23}: 0 and 0 over 3,458 classes, 6,029,312 ball keys all distinct; dropped-agreement mutant admits 12,111,942",
-   "note": null
+   "window": "the 16-bit domain [0, 65,536)",
+   "observed": "gates 4, mismatches 0 | B8: 0 undetected singles, 243372 undetected doubles; B8+23: 0 and 0",
+   "note": ""
   }
  ],
  "connections": [
   {
    "rid": "U05-fifth2-offbyone:0178",
    "edge": {
-    "lanes": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13"
-    ]
+    "family": "signed boundary read of the star pair"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.1a",
+   "result": "holds in the window: gates 3, mismatches 0 | 363456 integers, 0 mismatches by both routes; pow(M,-1,A) = -e mod A on 6 of 6 pairs",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0179",
+   "edge": {
+    "family": "signed boundary read of the star pair"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.1a",
+   "result": "holds in the window: gates 3, mismatches 0 | 363456 integers, 0 mismatches by both routes; pow(M,-1,A) = -e mod A on 6 of 6 pairs",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0178",
+   "edge": {
+    "family": "signed boundary read of the star pair"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.1b",
+   "result": "holds in the window: gates 3, mismatches 0 | exact on 90864 of 363456 (= 1/4); j counts M(A+1)/2, MA, MA, M(A-1)/2",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0179",
+   "edge": {
+    "family": "signed boundary read of the star pair"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.1b",
+   "result": "holds in the window: gates 3, mismatches 0 | exact on 90864 of 363456 (= 1/4); j counts M(A+1)/2, MA, MA, M(A-1)/2",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0178",
+   "edge": {
+    "family": "signed boundary read of the star pair"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.1c",
+   "result": "holds in the window: gates 3, mismatches 0 | mutant agrees on 2016, disagrees on 361440 of 363456",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0179",
+   "edge": {
+    "family": "signed boundary read of the star pair"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.1c",
+   "result": "holds in the window: gates 3, mismatches 0 | mutant agrees on 2016, disagrees on 361440 of 363456",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0178",
+   "edge": {
+    "family": "signed boundary read of the star pair"
    },
    "basis": "COMPUTED",
    "test": "N8.1d",
-   "result": "holds",
-   "window": "200,051 X of [-10^12, 10^12], both star orientations"
+   "result": "holds in the window: gates 3, mismatches 0 | 200051 sources x 2 orientations: 0 failures; sign-swap wrong on {'adj': 200035, 'low': 200036}, no-lift wrong on {'adj': 199952, 'low': 199956}",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
   },
   {
-   "rid": "docs-root-01:0359",
+   "rid": "U05-fifth2-offbyone:0179",
    "edge": {
-    "lanes": [
-     "2"
-    ]
+    "family": "signed boundary read of the star pair"
    },
    "basis": "COMPUTED",
-   "test": "N8.2b",
-   "result": "holds",
-   "window": "510,510 signed X x 3 configurations; target 34 = 2 x 17, lane 2 = d of sister 34, K mod 17 from the 17-reading"
+   "test": "N8.1d",
+   "result": "holds in the window: gates 3, mismatches 0 | 200051 sources x 2 orientations: 0 failures; sign-swap wrong on {'adj': 200035, 'low': 200036}, no-lift wrong on {'adj': 199952, 'low': 199956}",
+   "window": "signed windows [-2MA, 2MA) for M in {6, 36, 210}; |X| <= 10^12 through the contract at M = 30,030"
   },
   {
    "rid": "U05-fifth2-offbyone:0183",
    "edge": {
-    "lanes": [
-     "2"
-    ]
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0037",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0359",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0358",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0175",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2a",
+   "result": "holds in the window: gates 5, mismatches 0 | (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0183",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2b",
+   "result": "holds in the window: gates 6, mismatches 0 | 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0037",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2b",
+   "result": "holds in the window: gates 6, mismatches 0 | 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0359",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2b",
+   "result": "holds in the window: gates 6, mismatches 0 | 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0358",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2b",
+   "result": "holds in the window: gates 6, mismatches 0 | 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0175",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2b",
+   "result": "holds in the window: gates 6, mismatches 0 | 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0183",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2c",
+   "result": "holds in the window: gates 7, mismatches 0 | C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0037",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2c",
+   "result": "holds in the window: gates 7, mismatches 0 | C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0359",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2c",
+   "result": "holds in the window: gates 7, mismatches 0 | C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0358",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2c",
+   "result": "holds in the window: gates 7, mismatches 0 | C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "docs-root-01:0175",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.2c",
+   "result": "holds in the window: gates 7, mismatches 0 | C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0183",
+   "edge": {
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
    },
    "basis": "COMPUTED",
    "test": "N8.2d",
-   "result": "holds",
-   "window": "20,001 signed sources to 10^150"
+   "result": "holds in the window: gates 3, mismatches 0 | 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
   },
   {
-   "rid": "U06-briefing-cascade:0020",
+   "rid": "U05-fifth2-offbyone:0037",
    "edge": {
-    "lanes": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13"
-    ]
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
    },
    "basis": "COMPUTED",
-   "test": "N8.4a",
-   "result": "holds",
-   "window": "all codewords and single-fault words of B8 = S6 u {17, 19}"
+   "test": "N8.2d",
+   "result": "holds in the window: gates 3, mismatches 0 | 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
   },
   {
-   "rid": "U06-briefing-cascade:0066",
+   "rid": "docs-root-01:0359",
    "edge": {
-    "lanes": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13"
-    ]
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
    },
    "basis": "COMPUTED",
-   "test": "N8.4c",
-   "result": "holds",
-   "window": "blocks (2,19), (3,17), (5,13), (7,11) over every single-fault word"
+   "test": "N8.2d",
+   "result": "holds in the window: gates 3, mismatches 0 | 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
   },
   {
-   "rid": "U06-briefing-cascade:0020",
+   "rid": "docs-root-01:0358",
    "edge": {
-    "lanes": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13"
-    ]
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
    },
    "basis": "COMPUTED",
-   "test": "N8.4f",
-   "result": "holds",
-   "window": "60,330,270 fault words"
+   "test": "N8.2d",
+   "result": "holds in the window: gates 3, mismatches 0 | 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
   },
   {
-   "rid": "U04-prime-family:0043",
+   "rid": "docs-root-01:0175",
    "edge": {
-    "lanes": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13"
-    ]
+    "family": "order-34 boundary triple (q17, phase34, phase10)"
    },
    "basis": "COMPUTED",
-   "test": "N8.4g",
-   "result": "holds",
-   "window": "Y in [30,030, C8/p] per lane"
+   "test": "N8.2d",
+   "result": "holds in the window: gates 3, mismatches 0 | 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b",
+   "window": "one full signed period of 510,510 per configuration; far sources up to rung 5"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0103",
+   "edge": {
+    "family": "rung tower A_t = P_t + 1"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.3a",
+   "result": "holds in the window: gates 3, mismatches 0 | rung t wraps 9 of 9, rung t+1 resolves 9 of 9, mirror 9 of 9; digits 5, 9, 18, 36, 72, 144",
+   "window": "rungs t = 0..4, both formulations on their own windows"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0107",
+   "edge": {
+    "family": "rung tower A_t = P_t + 1"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.3a",
+   "result": "holds in the window: gates 3, mismatches 0 | rung t wraps 9 of 9, rung t+1 resolves 9 of 9, mirror 9 of 9; digits 5, 9, 18, 36, 72, 144",
+   "window": "rungs t = 0..4, both formulations on their own windows"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0108",
+   "edge": {
+    "family": "rung tower A_t = P_t + 1"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.3a",
+   "result": "holds in the window: gates 3, mismatches 0 | rung t wraps 9 of 9, rung t+1 resolves 9 of 9, mirror 9 of 9; digits 5, 9, 18, 36, 72, 144",
+   "window": "rungs t = 0..4, both formulations on their own windows"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0103",
+   "edge": {
+    "family": "rung tower A_t = P_t + 1"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.3b",
+   "result": "holds in the window: gates 3, mismatches 0 | 18 of 18 bound exactly; alias boundary 9 of 9 lifted; no-lift reads 0 on 3 of 3; admit of star-dropped state: gate 4 (T03f): defect D_260 != 0",
+   "window": "rungs t = 0..4, both formulations on their own windows"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0107",
+   "edge": {
+    "family": "rung tower A_t = P_t + 1"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.3b",
+   "result": "holds in the window: gates 3, mismatches 0 | 18 of 18 bound exactly; alias boundary 9 of 9 lifted; no-lift reads 0 on 3 of 3; admit of star-dropped state: gate 4 (T03f): defect D_260 != 0",
+   "window": "rungs t = 0..4, both formulations on their own windows"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0108",
+   "edge": {
+    "family": "rung tower A_t = P_t + 1"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.3b",
+   "result": "holds in the window: gates 3, mismatches 0 | 18 of 18 bound exactly; alias boundary 9 of 9 lifted; no-lift reads 0 on 3 of 3; admit of star-dropped state: gate 4 (T03f): defect D_260 != 0",
+   "window": "rungs t = 0..4, both formulations on their own windows"
   },
   {
    "rid": "U05-fifth2-offbyone:0029",
    "edge": {
     "lanes": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13"
-    ]
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4a",
+   "result": "holds in the window: gates 4, mismatches 0 | C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4a",
+   "result": "holds in the window: gates 4, mismatches 0 | C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4a",
+   "result": "holds in the window: gates 4, mismatches 0 | C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4a",
+   "result": "holds in the window: gates 4, mismatches 0 | C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4a",
+   "result": "holds in the window: gates 4, mismatches 0 | C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4b",
+   "result": "holds in the window: gates 4, mismatches 0 | 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4c",
+   "result": "holds in the window: gates 5, mismatches 0 | H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4c",
+   "result": "holds in the window: gates 5, mismatches 0 | H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4c",
+   "result": "holds in the window: gates 5, mismatches 0 | H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4c",
+   "result": "holds in the window: gates 5, mismatches 0 | H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4c",
+   "result": "holds in the window: gates 5, mismatches 0 | H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4d",
+   "result": "holds in the window: gates 3, mismatches 0 | 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4d",
+   "result": "holds in the window: gates 3, mismatches 0 | 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4d",
+   "result": "holds in the window: gates 3, mismatches 0 | 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4d",
+   "result": "holds in the window: gates 3, mismatches 0 | 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4d",
+   "result": "holds in the window: gates 3, mismatches 0 | 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4e",
+   "result": "holds in the window: gates 5, mismatches 0 | lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4e",
+   "result": "holds in the window: gates 5, mismatches 0 | lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4e",
+   "result": "holds in the window: gates 5, mismatches 0 | lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4e",
+   "result": "holds in the window: gates 5, mismatches 0 | lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4e",
+   "result": "holds in the window: gates 5, mismatches 0 | lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4f",
+   "result": "holds in the window: gates 7, mismatches 0 | 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4f",
+   "result": "holds in the window: gates 7, mismatches 0 | 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4f",
+   "result": "holds in the window: gates 7, mismatches 0 | 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4f",
+   "result": "holds in the window: gates 7, mismatches 0 | 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4f",
+   "result": "holds in the window: gates 7, mismatches 0 | 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4g",
+   "result": "holds in the window: gates 5, mismatches 0 | 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4g",
+   "result": "holds in the window: gates 5, mismatches 0 | 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4g",
+   "result": "holds in the window: gates 5, mismatches 0 | 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4g",
+   "result": "holds in the window: gates 5, mismatches 0 | 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4g",
+   "result": "holds in the window: gates 5, mismatches 0 | 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4h",
+   "result": "holds in the window: gates 4, mismatches 0 | 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4h",
+   "result": "holds in the window: gates 4, mismatches 0 | 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4h",
+   "result": "holds in the window: gates 4, mismatches 0 | 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4h",
+   "result": "holds in the window: gates 4, mismatches 0 | 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4h",
+   "result": "holds in the window: gates 4, mismatches 0 | 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4i",
+   "result": "holds in the window: gates 1, mismatches 0 | miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0066",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4i",
+   "result": "holds in the window: gates 1, mismatches 0 | miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4i",
+   "result": "holds in the window: gates 1, mismatches 0 | miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0043",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4i",
+   "result": "holds in the window: gates 1, mismatches 0 | miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U04-prime-family:0044",
+   "edge": {
+    "lanes": [
+     "17",
+     "19"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.4i",
+   "result": "holds in the window: gates 1, mismatches 0 | miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586",
+   "window": "every single-fault word of B8 over [0, 30,030) (2,072,070 words) and the double-fault classes"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19",
+     "23"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | differ only on 17 and 19 (deltas 9, 9); lane 23 gives 3 vs 11, distance 3",
+   "window": "the 16-bit domain [0, 65,536)"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19",
+     "23"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.5a",
+   "result": "holds in the window: gates 3, mismatches 0 | differ only on 17 and 19 (deltas 9, 9); lane 23 gives 3 vs 11, distance 3",
+   "window": "the 16-bit domain [0, 65,536)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19",
+     "23"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.5b",
+   "result": "holds in the window: gates 4, mismatches 0 | B8 distance 2 (six D values, 121686 pairs), B8+23 distance 3",
+   "window": "the 16-bit domain [0, 65,536)"
+  },
+  {
+   "rid": "U06-briefing-cascade:0020",
+   "edge": {
+    "lanes": [
+     "17",
+     "19",
+     "23"
+    ],
+    "family": "B8 extension-lane fault code"
+   },
+   "basis": "COMPUTED",
+   "test": "N8.5b",
+   "result": "holds in the window: gates 4, mismatches 0 | B8 distance 2 (six D values, 121686 pairs), B8+23 distance 3",
+   "window": "the 16-bit domain [0, 65,536)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0029",
+   "edge": {
+    "lanes": [
+     "17",
+     "19",
+     "23"
+    ],
+    "family": "B8 extension-lane fault code"
    },
    "basis": "COMPUTED",
    "test": "N8.5c",
-   "result": "holds",
-   "window": "16-bit domain, exhaustive"
+   "result": "holds in the window: gates 4, mismatches 0 | B8: 0 undetected singles, 243372 undetected doubles; B8+23: 0 and 0",
+   "window": "the 16-bit domain [0, 65,536)"
   },
   {
-   "rid": "U05-fifth2-offbyone:0107",
+   "rid": "U06-briefing-cascade:0020",
    "edge": {
     "lanes": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13"
-    ]
+     "17",
+     "19",
+     "23"
+    ],
+    "family": "B8 extension-lane fault code"
    },
    "basis": "COMPUTED",
-   "test": "N8.3a",
-   "result": "holds",
-   "window": "t = 0, 1, 2, j = 1, 2, 3"
+   "test": "N8.5c",
+   "result": "holds in the window: gates 4, mismatches 0 | B8: 0 undetected singles, 243372 undetected doubles; B8+23: 0 and 0",
+   "window": "the 16-bit domain [0, 65,536)"
   }
  ],
  "dag": [
@@ -415,60 +1377,57 @@
    "id": "N8.D1",
    "claim": "The boundary read recovers X exactly on the whole window [-2MA, 2MA).",
    "test": "N8.1b",
-   "inputs": "six generic star pairs",
-   "gate": "pass: recovered = 4MA; fail: recovered < 4MA (count printed)",
+   "inputs": "M in {6, 36, 210}",
+   "gate": "pass: recovered = 4MA; fail: fewer, count printed",
    "status": "FAIL",
-   "next": "observed 90,864 of 363,456 (= M*A per window, pigeonhole); exact recovery beyond the central period is the lift, shown in N8.1d and N8.3"
+   "next": "observed exact on 90,864 of 363,456 (one quarter, as a two-reading pair must give); the lift (N8.1d, N8.3) is the reading that covers the window and passes"
   },
   {
    "id": "N8.D2",
-   "claim": "The ledger counts T01 400,052 and T03b 24,048 reproduce.",
-   "test": "N8.1d",
-   "inputs": "CRAM_Developer_Architect_Guide_v9_1.md (not in the repository)",
-   "gate": "pass: the ledger's samples give the same counts; fail: other counts",
+   "claim": "The ledger counts T01 400,052 and T03b 24,048.",
+   "test": "none possible here",
+   "inputs": "the ledger CRAM_Developer_Architect_Guide_v9_1.md",
+   "gate": "-",
    "status": "BLOCKED",
-   "next": "owner supplies the ledger or defines the samples"
+   "next": "Acid supplies the ledger or defines the samples"
   },
   {
    "id": "N8.D3",
    "claim": "Lane 23 raises the worst-case 7-lane product to 510,510.",
-   "test": "N8.5b",
-   "inputs": "lanes B8 and B8 u {23}",
-   "gate": "pass: min 7-lane product before < 510,510 = after; fail: otherwise",
+   "test": "N8.5b b5",
+   "inputs": "B8, B8 u {23}",
+   "gate": "pass: before < 510,510 = after",
    "status": "FAIL",
-   "next": "before = after = 510,510; the reading that holds is the n-2 subset reading (6-lane min 30,030 <= 65,535 for B8, 7-lane min 510,510 > 65,535 with lane 23), gated in N8.5b b4; ask the owner which reading was meant"
+   "next": "observed before = after = 510,510 (predicted in the prereg); the n-2 subset reading (6-lane min 30,030 <= 65,535 for B8, 7-lane min 510,510 > 65,535 for B8 u {23}) holds in N8.5b b4; open for Acid's direction on which reading was meant"
   },
   {
    "id": "N8.D4",
-   "claim": "A contract-native 4-block healer (sisters 38, 51, 65, 77 with transduction, no leave-one-out tables) heals every single fault.",
-   "test": "N8.4c",
-   "inputs": "configuration C_blocks (preflight passes; d = 2, 3, 65, 77; reduced moduli 19, 17, 1, 1)",
-   "gate": "pass: 2,072,070 of 2,072,070 healed through the contract; fail: any wrong or ambiguous",
+   "claim": "A contract-native 4-block healer (blocks as sisters 38, 51, 65, 77 with transduction).",
+   "test": "to be written",
+   "inputs": "C_blocks (preflight passes in N8.4c c6)",
+   "gate": "same counts as H2",
    "status": "PENDING",
-   "next": "design the block read through transduce on the two coprime-reduced blocks (19, 17) and the lane locks of 65 and 77"
+   "next": "build the healer on the contract configuration C_blocks"
   },
   {
    "id": "N8.D5",
-   "claim": "tools/verify_order34_native.sh and check_order34_native.py replay.",
-   "test": "N8.2a",
-   "inputs": "Lean + Mathlib + Arb replay",
-   "gate": "pass: the script's own checks pass; fail: any check fails",
+   "claim": "Replay of tools/verify_order34_native.sh and check_order34_native.py.",
+   "test": "replay",
+   "inputs": "Lean + Mathlib + Arb",
+   "gate": "scripts exit 0",
    "status": "BLOCKED",
-   "next": "Mathlib cache host unreachable here (see L2); the integer definitions it uses are tested in N8.2a-d"
+   "next": "run where Lean, Mathlib and an Arb replay are available"
   }
  ],
  "frictions": [
-  "F1 the ledger (T01, T01x, T03b, T09, T10, T10d, T10m, T10u, T37, ...) is not in the repository; its counts are printed beside the recomputed ones and not claimed (T01x 363,456 and T10m 1,513,050 coincide with the recomputed counts; T01 400,052 is printed beside 400,102 here).",
-  "F2 heal_b8_stream_a2 and the 4-block healer are not in the repository; both are independent implementations from the statement; the 'at most one differing lane' filter of H2 is the engineer's reading, and the no-filter mutant leaves 592,930 words ambiguous, so the filter is needed.",
-  "F3 the brief's 'recovers X exactly on the whole window' cannot hold for a two-reading star pair (4MA integers, MA readings); the central period is exact (90,864 of 363,456) and the lift recovers the rest (N8.1d, N8.3).",
-  "F4 the order-34 phase uses K mod 17, not K mod 34: X = 0 and X = M*60,061 read alike on (30,030, 60,061) with K mod 34 = 0 versus 17 (N8.2c c4).",
-  "F5 the contract's own readability message names the sister to declare: 'declare a sister at 17'.",
-  "F6 the document's tower reads rung t from (M, A_t), capacity M*A_t; the contract lifts the shell to (P_t, P_t + 1), capacity P_t*A_t; for t >= 1 the contract's rung-t pair does not wrap at j*M*A_t (capacity table in out.txt).",
-  "F7 the 4-block healer's leave-one-out step works on products of lanes, outside the single internal split 2730 x 11; it is an offline verification tool, not a CRAM path (DAG node N8.D4).",
-  "F8 'Lane 23 raises the worst-case 7-lane product to 510,510': that product is 510,510 with or without lane 23; what lane 23 changes is that 7-lane subsets (min 510,510) instead of 6-lane subsets (min 30,030) must exceed 65,535 (N8.5b, DAG N8.D3).",
-  "F9 Phase 8, T09-T10u and the alias barrier have no register record (the U03 shard ends at line 385); they are cited as U03-fifth-operator:L421-444 and 8471fae9-Off_by_one.txt:L368-386.",
-  "F10 the prereg names numpy integer arrays as the vector tool; numpy is not installed in this container and installing it needs the owner's yes, so run.py uses exact Python integer lists, map / operator and the array module. Same windows and gates; no gate was changed.",
-  "F11 run.py was written by a later session than the prereg (the first session stopped at its usage limit after registering N8). The four upload texts the prereg cites by line (2b252e83, 8471fae9, fcbbc6f5, d55a71ce) are not in this container; no gate reads them, and the quoted line numbers were not re-checked here.",
-  "F12 recorded, not predicted: with one lane dropped the share of single-fault words of the remaining seven lanes that are not uniquely healable is 177,660 / 2,042,040 (lane 2 dropped) up to 1,658,250 / 1,711,710 (lane 13 dropped); lane 17 dropped 1,563,870 / 1,591,590, lane 19 dropped 1,513,050 / 1,531,530."
+  "F1 the ledger (T01, T01x, T03b, T09, T10, T10d, T10m, T10u, T37, ...) is not in the repository; its counts are printed beside the recomputed ones and not claimed.",
+  "F2 heal_b8_stream_a2 and the 4-block healer are not in the repository; both are independent implementations from the statement (COMPUTED-by-independent-implementation); the \"at most one differing lane\" filter of H2 is my reading.",
+  "F3 N8.1b: the brief's \"whole window\" wording cannot hold for a two-reading star pair (4MA integers versus MA readings); the central-period scope is tested and the literal fraction recorded (DAG node N8.D1).",
+  "F4 N8.2: the order-34 phase uses K mod 17, not K mod 34; supplying K mod 17 as K mod 34 would exceed the evidence (the document says so; witness in N8.2c).",
+  "F5 the brief says \"sister 17 or 34 declared as needed\": the contract's own readability message names the sister to declare (\"declare a sister at 17\").",
+  "F6 the document's tower reads each rung from (M, A_t) with capacity M*A_t, the contract lifts the shell to (P_t, P_t + 1) with capacity P_t*A_t; both exact on their own windows.",
+  "F7 the 4-block healer's leave-one-out step works on products of lanes, a design outside the contract's single internal split 2730 x 11; it is therefore an offline verification tool, not a CRAM path (DAG node N8.D4 asks for a contract-native version).",
+  "F8 N8.5's sentence \"which require Lane 23 to raise the worst-case 7-lane product to 510,510 > 65,535\": the worst-case 7-lane product of B8 is already 510,510 (= C8/19) and does not change when lane 23 is added; what lane 23 changes is the subset size that must exceed the range (six lanes for B8, which fails since 30,030 <= 65,535, seven lanes for nine lanes, which holds since 510,510 > 65,535). Tested in N8.5b and DAG node N8.D3 (literal \"raise\" is recorded as not observed).",
+  "F9 Phase 8, T09-T10u and the alias barrier have no register record (the U03 shard ends at line 385); cited as U03-fifth-operator:L421-444 and 8471fae9-Off_by_one.txt:L368-386."
  ]
 }

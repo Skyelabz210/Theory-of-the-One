@@ -1,0 +1,80 @@
+preregistration text sha256 d8f0c7cc322d6cde1600ecc89c37eb40f4562d1a029e268aab69a87fbaa11dd0 (the registered file equals the regenerated text)
+CY1 [offline exact-integer batch (K reads at the star pair (H, H+1); the oracle is floor division on signed X)]
+
+== CY1.1 ==
+  claim: Proposition 1 of the paper: for A = H + 1 and X = H*K + r (K = X // H, r = X % H), s = X % A satisfies K = r - s (mod A). Prime or composite A alike.
+  window: every H in 2..200 and every X in [-2H(H+1), 2H(H+1)) (signed): 10,827,192 pairs (H, X). Vacuity guard: two mutants of the identity are run on the same window, (m1) the opposite orientation K = s - r and (m2) s read mod H + 2 instead of H + 1, and each must disagree with the oracle at one pair or more
+  GATE pairs (H, X) ok | got 10827192 | want 10827192
+  GATE exceptions to K = r - s (mod H+1) ok | got 0 | want 0
+  GATE mutant m1 opposite orientation K = s - r ok | refused as it must be: disagrees with the oracle at 10,706,800 of 10,827,192 pairs
+  GATE mutant m2 s read mod H + 2 ok | refused as it must be: disagrees with the oracle at 10,765,706 of 10,827,192 pairs
+  observed: 10,827,192 pairs over H = 2..200, 0 exceptions (first: None); mutant disagreements m1 10,706,800, m2 10,765,706
+
+== CY1.2 ==
+  claim: Predecessor anchor B = H - 1 (H >= 3): K = s_B - r (mod B) with s_B = X % B.
+  window: every H in 3..200 and every X in [-2H(H-1), 2H(H-1)) (signed): 10,666,392 pairs (H, X). Vacuity guard: the mutant K = r - s (the adjacent orientation applied at the predecessor) is run on the same window and must disagree with the oracle at one pair or more
+  GATE pairs (H, X) ok | got 10666392 | want 10666392
+  GATE exceptions to K = s_B - r (mod H-1) ok | got 0 | want 0
+  GATE mutant m1 K = r - s at the predecessor ok | refused as it must be: disagrees with the oracle at 10,546,008 of 10,666,392 pairs
+  observed: 10,666,392 pairs over H = 3..200, 0 exceptions (first: None); mutant disagreements 10,546,008
+
+== CY1.3 ==
+  claim: The contract's star-anchor law at shell H: for A = c*H + e (e = +1 or -1, A >= 2), K = e*c*(r - s) (mod A); and the inverse of H is read by inspection: H * (-e*c) = 1 (mod A). At c = 1, e = +1, H = 36 this is the cylinder: 36 * 36 = 1,296 = 35 * 37 + 1.
+  window: H in 2..40, c in 1..6, e in {+1, -1} with A >= 2 (467 triples), every X in [-2HA, 2HA) (signed): 3,719,344 pairs; the inspection law on all 467 triples. Vacuity guard: the mutants (m1) K = c*(r - s) (the sign e dropped) and (m2) K = e*(r - s) (the factor c dropped) are run on the same window and each must disagree at one pair or more
+  GATE triples (H, c, e) ok | got 467 | want 467
+  GATE pairs (triple, X) ok | got 3719344 | want 3719344
+  GATE exceptions to K = e*c*(r - s) (mod A) ok | got 0 | want 0
+  GATE inspection H * (-e*c) = 1 (mod A) fails ok | got 0 | want 0
+  GATE gcd(H, A) != 1 ok | got 0 | want 0
+  GATE the cylinder: 36 * 36 and divmod by 37 ok | got (1296, (35, 1)) | want (1296, (35, 1))
+  GATE mutant m1 sign e dropped ok | refused as it must be: disagrees with the oracle at 1,815,576 of 3,719,344 pairs
+  GATE mutant m2 factor c dropped ok | refused as it must be: disagrees with the oracle at 3,490,432 of 3,719,344 pairs
+  observed: 467 triples, 3,719,344 pairs, 0 exceptions (first: None), 0 inspection failures; mutant disagreements m1 1,815,576, m2 3,490,432
+
+== CY1.4 ==
+  claim: (a) Update Law at the cylinder: if both readings (r = X mod H, s = X mod (H+1)) are stepped by the same integer v, each reduced mod its own modulus, then K re-derived as (r - s) mod (H+1) equals the oracle K(X + v) mod (H+1). (b) The oracle's K = X // H changes by exactly one under a unit step iff r = H - 1, and by zero otherwise (the paper's 'only at r = 35' at H = 36).
+  window: (a) H in 2..100, v in [-(2H+1), 2H+1], X in [-3H, 3H): 8,211,258 triples; (b) H in 2..100, X in [-3H, 3H): 30,294 pairs. Vacuity guard: (m1) the single-tray step, in which the 37-reading is not stepped (the cylinder form of the contract's T08b), and (m2) the step law 'K changes iff r = H - 2' are run on the same windows and each must disagree at one triple or pair or more
+  GATE triples (H, X, v) ok | got 8211258 | want 8211258
+  GATE exceptions to the joint step (a) ok | got 0 | want 0
+  GATE pairs (H, X) ok | got 30294 | want 30294
+  GATE exceptions to 'K moves by one iff r = H - 1' (b) ok | got 0 | want 0
+  GATE mutant m1 single-tray step (the 37-reading not stepped) ok | refused as it must be: disagrees with the oracle at 8,120,376 of 8,211,258 triples
+  GATE mutant m2 'K moves iff r = H - 2' ok | refused as it must be: disagrees with the oracle at 1,188 of 30,294 pairs
+  observed: (a) 8,211,258 triples, 0 exceptions (first: None); (b) 30,294 pairs, 0 exceptions, K moved at 594 of them; mutant disagreements m1 8,120,376, m2 1,188
+
+== CY1.5 ==
+  claim: Observation fibres at 36 | 37: O(X) = (X mod 36, X mod 37) has period 1,332; K mod 37 is a function of O; K itself is not (K(X + 1332) = K(X) + 37); and X mod b is a function of O exactly for the 18 divisors b of 1,332.
+  window: X in [-3000, 3000), b in 1..3000 (a dictionary from O to X mod b is built for every b)
+  GATE b for which X mod b is a function of (X mod 36, X mod 37) ok | got [1, 2, 3, 4, 6, 9, 12, 18, 36, 37, 74, 111, 148, 222, 333, 444, 666, 1332] | want [1, 2, 3, 4, 6, 9, 12, 18, 36, 37, 74, 111, 148, 222, 333, 444, 666, 1332]
+  GATE number of such b ok | got 18 | want 18
+  GATE K mod 37 is a function of O ok | got True | want True
+  GATE K itself is not a function of O ok | 1332 of 1332 observation classes carry more than one K
+  GATE K(X + 1332) - K(X) = 37 failures ok | got 0 | want 0
+  GATE distinct observation classes in the window ok | got 1332 | want 1332
+  observed: 18 divisors of 1332 found as functions; K mod 37 function: True; classes with more than one K: 1332 of 1332; window 6000 values
+
+== CY1.6 ==
+  claim: The contract's readability rule carried to the cylinder (shell 36, one anchor 37 with d = gcd(36, 37) = 1): a target b is readable iff h_b = b / gcd(36, b) divides 37, that is h_b is 1 or 37; this set equals the 18 divisors of 1,332 found by the fibre test of CY1.5.
+  window: b in 1..3000
+  GATE readable set equals the fibre set of CY1.5 ok | got [1, 2, 3, 4, 6, 9, 12, 18, 36, 37, 74, 111, 148, 222, 333, 444, 666, 1332] | want [1, 2, 3, 4, 6, 9, 12, 18, 36, 37, 74, 111, 148, 222, 333, 444, 666, 1332]
+  GATE size of the readable set ok | got 18 | want 18
+  GATE fibre-readable targets with h_b not in {1, 37} ok | got [] | want []
+  observed: 18 readable targets; h_b in {1, 37} and X mod b a function of O coincide on b = 1..3000
+
+== CY1.7 ==
+  claim: The paper's warning that saturating subtraction is invalid, quantified: over the 1,332 states X in [0, 1332), max(0, r - s) differs from the class (r - s) mod 37 exactly at the states with r < s, and there are 666 of them (exactly half); at the other 666 the two agree.
+  window: the 1,332 states
+  GATE states where max(0, r - s) differs equal the states with r < s ok | got True | want True
+  GATE number of differing states ok | got 666 | want 666
+  GATE number of agreeing states ok | got 666 | want 666
+  observed: 666 of 1332 states differ (exactly those with r < s); 666 agree
+
+##### SUMMARY #####
+RESULT CY1.1 PASS | gates 4, mismatches 0 | 10,827,192 pairs over H = 2..200, 0 exceptions (first: None); mutant disagreements m1 10,706,800, m2 10,765,706
+RESULT CY1.2 PASS | gates 3, mismatches 0 | 10,666,392 pairs over H = 3..200, 0 exceptions (first: None); mutant disagreements 10,546,008
+RESULT CY1.3 PASS | gates 8, mismatches 0 | 467 triples, 3,719,344 pairs, 0 exceptions (first: None), 0 inspection failures; mutant disagreements m1 1,815,576, m2 3,490,432
+RESULT CY1.4 PASS | gates 6, mismatches 0 | (a) 8,211,258 triples, 0 exceptions (first: None); (b) 30,294 pairs, 0 exceptions, K moved at 594 of them; mutant disagreements m1 8,120,376, m2 1,188
+RESULT CY1.5 PASS | gates 6, mismatches 0 | 18 divisors of 1332 found as functions; K mod 37 function: True; classes with more than one K: 1332 of 1332; window 6000 values
+RESULT CY1.6 PASS | gates 3, mismatches 0 | 18 readable targets; h_b in {1, 37} and X mod b a function of O coincide on b = 1..3000
+RESULT CY1.7 PASS | gates 3, mismatches 0 | 666 of 1332 states differ (exactly those with r < s); 666 agree
+nodes 7, FAIL 0

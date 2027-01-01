@@ -1,0 +1,40 @@
+PREREGISTERED (30 Dec 2026). LENSING, FOLLOW-UP TO PART A. Same beam, same disc (radius 7, b = 9).
+Seen before this text: the ladder c0 -> c0+1 turns towards the disc already at 2 -> 3 and stays there to 27 -> 28; only 1 -> 2 goes away.
+D1 (the ratio decides, not the step count). By the exact frequency form the disc's index depends on the ratio at low frequency. Prediction: ratio 2
+   goes away at 4 -> 8 and 8 -> 16 on every screen, as 1 -> 2 did; ratio 3/2 comes in at 4 -> 6 and 8 -> 12 on every screen, as 2 -> 3 did.
+D2 (where it turns). c0 = 12, inner multiple 13..24 and 30, 36: the ratio at which each screen changes sign is reported.
+D3 (gradual rise to the same doubling). c = 12 + floor(12 (R - r)/R) inside radius R, 24 at the centre: prediction, toward on every screen at R = 7 and
+   at R = 14, although its centre is a full doubling.
+Mutant: D3's hill with its centre on the axis (b = 0) must give exactly 0.
+sha256 of preregistration: 51961fbefbb11ba45b8857f5aaf6b63b2fc049059f5aa1052d44ebbad5da53d0 
+
+disc, outer -> inner | displacement at x = 70, 85, 100 (+ = toward)
+   4 ->  8 (ratio 2) | +0.089233, -0.644032, -3.128105
+   8 -> 16 (ratio 2) | +0.104887, -0.676593, -3.241340
+   4 ->  6 (ratio 3/2) | +0.375198, +0.871373, +0.696396
+   8 -> 12 (ratio 3/2) | +0.399570, +0.855326, +0.677154
+  12 -> 13 (ratio 13/12) | +0.070154, +0.355341, +0.630088
+  12 -> 14 (ratio 7/6) | +0.144692, +0.642696, +1.058154
+  12 -> 15 (ratio 5/4) | +0.226156, +0.836429, +1.258812
+  12 -> 16 (ratio 4/3) | +0.307287, +0.931918, +1.245720
+  12 -> 17 (ratio 17/12) | +0.370784, +0.936764, +1.036524
+  12 -> 18 (ratio 3/2) | +0.407113, +0.850130, +0.670562
+  12 -> 19 (ratio 19/12) | +0.417626, +0.700582, +0.209921
+  12 -> 20 (ratio 5/3) | +0.400309, +0.487595, -0.303003
+  12 -> 21 (ratio 7/4) | +0.358557, +0.236060, -0.875958
+  12 -> 22 (ratio 11/6) | +0.293127, -0.038706, -1.540407
+  12 -> 23 (ratio 23/12) | +0.209981, -0.350527, -2.334665
+  12 -> 24 (ratio 2) | +0.109151, -0.687369, -3.280664
+  12 -> 30 (ratio 5/2) | -0.797860, -2.997832, -9.344514
+  12 -> 36 (ratio 3) | -2.152020, -6.174399, -12.326829
+D1 ratio 2 away on every screen: False
+D1 ratio 3/2 toward on every screen: True
+D2 screen x = 70: toward for inner multiples [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] ; away for [30, 36]
+D2 screen x = 85: toward for inner multiples [13, 14, 15, 16, 17, 18, 19, 20, 21] ; away for [22, 23, 24, 30, 36]
+D2 screen x = 100: toward for inner multiples [13, 14, 15, 16, 17, 18, 19] ; away for [20, 21, 22, 23, 24, 30, 36]
+gradual rise to 24 inside radius 7: +0.321594, +0.439571, +0.322469
+gradual rise to 24 inside radius 14: +2.209747, +2.023634, +0.140639
+D3 gradual rise toward on every screen: True
+mutant on the axis exactly 0: True
+
+claims failed as written: ['D1 ratio 2 away on every screen']   (13 s)

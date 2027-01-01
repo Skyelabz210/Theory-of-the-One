@@ -1,0 +1,24 @@
+{
+ "tid": "CY2b",
+ "title": "follow-up to CY2.2: a valid mutant for the K_overlap guard at sister 36",
+ "run_kind": "CRAM run",
+ "prereg_sha256": "a2d730af2091e6d6d91483f666beecbd5ad35e51b85f7d8f97c77a0a6ff90e73",
+ "criteria": [
+  {
+   "id": "CY2b.1",
+   "claim": "K_overlap at sister 36 equals (X // 30030) mod 6 at every X (no inverse is needed there: M/d = 5005 = 1 mod 6, so the factor is 1), and the mutant with the factor replaced by -1 (5 mod 6) disagrees with the oracle exactly at the X whose K_M = X // 30030 is not 0 or 3 mod 6 (because -q = q mod 6 only for q = 0 or 3), with the count of such X taken independently from the oracle.",
+   "rids": [],
+   "status": "PASS",
+   "window": "the 41,870 X of CY2.1 (all inside the first rung)",
+   "observed": "gates 6, mismatches 0 | 41,870 X; 0 exceptions; factor 1; the mutant disagrees at 27,656 X, the set equal to the independently defined one (27,656 X)",
+   "note": ""
+  }
+ ],
+ "connections": [],
+ "dag": [],
+ "frictions": [
+  "The mutant is a different one from the registered guard of CY2.2; CY2.2 keeps its recorded FAIL.",
+  "F-origin: CY2b exists because the registered guard of CY2.2 was wrong at sister 36 (my preregistration error: pow(5005, -1, 6) = 1, so leaving the factor out changes nothing). CY2.2 keeps its recorded FAIL; CY2b.1 adds a mutant that does differ (the factor replaced by -1, that is 5 mod 6) and shows that the read at sister 36 needs no inverse at all (M/d = 5005 = 1 mod 6).",
+  "F-observation: the mutant -1 agrees with the true read exactly where K_M = X // 30030 is 0 or 3 mod 6 (14,214 of the 41,870 X); it disagrees at 27,656 X, the set equal to the independently defined one."
+ ]
+}

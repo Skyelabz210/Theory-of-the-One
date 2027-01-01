@@ -1,0 +1,544 @@
+N5 run: Phase 5, sister-tray phase locking and satisfaction checks (CRAM run). Contract: repo AGENTS.md through cram_preflight.
+##### CRAM setup: configurations A, B, C, D are preflighted (setup print + controls T05, T08b, O8, T03f) before any data #####
+=== CRAM setup: A: five sisters (260, 365, 584, 819, 242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['sheet index k = 6(s - r0) mod 11', 'defect check kappa on the star pair', 'transduction-free lock checks']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: B: A + 1332 (agenda baseline) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1332   d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 222
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 321520878122268
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['lock checks', 'fault localisation']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C: A + coprime sisters (23, 37) + extension lanes (17, 19) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 23     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 23
+  sister 37     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 37
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2388578603570328972
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['defect check on d = 1 views']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   12678/12678
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: D: A + 11^6 sister + extension lanes (17, 19) (SD-11 carrier) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 1771561 d = gcd(M, a) = 11    guards lanes [11]               reduced modulus a/d = 161051
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 41094217784809854852
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['replay witnesses']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+  windows: W0 = [0, 30,030) (30,030 points); W1 = -450,870,420 + 30,029*i (30,030 points, last 450,870,421); W2 = -2,000,000,000 + 133,333*i (30,030 points, last 2,003,856,657); W3 = 0 and +-10^n, n = 9..57 step 3 (35 points)
+  M*A_ADJ = 901,830,930 ; first lift (contract) at x = 15,015*M = 450,900,450 and x = -15,014*M - 1 = -450,870,421
+
+=== N5.1a locks hold on every written state (configs A and B; windows W0, W1, W2, W3) ===
+    config A window W0: states 30,030, refused 0, violations 0, lane locks 180,180, sister-vs-shell locks 150,150, sister-sister locks 300,300
+    config A window W1: states 30,030, refused 0, violations 0, lane locks 180,180, sister-vs-shell locks 150,150, sister-sister locks 300,300
+    config A window W2: states 30,030, refused 0, violations 0, lane locks 180,180, sister-vs-shell locks 150,150, sister-sister locks 300,300
+    config A window W3: states 35, refused 0, violations 0, lane locks 210, sister-vs-shell locks 175, sister-sister locks 350
+    config A total: states 90,125, readings per state (count, lifted): {(14, False): 66824, (17, True): 23301}, lock checks 1,892,625 (per state 21)
+  ok    config A: 90,125 of 90,125 written states admitted by State.ingest, 0 refused, 0 independent violations
+    config B window W0: states 30,030, refused 0, violations 0, lane locks 180,180, sister-vs-shell locks 180,180, sister-sister locks 450,450
+    config B window W1: states 30,030, refused 0, violations 0, lane locks 180,180, sister-vs-shell locks 180,180, sister-sister locks 450,450
+    config B window W2: states 30,030, refused 0, violations 0, lane locks 180,180, sister-vs-shell locks 180,180, sister-sister locks 450,450
+    config B window W3: states 35, refused 0, violations 0, lane locks 210, sister-vs-shell locks 210, sister-sister locks 525
+    config B total: states 90,125, readings per state (count, lifted): {(15, False): 66824, (18, True): 23301}, lock checks 2,433,375 (per state 27)
+  ok    config B: 90,125 of 90,125 written states admitted by State.ingest, 0 refused, 0 independent violations
+  ok    MUTANT +1 on each of the five A sisters at all 30,030 addresses: independent lock re-check flags 150,150 of 150,150
+  RESULT N5.1a PASS | A: 90,125 states admitted, 1,892,625 lock checks, 0 violations; B: 90,125 states, 2,433,375 lock checks, 0 violations (90,125 states each over W0..W3); mutant +1 on A sisters flagged 150,150 of 150,150
+  (node N5.1a: 3 s ; run time so far 4 s)
+
+=== N5.1b fail closed under broken locks: every wrong sister reading is refused; where, and what a lock-only admission lets through ===
+  ok    MUTANT copy of admit with every switch on equals the contract's admit on 50,460 sampled faults (0 disagreements)
+  config A closed form per address (sister: d, L, primary-lock, pair-lock, defect-only): {260: (130, 260, 258, 1, 0), 365: (5, 365, 292, 72, 0), 584: (2, 292, 292, 290, 1), 819: (273, 273, 816, 0, 2), 242: (22, 22, 231, 0, 10)}
+  ok    config A sister 260: deltas invisible to every lock (brute force) = multiples of L = 260: 0 value(s)
+  ok    config A sister 365: deltas invisible to every lock (brute force) = multiples of L = 365: 0 value(s)
+  ok    config A sister 584: deltas invisible to every lock (brute force) = multiples of L = 292: 1 value(s) [292]
+  ok    config A sister 819: deltas invisible to every lock (brute force) = multiples of L = 273: 2 value(s) [273, 546]
+  ok    config A sister 242: deltas invisible to every lock (brute force) = multiples of L = 22: 10 value(s) [22, 44, 66, 88, 110, 132] ...
+  config A (i) contract, delta = +1 and -1 on 900,900 sister readings of 90,090 addresses: 900,900 refused at the primary lock, others {} (2 s)
+  ok    config A (i): all 900,900 mutants (+-1) refused, all at the primary lock T05 (d > 1 for every sister)
+  config A (ii) contract, every delta on 596 addresses: 1,349,940 faults, admitted 0 (5 s)
+  ok    config A (ii): all 1,349,940 faults (expected 1,349,940) refused by the contract, 0 admitted
+  config A (iii) numpy oracle on 30,030 + 596 + 60,060 addresses (4 s)
+  ok    config A (iii): 204,053,850 faults over 90,090 addresses (expected 204,053,850), admitted 0
+  ok    config A (iii): first failing check primary-lock / pair-lock / defect = 170,180,010 / 32,702,670 / 1,171,170 ; closed form 1889 / 363 / 13 per address x 90,090 = 170,180,010 / 32,702,670 / 1,171,170
+  ok    config A on W0 alone: 56,726,670 / 10,900,890 / 390,390 / admitted 0 (the 390,390 defect-only faults are the ones a lock-only admission lets through)
+  ok    config A: contract = numpy oracle = closed form for every sister and category on the 596 shared addresses
+  ok    config A MUTANT_LockOnly (T03f removed) admits 7,748 of 1,349,940 faults on the shared addresses = exactly the 13 defect-only faults per address; the full contract refuses the same faults at T03f (negative control, shown admitted)
+  config A MUTANT oracle lock modulus gcd(d, 2): primary-lock counts {260: 77480, 365: 0, 584: 174032, 819: 0, 242: 72116} vs {260: 153768, 365: 174032, 584: 174032, 819: 486336, 242: 137676}
+  ok    config A MUTANT oracle (lock modulus gcd(d, 2)) changes the category counts for sisters [260, 365, 819, 242] (must differ)
+  config B closed form per address (sister: d, L, primary-lock, pair-lock, defect-only): {260: (130, 260, 258, 1, 0), 365: (5, 365, 292, 72, 0), 584: (2, 292, 292, 290, 1), 819: (273, 819, 816, 2, 0), 242: (22, 22, 231, 0, 10), 1332: (6, 36, 1110, 185, 36)}
+  ok    config B sister 260: deltas invisible to every lock (brute force) = multiples of L = 260: 0 value(s)
+  ok    config B sister 365: deltas invisible to every lock (brute force) = multiples of L = 365: 0 value(s)
+  ok    config B sister 584: deltas invisible to every lock (brute force) = multiples of L = 292: 1 value(s) [292]
+  ok    config B sister 819: deltas invisible to every lock (brute force) = multiples of L = 819: 0 value(s)
+  ok    config B sister 242: deltas invisible to every lock (brute force) = multiples of L = 22: 10 value(s) [22, 44, 66, 88, 110, 132] ...
+  ok    config B sister 1332: deltas invisible to every lock (brute force) = multiples of L = 36: 36 value(s) [36, 72, 108, 144, 180, 216] ...
+  config B (i) contract, delta = +1 and -1 on 1,081,080 sister readings of 90,090 addresses: 1,081,080 refused at the primary lock, others {} (2 s)
+  ok    config B (i): all 1,081,080 mutants (+-1) refused, all at the primary lock T05 (d > 1 for every sister)
+  config B (ii) contract, every delta on 596 addresses: 2,143,216 faults, admitted 0 (10 s)
+  ok    config B (ii): all 2,143,216 faults (expected 2,143,216) refused by the contract, 0 admitted
+  config B (iii) numpy oracle on 30,030 + 596 + 60,060 addresses (8 s)
+  ok    config B (iii): 323,963,640 faults over 90,090 addresses (expected 323,963,640), admitted 0
+  ok    config B (iii): first failing check primary-lock / pair-lock / defect = 270,179,910 / 49,549,500 / 4,234,230 ; closed form 2999 / 550 / 47 per address x 90,090 = 270,179,910 / 49,549,500 / 4,234,230
+  ok    config B on W0 alone: 90,059,970 / 16,516,500 / 1,411,410 / admitted 0 (the 1,411,410 defect-only faults are the ones a lock-only admission lets through)
+  ok    config B: contract = numpy oracle = closed form for every sister and category on the 596 shared addresses
+  ok    config B MUTANT_LockOnly (T03f removed) admits 28,012 of 2,143,216 faults on the shared addresses = exactly the 47 defect-only faults per address; the full contract refuses the same faults at T03f (negative control, shown admitted)
+  config B MUTANT oracle lock modulus gcd(d, 2): primary-lock counts {260: 77480, 365: 0, 584: 174032, 819: 0, 242: 72116, 1332: 396936} vs {260: 153768, 365: 174032, 584: 174032, 819: 486336, 242: 137676, 1332: 661560}
+  ok    config B MUTANT oracle (lock modulus gcd(d, 2)) changes the category counts for sisters [260, 365, 819, 242, 1332] (must differ)
+  note  first failing gate names one gate only: a state with two simultaneous breaks is named by the first (the source asks for non-masking collection); recorded, see DAG
+  RESULT N5.1b PASS | A: 900,900 +-1 mutants and 1,349,940 every-delta mutants refused by the contract, 0 admitted; oracle 204,053,850 faults over 90,090 addresses: 170,180,010 primary-lock / 32,702,670 pair-lock / 1,171,170 defect-only (= 1,889 / 363 / 13 per address); B: 270,179,910 / 49,549,500 / 4,234,230 ; lock-only admission lets through 7,748 (A) and 28,012 (B) of the shared-address faults, the full contract refuses them at T03f
+  (node N5.1b: 33 s ; run time so far 37 s)
+
+=== N5.1c stated T32 / T05 counts: 549,120 caught, 952,380 missed, 67,995 inauthentic pairs, 26,461,631 checks ===
+  prescan: one git grep at HEAD (rc 0, 26 lines) over the tracked files of the scratch clone and a scan of 10 uploaded texts, for 19 tokens
+  scan '549,120'    repo (tracked, HEAD): 0 line(s); uploads: 1 line(s)
+      upload 2b252e83-5th_operator_dec_30.txt:390  (mod gcd(A_i, A_j)) (T05, T32: 549,120 locked faults caught, 952,380 unlocked missed, 67,995
+  scan '549120'     repo (tracked, HEAD): 0 line(s); uploads: 0 line(s)
+  scan '952,380'    repo (tracked, HEAD): 0 line(s); uploads: 1 line(s)
+      upload 2b252e83-5th_operator_dec_30.txt:390  (mod gcd(A_i, A_j)) (T05, T32: 549,120 locked faults caught, 952,380 unlocked missed, 67,995
+  scan '952380'     repo (tracked, HEAD): 0 line(s); uploads: 0 line(s)
+  scan '67,995'     repo (tracked, HEAD): 0 line(s); uploads: 2 line(s)
+      upload 2b252e83-5th_operator_dec_30.txt:390  (mod gcd(A_i, A_j)) (T05, T32: 549,120 locked faults caught, 952,380 unlocked missed, 67,995
+      upload 8471fae9-Off_by_one.txt:339  via $s \equiv r \pmod d$ (T05: 67,995/67,995 inauthentic pairs rejected across 26,461,631
+  scan '67995'      repo (tracked, HEAD): 2 line(s); uploads: 0 line(s)
+      repo   HEAD:evidence/current/open-nodes-2026-12-26/NOT_COMMITTED.csv:29:ramanujan-d1-d4-d9-d10/source_pages/leaf0121.jp2,67995,99462aa2d55c3a24fa32b37fdbdbf6d11e7d5b24f4aac47e74
+      repo   HEAD:evidence/current/open-nodes-2026-12-26/ramanujan-d1-d4-d9-d10/source_pages.csv:11:121,pli.kerala.rare.28155_jp2/pli.kerala.rare.28155_0121.jp2,67995,99462aa2d55c3a24
+  scan '26,461,631' repo (tracked, HEAD): 0 line(s); uploads: 1 line(s)
+      upload 8471fae9-Off_by_one.txt:339  via $s \equiv r \pmod d$ (T05: 67,995/67,995 inauthentic pairs rejected across 26,461,631
+  scan '26461631'   repo (tracked, HEAD): 0 line(s); uploads: 0 line(s)
+  scan '1,501,500'  repo (tracked, HEAD): 0 line(s); uploads: 0 line(s)
+  tracked repo lines at HEAD that contain a stated count: 2 (of which 2 are file-size columns of scanned-page CSVs, unrelated to locks); candidate definitions: 0
+  scan 'T32'      repo lines 2 ; upload lines 4 in {'2b252e83-5th_operator_dec_30.txt': 4}
+      repo   HEAD:evidence/current/ramanujan-collected-papers-2026-12-26/source/by_paper/P36.txt:490:(T32). We prove, in fact, rather more, viz., that positive constants H and K
+      repo   HEAD:evidence/current/ramanujan-collected-papers-2026-12-26/source/collected_papers_1927_ocr.txt:19933:(T32). We prove, in fact, rather more, viz., that positive constants H and K
+  scan 'T08c'     repo lines 0 ; upload lines 2 in {'2b252e83-5th_operator_dec_30.txt': 1, 'd55a71ce-5th_2.txt': 1}
+  scan 'E-X4'     repo lines 0 ; upload lines 3 in {'2b252e83-5th_operator_dec_30.txt': 2, 'd55a71ce-5th_2.txt': 1}
+  scan 'nnp_arrow' repo lines 0 ; upload lines 8 in {'2b252e83-5th_operator_dec_30.txt': 2, 'd55a71ce-5th_2.txt': 6}
+      upload T32  2b252e83-5th_operator_dec_30.txt:295  "Phase-Lock & Overlap ( T05 , T32 )","$r = X \bmod M$ and $s = X \bmod A$ are authentic
+      upload T32  2b252e83-5th_operator_dec_30.txt:297  ( $26.46\text{M}$ checks), T32 ( $1.50\text{M}$ checks)"
+      upload T32  2b252e83-5th_operator_dec_30.txt:364  dimension), and 100% fault detection on Lanes 2 and 11 vs. 0% on {3, 5, 7, 13} (T32).
+      upload T32  2b252e83-5th_operator_dec_30.txt:390  (mod gcd(A_i, A_j)) (T05, T32: 549,120 locked faults caught, 952,380 unlocked missed, 67,995
+  arithmetic: 549,120 + 952,380 = 1,501,500 ; stated T32 total '1.50M checks': 1,501,500 // 10,000 = 150 (hundredths of a million) -> 1.50M consistent: True
+  arithmetic: 26,461,631 // 10,000 = 2646 -> '26.46M' consistent: True
+  arithmetic facts only: 549,120 = 2^8*3*5*11*13 ; 952,380 = 2^2*3^2*5*11*13*37 ; 67,995 = 3^2*5*1511 ; 26,461,631 = 7*31*197*619 ; 1,501,500 = 30,030 * 50
+  ok    the stated totals are consistent with their rounded statements (1.50M, 26.46M); recorded only
+  note  no definition of the T32 / T05 experiment (universe, fault model, schedule) is in the tracked repo or the uploads; nothing is fitted to the numbers
+  RESULT N5.1c BLOCKED(experiment not located in the repo or the uploads) | BLOCKED: no tracked repo line at HEAD defines the T32 / T05 experiment (candidate definitions 0; 2 unrelated file-size hits for the bare number 67995); the uploads state 549,120 / 952,380 / 67,995 / 26,461,631 without defining it; 549,120 + 952,380 = 1,501,500 matches the stated 1.50M
+  (node N5.1c: 1 s ; run time so far 39 s)
+
+=== N5.1d lane-fault detection by lock: 'detects lane-p faults iff p | d' (T32 analogue, own definition); lock-only vs defect-only vs full ===
+  ok    fault universe: 1,051,050 single-lane faults of the primary reading over all 30,030 addresses (35 per address; T30's stated total 1,051,050)
+  ok    sister 260 alone: lock sees 510,510 of 1,051,050 faults (lanes [2, 5, 13]), 0 disagreements with 'p | gcd(M, a)'; predicted 510,510
+  ok    sister 365 alone: lock sees 120,120 of 1,051,050 faults (lanes [5]), 0 disagreements with 'p | gcd(M, a)'; predicted 120,120
+  ok    sister 584 alone: lock sees 30,030 of 1,051,050 faults (lanes [2]), 0 disagreements with 'p | gcd(M, a)'; predicted 30,030
+  ok    sister 819 alone: lock sees 600,600 of 1,051,050 faults (lanes [3, 7, 13]), 0 disagreements with 'p | gcd(M, a)'; predicted 600,600
+  ok    sister 242 alone: lock sees 330,330 of 1,051,050 faults (lanes [2, 11]), 0 disagreements with 'p | gcd(M, a)'; predicted 330,330
+  ok    sister 1332 alone: lock sees 90,090 of 1,051,050 faults (lanes [2, 3]), 0 disagreements with 'p | gcd(M, a)'; predicted 90,090
+  ok    sister 11 alone: lock sees 300,300 of 1,051,050 faults (lanes [11]), 0 disagreements with 'p | gcd(M, a)'; predicted 300,300
+  ok    sister 121 alone: lock sees 300,300 of 1,051,050 faults (lanes [11]), 0 disagreements with 'p | gcd(M, a)'; predicted 300,300
+  ok    sister 30031 alone: lock sees 0 of 1,051,050 faults (lanes []), 0 disagreements with 'p | gcd(M, a)'; predicted 0
+  ok    sister 30029 alone: lock sees 0 of 1,051,050 faults (lanes []), 0 disagreements with 'p | gcd(M, a)'; predicted 0
+  ok    stride-7 address sample for the contract-level sweeps: 4,290 distinct addresses 7j + (j mod 7)
+  ok    A: lock-only (predicate, all 30,030 addresses): caught 1,051,050, missed 0 of 1,051,050 ; predicted missed 0 ; missed per lane {2: 0, 3: 0, 5: 0, 7: 0, 11: 0, 13: 0}
+  ok    B: lock-only (predicate, all 30,030 addresses): caught 1,051,050, missed 0 of 1,051,050 ; predicted missed 0 ; missed per lane {2: 0, 3: 0, 5: 0, 7: 0, 11: 0, 13: 0}
+  A-242 (NEG): real gate 3 refuses it: gate 3 coverage: sisters guard [2, 3, 5, 7, 13], missing [11] (object built by bypassing the constructor, measurement only)
+  ok    A-242 (NEG): lock-only (predicate, all 30,030 addresses): caught 750,750, missed 300,300 of 1,051,050 ; predicted missed 300,300 ; missed per lane {2: 0, 3: 0, 5: 0, 7: 0, 11: 300300, 13: 0}
+  ok    A-242 (NEG): the lanes with misses are exactly the unguarded ones {11: 300300} (observed {11: 300300})
+  A-819 (NEG): real gate 3 refuses it: gate 3 coverage: sisters guard [2, 5, 11, 13], missing [3, 7] (object built by bypassing the constructor, measurement only)
+  ok    A-819 (NEG): lock-only (predicate, all 30,030 addresses): caught 810,810, missed 240,240 of 1,051,050 ; predicted missed 240,240 ; missed per lane {2: 0, 3: 60060, 5: 0, 7: 180180, 11: 0, 13: 0}
+  ok    A-819 (NEG): the lanes with misses are exactly the unguarded ones {3: 60060, 7: 180180} (observed {3: 60060, 7: 180180})
+  lone 242 (NEG): real gate 3 refuses it: gate 3 coverage: sisters guard [2, 11], missing [3, 5, 7, 13] (object built by bypassing the constructor, measurement only)
+  ok    lone 242 (NEG): lock-only (predicate, all 30,030 addresses): caught 330,330, missed 720,720 of 1,051,050 ; predicted missed 720,720 ; missed per lane {2: 0, 3: 60060, 5: 120120, 7: 180180, 11: 0, 13: 360360}
+  ok    lone 242 (NEG): the lanes with misses are exactly the unguarded ones {3: 60060, 5: 120120, 7: 180180, 13: 360360} (observed {3: 60060, 5: 120120, 7: 180180, 13: 360360})
+  lone 11 (NEG): real gate 3 refuses it: gate 3 coverage: sisters guard [11], missing [2, 3, 5, 7, 13] (object built by bypassing the constructor, measurement only)
+  ok    lone 11 (NEG): lock-only (predicate, all 30,030 addresses): caught 300,300, missed 750,750 of 1,051,050 ; predicted missed 750,750 ; missed per lane {2: 30030, 3: 60060, 5: 120120, 7: 180180, 11: 0, 13: 360360}
+  lone 121 (NEG): real gate 3 refuses it: gate 3 coverage: sisters guard [11], missing [2, 3, 5, 7, 13] (object built by bypassing the constructor, measurement only)
+  ok    lone 121 (NEG): lock-only (predicate, all 30,030 addresses): caught 300,300, missed 750,750 of 1,051,050 ; predicted missed 750,750 ; missed per lane {2: 30030, 3: 60060, 5: 120120, 7: 180180, 11: 0, 13: 360360}
+  A               contract on 30,030 addresses (1,051,050 faults, 7 s): full refuses 1,051,050 {'T05-primary': 1051050} ; admitted by MUTANT_LockOnly 0 (lanes {}), MUTANT_DefectOnly 0, MUTANT_NoWitness 0
+  ok    A: the full contract refuses 1,051,050 of 1,051,050 faults (the P-1 witness / T03f covers what the lock misses)
+  ok    A: MUTANT_LockOnly admits 0 faults on this sample (x 1 = 0 = the predicate's missed count; equal to the faults the full contract refuses at T03f)
+  B               contract on 4,290 addresses (150,150 faults, 1 s): full refuses 150,150 {'T05-primary': 150150} ; admitted by MUTANT_LockOnly 0 (lanes {}), MUTANT_DefectOnly 0, MUTANT_NoWitness 0
+  ok    B: the full contract refuses 150,150 of 150,150 faults (the P-1 witness / T03f covers what the lock misses)
+  ok    B: MUTANT_LockOnly admits 0 faults on this sample (x 7 = 0 = the predicate's missed count; equal to the faults the full contract refuses at T03f)
+  A-242 (NEG)     contract on 4,290 addresses (150,150 faults, 1 s): full refuses 150,150 {'T05-primary': 107250, 'T03f': 42900} ; admitted by MUTANT_LockOnly 42,900 (lanes {11: 42900}), MUTANT_DefectOnly 0, MUTANT_NoWitness 0
+  ok    A-242 (NEG): the full contract refuses 150,150 of 150,150 faults (the P-1 witness / T03f covers what the lock misses)
+  ok    A-242 (NEG): MUTANT_LockOnly admits 42,900 faults on this sample (x 7 = 300,300 = the predicate's missed count; equal to the faults the full contract refuses at T03f)
+  A-819 (NEG)     contract on 4,290 addresses (150,150 faults, 1 s): full refuses 150,150 {'T05-primary': 115830, 'T03f': 34320} ; admitted by MUTANT_LockOnly 34,320 (lanes {3: 8580, 7: 25740}), MUTANT_DefectOnly 0, MUTANT_NoWitness 0
+  ok    A-819 (NEG): the full contract refuses 150,150 of 150,150 faults (the P-1 witness / T03f covers what the lock misses)
+  ok    A-819 (NEG): MUTANT_LockOnly admits 34,320 faults on this sample (x 7 = 240,240 = the predicate's missed count; equal to the faults the full contract refuses at T03f)
+  lone 242 (NEG)  contract on 4,290 addresses (150,150 faults, 1 s): full refuses 150,150 {'T05-primary': 47190, 'T03f': 102960} ; admitted by MUTANT_LockOnly 102,960 (lanes {3: 8580, 5: 17160, 7: 25740, 13: 51480}), MUTANT_DefectOnly 0, MUTANT_NoWitness 0
+  ok    lone 242 (NEG): the full contract refuses 150,150 of 150,150 faults (the P-1 witness / T03f covers what the lock misses)
+  ok    lone 242 (NEG): MUTANT_LockOnly admits 102,960 faults on this sample (x 7 = 720,720 = the predicate's missed count; equal to the faults the full contract refuses at T03f)
+  lone 11 (NEG)   contract on 4,290 addresses (150,150 faults, 1 s): full refuses 150,150 {'T03f': 107250, 'T05-primary': 42900} ; admitted by MUTANT_LockOnly 107,250 (lanes {2: 4290, 3: 8580, 5: 17160, 7: 25740, 13: 51480}), MUTANT_DefectOnly 0, MUTANT_NoWitness 107,250
+  ok    lone 11 (NEG): the full contract refuses 150,150 of 150,150 faults (the P-1 witness / T03f covers what the lock misses)
+  ok    lone 11 (NEG): MUTANT_LockOnly admits 107,250 faults on this sample (x 7 = 750,750 = the predicate's missed count; equal to the faults the full contract refuses at T03f)
+  lone 121 (NEG)  contract on 4,290 addresses (150,150 faults, 1 s): full refuses 150,150 {'T03f': 107250, 'T05-primary': 42900} ; admitted by MUTANT_LockOnly 107,250 (lanes {2: 4290, 3: 8580, 5: 17160, 7: 25740, 13: 51480}), MUTANT_DefectOnly 0, MUTANT_NoWitness 0
+  ok    lone 121 (NEG): the full contract refuses 150,150 of 150,150 faults (the P-1 witness / T03f covers what the lock misses)
+  ok    lone 121 (NEG): MUTANT_LockOnly admits 107,250 faults on this sample (x 7 = 750,750 = the predicate's missed count; equal to the faults the full contract refuses at T03f)
+  config A failing-sister signature per lane (contract readings, 4 addresses x every fault): {2: (242, 260, 584), 3: (819,), 5: (260, 365), 7: (819,), 11: (242,), 13: (260, 819)}
+  ok    config A: the signature of each lane is the same for every fault value and address
+  ok    config A: lanes 3 and 7 collapse onto the identical failing-sister signature {819} (the Localization Control, 1332 dropped)
+  config B failing-sister signature per lane (contract readings, 4 addresses x every fault): {2: (242, 260, 584, 1332), 3: (819, 1332), 5: (260, 365), 7: (819,), 11: (242,), 13: (260, 819)}
+  ok    config B: the signature of each lane is the same for every fault value and address
+  ok    config B signatures equal the agenda's {2: 260,584,242,1332; 3: 819,1332; 5: 260,365; 7: 819; 11: 242; 13: 260,819} and the six are distinct
+  ok    distinct non-trivial pairwise gcds of B = [2, 4, 5, 9, 13, 73] (agenda Test 3B: mod 4, 9, 13, 5, 2, 73)
+  note  T30 calibration: a lone check modulus guarding only lane 11 misses 750,750 of 1,051,050 (stated 750,750 of 1,051,050)
+  RESULT N5.1d PASS | lock sees a lane-p fault iff p | gcd(M, a): 260: 510,510 ; 365: 120,120 ; 584: 30,030 ; 819: 600,600 ; 242: 330,330 ; 1332: 90,090 of 1,051,050; A and B miss 0; NEGATIVE CONTROLS lock-only miss A-242: 300,300, A-819: 240,240, lone 242: 720,720, lone 11: 750,750 (stated T30 750,750); the full contract refuses 1,051,050 of 1,051,050 faults on A (all addresses) and 150,150 of 150,150 on each stride-7 sample configuration
+  (node N5.1d: 16 s ; run time so far 56 s)
+
+=== N5.1e inauthentic pairs (analogue of the 67,995) and the pairwise-gcd criterion, exhaustive ===
+  stated example 77 x 143: pairs 11,011, compatible (lock) 1,001, inauthentic 10,010 ; computed pairs 11,011, realised 1,001, lock-accepted 1,001, inauthentic 10,010
+  ok    77 x 143: 11,011 pairs, 1,001 compatible, 10,010 inauthentic (the stated numbers), set equality realised = lock-accepted
+      prior art prerun_checks_out.txt:10  77/143 pullback: 11011 pairs, 1001 agree on lane 11
+  ok    sister pair (260, 365): gcd 5, pairs 94,900, authentic 18,980, inauthentic 75,920 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (260, 584): gcd 4, pairs 151,840, authentic 37,960, inauthentic 113,880 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (260, 819): gcd 13, pairs 212,940, authentic 16,380, inauthentic 196,560 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (260, 242): gcd 2, pairs 62,920, authentic 31,460, inauthentic 31,460 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (365, 584): gcd 73, pairs 213,160, authentic 2,920, inauthentic 210,240 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (365, 819): gcd 1, pairs 298,935, authentic 298,935, inauthentic 0 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (365, 242): gcd 1, pairs 88,330, authentic 88,330, inauthentic 0 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (584, 819): gcd 1, pairs 478,296, authentic 478,296, inauthentic 0 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (584, 242): gcd 2, pairs 141,328, authentic 70,664, inauthentic 70,664 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ok    sister pair (819, 242): gcd 1, pairs 198,198, authentic 198,198, inauthentic 0 rejected, admitted-inauthentic 0, rejected-authentic 0
+  ten sister pairs of A: inauthentic pairs in total 698,724
+  ok    (M, 242): d = 22, pairs 7,267,260, authentic lcm 330,330, inauthentic 6,936,930 rejected (predicted 6,936,930), admitted-inauthentic 0, rejected-authentic 0
+  ok    (M, 242) MUTANT lock modulus d / 2 = 11 admits 330,330 inauthentic pairs; MUTANT lock modulus d * 2 = 44 rejects 165,154 authentic pairs (both must fail)
+  ok    (M, 260): d = 130, pairs 7,807,800, authentic lcm 60,060, inauthentic 7,747,740 rejected (predicted 7,747,740), admitted-inauthentic 0, rejected-authentic 0
+  ok    (M, 260) MUTANT lock modulus d / 2 = 65 admits 60,060 inauthentic pairs; MUTANT lock modulus d * 2 = 260 rejects 30,030 authentic pairs (both must fail)
+  ok    (M, 365): d = 5, pairs 10,960,950, authentic lcm 2,192,190, inauthentic 8,768,760 rejected (predicted 8,768,760), admitted-inauthentic 0, rejected-authentic 0
+  ok    (M, 365) MUTANT lock modulus d / 5 = 1 admits 8,768,760 inauthentic pairs; MUTANT lock modulus d * 5 = 25 rejects 1,753,750 authentic pairs (both must fail)
+  ok    (M, 584): d = 2, pairs 17,537,520, authentic lcm 8,768,760, inauthentic 8,768,760 rejected (predicted 8,768,760), admitted-inauthentic 0, rejected-authentic 0
+  ok    (M, 584) MUTANT lock modulus d / 2 = 1 admits 8,768,760 inauthentic pairs; MUTANT lock modulus d * 2 = 4 rejects 4,384,380 authentic pairs (both must fail)
+  ok    (M, 819): d = 273, pairs 24,594,570, authentic lcm 90,090, inauthentic 24,504,480 rejected (predicted 24,504,480), admitted-inauthentic 0, rejected-authentic 0
+  ok    (M, 819) MUTANT lock modulus d / 3 = 91 admits 180,180 inauthentic pairs; MUTANT lock modulus d * 3 = 819 rejects 60,060 authentic pairs (both must fail)
+  ok    readings mod (4, 6, 10, 12): tuples 2,880, realised by one integer 60 (= lcm 60), pairwise-gcd consistent 60, sets equal: True
+  ok    readings mod (6, 10, 15): tuples 900, realised by one integer 30 (= lcm 30), pairwise-gcd consistent 30, sets equal: True
+  ok    readings mod (12, 18, 20): tuples 4,320, realised by one integer 180 (= lcm 180), pairwise-gcd consistent 180, sets equal: True
+  ok    readings mod (30, 31, 4, 6, 10, 12): tuples 2,678,400, realised by one integer 1,860 (= lcm 1,860), pairwise-gcd consistent 1,860, sets equal: True
+  note: the 67,995 inauthentic pairs and 26,461,631 checks of the source are not reproduced here (experiment not located, see N5.1c)
+  RESULT N5.1e PASS | pairs (r, s) with r != s mod gcd are exactly the unrealised ones: 77 x 143 = 11,011 pairs, 1,001 compatible, 10,010 inauthentic (as stated); ten sister pairs of A and (M, a) for a in 242, 260, 365, 584, 819 have 0 admitted-inauthentic and 0 rejected-authentic; mutants d/q and d*q fail; four families confirm the pairwise criterion by brute force
+  (node N5.1e: 2 s ; run time so far 59 s)
+
+=== N5.2 Lane 2 parity: sister readings of even moduli keep the parity of the primary reading ===
+  ok    even sister 260: parity of (x mod 260) equals parity of x mod M and of x mod 2 on all 60,060 x of its joint period lcm(M, 260): 0 disagreements
+  ok    even sister 584: parity of (x mod 584) equals parity of x mod M and of x mod 2 on all 8,768,760 x of its joint period lcm(M, 584): 0 disagreements
+  ok    even sister 242: parity of (x mod 242) equals parity of x mod M and of x mod 2 on all 330,330 x of its joint period lcm(M, 242): 0 disagreements
+  ok    even sister 1332: parity of (x mod 1332) equals parity of x mod M and of x mod 2 on all 6,666,660 x of its joint period lcm(M, 1332): 0 disagreements
+  ok    joint-period total for A's even sisters (260, 584, 242) = 9,159,150 (stated 9,159,150); with 1332: 15,825,810
+  ok    MUTANT parity predicate on the odd sister 365 fails on 1,096,095 of 2,192,190 states of its joint period (must fail)
+  ok    MUTANT parity predicate on the odd sister 819 fails on 45,045 of 90,090 states of its joint period (must fail)
+  State objects on W0..W3: parity checks {'A': 270375, 'B': 360500}, disagreements {'A': 0, 'B': 0}
+  ok    State objects: lane-2 reading, shell parity and every even sister agree on W0, W1, W2, W3 (A and B)
+  parity flip: primary reading x + 15,015 (15,015 = M/2 is odd and divisible by 3, 5, 7, 11, 13): changes lane 2 only
+  ok    NEGATIVE-CONTROL config (260, 365, 819): parity flip refused at T05 by the lock of 260 on all 30,030 addresses: {'T05-primary': 30030}
+  ok    NEGATIVE-CONTROL config (584, 365, 819): parity flip refused at T05 by the lock of 584 on all 30,030 addresses: {'T05-primary': 30030}
+  ok    NEGATIVE-CONTROL config (242, 365, 819): parity flip refused at T05 by the lock of 242 on all 30,030 addresses: {'T05-primary': 30030}
+  NEGATIVE-CONTROL config (365, 819) (no sister guards lane 2): full contract {'T03f': 30030} ; MUTANT_LockOnly {'admitted': 30030}
+  ok    with no lane-2 guard MUTANT_LockOnly admits 30,030 of 30,030 parity flips (expected admitted); the full contract refuses all at T03f
+  real gate 3 on (365, 819): gate 3 coverage: sisters guard [3, 5, 7, 13], missing [2, 11]
+  ok    real Config gate 3 refuses sisters (365, 819) naming the missing lanes: gate 3 coverage: sisters guard [3, 5, 7, 13], missing [2, 11]
+  compare_bit (half-period compare attributed to lane 2): git grep finds it only in NINE65 CODE_TRACE.md, which is not tracked here: BLOCKED(source not in repo), DAG node
+  RESULT N5.2 PASS | every even sister (260, 584, 242, 1332) keeps the parity of x on its whole joint period (A total 9,159,150 states, 0 disagreements); State objects on 90,125 points x configs A, B: 0 disagreements; mutant odd-sister parity predicate fails (365, 819); parity flip refused at T05 with a lane-2 guard, admitted by lock-only without one (30,030 of 30,030)
+  (node N5.2: 3 s ; run time so far 63 s)
+
+=== N5.3 Lane 11 sheet index k = 6(s - r0) mod 11 on 2,730 x 11 (T04) ===
+  2730 mod 11 = 2 ; pow(2730, -1, 11) = 6 ; own extended-Euclid inverse = 6 ; 2730*6 mod 11 = 1 ; 2730 = 11*248 + 2
+  ok    2730 = 2 (mod 11) and its inverse is 6 (builtin and own extended Euclid)
+  ok    contract split SHEET_SHELL x SHEET_ANCHOR = 2730 x 11 = 30,030
+  sample table: x, r0 = x mod 2730, s = x mod 11, k_true = x // 2730, formula 6(s-r0) mod 11, State.sheet11(), V1 (r0-s), V2 (s-r0), V3 6(r0-s)
+    x=0      r0=0     s=0  k_true=0  formula=0  sheet11=0  | V1=0  V2=0  V3=0 
+    x=1      r0=1     s=1  k_true=0  formula=0  sheet11=0  | V1=0  V2=0  V3=0 
+    x=2729   r0=2729  s=1  k_true=0  formula=0  sheet11=0  | V1=0  V2=0  V3=0 
+    x=2730   r0=0     s=2  k_true=1  formula=1  sheet11=1  | V1=9  V2=2  V3=10
+    x=5460   r0=0     s=4  k_true=2  formula=2  sheet11=2  | V1=7  V2=4  V3=9 
+    x=12345  r0=1425  s=3  k_true=4  formula=4  sheet11=4  | V1=3  V2=8  V3=7 
+    x=27299  r0=2729  s=8  k_true=9  formula=9  sheet11=9  | V1=4  V2=7  V3=2 
+    x=27300  r0=0     s=9  k_true=10 formula=10 sheet11=10 | V1=2  V2=9  V3=1 
+    x=30029  r0=2729  s=10 k_true=10 formula=10 sheet11=10 | V1=2  V2=9  V3=1 
+    W0 (30,030 addresses): formula!=x//2730             0
+    W0 (30,030 addresses): search!=x//2730              0
+    W0 (30,030 addresses): State.sheet11!=x//2730       0
+    W0 (30,030 addresses): inverse s=2k+r0 fails        0
+    W0 (30,030 addresses): MUTANT V1 (r0-s) wrong       27,300
+    W0 (30,030 addresses): MUTANT V2 (s-r0) wrong       27,300
+    W0 (30,030 addresses): MUTANT V3 6(r0-s) wrong      27,300
+  ok    formula k = 6(s - r0) mod 11 equals x // 2730 on all 30,030 addresses
+  ok    independent search k with r0 + 2730 k = x equals x // 2730 on all 30,030 addresses
+  ok    State.sheet11() of the contract equals x // 2730 on all 30,030 addresses
+  ok    inverse s = 2k + r0 (mod 11) holds on all 30,030 addresses
+  ok    (r0, k) -> x = r0 + 2730 k is a bijection onto [0, 30,030): 30,030 distinct
+  ok    MUTANT V1 (r0-s) wrong disagrees with the truth on 27,300 of 30,030 (right only on the 2,730 addresses with k = 0)
+  ok    MUTANT V2 (s-r0) wrong disagrees with the truth on 27,300 of 30,030 (right only on the 2,730 addresses with k = 0)
+  ok    MUTANT V3 6(r0-s) wrong disagrees with the truth on 27,300 of 30,030 (right only on the 2,730 addresses with k = 0)
+  signed windows: State.sheet11() != (x mod M) // 2730 on W1: 0, W2: 0, W3: 0 (of 30,030, 30,030, 35 points)
+  ok    State.sheet11() equals the sheet index of the shell reading (x mod M) // 2730 on W1, W2, W3
+  FRICTION: Prime_family_forced Prop 3.2 prints k = (r - s) mod 11 'since 2730 = -1 mod 11'; 2730 = 2 (mod 11), so V1 is right only when k = 0 (2,730 of 30,030); correct form k = 6(s - r0) mod 11 (own recomputation above)
+  RESULT N5.3 PASS | k = 6(s-r0) mod 11 equals x//2730, the search and State.sheet11 on 30,030 of 30,030 addresses; 2730 mod 11 = 2, inverse 6; mutants V1, V2, V3 wrong on 27,300 of 30,030 each; signed windows W1/W2/W3 0 disagreements
+  (node N5.3: 0 s ; run time so far 63 s)
+
+=== N5.4 22-state 2/11 hook tray S = b + 2j (T08c), reading j = 6(s - b) mod 11 ===
+  ok    x -> (x mod 2, x mod 11) maps [0, 22) onto 22 distinct pairs of Z/2 x Z/11
+  ok    (b, j) -> S = b + 2j is a bijection onto [0, 22): 22 distinct values
+  ok    j = 6((S mod 11) - b) mod 11 recovers j for 22 of the 22 pairs (b, j)
+  ok    S = x mod 22 on W0, W1, W2, W3 (90,125 points): 0 failures
+  ok    sister-242 reading mod 22 equals S on every x in [0, lcm(M, 242) = 330,330): 0 disagreements (d = gcd(M, 242) = 22)
+  ok    State on W0: tray S built from lanes 2 and 11 equals sis[242] mod 22 on 30,030 addresses: 0 disagreements
+  ok    of 241 nonzero deltas on sister 242: 231 change the class mod 22 on every x (lock refuses), 10 keep it (lock admits); predicted 231 / 10
+  contract, 298 addresses x 241 deltas on sister 242 (key: 22 | delta, first failing gate): {(False, 'T05-primary'): 68838, (True, 'T03f'): 2980}
+  ok    contract: 68,838 faults with 22 not dividing delta refused at T05 (mod-22 lock), 2,980 with 22 | delta admitted by the lock and refused at T03f
+  ok    MUTANT S_bad = (b + j) mod 22 takes 12 values (not a bijection)
+  reading H1 (j = x mod 11, S1 = b + 2*(x mod 11)): 22 distinct values on [0, 22) (bijection), but S1 = x mod 22 only for 2 of 22 residues
+  ok    MUTANT H1 is a bijection but is not x mod 22 (equal on 2 of 22 residues)
+  reading H2 (j = the 2730 x 11 sheet index): distinct S values per class x mod 22 over W0: [11]
+  ok    MUTANT H2 is not a function of x mod 22 (at least 11 distinct S values in every one of 22 classes), so sister 242 does not carry it
+  note: the source gives S = b_2 + 2 j_11 (mod 22) and does not define b_2, j_11 (T08c not in repo); this node tests the reading j = 6(s - b) mod 11, nothing more.
+      prior art prerun_checks_out.txt:9  PhaseLock22 j_11 = 6((S mod 11) - b_2) mod 11: 22/22 (formula holds; no PhaseLock22 in the v3.2 kernel)
+  prior art: the tracked repo has 1 line(s) that state the same reading as a formula check (cram_skill_v2/prerun_checks.py A7: S = (b2 + 2*j) % 22 and j = 6((S mod 11) - b2) mod 11, 22/22); the test id T08c itself is not located
+  RESULT N5.4 PASS | 22 distinct (x mod 2, x mod 11) pairs, S = b+2j bijective onto [0,22) and equal to x mod 22 on 90,125 points; sister 242 mod 22 matches S on all 330,330 x of the joint period (0 disagreements); of 241 deltas 231 change the class (refused at T05) and 10 keep it (T03f only)
+  (node N5.4: 1 s ; run time so far 65 s)
+
+=== N5.5a SD-11 anchor tuple {11^6, 13, 17, 19}: the stated arithmetic ===
+  11^6 = 1,771,561 ; 13*17*19 = 4,199 ; product = 7,438,784,639 ; 11^6 * 4,199 = 7,438,784,639
+  ok    11^6 = 1,771,561 ; 13*17*19 = 4,199 ; product = 7,438,784,639 = 1,771,561 * 4,199
+  ok    the four moduli are pairwise coprime
+  ok    trial-division factorisation of the product: 11^6*13*17*19
+  ok    gcd(M, product) = 143 ; M / 143 = 210 ; lcm(M, product) = 210 * product = 1,562,144,774,190
+  ok    the product is coprime to 30,031 and to 30,029
+  ok    the SD-11 Sector {0, 1, 3, 4, 5, 9} equals the squares mod 11: [0, 1, 3, 4, 5, 9] (distinct from the anchor tuple)
+  scan '7438784639' repo (tracked, HEAD): 6 line(s); uploads: 0 line(s)
+      repo   HEAD:evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_extensions_log.txt:21:X6 36 | 24 14 18 4 3 9 | 3: 30030 1771561 7438784639
+      repo   HEAD:evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_factor_log.txt:41: X6: 6 failing: 93 = 3*31 [31(7)] | 116 = 2^2*29 [29(5)] | 399 = 3*7*19 [19(7)] | 6585 =
+      repo   HEAD:evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_factor_log_first_run.txt:41: X6: 6 failing: 93 = 3*31 [31(7)] | 116 = 2^2*29 [29(5)] | 399 = 3*7*19 [19(7)
+      repo   HEAD:evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_factor_table.csv:491:X6,secondary,CODE,lib.rs,SHADOW_ANCHOR_PRODUCT,7438784639,11^6*13*17*19,11:11;13:1;17
+      repo   HEAD:evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_lanes.csv:16:X6,36,24,14,18,4,3,9,3,30030 1771561 7438784639
+  scan '1771561'    repo (tracked, HEAD): 8 line(s); uploads: 0 line(s)
+      repo   HEAD:evidence/current/cram-architecture-walkthrough-2026-12-15/01_prime_powers/item1_checks_output.txt:88: 1771561 yes a matrix that does NOT invert adj*H = 2205*I : True
+      repo   HEAD:evidence/current/cram-architecture-walkthrough-2026-12-15/01_prime_powers/run_output.txt:35: reversible prime powers: lane 4 -> L=1, lane 8 -> L=1, lane 121 -> L=1, 
+      repo   HEAD:evidence/current/cram-research-cycle/cram-fluid-loop/reflected-depth7/phase-check.json:109: "s": "1771561",
+      repo   HEAD:evidence/current/cram-research-cycle/cram-fluid-loop/reflected-depth7/receipt.json:182: "stride": "1771561",
+      repo   HEAD:evidence/current/cram-research-cycle/cram-fluid-loop/reflected-depth8/receipt.json:196: "stride": "1771561",
+  prior art in the repo: D9_factor_table.csv row X6 records SHADOW_ANCHOR_PRODUCT 7438784639 = 11^6*13*17*19 and SHADOW_ANCHOR_11_POW_6 1771561 = 11^6 by trial division
+  RESULT N5.5a PASS | 11^6 = 1,771,561 ; 13*17*19 = 4,199 ; product 7,438,784,639 = 11^6*13*17*19, pairwise coprime ; gcd(M, product) = 143, lcm(M, product) = 210*product = 1,562,144,774,190 ; squares mod 11 = {0,1,3,4,5,9}
+  (node N5.5a: 0 s ; run time so far 65 s)
+
+=== N5.5b E-X4 / phase-lock SD-11 check: is the machinery in the repo? ===
+  scan 'E-X4'       repo (tracked, HEAD): 0 line(s); uploads: 3 line(s)
+      upload 2b252e83-5th_operator_dec_30.txt:181  phase-lock / SD-11 checks (E-X4).
+      upload 2b252e83-5th_operator_dec_30.txt:393  rejecting wrap-around replays with E-X4), and the defect equation D_a inside [0, M·A_ADJ)
+      upload d55a71ce-5th_2.txt:259  E-X4.
+  scan 'nnp_arrow'  repo (tracked, HEAD): 0 line(s); uploads: 8 line(s)
+      upload 2b252e83-5th_operator_dec_30.txt:176  In nnp_arrow_scale.py (NNP-Markov 1.3), every cross-chart hop $\mathcal{X}_{A \to B}^{\Phi,
+      upload 2b252e83-5th_operator_dec_30.txt:530  Clocks Model / The Hidden Carry (nnp_arrow.py, nnp_arrow_scale.py, nnp_markov_1_2).
+      upload d55a71ce-5th_2.txt:252  In nnp_arrow_scale.py (NNP-Markov 1.3), every cross-chart hop $\mathcal{X}_{A \to B}^{\Phi,
+      upload d55a71ce-5th_2.txt:381  In NNP-Markov 1.1 (nnp_arrow.py), a persistent misconception from earlier prototypes—that
+  note  E-X4 is named only in the uploaded 5th_operator / 5th_2 texts; nnp_arrow_scale.py is not tracked in the repo
+  RESULT N5.5b BLOCKED(source not in repo: nnp_arrow_scale.py / E-X4) | E-X4 appears in 0 tracked repo lines and 3 upload lines; nnp_arrow in 0 repo lines and 8 upload lines: no implementation of the wrap-around replay check is present
+  (node N5.5b: 0 s ; run time so far 65 s)
+
+=== N5.5c SD-11 witnesses: what the four readings can and cannot reject (replays at multiples of the product) ===
+  seeded points: LCG seed 20261230, 2,000 points in [-10^12, 10^12], j in [1, 2, 3, 210, 1000000, -1]: 12,000 pairs (x, x + j*Sigma)
+  ok    x and x + j*Sigma agree on all four moduli (11^6, 13, 17, 19) in 12,000 of 12,000 pairs: indistinguishable replays
+  ok    control x + j*Sigma + 1 agrees on all four moduli in 0 of 12,000 pairs (must be 0)
+  ok    the M-readings agree exactly when 210 | j: 0 disagreements with that rule (agree in 2,000 of 12,000 pairs)
+  ok    the readings mod 30,031 and 30,029 differ in every pair (0 equal)
+  ok    100,000 seeded pairs with 0 < delta < Sigma (seed 77): readings differ in 100,000 of 100,000 (CRT; sampled, full coverage not claimed)
+  ok    scaled analogue {121, 13, 17, 19}: 508,079 distinct tuples on [0, 508,079) (injective) and x, x + 508,079 collide for 1000 of 1,000 x
+  ok    MUTANT non-coprime {121, 143, 17, 19}: product 5,588,869, lcm 508,079; 508,079 distinct tuples on [0, 5,588,869): 5,080,790 collisions (predicted 5,080,790)
+  ok    config D: x0 = 12,345 and x0 + 210*Sigma = 1,562,144,786,535 are each admitted and read back exactly (each state is authentic)
+  config D: SD-11 readings of the two states equal: True ; shell readings equal: True ; adj readings 12345 vs 6564 ; low 12345 vs 21590
+  ok    config D: the signature readings and the shell reading cannot tell the two states apart; the adjacent reading does
+  ok    config D: splice of the 11^6 / 17 / 19 readings of event 0 into the state of event 1 is refused at O8 (SameSource / event binding)
+  ok    config D: the same splice with the event tag forged to equal is admitted (the readings are identical, so the readings alone cannot see the replay; recorded, not a failure)
+  so 'rejects wrap-around replays' holds as: any two integers closer than Sigma = 7,438,784,639 differ in some SD-11 reading; integers Sigma apart do not; the contract separates replays by (source, event), not by this signature
+  RESULT N5.5c PASS | x and x + j*Sigma agree on all four SD-11 moduli in 12,000 of 12,000 seeded pairs (j in 1, 2, 3, 210, 10^6, -1); control +1 agrees in 0; 100,000 pairs with 0 < delta < Sigma differ in 100,000; scaled {121,13,17,19} injective on 508,079, non-coprime mutant has 5,080,790 collisions; contract config D: both states admitted, splice refused at O8, forged-tag splice admitted
+  (node N5.5c: 1 s ; run time so far 66 s)
+
+=== N5.6a defect equation D_a = (r_a - s - A*kappa) mod a = 0 inside [0, M*A_ADJ), kappa = (g - s) mod M: exhaustive sweep, contract windows, outside-window closed form ===
+  ok    numpy sweep worker equals the plain-Python oracle on 4 ranges of 3,000 x (counts of kappa errors, D != 0 and the three mutants, 4 views): equal
+    sweep progress: 150 of 902 chunks, 150,000,000 x done, 17 s
+    sweep progress: 300 of 902 chunks, 300,000,000 x done, 47 s
+    sweep progress: 450 of 902 chunks, 450,000,000 x done, 74 s
+    sweep progress: 600 of 902 chunks, 600,000,000 x done, 90 s
+    sweep progress: 750 of 902 chunks, 750,000,000 x done, 104 s
+    sweep progress: 900 of 902 chunks, 900,000,000 x done, 119 s
+    sweep progress: 902 of 902 chunks, 901,830,930 x done, 119 s
+  ok    exhaustive sweep covered 901,830,930 of 901,830,930 x of [0, M*A_ADJ) = [0, 901,830,930) (share covered 100%)
+  ok    (g - s) mod M = floor(x / 30,031) for every x: 0 exceptions in 901,830,930 x
+  ok    view 30029: D_30029 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 30029 MUTANT sign-flipped kappa: D != 0 for 901,770,868 of 901,830,930 x (closed form 901,770,868, from q = floor(x/A) and D' = A(2q - M) mod 30029)
+  ok    view 30029 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 23: D_23 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 23 MUTANT sign-flipped kappa: D != 0 for 862,610,444 of 901,830,930 x (closed form 862,610,444, from q = floor(x/A) and D' = A(2q - M) mod 23)
+  ok    view 23 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 37: D_37 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 37 MUTANT sign-flipped kappa: D != 0 for 877,445,758 of 901,830,930 x (closed form 877,445,758, from q = floor(x/A) and D' = A(2q - M) mod 37)
+  ok    view 37 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  ok    view 584: D_584 != 0 for 0 of 901,830,930 x (must be 0)
+  ok    view 584 MUTANT sign-flipped kappa: D != 0 for 898,707,706 of 901,830,930 x (closed form 898,707,706, from q = floor(x/A) and D' = A(2q - M) mod 584)
+  ok    view 584 MUTANT adjacent reading +1 / -1: D != 0 for 901,830,930 / 901,830,930 of 901,830,930 x (100%)
+  contract config C, window W0: 30,030 states, 300,300 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 0 of the 0 states with kappa != 0
+  contract config C, window W1: 30,030 states, 300,300 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 30,029 of the 30,029 states with kappa != 0
+  contract config C, window W2: 30,030 states, 323,567 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 26,648 of the 26,648 states with kappa != 0
+  contract config C, window W3: 35 states, 384 views, D != 0 in 0, kappa != floor(x / A) in 0, boundary_X != x in 0, refused 0 ; sign-flipped MUTANT has D != 0 in 34 of the 34 states with kappa != 0
+  ok    contract (config C, 90,125 states of W0, W1, W2, W3, 1 s): all admitted; independent D recomputed from the readings = 0 for every view; kappa = floor(x/A) and boundary_X = x everywhere (0 exceptions)
+  ok    contract windows MUTANT sign-flipped kappa: D != 0 in 56,711 of the 56,711 states with kappa != 0 (every one)
+  outside-window sample: W2 (30,030) + W3 (35) + 3,000 seeded points in [-10^24, 10^24] (LCG seed 5600) = 33,065 states, 26,301 with E != 0, 396,780 (state, modulus) checks over the 12 moduli [260, 365, 584, 819, 242, 1332, 23, 37, 17, 19, 30029, 1771561]
+  ok    D without E = (M*A*E) mod a (E = floor(x / (M*A))): closed form equals the direct value in 396,780 of 396,780 checks (0 differences)
+  ok    D with E (kappa + M*E) = 0 in 396,780 of 396,780 checks (0 nonzero)
+  ok    NEGATIVE CONTROL without E: D != 0 in 302,527 of 396,780 checks, 26,301 of 33,065 states have a nonzero D; with the wrong sign of E: D != 0 in 285,981 checks
+  RESULT N5.6a PASS | exhaustive over all 901,830,930 x of [0, M*A_ADJ): (g - s) mod M = floor(x/A) with 0 exceptions, D = 0 for views 30,029, 23, 37, 584 (0 nonzero); sign-flipped kappa gives D != 0 for 901,770,868 / 862,610,444 / 877,445,758 / 898,707,706 of 901,830,930 x on those views, adjacent reading +-1 for 100%; contract config C on 90,125 states: 0 nonzero D; outside the window D without E = M*A*E mod a in 396,780 of 396,780 checks and D with E = 0
+  (node N5.6a: 120 s ; run time so far 187 s)
+
+=== N5.6b off-by-one mutants flagged: config C (23, 37 sisters; 17, 19 extension lanes; 30,031 adj; 30,029 low), +-1 on every reading of 90,125 states ===
+  preflight's own T03f control on config C: 12678/12678 ; T05: True ; O8: True ; T08b: True
+  contract, config C: 1,081,500 +-1 mutants (90,125 states x 6 readings x 2 signs) in 13 s ; admitted: 0
+  ok    all 1,081,500 mutants refused, 0 admitted (expected 1,081,500 = 90,125 x 12)
+  sister 23  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    sister 23: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    sister 23 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  sister 37  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    sister 37: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    sister 37 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  lane 17    first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    lane 17: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    lane 17 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  lane 19    first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    lane 19: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    lane 19 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  adj 30031  first failing gate {'T03f': 133648, 'T05-lifted': 46602} ; MUTANT_LockOnly (T03f removed) admits 133,648 of 180,250
+  ok    adj 30031: refused at T03f in the 66,824 unlifted states (x2 signs) and at the lifted-pair lock T05 in the 23,301 lifted states (x2) (predicted from the code: the adjacent reading is part of the lifted-pair lock)
+  ok    adj 30031 MUTANT_LockOnly admits 133,648 unlifted-state mutants (T03f is their only guard); lifted ones stay refused at T05
+  low 30029  first failing gate {'T03f': 180250} ; MUTANT_LockOnly (T03f removed) admits 180,250 of 180,250
+  ok    low 30029: all 180,250 mutants refused at T03f (d = 1 view: no lock can see it)
+  ok    low 30029 MUTANT_LockOnly (T03f removed) admits all 180,250 mutants (negative control shown admitted)
+  window W0 (30,030 states): adj mutants by first failing gate {'T03f': 60060}
+  window W1 (30,030 states): adj mutants by first failing gate {'T03f': 60060}
+  window W2 (30,030 states): adj mutants by first failing gate {'T03f': 13526, 'T05-lifted': 46534}
+  window W3 (35 states): adj mutants by first failing gate {'T03f': 2, 'T05-lifted': 68}
+  O8 foreign-source splices of the same six readings on W0: 180,180 splices in 0 s, by first failing gate {'O8': 180180, 'ADMITTED': 0}
+  ok    all 180,180 foreign-source splices (30,030 x 6) refused at O8
+  RESULT N5.6b PASS | config C: 1,081,500 +-1 mutants on 23, 37, 17, 19, 30,031, 30,029 over 90,125 states, 0 admitted; T03f is the first gate for every reading except the adjacent reading of the 23,301 lifted states (T05 lifted-pair lock); MUTANT_LockOnly admits 1,034,898 of them; 180,180 foreign splices refused at O8
+  (node N5.6b: 14 s ; run time so far 201 s)
+
+=== N5.6c the star lifts before M*A_ADJ: thresholds by bisection, boundary points, step_add vs ingest, MUTANT_NoLift ===
+  bisection through State.ingest: first lifted x on the positive side = 450,900,450 (30 ingest calls) ; last lifted x on the negative side = -450,870,421 (29 calls)
+  ok    lift thresholds: +450,900,450 = 15,015*M and -450,870,421 = -15,014*M - 1
+  ok    both thresholds lie strictly inside (-M*A_ADJ, M*A_ADJ) = (-901,830,930, 901,830,930): the star lifts before the first window ends
+  ok    the lift comes before the no-lift alias points +450,915,465 = 15,015*30,031 and -450,915,466
+    x = 901,830,929: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+    x = 901,830,930: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+    x = 901,830,931: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+    x = -901,830,929: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+    x = -901,830,930: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+    x = -901,830,931: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+    x = 450,900,449: lifted False, pair (30,030, 30,031), witness 30,029, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+    x = 450,900,450: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:=* -2:=* -30030:=*
+    x = 450,900,451: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:=* -30030:=*
+    x = -450,870,422: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:=* 30030:=* -1:= -2:= -30030:=
+    x = -450,870,421: lifted True, pair (901,830,930, 901,830,931), witness 901,830,929, boundary_X = x True ; step_add vs ingest(x + v) 1:=* 2:=* 30030:=* -1:= -2:= -30030:=
+    x = -450,870,420: lifted False, pair (30,030, 30,031), witness 30,029, boundary_X = x True ; step_add vs ingest(x + v) 1:= 2:= 30030:= -1:= -2:= -30030:=
+  ok    12 boundary points (+-(M*A-1), +-M*A, +-(M*A+1), thresholds and neighbours): all admitted, boundary_X = x (0 wrong), active pair (30,030, 30,031) strictly below a threshold and (901,830,930, 901,830,931) with the P-1 witness at and beyond (0 wrong)
+  ok    step_add(v) lands on the same lanes, shell, adjacent, low and sister readings and the same boundary_X as ingest(x + v): 0 of 72 steps differ (v in +1, +2, +30,030, -1, -2, -30,030); 10 steps end with a different star presence (marked *: a lifted pair stays lifted)
+  ok    MUTANT_NoLift copy built: inside-test forced True; x = 12,345 reads back, x = 450,900,450 is not lifted
+  MUTANT_NoLift on W2 (30,030 points): {'refused': 23267, 'ok': 6763} ; real contract on the same points: 0 refused or misread
+  failing W2 point of least magnitude: negative -450,937,206, non-negative 450,927,206 (W2 spacing 133,333 may jump over the narrow bands)
+  ok    the real contract admits and reads back all 30,030 W2 points exactly (0 failures)
+  ok    MUTANT_NoLift fails 23,267 of 30,030 W2 points (23,267 refused, 0 misread); predicted 23,267 = the W2 points outside [-15,015*M, 15,015*30,031 - 1] = [-450,900,450, 450,915,464]
+  MUTANT_NoLift: first failing x by bisection: +450,915,465 (last good 450,915,464, outcome refused) and -450,900,451 (last good -450,900,450, outcome misread)
+  ok    MUTANT_NoLift first failures: +450,915,465 = 15,015*30,031 (defect check aliases: refused) and -450,900,451 = -15,015*M - 1 (boundary read aliases: K = -15,016 reads as +15,015: misread, admitted)
+  MUTANT_NoLift on W3 (35 points up to 10^57): {'ok': 1, 'refused': 34}
+  RESULT N5.6c PASS | the star lifts at +450,900,450 = 15,015*M and -450,870,421 = -15,014*M - 1, both inside (-M*A_ADJ, M*A_ADJ) = (-901,830,930, 901,830,930); 12 boundary points admitted with boundary_X = x and 0 of 72 step_add steps differ from ingest(x + v); MUTANT_NoLift fails 23,267 of 30,030 W2 points (first failures at +450,915,465 refused and -450,900,451 misread) while the real contract fails 0
+  (node N5.6c: 0 s ; run time so far 202 s)
+
+=== N5.6d stated numbers: T03f toy (30, 31) 26,040 of 26,040, T03d analogue 24,000 checks inside and 6,000 states outside ===
+  toy (M, A) = (30, 31), views [4, 6, 10, 12], x in [0, 930): 3,720 authentic checks, 26,040 inauthentic (x, a, wrong value) triples
+  ok    toy T03f: 26,040 of 26,040 inauthentic triples flagged (stated 26,040 of 26,040)
+  ok    toy: 0 of 3,720 authentic checks flagged (stated 3,720 authentic; must be 0)
+  ok    toy MUTANT defect term omitted flags 3,131 of 3,720 authentic checks; MUTANT sign-flipped kappa flags 2,542 (both must be > 0)
+  ok    T03d analogue inside [0, M*A_ADJ): 24,000 checks (2,000 states x 12 moduli [260, 365, 584, 819, 242, 1332, 23, 37, 17, 19, 30029, 1771561], seeded LCG 5601), D != 0 in 0
+  outside [0, M*A_ADJ): 6,000 states with E in +-1..+-6, 72,000 checks: D without E nonzero in 67,000 checks and in 6,000 of 6,000 states (stated, from an unspecified sample: 3,576 of 6,000); D with E nonzero in 0 checks
+  ok    T03d analogue outside: D without E equals (M*A*E) mod a in all 72,000 checks (0 differences); D with E = 0 in all (0 nonzero); 6,000 of 6,000 states have a nonzero D without E
+  note  the stated 3,576 of 6,000 (T03d) is not reproduced: its moduli and sample are not given; the fraction depends on the sample and on which of the 12 moduli divide M*A*E (see DAG)
+  RESULT N5.6d PASS | toy (30, 31) views 4, 6, 10, 12: 26,040 of 26,040 inauthentic triples flagged and 0 of 3,720 authentic flagged (stated 26,040 of 26,040); analogue inside the window: 0 nonzero D in 24,000 checks; outside: D without E = M*A*E mod a in all 72,000 checks, 6,000 of 6,000 states nonzero, D with E nonzero in 0
+  (node N5.6d: 0 s ; run time so far 202 s)
+
+##### SUMMARY (one line per node) #####
+NODE N5.1a PASS | A: 90,125 states admitted, 1,892,625 lock checks, 0 violations; B: 90,125 states, 2,433,375 lock checks, 0 violations (90,125 states each over W0..W3); mutant +1 on A sisters flagged 150,150 of 150,150
+NODE N5.1b PASS | A: 900,900 +-1 mutants and 1,349,940 every-delta mutants refused by the contract, 0 admitted; oracle 204,053,850 faults over 90,090 addresses: 170,180,010 primary-lock / 32,702,670 pair-lock / 1,171,170 defect-only (= 1,889 / 363 / 13 per address); B: 270,179,910 / 49,549,500 / 4,234,230 ; lock-only admission lets through 7,748 (A) and 28,012 (B) of the shared-address faults, the full contract refuses them at T03f
+NODE N5.1c BLOCKED(experiment not located in the repo or the uploads) | BLOCKED: no tracked repo line at HEAD defines the T32 / T05 experiment (candidate definitions 0; 2 unrelated file-size hits for the bare number 67995); the uploads state 549,120 / 952,380 / 67,995 / 26,461,631 without defining it; 549,120 + 952,380 = 1,501,500 matches the stated 1.50M
+NODE N5.1d PASS | lock sees a lane-p fault iff p | gcd(M, a): 260: 510,510 ; 365: 120,120 ; 584: 30,030 ; 819: 600,600 ; 242: 330,330 ; 1332: 90,090 of 1,051,050; A and B miss 0; NEGATIVE CONTROLS lock-only miss A-242: 300,300, A-819: 240,240, lone 242: 720,720, lone 11: 750,750 (stated T30 750,750); the full contract refuses 1,051,050 of 1,051,050 faults on A (all addresses) and 150,150 of 150,150 on each stride-7 sample configuration
+NODE N5.1e PASS | pairs (r, s) with r != s mod gcd are exactly the unrealised ones: 77 x 143 = 11,011 pairs, 1,001 compatible, 10,010 inauthentic (as stated); ten sister pairs of A and (M, a) for a in 242, 260, 365, 584, 819 have 0 admitted-inauthentic and 0 rejected-authentic; mutants d/q and d*q fail; four families confirm the pairwise criterion by brute force
+NODE N5.2 PASS | every even sister (260, 584, 242, 1332) keeps the parity of x on its whole joint period (A total 9,159,150 states, 0 disagreements); State objects on 90,125 points x configs A, B: 0 disagreements; mutant odd-sister parity predicate fails (365, 819); parity flip refused at T05 with a lane-2 guard, admitted by lock-only without one (30,030 of 30,030)
+NODE N5.3 PASS | k = 6(s-r0) mod 11 equals x//2730, the search and State.sheet11 on 30,030 of 30,030 addresses; 2730 mod 11 = 2, inverse 6; mutants V1, V2, V3 wrong on 27,300 of 30,030 each; signed windows W1/W2/W3 0 disagreements
+NODE N5.4 PASS | 22 distinct (x mod 2, x mod 11) pairs, S = b+2j bijective onto [0,22) and equal to x mod 22 on 90,125 points; sister 242 mod 22 matches S on all 330,330 x of the joint period (0 disagreements); of 241 deltas 231 change the class (refused at T05) and 10 keep it (T03f only)
+NODE N5.5a PASS | 11^6 = 1,771,561 ; 13*17*19 = 4,199 ; product 7,438,784,639 = 11^6*13*17*19, pairwise coprime ; gcd(M, product) = 143, lcm(M, product) = 210*product = 1,562,144,774,190 ; squares mod 11 = {0,1,3,4,5,9}
+NODE N5.5b BLOCKED(source not in repo: nnp_arrow_scale.py / E-X4) | E-X4 appears in 0 tracked repo lines and 3 upload lines; nnp_arrow in 0 repo lines and 8 upload lines: no implementation of the wrap-around replay check is present
+NODE N5.5c PASS | x and x + j*Sigma agree on all four SD-11 moduli in 12,000 of 12,000 seeded pairs (j in 1, 2, 3, 210, 10^6, -1); control +1 agrees in 0; 100,000 pairs with 0 < delta < Sigma differ in 100,000; scaled {121,13,17,19} injective on 508,079, non-coprime mutant has 5,080,790 collisions; contract config D: both states admitted, splice refused at O8, forged-tag splice admitted
+NODE N5.6a PASS | exhaustive over all 901,830,930 x of [0, M*A_ADJ): (g - s) mod M = floor(x/A) with 0 exceptions, D = 0 for views 30,029, 23, 37, 584 (0 nonzero); sign-flipped kappa gives D != 0 for 901,770,868 / 862,610,444 / 877,445,758 / 898,707,706 of 901,830,930 x on those views, adjacent reading +-1 for 100%; contract config C on 90,125 states: 0 nonzero D; outside the window D without E = M*A*E mod a in 396,780 of 396,780 checks and D with E = 0
+NODE N5.6b PASS | config C: 1,081,500 +-1 mutants on 23, 37, 17, 19, 30,031, 30,029 over 90,125 states, 0 admitted; T03f is the first gate for every reading except the adjacent reading of the 23,301 lifted states (T05 lifted-pair lock); MUTANT_LockOnly admits 1,034,898 of them; 180,180 foreign splices refused at O8
+NODE N5.6c PASS | the star lifts at +450,900,450 = 15,015*M and -450,870,421 = -15,014*M - 1, both inside (-M*A_ADJ, M*A_ADJ) = (-901,830,930, 901,830,930); 12 boundary points admitted with boundary_X = x and 0 of 72 step_add steps differ from ingest(x + v); MUTANT_NoLift fails 23,267 of 30,030 W2 points (first failures at +450,915,465 refused and -450,900,451 misread) while the real contract fails 0
+NODE N5.6d PASS | toy (30, 31) views 4, 6, 10, 12: 26,040 of 26,040 inauthentic triples flagged and 0 of 3,720 authentic flagged (stated 26,040 of 26,040); analogue inside the window: 0 nonzero D in 24,000 checks; outside: D without E = M*A*E mod a in all 72,000 checks, 6,000 of 6,000 states nonzero, D with E nonzero in 0
+TOTAL nodes 15: PASS 13, FAIL 0, BLOCKED 2 ; crashed 0 ; run time 202 s

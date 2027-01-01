@@ -1,0 +1,60 @@
+PREREGISTERED (31 Dec 2026). Item 1 of his four: Garvan's relations among F0, F1, F2 as one closed system.
+G1 oracle: g_j(n) from the definitions (exact integer power series) for n <= N0 = 3000.
+G2 one series: g0(n) = C(28n+1), g1(n) = -C(28n-3), g2(n) = -C(28n+9) for every n <= N0 (Garvan Thm 5.4 as transcribed here).
+G3 lane 7 picks the function: every address with a nonzero C is 1 mod 4 and is 1, 2 or 4 mod 7; its class mod 7 is 1, 4, 2 for F0, F1, F2.
+G4 (the step, proved in the text for every p): for every prime p not dividing 42 with (7/p) = -1 (p inert in Z[sqrt 7]),
+    C(p^2 A) = (p/7) C(A) for every address A, and C(A) = 0 when p divides A exactly once.
+    Tested for every such p < 200 and every address A <= 4000 (all residue classes), and Garvan's Thm 5.6 (2)-(4) recovered as instances.
+G5 Garvan (1.6)-(1.8) are the case p = 5 read on lane 7: the class r goes to 4r mod 7 and the sign is (5/7) = -1 times the component signs.
+G6 composite step: C(p1^2 p2^2 A) = (p1/7)(p2/7) C(A) for inert p1, p2 (a composite multiplier of the step).
+G7 (measured, the friction): for split p (7 a square mod p) the same rule fails; the excess R_p(A) = C(p^2 A) - (p/7) C(A) is the count of
+    representations with p not dividing both a and b. Reported for p = 3, 19, 29, 31, 37, 47 with how often it is zero.
+MUTANTS that must fail: G4 with sign (7/p) in place of (p/7) for p = 3 mod 4; G2 with the class sets of F1 and F2 swapped; G4 at a split prime.
+KILL: one coefficient in G2, one address in G4 or G6.
+sha256 of preregistration: d06fdc5f62c44958173301e6eed390b79eccc956330b51c75ae211cb7a50547f
+
+== G1 oracle from the definitions ==
+F0 begins [1, 1, 0, 1, 1, 1, 0, 2, 1, 2, 1, 2] ; F1 begins [0, 1, 1, 1, 2, 1, 2, 2, 2, 3, 3, 2] ; F2 begins [1, 1, 2, 1, 2, 2, 3, 2, 3, 3, 4, 4]
+degree-40 coefficients of F0, F1, F2 (record: 16, 31, 39): 16 31 39
+g0 begins [1, 0, -2, 0, 0, 0, -1, 2, 1, 0, 0, 0, 0, 0, 2, -2]
+g1 begins [0, 1, 0, -1, 0, -2, 0, 0, 0, 2, 0, 0, 2, 1, 0, 0]
+g2 begins [1, 0, 0, -2, -1, 0, 0, 0, 0, 2, 1, 2, 0, 0, 0, 0]
+largest |g_j(n)|, n <= 3000: [4, 4, 4]  (0 s)
+
+== G2 one series on the address ==
+mismatches over n = 0..3000: F0 0, F1 0, F2 0
+mutant (F1 read at the F2 address): mismatches on n = 1..399: 176
+
+== G3 the lane-7 reading of the address picks the function ==
+addresses A <= 20000 with C(A) != 0, by A mod 7: {1: 202, 2: 200, 4: 199} ; not 1 mod 4: 0
+
+== G4 the step A -> p^2 A at every inert prime p < 200 ==
+inert primes p < 200 (7 not a square mod p): [5, 11, 13, 17, 23, 41, 43, 61, 67, 71, 73, 79, 89, 97, 101, 107, 127, 151, 157, 163, 173, 179, 181, 191]
+split primes p < 200: [3, 19, 29, 31, 37, 47, 53, 59, 83, 103, 109, 113, 131, 137, 139, 149, 167, 193, 197, 199]
+C(p^2 A) = (p/7) C(A): 10272 checks (3240 with C(A) != 0), failures 0; C(A) = 0 when p || A: 261 checks, failures 0  (7 s)
+mutant (7/p) in place of (p/7), p = 3 mod 4: fails on 804 of 804 nonzero checks
+
+Garvan Thm 5.6 recovered from G4 (his relations, read through the address), every inert p < 200, n = 0..60:
+  (p, p mod 28, all three of his relations hold for n = 0..60): [(5, 5, True), (11, 11, True), (13, 13, True), (17, 17, True), (23, 23, True), (41, 13, True), (43, 15, True), (61, 5, True), (67, 11, True), (71, 15, True), (73, 17, True), (79, 23, True), (89, 5, True), (97, 13, True), (101, 17, True), (107, 23, True), (127, 15, True), (151, 11, True), (157, 17, True), (163, 23, True), (173, 5, True), (179, 11, True), (181, 13, True), (191, 23, True)]
+  his relations hold at every inert p < 200: True
+
+== G5 Garvan (1.6)-(1.8) are the step at p = 5 ==
+(1.6) g0(25n+8) = g2(n): True ; (1.7) g1(25n+1) = g0(n): True ; (1.8) g2(25n-3) = -g1(n): True  (all n with index <= 3000)
+address map of the three: 28(25n+8)+1 = 25(28n+9); 28(25n+1)-3 = 25(28n+1); 28(25n-3)+9 = 25(28n-3):  True True True
+lane 7: class r -> 25 r = 4 r mod 7 sends 1 -> 4 -> 2 -> 1 (F0 -> F1 -> F2 -> F0): [(1, 4), (4, 2), (2, 1)]
+sign (5/7) = -1 ; with the component signs (+, -, -) of F0, F1, F2 this gives +, +, - for (1.7), (1.6), (1.8)
+three steps close the cycle: g0(n) = C(28n+1) and C(5^6 (28n+1)) = (5/7)^3 C(28n+1) = -g0(n): [(0, 1, -1), (1, 0, 0), (2, -2, 2), (3, 0, 0)]
+as Garvan-style indices: g0(15625 n + 558) = -g0(n); check n = 0..40 by representations: True
+
+== G6 composite multipliers of the step ==
+C((p1 p2)^2 A) = (p1/7)(p2/7) C(A) for [(5, 11), (5, 13), (11, 13), (5, 5), (13, 17), (5, 23)] : 1800 checks, failures 0
+
+== G7 split primes: the same step plus an excess (measured) ==
+p = 3 (p mod 28 = 3): excess zero on 108 of 135 addresses with C(A) != 0; first (A, C(A), C(p^2 A), excess): [(1, 1, -1, 0), (9, -1, 1, 0), (25, -1, 1, 0), (57, -2, 2, 0)]
+p = 19 (p mod 28 = 19): excess zero on 108 of 135 addresses with C(A) != 0; first (A, C(A), C(p^2 A), excess): [(1, 1, -1, 0), (9, -1, 1, 0), (25, -1, 1, 0), (57, -2, 0, -2)]
+p = 29 (p mod 28 = 1): excess zero on 84 of 135 addresses with C(A) != 0; first (A, C(A), C(p^2 A), excess): [(1, 1, 1, 0), (9, -1, -3, -2), (25, -1, -1, 0), (57, -2, -4, -2)]
+p = 31 (p mod 28 = 3): excess zero on 5 of 135 addresses with C(A) != 0; first (A, C(A), C(p^2 A), excess): [(1, 1, -3, -2), (9, -1, 3, 2), (25, -1, 3, 2), (57, -2, 4, 2)]
+p = 37 (p mod 28 = 9): excess zero on 44 of 135 addresses with C(A) != 0; first (A, C(A), C(p^2 A), excess): [(1, 1, 1, 0), (9, -1, 1, 2), (25, -1, -1, 0), (57, -2, 0, 2)]
+p = 47 (p mod 28 = 19): excess zero on 94 of 135 addresses with C(A) != 0; first (A, C(A), C(p^2 A), excess): [(1, 1, -1, 0), (9, -1, -1, -2), (25, -1, 1, 0), (57, -2, 0, -2)]
+
+sha256 of this output (all lines above): 631dff5670515736ed77d4bf014b7e03135a4ec1005ca4a050d0140b9aea8f24

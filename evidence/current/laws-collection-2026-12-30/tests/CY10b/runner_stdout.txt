@@ -1,0 +1,17 @@
+ran CY10b rc 0 ms 497
+ the digits d_i = ((r_i - s_i)/37^i) mod 37 read at the levels i = 0 .. t, each from its own pair, reassemble as the sum of d_i 37^i; (B) the single coprime sister 37^(t+1) read with the inverse by inspection, (s_t - r_0) * (-(1 + 37 + ... + 37^t)) mod 37^(t+1) with r_0 = X mod 36; both equal floor(X / 36) mod 37^(t+1) at all 18,000 cases (2,000 values of X by 9 levels). Vacuity guards: (m1) reassembling the digits in the opposite order is wrong at 15,889 of 18,000 cases (it is right at the 2,000 cases with t = 0 and at the 111 cases whose digit string reads the same reversed); (m2) the opposite sign of the inspection inverse is wrong at 17,948 of 18,000 (the other 52 are exactly the cases with floor(X / 36) = 0 mod 37^(t+1), where the sign does not matter).
+  window: 2,000 values of X in [-10^9, 10^9] by t = 0 .. 8
+  GATE the sample: negative and non-negative values of X ok | got (983, 1017) | want (983, 1017)
+  GATE the divisibility by 37^i holds at every level for every X ok | got True | want True
+  GATE cases (2,000 values of X by 9 levels) and cases where both routes equal floor(X / 36) mod 37^(t+1) ok | got (18000, 18000) | want (18000, 18000)
+  GATE mutant m1: reassembling the digits in the opposite order is wrong at 15,889 of 18,000; right at the 2,000 cases with t = 0 and at 111 palindromic cases and nowhere else ok | refused as it must be: wrong 15889; right at t = 0: 2000, palindromic: 111, other: 0
+  GATE mutant m2: the opposite sign of the inspection inverse is wrong at 17,948 of 18,000; the other 52 are exactly the cases with floor(X / 36) = 0 mod 37^(t+1) ok | refused as it must be: wrong 17948; equal at 52 cases, all with target 0: True
+  observed: the digits read level by level (each from its own pair) reassemble to the same value as the single coprime sister 37^(t+1) read with the inverse by inspection, and both equal floor(X / 36) mod 37^(t+1) at 18,000 of 18,000
+
+##### SUMMARY #####
+RESULT CY10b.1 PASS | gates 7, mismatches 0 | the inverse of H modulo A^n is -(1 + A + ... + A^(n-1)) at 144 of 144 and the star-anchor form -e c (1 + eA + ... + (eA)^(n-1)) at 84 of 84, equal to pow(m, -1, a) used as the oracle; n = 1 is the contract's -e c
+RESULT CY10b.2 PASS | gates 3, mismatches 0 | the tower identity holds for all twelve adjacent pairs (five prime and seven composite anchors) at 58,800 of 58,800; the non-adjacent pairs read e k with e = A - H, so adjacency is what makes the digit the winding
+RESULT CY10b.3 PASS | gates 7, mismatches 0 | the Safe Basis star (30,030, 30,031) carries the tower: the contract's read equals K mod 30,031 at 3,500 of 3,500, the composite anchor splits as 59 x 509, and the lock fraction is exactly 1/A^t at five small stars
+RESULT CY10b.4 PASS | gates 5, mismatches 0 | the digits read level by level (each from its own pair) reassemble to the same value as the single coprime sister 37^(t+1) read with the inverse by inspection, and both equal floor(X / 36) mod 37^(t+1) at 18,000 of 18,000
+nodes 4, FAIL 0
+

@@ -1,5 +1,3 @@
-N9a: offline exact-integer batch (NOT a CRAM run): static scan of source text at commit 4f1ea6198712233ea602472cf4925887bbb9adc7. No lanes, no sisters, no K; no CRAM preflight is run.
-Registered prereg: tests/N9a/prereg.md. run.py completed by a later session (the first session stopped mid-file); nothing above node_8 was changed.
 
 ==============================================================================================================
 N9a.1  Coverage, parse and role inventory
@@ -815,44 +813,27 @@ N9a.3  Mutation test of the scanner (8 bad + 8 clean required; extended variants
 N9a.3 gate: B 8/8 | G flagged 0/8 | X 33/33 | Y 14/14 | scanner-mutants detected 8/8 | planted 8/8 -> PASS
 
 ==============================================================================================================
-N9a.4  Lint recipe cross-check (skill section 5 recipes; grep in the C locale versus python re on bytes)
+N9a.4  Lint recipes of the skill (section 5) on the exported tree: grep (LC_ALL=C) versus python re on bytes, hit and miss classes
 ==============================================================================================================
-  run A1-Py          grep lines   1878 in  202 files | re lines   1878 | differences 0 []
-      alternative call-float             lines 77
-      alternative math-attr              lines 133
-      alternative np-float               lines 2
-      alternative dtype-float            lines 0
-      alternative decimal                lines 1599
-      alternative exponent               lines 111
-  run A1-JS          grep lines    114 in    1 files | re lines    114 | differences 0 []
-  run A2             grep lines    469 in  161 files | re lines    469 | differences 0 []
-      alternative garner                 lines 76
-      alternative mixed.?radix           lines 60
-      alternative \bmrc\b                lines 1
-      alternative fermat                 lines 128
-      alternative pow\([^)]*, *-1        lines 189
-      alternative prime.?power           lines 56
-      alternative epoch                  lines 65
-      alternative rollover               lines 19
-      alternative dyncrt                 lines 19
-  run A1-Py-AGENTS   grep lines      0 in    0 files | re lines      0 | differences 0 []
-      alternative call-float             lines 0
-      alternative math-attr              lines 0
-      alternative np-float               lines 0
-      alternative dtype-float            lines 0
-      alternative decimal                lines 0
-      alternative exponent               lines 0
-  run A1-JS-cjs-mjs  grep lines     58 in    3 files | re lines     58 | differences 0 []
-  coverage gap of the A1-JS recipe (*.cjs, *.mjs not included): 58 hit lines in 3 files
-  hit classification A1 (1878 Python hit lines; one label per match): {'code:call-float': 85, 'code:float-literal': 502, 'code:math-attr': 197, 'code:np-float': 2, 'text:comment': 111, 'text:docstring': 457, 'text:string': 2084}
-  hit classification A2 (438 Python hit lines; one label per match): {'code:identifier': 25, 'code:pow-neg1': 175, 'text:comment': 78, 'text:docstring': 161, 'text:string': 156}
-  Python hit lines that are only text (comment/docstring/string): 1678
-  miss R1   starts-with-dot                      32 e.g. ['evidence/current/remainder-study-2026-12-23/lib.py:20 def isp(n): return n>1 and all(n%d for d in range(2,int(n**.5)+1))', 'evidence/current/remainder-study-2026-12-23/o3r2_9.py:12 def isp(n): return n>1 and all(n%d for d in range(2,int(n**.5)+1))']
-  miss R2   complex-literal-not-targeted         3 e.g. ['adapters/MockThetaAnalytic/check_shadow_period.py:134 scale10 = mp.sqrt(12j)*e(Fraction(-1, 240))', 'adapters/MockThetaAnalytic/check_shadow_period.py:199 scale = mp.sqrt(12j)*e(point/24)']
-  miss R6   fermat-form-without-keyword          8 e.g. ['evidence/current/cram-architecture-walkthrough-2026-12-15/01_prime_powers/item1_checks.py:30 right = sum(1 for u in units if (u * pow(u, m - 2, m)) % m == 1)', 'evidence/current/cram-architecture-walkthrough-2026-12-15/01_prime_powers/item1_checks.py:32 chk((2 * 7508) % 15015 == 1 and pow(2, 15013, 15015) == 8192)']
-  AST division hits that no recipe targets: R3x 1942 hits on 1651 lines, R4x 2500 hits on 2088 lines
-  planted-difference control: one recipe line removed -> unexplained 1 (must be 1) ; temp file reasons {('R1', 'dot-then-exponent'): 1, ('R1', 'ends-with-dot'): 1, ('R1', 'exponent-plus-sign'): 1, ('R1', 'starts-with-dot'): 1, ('R1', 'uppercase-E-exponent'): 1, ('R5c', 'mrc-adjacent-underscore-or-digit'): 1} (expected {('R1', 'dot-then-exponent'): 1, ('R1', 'ends-with-dot'): 1, ('R1', 'exponent-plus-sign'): 1, ('R1', 'starts-with-dot'): 1, ('R1', 'uppercase-E-exponent'): 1, ('R5c', 'mrc-adjacent-underscore-or-digit'): 1}) -> OK
-N9a.4 gate: grep = re on 5 of 5 runs: True; recipe lines A1-Py 1878, A1-JS 114, A2 469, A1-Py on AGENTS.md 0, A1-JS on .cjs/.mjs 58; 'other' in hit classification 0, in miss classification 0; planted control unexplained 1, temp reasons as expected True -> PASS
+  A1-Py                                    grep lines   1878 in   202 files | re lines   1878 | sets equal and texts equal: True
+  A1-JS                                    grep lines    114 in     1 files | re lines    114 | sets equal and texts equal: True
+  A2                                       grep lines    469 in   161 files | re lines    469 | sets equal and texts equal: True
+  A1-Py on AGENTS.md (extension)           grep lines      0 in     0 files | re lines      0 | sets equal and texts equal: True
+  A1-JS over *.cjs, *.mjs (extension)      grep lines     58 in     3 files | re lines     58 | sets equal and texts equal: True
+
+  -- matches per alternative (python re, per line, first-alternative counting by finditer)
+     A1-Py: \bfloat\( 77; \bmath\. 133; np\.float 2; dtype=float 0; [0-9]\.[0-9] 1599; [0-9]e-?[0-9] 111
+     A2: garner 76; mixed.?radix 60; \bmrc\b 1; fermat 128; pow\([^)]*, *-1 189; prime.?power 56; epoch 65; rollover 19; dyncrt 19
+     A2 lines by extension: {'.c': 5, '.cjs': 2, '.js': 2, '.lean': 22, '.md': 4, '.py': 434}
+
+  -- hit classes, A1-Py (+AGENTS.md extension), per match start: {'code:call-float': 85, 'code:float-literal': 502, 'code:math-attr': 197, 'code:np-float': 2, 'text:comment': 111, 'text:docstring': 457, 'text:string': 2084}
+     .py hit lines that are only text: 1428
+  -- hit classes, A2 on Python files, per match start: {'code:identifier': 14, 'code:pow-neg1': 186, 'text:comment': 78, 'text:docstring': 161, 'text:string': 156}
+     .py hit lines that are only text: 250
+  -- miss classes (AST/token-side hit lines that the matching recipe did not report): {'R1:starts-with-dot': 32, 'R2:complex-literal-not-targeted': 3, 'R6:fermat-form-without-keyword': 8}
+  -- R3/R4 hits (F1) that no recipe targets: 1342 hits on 1167 lines
+  -- planted-difference control: comparison fed one A1-Py line fewer -> unexplained 1 (expected 1); temp file classes {'R1:dot-then-exponent': 1, 'R1:ends-with-dot': 1, 'R1:exponent-plus-sign': 1, 'R1:starts-with-dot': 1, 'R1:uppercase-E-exponent': 1, 'R5c:mrc-adjacent-underscore-or-digit': 1} (expected {'R1:dot-then-exponent': 1, 'R1:ends-with-dot': 1, 'R1:exponent-plus-sign': 1, 'R1:starts-with-dot': 1, 'R1:uppercase-E-exponent': 1, 'R5c:mrc-adjacent-underscore-or-digit': 1}) -> OK
+N9a.4 gate: grep and re agree on 5 of 5 runs; A1-Py 1878 lines, A2 469 lines; hit 'other' 0; miss 'other' 0; misses {'R1:starts-with-dot': 32, 'R2:complex-literal-not-targeted': 3, 'R6:fermat-form-without-keyword': 8}; planted control OK -> PASS
 
 ==============================================================================================================
 N9a.5  The claim on CRAM-path files (scope A = KERNEL + CRAM_PATH), class CANDIDATE
@@ -1077,13 +1058,12 @@ N9a.6 gate: total code hits (R1+R2+R3+R4+R5c+R6) over all 536 units = 1886 -> FA
 ==============================================================================================================
 N9a.7  The scanner against its own token oracle and against the repository's ast_hygiene.scan
 ==============================================================================================================
-  (a) AST side vs token side per unit: R1_lines 536/536, R2_lines 536/536, div 536/536, floor 536/536, R5c_lines 536/536
-      posonly markers removed from the token '/' count: 0
-  (b) repository tool ast_hygiene.py (blob at COMMIT, sha256 685e10f8715fdd88f28f34b36c0a1109029831f36dad0ff3a253ebf8822662bf), scan() on every exported unit
-      equal per unit: float literal = R1 536/536, true division = R3x 536/536, word in code = Name-restricted R5 536/536
-      remaining differences against R5c by category (listed, not gated): {'R5c on keyword (tool reads ast.Name only)': 4, 'tool word in a Name not in W (fermat or \\bmrc\\b only)': 2}
-  (c) token oracle on the snippets of section 4: agree 63 of 63
-N9a.7 gate: (a) 536/536/536/536/536 of 536 units; (b) float literal = R1 536/536, true division = R3x 536/536, Name-restricted R5 536/536; (c) snippets 63/63 -> PASS
+  (a) AST side versus token side per unit (R1 lines, R2 lines, R3x count, R4x count, R5c lines): agree 536 / 536; posonly markers removed 0
+  (b) repository tool evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py (blob sha256 685e10f8715fdd88f28f34b36c0a1109029831f36dad0ff3a253ebf8822662bf), scan() on every unit
+      units where the tool's count differs: none (of 536 units each); unparsable by the tool 0
+      remaining differences against R5c (listed, not gated): {'R5c only: identifier kind keyword': 4, 'tool only: Name with the word fermat or a \\bmrc\\b case': 2}
+  (c) oracle on the snippets of section 4: agree 63 / 63
+N9a.7 gate: AST vs tokens agree 536/536 units; tool R1, R3x and Name-R5 equal on 536/536, 536/536, 536/536 units; snippets 63/63 -> PASS
 
 ==============================================================================================================
 N9a.8  Sensitivity to the definition of 'Fraction function'
@@ -1100,107 +1080,107 @@ N9a.5 outcome identical under all five definitions: True (F1=FAIL, narrow=FAIL, 
 N9a.8 gate: inclusion violations 0, outcome identical True -> PASS
 
 ==============================================================================================================
-N9a.9  Shell sources and the Python inside them (regex on code lines; heredoc bodies through the full scanner)
+N9a.9  Shell sources and the Python inside them (heredoc bodies)
 ==============================================================================================================
-  adapters/CRAMMockThetaBridge/verify_bridge.sh                                    lines     5 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/a01-a02/replay.sh                           lines    31 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/a03-f01/replay.sh                           lines    40 | code-line W 0 | Fermat 0 | heredoc bodies 1 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/a04/replay.sh                               lines    61 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/a05/replay.sh                               lines    52 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/c01-c02-p01/replay.sh                       lines    48 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/c05-literal-crank/replay.sh                 lines    45 | code-line W 0 | Fermat 0 | heredoc bodies 1 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/f05/replay.sh                               lines    28 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/m01-m03/replay.sh                           lines    38 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/m02-m04/replay.sh                           lines    42 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/n02-finite-order34/replay.sh                lines    55 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/n02-live-crank/replay.sh                    lines    23 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  evidence/current/cram-research-cycle/p02-p03/replay.sh                           lines    34 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  tools/verify_order34_native.sh                                                   lines    78 | code-line W 0 | Fermat 0 | heredoc bodies 2 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  tools/verify_winding_engine.sh                                                   lines    16 | code-line W 0 | Fermat 0 | heredoc bodies 0 (parse failures 0) | body claim hits R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0 | candidates 0 | role CRAM_PATH
-  shell files 15, lines 596, heredoc bodies 4, body parse failures 0
-  control S1 'garner_decode "$x"'                         observed {'w': 1, 'f': 0, 'b': 0, 'r1': 0} expected {'w': 1} -> OK
-  control S2 'python3 -c "print(pow(3, p - 2, p))"'       observed {'w': 0, 'f': 1, 'b': 0, 'r1': 0} expected {'f': 1} -> OK
-  control S3 'epoch=$((epoch+1))'                         observed {'w': 2, 'f': 0, 'b': 0, 'r1': 0} expected {'w': 1} -> OK
-  control S4 '# garner is not used'                       observed {'w': 0, 'f': 0, 'b': 0, 'r1': 0} expected {} -> OK
-  control S5 'echo done'                                  observed {'w': 0, 'f': 0, 'b': 0, 'r1': 0} expected {} -> OK
-  control S6 'python3 -c "print(pow(3, -1, 11))"'         observed {'w': 0, 'f': 0, 'b': 0, 'r1': 0} expected {} -> OK
-  control S7 "python3 - <<'PY'\nx = 0.5\nPY"              observed {'w': 0, 'f': 0, 'b': 1, 'r1': 1} expected {'b': 1, 'r1': 1} -> OK
-  control S8 "python3 - <<'PY'\nx = 5\nPY"                observed {'w': 0, 'f': 0, 'b': 1, 'r1': 0} expected {'b': 1, 'r1': 0} -> OK
+  tracked .sh files: 15
+  adapters/CRAMMockThetaBridge/verify_bridge.sh                                              lines     5 code     3 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/a01-a02/replay.sh                                     lines    31 code    29 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/a03-f01/replay.sh                                     lines    40 code    31 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 1 @10 CRAM_PATH cand 0 R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0
+  evidence/current/cram-research-cycle/a04/replay.sh                                         lines    61 code    59 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/a05/replay.sh                                         lines    52 code    47 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/c01-c02-p01/replay.sh                                 lines    48 code    41 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/c05-literal-crank/replay.sh                           lines    45 code    30 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 1 @29 CRAM_PATH cand 0 R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0
+  evidence/current/cram-research-cycle/f05/replay.sh                                         lines    28 code    24 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/m01-m03/replay.sh                                     lines    38 code    34 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/m02-m04/replay.sh                                     lines    42 code    38 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/n02-finite-order34/replay.sh                          lines    55 code    51 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/n02-live-crank/replay.sh                              lines    23 code    21 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  evidence/current/cram-research-cycle/p02-p03/replay.sh                                     lines    34 code    29 comment    1 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  tools/verify_order34_native.sh                                                             lines    78 code    34 comment    3 | W on code 0 | Fermat 0 | heredoc bodies 2 @28 CRAM_PATH cand 0 R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; @53 CRAM_PATH cand 0 R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0
+  tools/verify_winding_engine.sh                                                             lines    16 code    13 comment    2 | W on code 0 | Fermat 0 | heredoc bodies 0 
+  totals: W matches on code lines 0 | Fermat-pattern matches on code lines 0 | heredoc bodies 4 (parse failures 0) | body CANDIDATE hits 0
+  control S1 'garner_decode "$x"'                       W 1 Fermat 0 bodies 0 R1 [] -> OK
+  control S2 'python3 -c "print(pow(3, p - 2, p))"'     W 0 Fermat 1 bodies 0 R1 [] -> OK
+  control S3 'epoch=$((epoch+1))'                       W 2 Fermat 0 bodies 0 R1 [] -> OK
+  control S4 '# garner is not used'                     W 0 Fermat 0 bodies 0 R1 [] -> OK
+  control S5 'echo done'                                W 0 Fermat 0 bodies 0 R1 [] -> OK
+  control S6 'python3 -c "print(pow(3, -1, 11))"'       W 0 Fermat 0 bodies 0 R1 [] -> OK
+  control S7 "python3 - <<'PY'\nx = 0.5\nPY"            W 0 Fermat 0 bodies 1 R1 [1] -> OK
+  control S8 "python3 - <<'PY'\nx = 5\nPY"              W 0 Fermat 0 bodies 1 R1 [0] -> OK
+N9a.9 gate: 15 .sh files; W on code lines 0; Fermat patterns 0; heredoc bodies 4 (parse failures 0); body candidates 0; controls 8/8 -> PASS
 
-  context rows (not gated): W and Fermat-pattern matches per file in .c, .inc, .js, .cjs, .mjs, .lean (all lines)
-   .c     files   12 | W matches 4 | Fermat-pattern matches 0 | files with a match: ['evidence/current/open-nodes-2026-12-26/natal-engine-nodes/c/natal_replay.c W=2 F=0', 'evidence/current/open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_gen_wide.c W=2 F=0']
-   .inc   files    1 | W matches 0 | Fermat-pattern matches 0 | files with a match: []
-   .js    files    3 | W matches 2 | Fermat-pattern matches 0 | files with a match: ['evidence/current/open-nodes-2026-12-26/natal-engine-nodes/app_copy/timescale.js W=2 F=0']
-   .cjs   files  120 | W matches 3 | Fermat-pattern matches 0 | files with a match: ['evidence/current/cram-research-cycle/prime-observables/overlap-operator/replay.cjs W=3 F=0']
-   .mjs   files    2 | W matches 0 | Fermat-pattern matches 0 | files with a match: []
-   .lean  files  251 | W matches 9 | Fermat-pattern matches 0 | files with a match: ['evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean W=2 F=0', 'evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean W=2 F=0', 'formal/universal/DresdenLifts.lean W=1 F=0', 'formal/universal/LaneLock.lean W=2 F=0', 'formal/universal/ShellExhaustion.lean W=2 F=0']
-N9a.9 gate: shell files 15 (lines 596): code-line W matches 0, Fermat-pattern matches 0; heredoc bodies 4, body R1-R6 candidates 0; controls 8/8 -> PASS
+  -- context rows (not gated): W and Fermat-pattern matches per extension, by line (C, JS family, Lean)
+  .c     files   12 | W 4 | Fermat patterns 0 | evidence/current/open-nodes-2026-12-26/natal-engine-nodes/c/natal_replay.c W 2 Fermat 0; evidence/current/open-nodes-2026-12-26/ramanujan-cram-runs-d6-d7-d8-d14/ramB_gen_wide.c W 2 Fermat 0
+  .inc   files    1 | W 0 | Fermat patterns 0 | 
+  .js    files    3 | W 2 | Fermat patterns 0 | evidence/current/open-nodes-2026-12-26/natal-engine-nodes/app_copy/timescale.js W 2 Fermat 0
+  .cjs   files  120 | W 3 | Fermat patterns 0 | evidence/current/cram-research-cycle/prime-observables/overlap-operator/replay.cjs W 3 Fermat 0
+  .mjs   files    2 | W 0 | Fermat patterns 0 | 
+  .lean  files  251 | W 9 | Fermat patterns 0 | evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/LaneLock.lean W 2 Fermat 0; evidence/current/open-nodes-2026-12-26/lean-d5-d16-squares-step/formal_universal/ShellExhaustion.lean W 2 Fermat 0; formal/universal/DresdenLifts.lean W 1 Fermat 0; formal/universal/LaneLock.lean W 2 Fermat 0; formal/universal/ShellExhaustion.lean W 2 Fermat 0
 
 ==============================================================================================================
 N9a.10  Rust sources
 ==============================================================================================================
   tracked .rs files at COMMIT: 0
-N9a.10: tracked .rs files 0: the Rust crates are not in this repository -> NOT_RUN
+N9a.10: NOT_RUN(no tracked .rs file in this repository) | the Rust crates are not in this repository (0 tracked .rs files)
 
 ==============================================================================================================
-N9a.11  Inventory of the repository's own static gates (which units implement each rule)
+N9a.11  Inventory of the repository's own static gates (scripts that look for each rule; whether they work is not judged here)
 ==============================================================================================================
   R1 implementers: 6
-      .agents/skills/cram-fluid-prime-power/scripts/replay/supplied/cram_native_f.py:91 floats = [n for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.val...
-      evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_rules_check.py:15 if isinstance(node, ast.Constant) and isinstance(node.value, float):
-      evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:56 if isinstance(node.value, float):
-      evidence/current/working-laws-2026-12-22/cram_harness/preflight.py:38 if isinstance(n, ast.Constant) and isinstance(n.value, float): bad.append("float literal")
-      evidence/current/working-laws-2026-12-22/cram_harness/preflight_before_signed.py:38 if isinstance(n, ast.Constant) and isinstance(n.value, float): bad.append("float literal")
-      foundations/theory_of_the_one/verify_residue_core.py:313 float_literals = sum(isinstance(node, ast.Constant) and isinstance(node.value, float)
+     .agents/skills/cram-fluid-prime-power/scripts/replay/supplied/cram_native_f.py:91  floats = [n for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.val...
+     evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_rules_check.py:15  if isinstance(node, ast.Constant) and isinstance(node.value, float):
+     evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:56  if isinstance(node.value, float):
+     evidence/current/working-laws-2026-12-22/cram_harness/preflight.py:38  if isinstance(n, ast.Constant) and isinstance(n.value, float): bad.append("float literal")
+     evidence/current/working-laws-2026-12-22/cram_harness/preflight_before_signed.py:38  if isinstance(n, ast.Constant) and isinstance(n.value, float): bad.append("float literal")
+     foundations/theory_of_the_one/verify_residue_core.py:313  float_literals = sum(isinstance(node, ast.Constant) and isinstance(node.value, float)
   R2 implementers: 0
   R3 implementers: 14
-      .agents/skills/cram-fluid-prime-power/scripts/replay/supplied/cram_native_f.py:92 divs = [n for n in ast.walk(tree) if isinstance(n, ast.Div)] | mentions Fraction
-      evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_rules_check.py:17 if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div): | no Fraction
-      evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:60 if isinstance(node.op, ast.Div): | mentions Fraction
-      evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/kernel/cram_contract_v3_2_signed.py:82 if isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Div): | no Fraction
-      evidence/current/remainder-study-2026-12-23/cram-order57/kernel/cram_contract_v3_2_signed.py:81 if isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Div): | no Fraction
-      evidence/current/working-laws-2026-12-22/cram_harness/preflight.py:37 if isinstance(n, ast.Div): bad.append("true-division/float") | mentions Fraction
-      evidence/current/working-laws-2026-12-22/cram_harness/preflight_before_signed.py:37 if isinstance(n, ast.Div): bad.append("true-division/float") | mentions Fraction
-      evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2_signed.py:82 if isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Div): | no Fraction
-      foundations/theory_of_the_one/verify_residue_core.py:315 true_division_nodes = sum(isinstance(node, ast.Div) for node in ast.walk(tree)) | no Fraction
-      tools/check_compendium_claims.py:56 if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | mentions Fraction
-      tools/check_square_class_certificate.py:80 if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | no Fraction
-      tools/check_squarefree_lifting_followup.py:39 if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | no Fraction
-      tools/check_squarefree_lifting_scan.py:79 if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | mentions Fraction
-      tools/replay_contract_controls.py:42 if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | no Fraction
+     .agents/skills/cram-fluid-prime-power/scripts/replay/supplied/cram_native_f.py:92  divs = [n for n in ast.walk(tree) if isinstance(n, ast.Div)] | mentions Fraction: False
+     evidence/current/open-nodes-2026-12-26/d9-codex-numbers/D9_rules_check.py:17  if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div): | mentions Fraction: False
+     evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:60  if isinstance(node.op, ast.Div): | mentions Fraction: False
+     evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/kernel/cram_contract_v3_2_signed.py:82  if isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Div): | mentions Fraction: False
+     evidence/current/remainder-study-2026-12-23/cram-order57/kernel/cram_contract_v3_2_signed.py:81  if isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Div): | mentions Fraction: False
+     evidence/current/working-laws-2026-12-22/cram_harness/preflight.py:37  if isinstance(n, ast.Div): bad.append("true-division/float") | mentions Fraction: False
+     evidence/current/working-laws-2026-12-22/cram_harness/preflight_before_signed.py:37  if isinstance(n, ast.Div): bad.append("true-division/float") | mentions Fraction: False
+     evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2_signed.py:82  if isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(node.op, ast.Div): | mentions Fraction: False
+     foundations/theory_of_the_one/verify_residue_core.py:315  true_division_nodes = sum(isinstance(node, ast.Div) for node in ast.walk(tree)) | mentions Fraction: False
+     tools/check_compendium_claims.py:56  if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | mentions Fraction: True
+     tools/check_square_class_certificate.py:80  if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | mentions Fraction: False
+     tools/check_squarefree_lifting_followup.py:39  if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | mentions Fraction: False
+     tools/check_squarefree_lifting_scan.py:79  if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | mentions Fraction: True
+     tools/replay_contract_controls.py:42  if isinstance(nd, ast.BinOp) and isinstance(nd.op, ast.Div): | mentions Fraction: False
   R4 implementers: 0
   R5 implementers: 1
-      evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:24 WORDS = re.compile(r'garner|mixed.?radix|\bmrc\b|fermat|dyncrt|epoch|rollover', re.I)
+     evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py:24  WORDS = re.compile(r'garner|mixed.?radix|\bmrc\b|fermat|dyncrt|epoch|rollover', re.I)
   R6 implementers: 10
-      evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/kernel/cram_contract_v3_2.py:76 and isinstance(exp.op, ast.Sub) | 'pow' at line 72
-      evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/kernel/cram_contract_v3_2_signed.py:94 and isinstance(exp.op, ast.Sub) | 'pow' at line 90
-      evidence/current/remainder-study-2026-12-23/cram-order57/kernel/cram_contract_v3_2_signed.py:93 and isinstance(exp.op, ast.Sub) | 'pow' at line 89
-      evidence/current/working-laws-2026-12-22/cram_harness/preflight.py:42 if isinstance(e, ast.BinOp) and isinstance(e.op, ast.Sub) and isinstance(e.right, ast.C... | 'pow' at line 40
-      evidence/current/working-laws-2026-12-22/cram_harness/preflight_before_signed.py:42 if isinstance(e, ast.BinOp) and isinstance(e.op, ast.Sub) and isinstance(e.right, ast.C... | 'pow' at line 40
-      evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_1.py:73 and isinstance(exp.op, ast.Sub) | 'pow' at line 69
-      evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2.py:76 and isinstance(exp.op, ast.Sub) | 'pow' at line 72
-      evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2_signed.py:94 and isinstance(exp.op, ast.Sub) | 'pow' at line 90
-      evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_3.py:82 and isinstance(exp.op, ast.Sub) | 'pow' at line 78
-      evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_4.py:85 and isinstance(exp.op, ast.Sub) | 'pow' at line 81
-N9a.11 gate: implementers per rule: R1 6, R2 0, R3 14, R4 0, R5 1, R6 10; rules with no implementer: ['R2', 'R4'] -> FAIL
+     evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/kernel/cram_contract_v3_2.py:72  if node.func.id == "pow" and len(node.args) == 3:
+     evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/kernel/cram_contract_v3_2_signed.py:90  if node.func.id == "pow" and len(node.args) == 3:
+     evidence/current/remainder-study-2026-12-23/cram-order57/kernel/cram_contract_v3_2_signed.py:89  if node.func.id == "pow" and len(node.args) == 3:
+     evidence/current/working-laws-2026-12-22/cram_harness/preflight.py:40  if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "pow" and len(n.args) == 3:
+     evidence/current/working-laws-2026-12-22/cram_harness/preflight_before_signed.py:40  if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "pow" and len(n.args) == 3:
+     evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_1.py:69  if node.func.id == "pow" and len(node.args) == 3:
+     evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2.py:72  if node.func.id == "pow" and len(node.args) == 3:
+     evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2_signed.py:90  if node.func.id == "pow" and len(node.args) == 3:
+     evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_3.py:78  if node.func.id == "pow" and len(node.args) == 3:
+     evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_4.py:81  if node.func.id == "pow" and len(node.args) == 3:
+N9a.11 gate: implementers R1 6, R2 0, R3 14, R4 0, R5 1, R6 10 -> FAIL
 
 ==============================================================================================================
-N9a.12  Reproduction of the open-nodes README lint numbers (ast_hygiene over the four trees; the README's forbidden-word grep)
+N9a.12  Reproduction of the repository's stated lint numbers (README of open-nodes-2026-12-26, 'Lint notes')
 ==============================================================================================================
-  exported 664 tracked files of the four trees to work/export/evidence/current
-  root open-nodes-2026-12-26                      observed files/outside/inside/euclid (138, 321, 454, 22) stated (138, 321, 454, 22) equal
-  root one-series-for-the-seventeen-2026-12-26    observed files/outside/inside/euclid (4, 2, 1, 1) stated (4, 2, 1, 1) equal
-  root ramanujan-solo-checkoff-2026-12-26         observed files/outside/inside/euclid (22, 60, 1, 0) stated (22, 60, 1, 0) equal
-  root dresden-first-pass-2026-12-26              observed files/outside/inside/euclid (2, 2, 0, 1) stated (2, 2, 0, 1) equal
-  by kind observed {'true division': 203, 'round() call': 67, 'float literal': 58, 'float() call': 27, 'three-argument pow': 17, 'math.floor': 4, 'numpy.mean': 3, 'math.degrees': 2, 'numpy.cos': 2, 'math.atan2': 1, 'math.cos': 1}
-  by kind stated   {'true division': 203, 'round() call': 67, 'float literal': 58, 'float() call': 27, 'three-argument pow': 17, 'math.floor': 4, 'numpy.mean': 3, 'math.degrees': 2, 'numpy.cos': 2, 'math.atan2': 1, 'math.cos': 1} -> equal
-  totals observed (166, 385, 456, 24) stated (166, 385, 456, 24) -> equal
-  OUTSIDE blocks: recorded log 75, rerun 75, recorded blocks reproduced 75, recorded not reproduced 0, rerun not in the log 0
-  README grep: observed 48 lines in 34 files; recorded log 48 lines (['lines: 48 | files: 34']); equal sets True; observed only 0, recorded only 0
-N9a.12 gate: ast_hygiene rerun (tool sha256 685e10f8715f): totals (166, 385, 456, 24) (stated (166, 385, 456, 24)); OUTSIDE blocks reproduced 75 of 75; README grep 48 lines in 34 files (stated 48 in 34), equal to the log True -> PASS
+  tree open-nodes-2026-12-26                      stated files/outside/inside/euclid (138, 321, 454, 22) | observed (138, 321, 454, 22) equal
+  tree one-series-for-the-seventeen-2026-12-26    stated files/outside/inside/euclid (4, 2, 1, 1) | observed (4, 2, 1, 1) equal
+  tree ramanujan-solo-checkoff-2026-12-26         stated files/outside/inside/euclid (22, 60, 1, 0) | observed (22, 60, 1, 0) equal
+  tree dresden-first-pass-2026-12-26              stated files/outside/inside/euclid (2, 2, 0, 1) | observed (2, 2, 0, 1) equal
+  total stated (166, 385, 456, 24) | observed (166, 385, 456, 24) equal
+  by kind outside: observed {'true division': 203, 'round() call': 67, 'float literal': 58, 'float() call': 27, 'three-argument pow': 17, 'math.floor': 4, 'numpy.mean': 3, 'math.degrees': 2, 'numpy.cos': 2, 'math.atan2': 1, 'math.cos': 1} | not in the stated list: {}
+  recorded log: OUTSIDE blocks 75 | rerun 75 | identical 75 | only in log 0 | only in rerun 0 | same header, other lines 0
+  recorded log summary lines equal to the rerun's (order-insensitive): True
+  README grep: rerun 48 lines in 34 files | recorded 48 lines in 34 files | stated 48 lines in 34 files | sets equal True
+N9a.12 gate: tool blob 685e10f8715f; totals observed (166, 385, 456, 24) (stated (166, 385, 456, 24)); mismatches 0 -> PASS
 
 ==============================================================================================================
-ANNEX: every hit of R1-R6 (claim hits, all classes) and every R5 text-layer match, as file:line
+ANNEX: every hit of R1-R6 (all classes) and every R5 text-layer match, file:line
 ==============================================================================================================
   R3   .agents/skills/cram-fluid-prime-power/scripts/controls.py:75:21 [CANDIDATE] F1=1 nar=1 S3=1 S4=1 S5=1 {main} pressures = [ji**2/(2*(10_000+di)) for di,ji in zip(d,j)]
   R4   .agents/skills/cram-fluid-prime-power/scripts/earlier/census.py:109:21 [OWNER] F1=1 nar=1 S3=1 S4=1 S5=1 {main} pressures = [a // gcd(a, ji.numerator**2) for a, ji in zip(atoms, incoming_j)]
@@ -3312,21 +3292,21 @@ ANNEX: every hit of R1-R6 (claim hits, all classes) and every R5 text-layer matc
   R5t  AGENTS.md:10:0 [TEXT/docstring] docstring:epoch {<module>} 2  No floats, no Garner / mixed radix / DynCRT, no Fermat inverses, no stored K / epoch / rollover,
   R5t  AGENTS.md:10:0 [TEXT/docstring] docstring:rollover {<module>} 2  No floats, no Garner / mixed radix / DynCRT, no Fermat inverses, no stored K / epoch / rollover,
   R5t  AGENTS.md:20:0 [TEXT/docstring] docstring:epoch {<module>} Lane 1 (time): carried here as the event/epoch tag every reading must share (Claude's reading of "hook Lane...
-  annex rows 2110 ; sum of the per-file rule counts (R1-R6 claim hits + R5t) 2110
+annex rows 2110 | expected from the per-file counts 2110
 
 ==============================================================================================================
-SUMMARY (one line per node)
+SUMMARY (status words are not verdicts; every result stays active)
 ==============================================================================================================
-NODE N9a.1 PASS | units 536 (tracked .py 535 + AGENTS.md); parse failures 0; tokenize/scan failures 0; roles sum 536; annex rows 2110 = per-file sum 2110
-NODE N9a.2 FAIL | CANDIDATE hits in the four units 10
+NODE N9a.1 PASS | units 536 (tracked .py 535 + AGENTS.md); parse failures 0; tokenize/scan failures 0; roles sum 536; annex rows 2110 of 2110
+NODE N9a.2 FAIL | CANDIDATE hits in the four named units 10; AGENTS.md R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_instance_contract.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_winding_engine.py R1=0 R2=0 R3=0 R4=0 R5c=0 R6=0; tools/check_sister_schedule.py R1=0 R2=0 R3=2 R4=8 R5c=0 R6=0
 NODE N9a.3 PASS | B 8/8, G flagged 0/8, X 33/33, Y 14/14, scanner-mutants 8/8, planted 8/8
-NODE N9a.4 PASS | grep = re on 5 of 5 runs: True; recipe lines A1-Py 1878, A1-JS 114, A2 469, A1-Py on AGENTS.md 0, A1-JS on .cjs/.mjs 58; 'other' in hit classification 0, in miss classification 0; planted control unexplained 1, temp reasons as expected True
-NODE N9a.5 FAIL | scope A CANDIDATE hits 144 (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5
-NODE N9a.6 FAIL | code hits over all units 1886 (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8); units with a code hit 124
-NODE N9a.7 PASS | (a) 536/536/536/536/536 of 536 units; (b) float literal = R1 536/536, true division = R3x 536/536, Name-restricted R5 536/536; (c) snippets 63/63
-NODE N9a.8 PASS | inclusion violations 0; outcome identical under the five definitions True {'F1': False, 'narrow': False, 'S3p': False, 'S4': False, 'S5': False}
-NODE N9a.9 PASS | shell files 15 (lines 596): code-line W matches 0, Fermat-pattern matches 0; heredoc bodies 4, body R1-R6 candidates 0; controls 8/8
-NODE N9a.10 NOT_RUN(no tracked .rs file in this repository) | tracked .rs files 0: the Rust crates are not in this repository
-NODE N9a.11 FAIL | implementers per rule: R1 6, R2 0, R3 14, R4 0, R5 1, R6 10; rules with no implementer: ['R2', 'R4']
-NODE N9a.12 PASS | ast_hygiene rerun (tool sha256 685e10f8715f): totals (166, 385, 456, 24) (stated (166, 385, 456, 24)); OUTSIDE blocks reproduced 75 of 75; README grep 48 lines in 34 files (stated 48 in 34), equal to the log True
-TOTAL nodes 12: PASS 7, FAIL 4, BLOCKED 0, NOT_RUN 1
+NODE N9a.4 PASS | grep and re agree on 5 of 5 runs; A1-Py 1878 lines, A2 469 lines; hit 'other' 0; miss 'other' 0; misses {'R1:starts-with-dot': 32, 'R2:complex-literal-not-targeted': 3, 'R6:fermat-form-without-keyword': 8}; planted control OK
+NODE N9a.5 FAIL | 144 CANDIDATE hits in scope A (R1=3 R2=0 R3=34 R4=98 R5c=2 R6=7) in 29 units; gate-logic controls 5/5
+NODE N9a.6 FAIL | 1886 code hits over all units (R1=528 R2=3 R3=940 R4=402 R5c=5 R6=8) in 124 units
+NODE N9a.7 PASS | AST vs tokens agree 536/536 units; tool R1, R3x and Name-R5 equal on 536/536, 536/536, 536/536 units; snippets 63/63
+NODE N9a.8 PASS | inclusion violations 0; N9a.5 outcome identical under all five definitions: True (F1=FAIL, narrow=FAIL, S3p=FAIL, S4=FAIL, S5=FAIL)
+NODE N9a.9 PASS | 15 .sh files; W on code lines 0; Fermat patterns 0; heredoc bodies 4 (parse failures 0); body candidates 0; controls 8/8
+NODE N9a.10 NOT_RUN(no tracked .rs file in this repository) | the Rust crates are not in this repository (0 tracked .rs files)
+NODE N9a.11 FAIL | implementers R1 6, R2 0, R3 14, R4 0, R5 1, R6 10
+NODE N9a.12 PASS | tool blob 685e10f8715f; totals observed (166, 385, 456, 24) (stated (166, 385, 456, 24)); mismatches 0
+RESULT N9a FAIL | nodes PASS 7, FAIL 4, other 1

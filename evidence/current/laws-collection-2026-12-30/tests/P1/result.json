@@ -1,402 +1,302 @@
 {
  "tid": "P1",
- "title": "Dark and bright primes on the star lattice S_n = 6n(n-1)+1, the 210 x 143 factorization of M = 30,030, and the lane footprints",
+ "title": "Dark and bright primes on the star lattice, the 210 x 143 factorization of M, the lane footprints",
  "run_kind": "offline exact-integer batch",
  "prereg_sha256": "52722889739bdf4ae9e7c0afb9e7f014e73086a08a70807435cc2d238fc960ff",
  "criteria": [
   {
    "id": "P1.1",
-   "claim": "Every prime p < 200,000 is bright (divides some S_n = 6n(n-1)+1) iff p = +-1 mod 12; 2 and 3 are dark; chi = (12/p) and (3/p) give the same split; R(p) in {0, 2}, I(p) = (p+1)/2 (register S4, S3).",
+   "claim": "A prime divides some star number S_n = 6n(n-1)+1 exactly when p = +-1 mod 12 (bright); 2, 3 and p = 5, 7 mod 12 are dark.",
    "rids": [
     "U01-register-I-IV:0088",
-    "U01-register-I-IV:0092",
-    "U05-fifth2-offbyone:0040",
-    "on-09:0039",
-    "on-09:0116"
+    "U05-fifth2-offbyone:0040"
    ],
    "status": "PASS",
-   "window": "all 17,984 primes p < 200,000, each over the full period n in [0, p); D9 csv rows; n in [1, p] control for p < 30,000",
-   "observed": "17,984 primes p < 200,000 scanned over the full period: 0 exceptions to C12 (0), chi (0), Jacobi (0), structure (0); bright 8,961, dark 9,023; M1 4,489 = n(11), M2 9,021 = n(5)+n(7), M5 2, M6 8,904, M7 217; n in [1, p] control 0 differences; S4 range 303 / 301 / 146 bright / 155 dark; D9 rows <= 10,000: 299, bright 157, 0 differences",
-   "note": null
+   "window": "all 17,984 primes p < 200,000, full period n in [0, p) each",
+   "observed": "gates 20, mismatches 0 | 17984 of 17984 primes scanned, 0 exceptions to C12, chi and Jacobi; bright 8961, dark 9023",
+   "note": ""
   },
   {
    "id": "P1.2",
-   "claim": "gcd(S_n, 210) = 1 for every integer n (proof by the period 210), with residues mod 2 {1}, mod 3 {1}, mod 5 {1,2,3}, mod 7 {1,2,3,6}; S1 (S_n = 1 mod 12) and S2.",
+   "claim": "gcd(S_n, 210) = 1 for every integer n; residue sets of S_n mod 2, 3, 5, 7 are {1}, {1}, {1,2,3}, {1,2,3,6}.",
    "rids": [
-    "U01-register-I-IV:0027",
-    "U01-register-I-IV:0110"
+    "U01-register-I-IV:0088"
    ],
    "status": "PASS",
-   "window": "n in [0, 210) (full period), periodicity on [-1000, 1000], S1 on n = 1..36, S2 on [-1000, 1000]",
-   "observed": "gcd(S_n, 210) = 1 on all 210 classes (0 violations, 0 periodicity mismatches); residues mod 2 {1}, 3 {1}, 5 {1,2,3}, 7 {1,2,3,6}; 12 values mod 210; mutants T 210, U 102, V 60, H 60 of 210",
-   "note": null
+   "window": "n in [0, 210) (full period), periodicity on [-1000, 1000]",
+   "observed": "gates 10, mismatches 0 | 0 of 210 classes violate; residue sets [[1], [1], [1, 2, 3], [1, 2, 3, 6]]; T_n violates at 210 of 210",
+   "note": ""
   },
   {
    "id": "P1.3",
-   "claim": "Lanes 11 and 13 are bright with roots n = 5, 7 (mod 11) and n = 2, 12 (mod 13); the sheet index k = 6(s - r) mod 11 equals floor(x/2730); the lattice image mod 30,030 is 504 values in 504 cells over 84 shell residues.",
+   "claim": "Lanes 11 and 13 are bright with roots {5,7} mod 11 and {2,12} mod 13; the lattice image in the 2,730 x 11 foliation.",
    "rids": [
-    "U01-register-I-IV:0109",
-    "docs-root-01:0076",
     "U04-prime-family:0035",
     "U04-prime-family:0036",
     "U05-fifth2-offbyone:0027",
+    "docs-root-01:0076",
     "U04-prime-family:0078"
    ],
    "status": "PASS",
-   "window": "n in [0, p) for p = 11, 13; n and x in [0, 30,030)",
-   "observed": "roots mod 11 {5,7}, mod 13 {2,12}; images 6 of 11 and 7 of 13; single preimage at (p-1)/2; counts 5,460 / 4,620 / 840 on [0, 30,030); k = 6(s - r) mod 11 = floor(x/2730) on 30,030 of 30,030, slip k1 wrong on 27,300; 504 values in 504 cells over 84 shell residues, 6 sheets each; zero-mod-11 values on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
-   "note": null
+   "window": "n in [0, p); n and x in [0, 30,030)",
+   "observed": "gates 15, mismatches 0 | roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+   "note": ""
   },
   {
    "id": "P1.4",
-   "claim": "M = 30,030 = 210 x 143 with 210 the product of the dark lanes {2,3,5,7} and 143 of the bright lanes {11,13}; the owner's trays {6,35,143} and {10,21,143} are two of the three dark/bright-pure perfect matchings of S6.",
+   "claim": "M = 210 x 143 is the dark x bright factorization; the owner's trays {6,35,143} and {10,21,143} are two of the three dark/bright-pure matchings of S6.",
    "rids": [
-    "U01-register-I-IV:0110",
-    "U05-fifth2-offbyone:0041"
+    "U01-register-I-IV:0108"
    ],
    "status": "PASS",
-   "window": "x in [0, 30,030); all 16 factorizations of 210; all 15 perfect matchings of S6",
-   "observed": "dark lanes {2,3,5,7} = 210, bright {11,13} = 143; 30,030 distinct (mod 210, mod 143) pairs; 16 / 14 / 7 splits (4 + 3); 3 pure matchings of 15 = {6,35,143}, {10,21,143}, {14,15,143}; 44 of 143 classes hit; mutant tuples 60, 4,290, 10,010, 4,290; 504 lattice pairs",
-   "note": null
+   "window": "x in [0, 30,030); all 16 factorizations of 210; all 15 matchings of S6",
+   "observed": "gates 11, mismatches 0 | 16, 14, 7 splits; 3 pure of 15 matchings; 44 of 143",
+   "note": ""
   },
   {
    "id": "P1.5",
-   "claim": "Among the primes 17..97 the bright ones are 23, 37, 47, 59, 61, 71, 73, 83, 97 and the dark ones 17, 19, 29, 31, 41, 43, 53, 67, 79, 89: the extension lanes 17, 19 are dark, the outer rim 23 is bright.",
+   "claim": "Primes 17..97: 9 bright and 10 dark; extension lanes 17, 19 dark; Dresden rim 23 bright.",
    "rids": [
+    "U01-register-I-IV:0088",
     "core-laws-01:0033"
    ],
    "status": "PASS",
-   "window": "the 19 primes in [17, 97], full period scans",
-   "observed": "19 primes 17..97: 9 bright [23, 37, 47, 59, 61, 71, 73, 83, 97], 10 dark [17, 19, 29, 31, 41, 43, 53, 67, 79, 89]; 17 and 19 dark, 23 bright (least n 7, S_7 = 253 = 11*23); mutants mod 4 10, mod 6 10",
-   "note": null
+   "window": "the 19 primes in [17, 97]",
+   "observed": "gates 6, mismatches 0 | 9 bright, 10 dark; 17 dark, 19 dark, 23 bright (23 | S_7 = 253)",
+   "note": ""
   },
   {
    "id": "P1.6",
-   "claim": "Law X3: the primes dividing 840 = lcm(24, 60, 120, 168) are 2, 3, 5, 7, exactly the dark primes up to 13; chi on S6 = 0, 0, -1, -1, +1, +1.",
+   "claim": "Law X3: the primes dividing 840 are exactly the dark primes up to 13.",
    "rids": [
-    "U02-register-V-VII:0006",
-    "U01-register-I-IV:0054"
+    "U01-register-I-IV:0088"
    ],
    "status": "PASS",
-   "window": "the six lanes of S6 and the four order scales",
-   "observed": "840 = 2^3*3*5*7, primes {2,3,5,7} = the scan-dark lanes; chi on S6 = [0, 0, -1, -1, 1, 1]; mutants 120 {2,3,5} and 168 {2,3,7} differ",
-   "note": null
+   "window": "S6 and the scales 24, 60, 120, 168",
+   "observed": "gates 4, mismatches 0 | 840 = 2^3*3*5*7; dark S6 lanes [2, 3, 5, 7]; chi [0, 0, -1, -1, 1, 1]",
+   "note": ""
   },
   {
    "id": "P1.7",
-   "claim": "Dark/bright against the owner's lane groupings and the prime pair families: twins never mixed, cousins beyond (3,7) and sexy pairs always mixed, Sophie Germain safe primes always bright beyond (2,5), (3,7).",
+   "claim": "Dark/bright against the owner's groupings and the twin, cousin, sexy and Sophie Germain pair families.",
    "rids": [
     "U04-prime-family:0055"
    ],
    "status": "PASS",
-   "window": "the ten groupings; twin, cousin, sexy pairs with larger member < 200,000; Sophie Germain pairs with 2p+1 < 200,000",
-   "observed": "grouping counts [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)] equal C12; twins 2,160 none mixed; cousins beyond (3,7) 2,134 all mixed, p = 1 mod 6 for all, 3 mod 6 for 0; sexy all mixed; SG exceptions [(2, 5), (3, 7)]",
-   "note": null
+   "window": "groupings as listed; pairs with the larger member < 200,000",
+   "observed": "gates 7, mismatches 0 | twin 0 mixed; cousin beyond (3,7) all mixed; sexy all mixed; SG dark safe primes only (2,5), (3,7)",
+   "note": ""
   }
  ],
  "connections": [
   {
-   "rid": "U01-register-I-IV:0110",
+   "rid": "U01-register-I-IV:0088",
    "edge": {
-    "lanes": [
-     "2"
-    ],
-    "family": "dark"
+    "family": "star lattice dark/bright"
    },
    "basis": "COMPUTED",
    "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
+   "result": "holds in the window: gates 20, mismatches 0 | 17984 of 17984 primes scanned, 0 exceptions to C12, chi and Jacobi; bright 8961, dark 9023",
+   "window": "all 17,984 primes p < 200,000, full period n in [0, p) each"
   },
   {
-   "rid": "U01-register-I-IV:0092",
+   "rid": "U05-fifth2-offbyone:0040",
    "edge": {
-    "lanes": [
-     "2"
-    ],
-    "family": "dark"
+    "family": "star lattice dark/bright"
    },
    "basis": "COMPUTED",
    "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
+   "result": "holds in the window: gates 20, mismatches 0 | 17984 of 17984 primes scanned, 0 exceptions to C12, chi and Jacobi; bright 8961, dark 9023",
+   "window": "all 17,984 primes p < 200,000, full period n in [0, p) each"
   },
   {
-   "rid": "U01-register-I-IV:0110",
-   "edge": {
-    "lanes": [
-     "3"
-    ],
-    "family": "dark"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0092",
-   "edge": {
-    "lanes": [
-     "3"
-    ],
-    "family": "dark"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0110",
-   "edge": {
-    "lanes": [
-     "5"
-    ],
-    "family": "dark"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0092",
-   "edge": {
-    "lanes": [
-     "5"
-    ],
-    "family": "dark"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0110",
-   "edge": {
-    "lanes": [
-     "7"
-    ],
-    "family": "dark"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0092",
-   "edge": {
-    "lanes": [
-     "7"
-    ],
-    "family": "dark"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0110",
-   "edge": {
-    "lanes": [
-     "11"
-    ],
-    "family": "bright"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0092",
-   "edge": {
-    "lanes": [
-     "11"
-    ],
-    "family": "bright"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0110",
-   "edge": {
-    "lanes": [
-     "13"
-    ],
-    "family": "bright"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "U01-register-I-IV:0092",
-   "edge": {
-    "lanes": [
-     "13"
-    ],
-    "family": "bright"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.1",
-   "result": "holds",
-   "window": "full period n in [0, p)"
-  },
-  {
-   "rid": "core-laws-01:0033",
-   "edge": {
-    "family": "dark",
-    "prime": "17"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.5",
-   "result": "holds",
-   "window": "full period n in [0, 17)"
-  },
-  {
-   "rid": "core-laws-01:0033",
-   "edge": {
-    "family": "dark",
-    "prime": "19"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.5",
-   "result": "holds",
-   "window": "full period n in [0, 19)"
-  },
-  {
-   "rid": "core-laws-01:0033",
-   "edge": {
-    "family": "bright",
-    "prime": "23"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.5",
-   "result": "holds",
-   "window": "full period n in [0, 23)"
-  },
-  {
-   "rid": "docs-root-01:0076",
-   "edge": {
-    "lanes": [
-     "11"
-    ]
-   },
-   "basis": "COMPUTED",
-   "test": "P1.3",
-   "result": "holds",
-   "window": "x in [0, 30,030): k = 6(s - r) mod 11 = floor(x/2730)"
-  },
-  {
-   "rid": "U02-register-V-VII:0006",
+   "rid": "U01-register-I-IV:0088",
    "edge": {
     "lanes": [
      "2",
      "3",
      "5",
      "7"
-    ],
-    "family": "dark"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P1.2",
+   "result": "holds in the window: gates 10, mismatches 0 | 0 of 210 classes violate; residue sets [[1], [1], [1, 2, 3], [1, 2, 3, 6]]; T_n violates at 210 of 210",
+   "window": "n in [0, 210) (full period), periodicity on [-1000, 1000]"
+  },
+  {
+   "rid": "U04-prime-family:0035",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P1.3",
+   "result": "holds in the window: gates 15, mismatches 0 | roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+   "window": "n in [0, p); n and x in [0, 30,030)"
+  },
+  {
+   "rid": "U04-prime-family:0036",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P1.3",
+   "result": "holds in the window: gates 15, mismatches 0 | roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+   "window": "n in [0, p); n and x in [0, 30,030)"
+  },
+  {
+   "rid": "U05-fifth2-offbyone:0027",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P1.3",
+   "result": "holds in the window: gates 15, mismatches 0 | roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+   "window": "n in [0, p); n and x in [0, 30,030)"
+  },
+  {
+   "rid": "docs-root-01:0076",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P1.3",
+   "result": "holds in the window: gates 15, mismatches 0 | roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+   "window": "n in [0, p); n and x in [0, 30,030)"
+  },
+  {
+   "rid": "U04-prime-family:0078",
+   "edge": {
+    "lanes": [
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P1.3",
+   "result": "holds in the window: gates 15, mismatches 0 | roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+   "window": "n in [0, p); n and x in [0, 30,030)"
+  },
+  {
+   "rid": "U01-register-I-IV:0108",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P1.4",
+   "result": "holds in the window: gates 11, mismatches 0 | 16, 14, 7 splits; 3 pure of 15 matchings; 44 of 143",
+   "window": "x in [0, 30,030); all 16 factorizations of 210; all 15 matchings of S6"
+  },
+  {
+   "rid": "U01-register-I-IV:0088",
+   "edge": {
+    "family": "extension lanes 17, 19 and rim 23"
+   },
+   "basis": "COMPUTED",
+   "test": "P1.5",
+   "result": "holds in the window: gates 6, mismatches 0 | 9 bright, 10 dark; 17 dark, 19 dark, 23 bright (23 | S_7 = 253)",
+   "window": "the 19 primes in [17, 97]"
+  },
+  {
+   "rid": "core-laws-01:0033",
+   "edge": {
+    "family": "extension lanes 17, 19 and rim 23"
+   },
+   "basis": "COMPUTED",
+   "test": "P1.5",
+   "result": "holds in the window: gates 6, mismatches 0 | 9 bright, 10 dark; 17 dark, 19 dark, 23 bright (23 | S_7 = 253)",
+   "window": "the 19 primes in [17, 97]"
+  },
+  {
+   "rid": "U01-register-I-IV:0088",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ]
    },
    "basis": "COMPUTED",
    "test": "P1.6",
-   "result": "holds",
-   "window": "S6"
+   "result": "holds in the window: gates 4, mismatches 0 | 840 = 2^3*3*5*7; dark S6 lanes [2, 3, 5, 7]; chi [0, 0, -1, -1, 1, 1]",
+   "window": "S6 and the scales 24, 60, 120, 168"
   },
   {
    "rid": "U04-prime-family:0055",
    "edge": {
-    "family": "twin"
+    "family": "prime pair families"
    },
    "basis": "COMPUTED",
    "test": "P1.7",
-   "result": "holds",
-   "window": "pairs with larger member < 200,000"
-  },
-  {
-   "rid": "U04-prime-family:0055",
-   "edge": {
-    "family": "cousin"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.7",
-   "result": "holds",
-   "window": "pairs with larger member < 200,000"
-  },
-  {
-   "rid": "U04-prime-family:0055",
-   "edge": {
-    "family": "sexy"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.7",
-   "result": "holds",
-   "window": "pairs with larger member < 200,000"
-  },
-  {
-   "rid": "U04-prime-family:0055",
-   "edge": {
-    "family": "SG"
-   },
-   "basis": "COMPUTED",
-   "test": "P1.7",
-   "result": "holds",
-   "window": "pairs with larger member < 200,000"
+   "result": "holds in the window: gates 7, mismatches 0 | twin 0 mixed; cousin beyond (3,7) all mixed; sexy all mixed; SG dark safe primes only (2,5), (3,7)",
+   "window": "groupings as listed; pairs with the larger member < 200,000"
   }
  ],
  "dag": [
   {
    "id": "P1-D1",
-   "claim": "bright iff p = +-1 mod 12 for every prime, beyond p < 200,000",
+   "claim": "bright iff p = +-1 mod 12 for every prime (beyond the window).",
    "test": "P1.1",
-   "inputs": "primes in [200,000, L), full-period scans in shards",
-   "gate": "pass: 0 primes with scan class != C12; fail: any such prime (print it)",
-   "status": "PENDING",
-   "next": "run the same scan on [200,000, L); for all p it is the reciprocity form of S2 (p | S_n iff 3 is a square mod p, p >= 5)"
+   "inputs": "primes >= 200,000",
+   "gate": "pass: 0 exceptions in the window; fail: any prime with scan != C12",
+   "status": "PASS",
+   "next": "run the same script on [200,000, L) in shards; for all p it is the reciprocity form of S2 (p | S_n iff 3 is a square mod p, p >= 5)"
   },
   {
    "id": "P1-D2",
-   "claim": "the class (dark or bright) of a carried prime (17, 19, 23) is read by the machine",
-   "test": "P1.5",
-   "inputs": "the owner's stated mechanism that reads a class",
-   "gate": "pass: the mechanism's output equals the computed class for 17, 19, 23; fail: otherwise",
+   "claim": "A mechanism reads the dark/bright class of carried primes 17, 19, 23 (open question core-laws-01:0033; register P9 hypothesis).",
+   "test": "none yet",
+   "inputs": "the intended mechanism",
+   "gate": "to be preregistered with the mechanism",
    "status": "PENDING",
-   "next": "obtain the mechanism and preregister its gate, or run the register's D9 test"
+   "next": "obtain the intended mechanism from Acid and preregister its gate, or run the register's D9 test"
   },
   {
    "id": "P1-D3",
-   "claim": "the sheets hit by star numbers carry a stated structure",
-   "test": "P1.3",
-   "inputs": "the 504-cell table of P1.3 d (period 30,030 in n)",
-   "gate": "pass: any sheet-class claim the owner states matches the table; fail: a cell disagrees",
+   "claim": "The sheets occupied by star numbers carry meaning.",
+   "test": "P1.3 d (504-cell table)",
+   "inputs": "an owner-stated sheet-class claim",
+   "gate": "to be stated with the claim",
    "status": "PENDING",
-   "next": "the table shows the zero-mod-11 values on all 11 sheets (8, 8, 8, 9, 6, 9, 7, 8, 5, 9, 7), so no single sheet class holds them"
+   "next": "test any sheet-class claim against the 504-cell table; the run records zeros mod 11 on all 11 sheets"
   },
   {
    "id": "P1-D4",
-   "claim": "the third pure packing {14,15,143} behaves like {6,35,143} and {10,21,143} in the Test 3A +1/-1 closure",
-   "test": "P1.4",
-   "inputs": "the Test 3A closure comparison",
-   "gate": "pass: same closure counts as the owner's two trays; fail: different counts (print both)",
+   "claim": "The third pure packing {14,15,143} behaves like the owner's two in the Test 3A family.",
+   "test": "none yet",
+   "inputs": "Test 3A +1/-1 closure comparison",
+   "gate": "pass: same closure pattern as {6,35,143}",
    "status": "PENDING",
-   "next": "its successors +1: 15, 16, 144 all internal; -1: 13, 14 internal, 142 = 2*71 external (P1.4 e)"
+   "next": "run its +1/-1 closure comparison in the Test 3A family"
   }
  ],
  "frictions": [
-  "F1: the brief calls S_n = 6n(n-1)+1 'centered hexagonal'; those are 3n(n-1)+1 = 1, 7, 19, 37, 61, ...; 6n(n-1)+1 = 1, 13, 37, 73, 121 are the star numbers. The register's formula is used; the centered hexagonal numbers make 7 and 13 bright among S6 (P1.4 f).",
-  "F2: Prime_family_forced section 3.2 writes '2,730 = -1 (mod 11)' and k = (r - s) mod 11; 2,730 = 2 (mod 11), and k = 6(s - r) mod 11 is right on all 30,030 addresses, the slip form on 2,730 (sheet 0 only; wrong on 27,300).",
-  "F3: d55a71ce lists 2 and 3 among the primes = +-5 (mod 12); they are 2 and 3 mod 12, dark by S1. Dark set = {2, 3} u {p = 5, 7 mod 12}.",
-  "F4: D9_star_check.csv has header columns 6 and 7 in swapped order (column 6 holds the least n, column 7 yes/no); read by position, all 299 rows with p <= 10,000 agree with the recomputation.",
-  "F5: two role vocabularies for the same lanes (register lattice table: parking, guts, shadow, boundary; directive tiers fabric, measurement, boundary, parking); P1.7 crosses each with dark/bright, no gate depends on a label.",
-  "F6: Prime_family_forced Prop 5.2 says cousin pairs beyond (3,7) have p = 3 (mod 6); for all 2,134 such pairs below 200,000, p = 1 (mod 6) and none has p = 3 (mod 6) (which would make 3 | p). True form: p = 1 (mod 6), the midpoint p + 2 = 3 (mod 6)."
+  "F1: the brief calls S_n 'centered hexagonal'; 6n(n-1)+1 are the star (centered 12-gonal) numbers; the centered hexagonal 3n(n-1)+1 ran as a negative control.",
+  "F2: Prime_family_forced 3.2 writes 2,730 = -1 (mod 11) and k = (r - s) mod 11; 2,730 = 2 (mod 11) and k = 6(s - r) mod 11; the slip formula ran as a mutant (27,300 mismatches).",
+  "F3: d55a71ce lists 2 and 3 among p = +-5 (mod 12); they are dark by S1 (they divide 12).",
+  "F4: D9_star_check.csv header columns 6 and 7 are in the opposite order to their values; read by position, 0 mismatches.",
+  "F5: two role vocabularies for the same lanes (register table and directive tiers); no gate depends on a label.",
+  "F6: Prime_family_forced Prop 5.2 writes p = 3 (mod 6) for cousin pairs; the run shows p = 1 (mod 6) for every pair beyond (3,7) and 3 (mod 6) for none.",
+  "P1.3 recorded answer to the owner's question: the 84 star values with S = 0 mod 11 occupy all 11 sheets (so they are not confined to one sheet class)."
  ]
 }

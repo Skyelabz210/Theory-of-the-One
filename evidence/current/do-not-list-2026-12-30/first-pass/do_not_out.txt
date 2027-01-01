@@ -1,0 +1,28 @@
+packings of the six primes into coprime trays: 203
+  address: 30,030 distinct: 203 of 203
+  unpacks to the six atoms: 203 of 203
+  sisters cover all six: 203 of 203
+  every single-tray fault refused by the locks: 203 of 203 ; faults tried 148301
+  every refusal pattern names one tray: 203 of 203
+  field gate (each nonzero reading has an inverse in its tray): 1 of 203 -> [(2, 3, 5, 7, 11, 13)]
+  no nonzero reading powers to 0: 203 of 203
+  Fermat inverse right on every unit: [(2, 3, 5, 7, 11, 13)] 1 of 203
+   (2, 3, 5, 7, 11, 13) faults 35 caught 35 | nonzero with no inverse 0 | Fermat wrong 0 of 35
+   (6, 35, 143) faults 181 caught 181 | nonzero with no inverse 35 | Fermat wrong 137 of 146
+   (10, 21, 143) faults 171 caught 171 | nonzero with no inverse 35 | Fermat wrong 127 of 136
+   (30030,) faults 30029 caught 30029 | nonzero with no inverse 24269 | Fermat wrong 5759 of 5760
+
+prime powers put in place of one atom (primary compute lane)
+  2->4: coprime trays True; nonzero with no inverse 1; nonzero powering to 0: 1; values fixed by squaring 2; times 2 sends 4 readings to 2
+  3->9: coprime trays True; nonzero with no inverse 2; nonzero powering to 0: 2; values fixed by squaring 2; times 3 sends 9 readings to 3
+  5->25: coprime trays True; nonzero with no inverse 4; nonzero powering to 0: 4; values fixed by squaring 2; times 5 sends 25 readings to 5
+  7->49: coprime trays True; nonzero with no inverse 6; nonzero powering to 0: 6; values fixed by squaring 2; times 7 sends 49 readings to 7
+  11->121: coprime trays True; nonzero with no inverse 10; nonzero powering to 0: 10; values fixed by squaring 2; times 11 sends 121 readings to 11
+  13->169: coprime trays True; nonzero with no inverse 12; nonzero powering to 0: 12; values fixed by squaring 2; times 13 sends 169 readings to 13
+  squarefree trays for comparison: {6: (0, 4), 35: (0, 4), 143: (0, 4), 1001: (0, 8)}
+  as a sister: 121 adds winding 11, 242 adds 11
+
+Garner / mixed radix on the atoms: digits distinct 30030 of 30030; one wrong lane changes 351780/150150 = 2342/1000 digits (a lane reading: 1); register writes that are not the source reading 53808 of 64350; adding digit by digit right on 312 of 4290
+DynCRT swap 13->17: lanes no sister guards [17]; sources in the next winding that still pass the old locks 9240 of 30030
+DynCRT swap 11->19: lanes no sister guards [19]; sources in the next winding that still pass the old locks 21840 of 30030
+DynCRT swap 2->23: lanes no sister guards [23]; sources in the next winding that still pass the old locks 30030 of 30030

@@ -1,0 +1,408 @@
+{
+ "tid": "P6b",
+ "title": "Forbidden carry ratio and the 13-lane clustering under the skill's definitions",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "ed03e317078623c5dfeb7fdd1556476e6b67ed4655150187b086bbba4e423d28",
+ "criteria": [
+  {
+   "id": "P6b.1a",
+   "claim": "Oracle: carry vectors by digit addition agree with the arithmetic identity sum_i c_i * (m_1...m_i) = (x + y) - ((x + y) mod ... ) checked as: the digits of (x + y) mod M equal (a_i(x) + a_i(y) + c_{i-1}) mod m_i for all i, and c_k = [x + y >= M], for all x, y in [0, 210) and 2,000 fixed pairs on 30,030 (x = 7919 t mod M, y = 104729 t mod M, t = 1..2000).",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "PASS",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 2, mismatches 0 | 0 failures on 46,100 pairs; mutant fails on 8925 pairs",
+   "note": ""
+  },
+  {
+   "id": "P6b.1b",
+   "claim": "The 210 row, exact: F_N(2), F_N(4), F_N(6) on [2,3,5,7] equal 3/4, 7/8, 15/16 at every N of the grid with N >= 10^3.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "PASS",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 1, mismatches 0 | twin 3/4 = 75.00%, cousin 7/8 = 87.50%, sexy 15/16 = 93.75% at all ten N",
+   "note": ""
+  },
+  {
+   "id": "P6b.1c",
+   "claim": "The fingerprint table: for each N of the grid, the number of the 30 cells where round(100 F_N) equals the skill's integer.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "FAIL",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 1, mismatches ['some N gives 30 of 30'] | best 29 of 30 at N = [5000, 10000, 20000, 50000, 100000]; per N [20, 23, 29, 29, 29, 29, 29, 27, 27, 27]; limit form 21 of 30",
+   "note": "Each of the 30 cells matches at some N of the grid, but not all at one N: at N = 5,000 to 100,000 all match except one cell of the 30,030 column (d = 210 at 10^4, d = 30 at 10^5). The skill's table reads as a carry-vector count over prime pairs in a window near 10^4 to 10^5."
+  },
+  {
+   "id": "P6b.1d",
+   "claim": "SG on 210: F_N for SG-a and SG-b at each N.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "PASS",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 1, mismatches 0 | at 10^4: SG-a 11/16 = 68.75%, SG-b 11/16 = 68.75% (skill 11/16 = 68.75%)",
+   "note": ""
+  },
+  {
+   "id": "P6b.1e",
+   "claim": "Goldbach on 210: F_N for G-a at the three N.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "FAIL",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 1, mismatches ['7/16 at N = 10^4'] | G-a: N=1000 1/2 = 50.00%, N=10000 1/2 = 50.00%, N=30000 1/2 = 50.00% (skill 7/16 = 43.75%)",
+   "note": "G-a gives 8 of 16 states (1/2) at all three N; the skill's 7/16 needs 9 states, so the skill's Goldbach construction differs from G-a."
+  },
+  {
+   "id": "P6b.1f",
+   "claim": "\"Monotone in base size\": on the chain 210 -> 2,310 -> 30,030, at the best N of P6b.1c, F is non-decreasing for each of the five gap families.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "PASS",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 1, mismatches 0 | chain 210->2310->30030: {'twin': ['3/4', '27/32', '59/64'], 'cousin': ['7/8', '15/16', '31/32'], 'sexy': ['15/16', '31/32', '63/64'], 'd=30': ['7/8', '29/32', '61/64'], 'd=210': ['15/16', '15/16', '31/32']}",
+   "note": ""
+  },
+  {
+   "id": "P6b.1g",
+   "claim": "\"Family-specific on a fixed base\": on 210 at the best N, the five gap families and SG-a give at least 4 distinct values.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "PASS",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 1, mismatches 0 | values twin, cousin, sexy, d=30, d=210, SG-a: ['3/4', '7/8', '15/16', '7/8', '15/16', '11/16']",
+   "note": ""
+  },
+  {
+   "id": "P6b.1h",
+   "claim": "\"When d | base prime, forbidden drops\": recorded, not gated (the statement does not fix the comparison). For each base and family, whether some prime of the base divides d, against F.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios"
+   ],
+   "status": "PASS",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases",
+   "observed": "gates 1, mismatches 0 | recorded per base: primes of the base dividing d, with F",
+   "note": ""
+  },
+  {
+   "id": "P6b.2a",
+   "claim": "Projections at N = 150,000: for each q in S6, the number of unit classes of 30,030 / q not occupied by primes p <= 150,000 (primes dividing the modulus skipped).",
+   "rids": [
+    "skill:prime-family-spacetime:safe-shell",
+    "U03-fifth-operator:0016"
+   ],
+   "status": "PASS",
+   "window": "primes <= 150,000 on 30,030 (control 10^6)",
+   "observed": "gates 2, mismatches 0 | missing classes of 30030/q for q = 2,3,5,7,11,13: [177, 1, 0, 0, 0, 0]",
+   "note": "The projection mod 2,310 is full, and so are mod 2,730, 4,290 and 6,006; mod 10,010 (lane 3 dropped) has 1 missing class."
+  },
+  {
+   "id": "P6b.2b",
+   "claim": "The 13-lane reading of \"cluster\": for each q in {3, 5, 7, 11, 13}, Z_q = number of the 177 missing classes whose whole lane-q fibre (the q - 1 unit classes with the same residue mod 30,030 / q) is missing.",
+   "rids": [
+    "skill:prime-family-spacetime:safe-shell"
+   ],
+   "status": "PASS",
+   "window": "primes <= 150,000 on 30,030 (control 10^6)",
+   "observed": "gates 2, mismatches 0 | Z_q at 150,000: {3: 2, 5: 0, 7: 0, 11: 0, 13: 0}",
+   "note": "The gate passes: whole missing fibres occur only along lane 3 (Z_3 = 2); Z_5 = Z_7 = Z_11 = Z_13 = 0."
+  },
+  {
+   "id": "P6b.2c",
+   "claim": "The per-lane distribution reading (coordinator's note: \"per-lane distribution of the missing classes\"): for each q in {3, 5, 7, 11, 13}, the histogram of the 177 missing classes over the q - 1 unit classes mod q, the largest class share times (q - 1) (concentration, 1 = even), and the share of the missing classes in the upper half of the unit classes mod q (c > q/2). Recorded, not gated (no measur",
+   "rids": [
+    "skill:prime-family-spacetime:safe-shell"
+   ],
+   "status": "PASS",
+   "window": "primes <= 150,000 on 30,030 (control 10^6)",
+   "observed": "gates 1, mismatches 0 | see records",
+   "note": "Under the per-lane distribution reading, lane 13 holds the largest share of missing classes at the upper residues (106/177 with c > 13/2); lane 11 has the largest single-class concentration (230/177), lane 13 second (76/59)."
+  },
+  {
+   "id": "P6b.3a",
+   "claim": "Anchor re-read of the upload the skill's numbers came from (Prime_family_forced and the Hydra session). BLOCKED: waiting on the uploads.",
+   "rids": [
+    "skill:prime-family-spacetime:carry-forbidden-ratios",
+    "skill:prime-family-spacetime:safe-shell"
+   ],
+   "status": "BLOCKED(waiting on the uploads Prime_family_forced and the Hydra session)",
+   "window": "uploads",
+   "observed": "gates 0, mismatches 0 | ",
+   "note": ""
+  }
+ ],
+ "connections": [
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.1a",
+   "result": "holds in the window: gates 2, mismatches 0 | 0 failures on 46,100 pairs; mutant fails on 8925 pairs",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.1b",
+   "result": "holds in the window: gates 1, mismatches 0 | twin 3/4 = 75.00%, cousin 7/8 = 87.50%, sexy 15/16 = 93.75% at all ten N",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6b.1c",
+   "result": "status FAIL: gates 1, mismatches ['some N gives 30 of 30'] | best 29 of 30 at N = [5000, 10000, 20000, 50000, 100000]; per N [20, 23, 29, 29, 29, 29, 29, 27, 27, 27]; limit form 21 of 30",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.1d",
+   "result": "holds in the window: gates 1, mismatches 0 | at 10^4: SG-a 11/16 = 68.75%, SG-b 11/16 = 68.75% (skill 11/16 = 68.75%)",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6b.1e",
+   "result": "status FAIL: gates 1, mismatches ['7/16 at N = 10^4'] | G-a: N=1000 1/2 = 50.00%, N=10000 1/2 = 50.00%, N=30000 1/2 = 50.00% (skill 7/16 = 43.75%)",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.1f",
+   "result": "holds in the window: gates 1, mismatches 0 | chain 210->2310->30030: {'twin': ['3/4', '27/32', '59/64'], 'cousin': ['7/8', '15/16', '31/32'], 'sexy': ['15/16', '31/32', '63/64'], 'd=30': ['7/8', '29/32', '61/64'], 'd=210': ['15/16', '15/16', '31/32']}",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.1g",
+   "result": "holds in the window: gates 1, mismatches 0 | values twin, cousin, sexy, d=30, d=210, SG-a: ['3/4', '7/8', '15/16', '7/8', '15/16', '11/16']",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "2",
+     "3",
+     "5",
+     "7",
+     "11",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.1h",
+   "result": "holds in the window: gates 1, mismatches 0 | recorded per base: primes of the base dividing d, with F",
+   "window": "prime pairs p <= N, N from 10^3 to 10^6; six bases"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:safe-shell",
+   "edge": {
+    "lanes": [
+     "3",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | missing classes of 30030/q for q = 2,3,5,7,11,13: [177, 1, 0, 0, 0, 0]",
+   "window": "primes <= 150,000 on 30,030 (control 10^6)"
+  },
+  {
+   "rid": "U03-fifth-operator:0016",
+   "edge": {
+    "lanes": [
+     "3",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.2a",
+   "result": "holds in the window: gates 2, mismatches 0 | missing classes of 30030/q for q = 2,3,5,7,11,13: [177, 1, 0, 0, 0, 0]",
+   "window": "primes <= 150,000 on 30,030 (control 10^6)"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:safe-shell",
+   "edge": {
+    "lanes": [
+     "3",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.2b",
+   "result": "holds in the window: gates 2, mismatches 0 | Z_q at 150,000: {3: 2, 5: 0, 7: 0, 11: 0, 13: 0}",
+   "window": "primes <= 150,000 on 30,030 (control 10^6)"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:safe-shell",
+   "edge": {
+    "lanes": [
+     "3",
+     "13"
+    ]
+   },
+   "basis": "COMPUTED",
+   "test": "P6b.2c",
+   "result": "holds in the window: gates 1, mismatches 0 | see records",
+   "window": "primes <= 150,000 on 30,030 (control 10^6)"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:carry-forbidden-ratios",
+   "edge": {
+    "lanes": [
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6b.3a",
+   "result": "status BLOCKED(waiting on the uploads Prime_family_forced and the Hydra session): gates 0, mismatches 0 | ",
+   "window": "uploads"
+  },
+  {
+   "rid": "skill:prime-family-spacetime:safe-shell",
+   "edge": {
+    "lanes": [
+     "13"
+    ]
+   },
+   "basis": "STATED",
+   "test": "P6b.3a",
+   "result": "status BLOCKED(waiting on the uploads Prime_family_forced and the Hydra session): gates 0, mismatches 0 | ",
+   "window": "uploads"
+  }
+ ],
+ "dag": [
+  {
+   "id": "P6b-D1",
+   "claim": "The forbidden carry ratio is 1 - |V|/2^k, with V the mixed-radix carry vectors of p + d over prime pairs in a window.",
+   "test": "P6b.1b-P6b.1d",
+   "inputs": "prime pairs <= 10^6",
+   "gate": "210 row exact; 29 of 30 table cells; SG 11/16",
+   "status": "PASS",
+   "next": "ask Acid to confirm the construction, and whether the window is p <= N or p + d <= N (the last cell of the 30,030 column depends on it)"
+  },
+  {
+   "id": "P6b-D2",
+   "claim": "Which window reproduces all 30 cells at once.",
+   "test": "P6b.1c",
+   "inputs": "a finer N grid between 5,000 and 100,000, and the p + d <= N window",
+   "gate": "30 of 30",
+   "status": "PENDING",
+   "next": "finer grid and the second window form"
+  },
+  {
+   "id": "P6b-D3",
+   "claim": "The Goldbach construction behind 7/16.",
+   "test": "P6b.1e",
+   "inputs": "Acid's construction (which pairs, which n)",
+   "gate": "7/16 on 210",
+   "status": "PENDING",
+   "next": "try p + q = n for a single n against all n, and q + p against p + q"
+  },
+  {
+   "id": "P6b-D4",
+   "claim": "Where the 177 missing signatures cluster.",
+   "test": "P6b.2a-P6b.2c",
+   "inputs": "Acid's choice of measure",
+   "gate": "the measure Acid names singles out 13",
+   "status": "PENDING",
+   "next": "two readings give different lanes: the fibre reading points at 3, the upper-residue share points at 13; ask Acid which one the skill means"
+  },
+  {
+   "id": "P6b-D5",
+   "claim": "C(d, B) = F_actual / F_product, observed range 0.49 to 1.71.",
+   "test": "none yet",
+   "inputs": "the Hardy-Littlewood product form used",
+   "gate": "range reproduced",
+   "status": "PENDING",
+   "next": "fix F_product with Acid, then preregister"
+  }
+ ],
+ "frictions": [
+  "F1. The carry vector uses mixed-radix digits; A2 keeps mixed radix out of CRAM paths. Used here only to reproduce a recorded measurement offline; no CRAM result rests on it.",
+  "F2. The construction was reconstructed by fitting the skill's table before the prereg (disclosed in it); the blind parts of this run are SG, Goldbach, the window scan, the three properties and the 13-lane nodes.",
+  "F3. The table depends on the window of primes: 29 of 30 cells at N = 5,000 to 100,000, 27 at 10^6, 21 in the limit form over one period."
+ ]
+}

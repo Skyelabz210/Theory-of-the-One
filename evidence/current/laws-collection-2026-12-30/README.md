@@ -22,3 +22,7 @@ as a refutation of the law or the program; every hedge becomes a testing DAG nod
 
 Not copied here (the repository is public): the full text of the owner's uploaded documents, and personal values of any individual. Records quote
 law statements (at most 1,500 characters each) from those documents with their location.
+
+## Parallel readings preserved on 2027-01-01
+
+[PR 42 and its independent registration log](parallel-runs/pr-42/README.md) include the N5b reconstruction and alternative N5, N7, N8, N9a, N9b, P1 and P2 measurements. Keep the run name with each criterion ID. The original checkpoint indices describe their own run only.

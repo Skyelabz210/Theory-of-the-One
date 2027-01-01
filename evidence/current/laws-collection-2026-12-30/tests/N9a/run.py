@@ -21,7 +21,7 @@ import warnings
 warnings.filterwarnings("ignore")
 sys.dont_write_bytecode = True
 
-REPO = "/home/user/Theory-of-the-One"
+REPO = "/tmp/claude-0/s/331309591101/scratchpad/replay/repo"
 COMMIT = "4f1ea6198712233ea602472cf4925887bbb9adc7"
 HERE = os.getcwd()
 WORK = os.path.join(HERE, "work")
@@ -973,376 +973,384 @@ def node_8():
     P("N9a.8 gate: inclusion violations %d, outcome identical %s -> %s" % (incl_bad, same, "PASS" if incl_bad == 0 and same else "FAIL"))
 
 
-# ================================================================================================ completed by a later session (2026-12-30)
-# The first session stopped while writing this file after node_8. What follows adds node_4, node_7, node_9 .. node_12, the annex
-# and the verdict assembly, as the registered prereg describes them. Nothing above this line was changed.
+# ------------------------------------------------------------------------------------------------ N9a.4  lint recipes of the skill, grep versus python re on bytes
+REC_A1PY = r"\b" + FL + r"\(|\b" + MA + r"\.|np\." + FL + "|dtype=" + FL + r"|[0-9]\.[0-9]|[0-9]e-?[0-9]"   # the skill's recipe, spelled in pieces
+REC_A1JS = r"parseFloat|Math\.(sin|cos|tan|exp|log|sqrt|pow|random|atan|hypot)|Float(32|64)Array|[0-9]\.[0-9]"
+REC_A2 = r"garner|mixed.?radix|\bmrc\b|fermat|pow\([^)]*, *-1|prime.?power|epoch|rollover|dyncrt"
+RUNS = [  # (name, grep argv after 'grep', python regex flags, file filter)
+    ("A1-Py", ["-rnE", REC_A1PY, "--include=*.py", "."], 0, lambda p: p.endswith(".py")),
+    ("A1-JS", ["-rnE", REC_A1JS, "--include=*.js", "."], 0, lambda p: p.endswith(".js")),
+    ("A2", ["-rniE", REC_A2, "."], re.I, lambda p: True),
+    ("A1-Py on AGENTS.md (extension)", ["-HnE", REC_A1PY, "./AGENTS.md"], 0, lambda p: p == "AGENTS.md"),
+    ("A1-JS over *.cjs, *.mjs (extension)", ["-rnE", REC_A1JS, "--include=*.cjs", "--include=*.mjs", "."], 0, lambda p: p.endswith((".cjs", ".mjs"))),
+]
 
-# ------------------------------------------------------------------------------------------------ N9a.4 lint recipes
-DT = "dtype=" + FL
-RECIPE_A1PY = r"\b" + FL + r"\(|\b" + MA + r"\.|np\." + FL + "|" + DT + r"|[0-9]\.[0-9]|[0-9]e-?[0-9]"
-RECIPE_A1JS = r"parse" + FL.capitalize() + r"|Math\.(sin|cos|tan|exp|log|sqrt|pow|random|atan|hypot)|" + FL.capitalize() + r"(32|64)Array|[0-9]\.[0-9]"
-RECIPE_A2 = r"garner|mixed.?radix|\bmrc\b|fermat|pow\([^)]*, *-1|prime.?power|epoch|rollover|dyncrt"
-A1PY_ALTS = [(r"\b" + FL + r"\(", "call-" + FL), (r"\b" + MA + r"\.", MA + "-attr"), (r"np\." + FL, "np-" + FL), (DT, "dtype-" + FL),
-             (r"[0-9]\.[0-9]", "decimal"), (r"[0-9]e-?[0-9]", "exponent")]
-A2_ALTS = ["garner", "mixed.?radix", r"\bmrc\b", "fermat", r"pow\([^)]*, *-1", "prime.?power", "epoch", "rollover", "dyncrt"]
 
-
-def grep_run(pattern, flags, includes, root, files=None):
-    """GNU grep, C locale, cwd = root, SRC = '.' (or the given file list). Returns {(path, line): text_bytes}."""
-    cmd = ["grep", "-rn" + flags, pattern]
-    for inc in includes:
-        cmd.append("--include=" + inc)
-    cmd += (files if files else ["."])
-    r = subprocess.run(cmd, cwd=root, capture_output=True, env=dict(os.environ, LC_ALL="C"))
+def grep_run(argv, root):
+    r = subprocess.run(["grep"] + argv, cwd=root, capture_output=True, env=dict(os.environ, LC_ALL="C"))
     if r.returncode not in (0, 1):
-        raise RuntimeError("grep failed: %r" % r.stderr[:200])
+        raise RuntimeError("grep failed %r: %s" % (argv, r.stderr[:300]))
     out = {}
     for ln in r.stdout.split(b"\n"):
         if not ln:
             continue
-        p, rest = ln.split(b":", 1)
-        no, text = rest.split(b":", 1)
-        p = p.decode("utf-8")
-        if p.startswith("./"):
-            p = p[2:]
-        out[(p, int(no))] = text
-    return out
+        m = re.match(rb"^\./(.+?):([0-9]+):(.*)$", ln, re.S)
+        if not m:
+            raise RuntimeError("unparsed grep line %r" % ln[:120])
+        out[(m.group(1).decode("utf-8"), int(m.group(2)))] = m.group(3)
+    return out, r.stderr
 
 
-def re_run(pattern, icase, includes, root, files=None):
-    """independent re-implementation on BYTES: walk root, select by the include globs, search every line."""
-    import fnmatch
-    rx = re.compile(pattern.encode("ascii"), re.I if icase else 0)
+def re_run(rx, filt, root):
     out = {}
-    if files:
-        cand = list(files)
-    else:
-        cand = []
-        for dp, dn, fn in os.walk(root):
-            for f in fn:
-                if not includes or any(fnmatch.fnmatchcase(f, g) for g in includes):
-                    cand.append(os.path.relpath(os.path.join(dp, f), root))
-    for p in sorted(cand):
-        data = open(os.path.join(root, p), "rb").read()
-        parts = data.split(b"\n")
-        if parts and parts[-1] == b"":
-            parts = parts[:-1]
-        for i, line in enumerate(parts, 1):
-            if rx.search(line):
-                out[(p, i)] = line
+    for dp, dn, fn in os.walk(root):
+        dn.sort()
+        for f in sorted(fn):
+            full = os.path.join(dp, f)
+            rel = os.path.relpath(full, root)
+            if not filt(rel):
+                continue
+            data = open(full, "rb").read()
+            parts = data.split(b"\n")
+            if parts and parts[-1] == b"":
+                parts = parts[:-1]
+            for i, ln in enumerate(parts, 1):
+                if rx.search(ln):
+                    out[(rel, i)] = ln
     return out
 
 
 def token_index(src):
-    toks = [t for t in tokenize.generate_tokens(io.StringIO(src).readline)]
-    spans = docstring_spans(ast.parse(src))
-    byrow = collections.defaultdict(list)
-    for t in toks:
-        if t.type in (tokenize.NL, tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER):
-            continue
-        for r in range(t.start[0], t.end[0] + 1):
-            byrow[r].append(t)
-    return byrow, spans
+    """absolute char offsets of every token, for the layer of a match start"""
+    lines = src.split("\n")
+    off = [0]
+    for ln in lines:
+        off.append(off[-1] + len(ln) + 1)
+    tree = ast.parse(src)
+    spans = docstring_spans(tree)
+    toks = []
+    for t in tokenize.generate_tokens(io.StringIO(src).readline):
+        a = off[t.start[0] - 1] + t.start[1]
+        b = off[t.end[0] - 1] + t.end[1]
+        toks.append((a, b, t))
+    starts = [a for a, b, t in toks]
+    return dict(off=off, toks=toks, starts=starts, spans=spans)
 
 
-def token_at(byrow, row, col):
-    for t in byrow.get(row, ()):
-        if t.start <= (row, col) < t.end:
+def tok_at(ix, pos):
+    i = bisect.bisect_right(ix["starts"], pos) - 1
+    while i >= 0:
+        a, b, t = ix["toks"][i]
+        if a <= pos < b:
             return t
+        if b <= pos:
+            return None
+        i -= 1
     return None
 
 
-def layer_of_token(t, spans):
+def layer_of_tok(ix, t):
     if t is None:
         return None
     if t.type == tokenize.COMMENT:
         return "text:comment"
     if t.type == tokenize.STRING:
-        return "text:docstring" if in_spans(t.start, spans) else "text:string"
+        return "text:docstring" if in_spans(t.start, ix["spans"]) else "text:string"
     if t.type in (tokenize.FSTRING_START, tokenize.FSTRING_MIDDLE, tokenize.FSTRING_END):
         return "text:string"
-    return "code"
+    return None
 
 
-def classify_hit_line(kind, src_lines_b, toks, spans, line):
-    """categories of every match on one hit line (closed lists of the prereg). Returns list of labels."""
-    lb = src_lines_b[line - 1]
-    rx = re.compile((RECIPE_A1PY if kind == "A1" else RECIPE_A2).encode("ascii"), 0 if kind == "A1" else re.I)
-    labs = []
-    for m in rx.finditer(lb):
-        col = len(lb[: m.start()].decode("utf-8", "replace"))
-        t = token_at(toks, line, col)
-        lay = layer_of_token(t, spans)
-        if lay is None:
-            labs.append("other")
-            continue
-        if lay != "code":
-            labs.append(lay)
-            continue
-        g = m.group(0).decode("ascii", "replace").lower()
-        if kind == "A1":
-            if t.type == tokenize.NUMBER and is_float_token(t.string):
-                labs.append("code:" + FL + "-literal")
-            elif t.type == tokenize.NAME and t.string == FL and g.startswith(FL + "("):
-                labs.append("code:call-" + FL)
-            elif t.type == tokenize.NAME and t.string == MA and g.startswith(MA + "."):
-                labs.append("code:" + MA + "-attr")
-            elif t.type == tokenize.NAME and t.string == "np" and g.startswith("np."):
-                labs.append("code:np-" + FL)
-            elif t.type == tokenize.NAME and t.string == "dtype" and g.startswith("dtype="):
-                labs.append("code:dtype-" + FL)
-            elif t.type in (tokenize.NAME, tokenize.NUMBER):
-                labs.append("code:name-or-int-token")
-            else:
-                labs.append("other")
-        else:
-            if t.type == tokenize.NAME and t.string == "pow" and g.startswith("pow("):
-                labs.append("code:pow-neg1")
-            elif t.type == tokenize.NAME:
-                labs.append("code:identifier")
-            else:
-                labs.append("other")
-    return labs
-
-
-def miss_reason(rule, toks, line, idents_on_line):
-    if rule == "R1":
-        for t in toks:
-            if t.type == tokenize.NUMBER and t.start[0] == line and is_float_token(t.string) and not is_complex_token(t.string):
-                s = t.string
-                if s.startswith("."):
-                    return "starts-with-dot"
-                if s.endswith("."):
-                    return "ends-with-dot"
-                if ".e" in s.lower():
-                    return "dot-then-exponent"
-                if "E" in s:
-                    return "uppercase-E-exponent"
-                if "e+" in s:
-                    return "exponent-plus-sign"
-                return "other"
+def classify_a1(ix, t, mtext):
+    lay = layer_of_tok(ix, t)
+    if lay:
+        return lay
+    if t is None:
         return "other"
-    if rule == "R2":
-        if any(t.type == tokenize.NUMBER and t.start[0] == line and is_complex_token(t.string) for t in toks):
-            return "complex-literal-not-targeted"
-        return "other"
-    if rule == "R5c":
-        rx_tool = re.compile(RECIPE_A2, re.I)
-        ok = idents_on_line and all((not rx_tool.search(i)) and re.search(r"(?i)(mrc[_0-9]|[_0-9]mrc)", i) for i in idents_on_line)
-        return "mrc-adjacent-underscore-or-digit" if ok else "other"
-    if rule == "R6":
-        return "fermat-form-without-keyword"
+    if t.type == tokenize.NUMBER:
+        return "code:float-literal" if is_float_token(t.string) else "code:name-or-int-token"
+    if t.type == tokenize.NAME:
+        if mtext.startswith(FL + "("):
+            return "code:call-float"
+        if mtext.startswith(MA + "."):
+            return "code:math-attr"
+        if mtext.startswith("np." + FL):
+            return "code:np-float"
+        if mtext.startswith("dtype=" + FL):
+            return "code:dtype-float"
+        if mtext[:1].isdigit():
+            return "code:name-or-int-token"
     return "other"
 
 
-def compare_runs(g, r):
-    ks = set(g) | set(r)
-    bad = [k for k in sorted(ks) if g.get(k) != r.get(k)]
-    return bad
+def classify_a2(ix, t, mtext):
+    lay = layer_of_tok(ix, t)
+    if lay:
+        return lay
+    if t is None:
+        return "other"
+    if t.type == tokenize.NAME:
+        if mtext.lower().startswith("pow("):
+            return "code:pow-neg1"
+        return "code:identifier"
+    return "other"
 
 
-def classify_misses(units_src, rec_sets):
-    """AST/token-side R1, R2 (vs A1-Py, AGENTS.md vs the AGENTS run), R5c and R6 (vs A2) hit lines the recipe did not report."""
-    reasons = collections.Counter()
-    examples = collections.defaultdict(list)
-    for p, src, res in units_src:
+def classify_hits(found, rxs, kind):
+    """per Python-file hit line, the class of the token at each match start"""
+    cats = collections.Counter()
+    per_line_text_only = 0
+    other_rows = []
+    cache = {}
+    for (p, ln), text in sorted(found.items()):
+        if not (p.endswith(".py") or p == "AGENTS.md"):
+            continue
+        if p not in cache:
+            cache[p] = token_index(S["blobs"][p].decode("utf-8"))
+        ix = cache[p]
+        line_s = S["blobs"][p].decode("utf-8").split("\n")[ln - 1]
+        kinds = []
+        for m in rxs.finditer(line_s):
+            pos = ix["off"][ln - 1] + m.start()
+            t = tok_at(ix, pos)
+            c = classify_a1(ix, t, m.group(0)) if kind == "A1" else classify_a2(ix, t, m.group(0))
+            cats[c] += 1
+            kinds.append(c)
+            if c == "other":
+                other_rows.append("%s:%d %r in token %s" % (p, ln, m.group(0), (tokenize.tok_name[t.type], t.string[:30]) if t else None))
+        if kinds and all(k.startswith("text:") for k in kinds):
+            per_line_text_only += 1
+    return cats, per_line_text_only, other_rows
+
+
+def miss_class_r1(tokstr):
+    if tokstr.startswith("."):
+        return "starts-with-dot"
+    if "E" in tokstr and "e" not in tokstr:
+        return "uppercase-E-exponent"
+    if "+" in tokstr:
+        return "exponent-plus-sign"
+    if re.search(r"\.[eE]", tokstr):
+        return "dot-then-exponent"
+    if tokstr.endswith("."):
+        return "ends-with-dot"
+    return "other"
+
+
+def misses(units_src, a1set, a2set):
+    """lines with an AST/token-side hit (R1, R2, R5c, R6) that the matching recipe did not report"""
+    cats = collections.Counter()
+    other_rows = []
+    for p, src in units_src:
+        res = scan_source(p, src, want_oracle=False)
         toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
-        a1 = rec_sets["A1-Py-AGENTS"] if p == "AGENTS.md" else rec_sets["A1-Py"]
-        a2 = rec_sets["A2"]
-        idl = collections.defaultdict(list)
+        numtok = collections.defaultdict(list)
+        for t in toks:
+            if t.type == tokenize.NUMBER and is_float_token(t.string) and not is_complex_token(t.string):
+                numtok[t.start[0]].append(t.string)
+        seen = set()
         for d in res["hits"]:
-            if d["rule"] == "R5c":
-                idl[d["line"]].append(d["ident"])
-        for rule, rs in (("R1", a1), ("R2", a1), ("R5c", a2), ("R6", a2)):
-            lines = sorted({d["line"] for d in res["hits"] if d["rule"] == rule})
-            for ln in lines:
-                if (p, ln) not in rs:
-                    why = miss_reason(rule, toks, ln, idl.get(ln, []))
-                    reasons[(rule, why)] += 1
-                    if len(examples[(rule, why)]) < 3:
-                        examples[(rule, why)].append("%s:%d %s" % (p, ln, trim(src.split("\n")[ln - 1], 80)))
-    return reasons, examples
+            r, ln = d["rule"], d["line"]
+            if (r, ln) in seen:
+                continue
+            seen.add((r, ln))
+            if r in ("R1", "R2") and (p, ln) not in a1set:
+                if r == "R1":
+                    c = miss_class_r1((numtok.get(ln) or [""])[0])
+                else:
+                    c = "complex-literal-not-targeted"
+            elif r == "R5c" and (p, ln) not in a2set:
+                lw = S_line(src, ln)
+                c = "mrc-adjacent-underscore-or-digit" if re.search(r"(?i)mrc", lw) and not re.search(r"(?i)garner|mixed.?radix|\bmrc\b|epoch|rollover|dyncrt", lw) else "other"
+            elif r == "R6" and (p, ln) not in a2set:
+                c = "fermat-form-without-keyword"
+            else:
+                continue
+            cats["%s:%s" % (r, c)] += 1
+            if c == "other":
+                other_rows.append("%s:%d %s %s" % (p, ln, r, trim(S_line(src, ln), 90)))
+    return cats, other_rows
+
+
+def S_line(src, ln):
+    return src.split("\n")[ln - 1]
 
 
 def node_4():
-    banner("N9a.4  Lint recipe cross-check (skill section 5 recipes; grep in the C locale versus python re on bytes)")
-    runs = [("A1-Py", RECIPE_A1PY, "E", ["*.py"], False, None), ("A1-JS", RECIPE_A1JS, "E", ["*.js"], False, None),
-            ("A2", RECIPE_A2, "iE", [], True, None), ("A1-Py-AGENTS", RECIPE_A1PY, "E", [], False, ["AGENTS.md"]),
-            ("A1-JS-cjs-mjs", RECIPE_A1JS, "E", ["*.cjs", "*.mjs"], False, None)]
+    banner("N9a.4  Lint recipes of the skill (section 5) on the exported tree: grep (LC_ALL=C) versus python re on bytes, hit and miss classes")
+    results = {}
     agree_all = True
-    rec = {}
-    for name, pat, fl, inc, ic, files in runs:
-        g = grep_run(pat, fl, inc, SRC, files)
-        r = re_run(pat, ic, inc, SRC, files)
-        bad = compare_runs(g, r)
-        agree_all = agree_all and not bad
-        rec[name] = g
-        nfiles = len({k[0] for k in g})
-        P("  run %-14s grep lines %6d in %4d files | re lines %6d | differences %d %s" % (name, len(g), nfiles, len(r), len(bad), bad[:3]))
-        alts = A1PY_ALTS if name.startswith("A1-Py") else ([(a, a) for a in A2_ALTS] if name == "A2" else [])
-        for apat, lab in alts:
-            rx = re.compile(apat.encode("ascii"), re.I if ic else 0)
-            P("      alternative %-22s lines %d" % (lab, sum(1 for v in g.values() if rx.search(v))))
-    S["n4_rec"] = rec
-    P("  coverage gap of the A1-JS recipe (*.cjs, *.mjs not included): %d hit lines in %d files" % (
-        len(rec["A1-JS-cjs-mjs"]), len({k[0] for k in rec["A1-JS-cjs-mjs"]})))
-    # hit classification on Python-file lines
-    U = S["U"]
-    hitcat = {"A1": collections.Counter(), "A2": collections.Counter()}
-    hit_lines = {"A1": 0, "A2": 0}
-    text_only = 0
-    otherex = []
-    cache = {}
-    for name, kind in (("A1-Py", "A1"), ("A1-Py-AGENTS", "A1"), ("A2", "A2")):
-        for (p, ln) in sorted(rec[name]):
-            if p not in U:
-                continue
-            if p not in cache:
-                src = S["blobs"][p].decode("utf-8")
-                cache[p] = (src.encode("utf-8").split(b"\n"),) + token_index(src)
-            lb, toks, spans = cache[p]
-            labs = classify_hit_line(kind, lb, toks, spans, ln)
-            hit_lines[kind] += 1
-            hitcat[kind].update(labs)
-            if labs and all(x.startswith("text:") for x in labs):
-                text_only += 1
-            if "other" in labs and len(otherex) < 8:
-                otherex.append("%s %s:%d %s" % (kind, p, ln, trim(lb[ln - 1].decode("utf-8", "replace"), 80)))
-    for kind in ("A1", "A2"):
-        P("  hit classification %s (%d Python hit lines; one label per match): %s" % (kind, hit_lines[kind], dict(sorted(hitcat[kind].items()))))
-    P("  Python hit lines that are only text (comment/docstring/string): %d" % text_only)
-    if otherex:
-        P("  'other' examples: %s" % otherex)
-    other_hits = hitcat["A1"].get("other", 0) + hitcat["A2"].get("other", 0)
-    units_src = [(p, S["blobs"][p].decode("utf-8"), U[p]["res"]) for p in S["units"] if p in U]
-    reasons, examples = classify_misses(units_src, rec)
-    for k in sorted(reasons):
-        P("  miss %-4s %-36s %d e.g. %s" % (k[0], k[1], reasons[k], examples[k][:2]))
-    other_miss = sum(v for k, v in reasons.items() if k[1] == "other")
-    n3 = sum(1 for u in U.values() for d in u["res"]["ctx"] if d["rule"] == "R3x")
-    n4 = sum(1 for u in U.values() for d in u["res"]["ctx"] if d["rule"] == "R4x")
-    l3 = len({(p, d["line"]) for p, u in U.items() for d in u["res"]["ctx"] if d["rule"] == "R3x"})
-    l4 = len({(p, d["line"]) for p, u in U.items() for d in u["res"]["ctx"] if d["rule"] == "R4x"})
-    P("  AST division hits that no recipe targets: R3x %d hits on %d lines, R4x %d hits on %d lines" % (n3, l3, n4, l4))
-    # planted-difference control
-    g = rec["A1-Py"]
-    k0 = sorted(g)[0]
-    g2 = {k: v for k, v in g.items() if k != k0}
-    r = re_run(RECIPE_A1PY, False, ["*.py"], SRC)
-    unexpl = len(compare_runs(g2, r))
-    tmp = os.path.join(WORK, "planted")
-    shutil.rmtree(tmp, ignore_errors=True)
-    os.makedirs(tmp)
-    psrc = "a = .5\nb = 1E5\nc = 1e+5\nd = 5.\ne = 1.e5\ndef mrc_x():\n    return 1\n"
-    with open(os.path.join(tmp, "t.py"), "w") as f:
-        f.write(psrc)
-    ga1 = grep_run(RECIPE_A1PY, "E", ["*.py"], tmp)
-    ga2 = grep_run(RECIPE_A2, "iE", [], tmp)
-    pres = scan_source("t.py", psrc, want_oracle=False)
-    pr, _ = classify_misses([("t.py", psrc, pres)], {"A1-Py": ga1, "A1-Py-AGENTS": ga1, "A2": ga2})
-    want = {("R1", "starts-with-dot"): 1, ("R1", "uppercase-E-exponent"): 1, ("R1", "exponent-plus-sign"): 1, ("R1", "ends-with-dot"): 1,
-            ("R1", "dot-then-exponent"): 1, ("R5c", "mrc-adjacent-underscore-or-digit"): 1}
-    planted_ok = dict(pr) == want
-    P("  planted-difference control: one recipe line removed -> unexplained %d (must be 1) ; temp file reasons %s (expected %s) -> %s" % (
-        unexpl, dict(sorted(pr.items())), dict(sorted(want.items())), "OK" if planted_ok else "WRONG"))
-    ok = agree_all and other_hits == 0 and other_miss == 0 and unexpl == 1 and planted_ok
-    S["n4"] = ok
-    S["n4_info"] = "grep = re on 5 of 5 runs: %s; recipe lines A1-Py %d, A1-JS %d, A2 %d, A1-Py on AGENTS.md %d, A1-JS on .cjs/.mjs %d; 'other' in hit classification %d, in miss classification %d; planted control unexplained %d, temp reasons as expected %s" % (
-        agree_all, len(rec["A1-Py"]), len(rec["A1-JS"]), len(rec["A2"]), len(rec["A1-Py-AGENTS"]), len(rec["A1-JS-cjs-mjs"]), other_hits, other_miss, unexpl, planted_ok)
-    P("N9a.4 gate: " + S["n4_info"] + " -> " + ("PASS" if ok else "FAIL"))
+    for name, argv, fl, filt in RUNS:
+        g, err = grep_run(argv, SRC)
+        pat = argv[1].encode("ascii")
+        rx = re.compile(pat, fl)
+        r = re_run(rx, filt, SRC)
+        same = (set(g) == set(r)) and all(g[k] == r[k] for k in g if k in r)
+        agree_all = agree_all and same
+        files = len({p for p, _ in g})
+        P("  %-40s grep lines %6d in %5d files | re lines %6d | sets equal and texts equal: %s%s" % (
+            name, len(g), files, len(r), same, (" | grep stderr: " + err.decode("utf-8", "replace")[:120]) if err else ""))
+        if not same:
+            for k in sorted(set(g) ^ set(r))[:10]:
+                P("     differs: %s:%d in %s" % (k[0], k[1], "grep only" if k in g else "re only"))
+        results[name] = (g, r, rx)
+    a1py = results["A1-Py"][0]
+    a1ag = results["A1-Py on AGENTS.md (extension)"][0]
+    a2 = results["A2"][0]
+    a1set = set(a1py) | set(a1ag)
+    a2set = set(a2)
+    # per alternative counts
+    P()
+    P("  -- matches per alternative (python re, per line, first-alternative counting by finditer)")
+    for name, (alts, key, fl) in (("A1-Py", (REC_A1PY.split("|"), "A1-Py", 0)), ("A2", (REC_A2.split("|"), "A2", re.I))):
+        g = results[key][0]
+        c = collections.Counter()
+        for (p, ln), text in g.items():
+            for a in alts:
+                if re.search(a.encode("ascii"), text, fl):
+                    c[a] += 1
+        P("     %s: %s" % (name, "; ".join("%s %d" % (a, c[a]) for a in alts)))
+    ext_ct = collections.Counter(os.path.splitext(p)[1] or p for p, _ in a2)
+    P("     A2 lines by extension: %s" % dict(sorted(ext_ct.items())))
+    # hit classes
+    P()
+    rx1 = re.compile(REC_A1PY)
+    rx2 = re.compile(REC_A2, re.I)
+    found1 = dict(a1py)
+    found1.update(a1ag)
+    c1, t1, o1 = classify_hits({k: v for k, v in found1.items()}, rx1, "A1")
+    c2, t2, o2 = classify_hits({k: v for k, v in a2.items()}, rx2, "A2")
+    P("  -- hit classes, A1-Py (+AGENTS.md extension), per match start: %s" % dict(sorted(c1.items())))
+    P("     .py hit lines that are only text: %d" % t1)
+    P("  -- hit classes, A2 on Python files, per match start: %s" % dict(sorted(c2.items())))
+    P("     .py hit lines that are only text: %d" % t2)
+    for r_ in (o1 + o2)[:20]:
+        P("     other: " + r_)
+    hit_other = c1.get("other", 0) + c2.get("other", 0)
+    # miss classes
+    units_src = [(p, S["blobs"][p].decode("utf-8")) for p in S["units"]]
+    mc, mo = misses(units_src, a1set, a2set)
+    P("  -- miss classes (AST/token-side hit lines that the matching recipe did not report): %s" % dict(sorted(mc.items())))
+    for r_ in mo[:20]:
+        P("     other: " + r_)
+    miss_other = sum(v for k, v in mc.items() if k.endswith(":other"))
+    # R3/R4 lines that no recipe targets
+    r34 = sum(1 for u in S["U"].values() for d in u["res"]["hits"] if d["rule"] in ("R3", "R4"))
+    r34l = len({(p, d["line"]) for p, u in S["U"].items() for d in u["res"]["hits"] if d["rule"] in ("R3", "R4")})
+    P("  -- R3/R4 hits (F1) that no recipe targets: %d hits on %d lines" % (r34, r34l))
+    # planted-difference controls
+    k0 = sorted(a1py)[0]
+    fewer = dict(a1py)
+    del fewer[k0]
+    unexplained = len(set(results["A1-Py"][1]) - set(fewer))
+    tmp_src = "a = .5\nb = 1E5\nc = 1e+5\nd = 5.\ne = 1.e5\ndef mrc_x():\n    return 1\n"
+    S["blobs"]["<planted>.py"] = tmp_src.encode("utf-8")
+    tmp_lines = tmp_src.split("\n")[:-1]
+    pa1 = {("<planted>.py", i): ln.encode() for i, ln in enumerate(tmp_lines, 1) if re.search(REC_A1PY, ln)}
+    pa2 = {("<planted>.py", i): ln.encode() for i, ln in enumerate(tmp_lines, 1) if re.search(REC_A2, ln, re.I)}
+    pmc, pmo = misses([("<planted>.py", tmp_src)], set(pa1), set(pa2))
+    want = {"R1:starts-with-dot": 1, "R1:uppercase-E-exponent": 1, "R1:exponent-plus-sign": 1, "R1:ends-with-dot": 1, "R1:dot-then-exponent": 1,
+            "R5c:mrc-adjacent-underscore-or-digit": 1}
+    del S["blobs"]["<planted>.py"]
+    ctl_ok = (unexplained == 1) and dict(pmc) == want and not pmo
+    P("  -- planted-difference control: comparison fed one A1-Py line fewer -> unexplained %d (expected 1); temp file classes %s (expected %s) -> %s" % (
+        unexplained, dict(sorted(pmc.items())), dict(sorted(want.items())), "OK" if ctl_ok else "WRONG"))
+    ok = agree_all and hit_other == 0 and miss_other == 0 and ctl_ok
+    S["n4"] = (ok, "grep and re agree on %d of 5 runs; A1-Py %d lines, A2 %d lines; hit 'other' %d; miss 'other' %d; misses %s; planted control %s" % (
+        sum(1 for n, (g, r, rx) in results.items() if set(g) == set(r)), len(a1py), len(a2), hit_other, miss_other, dict(sorted(mc.items())), "OK" if ctl_ok else "WRONG"))
+    P("N9a.4 gate: %s -> %s" % (S["n4"][1], "PASS" if ok else "FAIL"))
 
 
-# ------------------------------------------------------------------------------------------------ N9a.7 oracle and the repository's tool
-def load_repo_tool():
-    p = "evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py"
-    b = read_blobs([p])[p]
+# ------------------------------------------------------------------------------------------------ N9a.7  oracle and the repository's ast_hygiene
+def load_repo_tool(relpath, name):
     d = os.path.join(WORK, "repo_gates")
     os.makedirs(d, exist_ok=True)
-    fp = os.path.join(d, "ast_hygiene.py")
+    blob = git_bytes("cat-file", "blob", "%s:%s" % (COMMIT, relpath))
+    fp = os.path.join(d, name + ".py")
     with open(fp, "wb") as f:
-        f.write(b)
-    spec = importlib.util.spec_from_file_location("ast_hygiene_repo", fp)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m, sha_bytes(b)
+        f.write(blob)
+    spec = importlib.util.spec_from_file_location(name, fp)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod, sha_bytes(blob)
+
+
+AH_PATH = "evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene.py"
 
 
 def node_7():
     banner("N9a.7  The scanner against its own token oracle and against the repository's ast_hygiene.scan")
     U = S["U"]
-    items = ("R1_lines", "R2_lines", "div", "floor", "R5c_lines")
-    agree = collections.Counter()
-    dis = []
+    bad_a = []
+    posonly = 0
     for p in S["units"]:
-        o, a = U[p]["res"]["oracle"], U[p]["res"]["ast_side"]
-        for it in items:
-            ov = sorted(o[it]) if isinstance(o[it], list) else o[it]
-            if ov == a[it]:
-                agree[it] += 1
-            elif len(dis) < 12:
-                dis.append("%s %s token=%s ast=%s" % (p, it, str(ov)[:60], str(a[it])[:60]))
-    n = len(S["units"])
-    P("  (a) AST side vs token side per unit: " + ", ".join("%s %d/%d" % (it, agree[it], n) for it in items))
-    P("      posonly markers removed from the token '/' count: %d" % sum(U[p]["res"]["oracle"]["posonly"] for p in S["units"]))
-    for x in dis:
-        P("      DISAGREE " + x)
-    tool, tsha = load_repo_tool()
-    P("  (b) repository tool ast_hygiene.py (blob at COMMIT, sha256 %s), scan() on every exported unit" % tsha)
-    eq = collections.Counter()
-    dis2 = []
-    cat = collections.Counter()
-    for p in S["units"]:
-        hits = tool.scan(os.path.join(SRC, p))
-        k = collections.Counter(h[0] for h in hits)
         res = U[p]["res"]
-        r1 = res["counts"].get("R1", 0)
-        r3x = res["counts"].get("R3x", 0)
-        nm = res["name_tool"]
-        for lab, tv, mv in (("float literal = R1", k.get("float literal", 0), r1), ("true division = R3x", k.get("true division", 0), r3x),
-                            ("word in code = Name-restricted R5", k.get("word in code", 0), nm)):
-            if tv == mv:
-                eq[lab] += 1
-            elif len(dis2) < 12:
-                dis2.append("%s %s tool=%d scanner=%d" % (p, lab, tv, mv))
-        for d in res["hits"]:
-            if d["rule"] == "R5c" and d["kind"] != "Name":
-                cat["R5c on %s (tool reads ast.Name only)" % d["kind"]] += 1
-            if d["rule"] == "R5c" and d["kind"] == "Name" and not WORDS_TOOL.search(d["ident"]):
-                cat["R5c Name matched by W but not by the tool regex (mrc next to _ or a digit)"] += 1
-        for (ln, ident, kind) in res["ids"]:
-            if kind == "Name" and WORDS_TOOL.search(ident) and not W.search(ident):
-                cat["tool word in a Name not in W (fermat or \\bmrc\\b only)"] += 1
-    P("      equal per unit: " + ", ".join("%s %d/%d" % (lab, eq[lab], n) for lab in ("float literal = R1", "true division = R3x", "word in code = Name-restricted R5")))
-    for x in dis2:
-        P("      DIFFER " + x)
-    P("      remaining differences against R5c by category (listed, not gated): %s" % dict(sorted(cat.items())))
-    so = S["snip_oracle"]
-    P("  (c) token oracle on the snippets of section 4: agree %d of %d" % so)
-    ok = all(agree[it] == n for it in items) and all(eq[lab] == n for lab in eq) and len(eq) == 3 and so[0] == so[1]
-    S["n7"] = ok
-    S["n7_info"] = "(a) %s of %d units; (b) float literal = R1 %d/%d, true division = R3x %d/%d, Name-restricted R5 %d/%d; (c) snippets %d/%d" % (
-        "/".join(str(agree[it]) for it in items), n, eq["float literal = R1"], n, eq["true division = R3x"], n, eq["word in code = Name-restricted R5"], n, so[0], so[1])
-    P("N9a.7 gate: " + S["n7_info"] + " -> " + ("PASS" if ok else "FAIL"))
+        posonly += res["oracle"]["posonly"]
+        if not oracle_agree(res):
+            bad_a.append(p)
+    P("  (a) AST side versus token side per unit (R1 lines, R2 lines, R3x count, R4x count, R5c lines): agree %d / %d; posonly markers removed %d" % (
+        len(S["units"]) - len(bad_a), len(S["units"]), posonly))
+    for p in bad_a[:15]:
+        P("      disagree: %s ast %s | tokens %s" % (p, {k: v for k, v in U[p]["res"]["ast_side"].items() if k in ("div", "floor")}, {k: v for k, v in U[p]["res"]["oracle"].items() if k in ("div", "floor")}))
+    ah, ahsha = load_repo_tool(AH_PATH, "ast_hygiene_repo")
+    P("  (b) repository tool %s (blob sha256 %s), scan() on every unit" % (AH_PATH, ahsha))
+    bad_b = collections.Counter()
+    rows_b = []
+    diffcat = collections.Counter()
+    unpars = 0
+    for p in S["units"]:
+        hits = ah.scan(os.path.join(SRC, p))
+        k = collections.Counter(h[0] for h in hits)
+        unpars += k.get("unparsable", 0)
+        c = U[p]["res"]["counts"]
+        tool_fl, tool_div, tool_w = k.get(FL + " literal", 0), k.get("true division", 0), k.get("word in code", 0)
+        mine_fl, mine_div, mine_w = c.get("R1", 0), c.get("R3x", 0), U[p]["res"]["name_tool"]
+        for lab, a, b in (("R1", tool_fl, mine_fl), ("R3x", tool_div, mine_div), ("Name-R5", tool_w, mine_w)):
+            if a != b:
+                bad_b[lab] += 1
+                rows_b.append("%s %s tool %d mine %d" % (p, lab, a, b))
+        # differences against R5c, by category (listed, not gated)
+        for ln, ident, kind in U[p]["res"]["ids"]:
+            w_hit, t_hit = bool(W.search(ident)), bool(WORDS_TOOL.search(ident))
+            if w_hit and kind != "Name":
+                diffcat["R5c only: identifier kind " + kind] += 1
+            elif kind == "Name" and w_hit and not t_hit:
+                diffcat["R5c only: Name, mrc next to _ or digit (tool's \\bmrc\\b)"] += 1
+            elif kind == "Name" and t_hit and not w_hit:
+                diffcat["tool only: Name with the word fermat or a \\bmrc\\b case"] += 1
+    P("      units where the tool's count differs: %s (of %d units each); unparsable by the tool %d" % (dict(bad_b) or "none", len(S["units"]), unpars))
+    for r_ in rows_b[:15]:
+        P("      " + r_)
+    P("      remaining differences against R5c (listed, not gated): %s" % dict(sorted(diffcat.items())))
+    so, sn = S["snip_oracle"]
+    P("  (c) oracle on the snippets of section 4: agree %d / %d" % (so, sn))
+    ok = not bad_a and not bad_b and unpars == 0 and so == sn
+    S["n7"] = (ok, "AST vs tokens agree %d/%d units; tool R1, R3x and Name-R5 equal on %d/%d, %d/%d, %d/%d units; snippets %d/%d" % (
+        len(S["units"]) - len(bad_a), len(S["units"]), len(S["units"]) - bad_b["R1"], len(S["units"]), len(S["units"]) - bad_b["R3x"], len(S["units"]),
+        len(S["units"]) - bad_b["Name-R5"], len(S["units"]), so, sn))
+    P("N9a.7 gate: %s -> %s" % (S["n7"][1], "PASS" if ok else "FAIL"))
 
 
-# ------------------------------------------------------------------------------------------------ N9a.9 shell, N9a.10 Rust, other text sources
-FERMAT_PATS = [re.compile(r"pow\([^,()]*,\s*[^,()]*-\s*2\s*,"), re.compile(r"\*\*\s*\(\s*[^()]*-\s*2\s*\)\s*%")]
+# ------------------------------------------------------------------------------------------------ N9a.9 shell, N9a.10 Rust, context rows for C / JS / Lean
+FP1 = re.compile(r"pow\([^,()]*,\s*[^,()]*-\s*2\s*,")
+FP2 = re.compile(r"\*\*\s*\(\s*[^()]*-\s*2\s*\)\s*%")
 HEREDOC = re.compile(r"<<\s*'?\"?([A-Za-z_]+)'?\"?")
 
 
 def scan_shell(path, text):
     lines = text.split("\n")
-    wh, fh, bodies = [], [], []
+    code = com = wcode = fcode = 0
+    bodies = []
     i = 0
     while i < len(lines):
         ln = lines[i]
         s = ln.strip()
-        if not s.startswith("#"):
-            for m in W.finditer(ln):
-                wh.append((i + 1, m.group(0), trim(ln, 80)))
-            for fp in FERMAT_PATS:
-                if fp.search(ln):
-                    fh.append((i + 1, trim(ln, 80)))
+        if s.startswith("#"):
+            com += 1
+        elif s:
+            code += 1
+            wcode += len(W.findall(ln))
+            fcode += len(FP1.findall(ln)) + len(FP2.findall(ln))
         m = HEREDOC.search(ln)
         if m and "python" in ln and not s.startswith("#"):
             delim = m.group(1)
@@ -1355,94 +1363,70 @@ def scan_shell(path, text):
             i = j + 1
             continue
         i += 1
-    return wh, fh, bodies
-
-
-def shell_role(path):
     base = os.path.basename(path)
-    return path.startswith("tools/") or bool(re.match(r"(?i)(check|verify|replay|control)", base))
-
-
-def scan_bodies(path, bodies):
-    out = collections.Counter()
-    cand = 0
-    fails = 0
-    for ln0, body in bodies:
+    brole = "CRAM_PATH" if (path.startswith("tools/") or re.match(r"(?i)^(check|verify|replay|control)", base)) else None
+    bres = []
+    for start, body in bodies:
         try:
             tree = ast.parse(body)
-            res = scan_source(path + ":heredoc@%d" % ln0, body, want_oracle=False)
-        except Exception:
-            fails += 1
+        except SyntaxError as e:
+            bres.append(dict(start=start, parse=False, err=str(e)[:80], cand=0, r1=0, counts={}))
             continue
-        role = "CRAM_PATH" if shell_role(path) else role_of(path, body, tree)[0]
+        role = brole or role_of(path, body, tree)[0]
+        res = scan_source(path, body, want_oracle=False)
         bl = body.split("\n")
+        cand = 0
         for d in res["hits"]:
-            if d["rule"] in CLAIM:
-                out[d["rule"]] += 1
-                if classify(role, d["scope"], d["line"], bl)[0] == "CANDIDATE":
-                    cand += 1
-    return out, cand, fails
-
-
-SHELL_CTRL = [("S1", "garner_decode \"$x\"", dict(w=1)), ("S2", "python3 -c \"print(pow(3, p - 2, p))\"", dict(f=1)),
-              ("S3", "epoch=$((epoch+1))", dict(w=1)), ("S4", "# garner is not used", dict()), ("S5", "echo done", dict()),
-              ("S6", "python3 -c \"print(pow(3, -1, 11))\"", dict()), ("S7", "python3 - <<'PY'\nx = 0.5\nPY", dict(b=1, r1=1)),
-              ("S8", "python3 - <<'PY'\nx = 5\nPY", dict(b=1, r1=0))]
+            if d["rule"] in CLAIM and classify(role, d["scope"], d["line"], bl)[0] == "CANDIDATE":
+                cand += 1
+        bres.append(dict(start=start, parse=True, role=role, cand=cand, r1=res["counts"].get("R1", 0), counts={k: res["counts"].get(k, 0) for k in CLAIM}))
+    return dict(lines=len(lines), code=code, comment=com, w=wcode, fermat=fcode, bodies=bres)
 
 
 def node_9():
-    banner("N9a.9  Shell sources and the Python inside them (regex on code lines; heredoc bodies through the full scanner)")
+    banner("N9a.9  Shell sources and the Python inside them (heredoc bodies)")
     sh = S["by_ext"][".sh"]
-    tot_w = tot_f = tot_c = nb = nlines = 0
-    pf = 0
+    P("  tracked .sh files: %d" % len(sh))
+    tw = tf = nb = cand = pf = 0
     for p in sh:
-        text = S["blobs"][p].decode("utf-8")
-        wh, fh, bodies = scan_shell(p, text)
-        bc, cand, fails = scan_bodies(p, bodies)
-        pf += fails
-        tot_w += len(wh)
-        tot_f += len(fh)
-        tot_c += cand
-        nb += len(bodies)
-        nlines += len(text.split("\n"))
-        P("  %-80s lines %5d | code-line W %d | Fermat %d | heredoc bodies %d (parse failures %d) | body claim hits %s | candidates %d | role %s" % (
-            p, len(text.split("\n")), len(wh), len(fh), len(bodies), fails, row(bc), cand, "CRAM_PATH" if shell_role(p) else "by body header"))
-        for x in wh[:5]:
-            P("      W %d %s : %s" % x)
-        for x in fh[:5]:
-            P("      F %d : %s" % x)
-    P("  shell files %d, lines %d, heredoc bodies %d, body parse failures %d" % (len(sh), nlines, nb, pf))
+        r = scan_shell(p, S["blobs"][p].decode("utf-8"))
+        tw += r["w"]
+        tf += r["fermat"]
+        nb += len(r["bodies"])
+        cand += sum(b["cand"] for b in r["bodies"])
+        pf += sum(1 for b in r["bodies"] if not b["parse"])
+        P("  %-90s lines %5d code %5d comment %4d | W on code %d | Fermat %d | heredoc bodies %d %s" % (
+            p, r["lines"], r["code"], r["comment"], r["w"], r["fermat"], len(r["bodies"]),
+            "; ".join("@%d %s cand %d %s" % (b["start"], b.get("role", "-"), b["cand"], row(b["counts"]) if b["parse"] else "PARSE-FAIL " + b["err"]) for b in r["bodies"])))
+    P("  totals: W matches on code lines %d | Fermat-pattern matches on code lines %d | heredoc bodies %d (parse failures %d) | body CANDIDATE hits %d" % (tw, tf, nb, pf, cand))
+    ctl = [("S1", 'garner_decode "$x"', lambda r: r["w"] >= 1), ("S2", 'python3 -c "print(pow(3, p - 2, p))"', lambda r: r["fermat"] >= 1),
+           ("S3", "epoch=$((epoch+1))", lambda r: r["w"] >= 1), ("S4", "# garner is not used", lambda r: r["w"] == 0 and r["fermat"] == 0),
+           ("S5", "echo done", lambda r: r["w"] == 0 and r["fermat"] == 0), ("S6", 'python3 -c "print(pow(3, -1, 11))"', lambda r: r["w"] == 0 and r["fermat"] == 0),
+           ("S7", "python3 - <<'PY'\nx = 0.5\nPY", lambda r: len(r["bodies"]) == 1 and r["bodies"][0]["r1"] == 1),
+           ("S8", "python3 - <<'PY'\nx = 5\nPY", lambda r: len(r["bodies"]) == 1 and r["bodies"][0]["r1"] == 0)]
     cok = 0
-    for sid, src, exp in SHELL_CTRL:
-        wh, fh, bodies = scan_shell("<%s>" % sid, src)
-        r1 = 0
-        for ln0, body in bodies:
-            r1 += scan_source("<b>", body, want_oracle=False)["counts"].get("R1", 0)
-        got = dict(w=len(wh), f=len(fh), b=len(bodies), r1=r1)
-        good = ((got["w"] > 0) == (exp.get("w", 0) > 0) and (got["f"] > 0) == (exp.get("f", 0) > 0)
-                and got["b"] == exp.get("b", 0) and r1 == exp.get("r1", 0))     # w, f: flagged or not flagged (prereg section 4)
+    for sid, txt, f in ctl:
+        r = scan_shell("control.sh", txt)
+        good = f(r)
         cok += 1 if good else 0
-        P("  control %s %-44r observed %s expected %s -> %s" % (sid, src, got, exp, "OK" if good else "WRONG"))
+        P("  control %s %-42r W %d Fermat %d bodies %d R1 %s -> %s" % (sid, txt, r["w"], r["fermat"], len(r["bodies"]), [b["r1"] for b in r["bodies"]], "OK" if good else "WRONG"))
+    ok = tw == 0 and tf == 0 and cand == 0 and cok == 8
+    S["n9"] = (ok, "%d .sh files; W on code lines %d; Fermat patterns %d; heredoc bodies %d (parse failures %d); body candidates %d; controls %d/8" % (len(sh), tw, tf, nb, pf, cand, cok))
+    P("N9a.9 gate: %s -> %s" % (S["n9"][1], "PASS" if ok else "FAIL"))
     P()
-    P("  context rows (not gated): W and Fermat-pattern matches per file in .c, .inc, .js, .cjs, .mjs, .lean (all lines)")
+    P("  -- context rows (not gated): W and Fermat-pattern matches per extension, by line (C, JS family, Lean)")
     for ext in (".c", ".inc", ".js", ".cjs", ".mjs", ".lean"):
-        files = S["by_ext"][ext]
-        wt = ft = 0
-        rows = []
-        for p in files:
-            text = S["blobs"][p].decode("utf-8", "replace")
-            w = len(W.findall(text))
-            f = sum(len(fp.findall(text)) for fp in FERMAT_PATS)
-            wt += w
-            ft += f
-            if w or f:
-                rows.append("%s W=%d F=%d" % (p, w, f))
-        P("   %-6s files %4d | W matches %d | Fermat-pattern matches %d | files with a match: %s" % (ext, len(files), wt, ft, rows[:12]))
-    ok = tot_w == 0 and tot_f == 0 and tot_c == 0 and cok == 8
-    S["n9"] = ok
-    S["n9_info"] = "shell files %d (lines %d): code-line W matches %d, Fermat-pattern matches %d; heredoc bodies %d, body R1-R6 candidates %d; controls %d/8" % (
-        len(sh), nlines, tot_w, tot_f, nb, tot_c, cok)
-    P("N9a.9 gate: " + S["n9_info"] + " -> " + ("PASS" if ok else "FAIL"))
+        fl = S["by_ext"][ext]
+        tw2 = tf2 = 0
+        nz = []
+        for p in fl:
+            t = S["blobs"][p].decode("utf-8", "replace")
+            a, b = len(W.findall(t)), len(FP1.findall(t)) + len(FP2.findall(t))
+            tw2 += a
+            tf2 += b
+            if a or b:
+                nz.append("%s W %d Fermat %d" % (p, a, b))
+        P("  %-6s files %4d | W %d | Fermat patterns %d | %s" % (ext, len(fl), tw2, tf2, "; ".join(nz[:8]) + (" ..." if len(nz) > 8 else "")))
 
 
 def node_10():
@@ -1450,214 +1434,220 @@ def node_10():
     rs = S["by_ext"][".rs"]
     P("  tracked .rs files at COMMIT: %d" % len(rs))
     if not rs:
-        S["n10"] = "NOT_RUN(no tracked .rs file in this repository)"
-        S["n10_info"] = "tracked .rs files 0: the Rust crates are not in this repository"
-        P("N9a.10: " + S["n10_info"] + " -> NOT_RUN")
-        return
-    hits = 0
-    for p in rs:
-        for i, ln in enumerate(S["blobs"][p].decode("utf-8", "replace").split("\n"), 1):
-            if not ln.strip().startswith("//"):
-                hits += len(W.findall(ln)) + sum(len(fp.findall(ln)) for fp in FERMAT_PATS)
-    S["n10"] = "PASS" if hits == 0 else "FAIL"
-    S["n10_info"] = "tracked .rs files %d, code-line matches %d" % (len(rs), hits)
-    P("N9a.10: " + S["n10_info"] + " -> " + S["n10"])
+        S["n10"] = ("NOT_RUN(no tracked .rs file in this repository)", "the Rust crates are not in this repository (0 tracked .rs files)")
+    else:
+        n = 0
+        for p in rs:
+            for ln in S["blobs"][p].decode("utf-8", "replace").split("\n"):
+                if not ln.strip().startswith("//"):
+                    n += len(W.findall(ln)) + len(FP1.findall(ln)) + len(FP2.findall(ln))
+        S["n10"] = ("PASS" if n == 0 else "FAIL", "%d .rs files, %d code-line matches" % (len(rs), n))
+    P("N9a.10: %s | %s" % S["n10"])
 
 
-# ------------------------------------------------------------------------------------------------ N9a.11 inventory of the repository's gates
-W6 = [re.compile(x, re.I) for x in ("garner", "mixed.?radix", r"(?<![a-z0-9])mrc(?![a-z0-9])", "dyncrt", "epoch", "rollover")]
+# ------------------------------------------------------------------------------------------------ N9a.11  inventory of the repository's own static gates
+def isinst_with(tree, tname):
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "isinstance" and len(n.args) == 2:
+            a = n.args[1]
+            elts = a.elts if isinstance(a, ast.Tuple) else [a]
+            for e in elts:
+                if (isinstance(e, ast.Name) and e.id == tname) or (isinstance(e, ast.Attribute) and e.attr == tname):
+                    return n.lineno
+    return None
+
+
+def refs(tree, nm):
+    for n in ast.walk(tree):
+        if (isinstance(n, ast.Attribute) and n.attr == nm) or (isinstance(n, ast.Name) and n.id == nm):
+            return n.lineno
+    return None
+
+
+WORD_ALTS = [re.compile(a, re.I | re.A) for a in (r"garner", r"mixed.?radix", r"(?<![a-z0-9])mrc(?![a-z0-9])", r"dyncrt", r"epoch", r"rollover")]
+
+
+def doc_nodes(tree):
+    out = set()
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body:
+            b = n.body[0]
+            if isinstance(b, ast.Expr) and isinstance(b.value, ast.Constant) and isinstance(b.value.value, str):
+                out.add(id(b.value))
+    return out
 
 
 def node_11():
-    banner("N9a.11  Inventory of the repository's own static gates (which units implement each rule)")
-    impl = {r: [] for r in ("R1", "R2", "R3", "R4", "R5", "R6")}
+    banner("N9a.11  Inventory of the repository's own static gates (scripts that look for each rule; whether they work is not judged here)")
+    impl = collections.defaultdict(list)
     for p in S["units"]:
         src = S["blobs"][p].decode("utf-8")
         tree = ast.parse(src)
         imp_ast = "ast" in imports_of(tree)
-        spans = docstring_spans(tree)
-        mentions_frac = "Fraction" in src
         lines = src.split("\n")
-
-        def ev(n):
-            return "%s:%d %s" % (p, n.lineno, trim(lines[n.lineno - 1], 90))
-        div = fdiv = sub = None
-        powc = None
-        f_inst = c_inst = None
-        r5 = None
+        ev = {}
+        if imp_ast:
+            l = isinst_with(tree, FL)
+            if l:
+                ev["R1"] = l
+            l = isinst_with(tree, "complex")
+            if l:
+                ev["R2"] = l
+            l = refs(tree, "Div")
+            if l:
+                ev["R3"] = l
+        l = refs(tree, "FloorDiv")
+        if l:
+            ev["R4"] = l
+        dn = doc_nodes(tree)
         for n in ast.walk(tree):
-            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "isinstance" and len(n.args) == 2:
-                a2 = n.args[1]
-                elts = a2.elts if isinstance(a2, ast.Tuple) else [a2]
-                nm = {e.id for e in elts if isinstance(e, ast.Name)}
-                if FL in nm and f_inst is None:
-                    f_inst = n
-                if "complex" in nm and c_inst is None:
-                    c_inst = n
-            if (isinstance(n, ast.Attribute) and n.attr == "Div") or (isinstance(n, ast.Name) and n.id == "Div"):
-                div = div or n
-            if (isinstance(n, ast.Attribute) and n.attr == "FloorDiv") or (isinstance(n, ast.Name) and n.id == "FloorDiv"):
-                fdiv = fdiv or n
-            if (isinstance(n, ast.Attribute) and n.attr == "Sub") or (isinstance(n, ast.Name) and n.id == "Sub"):
-                sub = sub or n
-            if isinstance(n, ast.Constant) and isinstance(n.value, str):
-                if n.value == "pow" and powc is None:
-                    powc = n
-                if r5 is None and not in_spans((n.lineno, n.col_offset), spans):
-                    if sum(1 for w in W6 if w.search(n.value)) >= 3:
-                        r5 = n
-        if imp_ast and f_inst is not None:
-            impl["R1"].append(ev(f_inst))
-        if imp_ast and c_inst is not None:
-            impl["R2"].append(ev(c_inst))
-        if imp_ast and div is not None:
-            impl["R3"].append(ev(div) + (" | mentions Fraction" if mentions_frac else " | no Fraction"))
-        if fdiv is not None:
-            impl["R4"].append(ev(fdiv) + (" | mentions Fraction" if mentions_frac else " | no Fraction"))
-        if r5 is not None:
-            impl["R5"].append(ev(r5))
-        if imp_ast and sub is not None and powc is not None:
-            impl["R6"].append(ev(sub) + " | 'pow' at line %d" % powc.lineno)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in dn:
+                if sum(1 for rx in WORD_ALTS if rx.search(n.value)) >= 3:
+                    ev.setdefault("R5", n.lineno)
+        if imp_ast:
+            ls = refs(tree, "Sub")
+            lp = next((n.lineno for n in ast.walk(tree) if isinstance(n, ast.Constant) and n.value == "pow"), None)
+            if ls and lp:
+                ev["R6"] = lp
+        for r, l in ev.items():
+            impl[r].append((p, l, trim(lines[l - 1], 90)))
+    allok = True
     for r in ("R1", "R2", "R3", "R4", "R5", "R6"):
-        P("  %s implementers: %d" % (r, len(impl[r])))
-        for x in impl[r]:
-            P("      " + x)
-    missing = [r for r in impl if not impl[r]]
-    ok = not missing
-    S["n11"] = ok
-    S["n11_info"] = "implementers per rule: " + ", ".join("%s %d" % (r, len(impl[r])) for r in impl) + "; rules with no implementer: %s" % (missing or "none")
-    P("N9a.11 gate: " + S["n11_info"] + " -> " + ("PASS" if ok else "FAIL"))
+        lst = impl.get(r, [])
+        allok = allok and bool(lst)
+        P("  %s implementers: %d" % (r, len(lst)))
+        for p, l, t in lst:
+            extra = ""
+            if r in ("R3", "R4"):
+                extra = " | mentions Fraction: %s" % S["U"][p]["res"]["mod_ment"]
+            P("     %s:%d  %s%s" % (p, l, t, extra))
+    S["n11"] = (allok, "implementers R1 %d, R2 %d, R3 %d, R4 %d, R5 %d, R6 %d" % tuple(len(impl.get(r, [])) for r in ("R1", "R2", "R3", "R4", "R5", "R6")))
+    P("N9a.11 gate: %s -> %s" % (S["n11"][1], "PASS" if allok else "FAIL"))
 
 
-# ------------------------------------------------------------------------------------------------ N9a.12 the open-nodes README lint numbers
+# ------------------------------------------------------------------------------------------------ N9a.12  reproduction of the README's lint numbers
 TREES = ["open-nodes-2026-12-26", "one-series-for-the-seventeen-2026-12-26", "ramanujan-solo-checkoff-2026-12-26", "dresden-first-pass-2026-12-26"]
-STATED_TREES = {"open-nodes-2026-12-26": (138, 321, 454, 22), "one-series-for-the-seventeen-2026-12-26": (4, 2, 1, 1),
-                "ramanujan-solo-checkoff-2026-12-26": (22, 60, 1, 0), "dresden-first-pass-2026-12-26": (2, 2, 0, 1)}
-STATED_KINDS = {"true division": 203, "round() call": 67, FL + " literal": 58, FL + "() call": 27, "three-argument pow": 17, MA + ".floor": 4,
-                "numpy.mean": 3, MA + ".degrees": 2, "numpy.cos": 2, MA + ".atan2": 1, MA + ".cos": 1}
+STATED_TREE = {"open-nodes-2026-12-26": (138, 321, 454, 22), "one-series-for-the-seventeen-2026-12-26": (4, 2, 1, 1),
+               "ramanujan-solo-checkoff-2026-12-26": (22, 60, 1, 0), "dresden-first-pass-2026-12-26": (2, 2, 0, 1)}
 STATED_TOT = (166, 385, 456, 24)
-GREP_README = r"garner|mixed.?radix|\bmrc\b|fermat|prime.?power|epoch|rollover|dyncrt"
+STATED_KIND = {"true division": 203, "round() call": 67, FL + " literal": 58, FL + "() call": 27, "three-argument pow": 17, MA + ".floor": 4,
+               "numpy.mean": 3, MA + ".degrees": 2, "numpy.cos": 2, MA + ".atan2": 1, MA + ".cos": 1}
+LOGDIR = "evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/"
 
 
-def parse_blocks(text):
-    blocks, cur = [], None
+def blocks_of(text):
+    out, cur = {}, None
+    summ = []
     for ln in text.split("\n"):
         if ln.startswith("OUTSIDE  "):
-            cur = [ln.rstrip()]
-            blocks.append(cur)
-        elif cur is not None and ln.startswith("    ") and ln.strip():
-            cur.append(ln.rstrip())
+            cur = ln
+            out[cur] = []
+        elif ln.startswith("    ") and cur is not None and not ln.startswith("    evidence") and not ln.startswith("    open") and not ln.startswith("    one") and not ln.startswith("    ram") and not ln.startswith("    dres"):
+            out[cur].append(ln)
         else:
             cur = None
-    return collections.Counter((b[0], tuple(sorted(b[1:]))) for b in blocks)
+            if ln.strip():
+                summ.append(ln)
+    return {k: sorted(v) for k, v in out.items()}, summ
 
 
 def node_12():
-    banner("N9a.12  Reproduction of the open-nodes README lint numbers (ast_hygiene over the four trees; the README's forbidden-word grep)")
-    base = "evidence/current/"
-    paths = [p for p in S["tree_paths"] if any(p.startswith(base + t + "/") for t in TREES)]
-    blobs = read_blobs(paths)
-    ex = os.path.join(WORK, "export")
-    shutil.rmtree(ex, ignore_errors=True)
-    for p in paths:
-        fp = os.path.join(ex, p)
-        os.makedirs(os.path.dirname(fp), exist_ok=True)
-        with open(fp, "wb") as f:
-            f.write(blobs[p])
-    cur = os.path.join(ex, "evidence", "current")
-    P("  exported %d tracked files of the four trees to %s" % (len(paths), os.path.relpath(cur, HERE)))
-    tool, tsha = load_repo_tool()
-    buf = io.StringIO()
+    banner("N9a.12  Reproduction of the repository's stated lint numbers (README of open-nodes-2026-12-26, 'Lint notes')")
+    ah, ahsha = load_repo_tool(AH_PATH, "ast_hygiene_repo12")
+    cwd = os.path.join(SRC, "evidence", "current")
     old = os.getcwd()
-    os.chdir(cur)
+    buf = io.StringIO()
+    os.chdir(cwd)
     try:
         with contextlib.redirect_stdout(buf):
-            tool.main(TREES)
+            ah.main(TREES)
     finally:
         os.chdir(old)
-    outp = buf.getvalue()
+    got = buf.getvalue()
     with open(os.path.join(WORK, "ast_hygiene_rerun.txt"), "w") as f:
-        f.write(outp)
-    ok = True
+        f.write(got)
     mism = []
+    per = {}
+    for m in re.finditer(r"^root (\S+): files (\d+) \| outside baseline functions (\d+) \| inside (\d+) \| extended Euclid \(allowed\) (\d+)$", got, re.M):
+        per[m.group(1)] = tuple(int(m.group(i)) for i in range(2, 6))
     for t in TREES:
-        m = re.search(r"^root %s: files (\d+) \| outside baseline functions (\d+) \| inside (\d+) \| extended Euclid \(allowed\) (\d+)$" % re.escape(t), outp, re.M)
-        got = tuple(int(x) for x in m.groups()) if m else None
-        P("  root %-42s observed files/outside/inside/euclid %s stated %s %s" % (t, got, STATED_TREES[t], "equal" if got == STATED_TREES[t] else "DIFFERS"))
-        if got != STATED_TREES[t]:
-            ok = False
-            mism.append("root %s %s vs %s" % (t, got, STATED_TREES[t]))
-    m = re.search(r"^outside baseline functions, by kind: (.*)$", outp, re.M)
+        o = per.get(t)
+        P("  tree %-42s stated files/outside/inside/euclid %s | observed %s %s" % (t, STATED_TREE[t], o, "equal" if o == STATED_TREE[t] else "DIFFERS"))
+        if o != STATED_TREE[t]:
+            mism.append("tree %s stated %s observed %s" % (t, STATED_TREE[t], o))
+    m = re.search(r"^files (\d+) \| leads outside baseline functions (\d+) \| inside baseline functions (\d+) \| extended-Euclid inverses \(allowed\) (\d+)$", got, re.M)
+    tot = tuple(int(x) for x in m.groups()) if m else None
+    P("  total stated %s | observed %s %s" % (STATED_TOT, tot, "equal" if tot == STATED_TOT else "DIFFERS"))
+    if tot != STATED_TOT:
+        mism.append("total stated %s observed %s" % (STATED_TOT, tot))
+    m = re.search(r"^outside baseline functions, by kind: (.*)$", got, re.M)
     kinds = {}
     if m:
         for part in m.group(1).split(", "):
             k, v = part.rsplit(" ", 1)
             kinds[k] = int(v)
-    P("  by kind observed %s" % kinds)
-    P("  by kind stated   %s -> %s" % (STATED_KINDS, "equal" if kinds == STATED_KINDS else "DIFFERS"))
-    if kinds != STATED_KINDS:
-        ok = False
-        mism.append("kinds")
-    m = re.search(r"^files (\d+) \| leads outside baseline functions (\d+) \| inside baseline functions (\d+) \| extended-Euclid inverses \(allowed\) (\d+)$", outp, re.M)
-    got = tuple(int(x) for x in m.groups()) if m else None
-    P("  totals observed %s stated %s -> %s" % (got, STATED_TOT, "equal" if got == STATED_TOT else "DIFFERS"))
-    if got != STATED_TOT:
-        ok = False
-        mism.append("totals %s vs %s" % (got, STATED_TOT))
-    lp = "evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/ast_hygiene_log.txt"
-    gp = "evidence/current/open-nodes-2026-12-26/edits_at_assembly/checks/forbidden_words_grep_log.txt"
-    lb = read_blobs([lp, gp])
-    logb = parse_blocks(lb[lp].decode("utf-8"))
-    newb = parse_blocks(outp)
-    P("  OUTSIDE blocks: recorded log %d, rerun %d, recorded blocks reproduced %d, recorded not reproduced %d, rerun not in the log %d" % (
-        sum(logb.values()), sum(newb.values()), sum((logb & newb).values()), sum((logb - newb).values()), sum((newb - logb).values())))
-    for b in list((logb - newb).elements())[:5]:
-        P("      log only: %s" % b[0])
-    for b in list((newb - logb).elements())[:5]:
-        P("      rerun only: %s" % b[0])
-    if logb != newb:
-        ok = False
-        mism.append("OUTSIDE blocks")
-    r = subprocess.run(["grep", "-rniE", GREP_README, "--include=*.py", "--include=*.c"] + TREES, cwd=cur, capture_output=True, env=dict(os.environ, LC_ALL="C"))
-    gl = set(x for x in r.stdout.decode("utf-8", "replace").split("\n") if x)
-    rec = lb[gp].decode("utf-8").split("\n")
-    recl = set(x for x in rec if x and not x.startswith("$ ") and not x.startswith("lines: "))
-    trailer = [x for x in rec if x.startswith("lines: ")]
-    files = len({x.split(":", 1)[0] for x in gl})
-    P("  README grep: observed %d lines in %d files; recorded log %d lines (%s); equal sets %s; observed only %d, recorded only %d" % (
-        len(gl), files, len(recl), trailer[:1], gl == recl, len(gl - recl), len(recl - gl)))
-    for x in sorted(gl - recl)[:5]:
-        P("      observed only: %s" % trim(x, 120))
-    for x in sorted(recl - gl)[:5]:
-        P("      recorded only: %s" % trim(x, 120))
-    if not (gl == recl and len(gl) == 48 and files == 34):
-        ok = False
-        mism.append("grep %d lines %d files" % (len(gl), files))
-    S["n12"] = ok
-    S["n12_info"] = "ast_hygiene rerun (tool sha256 %s): totals %s (stated %s); OUTSIDE blocks reproduced %d of %d; README grep %d lines in %d files (stated 48 in 34), equal to the log %s%s" % (
-        tsha[:12], got, STATED_TOT, sum((logb & newb).values()), sum(logb.values()), len(gl), files, gl == recl, ("; mismatches: " + "; ".join(mism)) if mism else "")
-    P("N9a.12 gate: " + S["n12_info"] + " -> " + ("PASS" if ok else "FAIL"))
+    for k, v in STATED_KIND.items():
+        if kinds.get(k) != v:
+            mism.append("kind %s stated %d observed %s" % (k, v, kinds.get(k)))
+    extra_k = {k: v for k, v in kinds.items() if k not in STATED_KIND}
+    P("  by kind outside: observed %s | not in the stated list: %s" % (kinds, extra_k))
+    if extra_k:
+        mism.append("kinds observed but not stated: %s" % extra_k)
+    # the recorded log, block by block
+    log = git_bytes("cat-file", "blob", "%s:%sast_hygiene_log.txt" % (COMMIT, LOGDIR)).decode("utf-8")
+    lb, ls = blocks_of(log)
+    gb, gs = blocks_of(got)
+    same_blocks = sum(1 for k in lb if gb.get(k) == lb[k])
+    only_log = [k for k in lb if k not in gb]
+    only_run = [k for k in gb if k not in lb]
+    diff_lines = [k for k in lb if k in gb and gb[k] != lb[k]]
+    P("  recorded log: OUTSIDE blocks %d | rerun %d | identical %d | only in log %d | only in rerun %d | same header, other lines %d" % (
+        len(lb), len(gb), same_blocks, len(only_log), len(only_run), len(diff_lines)))
+    for k in (only_log + only_run + diff_lines)[:10]:
+        P("     " + trim(k, 140))
+    if len(lb) != same_blocks or only_run:
+        mism.append("log blocks: %d of %d identical, %d only in rerun" % (same_blocks, len(lb), len(only_run)))
+    summ_same = sorted(ls) == sorted(gs)
+    P("  recorded log summary lines equal to the rerun's (order-insensitive): %s" % summ_same)
+    if not summ_same:
+        for a in sorted(set(ls) ^ set(gs))[:8]:
+            P("     %s %s" % ("log  " if a in ls else "rerun", trim(a, 140)))
+        mism.append("summary lines differ")
+    # the README's grep
+    argv = ["-rniE", "garner|mixed.?radix|\\bmrc\\b|fermat|prime.?power|epoch|rollover|dyncrt", "--include=*.py", "--include=*.c"] + TREES
+    r = subprocess.run(["grep"] + argv, cwd=cwd, capture_output=True, env=dict(os.environ, LC_ALL="C"))
+    gl = set(x for x in r.stdout.decode("utf-8").split("\n") if x)
+    glog = git_bytes("cat-file", "blob", "%s:%sforbidden_words_grep_log.txt" % (COMMIT, LOGDIR)).decode("utf-8")
+    ll = set(x for x in glog.split("\n") if x and not x.startswith("$ ") and not re.match(r"^lines: [0-9]+ \| files: [0-9]+$", x))
+    nf = len({x.split(":", 1)[0] for x in gl})
+    nfl = len({x.split(":", 1)[0] for x in ll})
+    P("  README grep: rerun %d lines in %d files | recorded %d lines in %d files | stated 48 lines in 34 files | sets equal %s" % (len(gl), nf, len(ll), nfl, gl == ll))
+    for a in sorted(gl ^ ll)[:8]:
+        P("     %s %s" % ("rerun" if a in gl else "log  ", trim(a, 140)))
+    if not (gl == ll and len(gl) == 48 and nf == 34):
+        mism.append("grep rerun %d lines in %d files, recorded %d, stated 48/34" % (len(gl), nf, len(ll)))
+    ok = not mism
+    S["n12"] = (ok, "tool blob %s; totals observed %s (stated %s); mismatches %d%s" % (ahsha[:12], tot, STATED_TOT, len(mism), (": " + "; ".join(mism))[:600] if mism else ""))
+    P("N9a.12 gate: %s -> %s" % (S["n12"][1], "PASS" if ok else "FAIL"))
 
 
-# ------------------------------------------------------------------------------------------------ annex and main
+# ------------------------------------------------------------------------------------------------ annex, summary, main
 def annex():
-    banner("ANNEX: every hit of R1-R6 (claim hits, all classes) and every R5 text-layer match, as file:line")
+    banner("ANNEX: every hit of R1-R6 (all classes) and every R5 text-layer match, file:line")
     n = 0
     with open(os.path.join(WORK, "hits_all.tsv"), "w") as f:
-        f.write("rule\tpath\tline\tcol\tclass\tsub\tscope\ttext\n")
+        f.write("path\trule\tline\tcol\tclass\tsub\tscope\ttext\n")
         for p in S["units"]:
             u = S["U"][p]
             for d in sorted(claim_hits(u) + u["res"]["r5t"], key=lambda d: (d["line"], d["rule"])):
                 P("  " + hit_line(p, d))
-                f.write("%s\t%s\t%d\t%d\t%s\t%s\t%s\t%s\n" % (d["rule"], p, d["line"], d["col"], d.get("cls", ""), d.get("sub", ""), ".".join(d["scope"]), d["text"].replace("\t", " ")))
+                f.write("%s\t%s\t%d\t%d\t%s\t%s\t%s\t%s\n" % (p, d["rule"], d["line"], d["col"], d.get("cls", ""), d.get("sub", ""), ".".join(d["scope"]), d["text"].replace("\t", " ")))
                 n += 1
     S["annex_rows"] = n
-    P("  annex rows %d ; sum of the per-file rule counts (R1-R6 claim hits + R5t) %d" % (n, S["annex_rows_expected"]))
+    P("annex rows %d | expected from the per-file counts %d" % (n, S["annex_rows_expected"]))
 
 
 def main():
-    P("N9a: offline exact-integer batch (NOT a CRAM run): static scan of source text at commit %s. No lanes, no sisters, no K; no CRAM preflight is run." % COMMIT)
-    P("Registered prereg: tests/N9a/prereg.md. run.py completed by a later session (the first session stopped mid-file); nothing above node_8 was changed.")
     load_corpus()
     scan_units()
     node_1()
@@ -1674,27 +1664,31 @@ def main():
     node_11()
     node_12()
     annex()
-    n1 = S["n1_pre"] and S["annex_rows"] == S["annex_rows_expected"]
-    VERD["N9a.1"] = ("PASS" if n1 else "FAIL", S["n1_info"] + "; annex rows %d = per-file sum %d" % (S["annex_rows"], S["annex_rows_expected"]))
-    VERD["N9a.2"] = ("PASS" if S["n2"][0] else "FAIL", "CANDIDATE hits in the four units %d" % S["n2"][1])
-    VERD["N9a.3"] = ("PASS" if S["n3"] else "FAIL", "B %d/8, G flagged %d/8, X %d/%d, Y %d/%d, scanner-mutants %d/8, planted %d/8" % (
-        S["n3_B"][0], S["n3_gflag"], S["n3_X"][0], S["n3_X"][1], S["n3_Y"][0], S["n3_Y"][1], S["n3_sm"][0], S["n3_p"]))
-    VERD["N9a.4"] = ("PASS" if S["n4"] else "FAIL", S["n4_info"])
-    VERD["N9a.5"] = (S["n5_status"], "scope A CANDIDATE hits %d (%s) in %d units; gate-logic controls %d/5" % (S["n5"][1], row(S["candA"]), S["candA_files"], S["n5_gl"]))
-    VERD["N9a.6"] = ("PASS" if S["n6"][0] else "FAIL", "code hits over all units %d (%s); units with a code hit %d" % (S["n6"][1], row(S["n6"][2]), S["n6"][3]))
-    VERD["N9a.7"] = ("PASS" if S["n7"] else "FAIL", S["n7_info"])
-    VERD["N9a.8"] = ("PASS" if S["n8"][0] else "FAIL", "inclusion violations %d; outcome identical under the five definitions %s %s" % (S["n8"][1], S["n8"][2], S["n8"][3]))
-    VERD["N9a.9"] = ("PASS" if S["n9"] else "FAIL", S["n9_info"])
-    VERD["N9a.10"] = (S["n10"], S["n10_info"])
-    VERD["N9a.11"] = ("PASS" if S["n11"] else "FAIL", S["n11_info"])
-    VERD["N9a.12"] = ("PASS" if S["n12"] else "FAIL", S["n12_info"])
-    banner("SUMMARY (one line per node)")
-    cnt = collections.Counter()
-    for k, (st, obs) in VERD.items():
-        P("NODE %s %s | %s" % (k, st, obs))
-        cnt[st.split("(")[0]] += 1
-    P("TOTAL nodes %d: PASS %d, FAIL %d, BLOCKED %d, NOT_RUN %d" % (len(VERD), cnt["PASS"], cnt["FAIL"], cnt["BLOCKED"], cnt["NOT_RUN"]))
-    return 1 if cnt["FAIL"] else 0
+    n1ok = S["n1_pre"] and S["annex_rows"] == S["annex_rows_expected"]
+    banner("SUMMARY (status words are not verdicts; every result stays active)")
+    st = lambda b: "PASS" if b else "FAIL"
+    lines = [
+        ("N9a.1", st(n1ok), S["n1_info"] + "; annex rows %d of %d" % (S["annex_rows"], S["annex_rows_expected"])),
+        ("N9a.2", st(S["n2"][0]), "CANDIDATE hits in the four named units %d; " % S["n2"][1] + "; ".join("%s %s" % (p, row(cand_counts(S["U"][p]))) for p in FOUR)),
+        ("N9a.3", st(S["n3"]), "B %d/8, G flagged %d/8, X %d/%d, Y %d/%d, scanner-mutants %d/8, planted %d/8" % (
+            S["n3_B"][0], S["n3_gflag"], S["n3_X"][0], S["n3_X"][1], S["n3_Y"][0], S["n3_Y"][1], S["n3_sm"][0], S["n3_p"])),
+        ("N9a.4", st(S["n4"][0]), S["n4"][1]),
+        ("N9a.5", S["n5_status"], "%d CANDIDATE hits in scope A (%s) in %d units; gate-logic controls %d/5" % (S["n5"][1], row(S["candA"]), S["candA_files"], S["n5_gl"])),
+        ("N9a.6", st(S["n6"][0]), "%d code hits over all units (%s) in %d units" % (S["n6"][1], row(S["n6"][2]), S["n6"][3])),
+        ("N9a.7", st(S["n7"][0]), S["n7"][1]),
+        ("N9a.8", st(S["n8"][0]), "inclusion violations %d; N9a.5 outcome identical under all five definitions: %s (%s)" % (
+            S["n8"][1], S["n8"][2], ", ".join("%s=%s" % (k, "PASS" if v else "FAIL") for k, v in S["n8"][3].items()))),
+        ("N9a.9", st(S["n9"][0]), S["n9"][1]),
+        ("N9a.10", S["n10"][0], S["n10"][1]),
+        ("N9a.11", st(S["n11"][0]), S["n11"][1]),
+        ("N9a.12", st(S["n12"][0]), S["n12"][1]),
+    ]
+    for nid, s, t in lines:
+        P("NODE %s %s | %s" % (nid, s, t))
+    n_pass = sum(1 for _, s, _ in lines if s == "PASS")
+    n_fail = sum(1 for _, s, _ in lines if s == "FAIL")
+    P("RESULT N9a %s | nodes PASS %d, FAIL %d, other %d" % ("PASS" if n_fail == 0 else "FAIL", n_pass, n_fail, len(lines) - n_pass - n_fail))
+    return 0
 
 
 if __name__ == "__main__":

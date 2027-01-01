@@ -1,0 +1,16 @@
+ran CY8 rc 0 ms 32984
+shells n = 5 .. 20,000 ok | got 0 | want 0
+  GATE every alignment found has n = 3 (mod 5), n = 2, 3, 5, 6 (mod 7), H = 0 or 12 (mod 36) and 4H + 1 divisible by 5, larger than 5 and composite ok | got (True, True) | want (True, True)
+  GATE the hexagram masks differ from the square-shell masks at 18 of the 23 wheel primes (equal at 7, 13, 17, 73, 79) ok | got ([7, 13, 17, 73, 79], 18) | want ([7, 13, 17, 73, 79], 18)
+  observed: OPEN, reported: 50 alignments on the hexagram shells n = 2 .. 1,000,000 (5,314 survivors); the first [3, 453, 663, 1948, 17768, 22893, 31373, 43948, 47498, 47928, 79883, 84643]; per window of 100,000: [12, 7, 7, 5, 3, 6, 3, 3, 2, 2]; shell residue r = H mod 36 counts [(0, 32), (12, 18)]; phases K = (r - s) mod 37 occupied: 22 of 37 (not observed: [4, 5, 7, 10, 11, 13, 16, 17, 19, 21, 23, 29, 30, 31, 36])
+
+##### SUMMARY #####
+RESULT CY8.1 PASS | gates 9, mismatches 0 | the five shells H = 36, 1,296, 14,243,076, 725,440,356, 1,233,695,376 have all four values prime (20 of 20); the winding read from the two lanes is 1, 36, 0, 33, 27 (signed 1, -1, 0, -4, -10); the first four are four different phases
+RESULT CY8.2 PASS | gates 10, mismatches 0 | 32 alignments up to k = 100,000 (list and sha256 as registered), 2,005 wheel survivors by two implementations, all alignments among them; 15 of the 17 allowed phases occur (12 and 25 do not in this window); the three mutants refused
+RESULT CY8.3 PASS | gates 10, mismatches 0 | prime 5 forces H = 1 (mod 5) and 4H + 1 = 0 (mod 5); prime 37 removes 4 of 37 classes of k and the phases 1 and 7 (17 remain); prime 7 allows H = 1, 4, 5 (square shells 1, 4); all 32 alignments obey them and every chain stops at length 2
+RESULT CY8.4 PASS | gates 13, mismatches 0 | 165 alignments up to k = 1,000,000 (windows 32, 17, 19, 20, 10, 20, 13, 14, 8, 12); 20,085 wheel survivors against the density expectation; all 17 allowed phases occur (12: 8 times, 25: 3 times); chi-square 1501/82 against the class-uniform expectation and 705/41 against the equal-weight null
+RESULT CY8.5 PASS | gates 6, mismatches 0 | the negative control H = 576 holds (577, 1,153 prime; 581 = 7 * 83, 583 = 11 * 53); A, B, C = 1,963, 1,959, 32: the twin condition carries separate information; C * 100,000 / (A * B) = 3200000/3845517
+RESULT CY8.6 PASS | gates 8, mismatches 0 | n = 2 fails (13, 25) and n = 3 is the first hexagram shell with both anchors prime (37, 73); 27 such shells up to n = 200; 37 and 73 are consecutive centred hexagram numbers; the shell residue is 0 or 12
+RESULT CY8.7 PASS | gates 7, mismatches 0 | OPEN, reported: 50 alignments on the hexagram shells n = 2 .. 1,000,000 (5,314 survivors); the first [3, 453, 663, 1948, 17768, 22893, 31373, 43948, 47498, 47928, 79883, 84643]; per window of 100,000: [12, 7, 7, 5, 3, 6, 3, 3, 2, 2]; shell residue r = H mod 36 counts [(0, 32), (12, 18)]; phases K = (r - s) mod 37 occupied: 22 of 37 (not observed: [4, 5, 7, 10, 11, 13, 16, 17, 19, 21, 23, 29, 30, 31, 36])
+nodes 7, FAIL 0
+

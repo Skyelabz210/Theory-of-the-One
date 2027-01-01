@@ -1,0 +1,82 @@
+{
+ "tid": "CY4",
+ "title": "sign geometry of the cylinder: the four CRT sign maps, Proposition 3 at every shell, the 11-orbit, the doubled-anchor involution, the Gaussian analogue and all involutions of Z/1332",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "568834b0f9b49f7f3b2306183d96a5f23fe4c534721a4ef3df5a3d0d279b4bcf",
+ "criteria": [
+  {
+   "id": "CY4.1",
+   "claim": "The four CRT sign maps at 36 | 37 are the multiplications by u in {1, 73, -73 = 1259, 11^3 = 1331} on Z/1332: on every state (r, s) = (X mod 36, X mod 37) the map X -> u*X mod 1332 gives (r, s) -> (r, s), (r, -s), (-r, s), (-r, -s) respectively; every u satisfies u*u = 1 mod 1332; the four residues are distinct; the set is closed under multiplication (73 * 1259 = 1331, 73 * 1331 = 1259, 1259 * 1331 = 73 mod 1332), a Klein four-group; the fixed states are 1,332 (identity), 36 (anchor inversion: s = 0), 74 (base inversion: r in {0, 18}) and 2 (full inversion); so the three non-identity maps move 1,296, 1,258 and 1,330 states. Vacuity guards: the multiplier 37 (a non-unit, idempotent) is not a bijection (its image has 36 states), and the multiplier 5 (a unit) is not an involution (25 is not 1 mod 1332).",
+   "rids": [],
+   "status": "PASS",
+   "window": "all 1,332 states and the four multipliers",
+   "observed": "gates 10, mismatches 0 | the four multipliers (1, 73, 1259, 1331) reproduce the sign maps on all 1,332 states; fixed states 1,332 / 36 / 74 / 2; the non-unit 37 has an image of 36 states",
+   "note": ""
+  },
+  {
+   "id": "CY4.2",
+   "claim": "Proposition 3 of the paper at every shell H in 2..60 (A = H + 1): for every state (r, s) with 0 <= r < H and 0 <= s < A and K = (r - s) mod A, full inversion (r' = (-r) mod H, s' = (-s) mod A) gives K' = (r' - s') mod A equal to (-K - eps) mod A with eps = 1 if r > 0 and 0 otherwise; anchor inversion (r' = r, s' = (-s) mod A) gives K' = (2r - K) mod A; and, as an extension derived before the run by the same substitution (H = -1 mod A), base inversion (r' = (-r) mod H, s' = s) gives K' = (K - 2r - eps) mod A. On a closed shell (r = 0) full and anchor inversion both give K' = -K. At H = 36 there are 37 closed-shell and 1,295 open states. Vacuity guards: (m1) full inversion without the term eps disagrees at every open state (73,750 states over the window, 1,295 at H = 36); (m2) anchor inversion read as K' = -K disagrees at A*(H - 1) states for odd A and A*(H - 2) for even A (72,822 over the window, 1,295 at H = 36).",
+   "rids": [],
+   "status": "PASS",
+   "window": "H = 2..60, every state: 75,638 states in all (the sum of H*(H + 1)); at H = 36 the 1,332 states",
+   "observed": "gates 5, mismatches 0 | 75,638 states over H = 2..60: 0 exceptions to K' = -K - eps, K' = 2r - K and K' = K - 2r - eps; mutants disagree at 73,750 (m1) and 72,822 (m2) states",
+   "note": ""
+  },
+  {
+   "id": "CY4.3",
+   "claim": "The 11-orbit of the paper's table: for j = 0..6 the values 11^j mod 36, mod 37 and mod 1332 are (1, 1, 1), (11, 11, 11), (13, 10, 121), (35, 36, 1331), (25, 26, 1321), (23, 27, 1211), (1, 1, 1); 11 is a unit of Z/1332 of exact order 6, with 11^3 = -1 mod 36, mod 37 and mod 1332 and 11^2 not 1. Vacuity guard: the same table built from the base 13 differs from the paper's at the six rows j = 1..6 and agrees only at j = 0, and 13 has order 36 mod 1332, not 6.",
+   "rids": [],
+   "status": "PASS",
+   "window": "j = 0..6 and the orders of 11 and 13 mod 36, 37, 1332",
+   "observed": "gates 6, mismatches 0 | the 21 entries of the 11-orbit table equal the paper's; 11 has order 6 on 36, 37 and 1332 with 11^3 = -1; the base 13 differs at rows 1..6 and has order 36",
+   "note": ""
+  },
+  {
+   "id": "CY4.4",
+   "claim": "The doubled anchor b = 2H + 1 at every shell H in 2..200: b = 1 mod H, b = -1 mod H + 1, b*b = 4H(H + 1) + 1 exactly (so b*b = 1 mod H(H + 1)), and multiplication by b is the anchor inversion (r, s) -> (r, -s) on every state; primality of b is not needed (b is composite for 122 of the 199 shells, for example H = 4, b = 9, and prime for 77, for example H = 36, b = 73). Vacuity guard: the multiplier b' = 2H - 1 is an involution at only two shells of the window, H = 3 and H = 7 (the shells with H + 1 dividing 8), so it fails at 197 of the 199 shells.",
+   "rids": [],
+   "status": "PASS",
+   "window": "H = 2..200, every state of Z/(H(H + 1)): 2,706,798 states in all",
+   "observed": "gates 6, mismatches 0 | 2,706,798 states over H = 2..200: b = 2H+1 inverts the anchor lane at every shell, prime b at 77 shells (e.g. H = 36, b = 73) and composite b at 122 (first H = 4, b = 9); the mutant 2H - 1 is an involution only at [3, 7]",
+   "note": ""
+  },
+  {
+   "id": "CY4.5",
+   "claim": "The Gaussian analogue: 37 = 6^2 + 1 = (6 + i)(6 - i); the map (a, b) -> ((a + 6b) mod 37, (a - 6b) mod 37) is a bijection of the 1,369 pairs with determinant -12 = 25 mod 37 (not 0); (a + 6b)(a - 6b) = a^2 + b^2 mod 37 on all 1,369 pairs; multiplication by i, (a, b) -> (-b, a), acts as (u, v) -> (6u, -6v) on the components, on all 1,369 pairs; 6*6 = -1 mod 37; and exactly 72 non-zero pairs have a^2 + b^2 = 0 mod 37 (73 with the zero pair), which is the paper's remark that finite fields admit non-zero vectors with vanishing quadratic form. Vacuity guard: the map with 5 in place of 6 satisfies the product identity at only the 37 pairs with b = 0, so it disagrees at 1,332 pairs.",
+   "rids": [],
+   "status": "PASS",
+   "window": "all 1,369 pairs (a, b) in [0, 37)^2",
+   "observed": "gates 7, mismatches 0 | 1,369 pairs: bijective, product identity and i-action exact; 72 non-zero isotropic pairs; the 5-mutant disagrees at 1332 pairs",
+   "note": ""
+  },
+  {
+   "id": "CY4.6",
+   "claim": "Extension (not a statement of the paper, derived before the run): the sign maps are four of the involutions of Z/1332. The congruence x*x = 1 mod 1332 has exactly 8 solutions {1, 73, 593, 665, 667, 739, 1259, 1331}; the four sign multipliers are {1, 73, 1259, 1331}; the other four are {593, 665, 667, 739}, and 667 = 7^9 mod 1332 (the half-turn of the prime 7 in the paper's spectrum) is one of them: 667 = 3 mod 4, 1 mod 9 and 1 mod 37, a map that inverts the sign mod 4 only. The eight come from the shell 36 = 4*9 not being squarefree. For every H in 2..60 the number of solutions of x*x = 1 mod H(H + 1) equals the product over the prime powers p^e exactly dividing H(H + 1) of 2 (p odd), 1 (p = 2, e = 1), 2 (p = 2, e = 2) and 4 (p = 2, e >= 3). And in the unit group of Z/1332 (432 elements) the number of u with u^n = 1 equals gcd(n, 2)*gcd(n, 6)*gcd(n, 36) for n = 1..72 (the group is C2 x C6 x C36). Vacuity guard: the product formula with the 2-part replaced by 2 for every e (the squarefree rule) is wrong at every shell whose H(H + 1) has a 2-part other than exactly 4, that is at 43 of the 59 shells.",
+   "rids": [],
+   "status": "PASS",
+   "window": "x in [0, 1332) and n = 1..72; H = 2..60 with x in [0, H(H + 1))",
+   "observed": "gates 8, mismatches 0 | 8 involutions (4 sign maps + 593, 665, 667, 739; 667 = 7^9); closed form equals brute force at all 59 shells; the unit group counts follow C2 x C6 x C36; the squarefree rule is wrong at 43 of 59 shells",
+   "note": ""
+  }
+ ],
+ "connections": [],
+ "dag": [
+  {
+   "id": "CY4-D1",
+   "claim": "Hedge in the paper: the Klein four-group is 'the' sign structure. Converted into CY4.6, which counts every involution of Z/1332 (8, not 4) and places the half-turn 667 of the prime 7 among them.",
+   "test": "exhaustive count of x*x = 1 mod 1332",
+   "inputs": "sign geometry of the cylinder: the four CRT sign maps, Proposition 3 at every shell, the 11-orbit, the doubled-anchor involution, the Gaussian analogue and all involutions of Z/1332",
+   "gate": "8 involutions, 4 sign maps",
+   "status": "PENDING",
+   "next": "state in the report that the Klein group is the two-lane subgroup of the 2-torsion of the unit group (the extra four need the factors 4 and 9 of the shell separately)"
+  }
+ ],
+ "frictions": [
+  "The paper reads X as non-negative; the sign maps act on residues (r, s), so they are the same for signed X (the pair (r, s) is read for a signed X by floor division). CY4.2 works on residue states, not on X, for that reason.",
+  "The base-inversion formula K' = K - 2r - eps is not in the paper (it gives the full and the anchor maps only); it is derived here by the same substitution and tested like the other two.",
+  "The paper's statement that the CRT sign configurations form a Klein four-group is correct; CY4.6 adds that the 2-torsion of the unit group of Z/1332 is larger (order 8) because the shell is not squarefree. This is an addition, not a correction.",
+  "F-observation: the paper's remark that \"the prime property is additional to the involution property\" is exact: b = 2H + 1 inverts the anchor lane at all 199 shells H = 2..200 although b is composite at 122 of them (first H = 4, b = 9); the Cunningham-type coincidence at H = 36 (37 and 73 both prime) is a property of the integers 37 and 73, not of the involution.",
+  "F-observation: the half-turn 667 = 7^9 of the prime 7 in the paper's spectrum is one of the four involutions of Z/1332 that are not CRT sign maps of the two lanes (36, 37): it equals 3 mod 4, 1 mod 9 and 1 mod 37, so it inverts the sign mod 4 only; the half-turns 73 (primes 5 and 13) and 1331 (prime 11) are sign maps. The paper's 'role discrimination' remark says that 7's 9-step anchor cycle is not the 11-generated full inversion; CY4.6 adds that 667 is not any of the four CRT sign maps at all. This is an addition to the paper's sentence, not a correction of it.",
+  "F-scope: the paper reads X as non-negative while the contract allows signed X; every state in CY4 is a pair of residues (r, s), which is the same for a signed X (read by floor division), so the sign maps and Proposition 3 carry over unchanged. The base-inversion formula K' = K - 2r - eps is not in the paper; it was derived before the run and passed with the other two."
+ ]
+}

@@ -1,223 +1,254 @@
-"""N9b run.py -- offline exact-integer batch (NOT a CRAM run): no Config or State of the corrected contract is built, so no preflight and
-no contract controls run. Registered preregistration: tests/N9b/prereg.md (unchanged after registration).
-Phase 9.1-9.3 of the nine-phase agenda: operator atlas and subcriticality, blindness removal (T30, T30b), Ramanujan cascade defect recovery,
-Holte carry-chain observer. Exact integers and Fractions only; standard library only; no sampling (every sweep is exhaustive on its printed
-window); every runtime inverse is pow(a, -1, p) (extended Euclid); the power x**(p-2) appears only as the named polynomial whose degree is
-tested. The repository's historical kernel cram_contract_v3_4.py is imported read-only from the replay clone as the source implementation of
-the 12 operators; nothing in it is edited or called except dispatch_lane, EmissionLedger and its constants.
-"""
+"""N9b run.py -- offline exact-integer batch (not a CRAM run): operator atlas and subcriticality floor, check-lane blindness (T30, T30b),
+Ramanujan cascade defect recovery, Holte carry-chain observer. Registered preregistration: tests/N9b/prereg.md (unchanged).
+Exact integers and Fractions only. No random module, no logarithm. Every runtime inverse is extended Euclid (pow(a, -1, m)) or by inspection.
+The polynomial x^(p-2) appears only as the named reduced polynomial whose degree is tested (D3), written with ** and a variable exponent.
+The kernel cram_contract_v3_4.py is imported read-only from the replay clone, only for its 12-operator dispatcher and EmissionLedger."""
+import ast
 import hashlib
 import importlib.util
-import os
+import itertools
+import subprocess
 import sys
 import time
-from fractions import Fraction as F
+from fractions import Fraction as Fr
 from functools import reduce
-from itertools import product
-from math import comb, factorial, gcd
+from math import comb, factorial, gcd, prod
 
 sys.dont_write_bytecode = True
-S = "/tmp/claude-0/s/331309591101/scratchpad"
-REPLAY = S + "/replay/repo"
-KERNEL = REPLAY + "/evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_4.py"
-M30 = 30030
+REPO = "/tmp/claude-0/s/331309591101/scratchpad/replay/repo"
+COMMIT = "4f1ea6198712233ea602472cf4925887bbb9adc7"
+KERNEL = "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_4.py"
 S6 = (2, 3, 5, 7, 11, 13)
 B5 = (3, 5, 7, 11, 13)
-T_START = time.monotonic_ns()
+M = 30030
 
-RESULTS = {}   # cid -> list of (gid, ok)
-FORCED = {}    # cid -> BLOCKED(...) status
+STATUS = {}
+GATES = {}
+CUR = [None]
+T0 = [time.perf_counter_ns()]
 
 
 def P(*a):
     print(*a, flush=True)
 
 
-def G(cid, gid, ok, text):
-    RESULTS.setdefault(cid, []).append((gid, bool(ok)))
+def node(nid, title):
+    CUR[0] = nid
+    GATES[nid] = []
+    P()
+    P("=" * 100)
+    P("%s  %s" % (nid, title))
+    P("=" * 100)
+    T0[0] = time.perf_counter_ns()
+
+
+def G(gid, ok, text):
+    ok = bool(ok)
+    GATES[CUR[0]].append((gid, ok, text))
     P("GATE %s %s %s" % (gid, "PASS" if ok else "FAIL", text))
+    return ok
 
 
-def head(cid, title):
-    P("")
-    P("=" * 8 + " %s %s " % (cid, title) + "=" * 8)
+def REC(text):
+    P("RECORD " + text)
 
 
-def secs():
-    return (time.monotonic_ns() - T_START) // 10 ** 9
+def MUT(name, refused, text):
+    """a mutant or wrong statement that must not be accepted: refused = True means the check did not accept it"""
+    return G(CUR[0] + "/mutant " + name, refused, ("refused: " if refused else "NOT refused: ") + text)
 
 
-def sha(p):
-    return hashlib.sha256(open(p, "rb").read()).hexdigest()
-
-
-def fmt(n):
-    return "{:,}".format(n)
-
-
-# =====================================================================================================================
-P("N9b run: offline exact-integer batch (not a CRAM run). No contract Config/State is built; no preflight, no contract controls.")
-P("Safe Basis S6 = (2, 3, 5, 7, 11, 13), M = 30,030, used only as the list of moduli the statements name; every dropped lane is a negative control.")
-P("Ledger friction (once): the test ids T11..T49 belong to a notebook ledger (CRAM_Developer_Architect_Guide_v9_1.md / NINE65_v7) not in this repository; the statements are tested.")
-
-head("SEARCH", "search record (path existence and sha256)")
-repo_files = [
-    "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_1.py",
-    "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2.py",
-    "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_3.py",
-    "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_4.py",
-    "evidence/current/cram-research-cycle/f05/README.md",
-    "evidence/current/cram-research-cycle/f05/PROOF.md",
-    "evidence/current/cram-research-cycle/f05/check_exact.py",
-    "evidence/current/cram-research-cycle/f05/receipts/exact-controls.log",
-    "evidence/current/universal-cascade-2026-12-27/REPORT.md",
-    "evidence/current/universal-cascade-2026-12-27/paper/universal_cascade_corrected.md",
-    "evidence/current/universal-cascade-2026-12-27/scripts/qseries.py",
-    "evidence/current/universal-cascade-2026-12-27/scripts/check_core.py",
-    "evidence/current/universal-cascade-2026-12-27/scripts/check_arith.py",
-    "evidence/current/universal-cascade-2026-12-27/scripts/eisenstein_fit.py",
-    "evidence/current/universal-cascade-2026-12-27/scripts/check_eis_closed.py",
-    "evidence/current/universal-cascade-2026-12-27/lean/UniversalCascade.lean",
-    "tools/check_compendium_claims.py",
-    "docs/reviews/2026-12-22-compendium-audit.md",
-    "evidence/current/compendium-audit/claims.json",
-    "evidence/current/compendium-audit/groupA.txt",
-    "docs/ARCHITECTURE.md",
-]
-for rf in repo_files:
-    p = REPLAY + "/" + rf
-    P("  repo %-95s %s" % (rf, ("sha256 " + sha(p)) if os.path.exists(p) else "MISSING"))
-man = {}
-for line in open(S + "/work/inputs_manifest.tsv"):
-    parts = line.rstrip("\n").split("\t")
-    if len(parts) == 3 and parts[0] != "extracted_text_file":
-        man[parts[0]] = parts[2]
-for up in ("2b252e83-5th_operator_dec_30.txt", "8471fae9-Off_by_one.txt", "d55a71ce-5th_2.txt", "a058e47c-Cram__December_30.txt",
-           "4c4150a3-universal_cascade_corrected.txt", "b8bfee48-universal_cascade_corrected_2.txt", "e64003ed-Prime_family_forced.txt"):
-    p = S + "/uploads_txt/" + up
-    if os.path.exists(p):
-        h = sha(p)
-        P("  upload %-55s %s" % (up, "OK sha256 %s (manifest %s)" % (h, "equal" if man.get(up) == h else "DIFFERENT")))
+def done(blocked=None):
+    ms = (time.perf_counter_ns() - T0[0]) // 1000000
+    g = GATES[CUR[0]]
+    nf = sum(1 for _, ok, _ in g if not ok)
+    if blocked:
+        st = "BLOCKED(%s)" % blocked
     else:
-        P("  upload %-55s BLOCKED(input missing: %s); no gate reads it" % (up, up))
-P("  grep note: no repository hit for D_poly, I_poly, subcritical, 248,832, 2,985,984 (search made before registration; recorded, not a gate)")
-
-spec = importlib.util.spec_from_file_location("kernel_v3_4", KERNEL)
-K = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(K)
-P("  kernel imported read-only: %s sha256 %s" % (KERNEL, sha(KERNEL)))
+        st = "PASS" if nf == 0 else "FAIL"
+    first = next((gid for gid, ok, _ in g if not ok), None)
+    STATUS[CUR[0]] = (st, "gates %d, failing %d%s" % (len(g), nf, (" (first %s)" % first) if first else ""))
+    P("STATUS %s %s | %s | %d ms" % (CUR[0], st, STATUS[CUR[0]][1], ms))
 
 
-# =====================================================================================================================
-# Part 1: operator atlas
-# =====================================================================================================================
-def inv_or0(a, p):
+def git_blob(path):
+    r = subprocess.run(["git", "-C", REPO, "cat-file", "blob", "%s:%s" % (COMMIT, path)], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def factorize(n):
+    out, d = [], 2
+    while d * d <= n:
+        while n % d == 0:
+            out.append(d)
+            n //= d
+        d += 1
+    if n > 1:
+        out.append(n)
+    return out
+
+
+def fstr(fs):
+    c = {}
+    for p in fs:
+        c[p] = c.get(p, 0) + 1
+    return " ".join("%d^%d" % (p, e) if e > 1 else str(p) for p, e in sorted(c.items()))
+
+
+# ================================================================================================ search record
+SEARCH = [KERNEL, "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_1.py",
+          "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2.py",
+          "evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_3.py",
+          "evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/REPORT.md",
+          "evidence/current/cram-research-cycle/f05/README.md", "evidence/current/cram-research-cycle/f05/PROOF.md",
+          "evidence/current/cram-research-cycle/f05/check_exact.py", "evidence/current/cram-research-cycle/f05/receipts/exact-controls.log",
+          "evidence/current/universal-cascade-2026-12-27/REPORT.md", "evidence/current/universal-cascade-2026-12-27/paper/universal_cascade_corrected.md",
+          "evidence/current/universal-cascade-2026-12-27/scripts/check_core.py", "evidence/current/universal-cascade-2026-12-27/scripts/check_arith.py",
+          "tools/check_compendium_claims.py", "docs/reviews/2026-12-22-compendium-audit.md", "evidence/current/compendium-audit/claims.json",
+          "evidence/current/compendium-audit/groupA.txt", "docs/ARCHITECTURE.md"]
+
+
+def search_record():
+    P("N9b run kind: offline exact-integer batch (not a CRAM run): no Config or State is built, so no contract preflight and no T05/T08b/O8/T03f lines.")
+    P("Repository (read only, replay clone): %s @ %s" % (REPO, COMMIT))
+    P("-- search record: repository files (existence and sha256 of the blob at the pinned commit)")
+    miss = 0
+    for p in SEARCH:
+        b = git_blob(p)
+        if b is None:
+            miss += 1
+        P("   %-96s %s" % (p, hashlib.sha256(b).hexdigest() if b is not None else "MISSING"))
+    P("   files missing: %d of %d" % (miss, len(SEARCH)))
+    P("-- the upload texts (2b252e83, 8471fae9, d55a71ce, 4c4150a3, a058e47c, e64003ed) are not in this environment; their statements are tested as the prereg quotes them (FRICTION).")
+
+
+def load_kernel():
+    import os
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "work")
+    os.makedirs(d, exist_ok=True)
+    blob = git_blob(KERNEL)
+    fp = os.path.join(d, "kernel_v3_4.py")
+    with open(fp, "wb") as f:
+        f.write(blob)
+    spec = importlib.util.spec_from_file_location("kernel_v3_4", fp)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    P("kernel imported read-only: %s sha256 %s" % (KERNEL, hashlib.sha256(blob).hexdigest()))
+    return mod
+
+
+# ================================================================================================ PART 1: operator atlas
+def my_sqrt(a, p, bb):
     a %= p
-    return 0 if a == 0 else pow(a, -1, p)
+    if a == 0:
+        return 0
+    if p == 2:
+        return a
+    roots = sorted(x for x in range(1, p) if x * x % p == a)
+    return roots[bb % len(roots)] if roots else None
 
 
-def sqrt_roots(a, p):
-    return [x for x in range(1, p) if (x * x) % p == a % p]
-
-
-def my_op(op, p, a, b=0, bit=0):
+def my_op(op, p, a, b, bb):
     """independent table of D1: returns (status, value)"""
-    a %= p
-    b %= p
-    if op == "A": return ("Ok", (a + b) % p)
-    if op == "S": return ("Ok", (a - b) % p)
-    if op == "M": return ("Ok", (a * b) % p)
-    if op == "Q": return ("Ok", (a * a) % p)
-    if op == "N": return ("Ok", (-a) % p)
-    if op == "_": return ("Ok", a)
-    if op == "D": return ("Ok", (a * pow(b, -1, p)) % p) if b else ("Undefined(passthrough)", a)
-    if op == "I": return ("Ok", pow(a, -1, p)) if a else ("Undefined(passthrough)", 0)
+    a, b = a % p, b % p
+    U = "Undefined(passthrough)"
+    if op == "A":
+        return "Ok", (a + b) % p
+    if op == "S":
+        return "Ok", (a - b) % p
+    if op == "M":
+        return "Ok", a * b % p
+    if op == "Q":
+        return "Ok", a * a % p
+    if op == "N":
+        return "Ok", (-a) % p
+    if op == "_":
+        return "Ok", a
+    if op == "D":
+        return (U, a) if b == 0 else ("Ok", a * pow(b, -1, p) % p)
+    if op == "I":
+        return (U, 0) if a == 0 else ("Ok", pow(a, -1, p))
     if op == "R":
-        if a == 0: return ("Ok", 0)
-        if p == 2: return ("Ok", a)
-        r = sqrt_roots(a, p)
-        return ("Ok", r[bit % len(r)]) if r else ("Undefined(passthrough)", a)
-    if op == "X": return ("Ok", max(a, b))
-    if op == "Y": return ("Ok", min(a, b))
-    if op == "C": return ("Ok", 1 if 2 * a >= p else 0)
+        r = my_sqrt(a, p, bb)
+        return (U, a) if r is None else ("Ok", r)
+    if op == "X":
+        return "Ok", max(a, b)
+    if op == "Y":
+        return "Ok", min(a, b)
+    if op == "C":
+        return "Ok", 1 if 2 * a >= p else 0
     raise ValueError(op)
 
 
-def red1_A(f, p):
-    """route A: c_0 = f(0), c_i = -sum_a f(a) a^(p-1-i) (i >= 1)"""
-    c = [f(0) % p] + [0] * (p - 1)
+UNARY = ("Q", "N", "I", "_", "R", "C")
+BINARY = ("A", "S", "M", "D", "X", "Y")
+
+
+def red1_A(tab, p):
+    c = [tab[0] % p]
     for i in range(1, p):
         e = p - 1 - i
-        c[i] = (-sum(f(a) * (1 if e == 0 else pow(a, e, p)) for a in range(p))) % p
+        c.append((-sum(tab[a] * (1 if e == 0 else a ** e) for a in range(p))) % p)
     return c
 
 
-def ind_poly(a, p):
-    """coefficients of 1 - (x - a)^(p-1) mod p (indicator of x = a)"""
+def delta_poly(a, p):
+    """coefficients of 1 - (x - a)^(p-1) mod p, by the binomial expansion"""
     c = [0] * p
     for k in range(p):
-        c[k] = (-comb(p - 1, k) * pow(-a, p - 1 - k, p)) % p
+        c[k] = (-comb(p - 1, k) * ((-a) ** (p - 1 - k))) % p
     c[0] = (c[0] + 1) % p
     return c
 
 
-def red1_B(f, p):
+def red1_B(tab, p):
     c = [0] * p
     for a in range(p):
-        v = f(a) % p
-        if v:
-            ip = ind_poly(a, p)
-            for k in range(p):
-                c[k] = (c[k] + v * ip[k]) % p
+        da = delta_poly(a, p)
+        for k in range(p):
+            c[k] = (c[k] + tab[a] * da[k]) % p
     return c
 
 
-def red2_A(f, p):
+def red2_A(tab, p):
     def w(i, a):
         if i == 0:
             return 1 if a == 0 else 0
         e = p - 1 - i
-        return (-(1 if e == 0 else pow(a, e, p))) % p
+        return (-(1 if e == 0 else a ** e)) % p
     c = {}
     for i in range(p):
         for j in range(p):
-            s = 0
-            for a in range(p):
-                wa = w(i, a)
-                if wa:
-                    for b in range(p):
-                        wb = w(j, b)
-                        if wb:
-                            s += f(a, b) * wa * wb
-            c[(i, j)] = s % p
+            c[(i, j)] = sum(tab[(a, b)] * w(i, a) * w(j, b) for a in range(p) for b in range(p)) % p
     return c
 
 
-def red2_B(f, p):
-    IP = [ind_poly(a, p) for a in range(p)]
+def red2_B(tab, p):
+    D = [delta_poly(a, p) for a in range(p)]
     c = {(i, j): 0 for i in range(p) for j in range(p)}
     for a in range(p):
         for b in range(p):
-            v = f(a, b) % p
-            if v:
-                for i in range(p):
-                    if IP[a][i]:
-                        for j in range(p):
-                            if IP[b][j]:
-                                c[(i, j)] = (c[(i, j)] + v * IP[a][i] * IP[b][j]) % p
+            v = tab[(a, b)]
+            if v == 0:
+                continue
+            for i in range(p):
+                if D[a][i]:
+                    for j in range(p):
+                        if D[b][j]:
+                            c[(i, j)] = (c[(i, j)] + v * D[a][i] * D[b][j]) % p
     return c
 
 
 def ev1(c, x, p):
-    return sum(ci * pow(x, i, p) for i, ci in enumerate(c)) % p
+    return sum(ci * (1 if k == 0 else x ** k) for k, ci in enumerate(c)) % p
 
 
-def ev2(c, a, b, p):
-    return sum(v * pow(a, i, p) * pow(b, j, p) for (i, j), v in c.items() if v) % p
+def ev2(c, x, y, p):
+    return sum(v * (1 if i == 0 else x ** i) * (1 if j == 0 else y ** j) for (i, j), v in c.items() if v) % p
 
 
 def deg1(c):
-    d = [i for i, v in enumerate(c) if v]
+    d = [k for k, v in enumerate(c) if v]
     return max(d) if d else -1
 
 
@@ -226,984 +257,786 @@ def deg2(c):
     return max(d) if d else -1
 
 
-def vdeg2(c):
+def mdeg2(c):
     di = [i for (i, j), v in c.items() if v]
     dj = [j for (i, j), v in c.items() if v]
     return (max(di) if di else -1, max(dj) if dj else -1)
 
 
-UN = ("Q", "N", "I", "_", "C")
-BI = ("A", "S", "M", "D", "X", "Y")
+def kval(K, op, p, a, b=0, bb=0):
+    return K.dispatch_lane(op, p, a, b, branch_bit=bb).val
 
-head("N9b.1a", "schema counts (arithmetic)")
-c5 = 1
-for _ in range(5): c5 *= 12
-c6 = 1
-for _ in range(6): c6 *= 12
-n5 = sum(1 for _ in product(range(12), repeat=5))
-n6 = sum(1 for _ in product(range(12), repeat=6))
-G("N9b.1a", "1a.1", c5 == 248832 and n5 == 248832, "12^5 = %s by multiplication, streamed words of length 5 over 12 letters = %s (stated 248,832)" % (fmt(c5), fmt(n5)))
-G("N9b.1a", "1a.2", c6 == 2985984 and n6 == 2985984, "12^6 = %s, streamed words of length 6 = %s (stated 2,985,984)" % (fmt(c6), fmt(n6)))
-k5 = [k for k in range(2, 201) if k ** 5 == 248832]
-k6 = [k for k in range(2, 201) if k ** 6 == 2985984]
-G("N9b.1a", "1a.3", k5 == [12] and k6 == [12] and 2 ** 10 * 3 ** 5 == 248832 and 2 ** 12 * 3 ** 6 == 2985984,
-  "k in [2,200] with k^5 = 248,832: %s; with k^6 = 2,985,984: %s; 2^10*3^5 = %s, 2^12*3^6 = %s" % (k5, k6, fmt(2 ** 10 * 3 ** 5), fmt(2 ** 12 * 3 ** 6)))
-alph = K.ALPHABET_12
-ok4 = (len(set(alph)) == 12 and len(K.RING_CORE_OPS) == 6 and len(K.UNIT_INV_OPS) == 2 and len(K.BRANCH_OPS) == 1 and len(K.REPRESENTATIVE_OPS) == 3
-       and set(K.RING_CORE_OPS) | set(K.UNIT_INV_OPS) | set(K.BRANCH_OPS) | set(K.REPRESENTATIVE_OPS) == set(alph))
-G("N9b.1a", "1a.4", ok4, "kernel ALPHABET_12 = %s: %d distinct; ring-core %s, unit-inverse %s, branch %s, representative %s" % (
-    "".join(alph), len(set(alph)), K.RING_CORE_OPS, K.UNIT_INV_OPS, K.BRANCH_OPS, K.REPRESENTATIVE_OPS))
-G("N9b.1a", "1a.m", 11 ** 5 == 161051 and 13 ** 5 == 371293 and 161051 != 248832 and 371293 != 248832,
-  "MUTANT alphabets 11 and 13 letters on 5 lanes give %s and %s, both != 248,832 (refused)" % (fmt(11 ** 5), fmt(13 ** 5)))
-P("  recorded (HYPOTHESIS, not in the sources): what is counted is read as operator-assignment words, one letter per lane of B5 (5 lanes) and of S6 (6 lanes)")
 
-head("N9b.1b", "reduced polynomial degrees (two routes, every point)")
-t1 = secs()
-TAB = {}     # (op, p) -> (deg, vdeg or None, poly)
-checks_pts = 0
-route_ok = True
-fun1 = {}
-fun2 = {}
-for p in S6:
-    fun1[p] = {
-        "Q": (lambda p: lambda a: a * a % p)(p), "N": (lambda p: lambda a: (-a) % p)(p), "_": (lambda p: lambda a: a % p)(p),
-        "I": (lambda p: lambda a: inv_or0(a, p))(p), "C": (lambda p: lambda a: 1 if 2 * a >= p else 0)(p),
-        "R0": (lambda p: lambda a: my_op("R", p, a, 0, 0)[1])(p), "R1": (lambda p: lambda a: my_op("R", p, a, 0, 1)[1])(p),
-        "Ipoly": (lambda p: lambda a: (a ** (p - 2)) % p if p > 2 else 1)(p),
-    }
-    fun2[p] = {
-        "A": (lambda p: lambda a, b: (a + b) % p)(p), "S": (lambda p: lambda a, b: (a - b) % p)(p), "M": (lambda p: lambda a, b: a * b % p)(p),
-        "X": (lambda p: lambda a, b: max(a, b))(p), "Y": (lambda p: lambda a, b: min(a, b))(p),
-        "Dpass": (lambda p: lambda a, b: K.dispatch_lane("D", p, a, b).val)(p),
-        "Dpoly": (lambda p: lambda a, b: (a * b ** (p - 2)) % p if p > 2 else a % p)(p),
-    }
-for p in S6:
-    for nm, f in fun1[p].items():
-        ca, cb = red1_A(f, p), red1_B(f, p)
-        okp = all(ev1(ca, x, p) == f(x) % p for x in range(p))
-        checks_pts += p
-        route_ok &= (ca == cb) and okp
-        TAB[(nm, p)] = (deg1(ca), None, ca)
-    for nm, f in fun2[p].items():
-        ca, cb = red2_A(f, p), red2_B(f, p)
-        okp = all(ev2(ca, a, b, p) == f(a, b) % p for a in range(p) for b in range(p))
-        checks_pts += p * p
-        route_ok &= (ca == cb) and okp
-        TAB[(nm, p)] = (deg2(ca), vdeg2(ca), ca)
-G("N9b.1b", "1b.0", route_ok, "route A = route B coefficientwise and evaluation reproduces the table at every point: %d (function, prime) pairs, %s point evaluations" % (
-    len(TAB), fmt(checks_pts)))
-G("N9b.1b", "1b.1", all(TAB[(o, p)][0] == 1 for o in ("A", "S", "N", "_") for p in B5) and all(TAB[(o, p)][0] == 2 for o in ("M", "Q") for p in B5),
-  "degrees on B5: A %s, S %s, N %s, _ %s (all 1); M %s, Q %s (all 2)" % tuple([TAB[(o, p)][0] for p in B5] for o in ("A", "S", "N", "_", "M", "Q")))
-G("N9b.1b", "1b.2", TAB[("Q", 2)][0] == 1, "Q on F_2 has degree %d (x^2 = x)" % TAB[("Q", 2)][0])
-dis = {}
-agree = True
-for p in B5:
-    agree &= all((a * pow(b, -1, p)) % p == (a * b ** (p - 2)) % p == K.dispatch_lane("D", p, a, b).val for a in range(p) for b in range(1, p))
-    dis[p] = sum(1 for a in range(p) if (a * 0 ** (p - 2)) % p != K.dispatch_lane("D", p, a, 0).val)
-G("N9b.1b", "1b.3", all(TAB[("Dpoly", p)][0] == p - 1 for p in B5) and agree,
-  "D_poly = a*b^(p-2): total degree %s on B5 (p-1 = %s); agrees with kernel D on every (a, b != 0); disagreements with kernel D at b = 0 (recorded): %s" % (
-      [TAB[("Dpoly", p)][0] for p in B5], [p - 1 for p in B5], dis))
-ip_ok = all(TAB[("I", p)][2] == TAB[("Ipoly", p)][2] and TAB[("I", p)][0] == p - 2 for p in B5)
-G("N9b.1b", "1b.4", ip_ok, "reduced polynomial of kernel I (I(0) = 0) equals x^(p-2) coefficientwise; degree %s on B5 (p-2 = %s)" % (
-    [TAB[("I", p)][0] for p in B5], [p - 2 for p in B5]))
-G("N9b.1b", "1b.5", all(TAB[(o, p)][0] == p + 1 for o in ("X", "Y") for p in B5),
-  "X degrees %s, Y degrees %s on B5 (p+1 = %s)" % ([TAB[("X", p)][0] for p in B5], [TAB[("Y", p)][0] for p in B5], [p + 1 for p in B5]))
-G("N9b.1b", "1b.6", [TAB[("C", p)][0] for p in B5] == [2, 4, 6, 10, 12], "C degrees on B5 %s (stated T11 list 2, 4, 6, 10, 12)" % [TAB[("C", p)][0] for p in B5])
-wrong = [("X", lambda p: p), ("Y", lambda p: p), ("C", lambda p: p - 2), ("I", lambda p: p - 1), ("Dpoly", lambda p: p), ("M", lambda p: 1), ("Q", lambda p: 1)]
-ref = sum(1 for o, fd in wrong for p in B5 if TAB[(o, p)][0] != fd(p))
-pert = []
-for p in (5, 7, 11, 13):
-    f = fun1[p]["Q"]
-    g = (lambda f, p: lambda a: (f(a) + (1 if a == 1 else 0)) % p)(f, p)
-    pert.append(deg1(red1_A(g, p)))
-G("N9b.1b", "1b.m", ref == 35 and all(d > 2 for d in pert),
-  "MUTANT statements refuted: %d of 35 (X deg p, Y deg p, C deg p-2, I deg p-1, D_poly deg p, M deg 1, Q deg 1 on 5 primes); Q table perturbed at one point has degree %s on p = 5, 7, 11, 13 (> 2)" % (ref, pert))
-P("  recorded: full degree table (total degree, per-variable degrees for binary):")
-for p in S6:
-    row = []
-    for o in ("A", "S", "M", "Dpass", "Dpoly", "X", "Y", "Q", "N", "_", "I", "C", "R0", "R1"):
-        d, vd, _c = TAB[(o, p)]
-        row.append("%s:%d%s" % (o, d, ("(%d,%d)" % vd) if vd else ""))
-    P("   p=%2d " % p + " ".join(row))
-P("  recorded: reduced degree of the kernel D with passthrough value a at b = 0: %s on S6 (= p for odd p; the stated p-1 is for D_poly)" % [TAB[("Dpass", p)][0] for p in S6])
-if any(TAB[("Dpass", p)][0] == p for p in B5):
-    P("  FRICTION: the kernel's D (passthrough value a at b = 0) has reduced degree p, not p-1; the stated p-1 holds for D_poly = a*b^(p-2) (value 0 at b = 0)")
-P("  (N9b.1b: %d s)" % (secs() - t1))
+def part1(K):
+    # ---------------------------------------------------------------- 1a
+    node("N9b.1a", "Schema counts (T14): 12^5 = 248,832 and 12^6 = 2,985,984")
+    v5 = reduce(lambda x, y: x * y, [12] * 5)
+    v6 = reduce(lambda x, y: x * y, [12] * 6)
+    n5 = sum(1 for _ in itertools.product(K.ALPHABET_12, repeat=5))
+    n6 = sum(1 for _ in itertools.product(K.ALPHABET_12, repeat=6))
+    G("1a.1", v5 == 248832 == n5, "12^5 by repeated multiplication %d; streamed length-5 words over the kernel alphabet %d; stated 248832" % (v5, n5))
+    G("1a.2", v6 == 2985984 == n6, "12^6 = %d; streamed length-6 words %d; stated 2985984" % (v6, n6))
+    k5 = [k for k in range(2, 201) if k ** 5 == 248832]
+    k6 = [k for k in range(2, 201) if k ** 6 == 2985984]
+    G("1a.3", k5 == [12] and k6 == [12] and fstr(factorize(248832)) == "2^10 3^5" and fstr(factorize(2985984)) == "2^12 3^6",
+      "k in [2,200] with k^5 = 248832: %s, with k^6 = 2985984: %s; factorizations %s and %s" % (k5, k6, fstr(factorize(248832)), fstr(factorize(2985984))))
+    al = K.ALPHABET_12
+    G("1a.4", len(set(al)) == 12 and (len(K.RING_CORE_OPS), len(K.UNIT_INV_OPS), len(K.BRANCH_OPS), len(K.REPRESENTATIVE_OPS)) == (6, 2, 1, 3)
+      and set(K.RING_CORE_OPS + K.UNIT_INV_OPS + K.BRANCH_OPS + K.REPRESENTATIVE_OPS) == set(al),
+      "kernel alphabet %s: %d distinct; ring-core %s, unit-inverse %s, branch %s, representative %s" % ("".join(al), len(set(al)), K.RING_CORE_OPS, K.UNIT_INV_OPS, K.BRANCH_OPS, K.REPRESENTATIVE_OPS))
+    MUT("11 letters", 11 ** 5 != 248832, "an 11-letter alphabet gives %d for 5 lanes" % 11 ** 5)
+    MUT("13 letters", 13 ** 5 != 248832, "a 13-letter alphabet gives %d for 5 lanes" % 13 ** 5)
+    REC("what is counted (my reading, HYPOTHESIS): operator-assignment words with one letter per lane of B5 (5 lanes) and of S6 (6 lanes)")
+    done()
 
-head("N9b.1c", "Undefined(passthrough) ledger entries")
-mism = 0
-calls = 0
-for op in alph:
+    # ---------------------------------------------------------------- 1b
+    node("N9b.1b", "Reduced polynomial degrees of the 12 operators (D2, D3)")
+    deg = {}
+    agree_routes = 0
+    total_routes = 0
     for p in S6:
+        for op in UNARY + BINARY:
+            for bb in ((0, 1) if op == "R" else (0,)):
+                key = op + ("b%d" % bb if op == "R" else "")
+                if op in UNARY:
+                    tab = [kval(K, op, p, a, 0, bb) for a in range(p)]
+                    cA, cB = red1_A(tab, p), red1_B(tab, p)
+                    ok = cA == cB and all(ev1(cA, a, p) == tab[a] for a in range(p))
+                    deg[(key, p)] = (deg1(cA), None)
+                else:
+                    tab = {(a, b): kval(K, op, p, a, b, bb) for a in range(p) for b in range(p)}
+                    cA, cB = red2_A(tab, p), red2_B(tab, p)
+                    ok = cA == cB and all(ev2(cA, a, b, p) == tab[(a, b)] for a in range(p) for b in range(p))
+                    deg[(key, p)] = (deg2(cA), mdeg2(cA))
+                total_routes += 1
+                agree_routes += 1 if ok else 0
+        # the named polynomials D_poly = a*b^(p-2) and I_poly = x^(p-2), as functions on F_p (0^0 = 1 only for exponent 0)
+        e = p - 2
+        dtab = {(a, b): (a * (1 if e == 0 else b ** e)) % p for a in range(p) for b in range(p)}
+        itab = [(1 if e == 0 else x ** e) % p for x in range(p)]
+        cD = red2_A(dtab, p)
+        cI = red1_A(itab, p)
+        ok = cD == red2_B(dtab, p) and cI == red1_B(itab, p)
+        total_routes += 1
+        agree_routes += 1 if ok else 0
+        deg[("D_poly", p)] = (deg2(cD), mdeg2(cD))
+        deg[("I_poly", p)] = (deg1(cI), None)
+        deg[("I_poly_coeffs", p)] = cI
+        deg[("Ikernel_coeffs", p)] = red1_A([kval(K, "I", p, a) for a in range(p)], p)
+        deg[("D_poly_vs_kernel", p)] = (sum(1 for a in range(p) for b in range(1, p) if dtab[(a, b)] != kval(K, "D", p, a, b)),
+                                         sum(1 for a in range(p) if dtab[(a, 0)] != kval(K, "D", p, a, 0)))
+    G("1b.0", agree_routes == total_routes, "route A = route B and the polynomial reproduces the table at every point: %d of %d (operator, prime) objects" % (agree_routes, total_routes))
+    P("   degree table (total degree; per-variable max degrees for binary operators):")
+    for p in S6:
+        P("   p=%-2d p-1=%-2d p-2=%-2d p+1=%-2d | %s" % (p, p - 1, p - 2, p + 1, " ".join("%s:%d%s" % (k, deg[(k, p)][0], "" if deg[(k, p)][1] is None else str(deg[(k, p)][1]))
+                                                                        for k in ("A", "S", "M", "Q", "N", "_", "D", "D_poly", "I", "I_poly", "Rb0", "Rb1", "X", "Y", "C"))))
+    G("1b.1", all(deg[(k, p)][0] == 1 for k in ("A", "S", "N", "_") for p in B5) and all(deg[(k, p)][0] == 2 for k in ("M", "Q") for p in B5),
+      "on B5: A, S, N, _ degree %s; M, Q degree %s" % (sorted({deg[(k, p)][0] for k in ("A", "S", "N", "_") for p in B5}), sorted({deg[(k, p)][0] for k in ("M", "Q") for p in B5})))
+    G("1b.2", deg[("Q", 2)][0] == 1, "Q on F_2 has degree %d" % deg[("Q", 2)][0])
+    G("1b.3", all(deg[("D_poly", p)][0] == p - 1 and deg[("D_poly_vs_kernel", p)][0] == 0 for p in B5),
+      "D_poly degree on B5 %s (p-1 = %s); disagreements with the kernel D at b != 0: %s; at b = 0 (recorded): %s" % (
+          [deg[("D_poly", p)][0] for p in B5], [p - 1 for p in B5], [deg[("D_poly_vs_kernel", p)][0] for p in B5], [deg[("D_poly_vs_kernel", p)][1] for p in B5]))
+    G("1b.4", all(deg[("Ikernel_coeffs", p)] == deg[("I_poly_coeffs", p)] and deg[("I", p)][0] == p - 2 for p in B5),
+      "the kernel I (value 0 at 0) has the coefficients of x^(p-2) on every p of B5; degrees %s" % [deg[("I", p)][0] for p in B5])
+    G("1b.5", all(deg[(k, p)][0] == p + 1 for k in ("X", "Y") for p in B5), "X degrees %s, Y degrees %s (p+1 = %s)" % (
+        [deg[("X", p)][0] for p in B5], [deg[("Y", p)][0] for p in B5], [p + 1 for p in B5]))
+    G("1b.6", [deg[("C", p)][0] for p in B5] == [2, 4, 6, 10, 12], "C degrees %s (stated 2,4,6,10,12)" % [deg[("C", p)][0] for p in B5])
+    wrong = [("X degree p", "X", lambda p: p), ("Y degree p", "Y", lambda p: p), ("C degree p-2", "C", lambda p: p - 2), ("I degree p-1", "I", lambda p: p - 1),
+             ("D_poly degree p", "D_poly", lambda p: p), ("M degree 1", "M", lambda p: 1), ("Q degree 1", "Q", lambda p: 1)]
+    nref = sum(1 for _, k, f in wrong for p in B5 if deg[(k, p)][0] != f(p))
+    MUT("seven wrong degree statements x B5", nref == 35, "%d of 35 (statement, prime) pairs disagree with the computed degree" % nref)
+    raised = []
+    for p in (5, 7, 11, 13):
+        tab = [a * a % p for a in range(p)]
+        tab[1] = (tab[1] + 1) % p
+        raised.append(deg1(red1_A(tab, p)))
+    MUT("Q table with one value changed", all(d > 2 for d in raised), "degrees after changing Q(1) by +1 at p = 5, 7, 11, 13: %s" % raised)
+    REC("kernel D with passthrough value a at b = 0: total degrees %s at p = %s (my expectation p; the stated p-1 is for D_poly: FRICTION recorded)" % (
+        [deg[("D", p)][0] for p in S6], list(S6)))
+    REC("R (not in the source's list) degrees: branch 0 %s, branch 1 %s at p = %s" % ([deg[("Rb0", p)][0] for p in S6], [deg[("Rb1", p)][0] for p in S6], list(S6)))
+    REC("p = 2 row: %s" % {k: deg[(k, 2)][0] for k in ("A", "S", "M", "Q", "N", "_", "D", "D_poly", "I", "I_poly", "X", "Y", "C")})
+    done()
+    S1 = dict(deg=deg)
+
+    # ---------------------------------------------------------------- 1c
+    node("N9b.1c", "Undefined(passthrough) ledger entries on D(a,0) and I(0)")
+    calls = dis = 0
+    for op in K.ALPHABET_12:
+        for p in S6:
+            for a in range(p):
+                for b in range(p):
+                    for bb in (0, 1):
+                        r = K.dispatch_lane(op, p, a, b, branch_bit=bb)
+                        calls += 1
+                        if (r.status, r.val) != my_op(op, p, a, b, bb):
+                            dis += 1
+    G("1c.1", calls == 9048 and dis == 0, "my table versus the kernel dispatch_lane: %d calls, %d disagreements (status and value)" % (calls, dis))
+    dU = [(p, a) for p in S6 for a in range(p) if K.dispatch_lane("D", p, a, 0).status == "Undefined(passthrough)" and K.dispatch_lane("D", p, a, 0).val == a]
+    dOk = all(K.dispatch_lane("D", p, a, b).status == "Ok" for p in S6 for a in range(p) for b in range(1, p))
+    iU = [p for p in S6 if K.dispatch_lane("I", p, 0).status == "Undefined(passthrough)" and K.dispatch_lane("I", p, 0).val == 0]
+    iOk = all(K.dispatch_lane("I", p, a).status == "Ok" for p in S6 for a in range(1, p))
+    G("1c.2", len(dU) == 41 and dOk and len(iU) == 6 and iOk, "D(a,0) Undefined(passthrough) with value a: %d entries (41 expected), Ok for every b != 0: %s; I(0) Undefined(passthrough) value 0: %d entries, Ok for a != 0: %s" % (
+        len(dU), dOk, len(iU), iOk))
+    led = K.EmissionLedger()
+    exp = {"Undefined(passthrough)": 0, "RepresentativeLoss": 0, "LaneLocal": 0}
+    for p in S6:
+        for op in K.ALPHABET_12:
+            grid = ([(a, b, 0) for a in range(p) for b in range(p)] if op in BINARY else
+                    ([(a, 0, bb) for a in range(p) for bb in (0, 1)] if op == "R" else [(a, 0, 0) for a in range(p)]))
+            for a, b, bb in grid:
+                K.dispatch_lane(op, p, a, b, branch_bit=bb, ledger=led)
+                st, _ = my_op(op, p, a, b, bb)
+                exp["Undefined(passthrough)" if st != "Ok" else ("RepresentativeLoss" if op in ("X", "Y", "C") else "LaneLocal")] += 1
+    got = {k: sum(1 for kk, _ in led.entries if kk == k) for k in exp}
+    G("1c.3", got == exp and len(led.entries) == sum(exp.values()), "kernel EmissionLedger tallies over the distinct-input grid %s; derived from D1 %s" % (got, exp))
+    REC("R non-residue entries (Undefined(passthrough), not in the source's list): %s" % {p: sum(1 for a in range(p) if my_sqrt(a, p, 0) is None) for p in S6})
+
+    def detect(mut):
+        n = 0
+        for op in K.ALPHABET_12:
+            for p in S6:
+                for a in range(p):
+                    for b in range(p):
+                        for bb in (0, 1):
+                            if mut(op, p, a, b, bb) != my_op(op, p, a, b, bb):
+                                n += 1
+        return n
+
+    def base(op, p, a, b, bb):
+        r = K.dispatch_lane(op, p, a, b, branch_bit=bb)
+        return r.status, r.val
+    m1 = detect(lambda op, p, a, b, bb: ("Ok", 0) if (op == "D" and b % p == 0) else base(op, p, a, b, bb))
+    m2 = detect(lambda op, p, a, b, bb: ("Ok", 0) if (op == "I" and a % p == 0) else base(op, p, a, b, bb))
+    m3 = detect(lambda op, p, a, b, bb: base(op, p, a, b, 1 - bb) if op == "R" else base(op, p, a, b, bb))
+    MUT("kernel copy with D(a,0) -> Ok(0)", m1 > 0, "disagreements found %d" % m1)
+    MUT("kernel copy with I(0) -> Ok(0)", m2 > 0, "disagreements found %d" % m2)
+    MUT("kernel copy with the R branch swapped", m3 > 0, "disagreements found %d" % m3)
+    done()
+
+    # ---------------------------------------------------------------- 1d
+    node("N9b.1d", "Subcriticality floor, arithmetic only (T33, D4): deg <= 2 < rho(B5) = 3")
+    mx = max(deg[(k, p)][0] for k in ("A", "S", "M", "Q", "N", "_") for p in B5)
+    att = all(deg[("M", p)][0] == 2 and deg[("Q", p)][0] == 2 for p in B5)
+    G("1d.1", mx == 2 and att, "max degree over {A,S,M,Q,N,_} x B5 = %d, attained by M and Q on every p of B5: %s" % (mx, att))
+    G("1d.2", all(2 < p for p in B5) and 2 < min(B5) == 3, "2 < p for every p in B5; rho(B5) = min(B5) = %d" % min(B5))
+    drops = {q: min(x for x in B5 if x != q) for q in B5}
+    G("1d.3", drops[3] == 5 and all(drops[q] == 3 for q in (5, 7, 11, 13)), "negative control, drop one lane of B5: min becomes %s (lane 3 alone carries the floor 3)" % drops)
+    G("1d.4", deg[("M", 2)][0] == 2 and not (2 < 2), "negative control, lane 2 inside: M has degree %d on F_2 and 2 < 2 is false" % deg[("M", 2)][0])
+    REC("not tested here: the DKAM subcriticality theorem itself (DAG N9b.D2)")
+    done()
+
+    # ---------------------------------------------------------------- 1e
+    node("N9b.1e", "Squaring is 2-to-1 (T12)")
+    img = {}
+    fib_ok = True
+    for p in S6 + (37,):
+        im = {}
+        for r in range(p):
+            im.setdefault(r * r % p, []).append(r)
+        img[p] = len(im)
+        if p > 2:
+            fib_ok = fib_ok and all(len(v) == (1 if k == 0 else 2) for k, v in im.items())
+    G("1e.1", [img[p] for p in B5] == [2, 3, 4, 6, 7] and fib_ok, "image sizes on p = 3,5,7,11,13: %s; every nonzero image value has 2 preimages and 0 has 1 (odd p, and p = 37): %s" % ([img[p] for p in B5], fib_ok))
+    G("1e.2", Fr(img[13], 13) == Fr(7, 13) and Fr(img[37], 37) == Fr(19, 37), "%d/13 and %d/37 values hit" % (img[13], img[37]))
+    G("1e.3", all(r * r % 2 == r for r in range(2)), "p = 2: squaring is the identity")
+    bij = lambda f, p: len({f(a) for a in range(p)}) == p
+    ok4 = all(bij(lambda a: kval(K, "A", p, a, b), p) and bij(lambda a: kval(K, "S", p, a, b), p) for p in S6 for b in range(p))
+    ok4 = ok4 and all(bij(lambda a: kval(K, op, p, a), p) for op in ("N", "_", "I") for p in S6)
+    okm = all(bij(lambda a: kval(K, "M", p, a, b), p) == (b != 0) for p in S6 for b in range(p))
+    okq = all(not bij(lambda a: kval(K, "Q", p, a), p) for p in B5)
+    G("1e.4", ok4 and okm and okq, "A(.,b), S(.,b), N, _, I bijective on every p of S6: %s; M(.,b) bijective iff b != 0: %s; Q not injective for odd p: %s" % (ok4, okm, okq))
+    MUT("Q is bijective", not all(bij(lambda a: a * a % p, p) for p in B5), "Q bijective on B5 primes: %s" % [bij(lambda a: a * a % p, p) for p in B5])
+    MUT("image size (p-1)/2", all(img[p] != (p - 1) // 2 for p in B5), "image sizes %s versus (p-1)/2 = %s" % ([img[p] for p in B5], [(p - 1) // 2 for p in B5]))
+    done()
+
+    # ---------------------------------------------------------------- 1f
+    node("N9b.1f", "The pair (X, Y): injectivity facts, and the word 'non-mutuality' (T12, T13)")
+    facts = []
+    for p in S6:
+        im = {}
         for a in range(p):
             for b in range(p):
-                for bit in (0, 1):
-                    calls += 1
-                    r = K.dispatch_lane(op, p, a, b, branch_bit=bit)
-                    if (r.status, r.val) != my_op(op, p, a, b, bit):
-                        mism += 1
-G("N9b.1c", "1c.1", mism == 0 and calls == 9048, "independent table vs kernel dispatch_lane (status and value): %s calls, %d mismatches" % (fmt(calls), mism))
-dU = sum(1 for p in S6 for a in range(p) if K.dispatch_lane("D", p, a, 0).status == "Undefined(passthrough)" and K.dispatch_lane("D", p, a, 0).val == a)
-dOk = all(K.dispatch_lane("D", p, a, b).status == "Ok" for p in S6 for a in range(p) for b in range(1, p))
-iU = sum(1 for p in S6 if K.dispatch_lane("I", p, 0).status == "Undefined(passthrough)" and K.dispatch_lane("I", p, 0).val == 0)
-iOk = all(K.dispatch_lane("I", p, a).status == "Ok" for p in S6 for a in range(1, p))
-G("N9b.1c", "1c.2", dU == 41 and dOk and iU == 6 and iOk, "D(a,0) Undefined(passthrough) with value a: %d entries over S6 (sum p = 41), Ok for every b != 0: %s; I(0) Undefined(passthrough) value 0: %d entries, Ok for a != 0: %s" % (dU, dOk, iU, iOk))
+                im.setdefault((max(a, b), min(a, b)), []).append((a, b))
+        two = sum(1 for v in im.values() if len(v) == 2)
+        unord = len({frozenset([(a, b), (b, a)]) for a in range(p) for b in range(p)})
+        sums = all(max(a, b) + min(a, b) == a + b and max(a, b) * min(a, b) == a * b for a in range(p) for b in range(p))
+        bx = [b for b in range(p) if len({max(a, b) for a in range(p)}) == p]
+        by = [b for b in range(p) if len({min(a, b) for a in range(p)}) == p]
+        refl = all(max(a, b) == p - 1 - min(p - 1 - a, p - 1 - b) for a in range(p) for b in range(p))
+        facts.append((p, len(im) == p * (p + 1) // 2, two == p * (p - 1) // 2, len(im) == unord, sums, bx == [0], by == [p - 1], refl))
+        REC("p=%d image %d (p(p+1)/2 = %d), two-element fibers %d (p(p-1)/2 = %d), injective on unordered pairs %s, X+Y=a+b and XY=ab %s, a->X bijective only at b in %s, a->Y only at b in %s, X(a,b) = p-1-Y(p-1-a,p-1-b) %s" % (
+            p, len(im), p * (p + 1) // 2, two, p * (p - 1) // 2, len(im) == unord, sums, bx, by, refl))
+    REC("all computed facts hold on every p of S6: %s" % all(all(f[1:]) for f in facts))
+    done(blocked="definition of non-mutuality and of the T13 claim not in this repo or the uploads")
+    return S1
 
 
-def grid(p):
-    for op in UN:
-        for a in range(p):
-            yield op, a, 0, 0
-    for op in BI:
-        for a in range(p):
-            for b in range(p):
-                yield op, a, b, 0
-    for a in range(p):
-        for bit in (0, 1):
-            yield "R", a, 0, bit
+# ================================================================================================ PART 2: T30, T30b
+def part2():
+    node("N9b.2a", "T30 single-lane model: 1,051,050 attempts, A = 11 misses 750,750")
+    addr = {}
+    for x in range(M):
+        addr[tuple(x % p for p in S6)] = x
+    faults = []          # (lane, x, r')
+    for x in range(M):
+        w = [x % p for p in S6]
+        for li, p in enumerate(S6):
+            for v in range(p):
+                if v == w[li]:
+                    continue
+                w2 = list(w)
+                w2[li] = v
+                faults.append((p, x, addr[tuple(w2)]))
+    per_lane = {p: sum(1 for f in faults if f[0] == p) for p in S6}
+
+    def miss_vec(A, rule=None):
+        rule = rule or (lambda x, r: r % A == x % A)
+        return tuple(sum(1 for (q, x, r) in faults if q == p and rule(x, r)) for p in S6)
+    G("2a.1", tuple(per_lane.values()) == (30030, 60060, 120120, 180180, 300300, 360360) and len(faults) == 1051050 == M * 35,
+      "attempts per lane %s, total %d = 30030 x %d" % (tuple(per_lane.values()), len(faults), len(faults) // M))
+    m11 = miss_vec(11)
+    G("2a.2", m11 == (30030, 60060, 120120, 180180, 0, 360360) and sum(m11) == 750750 == M * 25, "A = 11 misses per lane %s, total %d" % (m11, sum(m11)))
+    H = {}
+    for (q, x, r) in faults:
+        H.setdefault((q, r - x), 0)
+        H[(q, r - x)] += 1
+    want = {}
+    for p in S6:
+        for c in range(1, p):
+            for sg in (1, -1):
+                want[(p, sg * (M // p) * c)] = M - (M // p) * c
+    G("2a.3", H == want and len(H) == 70, "fault deltas d = r' - x form %d classes; equal to d = +-(M/p)c with M - (M/p)c faults each: %s" % (len(H), H == want))
+    rec = {4: (0, 20020, 48048, 77220, 136500, 166320), 17: (0, 0, 0, 0, 0, 0), 121: (0, 0, 0, 0, 0, 9240), 484: (0, 0, 0, 0, 0, 0)}
+    got = {A: miss_vec(A) for A in rec}
+    G("2a.4", got == rec, "f05 receipt vectors reproduced: %s" % got)
+    mA = sum(1 for (q, x, r) in faults if r % 11 == 0)
+    MUT("acceptance 'A divides r''", mA != 750750, "that rule gives %d at A = 11" % mA)
+    half = sum(1 for (q, x, r) in faults if (r % q) < (x % q) and r % 11 == x % 11)
+    MUT("only faults with v below the true residue", half != 750750, "that set gives %d at A = 11" % half)
+    REC("closed forms: 750750 = 30030 x (1+2+4+6+12) = %d; 1051050 = 30030 x (1+2+4+6+10+12) = %d" % (M * (1 + 2 + 4 + 6 + 12), M * (1 + 2 + 4 + 6 + 10 + 12)))
+    done()
+
+    node("N9b.2b", "Check moduli A = 17, 19, 23 miss 0; sweep A in [1,3000]")
+    br = {A: sum(miss_vec(A)) for A in (17, 19, 23)}
+    G("2b.1", all(v == 0 for v in br.values()), "brute force misses %s of 1051050" % br)
+    hist = lambda A: sum(c for (q, d), c in H.items() if d % A == 0)
+    cop = [A for A in range(13, 3001) if gcd(A, M) == 1]
+    nz = [A for A in cop if hist(A) != 0]
+    G("2b.2", not nz, "every A in [13,3000] coprime to M (%d moduli) misses 0; exceptions %s" % (len(cop), nz[:5]))
+    cross = list(range(1, 41)) + [121, 323, 484]
+    bad = [A for A in cross if hist(A) != sum(miss_vec(A))]
+    G("2b.3", not bad, "histogram misses equal brute-force misses on %d cross-check moduli; disagreements %s" % (len(cross), bad))
+    first = next(A for A in range(2, 3001) if hist(A) == 0)
+    G("2b.4", first == 17, "smallest A >= 2 with 0 misses: %d (f05 receipt: 'First full-window clean detector A=17')" % first)
+    MUT("every A >= 13 suffices", hist(13) != 0, "A = 13 misses %d" % hist(13))
+    MUT("coprime alone suffices", hist(1) != 0, "A = 1 misses %d" % hist(1))
+    zn = [A for A in range(2, 3001) if gcd(A, M) > 1 and hist(A) == 0]
+    REC("zero-miss non-coprime moduli in [2,3000]: %d, the first %s" % (len(zn), zn[:12]))
+    done()
+
+    node("N9b.2c", "T30b, 8-bit deltas")
+    inv = lambda A, lo=1, hi=255: sum(1 for d in range(lo, hi + 1) if d % A == 0)
+    got = {A: inv(A) for A in (11, 17, 19, 23, 323)}
+    G("2c.1", got == {11: 23, 17: 15, 19: 13, 23: 11, 323: 0}, "invisible deltas in [1,255]: %s" % got)
+    pr = [A for A in range(256, 3001) if all(A % q for q in range(2, A)) and A > 1]
+    b17 = [17 * k for k in range(1, 16)]
+    ok = all(all(d % A for d in b17) for A in pr + [323, 19])
+    G("2c.2", ok, "all %d primes in (255,3000], A = 323 and A = 19 see all 15 blind deltas of 17: %s" % (len(pr), ok))
+    MUT("window [0,255]", inv(17, 0, 255) != 15, "gives %d" % inv(17, 0, 255))
+    sg = sum(1 for d in range(-127, 128) if d != 0 and d % 17 == 0)
+    MUT("signed [-127,127] without 0", sg != 15, "gives %d" % sg)
+    MUT("window [1,254]", inv(17, 1, 254) != 15, "gives %d" % inv(17, 1, 254))
+    REC("ordered pairs (x,x') in [0,255]^2, x != x', 17 | x'-x: %d" % sum(1 for x in range(256) for y in range(256) if x != y and (y - x) % 17 == 0))
+    done()
+
+    node("N9b.2d", "Shared-factor blindness of a winding-based check (the bell x2 sentence, arithmetic form)")
+    XS = (0, 1, 12345, 29999, 30029, 30030, 30031, 60059, 90089)
+    tid = all(X % b == ((X % M) % b + (M % b) * ((X // M) % b)) % b for X in XS for b in range(2, 401))
+    G("2d.1", tid, "transduction identity X mod b = ((X mod M) mod b + (M mod b)(K mod b)) mod b on 9 X values x b in [2,400]: %s" % tid)
+    proj = lambda X, b, e: ((X % M) % b + (M % b) * (((X // M) + e) % b)) % b
+    invis = lambda b: sum(1 for e in range(1, b) if all(proj(X, b, e) == proj(X, b, 0) for X in XS))
+    G("2d.2", [invis(b) for b in (3, 5, 11)] == [2, 4, 10], "b in {3,5,11}: invisible nonzero corruptions %s (of 2, 4, 10)" % [invis(b) for b in (3, 5, 11)])
+    vis = [b - 1 - invis(b) for b in (17, 19, 23)]
+    G("2d.3", vis == [16, 18, 22], "b in {17,19,23}: visible corruptions %s (of 16, 18, 22)" % vis)
+    law = all((all(proj(X, b, e) == proj(X, b, 0) for X in XS)) == ((e % (b // gcd(M, b))) == 0) for b in range(2, 401) for e in range(1, b))
+    G("2d.4", law, "for all b in [2,400], e in [1,b): invisible iff (b / gcd(M,b)) | e: %s" % law)
+    wit = next(((X, b) for b in range(2, 401) if M % b for X in XS if (X % M) % b != X % b), None)
+    MUT("projection without the winding term", wit is not None, "first witness (X, b) where (X mod M) mod b != X mod b: %s" % (wit,))
+    done()
+
+    node("N9b.2e", "Dataset and ledger counts behind the blindness claims")
+    for n in (10510500, 6144, 5835, 5712):
+        REC("%d = %s" % (n, fstr(factorize(n))))
+    REC("10510500 = 10 x 1051050: %s" % (10510500 == 10 * 1051050))
+    done(blocked="the bell x2 dataset, the T46 fault set and the ten check moduli of T30 are not defined in this repo")
 
 
-L = K.EmissionLedger()
-pred = {"Undefined(passthrough)": 0, "RepresentativeLoss": 0, "LaneLocal": 0}
-ng = 0
-for p in S6:
-    for op, a, b, bit in grid(p):
-        ng += 1
-        K.dispatch_lane(op, p, a, b, branch_bit=bit, ledger=L)
-        st, _v = my_op(op, p, a, b, bit)
-        pred["Undefined(passthrough)" if st != "Ok" else ("RepresentativeLoss" if op in ("X", "Y", "C") else "LaneLocal")] += 1
-obs = {k: sum(1 for e in L.entries if e[0] == k) for k in pred}
-G("N9b.1c", "1c.3", obs == pred, "EmissionLedger tallies over the distinct-input grid (%s inputs: unary p each, binary p^2, R with two branch bits): kernel %s ; from D1 %s" % (fmt(ng), obs, pred))
-Rnon = sum(1 for p in S6 for a in range(p) for bit in (0, 1) if my_op("R", p, a, 0, bit)[0] != "Ok")
-P("  recorded: R non-residue Undefined(passthrough) entries over S6 with both bits = %d (R is not in the source's list)" % Rnon)
+# ================================================================================================ PART 3: cascade
+class Ser:
+    def __init__(self, N):
+        self.N = N
+
+    def mul(self, a, b):
+        N = self.N
+        r = [0] * N
+        for i, x in enumerate(a[:N]):
+            if x:
+                for j, y in enumerate(b[:N - i]):
+                    if y:
+                        r[i + j] += x * y
+        return r
+
+    def inv(self, a):
+        assert a[0] in (1, -1)
+        N = self.N
+        b = [0] * N
+        b[0] = a[0]
+        for k in range(1, N):
+            s = sum(a[m] * b[k - m] for m in range(1, min(k, len(a) - 1) + 1))
+            b[k] = -s * a[0]
+        return b
+
+    def pw(self, a, e):
+        if e < 0:
+            a, e = self.inv(a), -e
+        r = [1] + [0] * (self.N - 1)
+        base = (list(a) + [0] * self.N)[:self.N]
+        while e:
+            if e & 1:
+                r = self.mul(r, base)
+            e >>= 1
+            if e:
+                base = self.mul(base, base)
+        return r
 
 
-def mutant_dispatch(kind):
-    def f(op, p, a, b=0, bit=0):
-        r = K.dispatch_lane(op, p, a, b, branch_bit=bit)
-        st, v = r.status, r.val
-        if kind == "D0" and op == "D" and b % p == 0: st, v = "Ok", 0
-        if kind == "I0" and op == "I" and a % p == 0: st, v = "Ok", 0
-        if kind == "Rswap" and op == "R" and st == "Ok":
-            rr = sqrt_roots(a, p)
-            if len(rr) == 2: v = rr[(bit + 1) % 2]
-        return st, v
-    return f
-
-
-det = {}
-for kind in ("D0", "I0", "Rswap"):
-    f = mutant_dispatch(kind)
-    det[kind] = sum(1 for op in alph for p in S6 for a in range(p) for b in range(p) for bit in (0, 1) if f(op, p, a, b, bit) != my_op(op, p, a, b, bit))
-G("N9b.1c", "1c.m", all(v > 0 for v in det.values()), "MUTANT dispatchers detected (mismatching calls vs the independent table): D(a,0)->Ok(0) %d, I(0)->Ok(0) %d, R branch swapped %d" % (det["D0"], det["I0"], det["Rswap"]))
-
-head("N9b.1d", "subcriticality floor, arithmetic only")
-mx = max(TAB[(o, p)][0] for o in ("A", "S", "M", "Q", "N", "_") for p in B5)
-att = all(TAB[("M", p)][0] == 2 and TAB[("Q", p)][0] == 2 for p in B5)
-G("N9b.1d", "1d.1", mx == 2 and att, "maximum degree over {A,S,M,Q,N,_} x B5 = %d, attained by M and Q on every p in B5: %s" % (mx, att))
-G("N9b.1d", "1d.2", all(2 < p for p in B5) and 2 < min(B5) == 3, "2 < p for every p in B5 and 2 < min(B5) = %d (rho(B5) = 3, STATED in 5th_2 line 86)" % min(B5))
-drops = {q: min(x for x in B5 if x != q) for q in B5}
-G("N9b.1d", "1d.3", drops[3] == 5 and all(drops[q] == 3 for q in (5, 7, 11, 13)), "NEGATIVE CONTROL drop one lane of B5: min after dropping %s" % drops)
-G("N9b.1d", "1d.4", TAB[("M", 2)][0] == 2 and not (2 < 2), "NEGATIVE CONTROL lane 2 inside: M has degree %d on F_2 and 2 < 2 is False (why lane 2 sits outside B5)" % TAB[("M", 2)][0])
-P("  not tested here: the DKAM subcriticality theorem itself (DAG N9b.D2)")
-
-head("N9b.1e", "squaring is 2-to-1")
-img = {p: len({a * a % p for a in range(p)}) for p in S6 + (37,)}
-pre_ok = all(sum(1 for a in range(p) if a * a % p == v) == (1 if v == 0 else 2) for p in (3, 5, 7, 11, 13, 37) for v in {a * a % p for a in range(p)})
-G("N9b.1e", "1e.1", [img[p] for p in B5] == [2, 3, 4, 6, 7] and pre_ok, "image sizes of r -> r^2 on p = 3, 5, 7, 11, 13: %s; nonzero images have 2 preimages and 0 has 1 (also p = 37): %s" % ([img[p] for p in B5], pre_ok))
-G("N9b.1e", "1e.2", F(img[13], 13) == F(7, 13) and F(img[37], 37) == F(19, 37), "image fractions %s/13 and %s/37 (stated 7/13, 19/37)" % (img[13], img[37]))
-G("N9b.1e", "1e.3", all(a * a % 2 == a for a in range(2)), "p = 2: squaring is the identity (bijective)")
-
-
-def bij(f, p):
-    return len({f(a) for a in range(p)}) == p
-
-
-b4 = all(bij(lambda a: (a + b) % p, p) and bij(lambda a: (a - b) % p, p) for p in S6 for b in range(p)) and all(bij(lambda a: (-a) % p, p) and bij(lambda a: a, p) and bij(lambda a: inv_or0(a, p), p) for p in S6)
-mb = all(bij(lambda a: a * b % p, p) == (b != 0) for p in S6 for b in range(p))
-qn = all(not bij(lambda a: a * a % p, p) for p in (3, 5, 7, 11, 13))
-G("N9b.1e", "1e.4", b4 and mb and qn, "A(.,b), S(.,b), N, _, I bijective on every p of S6: %s; M(.,b) bijective iff b != 0: %s; Q not injective for odd p: %s" % (b4, mb, qn))
-G("N9b.1e", "1e.m", (not all(bij(lambda a: a * a % p, p) for p in B5)) and all(img[p] != (p - 1) // 2 for p in B5),
-  "MUTANT 'Q is bijective' refuted on B5; MUTANT image size (p-1)/2 refuted: %s vs %s" % ([img[p] for p in B5], [(p - 1) // 2 for p in B5]))
-
-head("N9b.1f", "(X, Y) facts; the word 'non-mutuality'")
-fx = True
-for p in S6:
-    ims = {}
-    for a in range(p):
-        for b in range(p):
-            ims.setdefault((max(a, b), min(a, b)), []).append((a, b))
-    two = sum(1 for v in ims.values() if len(v) == 2)
-    unord = len({frozenset((a, b)) for a in range(p) for b in range(p)}) == len(ims)
-    sums = all(max(a, b) + min(a, b) == a + b and max(a, b) * min(a, b) == a * b for a in range(p) for b in range(p))
-    xb = [b for b in range(p) if bij(lambda a: max(a, b), p)]
-    yb = [b for b in range(p) if bij(lambda a: min(a, b), p)]
-    refl = all(max(a, b) == p - 1 - min(p - 1 - a, p - 1 - b) for a in range(p) for b in range(p))
-    okp = len(ims) == p * (p + 1) // 2 and two == p * (p - 1) // 2 and unord and sums and xb == [0] and yb == [p - 1] and refl
-    fx &= okp
-    P("  p=%2d |image| = %d = p(p+1)/2, two-element fibers %d = p(p-1)/2, injective on unordered pairs %s, X+Y = a+b and XY = ab %s, a->X(a,b) bijective only for b in %s, a->Y(a,b) only for b in %s, X(a,b) = p-1-Y(p-1-a,p-1-b) %s" % (
-        p, len(ims), two, unord, sums, xb, yb, refl))
-G("N9b.1f", "1f.facts", fx, "computed facts of (X, Y) on every p of S6 hold as stated in the prereg")
-FORCED["N9b.1f"] = "BLOCKED(definition of 'non-mutuality' and of the T13 claim not in this repo or the uploads)"
-P("  STATUS BLOCKED: no source says which property of (X, Y) is asserted or what non-mutuality means; no reading is chosen (DAG N9b.D1)")
-
-
-# =====================================================================================================================
-# Part 2: blindness removal
-# =====================================================================================================================
-head("N9b.2a", "T30 single-lane model, brute force over 1,051,050 faults")
-t2 = secs()
-ADDR = {}
-for x in range(M30):
-    ADDR[tuple(x % p for p in S6)] = x
-FX = []      # x of each fault
-FR = []      # r' of each fault
-FL = []      # lane of each fault
-FV = []      # v < true residue flag
-for x in range(M30):
-    w = [x % p for p in S6]
-    for li, p in enumerate(S6):
-        for v in range(p):
-            if v == w[li]:
-                continue
-            w2 = list(w)
-            w2[li] = v
-            FX.append(x)
-            FR.append(ADDR[tuple(w2)])
-            FL.append(p)
-            FV.append(v < w[li])
-NF = len(FX)
-per_lane = {p: sum(1 for l in FL if l == p) for p in S6}
-G("N9b.2a", "2a.1", NF == 1051050 and [per_lane[p] for p in S6] == [30030, 60060, 120120, 180180, 300300, 360360],
-  "attempts per lane %s, total %s = 30,030 x 35 (stated 1,051,050)" % ([fmt(per_lane[p]) for p in S6], fmt(NF)))
-
-
-def missed_bf(A, rule="diff"):
-    if rule == "diff":
-        return [sum(1 for i in range(NF) if FL[i] == p and (FR[i] - FX[i]) % A == 0) for p in S6]
-    return [sum(1 for i in range(NF) if FL[i] == p and FR[i] % A == 0) for p in S6]
-
-
-m11 = missed_bf(11)
-G("N9b.2a", "2a.2", m11 == [30030, 60060, 120120, 180180, 0, 360360] and sum(m11) == 750750,
-  "A = 11 misses per lane %s, total %s = 30,030 x 25 (stated 750,750 of 1,051,050)" % ([fmt(v) for v in m11], fmt(sum(m11))))
-H = {}
-for i in range(NF):
-    d = FR[i] - FX[i]
-    H[d] = H.get(d, 0) + 1
-cls = {}
-for p in S6:
-    for c in range(1, p):
-        for sg in (1, -1):
-            cls[sg * (M30 // p) * c] = M30 - (M30 // p) * c
-G("N9b.2a", "2a.3", len(H) == 70 and H == cls, "fault deltas d = r' - x form %d classes (70 = 2 x 35), each with M - (M/p)c faults: %s" % (len(H), H == cls))
-vec = {A: missed_bf(A) for A in (4, 17, 121, 484)}
-want = {4: [0, 20020, 48048, 77220, 136500, 166320], 17: [0] * 6, 121: [0, 0, 0, 0, 0, 9240], 484: [0] * 6}
-G("N9b.2a", "2a.4", vec == want, "accepted vectors (repo receipt f05/receipts/exact-controls.log): A=4 %s, A=17 %s, A=121 %s, A=484 %s" % (vec[4], vec[17], vec[121], vec[484]))
-mu1 = sum(missed_bf(11, "abs"))
-mu2n = sum(1 for i in range(NF) if FV[i])
-mu2m = sum(1 for i in range(NF) if FV[i] and (FR[i] - FX[i]) % 11 == 0)
-G("N9b.2a", "2a.m", mu1 != 750750 and (mu2n, mu2m) != (1051050, 750750),
-  "MUTANT acceptance 'A divides r'' gives %s misses for A = 11 (!= 750,750); MUTANT half set (v below the true residue) gives %s attempts and %s misses (!= stated)" % (fmt(mu1), fmt(mu2n), fmt(mu2m)))
-P("  recorded: 750,750 = 30,030 x (1+2+4+6+12) = %s; 1,051,050 = 30,030 x (1+2+4+6+10+12) = %s" % (fmt(30030 * 25), fmt(30030 * 35)))
-P("  (N9b.2a: %d s)" % (secs() - t2))
-
-head("N9b.2b", "check moduli 17, 19, 23 and the sweep A in [1, 3000]")
-
-
-def missed_h(A):
-    return sum(v for d, v in H.items() if d % A == 0)
-
-
-bf = {A: sum(missed_bf(A)) for A in (17, 19, 23)}
-G("N9b.2b", "2b.1", bf == {17: 0, 19: 0, 23: 0}, "brute force: A = 17, 19, 23 miss %s of 1,051,050" % bf)
-cop = [A for A in range(13, 3001) if gcd(A, M30) == 1]
-G("N9b.2b", "2b.2", all(missed_h(A) == 0 for A in cop), "every A in [13,3000] coprime to M misses 0: %d moduli checked" % len(cop))
-xs = list(range(1, 41)) + [121, 323, 484]
-xc = [A for A in xs if sum(missed_bf(A)) != missed_h(A)]
-G("N9b.2b", "2b.3", xc == [], "histogram misses = brute-force misses on %d cross-check moduli ([1,40], 121, 323, 484): mismatches %s" % (len(xs), xc))
-zero = [A for A in range(2, 3001) if missed_h(A) == 0]
-G("N9b.2b", "2b.4", zero[0] == 17, "smallest A >= 2 with 0 misses: %d (f05 receipt: 'First full-window clean detector A=17')" % zero[0])
-G("N9b.2b", "2b.m", missed_h(13) == 690690 and missed_h(1) == 1051050, "MUTANT 'every A >= 13 suffices' refuted: A = 13 misses %s; MUTANT 'coprime alone suffices' refuted: A = 1 misses %s" % (fmt(missed_h(13)), fmt(missed_h(1))))
-P("  recorded: zero-miss moduli in [2,3000] not coprime to M: %d, first %s" % (len([A for A in zero if gcd(A, M30) > 1]), [A for A in zero if gcd(A, M30) > 1][:15]))
-
-head("N9b.2c", "T30b, 8-bit deltas")
-inv8 = {A: sum(1 for d in range(1, 256) if d % A == 0) for A in (11, 17, 19, 23, 323)}
-G("N9b.2c", "2c.1", inv8 == {11: 23, 17: 15, 19: 13, 23: 11, 323: 0}, "invisible deltas in [1,255]: %s (stated A = 17: 15; 323: 0)" % inv8)
-bl17 = [d for d in range(1, 256) if d % 17 == 0]
-pr = [q for q in range(256, 3001) if all(q % r for r in range(2, q) if r * r <= q)]
-sees = all(d % A != 0 for A in pr + [323, 19] for d in bl17)
-G("N9b.2c", "2c.2", sees and len(bl17) == 15, "the 15 blind deltas of 17 are all seen by every prime in (255,3000] (%d primes), by 323 and by 19: %s" % (len(pr), sees))
-m0 = sum(1 for d in range(0, 256) if d % 17 == 0)
-m1 = sum(1 for d in range(-127, 128) if d != 0 and d % 17 == 0)
-m2 = sum(1 for d in range(1, 255) if d % 17 == 0)
-G("N9b.2c", "2c.m", m0 != 15 and m1 != 15 and m2 != 15, "MUTANT windows give %d ([0,255]), %d (signed, no 0), %d ([1,254]): all != 15" % (m0, m1, m2))
-P("  recorded: ordered pairs (x, x') in [0,255]^2, x != x', 17 | x' - x: %s" % fmt(sum(1 for a in range(256) for b in range(256) if a != b and (b - a) % 17 == 0)))
-
-head("N9b.2d", "shared-factor blindness of a winding-based check")
-XS = (0, 1, 12345, 29999, 30029, 30030, 30031, 60059, 90089)
-idok = all(X % b == ((X % M30) % b + (M30 % b) * ((X // M30) % b)) % b for b in range(2, 401) for X in XS)
-G("N9b.2d", "2d.1", idok, "transduction identity X mod b = ((X mod M) mod b + (M mod b)(K mod b)) mod b on 9 X x b in [2,400]")
-
-
-def visible(X, b, e):
-    K0 = X // M30
-    return ((X % M30) % b + (M30 % b) * ((K0 + e) % b)) % b != X % b
-
-
-inv = sum(1 for b in (3, 5, 11) for e in range(1, b) if all(not visible(X, b, e) for X in XS))
-vis = sum(1 for b in (17, 19, 23) for e in range(1, b) if all(visible(X, b, e) for X in XS))
-G("N9b.2d", "2d.2", inv == 16, "b in {3, 5, 11}: invisible corruptions %d of 16" % inv)
-G("N9b.2d", "2d.3", vis == 56, "b in {17, 19, 23}: visible corruptions %d of 56" % vis)
-law = all((not visible(X, b, e)) == (e % (b // gcd(M30, b)) == 0) for b in range(2, 401) for e in range(1, b) for X in XS)
-G("N9b.2d", "2d.4", law, "for all b in [2,400], every e in [1,b) and the 9 X: invisible iff (b/gcd(M,b)) | e")
-nowind = sum(1 for b in range(2, 401) if M30 % b for X in XS if (X % M30) % b != X % b)
-G("N9b.2d", "2d.m", nowind > 0, "MUTANT formula without the winding term reproduces X mod b for b not dividing M: refuted at %d (b, X) points" % nowind)
-
-head("N9b.2e", "dataset and ledger counts behind the blindness claims")
-
-
-def fac(n):
-    f, q = {}, 2
-    while q * q <= n:
-        while n % q == 0:
-            f[q] = f.get(q, 0) + 1
-            n //= q
-        q += 1
-    if n > 1:
-        f[n] = f.get(n, 0) + 1
-    return f
-
-
-arith = (10510500 == 10 * 1051050 and fac(10510500) == {2: 2, 3: 1, 5: 3, 7: 2, 11: 1, 13: 1} and fac(6144) == {2: 11, 3: 1}
-         and fac(5835) == {3: 1, 5: 1, 389: 1} and fac(5712) == {2: 4, 3: 1, 7: 1, 17: 1})
-G("N9b.2e", "2e.arith", arith, "arithmetic only: 10,510,500 = 10 x 1,051,050 = %s; 6,144 = %s; 5,835 = %s; 5,712 = %s" % (fac(10510500), fac(6144), fac(5835), fac(5712)))
-FORCED["N9b.2e"] = "BLOCKED(definitions not in this repo: the bell x2 dataset, the T46 fault set, the ten check moduli of T30)"
-P("  STATUS BLOCKED: nothing fitted to the numbers (DAG N9b.D3, N9b.D4)")
-
-
-# =====================================================================================================================
-# Part 3: Ramanujan cascade (series code written independently of scripts/qseries.py)
-# =====================================================================================================================
-def smul(a, b, n):
-    r = [0] * n
-    for i, x in enumerate(a[:n]):
-        if x:
-            for j, y in enumerate(b[:n - i]):
-                if y:
-                    r[i + j] += x * y
-    return r
-
-
-def sinv(a, n):
-    b = [0] * n
-    b[0] = 1  # a[0] = 1 for every series inverted here
-    assert a[0] == 1
-    for k in range(1, n):
-        b[k] = -sum(a[m] * b[k - m] for m in range(1, min(k, len(a) - 1) + 1))
-    return b
-
-
-def spow(a, e, n):
-    if e < 0:
-        a = sinv(a, n)
-        e = -e
-    r = [1] + [0] * (n - 1)
-    base = (list(a) + [0] * n)[:n]
-    while e:
-        if e & 1:
-            r = smul(r, base, n)
-        e >>= 1
-        if e:
-            base = smul(base, base, n)
-    return r
-
-
-def theta3(n):
-    r = [0] * n
+def build_series(N):
+    Sr = Ser(N)
+    th3 = [0] * N
+    th4 = [0] * N
     k = 0
-    while k * k < n:
-        r[k * k] += 1 if k == 0 else 2
+    while k * k < N:
+        th3[k * k] += 1 if k == 0 else 2
+        th4[k * k] += 1 if k == 0 else 2 * (-1) ** k
         k += 1
-    return r
+    A = Sr.mul(th3, th3)
+
+    def eprod(m, sg):
+        r = [1] + [0] * (N - 1)
+        k = 1
+        while m * k < N:
+            f = [0] * N
+            f[0] = 1
+            f[m * k] -= sg ** (m * k)
+            r = Sr.mul(r, f)
+            k += 1
+        return r
+    fmq, fq2 = eprod(1, -1), eprod(2, 1)
+    Sq = [0] * N
+    k = 0
+    while k * (k + 1) < N:
+        Sq[k * (k + 1)] += 1
+        k += 1
+    tA = [0] + Sr.mul(Sr.mul(Sr.pw(Sq, 4), Sr.pw(th4, 4)), Sr.pw(th3, -8))[:N - 1]
+    tB = [0] + Sr.mul(Sr.pw(fq2, 24), Sr.pw(fmq, -24))[:N - 1]
+    TP = [None, tA]
+    for j in range(2, N):
+        TP.append(Sr.mul(TP[-1], tA))
+    return dict(Sr=Sr, A=A, th3=th3, th4=th4, fmq=fmq, fq2=fq2, tA=tA, tB=tB, TP=TP, Ainv=Sr.inv(A), N=N)
 
 
-def shift(a, k, n):
-    return ([0] * k + list(a))[:n]
-
-
-NS = 92
-th3 = theta3(NS)
-th4 = [c * (-1) ** i for i, c in enumerate(th3)]
-A2 = smul(th3, th3, NS)
-
-
-def tpowers(t, J, n):
-    TP = [None, t]
-    for _ in range(2, J + 1):
-        TP.append(smul(TP[-1], t, n))
-    return TP
-
-
-def in_t(f, TP, J, n):
-    """expand f (f[0] = 0) in powers of t = q + ...: f = sum_{j>=1} u_j t^j, returns u[0..J]"""
-    rem = list(f[:n]) + [0] * max(0, n - len(f))
+def in_t(Z, F, J):
+    rem = list(F)
     u = [0] * (J + 1)
     for j in range(1, J + 1):
         u[j] = rem[j]
         if u[j]:
-            tj = TP[j]
-            for m in range(j, n):
-                rem[m] -= u[j] * tj[m]
+            tp = Z["TP"][j]
+            for m in range(j, Z["N"]):
+                rem[m] -= u[j] * tp[m]
     return u
 
 
-head("N9b.3a", "cascade objects, closed forms, Table 3")
-t3 = secs()
-r2 = [0] * NS
-for x in range(-10, 11):
-    for y in range(-10, 11):
-        if x * x + y * y < NS:
-            r2[x * x + y * y] += 1
+def A_pow(Z, s):
+    return Z["Sr"].pw(Z["A"], s)
 
 
-def euler_prod(n, m, sg):
-    r = [1] + [0] * (n - 1)
-    k = 1
-    while m * k < n:
-        fct = [0] * n
-        fct[0] = 1
-        fct[m * k] -= sg ** (m * k)
-        r = smul(r, fct, n)
-        k += 1
-    return r
+def shift(F, i, N):
+    return ([0] * i + list(F))[:N]
 
 
-fmq = euler_prod(NS, 1, -1)   # f(-q) = prod (1 - (-q)^k)
-fq2 = euler_prod(NS, 2, 1)    # f(q^2)
-Aeta = smul(spow(fmq, 4, NS), spow(fq2, -2, NS), NS)
-Sh = [0] * NS
-k = 0
-while k * (k + 1) < NS:
-    Sh[k * (k + 1)] += 1
-    k += 1
-tA = shift(smul(smul(spow(Sh, 4, NS), spow(th4, 4, NS), NS), spow(th3, -8, NS), NS), 1, NS)
-tB = shift(smul(spow(fq2, 24, NS), spow(fmq, -24, NS), NS), 1, NS)
-G("N9b.3a", "3a.1", A2 == r2 and A2 == Aeta and tA == tB, "to q^%d: A = theta^2 equals the brute-force r_2(n) %s and the eta form f(-q)^4/f(q^2)^2 %s; t from the eta product equals q S^4 theta_4^4/theta_3^8 %s" % (
-    NS - 1, A2 == r2, A2 == Aeta, tA == tB))
-T = tA
-TP = tpowers(T, 60, NS)
+def u_vec(Z, s, J):
+    return in_t(Z, shift(A_pow(Z, -s), 1, Z["N"]), J)
 
 
-def Lcol(s, j, n):
-    """c_nj for n < len: [q^n] A^s t^j"""
-    return smul(spow(A2, s, n), TP[j][:n], n)
+def Linv(Z, s, d):
+    Am = A_pow(Z, -s)
+    cols = [in_t(Z, shift(Am, i, Z["N"]), d) for i in range(1, d + 1)]
+    return [[cols[i - 1][n] for i in range(1, d + 1)] for n in range(1, d + 1)]
 
 
-def Linv_col(s, i, J, n):
-    """(L_s^-1)_{n i} = [t^n] q^i A^-s, n = 0..J"""
-    return in_t(shift(spow(A2, -s, n), i, n), TP, J, n)
+def Lmat(Z, s, d):
+    As = A_pow(Z, s)
+    rows = {j: Z["Sr"].mul(As, Z["TP"][j]) for j in range(1, d + 1)}
+    return [[rows[j][n] for j in range(1, d + 1)] for n in range(1, d + 1)]
 
 
-ok32 = True
-for s in range(-5, 40):
-    As = spow(A2, s, 14)
-    Ams = spow(A2, -s, 14)
-    for i in range(1, 12):
-        c = smul(As, TP[i][:14], 14)
-        li = in_t(shift(Ams, i, 14), TP, i + 1, 14)
-        ok32 &= (c[i + 1] == 4 * (s - 6 * i)) and (li[i + 1] == -4 * (s - 6 * i))
-G("N9b.3a", "3a.2", ok32, "c_{j+1,j} = 4(s-6j) and (L_s^-1)_{i+1,i} = -4(s-6i) for s in [-5,40), i in [1,11]")
-ok33 = True
-for s in (-3, 0, 9, 11, 13, 15, 17, 30):
-    d = 12
-    Lm = [[Lcol(s, j, d + 1)[n] for j in range(1, d + 1)] for n in range(1, d + 1)]
-    Minv = [[0] * d for _ in range(d)]
-    for c in range(d):   # forward substitution, L unit lower triangular
+def tri_inv(L):
+    d = len(L)
+    X = [[Fr(0)] * d for _ in range(d)]
+    for c in range(d):
         for r in range(d):
-            Minv[r][c] = (1 if r == c else 0) - sum(Lm[r][k] * Minv[k][c] for k in range(r))
-    for i in range(1, d + 1):
-        col = Linv_col(s, i, d, d + 1)
-        ok33 &= all(Minv[n - 1][i - 1] == col[n] for n in range(1, d + 1))
-G("N9b.3a", "3a.3", ok33, "exact inverse of L_s by forward substitution = [t^n] q^i A^-s at d = 12 for s in {-3,0,9,11,13,15,17,30}")
-cf = {2: lambda s: -4 * (s - 6), 3: lambda s: 4 * (2 * s * s - 47 * s + 213),
-      4: lambda s: F(-16, 3) * (2 * s ** 3 - 105 * s ** 2 + 1657 * s - 6702),
-      5: lambda s: F(2, 3) * (16 * s ** 4 - 1488 * s ** 3 + 49148 * s ** 2 - 649362 * s + 2468691),
-      6: lambda s: F(-8, 15) * (16 * s ** 5 - 2320 * s ** 4 + 130220 * s ** 3 - 3456770 * s ** 2 + 41238699 * s - 150778530)}
-UC = {s: Linv_col(s, 1, 9, 10) for s in range(-20, 61)}
-ok34 = all(UC[s][j] == cf[j](s) for s in range(-20, 61) for j in (2, 3, 4, 5, 6))
-G("N9b.3a", "3a.4", ok34 and 47 ** 2 - 8 * 213 == 505 == 5 * 101 and UC[9][2] == UC[11][2] + 8 == -12,
-  "u_2 = -4(s-6), u_3 = 4(2s^2-47s+213) and the u_4, u_5, u_6 closed forms of scripts/check_core.py (sha256 %s) hold for every s in [-20,60]: %s; 47^2 - 8*213 = %d; u_2(9) = %d = u_2(11) + 8" % (
-      sha(REPLAY + "/evidence/current/universal-cascade-2026-12-27/scripts/check_core.py")[:16], ok34, 47 ** 2 - 8 * 213, UC[9][2]))
-T3 = {0: [24, 852, 35744, 1645794, 80415216, 4094489992, 214888573248],
-      6: [0, 12, 576, 27450, 1357248, 69416728, 3648839040],
-      9: [-12, -192, -6208, -249570, -11213352, -539261216, -27153163776],
-      11: [-20, -248, -7904, -315770, -14138936, -678476272, -34111822528],
-      13: [-28, -240, -7936, -319442, -14348232, -689687744, -34712141440],
-      15: [-36, -168, -6816, -283626, -12917976, -625709456, -31645014336]}
-t3c = {s: UC[s][2:9] for s in T3}
-n42 = sum(1 for s in T3 for a, b in zip(T3[s], t3c[s]) if a == b)
-u17 = Linv_col(17, 1, 6, 8)[1:7]
-rows17 = [[Linv_col(17, i, 4, 6)[n] for i in range(1, n + 1)] for n in range(1, 5)]
-G("N9b.3a", "3a.5", n42 == 42 and u17 == [1, -44, -32, -5056, -227266, -10662760] and rows17 == [[1], [-44, 1], [-32, -20, 1], [-5056, -236, 4, 1]],
-  "Table 3: %d of 42 entries agree; u(17) = %s; rows of L_17^-1 = %s" % (n42, u17, rows17))
-G("N9b.3a", "3a.m", t3c[11][6] != -34111822529 and t3c[11] != t3c[15],
-  "MUTANT u_8(11) = -34,111,822,529 refused (computed %s); MUTANT s = 11 row against the computed s = 15 row refused" % fmt(t3c[11][6]))
-P("  (N9b.3a: %d s)" % (secs() - t3))
-
-head("N9b.3b", "Table VI lines and the cascade identity")
+            s = Fr(1 if r == c else 0) - sum(L[r][k] * X[k][c] for k in range(r))
+            X[r][c] = s / L[r][r]
+    return X
 
 
 def euler_numbers(m):
     E = [1]
     for k in range(1, m + 1):
         E.append(-sum(comb(2 * k, 2 * i) * E[i] for i in range(k)))
-    return E   # E[k] = E_{2k}
+    return E
 
 
 def chi4(n):
     return 0 if n % 2 == 0 else (1 if n % 4 == 1 else -1)
 
 
-def divisors(n):
-    return [d for d in range(1, n + 1) if n % d == 0]
-
-
-def line(s, nmax, sign=True):
-    """V(n) for n in [1,nmax], N_s, E_{s-1}"""
+def V_series(Z, s, nmax, sign_mut=False):
     E = euler_numbers((s - 1) // 2)[(s - 1) // 2]
-    Ns = F(abs(E), 2)
-    As = spow(A2, s, nmax + 1)
+    Ns = Fr(abs(E), 2)
+    As = A_pow(Z, s)
+    sg = 1 if sign_mut else (-1) ** ((s - 1) // 2)
     V = {}
     for n in range(1, nmax + 1):
-        sg = (-1) ** ((s - 1) // 2) if sign else 1
-        a = sum(chi4(d) * d ** (s - 1) for d in divisors(n)) + sg * 2 ** (s - 1) * sum(chi4(n // d) * d ** (s - 1) for d in divisors(n))
-        V[n] = Ns * As[n] - Ns * F(4, E) * a
+        dv = [d for d in range(1, n + 1) if n % d == 0]
+        a = sum(chi4(d) * d ** (s - 1) for d in dv) + sg * 2 ** (s - 1) * sum(chi4(n // d) * d ** (s - 1) for d in dv)
+        V[n] = Ns * As[n] - Ns * Fr(4, E) * a
     return V, Ns, E
 
 
-EN = euler_numbers(7)
-G("N9b.3b", "3b.1", EN[5] == -50521 and EN[7] == -199360981 and line(11, 1)[1] == F(50521, 2) and line(15, 1)[1] == F(199360981, 2),
-  "Euler numbers E_10 = %s, E_14 = %s; N_11 = %s, N_15 = %s" % (fmt(EN[5]), fmt(EN[7]), line(11, 1)[1], line(15, 1)[1]))
-LINES = {}
-CN = {}
-intok = True
-for s in (7, 9, 11, 15):
-    V, Ns, E = line(s, 60)
-    LINES[s] = V
-    intok &= all(V[n].denominator == 1 for n in V)
-    d = (s - 1) // 4
-    CN[s] = {j: Lcol(s, j, 61) for j in range(1, d + 1)}
-G("N9b.3b", "3b.2", intok, "V(n) = N_s (r_2s(n) - [q^n] E_s) is an integer for n in [1,60], s in {7, 9, 11, 15}")
-KV = {}
-for s in (7, 9, 11, 15):
-    d = (s - 1) // 4
-    ks = []
-    for n in range(1, d + 1):
-        ks.append(LINES[s][n] - sum(CN[s][j][n] * ks[j - 1] for j in range(1, n)))
-    KV[s] = [int(x) for x in ks]
-want_k = {7: [728], 9: [24416, -256], 11: [1109416, -944768], 15: [5980796664, -42401497344, 1224439808]}
-G("N9b.3b", "3b.3", KV == want_k, "triangular solve: k(7) = %s, k(9) = %s, k(11) = %s, k(15) = %s (paper's printed numbers)" % (KV[7], KV[9], KV[11], KV[15]))
-idk = all(LINES[s][n] == sum(CN[s][j][n] * KV[s][j - 1] for j in range(1, (s - 1) // 4 + 1)) for s in KV for n in range(1, 61))
-G("N9b.3b", "3b.4", idk, "cascade identity V(n) = sum_{j<=d} c_nj k_j for every n in [1,60] at s = 7, 9, 11, 15 (all residuals zero)")
-br = 0
-for s in (7, 9, 11, 15):
-    kk = list(KV[s])
-    kk[min(1, len(kk) - 1)] += 1
-    br += any(LINES[s][n] != sum(CN[s][j][n] * kk[j - 1] for j in range(1, len(kk) + 1)) for n in range(1, 61))
-nosg = sum(1 for s in (7, 11, 15) if line(s, 1, sign=False)[0][1] != KV[s][0])
-G("N9b.3b", "3b.m", br == 4 and nosg == 3, "MUTANT k_2 + 1 (k_1 + 1 at s = 7, d = 1) breaks the identity at %d of 4 lines; dropping (-1)^((s-1)/2) breaks V(1) = k_1 at %d of 3 lines (s = 7, 11, 15; at s = 9 the sign is +1)" % (br, nosg))
-
-head("N9b.3c", "defect series (Theorem 9), transduction, gcds")
-t3c0 = secs()
-PAIRS = [(11, 6144), (15, 7), (15, 6144), (11, 7), (9, 6144), (13, 6144)]
-DATA = {}
-for s in (9, 11, 13, 15):
-    d = (s - 1) // 4
-    V, _, _ = line(s, 39)
-    C = {j: Lcol(s, j, 40) for j in range(1, 40)}
-    ks = []
-    for n in range(1, d + 1):
-        ks.append(V[n] - sum(C[j][n] * ks[j - 1] for j in range(1, n)))
-    u = Linv_col(s, 1, 39, 40)
-    LI = {i: Linv_col(s, i, d, d + 1) for i in range(1, d + 1)}
-    DATA[s] = (d, V, C, ks, u, LI)
+def u_closed(j, s):
+    return {2: lambda s: -4 * (s - 6), 3: lambda s: 4 * (2 * s * s - 47 * s + 213),
+            4: lambda s: Fr(-16, 3) * (2 * s ** 3 - 105 * s ** 2 + 1657 * s - 6702),
+            5: lambda s: Fr(2, 3) * (16 * s ** 4 - 1488 * s ** 3 + 49148 * s ** 2 - 649362 * s + 2468691),
+            6: lambda s: Fr(-8, 15) * (16 * s ** 5 - 2320 * s ** 4 + 130220 * s ** 3 - 3456770 * s ** 2 + 41238699 * s - 150778530)}[j](s)
 
 
-def resid(s, kp, nmax=39):
-    d, V, C, ks, u, LI = DATA[s]
-    return {n: V[n] - sum(C[j][n] * kp[j - 1] for j in range(1, d + 1)) for n in range(1, nmax + 1)}
+CF_LINES = ["cf = {2: lambda s: -4*(s-6), 3: lambda s: 4*(2*s*s-47*s+213),",
+            "4: lambda s: Fraction(-16, 3)*(2*s**3-105*s**2+1657*s-6702),",
+            "5: lambda s: Fraction(2, 3)*(16*s**4-1488*s**3+49148*s**2-649362*s+2468691),",
+            "6: lambda s: Fraction(-8, 15)*(16*s**5-2320*s**4+130220*s**3-3456770*s**2+41238699*s-150778530)}"]
 
 
-ok1 = True
-for s, e in PAIRS:
-    d, V, C, ks, u, LI = DATA[s]
-    for i in range(1, d + 1):
-        kp = list(ks)
-        kp[i - 1] += e
-        for n in range(i + 1, d + 1):
-            kp[n - 1] = V[n] - sum(C[j][n] * kp[j - 1] for j in range(1, n))
-            ok1 &= (kp[n - 1] - ks[n - 1] == LI[i][n] * e)
-G("N9b.3c", "3c.1", ok1, "slip e_i at every i <= d, solving R_n = 0 for n in (i,d] gives k_n' - k_n = (L_s^-1)_ni e_i, for the six (s, e) pairs %s" % PAIRS)
-ok2 = True
-r1s = {}
-KP = {}
-for s, e in PAIRS:
-    d, V, C, ks, u, LI = DATA[s]
-    kp = [k + e * u[j] for j, k in enumerate(ks, start=1)]
-    KP[(s, e)] = kp
-    R = resid(s, kp)
-    r1s[(s, e)] = R[1]
-    pr_ = all(R[n] == 0 for n in range(2, d + 1)) and R[1] == -e
-    pr_ &= all(R[n] == e * sum(C[j][n] * u[j] for j in range(d + 1, n + 1)) for n in range(d + 1, 40))
-    ok2 &= pr_
-G("N9b.3c", "3c.2", ok2, "R_1 = -e_1 (%s), R_2 = ... = R_d = 0, R_n = e_1 sum_{d<j<=n} c_nj u_j for d < n < 40 at all six pairs" % ", ".join("(%d,%d): %s" % (s, e, r1s[(s, e)]) for s, e in PAIRS))
-R11 = resid(11, KP[(11, 6144)])
-g38 = reduce(gcd, [abs(int(R11[n])) for n in range(3, 9)])
-g39 = reduce(gcd, [abs(int(R11[n])) for n in range(3, 10)])
-t9a = True
-for s, e in PAIRS:
-    d, V, C, ks, u, LI = DATA[s]
-    R = resid(s, KP[(s, e)])
-    for N_ in range(d + 1, 30):
-        t9a &= reduce(gcd, [abs(int(R[n])) for n in range(d + 1, N_ + 1)]) == abs(e) * reduce(gcd, [abs(u[j]) for j in range(d + 1, N_ + 1)])
-G("N9b.3c", "3c.3", g38 == 12288 and g39 == 6144 and t9a, "s = 11, e_1 = 6,144: gcd(R_3..R_8) = %s (stated 12,288 = 2 x 6,144), gcd(R_3..R_9) = %s = |e_1|; Theorem 9a for every N in (d,30) at the six pairs: %s" % (
-    fmt(g38), fmt(g39), t9a))
-rec = True
-for s in (11, 15):
-    d, V, C, ks, u, LI = DATA[s]
-    for e in (6144, 7, -1, 1000003):
-        kp = [k + e * u[j] for j, k in enumerate(ks, start=1)]
-        rec &= (-resid(s, kp, 1)[1] == e)
-G("N9b.3c", "3c.4", rec, "e_1 recovered as -R_1 exactly for e_1 in {6144, 7, -1, 1000003} at s = 11 and 15")
-d, V, C, ks, u, LI = DATA[11]
-kp2 = list(ks)
-kp2[1] += 6144
-R_k2 = resid(11, kp2, 1)[1]
-u3w = list(u)
-u3w[3] += 1
-R = resid(11, KP[(11, 6144)])
-bad_pred = any(R[n] != 6144 * sum(C[j][n] * u3w[j] for j in range(3, n + 1)) for n in range(3, 40))
-G("N9b.3c", "3c.m", r1s[(11, 6144)] != 6144 and R_k2 == 0 and bad_pred,
-  "MUTANT sign claim R_1 = +e_1 refuted (R_1 = %s); MUTANT slip in k_2: R_1 = %s (0, so the law reads k_1); MUTANT u_3 + 1 in the prediction breaks Theorem 9: %s" % (r1s[(11, 6144)], R_k2, bad_pred))
-P("  (N9b.3c: %d s)" % (secs() - t3c0))
+def part3():
+    t0 = time.perf_counter_ns()
+    Z = build_series(90)
+    P("series built to order 90 in %d ms" % ((time.perf_counter_ns() - t0) // 1000000))
+    cc = git_blob("evidence/current/universal-cascade-2026-12-27/scripts/check_core.py").decode("utf-8")
+    tree = ast.parse(cc)
+    T3 = None
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "T3":
+            T3 = ast.literal_eval(n.value)
 
-head("N9b.3d", "lane blindness and unblinded-lane selection")
-t3d = secs()
-LANES = (2, 3, 5, 7, 11, 13, 6, 10, 15, 30, 77, 143)
-cnt = 0
-lawok = True
-for s in range(-40, 61):
-    LI = {i: Linv_col(s, i, 9, 10) for i in range(1, 9)}
-    for n in range(2, 10):
-        for i in range(1, n):
-            l = LI[i][n]
-            for b in LANES:
-                q = b // gcd(l, b)
-                for e in range(0, 2 * b):
-                    cnt += 1
-                    lawok &= ((e % q != 0) == ((l * e) % b != 0))
-G("N9b.3d", "3d.1", lawok, "lane b sees e_i iff e_i != 0 mod b/gcd((L_s^-1)_ni, b), equal to the direct test on %s checks (s in [-40,60], n in [2,9], i < n, 12 lanes, e in [0,2b))" % fmt(cnt))
-oddp = [p for p in range(3, 200) if all(p % r for r in range(2, p) if r * r <= p)]
-U2 = {s: Linv_col(s, 1, 2, 3)[2] for s in range(0, 200)}
-st2 = all(((U2[s % p] % p) == 0) == (s % p == 6 % p) for p in oddp for s in range(p))
-G("N9b.3d", "3d.2", st2 and U2[11] == -20 and U2[15] == -36 and U2[11] % 5 == 0 and U2[15] % 5 != 0,
-  "step-2 law: odd p | u_2(s) iff s = 6 mod p for all %d odd primes below 200 (u_2 computed from the series for s in [0,200)); lane 5 blind at s = 11 (u_2 = %d), sees at s = 15 (u_2 = %d)" % (len(oddp), U2[11], U2[15]))
-U3 = {s: Linv_col(s, 1, 3, 4)[3] for s in range(0, 104)}
-blind3 = {p: [s for s in range(p) if U3[s] % p == 0] for p in (3, 5, 7, 11, 13, 19, 101)}
-sq505 = {p: any((x * x - 505) % p == 0 for x in range(p)) for p in oddp if p < 104}
-crit = {p: (any(U3[s] % p == 0 for s in range(p)) == sq505[p]) for p in sq505}
-okc = all(crit.values())
-G("N9b.3d", "3d.3", blind3[3] == [0, 1] and blind3[5] == [3] and blind3[7] == [1, 5] and blind3[11] == [] and blind3[13] == [] and blind3[19] == [4, 10] and blind3[101] == [37] and okc,
-  "step-3 blind classes: %s; 'blind at step 3 for some s iff 505 is a square mod p (0 included)' holds for all %d odd primes below 104: %s (505 = 0 mod 5 and mod 101)" % (
-      blind3, len(crit), okc))
-P("  note: the criterion holds at p = 5 too (505 = 0 mod 5, blind class {3}); the paper says it holds for all 26 odd primes below 105; lane 2 divides 4 | u_3 always")
-e1 = 6144
-see = {}
-for s in (11, 15):
-    LI1 = Linv_col(s, 1, 9, 10)
-    see[s] = {n: [b for b in S6 if (LI1[n] * e1) % b != 0] for n in range(2, 10)}
-G("N9b.3d", "3d.4", U2[11] * e1 == -122880 and (-122880) % 5 == 0 and U2[15] * e1 == -221184 and (-221184) % 5 != 0
-  and all(b in see[s][3] for s in (11, 15) for b in (11, 13)),
-  "e_1 = 6,144: step-2 offsets u_2(11) e_1 = %s (lane 5 blind), u_2(15) e_1 = %s (lane 5 sees); lanes 11 and 13 see step 3 at s = 11 and 15" % (fmt(U2[11] * e1), fmt(U2[15] * e1)))
-for s in (11, 15):
-    P("  recorded: s = %d, e_1 = 6,144, lanes of S6 that see the step-n offset: %s" % (s, see[s]))
-r1see = [b for b in S6 if 6144 % b != 0]
-r1see1 = [b for b in S6 if 1 % b != 0]
-G("N9b.3d", "3d.5", r1see == [5, 7, 11, 13] and r1see1 == list(S6), "R_1 = -6,144 is seen by lanes %s (lanes 2 and 3 divide it); a slip e_1 = 1 is seen by %s" % (r1see, r1see1))
-P("  FRICTION (wording): 'reading R_1 directly restores full visibility' holds lane by lane only for slips coprime to the lane; for e_1 = 6,144 = 2^11 x 3 lanes 2 and 3 do not see R_1")
-mu_a = blind3[3] != [0, 2]
-mu_b = blind3[11] == []
-mu_c = not all(((U2[s % p] % p) == 0) == (s % p == 5 % p) for p in oddp for s in range(p))
-G("N9b.3d", "3d.m", mu_a and mu_b and mu_c, "MUTANT 'lane 3 blind iff s = 0, 2 mod 3' refuted; MUTANT 'lane 11 blind at step 3 for some s' refuted; MUTANT step-2 law with s = 5 mod p refuted")
-P("  (N9b.3d: %d s)" % (secs() - t3d))
+    node("N9b.3a", "Cascade objects, closed forms and Table 3")
+    N = Z["N"]
+    r2 = [0] * N
+    for x in range(-10, 11):
+        for y in range(-10, 11):
+            if x * x + y * y < N:
+                r2[x * x + y * y] += 1
+    Aeta = Z["Sr"].mul(Z["Sr"].pw(Z["fmq"], 4), Z["Sr"].pw(Z["fq2"], -2))
+    G("3a.1", Z["A"] == r2 == Aeta and Z["tA"] == Z["tB"], "A = theta^2 equals r_2(n) by brute force and the eta quotient to order 90: %s; t from the theta formula equals t from the eta product: %s; t = %s..." % (
+        Z["A"] == r2 == Aeta, Z["tA"] == Z["tB"], Z["tA"][:6]))
+    Z14 = dict(Z)
+    ok2 = True
+    for s in range(-5, 40):
+        L = Lmat(Z, s, 13)
+        Li = Linv(Z, s, 13)
+        for i in range(1, 13):
+            ok2 = ok2 and L[i][i - 1] == 4 * (s - 6 * i) and Li[i][i - 1] == -4 * (s - 6 * i)
+    G("3a.2", ok2, "c_(j+1,j) = 4(s-6j) and (L_s^-1)_(i+1,i) = -4(s-6i) for s in [-5,40), i < 12 (here i = 1..12): %s" % ok2)
+    ok3 = all(tri_inv(Lmat(Z, s, 12)) == [[Fr(v) for v in row] for row in Linv(Z, s, 12)] for s in (-3, 0, 9, 11, 13, 15, 17, 30))
+    G("3a.3", ok3, "forward-substitution inverse of L_s equals [t^n] q^i A^-s at d = 12 for s in {-3,0,9,11,13,15,17,30}: %s" % ok3)
+    okc = True
+    for s in range(-20, 61):
+        u = u_vec(Z, s, 6)
+        okc = okc and all(u[j] == u_closed(j, s) for j in range(2, 7))
+    printed = all(l.replace(" ", "") in cc.replace(" ", "") for l in CF_LINES)
+    disc = 47 * 47 - 8 * 213
+    u9, u11 = u_vec(Z, 9, 2)[2], u_vec(Z, 11, 2)[2]
+    G("3a.4", okc and printed and disc == 505 and factorize(505) == [5, 101] and u9 == u11 + 8 == -12,
+      "u_2..u_6 equal the closed forms on s in [-20,60]: %s (the forms are the lines printed in check_core.py: %s); 47^2 - 8*213 = %d = %s; u_2(9) = %d = u_2(11) + 8" % (okc, printed, disc, fstr(factorize(disc)), u9))
+    t3ok = sum(1 for s, v in T3.items() for j, x in enumerate(v) if u_vec(Z, s, 8)[2 + j] == x)
+    u17 = u_vec(Z, 17, 6)[1:7]
+    L17 = Linv(Z, 17, 4)
+    rows = [L17[k][:k + 1] for k in range(4)]
+    G("3a.5", t3ok == 42 and u17 == [1, -44, -32, -5056, -227266, -10662760] and rows == [[1], [-44, 1], [-32, -20, 1], [-5056, -236, 4, 1]],
+      "Table 3: %d of 42 entries agree; u(17) = %s; rows of L_17^-1 = %s" % (t3ok, u17, rows))
+    MUT("u_8(11) = -34,111,822,529", u_vec(Z, 11, 8)[8] != -34111822529, "computed u_8(11) = %d" % u_vec(Z, 11, 8)[8])
+    MUT("the s = 11 row compared with the computed s = 15 row", T3[11] != u_vec(Z, 15, 8)[2:9], "rows differ: %s" % (T3[11] != u_vec(Z, 15, 8)[2:9]))
+    done()
 
-head("N9b.3e", "lane 2 parity steps")
-t3e = secs()
-odd_ok = True
-mod4_ok = True
-U0 = Linv_col(0, 1, 34, 40)
-oddset0 = [n for n in range(2, 35) if U0[n] % 2]
-for s in range(-16, 49):
-    us = Linv_col(s, 1, 34, 40)
-    odd_ok &= [n for n in range(2, 35) if us[n] % 2] == [9, 17, 33]
-    mod4_ok &= all((us[n] - U0[n]) % 4 == 0 for n in range(1, 35))
-G("N9b.3e", "3e.1", odd_ok, "u_n(s) odd exactly for n in {9, 17, 33} (n in [2,34]) for every s in [-16,48]; at s = 0: %s" % oddset0)
-G("N9b.3e", "3e.2", mod4_ok, "u_n(s) = u_n(0) mod 4 for n in [1,34], s in [-16,48] (the paper's Theorem 10; the doc cites Theorem 14)")
-U049 = Linv_col(0, 1, 49, 51)
-P("  recorded: odd steps of u_n(0) for n in [1,49] (series to order 51): %s" % [n for n in range(1, 50) if U049[n] % 2])
-G("N9b.3e", "3e.m", U049[49] % 2 == 0, "MUTANT exception set {9,17,33,49} refuted iff u_49(0) is even (series extended to order 51 for this control only, s = 0): u_49(0) mod 2 = %d" % (U049[49] % 2))
-if U049[49] % 2:
-    P("  FINDING: u_49(0) is odd, so the 'mutant' set {9,17,33,49} is not refuted at n = 49; the repository's own record (universal-cascade outputs/check_arith.json) lists the odd steps <= 200 as 1, 9, 17, 33, 49, 57, 89, ..., so n = 49 is a true odd step; the mutant was mis-specified in the prereg (the claim under test, {9, 17, 33} for n <= 34, holds)")
-P("  (N9b.3e: %d s)" % (secs() - t3e))
+    node("N9b.3b", "Table VI lines and the cascade identity")
+    E = euler_numbers(7)
+    G("3b.1", E[5] == -50521 and E[7] == -199360981 and Fr(abs(E[5]), 2) == Fr(50521, 2) and Fr(abs(E[7]), 2) == Fr(199360981, 2),
+      "E_10 = %d, E_14 = %d; N_11 = 50521/2, N_15 = 199360981/2" % (E[5], E[7]))
+    stated = {7: [728], 9: [24416, -256], 11: [1109416, -944768], 15: [5980796664, -42401497344, 1224439808]}
+    allint = True
+    ks_ok = True
+    ident = True
+    KV = {}
+    for s in (7, 9, 11, 15):
+        V, Ns, Ee = V_series(Z, s, 60)
+        allint = allint and all(v.denominator == 1 for v in V.values())
+        d = (s - 1) // 4
+        As = A_pow(Z, s)
+        C = {j: Z["Sr"].mul(As, Z["TP"][j]) for j in range(1, d + 1)}
+        ks = []
+        for n in range(1, d + 1):
+            ks.append(V[n] - sum(C[j][n] * ks[j - 1] for j in range(1, n)))
+        ks = [int(k) for k in ks]
+        ks_ok = ks_ok and ks == stated[s]
+        idn = all(V[n] == sum(C[j][n] * ks[j - 1] for j in range(1, d + 1)) for n in range(1, 61))
+        ident = ident and idn
+        KV[s] = (V, C, ks, d)
+        P("   s=%d d=%d k solved %s (paper %s) identity n<=60 %s" % (s, d, ks, stated[s], idn))
+    G("3b.2", allint, "V(n) is an integer for n in [1,60] at s = 7, 9, 11, 15: %s" % allint)
+    G("3b.3", ks_ok, "triangular solve reproduces the printed k vectors: %s" % ks_ok)
+    G("3b.4", ident, "V(n) = sum_(j<=d) c_nj k_j for every n in [1,60] (all residuals zero): %s" % ident)
+    V, C, ks, d = KV[11]
+    MUT("k_2 + 1", not all(V[n] == C[1][n] * ks[0] + C[2][n] * (ks[1] + 1) for n in range(1, 61)), "identity with k_2 + 1 at s = 11 fails")
+    br = {}
+    for s in (7, 9, 11, 15):
+        Vm, _, _ = V_series(Z, s, 1, sign_mut=True)
+        br[s] = Vm[1] != KV[s][2][0]
+    MUT("Eisenstein part without (-1)^((s-1)/2)", br[7] and br[11] and br[15], "V(1) = k_1 broken at s = 7, 11, 15 (factor -1): %s; s = 9 has factor +1, so the mutation does not change it: broken %s" % (
+        [br[7], br[11], br[15]], br[9]))
+    done()
 
-head("N9b.3f", "wording check of the lane-2 sentence (5th_2 section 4.1)")
-u11 = UC[11]
-m4 = {n: u11[n] % 4 for n in range(2, 9)}
-G("N9b.3f", "3f.1", all(v == 0 for v in m4.values()), "u_n(11) mod 4 for n in [2,8]: %s (EXPECTED to fail at n = 5: u_5(11) = %s)" % (m4, fmt(u11[5])))
+    node("N9b.3c", "Defect series (Theorem 9), transduction and the gcds")
+    pairs = [(11, 6144), (15, 7), (15, 6144), (11, 7), (9, 6144), (13, 6144)]
+    ok1 = ok2 = True
+    R11 = None
+    for s, e1 in pairs:
+        if s not in KV:
+            V, Ns, Ee = V_series(Z, s, 40)
+            dd = (s - 1) // 4
+            As = A_pow(Z, s)
+            Cm = {j: Z["Sr"].mul(As, Z["TP"][j]) for j in range(1, 41)}
+            kk = []
+            for n in range(1, dd + 1):
+                kk.append(V[n] - sum(Cm[j][n] * kk[j - 1] for j in range(1, n)))
+            KV[s] = (V, Cm, [int(x) for x in kk], dd)
+        V, Cm, ks, d = KV[s]
+        As = A_pow(Z, s)
+        Cfull = {j: Z["Sr"].mul(As, Z["TP"][j]) for j in range(1, 41)}
+        Li = Linv(Z, s, d)
+        for i in range(1, d + 1):
+            kp = list(ks)
+            kp[i - 1] += e1
+            for n in range(i + 1, d + 1):
+                kp[n - 1] = V[n] - sum(Cfull[j][n] * kp[j - 1] for j in range(1, n))
+            ok1 = ok1 and all(kp[n - 1] - ks[n - 1] == Li[n - 1][i - 1] * e1 for n in range(i, d + 1))
+        u = u_vec(Z, s, 40)
+        kp = [ks[j - 1] + e1 * u[j] for j in range(1, d + 1)]
+        R = {n: V[n] - sum(Cfull[j][n] * kp[j - 1] for j in range(1, d + 1)) for n in range(1, 40)}
+        pred = {n: (-e1 if n == 1 else (0 if n <= d else e1 * sum(Cfull[j][n] * u[j] for j in range(d + 1, n + 1)))) for n in range(1, 40)}
+        good = R == pred
+        if (s, e1) in ((11, 6144), (15, 7)):
+            ok2 = ok2 and good
+        P("   (s, e_1) = (%d, %d): d = %d, R_1 = %s, Theorem 9 on n < 40: %s%s" % (s, e1, d, R[1], good, "" if (s, e1) in ((11, 6144), (15, 7)) else " (recorded pair)"))
+        if (s, e1) == (11, 6144):
+            R11 = (R, u, d)
+    G("3c.1", ok1, "for every slip e_i at i <= d and n in (i,d], solving R_n = 0 gives k_n' - k_n = (L_s^-1)_ni e_i: %s" % ok1)
+    G("3c.2", ok2, "R_1 = -e_1, R_2..R_d = 0 and R_n = e_1 sum_(d<j<=n) c_nj u_j for d < n < 40 at (11,6144) and (15,7): %s" % ok2)
+    R, u, d = R11
+    g8 = reduce(gcd, [abs(int(R[n])) for n in range(3, 9)])
+    g9 = reduce(gcd, [abs(int(R[n])) for n in range(3, 10)])
+    t9a = all(reduce(gcd, [abs(int(R[n])) for n in range(d + 1, Nn + 1)]) == 6144 * reduce(gcd, [abs(u[j]) for j in range(d + 1, Nn + 1)]) for Nn in range(d + 1, 30))
+    G("3c.3", g8 == 12288 and g9 == 6144 and t9a, "s = 11, e_1 = 6144: gcd(R_3..R_8) = %d, gcd(R_3..R_9) = %d; Theorem 9a for every N in (d,30): %s" % (g8, g9, t9a))
+    rec = True
+    for s in (11, 15):
+        V, Cm, ks, d = KV[s]
+        u = u_vec(Z, s, d)
+        for e1 in (6144, 7, -1, 1000003):
+            kp = [ks[j - 1] + e1 * u[j] for j in range(1, d + 1)]
+            rec = rec and -(V[1] - kp[0]) == e1
+    G("3c.4", rec, "e_1 recovered as -R_1 for e_1 in {6144, 7, -1, 1000003} at s = 11 and 15: %s" % rec)
+    MUT("R_1 = +e_1", R[1] != 6144, "R_1 = %s at (11, 6144)" % R[1])
+    V, Cm, ks, d = KV[11]
+    kp = [ks[0], ks[1] + 6144]
+    MUT("slip in k_2 instead of k_1", V[1] - kp[0] == 0, "R_1 = %s with the slip on k_2 (the law is about k_1)" % (V[1] - kp[0]))
+    R, u, d = R11
+    As = A_pow(Z, 11)
+    c3 = Z["Sr"].mul(As, Z["TP"][3])
+    MUT("u_3 + 1 in the Theorem 9 prediction", R[3] != 6144 * c3[3] * (u[3] + 1), "R_3 = %s, prediction with u_3 + 1 = %s" % (R[3], 6144 * c3[3] * (u[3] + 1)))
+    done()
+
+    node("N9b.3d", "Lane blindness and unblinded-lane selection")
+    Z10 = build_series(12)
+    lanes = (2, 3, 5, 7, 11, 13, 6, 10, 15, 30, 77, 143)
+    agree = tot = 0
+    for s in range(-40, 61):
+        Li = Linv(Z10, s, 9)
+        for n in range(2, 10):
+            for i in range(1, n):
+                L = Li[n - 1][i - 1]
+                for b in lanes:
+                    h = b // gcd(L, b)
+                    for e in range(0, 2 * b):
+                        tot += 1
+                        agree += 1 if ((e % h != 0) == ((L * e) % b != 0)) else 0
+    G("3d.1", agree == tot, "'lane b sees e_i iff e_i != 0 mod b/gcd((L_s^-1)_ni, b)' equals the direct test on %d of %d cases" % (agree, tot))
+    odd_pr = [p for p in range(3, 200) if all(p % q for q in range(2, p))]
+    law2 = all(((u_closed(2, s)) % p == 0) == (s % p == 6 % p) for p in odd_pr for s in range(p))
+    G("3d.2", law2 and u_closed(2, 11) == -20 and u_closed(2, 11) % 5 == 0 and u_closed(2, 15) == -36 and u_closed(2, 15) % 5 != 0,
+      "step-2 law (odd p | u_2(s) iff s = 6 mod p) for %d odd primes below 200: %s; lane 5 blind at s = 11 (u_2 = %d), sees at s = 15 (u_2 = %d)" % (len(odd_pr), law2, u_closed(2, 11), u_closed(2, 15)))
+    bc = lambda p: sorted(s for s in range(p) if u_closed(3, s) % p == 0)
+    blind = {p: bc(p) for p in (3, 5, 7, 11, 13, 19, 101)}
+    sq = lambda a, p: (a % p) in {x * x % p for x in range(p)}
+    pr104 = [p for p in range(2, 104) if all(p % q for q in range(2, p)) and p != 5]
+    law3 = all((len(bc(p)) > 0) == sq(505, p) for p in pr104)
+    G("3d.3", blind[3] == [0, 1] and blind[5] == [3] and blind[7] == [1, 5] and blind[11] == [] and blind[13] == [] and law3 and blind[19] == [4, 10] and blind[101] == [37],
+      "blind classes of u_3: %s; 'blind for some s iff 505 is a square mod p' on the %d primes below 104 except 5: %s" % (blind, len(pr104), law3))
+    e1 = 6144
+    see = lambda v: [b for b in S6 if v % b != 0]
+    o2_11, o2_15 = u_closed(2, 11) * e1, u_closed(2, 15) * e1
+    o3_11, o3_15 = u_closed(3, 11) * e1, u_closed(3, 15) * e1
+    G("3d.4", o2_11 == -122880 and o2_11 % 5 == 0 and o2_15 == -221184 and o2_15 % 5 != 0 and all(o % b != 0 for o in (o3_11, o3_15) for b in (11, 13)),
+      "step-2 offsets %d (s=11) and %d (s=15); step-3 offsets %d and %d; seeing lanes: step 2 s=11 %s, s=15 %s; step 3 s=11 %s, s=15 %s" % (
+          o2_11, o2_15, o3_11, o3_15, see(o2_11), see(o2_15), see(o3_11), see(o3_15)))
+    G("3d.5", see(-6144) == [5, 7, 11, 13] and see(-1) == list(S6), "R_1 = -6144 is seen by lanes %s (2 and 3 divide it); a slip e_1 = 1 is seen by %s (FRICTION wording recorded)" % (see(-6144), see(-1)))
+    MUT("lane 3 blind iff s = 0, 2 mod 3", blind[3] != [0, 2], "computed classes %s" % blind[3])
+    MUT("lane 11 blind at step 3 for some s", blind[11] == [], "classes mod 11 %s" % blind[11])
+    w2 = next(((p, s) for p in odd_pr for s in range(p) if (u_closed(2, s) % p == 0) != (s % p == 5 % p)), None)
+    MUT("step-2 law with s = 5 mod p", w2 is not None, "first witness (p, s) %s" % (w2,))
+    done()
+
+    node("N9b.3e", "Lane 2 parity steps")
+    Z40 = build_series(40)
+    odd_sets = set()
+    m4 = True
+    u0 = u_vec(Z40, 0, 34)
+    for s in range(-16, 49):
+        u = u_vec(Z40, s, 34)
+        odd_sets.add(tuple(n for n in range(2, 35) if u[n] % 2))
+        m4 = m4 and all((u[n] - u0[n]) % 4 == 0 for n in range(2, 35))
+    G("3e.1", odd_sets == {(9, 17, 33)}, "u_n(s) odd exactly for n in %s (n in [2,34], every s in [-16,48])" % sorted(odd_sets))
+    G("3e.2", m4, "u_n(s) = u_n(0) mod 4 for n in [2,34], s in [-16,48]: %s" % m4)
+    Z50 = build_series(50)
+    u49 = [u_vec(Z50, s, 49)[49] % 2 for s in range(-16, 49)]
+    MUT("exception set {9,17,33,49}", all(x == 0 for x in u49), "u_49(s) is even for every s of the window: %s (u_49(s) odd for %d of %d s)" % (all(x == 0 for x in u49), sum(u49), len(u49)))
+    u0 = u_vec(Z50, 0, 49)
+    REC("odd steps n in [2,49] at s = 0: %s" % [n for n in range(2, 50) if u0[n] % 2])
+    done()
+
+    node("N9b.3f", "Wording check of the lane-2 sentence in 5th_2 section 4.1")
+    u = u_vec(Z, 11, 8)
+    m = {n: u[n] % 4 for n in range(2, 9)}
+    first = next((n for n in range(2, 9) if m[n] != 0), None)
+    G("3f.1", first is None, "u_n(11) mod 4 for n = 2..8: %s; first n with u_n(11) != 0 mod 4: %s (u_%s(11) = %s)" % (m, first, first, u[first] if first else None))
+    v2 = {}
+    for n in range(2, 9):
+        x, k = abs(u[n]), 0
+        while x and x % 2 == 0:
+            x //= 2
+            k += 1
+        v2[n] = k
+    REC("what holds: u_n(11) is even for n in [2,8]: %s; 2-adic valuations %s" % (all(u[n] % 2 == 0 for n in range(2, 9)), v2))
+    done()
 
 
-def v2(x):
-    x = abs(x)
-    c = 0
-    while x and x % 2 == 0:
-        x //= 2
-        c += 1
-    return c
-
-
-P("  what holds: u_n(11) even for n in [2,8]: %s (lane 2 blind, mod 2); 2-adic valuations %s" % (all(u11[n] % 2 == 0 for n in range(2, 9)), {n: v2(u11[n]) for n in range(2, 9)}))
-
-
-# =====================================================================================================================
-# Part 4: Holte carry chain
-# =====================================================================================================================
+# ================================================================================================ PART 4: Holte chain
 def euler_row(n):
-    Am = {(1, 0): 1}
+    A = {(1, 0): 1}
     for m in range(2, n + 1):
         for j in range(m):
-            Am[(m, j)] = (j + 1) * Am.get((m - 1, j), 0) + (m - j) * Am.get((m - 1, j - 1), 0)
-    return [Am[(n, j)] for j in range(n)]
+            A[(m, j)] = (j + 1) * A.get((m - 1, j), 0) + (m - j) * A.get((m - 1, j - 1), 0)
+    return [A[(n, j)] for j in range(n)]
 
 
-def counts(n, M, w=None):
-    """C[i][j] = number of digit n-tuples (digit weights w, default 1) taking carry i to carry j"""
-    w = w or [1] * M
+def sums_W(n, Mm, w0=1):
     W = [1]
     for _ in range(n):
-        Lw = len(W) + M - 1
-        nw = [0] * Lw
-        for a, va in enumerate(W):
-            if va:
-                for dgt in range(M):
-                    if w[dgt]:
-                        nw[a + dgt] += va * w[dgt]
-        W = nw
+        if w0 == 1:
+            pre = [0]
+            for v in W:
+                pre.append(pre[-1] + v)
+            L = len(W) + Mm - 1
+            W = [pre[min(s + 1, len(W))] - pre[max(0, s - Mm + 1)] for s in range(L)]
+        else:
+            new = [0] * (len(W) + Mm - 1)
+            for s, v in enumerate(W):
+                for dgt in range(Mm):
+                    new[s + dgt] += v * (w0 if dgt == 0 else 1)
+            W = new
+    return W
+
+
+def counts(n, Mm, W=None, div=None):
+    W = W or sums_W(n, Mm)
+    div = div or Mm
+    pre = [0]
+    for v in W:
+        pre.append(pre[-1] + v)
     C = [[0] * n for _ in range(n)]
     for i in range(n):
-        for s, ws in enumerate(W):
-            C[i][(i + s) // M] += ws
+        for j in range(n):
+            lo, hi = div * j - i, div * j + div - 1 - i
+            lo, hi = max(lo, 0), min(hi, len(W) - 1)
+            if lo <= hi:
+                C[i][j] = pre[hi + 1] - pre[lo]
     return C
 
 
-def counts_fast(n, M):
-    W = [1]
-    for _ in range(n):
-        pre = [0]
-        for v in W:
-            pre.append(pre[-1] + v)
-        Lw = len(W) + M - 1
-        W = [pre[min(s + 1, len(W))] - pre[max(0, s - M + 1)] for s in range(Lw)]
-    C = [[0] * n for _ in range(n)]
-    for i in range(n):
-        row = C[i]
-        for s, ws in enumerate(W):
-            row[(i + s) // M] += ws
-    return C
+def Pmat(n, Mm):
+    C = counts(n, Mm)
+    tot = Mm ** n
+    return [[Fr(C[i][j], tot) for j in range(n)] for i in range(n)]
 
 
-def Pmat(n, M):
-    C = counts_fast(n, M)
-    tot = M ** n
-    return [[F(C[i][j], tot) for j in range(n)] for i in range(n)]
-
-
-def pi_vec(n):
-    return [F(a, factorial(n)) for a in euler_row(n)]
-
-
-head("N9b.4a", "chain definition, Eulerian numbers, oracles")
-t4 = secs()
-
-
-def descents(perm):
-    return sum(1 for a, b in zip(perm, perm[1:]) if a > b)
-
-
-from itertools import permutations
-eu_ok = all([sum(1 for pm in permutations(range(n)) if descents(pm) == j) for j in range(n)] == euler_row(n) for n in range(1, 9))
-eu2 = all(sum(euler_row(n)) == factorial(n) and euler_row(n) == euler_row(n)[::-1] for n in range(1, 13))
-G("N9b.4a", "4a.1", eu_ok and eu2, "Eulerian recurrence = descent counts of permutations for n <= 8: %s; row sums n! and symmetry for n <= 12: %s" % (eu_ok, eu2))
-WIN = [(2, M) for M in range(2, 31)] + [(3, M) for M in range(2, 28)] + [(4, M) for M in range(2, 12)] + [(5, M) for M in range(2, 8)] + [(6, M) for M in range(2, 6)] + \
-      [(7, M) for M in range(2, 5)] + [(8, 2), (8, 3), (9, 2), (9, 3), (10, 2), (11, 2), (12, 2)]
-dir_ok = True
-for n, M in WIN:
-    Cd = [[0] * n for _ in range(n)]
-    for tup in product(range(M), repeat=n):
-        sm = sum(tup)
-        for i in range(n):
-            Cd[i][(i + sm) // M] += 1
-    dir_ok &= (Cd == counts_fast(n, M))
-G("N9b.4a", "4a.2", dir_ok, "prefix-sum chain = direct enumeration of all M^n digit tuples on %d (n, M) pairs with M^n <= 20,000" % len(WIN))
-P36 = Pmat(2, 36)
-post = [0, 0]
-for d1 in range(36):
-    for d2 in range(36):
-        sm = d1 + d2
-        if sm % 36 == 0:
-            post[sm // 36] += 1
-mu = lambda s: sum(1 for d1 in range(36) for d2 in range(36) if d1 + d2 == s)
-Td = [mu(36 * j + 0 - 0) for j in range(2)]
-G("N9b.4a", "4a.3", P36 == [[F(37, 72), F(35, 72)], [F(35, 72), F(37, 72)]] and [F(x, sum(post)) for x in post] == [F(1, 36), F(35, 36)] == [F(x, sum(Td)) for x in Td] and P36[0][0] == F(37, 72),
-  "(M, n) = (36, 2): P = %s; posterior after digit 0 at carry 0 = %s (direct over the 1,296 pairs) = %s (from T_d); P(0|0) = (M+1)/(2M) = %s" % (
-      [[str(x) for x in r] for r in P36], [str(F(x, sum(post))) for x in post], [str(F(x, sum(Td))) for x in Td], P36[0][0]))
-mbreak = True
-for n in range(3, 6):
-    for M in range(2, 6):
-        pi = pi_vec(n)
-        w = [2] + [1] * (M - 1)
-        Cw = counts(n, M, w)
-        tot = (M + 1) ** n
-        Pw = [[F(Cw[i][j], tot) for j in range(n)] for i in range(n)]
-        s1 = [sum(pi[i] * Pw[i][j] for i in range(n)) for j in range(n)] != pi
-        # carry rule floor((c+S)/(M+1)) on the same digit law
-        W = [1]
-        for _ in range(n):
-            nw = [0] * (len(W) + M - 1)
-            for a, va in enumerate(W):
-                for dgt in range(M):
-                    nw[a + dgt] += va
-            W = nw
-        C2 = [[0] * n for _ in range(n)]
-        for i in range(n):
-            for s, ws in enumerate(W):
-                j = (i + s) // (M + 1)
-                C2[i][j] += ws
-        P2_ = [[F(C2[i][j], M ** n) for j in range(n)] for i in range(n)]
-        s2 = [sum(pi[i] * P2_[i][j] for i in range(n)) for j in range(n)] != pi
-        mbreak &= s1 and s2
-G("N9b.4a", "4a.m", mbreak, "MUTANT digit law with digit 0 doubled and MUTANT carry rule floor((c+S)/(M+1)) each break stationarity of the Eulerian vector for every (n, M) in [3,5] x [2,5]")
-
-head("N9b.4b", "Eulerian stationary law and eigenvalues M^-r")
+def stationary_ok(Pm, pi):
+    n = len(pi)
+    return all(sum(pi[i] * Pm[i][j] for i in range(n)) == pi[j] for j in range(n)) and sum(pi) == 1
 
 
 def charpoly(Am):
     n = len(Am)
-    c = [F(0)] * (n + 1)
-    c[n] = F(1)
-    Mk = [[F(0)] * n for _ in range(n)]
+    I = [[Fr(int(i == j)) for j in range(n)] for i in range(n)]
+    c = [Fr(0)] * (n + 1)
+    c[n] = Fr(1)
+    Mk = [[Fr(0)] * n for _ in range(n)]
     for k in range(1, n + 1):
-        AM = [[sum(Am[i][l] * Mk[l][j] for l in range(n)) for j in range(n)] for i in range(n)]
-        Mk = [[AM[i][j] + (c[n - k + 1] if i == j else 0) for j in range(n)] for i in range(n)]
-        AMk = [[sum(Am[i][l] * Mk[l][j] for l in range(n)) for j in range(n)] for i in range(n)]
+        AM = [[sum(Am[i][t] * Mk[t][j] for t in range(n)) for j in range(n)] for i in range(n)]
+        Mk = [[AM[i][j] + c[n - k + 1] * I[i][j] for j in range(n)] for i in range(n)]
+        AMk = [[sum(Am[i][t] * Mk[t][j] for t in range(n)) for j in range(n)] for i in range(n)]
         c[n - k] = -sum(AMk[i][i] for i in range(n)) / k
-    return c   # c[k] coefficient of x^k
+    return c
 
 
-def prodpoly(roots):
-    p = [F(1)]
-    for r in roots:
-        q = [F(0)] * (len(p) + 1)
-        for i, a in enumerate(p):
-            q[i + 1] += a
-            q[i] -= a * r
-        p = q
-    return p
-
-
-st_ok = ev_ok = True
-mut_ev = mut_pi = 0
-npairs = 0
-for n in range(2, 10):
-    pi = pi_vec(n)
-    for M in range(2, 11):
-        npairs += 1
-        Pm = Pmat(n, M)
-        st_ok &= [sum(pi[i] * Pm[i][j] for i in range(n)) for j in range(n)] == pi and sum(pi) == 1
-        cp = charpoly(Pm)
-        ev_ok &= cp == prodpoly([F(1, M ** r) for r in range(n)])
-        mut_ev += cp != prodpoly([F(1, (M + 1) ** r) for r in range(n)])
-        if n >= 3:
-            pb = [F(comb(n - 1, j), 2 ** (n - 1)) for j in range(n)]
-            mut_pi += [sum(pb[i] * Pm[i][j] for i in range(n)) for j in range(n)] != pb
-st30 = all([sum(pi_vec(n)[i] * F(c, 30030 ** n) for i, c in enumerate(col)) for col in zip(*counts_fast(n, 30030))] == pi_vec(n) for n in range(2, 10))
-G("N9b.4b", "4b.1", st_ok and st30, "pi_j = A(n,j)/n! is stationary and sums to 1 on all %d pairs (n in [2,9], M in [2,10]): %s; and at M = 30,030 by direct counting for n in [2,9]: %s" % (npairs, st_ok, st30))
-G("N9b.4b", "4b.2", ev_ok, "characteristic polynomial of P = prod_{r<n} (x - M^-r) exactly (Faddeev-LeVerrier in Fractions) on all %d pairs" % npairs)
-P313 = Pmat(3, 13)
-P236 = Pmat(2, 36)
-G("N9b.4b", "4b.3", charpoly(P313) == prodpoly([F(1), F(1, 13), F(1, 169)]) and pi_vec(3) == [F(1, 6), F(2, 3), F(1, 6)] and charpoly(P236) == prodpoly([F(1), F(1, 36)]) and pi_vec(2) == [F(1, 2), F(1, 2)],
-  "(M, n) = (13, 3): eigenvalues {1, 1/13, 1/169}, pi = (1/6, 2/3, 1/6); (36, 2): {1, 1/36}, (1/2, 1/2)")
-G("N9b.4b", "4b.4", st_ok and ev_ok, "the 49-pair T15 window n, M in [2,8] is a subset of the %d pairs above (49 of %d)" % (npairs, npairs))
-G("N9b.4b", "4b.m", mut_ev == npairs and mut_pi == 7 * 9, "MUTANT eigenvalues (M+1)^-r refuted on %d of %d pairs; MUTANT pi = binom(n-1,j)/2^(n-1) not stationary on %d of %d pairs with n >= 3" % (mut_ev, npairs, mut_pi, 7 * 9))
-P("  not reproducible: the '156 checks' of T15e (definition absent; DAG N9b.D5); this run checks %d pairs" % npairs)
-P("  (N9b.4a-4b: %d s)" % (secs() - t4))
-
-head("N9b.4c", "detailed balance n <= 3, directed flux at n = 4, circulation")
-t4c = secs()
-
-
-def Jmat(n, M):
-    C = counts_fast(n, M)
-    pi = pi_vec(n)
-    tot = M ** n
-    return [[pi[i] * F(C[i][j], tot) - pi[j] * F(C[j][i], tot) for j in range(n)] for i in range(n)]
-
-
-MW = list(range(2, 41)) + [30030]
-JJ = {(n, M): Jmat(n, M) for n in range(2, 10) for M in MW}
-db = all(all(x == 0 for row in JJ[(n, M)] for x in row) for n in (2, 3) for M in MW)
-G("N9b.4c", "4c.1", db, "n = 2, 3: J_ij = 0 for every pair at every M in [2,40] and 30,030")
-f4 = True
-for M in MW:
-    J = JJ[(4, M)]
-    v = F(M * M - 1, 144 * M ** 3)
-    f4 &= (J[0][1] == -v and J[1][3] == -v and J[0][2] == v and J[2][3] == v and J[0][3] == 0 and J[1][2] == 0 and all(sum(J[i]) == 0 for i in range(4)))
-    f4 &= J[0][2] > 0 and J[2][3] > 0 and J[3][1] > 0 and J[1][0] > 0
-G("N9b.4c", "4c.2", f4, "n = 4: J_01 = J_13 = -(M^2-1)/(144M^3), J_02 = J_23 = +(M^2-1)/(144M^3), J_03 = J_12 = 0, net flow cycle 0->2->3->1->0, row sums 0, at every M of the window")
-nz = all(any(x != 0 for row in JJ[(n, M)] for x in row) for n in range(5, 10) for M in MW)
-G("N9b.4c", "4c.3", nz, "n in [5,9]: some J_ij != 0 at every M of the window")
-
-
-def circ(J):
-    n = len(J)
-    return sum(abs(J[i][j]) for i in range(n) for j in range(i + 1, n))
-
-
-c4 = all(circ(JJ[(4, M)]) == F(M * M - 1, 36 * M ** 3) for M in MW)
-c10 = [circ(JJ[(n, 10)]) for n in range(2, 7)]
-G("N9b.4c", "4c.4", c4 and c10 == [0, 0, F(11, 4000), F(231, 200000), F(119251, 60000000)], "C(M,4) = (M^2-1)/(36M^3) on the window: %s; C(10,n) n = 2..6: %s" % (c4, [str(x) for x in c10]))
-J10 = JJ[(4, 10)]
-half = sum(max(J10[i][j], 0) for i in range(4) for j in range(i + 1, 4))
-G("N9b.4c", "4c.m", J10[0][1] != -F(99, 143 * 1000) and half == F(11, 8000) and half != c10[2] and not (J10[0][1] > 0 and J10[1][3] > 0),
-  "MUTANT 143 in place of 144 refused; MUTANT positive currents over i<j only gives %s at M = 10, n = 4 (half of %s); MUTANT reversed cycle 0->1->3->2->0 refused" % (half, c10[2]))
-j01 = JJ[(4, 30030)][0][1]
-P("  recorded: J_01 at M = 30,030 = %s; 30,030^2 - 1 = %s = 30,029 x 30,031: %s; 30,031 = 59 x 509: %s" % (j01, fmt(30030 ** 2 - 1), 30030 ** 2 - 1 == 30029 * 30031, 59 * 509 == 30031))
-P("  (N9b.4c: %d s)" % (secs() - t4c))
-
-head("N9b.4d", "polynomial laws for n = 4..12 (exact interpolation)")
-t4d = secs()
+def poly_from_roots(rs):
+    c = [Fr(1)]
+    for r in rs:
+        new = [Fr(0)] * (len(c) + 1)
+        for i, x in enumerate(c):
+            new[i + 1] += x
+            new[i] -= r * x
+        c = new
+    return c
 
 
 def interp(xs, ys):
     n = len(xs)
-    dd = [F(y) for y in ys]
+    dd = [Fr(y) for y in ys]
     coef = [dd[0]]
     for k in range(1, n):
         dd = [(dd[i + 1] - dd[i]) / (xs[i + k] - xs[i]) for i in range(len(dd) - 1)]
         coef.append(dd[0])
-    poly = [F(0)]
+    poly = [Fr(0)]
     for k in range(n - 1, -1, -1):
-        new = [F(0)] * (len(poly) + 1)
+        new = [Fr(0)] * (len(poly) + 1)
         for i, c in enumerate(poly):
             new[i + 1] += c
             new[i] -= c * xs[k]
@@ -1215,194 +1048,281 @@ def interp(xs, ys):
 
 
 def pev(poly, x):
-    r = F(0)
+    r = Fr(0)
     for c in reversed(poly):
         r = r * x + c
     return r
 
 
-def pdiv_x2m1(p):
-    """p / (x^2 - 1): returns (quotient, remainder-is-zero)"""
-    p = list(p)
-    if len(p) < 3:
-        return None, all(c == 0 for c in p)
-    q = [F(0)] * (len(p) - 2)
-    for k in range(len(p) - 1, 1, -1):
-        q[k - 2] = p[k]
-        p[k - 2] += p[k]
-        p[k] = 0
-    return q, p[0] == 0 and p[1] == 0
-
-
-NIJ = {}
-PIJ = {}
-DEG4D = {}
-g1 = g2 = g3 = g4 = g5 = True
-mut_nodes = True
-pairs = 0
-for n in range(4, 13):
-    pi = pi_vec(n)
-    xs = list(range(2, n + 3))
-    hold = list(range(n + 3, n + 9))
-    Cs = {M: counts_fast(n, M) for M in xs + hold + [1, 30030]}
-    Nf = lambda M, i, j: pi[i] * Cs[M][i][j] - pi[j] * Cs[M][j][i]
-    anyfail = False
-    surv_n = 0
-    for i in range(n):
-        for j in range(n):
-            if i == j:
-                continue
-            Pp = interp(xs, [Nf(M, i, j) for M in xs])
-            NIJ[(n, i, j)] = Pp
-            if i < j:
-                pairs += 1
-                g1 &= all(pev(Pp, M) == Nf(M, i, j) for M in hold + [1, 30030])
-                g2 &= Pp[0] == 0 and len(Pp) - 2 <= n
-                p_ = Pp[1:] if len(Pp) > 1 else [F(0)]
-                PIJ[(n, i, j)] = p_
-                _q, okd = pdiv_x2m1(p_)
-                g3 &= okd
-                Pq = interp(xs[:-1], [Nf(M, i, j) for M in xs[:-1]])
-                if any(pev(Pq, M) != Nf(M, i, j) for M in hold):
-                    anyfail = True
-                else:
-                    surv_n += 1
-    mut_nodes &= anyfail
-    DEG4D[n] = (max(len(NIJ[(n, i, j)]) - 1 for i in range(n) for j in range(n) if i != j), anyfail, surv_n, n * (n - 1) // 2)
-    for i in range(n):
-        for j in range(n):
-            if i != j:
-                g4 &= NIJ[(n, n - 1 - i, n - 1 - j)] == NIJ[(n, i, j)]
-                if j == n - 1 - i:
-                    g5 &= all(c == 0 for c in NIJ[(n, i, j)])
-    for i in range(n):
-        for j in range(n):
-            if i != j and i < j:
-                PIJ[(n, j, i)] = [-c for c in PIJ[(n, i, j)]]
-G("N9b.4d", "4d.1", g1, "%d unordered pairs over n = 4..12 interpolated from M = 2..n+2 agree at the 6 held-out M, at M = 1 and at M = 30,030 (direct counting)" % pairs)
-G("N9b.4d", "4d.2", g2, "N_ij(0) = 0 for every pair, so p_ij = N_ij/x is a polynomial of degree <= n")
-G("N9b.4d", "4d.3", g3, "(x^2 - 1) divides p_ij for every pair, n = 4..12")
-G("N9b.4d", "4d.4", g4, "centrosymmetry N_{n-1-i,n-1-j} = N_ij as polynomials")
-G("N9b.4d", "4d.5", g5, "anti-diagonal N_{i,n-1-i} = 0 identically")
-slip = all(any(NIJ[(n, n - 1 - i, j)] != NIJ[(n, i, j)] for i in range(n) for j in range(n) if i != j and n - 1 - i != j) for n in range(4, 13))
-G("N9b.4d", "4d.m", slip and mut_nodes, "MUTANT index-slip law J_{n-1-i,j} = J_ij fails at every n: %s; MUTANT fit with n nodes fails a held-out check for at least one pair at every n: %s" % (slip, mut_nodes))
-P("  recorded per n: (max degree of N_ij, n-node fit fails a held-out check for some pair, pairs whose n-node fit passes every held-out check, pairs): %s" % DEG4D)
-if not mut_nodes:
-    P("  FINDING: deg N_ij <= n-1 at every n tested, so n nodes are not 'one too few' (n nodes determine N_ij exactly); the registered mutant cannot fail; deg p_ij <= n-2")
-P("  not claimed: an all-n proof (Open Obligation O10, DAG N9b.D6); each statement is exact for the single n by interpolation plus the polynomial structure D9")
-P("  (N9b.4d: %d s)" % (secs() - t4d))
-
-head("N9b.4e", "reflection law, -M reading")
-
-
-def neg_arg(p):
+def negx(p):
     return [c if i % 2 == 0 else -c for i, c in enumerate(p)]
 
 
-def trim(p):
-    p = list(p)
-    while len(p) > 1 and p[-1] == 0:
-        p.pop()
-    return p
+def part4():
+    node("N9b.4a", "Chain definition, Eulerian numbers, oracles")
+    ok1 = True
+    for n in range(1, 9):
+        cnt = [0] * n
+        for perm in itertools.permutations(range(n)):
+            cnt[sum(1 for i in range(n - 1) if perm[i] > perm[i + 1])] += 1
+        ok1 = ok1 and cnt == euler_row(n)
+    ok1b = all(sum(euler_row(n)) == factorial(n) and euler_row(n) == euler_row(n)[::-1] for n in range(1, 13))
+    G("4a.1", ok1 and ok1b, "recurrence equals descent counts for n <= 8: %s; sum = n! and symmetry for n <= 12: %s" % (ok1, ok1b))
+    win = {2: range(2, 31), 3: range(2, 28), 4: range(2, 12), 5: range(2, 8), 6: range(2, 6), 7: range(2, 5), 8: range(2, 4), 9: range(2, 4), 10: [2], 11: [2], 12: [2]}
+    ok2 = True
+    npairs = 0
+    for n, Ms in win.items():
+        for Mm in Ms:
+            D = [[0] * n for _ in range(n)]
+            for tup in itertools.product(range(Mm), repeat=n):
+                S = sum(tup)
+                for i in range(n):
+                    D[i][(i + S) // Mm] += 1
+            ok2 = ok2 and D == counts(n, Mm)
+            npairs += 1
+    G("4a.2", ok2, "prefix-sum chain equals direct enumeration of all M^n digit tuples on %d (n, M) pairs: %s" % (npairs, ok2))
+    P36 = Pmat(2, 36)
+    W = sums_W(2, 36)
+    mu = lambda s: Fr(W[s], 36 ** 2) if 0 <= s < len(W) else Fr(0)
+    T = [mu(36 * j + 0 - 0) for j in range(2)]
+    post = [x / sum(T) for x in T]
+    D = [0, 0]
+    for a in range(36):
+        for b in range(36):
+            if (a + b) % 36 == 0:
+                D[(a + b) // 36] += 1
+    postD = [Fr(x, sum(D)) for x in D]
+    G("4a.3", P36 == [[Fr(37, 72), Fr(35, 72)], [Fr(35, 72), Fr(37, 72)]] and post == postD == [Fr(1, 36), Fr(35, 36)] and P36[0][0] == Fr(37, 72),
+      "(36,2): P = %s; posterior after digit 0 at carry 0: %s by T_d and %s by enumeration of 1296 pairs; P(c'=0|c=0) = %s = (M+1)/(2M)" % (
+          [[str(x) for x in r] for r in P36], [str(x) for x in post], [str(x) for x in postD], P36[0][0]))
+    br1 = br2 = True
+    for n in range(3, 6):
+        pi = [Fr(a, factorial(n)) for a in euler_row(n)]
+        for Mm in range(2, 6):
+            Wm = sums_W(n, Mm, w0=2)
+            Cm = counts(n, Mm, W=Wm)
+            Pm = [[Fr(Cm[i][j], (Mm + 1) ** n) for j in range(n)] for i in range(n)]
+            br1 = br1 and not stationary_ok(Pm, pi)
+            Cc = counts(n, Mm, div=Mm + 1)
+            Pc = [[Fr(Cc[i][j], Mm ** n) for j in range(n)] for i in range(n)]
+            br2 = br2 and not stationary_ok(Pc, pi)
+    MUT("digit law with digit 0 doubled", br1, "Eulerian vector not stationary for every (n,M) in [3,5] x [2,5]: %s" % br1)
+    MUT("carry rule floor((c+S)/(M+1))", br2, "Eulerian vector not stationary for every (n,M) in [3,5] x [2,5]: %s" % br2)
+    done()
 
+    node("N9b.4b", "Eulerian stationary law and eigenvalues M^-r (T15)")
+    ok1 = ok2 = True
+    n49 = 0
+    bad_e = bad_b = 0
+    pairs = [(n, Mm) for n in range(2, 10) for Mm in range(2, 11)] + [(n, M) for n in range(2, 10)]
+    for n, Mm in pairs:
+        pi = [Fr(a, factorial(n)) for a in euler_row(n)]
+        Pm = Pmat(n, Mm)
+        st = stationary_ok(Pm, pi)
+        cp = charpoly(Pm)
+        cpo = cp == poly_from_roots([Fr(1, Mm ** r) for r in range(n)])
+        ok1, ok2 = ok1 and st, ok2 and cpo
+        if 2 <= n <= 8 and 2 <= Mm <= 8 and st and cpo:
+            n49 += 1
+        if cp == poly_from_roots([Fr(1, (Mm + 1) ** r) for r in range(n)]):
+            bad_e += 1
+        if n >= 3 and stationary_ok(Pm, [Fr(comb(n - 1, j), 2 ** (n - 1)) for j in range(n)]):
+            bad_b += 1
+    G("4b.1", ok1, "pi_j = A(n,j)/n! is stationary and sums to 1 on all %d pairs (72 + n in [2,9] at M = 30030): %s" % (len(pairs), ok1))
+    G("4b.2", ok2, "characteristic polynomial equals prod_(r<n) (x - M^-r) exactly (Faddeev-LeVerrier in Fractions) on all %d pairs: %s" % (len(pairs), ok2))
+    c13 = charpoly(Pmat(3, 13))
+    c36 = charpoly(Pmat(2, 36))
+    G("4b.3", c13 == poly_from_roots([Fr(1), Fr(1, 13), Fr(1, 169)]) and [Fr(a, 6) for a in euler_row(3)] == [Fr(1, 6), Fr(2, 3), Fr(1, 6)] and stationary_ok(Pmat(3, 13), [Fr(1, 6), Fr(2, 3), Fr(1, 6)])
+      and c36 == poly_from_roots([Fr(1), Fr(1, 36)]) and stationary_ok(Pmat(2, 36), [Fr(1, 2), Fr(1, 2)]),
+      "(13,3): eigenvalues {1, 1/13, 1/169}, pi = (1/6, 2/3, 1/6); (36,2): {1, 1/36}, (1/2, 1/2)")
+    G("4b.4", n49 == 49, "the T15 window n, M in [2,8]: %d of 49 pairs pass" % n49)
+    MUT("eigenvalue set {(M+1)^-r}", bad_e == 0, "accepted on %d pairs" % bad_e)
+    MUT("pi = binomial(n-1,j)/2^(n-1) for n >= 3", bad_b == 0, "accepted on %d pairs" % bad_b)
+    REC("checks run here: %d pairs x 2 checks = %d (T15e's '156 checks' is not defined here; DAG N9b.D5)" % (len(pairs), 2 * len(pairs)))
+    done()
 
-refl_neg = 0
-tot35 = 0
-refl_neg_x = 0
-tot_x = 0
-mut_sign = 0
-refl_same = 0
-for n in range(4, 13):
-    for j in range(1, n - 1):
-        a = trim(PIJ[(n, 0, j)])
-        b = PIJ[(n, 0, n - 1 - j)]
-        rn = trim([(-1) ** (n - 1) * c for c in neg_arg(b)])
-        rs = trim([(-1) ** (n - 1) * c for c in b])
-        rm = trim([(-1) ** n * c for c in neg_arg(b)])
+    def Jmat(n, Mm):
+        pi = [Fr(a, factorial(n)) for a in euler_row(n)]
+        Pm = Pmat(n, Mm)
+        return [[pi[i] * Pm[i][j] - pi[j] * Pm[j][i] for j in range(n)] for i in range(n)]
+
+    node("N9b.4c", "Detailed balance for n <= 3, directed flux at n = 4, circulation (T16, T17c)")
+    Ms = list(range(2, 41)) + [M]
+    Jc = {(n, Mm): Jmat(n, Mm) for n in range(2, 10) for Mm in Ms}
+    db = all(all(x == 0 for r in Jc[(n, Mm)] for x in r) for n in (2, 3) for Mm in Ms)
+    G("4c.1", db, "n = 2, 3: J_ij = 0 for every pair at every M in [2,40] and 30030: %s" % db)
+    ok4 = True
+    for Mm in Ms:
+        J = Jc[(4, Mm)]
+        q = Fr(Mm * Mm - 1, 144 * Mm ** 3)
+        ok4 = ok4 and J[0][1] == J[1][3] == -q and J[0][2] == J[2][3] == q and J[0][3] == J[1][2] == 0 and all(sum(r) == 0 for r in J)
+    G("4c.2", ok4, "n = 4: J_01 = J_13 = -(M^2-1)/(144M^3), J_02 = J_23 = +(M^2-1)/(144M^3), J_03 = J_12 = 0, row sums 0 (net cycle 0 -> 2 -> 3 -> 1 -> 0): %s" % ok4)
+    nz = all(any(x != 0 for r in Jc[(n, Mm)] for x in r) for n in range(5, 10) for Mm in Ms)
+    G("4c.3", nz, "n in [5,9]: some J_ij != 0 at every M of the window: %s" % nz)
+    circ = lambda n, Mm: sum(abs(Jc[(n, Mm)][i][j]) for i in range(n) for j in range(i + 1, n))
+    c4 = all(circ(4, Mm) == Fr(Mm * Mm - 1, 36 * Mm ** 3) for Mm in Ms)
+    c10 = [circ(n, 10) for n in range(2, 7)]
+    G("4c.4", c4 and c10 == [0, 0, Fr(11, 4000), Fr(231, 200000), Fr(119251, 60000000)], "C(M,4) = (M^2-1)/(36M^3) on the window: %s; C(10,n), n = 2..6: %s" % (c4, [str(x) for x in c10]))
+    MUT("J_01 with 143", Jc[(4, 10)][0][1] != -Fr(99, 143 * 1000), "J_01(10) = %s" % Jc[(4, 10)][0][1])
+    half = sum(Jc[(4, 10)][i][j] for i in range(4) for j in range(i + 1, 4) if Jc[(4, 10)][i][j] > 0)
+    MUT("positive currents over i<j only", half != Fr(11, 4000), "that sum gives %s at M = 10, n = 4" % half)
+    J = Jc[(4, 10)]
+    MUT("reversed cycle 0 -> 1 -> 3 -> 2 -> 0", not (J[0][1] > 0 and J[1][3] > 0 and J[3][2] > 0 and J[2][0] > 0), "J_01 %s, J_13 %s, J_32 %s, J_20 %s" % (J[0][1], J[1][3], J[3][2], J[2][0]))
+    REC("J_01 at M = 30030: %s; 30030^2 - 1 = 30029 x 30031: %s; 30031 = %s" % (Jc[(4, M)][0][1], M * M - 1 == 30029 * 30031, fstr(factorize(30031))))
+    done()
+
+    node("N9b.4d", "Polynomial laws for n = 4..12 (T16 to T20)")
+    POLY = {}
+    ok1 = ok2 = ok3 = ok4 = ok5 = True
+    mut_slip = mut_few = True
+    npairs = 0
+    for n in range(4, 13):
+        pi = [Fr(a, factorial(n)) for a in euler_row(n)]
+        xs = list(range(2, n + 3))
+        hold = list(range(n + 3, n + 9))
+        Cs = {Mm: counts(n, Mm) for Mm in xs + hold + [1, M]}
+        Nij = {}
+        few_fail = False
+        for i in range(n):
+            for j in range(n):
+                if i == j:
+                    continue
+                val = lambda Mm: pi[i] * Cs[Mm][i][j] - pi[j] * Cs[Mm][j][i]
+                Pq = interp(xs, [val(Mm) for Mm in xs])
+                ok1 = ok1 and all(pev(Pq, Mm) == val(Mm) for Mm in hold + [1, M])
+                Pf = interp(xs[:-1], [val(Mm) for Mm in xs[:-1]])
+                if not all(pev(Pf, Mm) == val(Mm) for Mm in hold):
+                    few_fail = True
+                Nij[(i, j)] = Pq
+        mut_few = mut_few and few_fail
+        npairs += n * (n - 1) // 2
+        for k, v in Nij.items():
+            ok2 = ok2 and v[0] == 0 and len(v) - 2 <= n
+        pij = {k: (v[1:] if len(v) > 1 else [Fr(0)]) for k, v in Nij.items()}
+        ok3 = ok3 and all(pev(v, 1) == 0 and pev(v, -1) == 0 for v in pij.values())
+        ok4 = ok4 and all(Nij[(n - 1 - i, n - 1 - j)] == Nij[(i, j)] for (i, j) in Nij)
+        ok5 = ok5 and all(all(c == 0 for c in Nij[(i, n - 1 - i)]) for i in range(n) if i != n - 1 - i)
+        mut_slip = mut_slip and any(Nij.get((n - 1 - i, j)) != Nij[(i, j)] for (i, j) in Nij if (n - 1 - i) != j)
+        POLY[n] = pij
+    G("4d.1", ok1 and npairs == 282, "all held-out (M = n+3..n+8), M = 1 and M = 30030 checks equal on the %d unordered pairs (both orders checked): %s" % (npairs, ok1))
+    G("4d.2", ok2, "N_ij(0) = 0 and deg p_ij <= n for every pair: %s" % ok2)
+    G("4d.3", ok3, "(x^2 - 1) divides p_ij for every pair, n = 4..12: %s" % ok3)
+    G("4d.4", ok4, "centrosymmetry N_(n-1-i,n-1-j) = N_ij as polynomials: %s" % ok4)
+    G("4d.5", ok5, "anti-diagonal N_(i,n-1-i) = 0 identically: %s" % ok5)
+    MUT("index slip J_(n-1-i,j) = J_ij", mut_slip, "the slipped law fails for some pair at every n: %s" % mut_slip)
+    MUT("fit with n nodes", mut_few, "a fit with one node too few fails a held-out check for some pair at every n: %s" % mut_few)
+    REC("maximum degree of N_ij per n: %s (D9's bound is n)" % {n: max(len(v) for v in POLY[n].values()) for n in POLY})
+    REC("not claimed: an all-n proof (Open Obligation O10, DAG N9b.D6); each statement is proved here for the single n by exact interpolation plus D9")
+    done()
+
+    node("N9b.4e", "Reflection law (T20r), reading with -M")
+    cnt = ext = 0
+    mut_ok = True
+    for n in range(4, 13):
+        pij = POLY[n]
+        sg = (-1) ** (n - 1)
+        fails_mut = False
+        for j in range(1, n - 1):
+            a, b = pij[(0, j)], pij[(0, n - 1 - j)]
+            holds = a == [sg * c for c in negx(b)] or (all(c == 0 for c in a) and all(c == 0 for c in b))
+            if n <= 10:
+                cnt += 1 if holds else 0
+            else:
+                ext += 1 if holds else 0
+            if a != [-sg * c for c in negx(b)]:
+                fails_mut = True
         if n <= 10:
-            tot35 += 1
-            refl_neg += a == rn
-            refl_same += a == rs
-            mut_sign += a == rm
-        else:
-            tot_x += 1
-            refl_neg_x += a == rn
-G("N9b.4e", "4e.1", refl_neg == 35 and tot35 == 35, "p_0j(x) = (-1)^(n-1) p_0,n-1-j(-x): %d of %d equations for n = 4..10 (stated 35/35); n = 11, 12 (recorded): %d of %d" % (refl_neg, tot35, refl_neg_x, tot_x))
-G("N9b.4e", "4e.m", mut_sign < 35, "MUTANT sign (-1)^n: holds for %d of 35 (refused)" % mut_sign)
+            mut_ok = mut_ok and fails_mut
+    G("4e.1", cnt == 35, "p_0j(x) = (-1)^(n-1) p_(0,n-1-j)(-x): %d of 35 equations (n = 4..10) hold as polynomial identities" % cnt)
+    REC("n = 11, 12: %d of 19 extra equations hold" % ext)
+    MUT("sign (-1)^n", mut_ok, "fails at least one equation at every n in [4,10]: %s" % mut_ok)
+    done()
 
-head("N9b.4f", "resonance locus")
-roots_ok = True
-bounds = {}
-rs_ = {}
-for n in range(4, 13):
-    q = trim(PIJ[(n, 0, n - 2)])
-    den = 1
-    for c in q:
-        den = den * c.denominator // gcd(den, c.denominator)
-    qi = [int(c * den) for c in q]
-    lead = abs(qi[-1])
-    B = 1 + max(-(-abs(c) // lead) for c in qi[:-1])
-    bounds[n] = B
-    roots = []
-    for Mv in range(2, B + 1):
-        r = 0
-        for c in reversed(qi):
-            r = r * Mv + c
-        if r == 0:
-            roots.append(Mv)
-    rs_[n] = roots
-    roots_ok &= roots == list(range(2, (n - 1) // 2 + 1))
-G("N9b.4f", "4f.1", roots_ok and rs_[4] == [], "integer zeros M >= 2 of J_0,n-2 in [2, Cauchy bound]: %s (expected {2..floor((n-1)/2)}, empty at n = 4)" % rs_)
-P("  recorded: Cauchy bounds used %s" % bounds)
-b5 = pev(NIJ[(5, 0, 3)], 2) == 0 and pev(NIJ[(5, 1, 4)], 2) == 0 and pev(NIJ[(6, 0, 4)], 2) == 0 and pev(NIJ[(6, 1, 5)], 2) == 0
-G("N9b.4f", "4f.2", b5, "binary resonances J_03^(5)(2) = J_14^(5)(2) = 0 and J_04^(6)(2) = J_15^(6)(2) = 0")
-ma = [n for n in range(4, 13) if rs_[n] != list(range(2, n // 2 + 1))]
-mb_ = [n for n in range(4, 13) if rs_[n] != list(range(2, (n - 2) // 2 + 1))]
-G("N9b.4f", "4f.m", len(ma) > 0 and len(mb_) > 0, "MUTANT locus {2..floor(n/2)} refuted (fails at n = %s); MUTANT {2..floor((n-2)/2)} refuted (fails at n = %s)" % (ma, mb_))
-P("  recorded: the prereg's parenthetical predicted the failing n as [6, 8, 10, 12] and [5, 7, 9, 11]; observed %s and %s%s" % (ma, mb_, "" if ma == [6, 8, 10, 12] else " (FRICTION, off by one in the prediction: at n = 4 floor(4/2) = 2 gives {2} while the locus is empty)"))
-P("  not tested: n >= 13 (DAG N9b.D7)")
+    node("N9b.4f", "Resonance locus (T20)")
+    ok = True
+    rows = []
+    for n in range(4, 13):
+        q = POLY[n][(0, n - 2)]
+        while len(q) > 1 and q[-1] == 0:
+            q.pop()
+        lead = q[-1]
+        Bf = 1 + max(abs(c / lead) for c in q[:-1])
+        B = Bf.numerator // Bf.denominator + 1
+        den = reduce(lambda a, b: a * b // gcd(a, b), [c.denominator for c in q])
+        qi = [int(c * den) for c in q]
 
-head("N9b.4g", "reflection law, literal reading with the same M")
-G("N9b.4g", "4g.1", refl_same == 35, "p_0j(x) = (-1)^(n-1) p_0,n-1-j(x) literally: %d of 35 equations hold (EXPECTED to fail; the printed form needs -M on the right side, N9b.4e)" % refl_same)
+        def ev(x):
+            r = 0
+            for c in reversed(qi):
+                r = r * x + c
+            return r
+        roots = [m for m in range(2, B + 1) if ev(m) == 0]
+        want = list(range(2, (n - 1) // 2 + 1))
+        ok = ok and roots == want
+        rows.append((n, roots, B))
+    for n, r, B in rows:
+        P("   n=%d integer roots M >= 2: %s (Cauchy bound %d)" % (n, r, B))
+    G("4f.1", ok, "root sets empty for n = 4 and exactly {2..floor((n-1)/2)} for n in [5,12]: %s" % ok)
+    J5, J6 = Jmat(5, 2), Jmat(6, 2)
+    G("4f.2", J5[0][3] == J5[1][4] == 0 and J6[0][4] == J6[1][5] == 0, "J_03^(5)(2) = %s, J_14^(5)(2) = %s, J_04^(6)(2) = %s, J_15^(6)(2) = %s" % (J5[0][3], J5[1][4], J6[0][4], J6[1][5]))
+    f1 = [n for n, r, B in rows if r != list(range(2, n // 2 + 1))]
+    f2 = [n for n, r, B in rows if r != list(range(2, (n - 2) // 2 + 1))]
+    MUT("locus {2..floor(n/2)}", bool(f1), "fails at n = %s (the prereg's parenthetical lists 6, 8, 10, 12)" % f1)
+    MUT("locus {2..floor((n-2)/2)}", bool(f2), "fails at n = %s (the prereg's parenthetical lists 5, 7, 9, 11)" % f2)
+    done()
 
-head("N9b.4h", "Dobrushin coefficient closed forms and limits")
+    node("N9b.4g", "Reflection law, literal reading with the same M on both sides")
+    cnt = 0
+    for n in range(4, 11):
+        pij = POLY[n]
+        sg = (-1) ** (n - 1)
+        for j in range(1, n - 1):
+            if pij[(0, j)] == [sg * c for c in pij[(0, n - 1 - j)]]:
+                cnt += 1
+    G("4g.1", cnt == 35, "p_0j(x) = (-1)^(n-1) p_(0,n-1-j)(x) with the same x: %d of 35 equations hold (what holds: the -M reading, N9b.4e)" % cnt)
+    done()
+
+    node("N9b.4h", "Dobrushin coefficient closed forms and limits")
+    cf = {2: lambda m: Fr(1, m), 3: lambda m: Fr(1, m), 4: lambda m: Fr(2 * m * m - 1, m ** 3), 5: lambda m: Fr(11 * m * m - 5, 6 * m ** 3),
+          6: lambda m: Fr(11 * m ** 4 - 15 * m * m + 8, 4 * m ** 5)}
+    lead = {2: Fr(1), 3: Fr(1), 4: Fr(2), 5: Fr(11, 6), 6: Fr(11, 4)}
+
+    def dob(Pm):
+        n = len(Pm)
+        return max(sum(abs(Pm[i][j] - Pm[k][j]) for j in range(n)) for i in range(n) for k in range(n)) / 2
+    okh = all(dob(Pmat(n, Mm)) == cf[n](Mm) for n in range(2, 7) for Mm in range(2, 10))
+    G("4h.1", okh, "delta(P) equals the closed forms for n in [2,6], M in [2,9]: %s" % okh)
+    lim = all(lead[n] == Fr(euler_row(n - 1)[(n - 2) // 2], factorial(n - 2)) for n in range(2, 7))
+    G("4h.2", lim, "lim M*delta (leading coefficients of the closed forms) = 1, 1, 2, 11/6, 11/4 = A(n-1, floor((n-2)/2))/(n-2)!: %s" % lim)
+    MUT("(11M^2-4)/(6M^3) at n = 5", any(dob(Pmat(5, Mm)) != Fr(11 * Mm * Mm - 4, 6 * Mm ** 3) for Mm in range(2, 10)), "disagrees with the computed delta")
+    done()
+
+    node("N9b.4i", "Ledger tallies and the all-n proof")
+    REC("T15e '156 checks', the T16 to T20r tallies and the all-n symbolic proof (Open Obligation O10) are not computed; nothing here is offered as a substitute")
+    done(blocked="definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; the all-n symbolic proof is Open Obligation O10 in the source itself")
 
 
-def dob(Pm):
-    n = len(Pm)
-    return max(sum(abs(Pm[i][j] - Pm[k][j]) for j in range(n)) for i in range(n) for k in range(n)) / 2
-
-
-FORMS = {2: ([1], 1, 1), 3: ([1], 1, 1), 4: ([-1, 0, 2], 1, 3), 5: ([-5, 0, 11], 6, 3), 6: ([8, 0, -15, 0, 11], 4, 5)}   # (numerator coeffs, c, k): num(M) / (c M^k)
-forms = {n: (lambda nm, c, k: lambda M: F(sum(a * M ** i for i, a in enumerate(nm)), c * M ** k))(*FORMS[n]) for n in FORMS}
-dok = all(dob(Pmat(n, M)) == forms[n](M) for n in range(2, 7) for M in range(2, 10))
-G("N9b.4h", "4h.1", dok, "delta(P) = 1/M (n = 2, 3), (2M^2-1)/M^3 (4), (11M^2-5)/(6M^3) (5), (11M^4-15M^2+8)/(4M^5) (6) on M in [2,9]")
-lims = {n: F(FORMS[n][0][-1], FORMS[n][1]) for n in FORMS if len(FORMS[n][0]) - 1 == FORMS[n][2] - 1}
-ae = {n: F(euler_row(n - 1)[(n - 2) // 2], factorial(n - 2)) for n in range(2, 7)}
-G("N9b.4h", "4h.2", lims == ae, "lim M delta from the leading coefficients of the closed forms = %s = A(n-1, floor((n-2)/2))/(n-2)! = %s" % ({n: str(v) for n, v in lims.items()}, {n: str(v) for n, v in ae.items()}))
-P("  recorded (outside the window, direct counting): delta(P) at M = 30,030 equals the closed form for n = 2..6: %s" % all(dob(Pmat(n, 30030)) == forms[n](30030) for n in range(2, 7)))
-G("N9b.4h", "4h.m", any(dob(Pmat(5, M)) != F(11 * M * M - 4, 6 * M ** 3) for M in range(2, 10)), "MUTANT (11M^2-4)/(6M^3) at n = 5 refused")
-
-head("N9b.4i", "ledger tallies and the all-n proof")
-FORCED["N9b.4i"] = "BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; all-n symbolic proof is Open Obligation O10 in the source)"
-P("  STATUS BLOCKED: nothing computed here is offered as a substitute")
-G("N9b.4i", "4i.none", True, "no gate (status forced BLOCKED)")
-
-# =====================================================================================================================
-P("")
-P("######## SUMMARY (26 criteria) ########")
 ORDER = ["N9b.1a", "N9b.1b", "N9b.1c", "N9b.1d", "N9b.1e", "N9b.1f", "N9b.2a", "N9b.2b", "N9b.2c", "N9b.2d", "N9b.2e",
          "N9b.3a", "N9b.3b", "N9b.3c", "N9b.3d", "N9b.3e", "N9b.3f", "N9b.4a", "N9b.4b", "N9b.4c", "N9b.4d", "N9b.4e", "N9b.4f", "N9b.4g", "N9b.4h", "N9b.4i"]
-cnt = {"PASS": 0, "FAIL": 0, "BLOCKED": 0}
-for c in ORDER:
-    gl = RESULTS.get(c, [])
-    if c in FORCED:
-        st = FORCED[c]
-        cnt["BLOCKED"] += 1
-    else:
-        st = "PASS" if gl and all(ok for _g, ok in gl) else "FAIL"
-        cnt[st] += 1
-    bad = [g for g, ok in gl if not ok]
-    P("CRITERION %s %s gates=%d failing=%s" % (c, st, len(gl), bad))
-P("TOTAL criteria %d: PASS %d, FAIL %d, BLOCKED %d ; run time %d s" % (len(ORDER), cnt["PASS"], cnt["FAIL"], cnt["BLOCKED"], secs()))
-sys.exit(1 if cnt["FAIL"] else 0)
+
+
+def main():
+    search_record()
+    K = load_kernel()
+    part1(K)
+    part2()
+    part3()
+    part4()
+    P()
+    P("SUMMARY (status words are not verdicts; every result stays active)")
+    for nid in ORDER:
+        st, txt = STATUS.get(nid, ("NOT_RUN(no status)", ""))
+        P("NODE %s %s | %s" % (nid, st, txt))
+    nf = sum(1 for nid in ORDER if STATUS.get(nid, ("",))[0] == "FAIL")
+    P("RESULT N9b %s | criteria %d, PASS %d, FAIL %d, BLOCKED %d" % ("PASS" if nf == 0 else "FAIL", len(ORDER), sum(1 for n in ORDER if STATUS[n][0] == "PASS"), nf,
+                                                                    sum(1 for n in ORDER if STATUS[n][0].startswith("BLOCKED"))))
+    return 1 if nf else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

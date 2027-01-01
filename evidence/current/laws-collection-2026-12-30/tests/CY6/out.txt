@@ -1,0 +1,108 @@
+CY6 [offline exact-integer batch (no Safe Basis lane or sister loaded)]
+preregistration text sha256 1957be345f3bf7b4727cbbed8258d0f8910b4e6fd89afef6e6da2c4513401f21 (the registered file equals the regenerated text)
+
+== CY6.1 ==
+  claim: The exact identity and its converse: for every k = 1 .. 200,000 the product X = (6k-1)(6k+1) = 36k^2 - 1 has r = X mod 36 = 35 and K = floor(X/36) = k^2 - 1, the reading s = X mod 37 satisfies (35 - s) mod 37 = (k^2 - 1) mod 37 (so s = -k^2 - 1 mod 37), and X + 1 = 36k^2 has r = 0 and K = k^2 exactly; no primality of 6k-1 or 6k+1 is used, so it holds for composite factors of the same form. Converse: among the 1,000,000 integers 36K + 35 with 0 <= K < 10^6, exactly 1,000 are products (6k-1)(6k+1), namely those with K + 1 a perfect square (k = 1 .. 1,000). Vacuity guards: (m1) the same statement r = 35 for the cousin products (6k+1)(6k+5) is false at all 200,000 values of k (their r is 5); (m2) K + 1 = k^2 + k + 1 for those cousin products is never a perfect square (k^2 < k^2 + k + 1 < (k+1)^2), at all 200,000 values.
+  window: k = 1 .. 200,000; K = 0 .. 999,999
+  GATE failures of r = 35, K = k^2 - 1, s = -k^2 - 1 (mod 37), X + 1 = 36k^2 over k = 1 .. 200,000 ok | got 0 | want 0
+  GATE integers 36K + 35 with 0 <= K < 10^6 that are products (6k-1)(6k+1) ok | got 1000 | want 1000
+  GATE cousin products (6k+1)(6k+5): their r is 5 at every k (so r = 35 fails at all 200,000) ok | got 200000 | want 200000
+  GATE mutant m1: cousin products where r = 35 is false ok | got 200000 | want 200000
+  GATE mutant m2: cousin products where K + 1 is not a perfect square ok | got 200000 | want 200000
+  observed: (6k-1)(6k+1) has r = 35, K = k^2 - 1, s = -k^2 - 1 (mod 37) at all 200,000 k, composite factors included; 1,000 of the 1,000,000 integers 36K + 35 are such products; the cousin mutants are refused at all 200,000
+
+== CY6.2 ==
+  claim: The 18-phase set by algebra: the squares modulo 37 including zero are 19 values; the phases K = k^2 - 1 (mod 37) of the products number 19 and the candidate K = 35 occurs exactly when k^2 = 36, that is k = 6 or k = 31 (mod 37); in the class k = 6 (mod 37) the factor 6k + 1 is divisible by 37 and in the class k = 31 (mod 37) the factor 6k - 1 is (checked for all k = 1 .. 37,000, 2,000 values in the two classes); the only prime multiple of 37 is 37 itself, which is 6*6 + 1 (so it can only appear as 6k + 1 with k = 6, in the pair (35, 37), and 35 is not prime) and is not of the form 6k - 1; the paper's second example (37, 39) is not of the form (6k-1, 6k+1) (it is 6k+1, 6k+3 at k = 6), but the branch it stands for, 37 dividing 6k - 1 with k = 31 (mod 37), contains only the composites 37j with j >= 5 (smallest 185 = 5*37), so the conclusion stands; the allowed set is therefore {0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36} (18 values, the paper's list), of which 17 phases have two roots +-k and the phase 36 has the single root k = 0 (k^2 = 37 = 0), so 17*2 + 1 = 35 admissible classes of k. Vacuity guard: the set with the phase 35 kept has 19 members, not 18, and differs from the paper's list.
+  window: k mod 37; k = 1 .. 37,000
+  GATE squares modulo 37, zero included ok | got 19 | want 19
+  GATE phases k^2 - 1 over all k modulo 37 ok | got 19 | want 19
+  GATE the allowed set (phase 35 removed) equals the paper's list of 18 ok | got [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36] | want [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36]
+  GATE classes of k modulo 37 with k^2 - 1 = 35 ok | got [6, 31] | want [6, 31]
+  GATE divisibility checks (6k+1 for k = 6, 6k-1 for k = 31 mod 37) and failures over k = 1 .. 37,000 ok | got (2000, 0) | want (2000, 0)
+  GATE the cofactors of the multiples of 37 of the form 6k - 1: all at least 5, the first being 5 (185 = 5*37) ok | got (True, 5, 185) | want (True, 5, 185)
+  GATE 37 = 6*6 + 1, 38 is not a multiple of 6, 39 = 6*6 + 3 ok | got (True, True, True) | want (True, True, True)
+  GATE 35 and 39 are not prime, so neither (35,37) nor (37,39) is a prime pair ok | got (True, True) | want (True, True)
+  GATE phases with two roots, and the phase with one root ok | got (True, [36]) | want (True, [36])
+  GATE admissible classes of k: 17*2 + 1 ok | got 35 | want 35
+  GATE mutant the set with the phase 35 kept (19 members) differs from the paper's list ok | refused as it must be: 19 members: [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 35, 36]
+  observed: the allowed set is the paper's 18 phases; k = 6 and 31 (mod 37) are the forbidden classes, one factor of 37 dividing there; (37,39) is not of the form (6k-1, 6k+1) and its branch holds only composites
+
+== CY6.3 ==
+  claim: Twin pairs up to 10^7 by an exact sieve: pi(10^7) = 664,579 (oracle); the pairs (6k-1, 6k+1) with 6k + 1 <= 10^7 number 58,979, excluding (3,5) (the published count of twin pairs below 10^7 is 58,980, which includes (3,5)); every one of the 18 allowed phases occurs and no other phase occurs; the two forbidden k-classes hold no pair; the phase 36 holds 1,679 pairs, which are the pairs with k = 0 (mod 37); the other 17 phases hold between 3,292 and 3,464 pairs each; the least k realising each phase is, for the phases 0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36: 1, 52, 2, 213, 3, 100, 23, 7, 33, 87, 5, 10, 45, 18, 17, 12, 58, 333. Vacuity guard: the mutant 'all 19 phases occur' (phase 35 included) is refuted, the phase 35 count being 0.
+  window: 6k + 1 <= 10^7 (k <= 1,666,666)
+  GATE pi(10^7) by the sieve (oracle) ok | got 664579 | want 664579
+  GATE the largest member 6k + 1 at the last k considered ok | got 9999997 | want 9999997
+  GATE twin pairs (6k-1, 6k+1) up to 10^7, (3,5) excluded ok | got 58979 | want 58979
+  GATE the published count 58,980 less the pair (3,5) ok | got 58979 | want 58979
+  GATE observed phases equal the allowed set ok | got [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36] | want [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36]
+  GATE pairs in the forbidden classes k = 6 and 31 (mod 37) ok | got (0, 0) | want (0, 0)
+  GATE phase 36 holds the pairs with k = 0 (mod 37) ok | got (1679, 1679) | want (1679, 1679)
+  GATE the other 17 phases: smallest and largest count ok | got (3292, 3464) | want (3292, 3464)
+  GATE the least k realising each phase, in the order of the allowed set ok | got [1, 52, 2, 213, 3, 100, 23, 7, 33, 87, 5, 10, 45, 18, 17, 12, 58, 333] | want [1, 52, 2, 213, 3, 100, 23, 7, 33, 87, 5, 10, 45, 18, 17, 12, 58, 333]
+  GATE mutant 'all 19 phases occur' (phase 35 included) ok | refused as it must be: the phase 35 holds 0 pairs
+  observed: 58,979 twin pairs up to 10^7: all 18 allowed phases, none outside, 0 in the forbidden classes, phase 36 holds 1,679 and the other phases 3,292 to 3,464
+
+== CY6.4 ==
+  claim: Uniformity of the twin pairs over the 35 admissible classes of k modulo 37 at 10^7: the exact chi-square against equal expectation is 1,162,754 / 58,979 (about 19.7) and does not exceed the stated critical value 261/4 = 65.25 (the 0.1% point of 34 degrees of freedom, rounded up); the class counts lie between 1,601 and 1,765. It is below its expectation of 34, so the classes are filled more evenly than independent counts would fill them, and the one-sided gate (an extra exclusion would inflate the statistic) is the one that matters. Vacuity guard: the same statistic with equal expectation over the 18 phases (the wrong null: the phase 36 has one root, the others two) exceeds 261/4 by a wide margin (about 837.6 over 17 degrees of freedom).
+  window: 35 classes of k, 58,979 pairs
+  GATE chi-square over the 35 admissible classes of k, exactly ok | got 1162754/58979 | want 1162754/58979
+  GATE the chi-square does not exceed 261/4 (34 degrees of freedom, 0.1% point rounded up) ok | 1162754/58979 <= 261/4
+  GATE smallest and largest class count ok | got (1601, 1765) | want (1601, 1765)
+  GATE mutant equal expectation over the 18 phases (the wrong null) ok | refused as it must be: the statistic 49400681/58979 exceeds 261/4
+  observed: chi-square over the 35 classes is 1162754/58979 (below its expectation of 34); the wrong null over the 18 phases is rejected
+
+== CY6.5 ==
+  claim: The same rule beyond the paper's window, to 10^8: pi(10^8) = 5,761,455 (oracle); the pairs (6k-1, 6k+1) with 6k + 1 <= 10^8 number 440,311 (the published count below 10^8 is 440,312 with (3,5)); the observed phase set equals the allowed set of 18; the forbidden classes hold 0 pairs; the chi-square over the 35 classes is 7,991,464 / 440,311 (about 18.1), below 261/4; the phase 36 holds 12,656 pairs, equal to the count with k = 0 (mod 37), and the other 17 phases hold between 24,960 and 25,377 each. Vacuity guard: the paper's own window result (58,979 pairs) is not the 10^8 result, so a run that silently reused the 10^7 sieve would fail the count gate.
+  window: 6k + 1 <= 10^8 (k <= 16,666,666)
+  GATE pi(10^8) by the sieve (oracle) ok | got 5761455 | want 5761455
+  GATE lengths of the two views and kmax ok | got (16666666, 16666666, 16666666) | want (16666666, 16666666, 16666666)
+  GATE twin pairs (6k-1, 6k+1) up to 10^8, (3,5) excluded ok | got 440311 | want 440311
+  GATE the published count 440,312 less the pair (3,5) ok | got 440311 | want 440311
+  GATE observed phases equal the allowed set ok | got [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36] | want [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36]
+  GATE pairs in the forbidden classes ok | got (0, 0) | want (0, 0)
+  GATE chi-square over the 35 classes, exactly ok | got 7991464/440311 | want 7991464/440311
+  GATE the chi-square does not exceed 261/4 ok | 7991464/440311 <= 261/4
+  GATE phase 36 and the pairs with k = 0 (mod 37) ok | got (12656, 12656) | want (12656, 12656)
+  GATE the other 17 phases: smallest and largest count ok | got (24960, 25377) | want (24960, 25377)
+  GATE the 10^8 count is not the 10^7 count ok | 440,311 vs 58,979
+  observed: 440,311 twin pairs up to 10^8: the same 18 phases, 0 in the forbidden classes, chi-square 7991464/440311
+
+== CY6.6 ==
+  claim: The same mechanism on the shells H dividing 36 (H = 6, 12, 18, 36, with anchors A = H + 1 = 7, 13, 19, 37, all prime): a twin product has r = X mod H = H - 1 and K = floor(X/H) = (36/H)k^2 - 1; the phases K mod A that occur among the twin pairs up to 10^7 are exactly {(36/H)*q - 1 mod A : q a square mod A, zero included}, from which the phase H - 1 (which means s = 0, A dividing X) is removed unless the anchor A itself belongs to a twin pair, in which case it stays (it is realised by that pair). The anchors 7, 13, 19 belong to the twin pairs (5,7), (11,13), (17,19) and 37 belongs to none, so the observed phase sets have (A+1)/2 = 4, 7, 10 members at H = 6, 12, 18 and (A+1)/2 - 1 = 18 at H = 36. The first formulation of this rule, written before the pilot, always removed the phase H - 1; the pilot refuted it at H = 6, 12, 18 (the phase H - 1 occurred, through the pairs (5,7), (11,13), (17,19)) and the exception clause was added; the first formulation is kept as the mutant, which must be refused at exactly three of the four shells and accepted at H = 36. This makes the paper's remark that the 36-37 results are context-specific exact: the 18-phase rule has a forbidden phase because 37 is an isolated prime (35 and 39 are composite).
+  window: H = 6, 12, 18, 36; twin pairs with 6k + 1 <= 10^7
+  GATE H = 6, A = 7: twin products with r different from H - 1 ok | got 0 | want 0
+  GATE H = 6: the anchor 7 belongs to a twin pair (7-2, 7) or (7, 7+2) ok | got True | want True
+  GATE H = 6: observed phase set equals the rule with its exception clause ok | got True | want True
+  GATE H = 12, A = 13: twin products with r different from H - 1 ok | got 0 | want 0
+  GATE H = 12: the anchor 13 belongs to a twin pair (13-2, 13) or (13, 13+2) ok | got True | want True
+  GATE H = 12: observed phase set equals the rule with its exception clause ok | got True | want True
+  GATE H = 18, A = 19: twin products with r different from H - 1 ok | got 0 | want 0
+  GATE H = 18: the anchor 19 belongs to a twin pair (19-2, 19) or (19, 19+2) ok | got True | want True
+  GATE H = 18: observed phase set equals the rule with its exception clause ok | got True | want True
+  GATE H = 36, A = 37: twin products with r different from H - 1 ok | got 0 | want 0
+  GATE H = 36: the anchor 37 belongs to a twin pair (37-2, 37) or (37, 37+2) ok | got False | want False
+  GATE H = 36: observed phase set equals the rule with its exception clause ok | got True | want True
+  GATE numbers of observed phases at H = 6, 12, 18, 36 ok | got [4, 7, 10, 18] | want [4, 7, 10, 18]
+  GATE the pairs that hold the anchors 7, 13, 19, 37 ok | got [(5, 7), (11, 13), (17, 19), None] | want [(5, 7), (11, 13), (17, 19), None]
+  GATE the first formulation (always remove the phase H - 1): holds at which of H = 6, 12, 18, 36 ok | got [False, False, False, True] | want [False, False, False, True]
+  GATE mutant first formulation refused at exactly three of the four shells ok | refused as it must be: refused at H = 6, 12, 18; accepted at H = 36
+  observed: the twin rule on the shells H dividing 36: phase sets of 4, 7, 10 and 18 members; the phase H - 1 stays exactly when the anchor belongs to a twin pair, and 37 does not
+
+== CY6.7 ==
+  claim: Admissible is not certified: of the k = 1 .. 1,666,666 with 6k + 1 <= 10^7, exactly 1,576,576 lie in the 35 admissible classes modulo 37 (15,765,765 of the 16,666,666 at 10^8), and each of the 18 phases holds both k that are twin pairs and k that are not (so a phase is not a certificate of primality); the shares of twin pairs among the admissible k are 58,979 / 1,576,576 and 440,311 / 15,765,765, printed as exact fractions. Vacuity guard: the mutant 'every k of an admissible class gives a twin pair' is refuted by the 1,576,576 - 58,979 = 1,517,597 admissible k that do not.
+  window: k <= 1,666,666 and k <= 16,666,666
+  GATE admissible k at 10^7 and at 10^8 ok | got (1576576, 15765765) | want (1576576, 15765765)
+  GATE phases holding both twin-pair k and other k at 10^7 ok | got 18 | want 18
+  GATE the shares of twin pairs among admissible k (numerators and denominators) ok | got ((58979, 1576576), (440311, 15765765)) | want ((58979, 1576576), (440311, 15765765))
+  GATE mutant 'every admissible k gives a twin pair' ok | refused as it must be: 1,517,597 admissible k are not twin pairs
+  observed: twin pairs are 58979 / 1576576 of the admissible k at 10^7 and 440311 / 15765765 at 10^8; every phase holds both kinds
+
+##### SUMMARY #####
+RESULT CY6.1 PASS | gates 5, mismatches 0 | (6k-1)(6k+1) has r = 35, K = k^2 - 1, s = -k^2 - 1 (mod 37) at all 200,000 k, composite factors included; 1,000 of the 1,000,000 integers 36K + 35 are such products; the cousin mutants are refused at all 200,000
+RESULT CY6.2 PASS | gates 11, mismatches 0 | the allowed set is the paper's 18 phases; k = 6 and 31 (mod 37) are the forbidden classes, one factor of 37 dividing there; (37,39) is not of the form (6k-1, 6k+1) and its branch holds only composites
+RESULT CY6.3 PASS | gates 10, mismatches 0 | 58,979 twin pairs up to 10^7: all 18 allowed phases, none outside, 0 in the forbidden classes, phase 36 holds 1,679 and the other phases 3,292 to 3,464
+RESULT CY6.4 PASS | gates 4, mismatches 0 | chi-square over the 35 classes is 1162754/58979 (below its expectation of 34); the wrong null over the 18 phases is rejected
+RESULT CY6.5 PASS | gates 11, mismatches 0 | 440,311 twin pairs up to 10^8: the same 18 phases, 0 in the forbidden classes, chi-square 7991464/440311
+RESULT CY6.6 PASS | gates 16, mismatches 0 | the twin rule on the shells H dividing 36: phase sets of 4, 7, 10 and 18 members; the phase H - 1 stays exactly when the anchor belongs to a twin pair, and 37 does not
+RESULT CY6.7 PASS | gates 4, mismatches 0 | twin pairs are 58979 / 1576576 of the admissible k at 10^7 and 440311 / 15765765 at 10^8; every phase holds both kinds
+nodes 7, FAIL 0

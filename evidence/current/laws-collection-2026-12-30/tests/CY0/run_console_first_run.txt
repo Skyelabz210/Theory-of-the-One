@@ -1,0 +1,24 @@
+ran CY0 rc 1 ms 4785
+ssertionError at the check they break
+  window: four mutant runs (two more, e and f, are recorded only)
+  GATE mutant (a) P = 1332 -> 1331 ok | refused as it must be: rc 1, last stderr line: AssertionError: cubic closure
+  GATE mutant (b) StarLift (r-s) -> (r+s) ok | refused as it must be: rc 1, last stderr line: AssertionError: StarLift
+  GATE mutant (c) Mordell point (4,12) -> (4,13) ok | refused as it must be: rc 1, last stderr line: AssertionError: point substitution
+  GATE mutant (d) len(hits)==32 -> 33 ok | refused as it must be: rc 1, last stderr line: AssertionError: four-prime search
+  recorded: extra, not preregistered: (e) depth digit == k -> == k+1 -> rc 1, last stderr line: AssertionError: depth digit (refused at the named check)
+  recorded: extra, not preregistered: (f) ladder [0,1,1,1,1,1] -> [...,2] -> rc 1, last stderr line: AssertionError: adjacent ladder depth (refused at the named check)
+  observed: mutants a to d refused at the check they break; extras e and f: rc 1 and 1
+
+##### SUMMARY #####
+RESULT CY0.1 PASS | gates 3, mismatches 0 | file 0f3b639a-verify_starlift_prime_spectrum.py: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503, 8220 bytes, 198 lines
+RESULT CY0.2 FAIL | gates 4, mismatches ['non-integer, non-string constants'] | imports ['collections', 'json', 'math']; calls used ['AssertionError', 'Counter', 'all', 'any', 'bool', 'bytearray', 'dict', 'divmod', 'gcd', 'int', 'is_prime_exact', 'isqrt', 'len', 'main', 'max', 'min', 'order', 'pow', 'print', 'range', 'require', 'set', 'sieve', 'sorted', 'sum']; 0 float constants, 0 '/' operators
+RESULT CY0.3 PASS | gates 4, mismatches 0 | status PASS; receipt sha256 8e44db913b230c1e5b9c0ff885e1a8887dd2be8a7bb553699051187568b2a6a2 (both runs); the receipt is saved as receipt.json
+RESULT CY0.4 PASS | gates 4, mismatches 0 | joint_states 1332; cubic solutions [[1, 2, 1], [36, 37, 11]]; 8 Mordell points, all substitute; completeness is external (as the field says)
+RESULT CY0.5 PASS | gates 7, mismatches 0 | log2 [1, 26, 23, 32, 30, 11]; orders mod 37 [36, 18, 36, 9, 6, 36]; joint orders [None, None, 36, 18, 6, 36]; half-turns [None, None, 73, 667, 1331, 73]; own recomputation equal
+RESULT CY0.6 PASS | gates 5, mismatches 0 | 664567 primes, 432 cells occupied, per-cell 1490 to 1595, signs {'quadratic_nonresidue': 332526, 'quadratic_residue': 332041}
+RESULT CY0.7 PASS | gates 5, mismatches 0 | 58979 twin pairs; 18 phases; phase 36: 1679; the 17 others between 3292 and 3464; own recount equal
+RESULT CY0.8 PASS | gates 5, mismatches 0 | 32 alignments, 2005 wheel survivors; first k [1, 6, 629, 4489] with K mod 37 [1, 36, 0, 33]; fifth k = 5854, H = 1233695376, K mod 37 = 27; all 32 hits re-verified
+RESULT CY0.9 PASS | gates 4, mismatches 0 | 1036 digit checks; ladder valuations [0, 1, 1, 1, 1, 1]; own ladder [0, 1, 1, 1, 1, 1]
+RESULT CY0.10 PASS | gates 4, mismatches 0 | mutants a to d refused at the check they break; extras e and f: rc 1 and 1
+nodes 10, FAIL 1
+

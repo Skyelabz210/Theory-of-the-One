@@ -1,0 +1,438 @@
+[
+ {
+  "id": "P2.1a",
+  "claim": "Table of p(n) by Euler's pentagonal recurrence with stated reference values",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "N_eff = 1100006, p(100) = 190569292, p(N_eff) has 1162 digits"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.1b",
+  "claim": "Independent dp over parts equals the table",
+  "window": "n <= 300",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "301 of 301 equal: True"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.1c",
+  "claim": "n p(n) = sum sigma(k) p(n-k)",
+  "window": "every n in [1,3000] and j*(N_eff//32), j = 1..32, and N_eff",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "0 disagreements at 3000 + 33 points: True; last point n = 1100006"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.1d",
+  "claim": "p is positive and nondecreasing, strictly for n >= 1",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "1100006 consecutive comparisons hold"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.1e",
+  "claim": "Five mutants are caught by the oracles",
+  "window": "n <= 300; corruption at m0 = N_eff//2 + 4",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "5 of 5 mutants caught"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2a",
+  "claim": "The slice statistics equal a direct double loop on all 1,161 classes",
+  "window": "m <= 20,000",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "1161 of 1161 classes agree"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2b",
+  "claim": "Exactly the classes (5,4), (7,5), (11,6) have rate 1",
+  "window": "all 1,161 classes with l <= 101, m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "rate-1 classes [(5, 4), (7, 5), (11, 6)] of 1161"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2c",
+  "claim": "Counts and hits of the three classes in three windows",
+  "window": "m <= N_eff = 1,100,006; m <= 300,000; n = 0..100,000",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "counts [220001, 157144, 100001], all hits"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2d",
+  "claim": "Every other class has a failing index in the window",
+  "window": "1,158 classes",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "l > 11: largest first failing n = 1 at [(29, 26), (41, 35), (43, 27), (43, 38), (53, 52), (59, 54), (67, 47), (71, 43), (71, 55), (71, 64), (73, 46), (83, 29), (89, 25), (97, 44), (97, 70), (101, 13)]",
+   "l <= 11: largest first failing n = 1 at [(11, 8)]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2e",
+  "claim": "The repository's l = 13 figures",
+  "window": "n = 0..199 and n = 0..99",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "21 of 200 at delta 6; best of 100 is delta 6 with 13"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2f",
+  "claim": "The best delta at l = 13 still has a rate that rounds to 10.5% in the full window",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [
+   "in [209/2000, 211/2000)"
+  ],
+  "obs": [
+   "best delta [6], rate 0.096624"
+  ],
+  "status": "FAIL"
+ },
+ {
+  "id": "P2.2g",
+  "claim": "Classes (23,1) and (73,70) have 0 hits in the first 20 values",
+  "window": "n = 0..19",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "0 and 0 hits"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2h",
+  "claim": "The 0% figure holds in the full window",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [
+   "rates (23,1), (73,70)"
+  ],
+  "obs": [
+   "(23,1): 2364 of 47827 = 0.049428; (73,70): 205 of 15068 = 0.013604"
+  ],
+  "status": "FAIL"
+ },
+ {
+  "id": "P2.2i",
+  "claim": "No class with 13 <= l <= 101 comes near rate 1 (largest rate below 1/2)",
+  "window": "1,133 classes as registered; the number found is printed",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "largest rate 0.096624 at (13, 6) over 1133 classes"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2j",
+  "claim": "Classifier mutants do not look Ramanujan",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 13,
+  "bad": [],
+  "obs": [
+   "13 mutant checks made"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.2k",
+  "claim": "No first-order class with 101 < l <= 10,000 has rate 1",
+  "window": "every delta, m <= N_eff = 1,100,006",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "1203 primes, 5735235 classes searched, 0 survivors, largest first failing n = (2, (1193, 718))"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.3a",
+  "claim": "Lanes of S6 with a rate-1 class are 5, 7, 11; lanes 2, 3, 13 and 17, 19, 23 have none",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "lanes with a rate-1 class: [5, 7, 11]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.3b",
+  "claim": "Tiers and groupings against the rate-1 lanes",
+  "window": "computed from P2.3a",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "measurement tier = rate-1 lanes; transport core holds 7 and 11; parking holds 5"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.4a",
+  "claim": "-1 is a square mod l exactly for l = 1 mod 4",
+  "window": "odd primes l <= 101",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "25 odd primes agree by three routes; l = 2 is degenerate (Kronecker (-1/2) = 1)"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.4b",
+  "claim": "Contingency table of rate-1 status against l mod 4",
+  "window": "primes 5 <= l <= 101",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "table [[2, 1], [10, 11]], exact two-sided Fisher p = 1/1; three positives give almost no power"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.4c",
+  "claim": "l mod 4 does not decide rate-1 status in either direction",
+  "window": "primes l <= 101",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "both lists as registered; 5 = 1 mod 4 has a rate-1 class"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.4d",
+  "claim": "(1-24d | l) = (-1 | l)(24d-1 | l)",
+  "window": "every delta, primes 5 <= l <= 101",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "0 exceptions in 1156 pairs"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.4e",
+  "claim": "Mutant rule '(-1|l) = +1 iff l = 3 mod 4' is refused",
+  "window": "odd primes l <= 101",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "25 disagreements"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.5a",
+  "claim": "p(25n+24), p(49n+47), p(121n+116) vanish mod 25, 49, 121",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "counts [44000, 22449, 9091] all hits"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.5b",
+  "claim": "Towers l^a, a = 1..4, hold with exponent a for 5 and 11 and floor(a/2)+1 for 7",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 12,
+  "bad": [],
+  "obs": [
+   "12 of 12 classes checked"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.5c",
+  "claim": "The printed form (modulus l^a) holds for all 12 classes",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [
+   "classes where it does not hold"
+  ],
+  "obs": [
+   "holds at 10 of 12; not at [(7, 3), (7, 4)]"
+  ],
+  "status": "FAIL"
+ },
+ {
+  "id": "P2.5d",
+  "claim": "Shifted classes and one-higher powers are refused",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 9,
+  "bad": [],
+  "obs": [
+   "9 of 9 checked"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.6a",
+  "claim": "24*4, 24*5, 24*6 = 1 mod 5, 7, 11 and 13; the rule class by two routes",
+  "window": "primes 5 <= l <= 101",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "144 = 11*13 + 1 gives delta 6 for both 11 and 13"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.6b",
+  "claim": "Every rate-1 class satisfies 24 delta = 1 mod l",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "3 of 3"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.6c",
+  "claim": "The rule class is not rate 1 for 13 <= l <= 101",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "0 of 21"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.6d",
+  "claim": "Table of the rule class for every prime is complete",
+  "window": "primes l <= 101",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "24 rows; rule class is the unique best at l = [5, 7, 11, 13, 17, 19, 23]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.6e",
+  "claim": "At l = 13 the rule delta 6 is the unique best delta",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "best [6]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.6f",
+  "claim": "Mutants of the rule are refused",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 6,
+  "bad": [],
+  "obs": [
+   "6 of 6 checked"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.7a",
+  "claim": "Composite classes 35, 55, 77, 385",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 8,
+  "bad": [],
+  "obs": [
+   "offsets [19, 39, 61, 369], counts [31429, 20000, 14286, 2857], all hits"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.7b",
+  "claim": "Mutants of 385 are refused",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "3 of 3 checked"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.7c",
+  "claim": "In 65 and 91 the misses are carried by lane 13 alone",
+  "window": "m <= N_eff = 1,100,006",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "hits mod 65 / 91 equal hits mod 13 in all three classes"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.8a",
+  "claim": "dim S_{l-1} = 0 exactly at the rate-1 primes",
+  "window": "primes 5 <= l <= 101",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "both sets are [5, 7, 11]; l = 2, 3 have dim 0 and no rate-1 class (outside l >= 5)"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.8b",
+  "claim": "dim S_k closed form equals the E4, E6 monomial count minus 1",
+  "window": "k <= 100",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "0 disagreements"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P2.8c",
+  "claim": "Mutant floor(k/12) is refused",
+  "window": "4 <= k <= 100, k even",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "first disagreement k = 14"
+  ],
+  "status": "PASS"
+ }
+]

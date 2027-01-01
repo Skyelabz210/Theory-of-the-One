@@ -1,0 +1,23 @@
+ran CY6 rc 0 ms 3838
+ first formulation refused at exactly three of the four shells ok | refused as it must be: refused at H = 6, 12, 18; accepted at H = 36
+  observed: the twin rule on the shells H dividing 36: phase sets of 4, 7, 10 and 18 members; the phase H - 1 stays exactly when the anchor belongs to a twin pair, and 37 does not
+
+== CY6.7 ==
+  claim: Admissible is not certified: of the k = 1 .. 1,666,666 with 6k + 1 <= 10^7, exactly 1,576,576 lie in the 35 admissible classes modulo 37 (15,765,765 of the 16,666,666 at 10^8), and each of the 18 phases holds both k that are twin pairs and k that are not (so a phase is not a certificate of primality); the shares of twin pairs among the admissible k are 58,979 / 1,576,576 and 440,311 / 15,765,765, printed as exact fractions. Vacuity guard: the mutant 'every k of an admissible class gives a twin pair' is refuted by the 1,576,576 - 58,979 = 1,517,597 admissible k that do not.
+  window: k <= 1,666,666 and k <= 16,666,666
+  GATE admissible k at 10^7 and at 10^8 ok | got (1576576, 15765765) | want (1576576, 15765765)
+  GATE phases holding both twin-pair k and other k at 10^7 ok | got 18 | want 18
+  GATE the shares of twin pairs among admissible k (numerators and denominators) ok | got ((58979, 1576576), (440311, 15765765)) | want ((58979, 1576576), (440311, 15765765))
+  GATE mutant 'every admissible k gives a twin pair' ok | refused as it must be: 1,517,597 admissible k are not twin pairs
+  observed: twin pairs are 58979 / 1576576 of the admissible k at 10^7 and 440311 / 15765765 at 10^8; every phase holds both kinds
+
+##### SUMMARY #####
+RESULT CY6.1 PASS | gates 5, mismatches 0 | (6k-1)(6k+1) has r = 35, K = k^2 - 1, s = -k^2 - 1 (mod 37) at all 200,000 k, composite factors included; 1,000 of the 1,000,000 integers 36K + 35 are such products; the cousin mutants are refused at all 200,000
+RESULT CY6.2 PASS | gates 11, mismatches 0 | the allowed set is the paper's 18 phases; k = 6 and 31 (mod 37) are the forbidden classes, one factor of 37 dividing there; (37,39) is not of the form (6k-1, 6k+1) and its branch holds only composites
+RESULT CY6.3 PASS | gates 10, mismatches 0 | 58,979 twin pairs up to 10^7: all 18 allowed phases, none outside, 0 in the forbidden classes, phase 36 holds 1,679 and the other phases 3,292 to 3,464
+RESULT CY6.4 PASS | gates 4, mismatches 0 | chi-square over the 35 classes is 1162754/58979 (below its expectation of 34); the wrong null over the 18 phases is rejected
+RESULT CY6.5 PASS | gates 11, mismatches 0 | 440,311 twin pairs up to 10^8: the same 18 phases, 0 in the forbidden classes, chi-square 7991464/440311
+RESULT CY6.6 PASS | gates 16, mismatches 0 | the twin rule on the shells H dividing 36: phase sets of 4, 7, 10 and 18 members; the phase H - 1 stays exactly when the anchor belongs to a twin pair, and 37 does not
+RESULT CY6.7 PASS | gates 4, mismatches 0 | twin pairs are 58979 / 1576576 of the admissible k at 10^7 and 440311 / 15765765 at 10^8; every phase holds both kinds
+nodes 7, FAIL 0
+

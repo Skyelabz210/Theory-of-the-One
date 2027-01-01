@@ -6,6 +6,22 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 # Evidence status — research draft
 
+## 31 December 2026 — the four open items after the mock theta series
+
+One record folder is added: [the four open items](current/four-open-items-2026-12-31/REPORT.md). **Seventh order, one series:** with Garvan's indefinite theta series in 7a² − b², F0, F1, F2 are one coefficient C(A) on the address A = (7a² − b²)/6, the lane-7 class of A picks the function, and C(p²A) = (p/7)C(A) at every prime p with 7 not a square mod p (proof written, 10,272 checks, 0 failures; Garvan's (1.6)–(1.8) and his Theorem 5.6 are instances). At split primes the excess is even at every tested address. **Weil representation of L(42):** Andersen's three sign patterns span a piece closed under T and S in two finite fields, S = e(−1/8)(2/√7)[[s1,−s2,−s3],[−s2,−s3,s1],[−s3,s1,−s2]], the component map e_h → e_ph carries the sign (−21/p) at all 92 primes below 500, and the growth of F_j as q → 1 matches (2/√7)sin(πk/7) to 1.5·10⁻⁶ (measured baseline). **Cylinder:** the cone sums (q;q)∞F_j have value 0 at all 15 orders d | 30030 with d ≤ 30, every divergent part 0; each cone piece alone is nonzero and matches direct summation. **Far field (T1b):** on cubes of side 32 to 1024 with proved enclosures, the axis pull over the lattice expansion with the background is 0.999987 at r = 64; the T1b spread levels off at 0.00997, the lattice's own. Fourteen next-test nodes are in the report. No file under `formal/` or `adapters/` changes.
+
+## 31 December 2026 — transduction laws, StarLift v1 and v2, the n = 4 arrow, f at the 7th roots
+
+**Lean:** `formal/universal/TransductionLaws.lean` (20 theorems, axioms `propext`, `Classical.choice`, `Quot.sound` or none) states the adjacent-anchor read over ℤ, the carry laws of the K read under + and ×, the 36/37/73 star triple with the opposite orientation 35, and the single-rung (v2) and lifted (v1) star lifts at M = 36. **Executed:** exact checks of v1 and v2 (0 mismatches), the Holte n = 4 currents for M = 2..10,000, the ⌊(n−2)²/4⌋ circulation-space dimension for n = 2..40, and f at the 7th roots in Q(ζ₇) with its Galois matrix. [Record](current/transduction-laws-2026-12-31/README.md)
+
+## 30 December 2026 — Einstein's lambda on the cone lift, and under the mock theta function
+
+Two record folders are added under `evidence/current/`. [Lambda on the cone lift](current/cone-lift-lambda-2026-12-30/README.md), with its [report](current/cone-lift-lambda-2026-12-30/REPORT.md): on the shell with both flanks held together the equation holds at all 30,030 lane sites, 1/V is read as the excess of one loop of the shell, and a lens whose strength is one carry per shell turns light toward the source. [Lambda under the mock theta function](current/mock-theta-lambda-2026-12-30/README.md), with its [report](current/mock-theta-lambda-2026-12-30/REPORT.md): read through the element of the Safe Basis ring that carries Ramanujan's f, whose values at the characters are f's radial limits, the equation holds at every site, the background is (4/3)/V with 4/3 = f(1), and at the long scale the source is exactly 4/3 of a carry. The run on trays 36, 37, 73 (pull request 36) is the control for both. Nothing in these folders is Lean-checked, and no file under `formal/` changes.
+
+## 30 December 2026 — Einstein's lambda on the star torus 36 x 37 x 73, and lensing by a gradual weight
+
+One record folder is added under `evidence/current/`: [the star torus and lambda](current/star-torus-lambda-2026-12-30/README.md), with its [report](current/star-torus-lambda-2026-12-30/REPORT.md). The equation (L - lambda) phi = delta_0 with lambda = 1/V is checked at all 97,236 sites, read through the trays; the potentials are certified in whole numbers; a shell multiple changed from 27 to 28 moves the record's beam toward the disc, where 1 to 2 had moved it away. It continues the 29 December record on branch `claude/updated-winding-cone-lift-2026-12-29`. It is the control run on the earlier star-lift object; the corrected object is the shell with both of its flanks. Nothing in this folder is Lean-checked, and no file under `formal/` changes.
+
 ## 30 December 2026 — source papers
 
 Five of the owner's papers are added unchanged under [foundations/source-papers](../foundations/source-papers/README.md). They are stored as dated documents; `QMNF.lean` was not compiled for this addition, and no file under `formal/` or `adapters/` changes.
