@@ -6,6 +6,10 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 # Evidence status — research draft
 
+## 31 December 2026 — the four open items after the mock theta series
+
+One record folder is added: [the four open items](current/four-open-items-2026-12-31/REPORT.md). **Seventh order, one series:** with Garvan's indefinite theta series in 7a² − b², F0, F1, F2 are one coefficient C(A) on the address A = (7a² − b²)/6, the lane-7 class of A picks the function, and C(p²A) = (p/7)C(A) at every prime p with 7 not a square mod p (proof written, 10,272 checks, 0 failures; Garvan's (1.6)–(1.8) and his Theorem 5.6 are instances). At split primes the excess is even at every tested address. **Weil representation of L(42):** Andersen's three sign patterns span a piece closed under T and S in two finite fields, S = e(−1/8)(2/√7)[[s1,−s2,−s3],[−s2,−s3,s1],[−s3,s1,−s2]], the component map e_h → e_ph carries the sign (−21/p) at all 92 primes below 500, and the growth of F_j as q → 1 matches (2/√7)sin(πk/7) to 1.5·10⁻⁶ (measured baseline). **Cylinder:** the cone sums (q;q)∞F_j have value 0 at all 15 orders d | 30030 with d ≤ 30, every divergent part 0; each cone piece alone is nonzero and matches direct summation. **Far field (T1b):** on cubes of side 32 to 1024 with proved enclosures, the axis pull over the lattice expansion with the background is 0.999987 at r = 64; the T1b spread levels off at 0.00997, the lattice's own. Fourteen next-test nodes are in the report. No file under `formal/` or `adapters/` changes.
+
 ## 30 December 2026 — source papers
 
 Five of the owner's papers are added unchanged under [foundations/source-papers](../foundations/source-papers/README.md). They are stored as dated documents; `QMNF.lean` was not compiled for this addition, and no file under `formal/` or `adapters/` changes.

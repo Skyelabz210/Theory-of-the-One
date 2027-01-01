@@ -1,0 +1,52 @@
+PREREGISTERED (31 Dec 2026). Item 2 of his four: Andersen's vector-valued reading of the seventh-order triple, bound to the lanes.
+W1 the Weil representation of L(42), built exactly in F_p: S^2 = Z, (ST)^3 = Z, rho(Z) e_h = i e_-h, S unitary-type (S S^-1 = 1 by the inverse formula).
+W2 the seventh-order triple is one 3-dimensional piece: with v0, v1, v2 the three sign patterns of Lemma 2.5, rho(T) and rho(S) map
+   span(v0, v1, v2) into itself. The 3 x 3 matrices of T and S on it are printed (entries as field elements, and S's entries identified).
+W3 lanes: rho(T) on the span depends only on the lane-7 reading h mod 7 (h^2 = 1, 25, 121 mod 168 for h = +-1, +-2, +-3 mod 7);
+   the sign (-21/h) factors into readings on lane 3, lane 7 and the sister tray 4.
+W4 Hecke as a component map: for p prime to 84, e_h -> e_(ph) maps v_j to s v_j' ; j' is the lane-7 class of p^2 times j's, and s equals
+   the sign item 1 proved, (p/7) with the component signs (+, -, -). Every prime p < 500 prime to 84.
+W5 the continuum side (the shadow's Eichler integral): for each component j, psi_j(m) the odd periodic weight of the false theta
+   sum_{m>0} psi_j(m) q^((m^2 - a_j)/168) (a_j = 1, 25, 121). At a root z of order d the regularized radial value is
+   L_j(z) = sum_{m=1..84d} psi_j(m) (1/2 - m/(84d)) z^((m^2 - a_j)/168), the divergent part sum psi_j(m) z^(...) vanishing.
+   One element for the whole Safe Basis ring (as R5 did for f): the sum over m = 1..84M, M = 30030, reduced by U^M = 1, equals L_j at every
+   one of the 64 orders d | 30030. Its number of nonzero coefficients is printed.
+MUTANTS: W2 with the character (-21/h) dropped from v0; W4 with the sign (7/p); W5 with period 42d.
+KILL: one failed relation in W1 or W2, one prime in W4, one order in W5.
+sha256 of preregistration: 21d15a539f3e12b094d300819c71c43b822f0243526fdd64a474eff675a381c9
+
+fields: p1 = 120121, p2 = 600601 (both = 1 mod 120120)
+
+---- field 120121 ----
+W1  S^2 = Z on all 84 basis vectors: True  ; (ST)^3 = Z: True
+W2  span(v0, v1, v2) closed under S: True  ; under T: True
+    T on the span (diagonal entries e(-a_j/168)): [31216, 19212, 49190]  equal to e(-1/168), e(-25/168), e(-121/168): [True, True, True]
+    S on the span, column j = coordinates of S v_j: [[98315, 80877, 72486], [80877, 72486, 98315], [72486, 98315, 80877]]
+    mutant (v0 without (-21/h)) closed under S: False
+(the other square root of 84 is the one with (ST)^3 = Z in this field)
+
+---- field 600601 ----
+W1  S^2 = Z on all 84 basis vectors: True  ; (ST)^3 = Z: True
+W2  span(v0, v1, v2) closed under S: True  ; under T: True
+    T on the span (diagonal entries e(-a_j/168)): [568245, 579016, 380316]  equal to e(-1/168), e(-25/168), e(-121/168): [True, True, True]
+    S on the span, column j = coordinates of S v_j: [[570009, 69007, 305826], [69007, 305826, 570009], [305826, 570009, 69007]]
+    mutant (v0 without (-21/h)) closed under S: False
+
+W3  lane 7 fixes the T-phase: (h mod 7 as +-1, +-2, +-3; h^2 mod 168) for the 12 components h: [(1, 1), (-1, 1), (1, 1), (-1, 1), (-2, 25), (-2, 25), (2, 25), (2, 25), (-3, 121), (3, 121), (-3, 121), (3, 121)]
+    every component with the same lane-7 class |h mod 7| has the same h^2 mod 168: True
+    (-21/h) = (h/3)^a (h/7)^b chi_-4(h)^c on all 24 units mod 84 exactly for (a, b, c) in [(1, 1, 1)]  [read: lane 3, lane 7, sister tray 4 (gcd(30030, 4) = 2)]
+
+== W4 Hecke as the component map e_h -> e_(ph) ==
+primes 5 <= p < 500 prime to 84: 92 ; component map is a signed permutation of (v0, v1, v2) with the class p^2 j on lane 7 and the sign
+   (p/7) x component signs (item 1 rule): 14 of 92 ; exceptions: [(5, {0: (1, 1), 1: (2, 1), 2: (0, 1)}), (11, {0: (2, 1), 1: (0, 1), 2: (1, 1)}), (17, {0: (2, 1), 1: (0, 1), 2: (1, 1)}), (19, {0: (1, 1), 1: (2, 1), 2: (0, 1)}), (23, {0: (1, 1), 1: (2, 1), 2: (0, 1)}), (29, {0: (0, -1), 1: (1, -1), 2: (2, -1)}), (31, {0: (2, 1), 1: (0, 1), 2: (1, 1)}), (37, {0: (1, 1), 1: (2, 1), 2: (0, 1)}), (41, {0: (0, 1), 1: (1, 1), 2: (2, 1)}), (43, {0: (0, -1), 1: (1, -1), 2: (2, -1)})]
+   mutant sign (7/p): agrees on 15 of 92
+
+== W5 the shadow Eichler integral on the whole Safe Basis ring ==
+psi_j odd (psi_j(-m) = -psi_j(m)): True  ; support of psi_j has m^2 = a_j mod 168: True
+ring elements built (1 s): nonzero coefficients of the three, out of 30030: [3300, 3386, 3429]
+at the 64 orders d | 30030, three components: ring value = per-order value L_j(z): failures 0 of 192; divergent part sum psi z^(..) = 0: failures 0 of 192
+mutant (period 42d in the per-order formula, orders d <= 2000) fits 1 of 159
+values at z = 1 (order 1), as field elements: [0, 2, 2]
+exact rational values at z = 1: ['0', '2', '2']
+
+sha256 of this output (all lines above): e77cd7002672004916490a7294a348e9aaaa4c8b9265b97f5ff78fd84929df22
