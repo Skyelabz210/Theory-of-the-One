@@ -1,0 +1,261 @@
+P8 [CRAM run with offline exact-integer parts]
+
+== P8.1a ==
+  claim: Outer primes: bright/dark, neighbours, alpha, p -+ 1 lanes, characters [offline]
+  window: 17, 19, 23, 31, 37, 61, 71, 73
+   p = 17 mod12  5 dark | twin [19] cousin [13] sexy [11, 23] | alpha  9 | p-1 = [2, 2, 2, 2] lanes [2] | p+1 = [2, 3, 3] lanes [2, 3] | (5/p) -1 (10/p) -1 (7/p) -1
+   p = 19 mod12  7 dark | twin [17] cousin [23] sexy [13] | alpha 18 | p-1 = [2, 3, 3] lanes [2, 3] | p+1 = [2, 2, 5] lanes [2, 5] | (5/p)  1 (10/p) -1 (7/p)  1
+   p = 23 mod12 11 bright | twin [] cousin [19] sexy [17] | alpha 24 | p-1 = [2, 11] lanes [2, 11] | p+1 = [2, 2, 2, 3] lanes [2, 3] | (5/p) -1 (10/p) -1 (7/p) -1
+   p = 31 mod12  7 dark | twin [] cousin [] sexy [37] | alpha 30 | p-1 = [2, 3, 5] lanes [2, 3, 5] | p+1 = [2, 2, 2, 2, 2] lanes [2] | (5/p)  1 (10/p)  1 (7/p)  1
+   p = 37 mod12  1 bright | twin [] cousin [] sexy [31] | alpha 19 | p-1 = [2, 2, 3, 3] lanes [2, 3] | p+1 = [2, 19] lanes [2] | (5/p) -1 (10/p)  1 (7/p)  1
+   p = 61 mod12  1 bright | twin [] cousin [] sexy [] | alpha 15 | p-1 = [2, 2, 3, 5] lanes [2, 3, 5] | p+1 = [2, 31] lanes [2] | (5/p)  1 (10/p) -1 (7/p) -1
+   p = 71 mod12 11 bright | twin [73] cousin [] sexy [] | alpha 70 | p-1 = [2, 5, 7] lanes [2, 5, 7] | p+1 = [2, 2, 2, 3, 3] lanes [2, 3] | (5/p)  1 (10/p)  1 (7/p) -1
+   p = 73 mod12  1 bright | twin [71] cousin [] sexy [] | alpha 37 | p-1 = [2, 2, 2, 3, 3] lanes [2, 3] | p+1 = [2, 37] lanes [2] | (5/p) -1 (10/p) -1 (7/p) -1
+  GATE bright ok | got [23, 37, 61, 71, 73] | want [23, 37, 61, 71, 73]
+  GATE dark ok | got [17, 19, 31] | want [17, 19, 31]
+  GATE alpha ok | got [9, 18, 24, 30, 19, 15, 70, 37] | want [9, 18, 24, 30, 19, 15, 70, 37]
+  GATE lanes dividing p - 1 ok | got [[2], [2, 3], [2, 11], [2, 3, 5], [2, 3], [2, 3, 5], [2, 5, 7], [2, 3]] | want [[2], [2, 3], [2, 11], [2, 3, 5], [2, 3], [2, 3, 5], [2, 5, 7], [2, 3]]
+  observed: bright [23, 37, 61, 71, 73]; dark [17, 19, 31]; alpha [9, 18, 24, 30, 19, 15, 70, 37]; 23 - 1 = 2 * 11, 23 + 1 = 2^3 * 3
+
+== P8.1b ==
+  claim: (17, 19) is the first twin pair above 13; none of the eight is in {5, 7, 11} (P2.2b) [offline]
+  window: primes <= 1000; P2 result
+  GATE next twin pair after (11, 13) ok | got (17, 19) | want (17, 19)
+  GATE P2.2b ok | got PASS | want PASS
+  observed: twin pairs [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43)]; next after (11, 13) is (17, 19); P2.2b PASS
+
+== P8.1c ==
+  claim: Dresden numbers factor over {2,3,5,7} and {13, 23, 73}, all bright (U02-register-V-VII:0046) [offline]
+  window: seven numbers
+     260 = [2, 2, 5, 13]
+     365 = [5, 73]
+     584 = [2, 2, 2, 73]
+     780 = [2, 2, 3, 5, 13]
+     819 = [3, 3, 7, 13]
+   11960 = [2, 2, 2, 5, 13, 23]
+   18980 = [2, 2, 5, 13, 73]
+  GATE outer factors ok | got [13, 23, 73] | want [13, 23, 73]
+  GATE all bright ok | got [True, True, True] | want [True, True, True]
+  observed: outer factors [13, 23, 73], residues mod 12 [1, 11, 1]
+
+##### PREFLIGHT (setup print + T05, T08b, O8, T03f) #####
+=== CRAM setup: C_dresden: Dresden sisters + declared coprime 23, 37 + extension (17, 19) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 11960  d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 92
+  sister 36     d = gcd(M, a) = 6     guards lanes [2, 3]             reduced modulus a/d = 6
+  sister 530    d = gcd(M, a) = 10    guards lanes [2, 5]             reduced modulus a/d = 53
+  sister 23     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 23
+  sister 37     d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 37
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 126594665989227435516
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: [23, 37]
+  K reads / transductions this script runs: ['readable / transduce over the 426 targets']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   12678/12678
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_five: five sisters (order-34 negative control, b = 2p table) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce 34 refusal', 'transduce 22', 'readable 2p']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_ext17: five sisters + extension 17 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce 34']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_sis34: five sisters + sister 34 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 34     d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 17
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce 34']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_60061: five sisters + sister 60061 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 521915282727068604
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['readable 34']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_51: five sisters + sister 51 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 51     d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 17
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['readable 34']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+== P8.2a ==
+  claim: 11960 = 2^3 5 13 23; d = 130; reduced 92 = 4 * 23; 46 * 260 = 920 * 13
+  window: 11960
+  GATE factor ok | got [2, 2, 2, 5, 13, 23] | want [2, 2, 2, 5, 13, 23]
+  GATE d ok | got 130 | want 130
+  GATE lanes of d ok | got [2, 5, 13] | want [2, 5, 13]
+  GATE reduced ok | got 92 | want 92
+  GATE 23 does not divide d ok | got True | want True
+  GATE 46 * 260, 920 * 13 ok | got (11960, 11960) | want (11960, 11960)
+  observed: 11960 = [2, 2, 2, 5, 13, 23]; d = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23
+
+== P8.2b ==
+  claim: Dresden configuration preflight: coverage and the four controls
+  window: C_dresden
+  GATE guarded ok | got [2, 3, 5, 7, 11, 13] | want [2, 3, 5, 7, 11, 13]
+  GATE four controls ran and passed ok | preflight returned (it raises SystemExit otherwise)
+  observed: guarded [2, 3, 5, 7, 11, 13]; R = 126594665989227435516; reduced moduli [2, 73, 292, 3, 11, 92, 6, 53, 23, 37, 17, 19]
+
+== P8.2c ==
+  claim: Readability of the 426 targets under the Dresden configuration; transduce = X mod b; refusals name sister_for
+  window: 4096 sources
+  GATE named six ok | got {2920: True, 11960: True, 37960: True, 484: False, 1955: False, 60061: False} | want {2920: True, 11960: True, 37960: True, 484: False, 1955: False, 60061: False}
+  GATE transduce disagreements ok | got 0 | want 0
+  GATE refusals naming sister_for ok | got 272 | want 272
+  recorded: readable among 1..420: 151; unreadable among 1..420: [16, 25, 27, 29, 31, 32, 41, 43, 47, 48, 49, 50, 54, 58, 61, 62, 64, 67, 68, 71, 72, 75, 76, 79, 80, 81, 82, 83, 86, 87, 89, 93, 94, 96, 97, 98, 100, 101, 103, 107, 108, 109, 112, 113, 116, 122, 123, 124, 125, 127, 128, 129, 131, 134, 135, 136, 137, 139, 141, 142]
+  observed: 154 of 426 readable (151 of 1..420); 630784 transductions, 0 disagreements; 272 refusals, all naming sister_for; 484 -> sister 484
+
+== P8.3a ==
+  claim: transduce(34): refused on five sisters naming 17; accepted with extension 17 or sister 34
+  window: 4096 sources
+  GATE h_34 ok | got (2, 17) | want (2, 17)
+  GATE five sisters refuse 34 ok | gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17
+  GATE extension 17, sister 34: disagreements ok | got [0, 0] | want [0, 0]
+  observed: refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements
+
+== P8.3b ==
+  claim: 22 is in-basis: h = 1, transduce(22) = X mod 22 with no sister
+  window: 4096 sources
+  GATE h_22 ok | got 1 | want 1
+  GATE disagreements ok | got 0 | want 0
+  observed: h_22 = 1; 4096 transductions, 0 disagreements
+
+== P8.3c ==
+  claim: b = 2p, p <= 50, on five sisters: readable exactly for p in S6
+  window: p prime <= 50
+   b =   4 h =  2 readable True  sister_for 4
+   b =   6 h =  1 readable True  sister_for 1
+   b =  10 h =  1 readable True  sister_for 1
+   b =  14 h =  1 readable True  sister_for 1
+   b =  22 h =  1 readable True  sister_for 1
+   b =  26 h =  1 readable True  sister_for 1
+   b =  34 h = 17 readable False sister_for 17
+   b =  38 h = 19 readable False sister_for 19
+   b =  46 h = 23 readable False sister_for 23
+   b =  58 h = 29 readable False sister_for 29
+   b =  62 h = 31 readable False sister_for 31
+   b =  74 h = 37 readable False sister_for 37
+   b =  82 h = 41 readable False sister_for 41
+   b =  86 h = 43 readable False sister_for 43
+   b =  94 h = 47 readable False sister_for 47
+  GATE readable p ok | got [2, 3, 5, 7, 11, 13] | want [2, 3, 5, 7, 11, 13]
+  GATE others: h = p = sister_for ok | got [] | want []
+  observed: readable for p in [2, 3, 5, 7, 11, 13]; h = sister_for = p for [17, 19, 23, 29, 31, 37, 41, 43, 47]
+
+== P8.3d ==
+  claim: readable(34) exactly when 17 | R (docs-reviews-01:0448)
+  window: five configurations
+  GATE readable(34) == (17 | R) ok | got [True, True, True, True, True] | want [True, True, True, True, True]
+  observed: (readable 34, 17 | R): {'five': (False, False), 'ext17': (True, True), 'sis34': (True, True), 'sis60061': (True, True), 'sis51': (True, True)}
+
+== P8.6a ==
+  claim: Arbitrary_Moduli_in_CRAM and the skill text re-read
+  window: uploads
+  observed: not run: inputs absent
+
+##### SUMMARY #####
+RESULT P8.1a PASS | gates 4, mismatches 0 | bright [23, 37, 61, 71, 73]; dark [17, 19, 31]; alpha [9, 18, 24, 30, 19, 15, 70, 37]; 23 - 1 = 2 * 11, 23 + 1 = 2^3 * 3
+RESULT P8.1b PASS | gates 2, mismatches 0 | twin pairs [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43)]; next after (11, 13) is (17, 19); P2.2b PASS
+RESULT P8.1c PASS | gates 2, mismatches 0 | outer factors [13, 23, 73], residues mod 12 [1, 11, 1]
+RESULT P8.2a PASS | gates 6, mismatches 0 | 11960 = [2, 2, 2, 5, 13, 23]; d = 130 (lanes 2, 5, 13); reduced modulus 92 = 4 * 23
+RESULT P8.2b PASS | gates 2, mismatches 0 | guarded [2, 3, 5, 7, 11, 13]; R = 126594665989227435516; reduced moduli [2, 73, 292, 3, 11, 92, 6, 53, 23, 37, 17, 19]
+RESULT P8.2c PASS | gates 3, mismatches 0 | 154 of 426 readable (151 of 1..420); 630784 transductions, 0 disagreements; 272 refusals, all naming sister_for; 484 -> sister 484
+RESULT P8.3a PASS | gates 3, mismatches 0 | refused: 'gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17'; ext 17 and sister 34: [4096, 4096] transductions, 0 disagreements
+RESULT P8.3b PASS | gates 2, mismatches 0 | h_22 = 1; 4096 transductions, 0 disagreements
+RESULT P8.3c PASS | gates 2, mismatches 0 | readable for p in [2, 3, 5, 7, 11, 13]; h = sister_for = p for [17, 19, 23, 29, 31, 37, 41, 43, 47]
+RESULT P8.3d PASS | gates 1, mismatches 0 | (readable 34, 17 | R): {'five': (False, False), 'ext17': (True, True), 'sis34': (True, True), 'sis60061': (True, True), 'sis51': (True, True)}
+RESULT P8.6a BLOCKED(the uploads are not present in this session) | gates 0, mismatches 0 | not run: inputs absent
+nodes 11, FAIL 0

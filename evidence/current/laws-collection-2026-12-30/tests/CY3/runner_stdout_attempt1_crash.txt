@@ -1,0 +1,31 @@
+ran CY3 rc 1 ms 28787
+ is refused in all 42,840 mutants.
+  window: every X in [-612, 647] (1,260 states) x anchor shifts 1..36 (45,360 mutants) and witness shifts 1..34 (42,840 mutants)
+  GATE anchor mutants ok | got 45360 | want 45360
+  GATE admitted anchor mutants ok | got 72 | want 72
+  GATE class sizes (A, B, C) of the admitted ok | got (2, 52, 18, 0) | want (2, 52, 18, 0)
+  GATE admitted set equals the class-predicted set ok | got True | want True
+  GATE formula D = d' - 2j (mod 35) wrong in ok | got 0 | want 0
+  GATE independent model differs from the analogue in (anchor mutants) ok | got 0 | want 0
+  GATE witness mutants ok | got 42840 | want 42840
+  GATE admitted witness mutants ok | got 0 | want 0
+  GATE independent model differs from the analogue in (witness mutants) ok | got 0 | want 0
+  observed: 45,360 anchor mutants: 72 admitted (A 2, B 52, C 18), 2P = 72; formula wrong in 0, model differs in 0; 42,840 witness mutants, 0 admitted
+
+== CY3.5 ==
+  claim: The first lift is exact and exhaustive: for every X in rung 1 of the cylinder (P = 1,332, anchor 1,333, witness 1,331; K in [-665, 665]) boundary_X recovers X; ingest binds rung 0 exactly when |X // 36| <= 17 and rung 1 otherwise (an independent test of 'the smallest rung whose window holds X'); the number of distinct K values read by the lifted pair is 1,331 = 11^3 = P - 1.
+  window: all 1,772,892 states X in [-885,780, 887,111]
+  GATE states in the window ok | got 1772892 | want 1772892
+  GATE rung mismatches (rung 0 iff |X // 36| <= 17) ok | got 0 | want 0
+  GATE boundary_X failures ok | got 0 | want 0
+  GATE K_signed failures (rung 0: X // 36; rung 1: X // 1332) ok | got 0 | want 0
+  GATE states bound at rung 0 and rung 1 ok | got (1260, 1771632) | want (1260, 1771632)
+  GATE distinct K = X // 1332 values ok | got 1331 | want 1331
+  observed: 1,772,892 states: 1,260 at rung 0, 1,771,632 at rung 1; boundary_X, K_signed and the rung exact for all; 1,331 distinct K values at the lifted shell (11^3 = 1331)
+
+== CY3.6 ==
+  claim: The P - 1 witness at rung 1. (S1) the natural analogue state, with views 35 and 1,331: every anchor-shift mutant at the edge is refused (0 admitted of 5,329,332), and so are the sample mutants (0 of 141,029). (S2) the witness 1,331 isolated (the base reading replaced by a reading mod 1, a device of this test): the admitted mutants are exactly the classes A (2 states), B (1,996) and C (666), 2,664 = 2 x 1,332 in all at the edge states, and in the sample exactly those that the class definitions contain; the independent model gives the S2 verdict on every mutant; the formula D = d' - 2j (mod 1,331) is correct in every mutant tested.
+  window: all 4,001 states with q = X // 1,333 in {-665, -664, 664, 665} x every anchor shift 1..1,332 (5,329,332 mutants per scenario); plus the 20,147 states X = -885,780 + 88*i (i = 0..20,146) x shifts {1, 2, 3, 36, 37, 1331, 1332} (141,029 mutants per scenario)
+  GATE edge states ok | got 4001 | want 4001
+  GATE sample states ok | got 20147 | want 20147
+

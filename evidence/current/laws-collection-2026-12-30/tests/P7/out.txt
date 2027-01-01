@@ -1,0 +1,170 @@
+P7 [offline exact-integer batch (not a CRAM run)]
+
+== P7.1a ==
+  claim: alpha(p) and F(alpha(p)) on S6; prime and composite entry
+  window: p in S6
+  GATE alpha ok | got [3, 4, 5, 8, 10, 7] | want [3, 4, 5, 8, 10, 7]
+  GATE F(alpha) ok | got [2, 3, 5, 21, 55, 13] | want [2, 3, 5, 21, 55, 13]
+  GATE composite entry ok | got [7, 11] | want [7, 11]
+  observed: alpha = [3, 4, 5, 8, 10, 7]; F(alpha) = [2, 3, 5, 21, 55, 13]; composite entry at 7 (21 = [3, 7]) and 11 (55 = [5, 11])
+
+== P7.1b ==
+  claim: Pisano periods of the lanes and of 30030
+  window: p in S6; m = 30030
+  GATE pi(p) ok | got [3, 8, 20, 16, 10, 28] | want [3, 8, 20, 16, 10, 28]
+  GATE pi(30030) direct ok | got 1680 | want 1680
+  GATE lcm ok | got 1680 | want 1680
+  observed: pi(p) = [3, 8, 20, 16, 10, 28]; pi(30030) = 1680 direct, lcm 1680
+
+== P7.1c ==
+  claim: Fibonacci primes <= 100; 7 and 11 are not Fibonacci
+  window: primes <= 100
+  GATE Fibonacci primes ok | got [2, 3, 5, 13, 89] | want [2, 3, 5, 13, 89]
+  GATE 7, 11 Fibonacci ok | got [False, False] | want [False, False]
+   p =   2 alpha   3 pi    3 F(alpha) = 2
+   p =   3 alpha   4 pi    8 F(alpha) = 3
+   p =   5 alpha   5 pi   20 F(alpha) = 5
+   p =   7 alpha   8 pi   16 F(alpha) = 3*7
+   p =  11 alpha  10 pi   10 F(alpha) = 5*11
+   p =  13 alpha   7 pi   28 F(alpha) = 13
+   p =  17 alpha   9 pi   36 F(alpha) = 2*17
+   p =  19 alpha  18 pi   18 F(alpha) = 2*2*2*17*19
+   p =  23 alpha  24 pi   48 F(alpha) = 2*2*2*2*2*3*3*7*23
+   p =  29 alpha  14 pi   14 F(alpha) = 13*29
+   p =  31 alpha  30 pi   30 F(alpha) = 2*2*2*5*11*31*61
+   p =  37 alpha  19 pi   76 F(alpha) = 37*113
+   p =  41 alpha  20 pi   40 F(alpha) = 3*5*11*41
+   p =  43 alpha  44 pi   88 F(alpha) = 3*43*89*199*307
+   p =  47 alpha  16 pi   32 F(alpha) = 3*7*47
+   p =  53 alpha  27 pi  108 F(alpha) = 2*17*53*109
+   p =  59 alpha  58 pi   58 F(alpha) = 59*19489*514229
+   p =  61 alpha  15 pi   60 F(alpha) = 2*5*61
+   p =  67 alpha  68 pi  136 F(alpha) = 3*67*1597*3571*63443
+   p =  71 alpha  70 pi   70 F(alpha) = 5*11*13*29*71*911*141961
+   p =  73 alpha  37 pi  148 F(alpha) = 73*149*2221
+   p =  79 alpha  78 pi   78 F(alpha) = 2*2*2*79*233*521*859*135721
+   p =  83 alpha  84 pi  168 F(alpha) = 2*2*2*2*3*3*13*29*83*211*281*421*1427
+   p =  89 alpha  11 pi   44 F(alpha) = 89
+   p =  97 alpha  49 pi  196 F(alpha) = 13*97*6168709
+  observed: Fibonacci primes <= 100: [2, 3, 5, 13, 89]; 7 and 11 are not Fibonacci numbers
+
+== P7.1d ==
+  claim: alpha(p) | p - (5/p); pi(p) | p - 1 or 2(p + 1)
+  window: primes <= 1000
+  GATE alpha failures ok | got [] | want []
+  GATE alpha(5) ok | got 5 | want 5
+  GATE pi failures ok | got [] | want []
+  observed: 0 failures of either divisibility over 168 primes
+
+== P7.2a ==
+  claim: Kronecker table of the lanes
+  window: p in S6; 11 values of D
+   p  mod4 mod8 mod12 mod24 |   -1    2    3    5    6    7   10   11   13   -3   -4
+   2   2    2     2     2  |    1    0   -1   -1    0    1    0   -1   -1   -1    0
+   3   3    3     3     3  |   -1   -1    0   -1    0    1    1   -1    1    0   -1
+   5   1    5     5     5  |    1   -1   -1    0    1   -1    0    1   -1   -1    1
+   7   3    7     7     7  |   -1    1   -1   -1   -1    0   -1    1   -1    1   -1
+  11   3    3    11    11  |   -1   -1    1    1   -1   -1   -1    0   -1   -1   -1
+  13   1    5     1    13  |    1   -1    1   -1   -1   -1    1   -1    0    1    1
+  GATE (5/p) ok | got [-1, -1, 0, -1, 1, -1] | want [-1, -1, 0, -1, 1, -1]
+  GATE (-3/p) ok | got [-1, 0, -1, 1, -1, 1] | want [-1, 0, -1, 1, -1, 1]
+  observed: (5/p) = [-1, -1, 0, -1, 1, -1]; (-3/p) = [-1, 0, -1, 1, -1, 1]
+
+== P7.2b ==
+  claim: Splitting of the lanes in Q(sqrt 5), Q(sqrt 10), Q(sqrt 7), Q(i), Q(sqrt -3)
+  window: p in S6
+   Q(sqrt 5)   inert inert ramified inert split inert
+   Q(sqrt 10)  ramified split ramified inert inert split
+   Q(sqrt 7)   ramified split inert ramified inert inert
+   Q(i)        ramified inert split inert inert split
+   Q(sqrt -3)  inert ramified inert split inert split
+  GATE 30 entries ok | got {'Q(sqrt 5)': 'inert inert ramified inert split inert', 'Q(sqrt 10)': 'ramified split ramified inert inert split', 'Q(sqrt 7)': 'ramified split inert ramified inert inert', 'Q(i)': 'ramified inert split inert inert split... (278 chars) | want {'Q(sqrt 5)': 'inert inert ramified inert split inert', 'Q(sqrt 10)': 'ramified split ramified inert inert split', 'Q(sqrt 7)': 'ramified split inert ramified inert inert', 'Q(i)': 'ramified inert split inert inert split... (278 chars)
+  observed: Q(sqrt 5): inert inert ramified inert split inert; Q(sqrt 10): ramified split ramified inert inert split; Q(sqrt 7): ramified split inert ramified inert inert; Q(i): ramified inert split inert inert split; Q(sqrt -3): inert ramified inert split inert split
+
+== P7.2c ==
+  claim: Ramified lanes of the presence fields are dark; 11 and 13 unramified in all five
+  window: p in S6
+  GATE presence fields ok | got [[5], [2, 5], [2, 7]] | want [[5], [2, 5], [2, 7]]
+  GATE 11, 13 ramified anywhere ok | got [] | want []
+  recorded: presence = inert reading at the lanes: {2: ['B'], 3: ['B'], 5: ['G'], 7: ['A', 'B'], 11: ['A', 'G'], 13: ['B', 'G']}
+  observed: ramified {'Q(sqrt 5)': [5], 'Q(sqrt 10)': [2, 5], 'Q(sqrt 7)': [2, 7], 'Q(i)': [2], 'Q(sqrt -3)': [3]}; inert-reading families per lane {2: ['B'], 3: ['B'], 5: ['G'], 7: ['A', 'B'], 11: ['A', 'G'], 13: ['B', 'G']}
+
+== P7.3a ==
+  claim: Group orders, factorizations, lanes dividing p - 1, smallest primitive roots
+  window: p in S6
+   lane  2 order  1 = [1] lanes [] primitive root 1
+   lane  3 order  2 = [2] lanes [2] primitive root 2
+   lane  5 order  4 = [2, 2] lanes [2] primitive root 2
+   lane  7 order  6 = [2, 3] lanes [2, 3] primitive root 3
+   lane 11 order 10 = [2, 5] lanes [2, 5] primitive root 2
+   lane 13 order 12 = [2, 2, 3] lanes [2, 3] primitive root 2
+  GATE orders ok | got [1, 2, 4, 6, 10, 12] | want [1, 2, 4, 6, 10, 12]
+  GATE lanes dividing ok | got [[], [2], [2], [2, 3], [2, 5], [2, 3]] | want [[], [2], [2], [2, 3], [2, 5], [2, 3]]
+  GATE primitive roots ok | got [1, 2, 2, 3, 2, 2] | want [1, 2, 2, 3, 2, 2]
+  observed: orders [1, 2, 4, 6, 10, 12]; lanes in p - 1: [[], [2], [2], [2, 3], [2, 5], [2, 3]]; primitive roots [1, 2, 2, 3, 2, 2]
+
+== P7.3b ==
+  claim: phi(30030) = 5760 = 2^7 3^2 5; exponent 60 by the order of every unit
+  window: units mod 30030
+  GATE phi ok | got 5760 | want 5760
+  GATE 5760 ok | got 5760 | want 5760
+  GATE max order ok | got 60 | want 60
+  GATE lcm of lane orders ok | got 60 | want 60
+  observed: 5760 units; largest order 60, attained by 3072 units
+
+== P7.3c ==
+  claim: Roles recorded as STATED
+  window: owner's labels
+   lane  2: parking (STATED)
+   lane  3: fabric / transport (STATED)
+   lane  5: parking (STATED)
+   lane  7: bridge (STATED)
+   lane 11: shadow (STATED)
+   lane 13: boundary (STATED)
+   lane  1: time (STATED)
+  recorded: tiers (STATED): fabric {2, 3}, measurement {5, 7, 11}, boundary {13}; transport core {3, 7, 11, 13}; parking {2, 5}
+  GATE table printed, every role STATED ok | 7 labels
+  observed: 7 roles recorded as STATED
+
+== P7.4a ==
+  claim: 13: outside {5,7,11} and first with dim S_{p-1} > 0 (cross-reference)
+  window: P2, P3 results
+  GATE P2.2b, P3.3d ok | got ['PASS', 'PASS'] | want ['PASS', 'PASS']
+  observed: P2.2b PASS; P3.3d PASS
+
+== P7.4b ==
+  claim: 11: outside VSC(12), 2730 * 11 = M (cross-reference)
+  window: P3 result
+  GATE P3.2a ok | got PASS | want PASS
+  GATE 2730 * 11 ok | got 30030 | want 30030
+  observed: P3.2a PASS; 2730 * 11 = 30030
+
+== P7.4c ==
+  claim: 7: S_R meet T = {7, 11}; with VSC(12) = {7}; (7, 11) cousin pair (cross-reference)
+  window: sets; P4 result
+  GATE S_R meet T ok | got [7, 11] | want [7, 11]
+  GATE with VSC(12) ok | got [7] | want [7]
+  GATE P4.4b ok | got PASS | want PASS
+  observed: S_R meet T = [7, 11]; meet VSC(12) = [7]; P4.4b PASS
+
+== P7.6a ==
+  claim: Skill table and tier sentences re-read in the skill text
+  window: uploads
+  observed: not run: input absent
+
+##### SUMMARY #####
+RESULT P7.1a PASS | gates 3, mismatches 0 | alpha = [3, 4, 5, 8, 10, 7]; F(alpha) = [2, 3, 5, 21, 55, 13]; composite entry at 7 (21 = [3, 7]) and 11 (55 = [5, 11])
+RESULT P7.1b PASS | gates 3, mismatches 0 | pi(p) = [3, 8, 20, 16, 10, 28]; pi(30030) = 1680 direct, lcm 1680
+RESULT P7.1c PASS | gates 2, mismatches 0 | Fibonacci primes <= 100: [2, 3, 5, 13, 89]; 7 and 11 are not Fibonacci numbers
+RESULT P7.1d PASS | gates 3, mismatches 0 | 0 failures of either divisibility over 168 primes
+RESULT P7.2a PASS | gates 2, mismatches 0 | (5/p) = [-1, -1, 0, -1, 1, -1]; (-3/p) = [-1, 0, -1, 1, -1, 1]
+RESULT P7.2b PASS | gates 1, mismatches 0 | Q(sqrt 5): inert inert ramified inert split inert; Q(sqrt 10): ramified split ramified inert inert split; Q(sqrt 7): ramified split inert ramified inert inert; Q(i): ramified inert split inert inert split; Q(sqrt -3): inert ramified inert split inert split
+RESULT P7.2c PASS | gates 2, mismatches 0 | ramified {'Q(sqrt 5)': [5], 'Q(sqrt 10)': [2, 5], 'Q(sqrt 7)': [2, 7], 'Q(i)': [2], 'Q(sqrt -3)': [3]}; inert-reading families per lane {2: ['B'], 3: ['B'], 5: ['G'], 7: ['A', 'B'], 11: ['A', 'G'], 13: ['B', 'G']}
+RESULT P7.3a PASS | gates 3, mismatches 0 | orders [1, 2, 4, 6, 10, 12]; lanes in p - 1: [[], [2], [2], [2, 3], [2, 5], [2, 3]]; primitive roots [1, 2, 2, 3, 2, 2]
+RESULT P7.3b PASS | gates 4, mismatches 0 | 5760 units; largest order 60, attained by 3072 units
+RESULT P7.3c PASS | gates 1, mismatches 0 | 7 roles recorded as STATED
+RESULT P7.4a PASS | gates 1, mismatches 0 | P2.2b PASS; P3.3d PASS
+RESULT P7.4b PASS | gates 2, mismatches 0 | P3.2a PASS; 2730 * 11 = 30030
+RESULT P7.4c PASS | gates 3, mismatches 0 | S_R meet T = [7, 11]; meet VSC(12) = [7]; P4.4b PASS
+RESULT P7.6a BLOCKED(the skill text is not present in this session) | gates 0, mismatches 0 | not run: input absent
+nodes 14, FAIL 0

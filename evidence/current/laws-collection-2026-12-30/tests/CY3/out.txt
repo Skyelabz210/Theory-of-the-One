@@ -1,0 +1,194 @@
+CY3 [CRAM run (unchanged contract module; an analogue at the local star 36 | 37 made from the contract's own source)]
+preregistration text sha256 234ce80ab72aa23de80594a7152c50c3413bccf837676eed090b40f926f4dfbf (the registered file equals the regenerated text)
+
+== CY3.0 ==
+  claim: Preflight passes for the agenda's five sisters (260, 365, 584, 819, 242) and the four controls run and pass: the configuration the analogue is compared with.
+  window: the configuration
+=== CRAM setup: configuration of the contract run: the agenda's five sisters (260, 365, 584, 819, 242) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_signed, boundary_X', 'single-reading mutants of the defect check (CY3.1 comparison)', 'the P - 1 witness classes at P = 30,030 (CY3.7)']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+  GATE preflight returned ok | coverage and the four controls passed (printed above)
+  observed: preflight passed for the agenda's five sisters; R = 8,689,753,462,764
+
+== CY3.1 ==
+  claim: Construction and fidelity of the analogue: (a) its source differs from the contract's source in exactly two lines (the S6 line and the M line), and the line count is the same; (b) the same in-memory loader run on the UNCHANGED source gives a module that agrees with the contract module on K_signed, boundary_X, the bound rung and the outcome (the gate that refuses, or admission) of every single-reading mutant (+1, and a foreign-source splice, on each reading present: the six lanes, the shell, the 30,031 and 30,029 readings, each of the five sisters, and each reading of the lifted star when there is one).
+  window: 3,000 values X = -10^15 + 666,666,666,667*i (i = 0..2,999) and the 34 values s*10^n (n = 9, 12, ..., 57, that is 17 exponents; s = +1, -1; the contract's own list), 3,034 values in all; the number of mutants compared is printed
+  GATE lines that start 'S6 = ' and 'M = ' ok | got (1, 1) | want (1, 1)
+  recorded: line 24 of the contract source: 'S6 = (2, 3, 5, 7, 11, 13)'  ->  'S6 = (2, 3)'
+  recorded: line 25 of the contract source: 'M = prod(S6)                      # 30,030'  ->  'M = 36'
+  GATE number of differing lines ok | got 2 | want 2
+  GATE line counts equal ok | got (278, 278) | want (278, 278)
+  GATE analogue constants ok | got ((2, 3), 36, 37, 35) | want ((2, 3), 36, 37, 35)
+  GATE identity copy constants ok | got ((2, 3, 5, 7, 11, 13), 30030, 30031, 30029) | want ((2, 3, 5, 7, 11, 13), 30030, 30031, 30029)
+  GATE states compared ok | got 3034 | want 3034
+  GATE K_signed disagreements ok | got 0 | want 0
+  GATE boundary_X disagreements ok | got 0 | want 0
+  GATE rung (star length) disagreements ok | got 0 | want 0
+  GATE mutant outcome disagreements ok | got 0 | want 0
+  observed: 2 lines differ ([24, 25]); 3,034 states and 103,150 mutants compared between the contract module and the unchanged-source copy, 0 disagreements
+
+== CY3.2 ==
+  claim: The four controls on the analogue (shell 36, sisters 4, 9, 12, 18 overlapping with d = 4, 9, 12, 18, and 11, 13 coprime to 36 and to the witness 35), run before any other analogue data: T05, a +1 on each overlapping sister, is refused at (T05); T08b, every tray stepped by +1 (step_add) except one overlapping sister which stays, is refused at (T05); O8, a foreign-source splice on the 37 reading, the 35 reading and the readings of 11 and 13, is refused at (O8); T03f, +1 on the same four readings (nothing else locks them), is refused at (T03f); +1 on each reading of the lifted star (1,332, 1,333 and 1,331 readings; 40 states beyond rung 0) is refused at gate 4 (T05 or T03f, as in the contract's own control); the null mutants (shift by 36 on the shell reading, by 37 on the 37 reading) are admitted.
+  window: 210 states X = -612 + 6*i (i = 0..209, all inside rung 0) for T05 (840 mutants), T08b (840), O8 (840), T03f (840) and the null mutants (420); 40 states X = 7,000 + 21,001*i (i = 0..39, beyond rung 0) for the lifted pair (120 mutants)
+=== CRAM setup: ANALOGUE at the local star 36 | 37 (the contract's source with S6 = (2, 3) and M = 36; not the contract) ===
+primary tray S6 = [2, 3], M = 36; star pair (36, 37), witness 35; lift P' = P*(P + 1): 36 -> 1332 -> ...
+  sister 4   d = gcd(M, a) = 4   guards lanes [2]      reduced modulus a/d = 1
+  sister 9   d = gcd(M, a) = 9   guards lanes [3]      reduced modulus a/d = 1
+  sister 12  d = gcd(M, a) = 12  guards lanes [2, 3]   reduced modulus a/d = 1
+  sister 18  d = gcd(M, a) = 18  guards lanes [2, 3]   reduced modulus a/d = 1
+  sister 11  d = gcd(M, a) = 1   guards lanes []       reduced modulus a/d = 11
+  sister 13  d = gcd(M, a) = 1   guards lanes []       reduced modulus a/d = 13
+  coverage: union of guarded primes = [2, 3] (the analogue's Config check for lane 11 does not apply at M = 36)
+  starting offset: the written state of each row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads this node runs: K_signed over the active pair, boundary_X; step_add (the contract's Update Law) for T08b
+  GATE T05 (+1 on each overlapping sister) ok | got {'T05': 840} | want {'T05': 840}
+  GATE T08b (every tray stepped except one overlapping sister) ok | got {'T05': 840} | want {'T05': 840}
+  GATE O8 (foreign splice on 37, 35, 11, 13 readings) ok | got {'O8': 840} | want {'O8': 840}
+  GATE T03f (+1 on 37, 35, 11, 13 readings) ok | got {'T03f': 840} | want {'T03f': 840}
+  GATE null mutants (shift by 36 on the shell, by 37 on the 37 reading) ok | got {'admit': 420} | want {'admit': 420}
+  GATE lifted star: +1 on each of the 3 readings refused at gate 4 (T05 or T03f) ok | outcomes {'T03f': 40, 'T05': 80} over 120 mutants
+  observed: T05 {'T05': 840}, T08b {'T05': 840}, O8 {'O8': 840}, T03f {'T03f': 840}, null {'admit': 420}, lifted star {'T03f': 40, 'T05': 80}
+
+== CY3.3 ==
+  claim: Rung 0 of the cylinder is exact and exhaustive: for every X in [-648, 683] (the 1,332 states of one period) the readings g = X mod 36 and a = X mod 37 give signed((g - a) mod 37) = X // 36 and X = g + 36*K; the analogue binds rung 0 for the 1,260 states with |K| <= 17 and rung 1 for the 72 states with |K| = 18 (the contract's window is -P//2 < K < P//2), and boundary_X returns X for all 1,332.
+  window: all 1,332 states
+  GATE states ok | got 1332 | want 1332
+  GATE failures of signed((g - a) mod 37) = X // 36, X = g + 36K, rung = (|K| <= 17) ok | got 0 | want 0
+  GATE states bound at rung 0 and rung 1 ok | got (1260, 72) | want (1260, 72)
+  GATE boundary_X failures ok | got 0 | want 0
+  observed: 1332 states: 1260 at rung 0 (|K| <= 17), 72 at rung 1 (|K| = 18); 0 failures; boundary_X exact for all
+
+== CY3.4 ==
+  claim: The P - 1 witness at rung 0 of the cylinder, with the witness (35) as the only view: a shifted reading of the 37-anchor is admitted in exactly 72 of the 45,360 mutants (class A 2, class B 52, class C 18) and refused in all others; the formula D = d' - 2j (mod 35) predicts admission or refusal correctly in all 45,360; the independent model of the defect check (written from the contract's text, no contract code) gives the same verdict as the analogue on every mutant; a shifted reading of the 35-witness (shifts 1..34) is refused in all 42,840 mutants.
+  window: every X in [-612, 647] (1,260 states) x anchor shifts 1..36 (45,360 mutants) and witness shifts 1..34 (42,840 mutants)
+  GATE anchor mutants ok | got 45360 | want 45360
+  GATE admitted anchor mutants ok | got 72 | want 72
+  GATE class sizes (A, B, C) of the admitted ok | got (2, 52, 18, 0) | want (2, 52, 18, 0)
+  GATE admitted set equals the class-predicted set ok | got True | want True
+  GATE formula D = d' - 2j (mod 35) wrong in ok | got 0 | want 0
+  GATE independent model differs from the analogue in (anchor mutants) ok | got 0 | want 0
+  GATE witness mutants ok | got 42840 | want 42840
+  GATE admitted witness mutants ok | got 0 | want 0
+  GATE independent model differs from the analogue in (witness mutants) ok | got 0 | want 0
+  observed: 45,360 anchor mutants: 72 admitted (A 2, B 52, C 18), 2P = 72; formula wrong in 0, model differs in 0; 42,840 witness mutants, 0 admitted
+
+== CY3.5 ==
+  claim: The first lift is exact and exhaustive: for every X in rung 1 of the cylinder (P = 1,332, anchor 1,333, witness 1,331; K in [-665, 665]) boundary_X recovers X; ingest binds rung 0 exactly when |X // 36| <= 17 and rung 1 otherwise (an independent test of 'the smallest rung whose window holds X'); the number of distinct K values read by the lifted pair is 1,331 = 11^3 = P - 1.
+  window: all 1,772,892 states X in [-885,780, 887,111]
+  GATE states in the window ok | got 1772892 | want 1772892
+  GATE rung mismatches (rung 0 iff |X // 36| <= 17) ok | got 0 | want 0
+  GATE boundary_X failures ok | got 0 | want 0
+  GATE K_signed failures (rung 0: X // 36; rung 1: X // 1332) ok | got 0 | want 0
+  GATE states bound at rung 0 and rung 1 ok | got (1260, 1771632) | want (1260, 1771632)
+  GATE distinct K = X // 1332 values ok | got 1331 | want 1331
+  observed: 1,772,892 states: 1,260 at rung 0, 1,771,632 at rung 1; boundary_X, K_signed and the rung exact for all; 1,331 distinct K values at the lifted shell (11^3 = 1331)
+
+== CY3.6 ==
+  claim: The P - 1 witness at rung 1. (S1) the natural analogue state, with views 35 and 1,331: every anchor-shift mutant at the edge is refused (0 admitted of 5,329,332), and so are the sample mutants (0 of 141,029). (S2) the witness 1,331 isolated (the base reading replaced by a reading mod 1, a device of this test): the admitted mutants are exactly the classes A (2 states), B (1,996) and C (666), 2,664 = 2 x 1,332 in all at the edge states, and in the sample exactly those that the class definitions contain; the independent model gives the S2 verdict on every mutant; the formula D = d' - 2j (mod 1,331) is correct in every mutant tested.
+  window: all 4,001 states with q = X // 1,333 in {-665, -664, 664, 665} x every anchor shift 1..1,332 (5,329,332 mutants per scenario); plus the 20,147 states X = -885,780 + 88*i (i = 0..20,146) x shifts {1, 2, 3, 36, 37, 1331, 1332} (141,029 mutants per scenario)
+  GATE edge states ok | got 4001 | want 4001
+  GATE sample states ok | got 20147 | want 20147
+  GATE edge mutants per scenario ok | got 5329332 | want 5329332
+  GATE sample mutants per scenario ok | got 141029 | want 141029
+  recorded: the registered sample holds 15 states of rung 0 (|X // 36| <= 17); they are lifted with the contract's own _lifted() so that the registered count of mutants stands (the first attempt of this run crashed here: out_attempt1_crash.txt)
+  GATE sample states of rung 0 lifted by _lifted() (X = -885,780 + 88*i inside [-612, 647]) ok | got 15 | want 15
+  GATE lifted readings equal (X mod 1332, X mod 1333, X mod 1331) for those states: mismatches ok | got 0 | want 0
+  GATE edge states of rung 0 ok | got 0 | want 0
+  GATE S1 (natural state) admitted: edge and sample ok | got (0, 0) | want (0, 0)
+  GATE S2 base states refused before any shift ok | got 0 | want 0
+  GATE S2 admitted at the edge ok | got 2664 | want 2664
+  GATE S2 class sizes (A, B, C, other) ok | got (2, 1996, 666, 0) | want (2, 1996, 666, 0)
+  GATE S2 admitted set at the edge equals the class-predicted set ok | got True | want True
+  GATE S2 admitted set in the sample equals the class-predicted set ok | got True | want True
+  GATE model differs from the analogue (S2) in ok | got 0 | want 0
+  GATE formula D = d' - 2j (mod 1331) wrong in ok | got 0 | want 0
+  observed: S1: 0 admitted of 5,329,332 edge and 0 of 141,029 sample mutants; S2 (witness 1331 isolated): 2664 admitted at the edge (A 2, B 1996, C 666) and 31 in the sample (predicted 31); model and formula agree with the analogue in all
+
+== CY3.7 ==
+  claim: The same classes at the contract's own star (P = 30,030, unchanged contract, preflight run first for each configuration): with the single sister 30,030 (a reading equal to the shell reading, which passes the coverage gate and adds no defect information) the witness 30,029 is the only informative view and the admitted anchor-shift mutants include the 60,060 = 2 x 30,030 predicted ones: class A (2), B (45,043), C (15,015); with the agenda's five sisters (260, 365, 584, 819, 242) every one of these 60,060 mutants is refused, at the defect of the first sister in the configuration's order whose modulus does not divide 30,030 x 30,029 (here 260), as the formula D_m = 30,030*(d' - 30,031*j) mod m says; completeness of the three classes at 30,030 is not tested here (the window has 9 x 10^8 states): it rests on the algebra, which CY3.4, CY3.6 and CY3.9 test exhaustively at P = 36 and P = 1,332 and for every even P up to 100.
+  window: the 60,060 predicted (X, shift) pairs, and 2,000 other states X = -4.5*10^8 + 450,000*i (i = 0..1,999) x shifts {1, 2, 30,029, 30,030} (8,000 mutants), under both configurations
+  GATE predicted mutants by class (A, B, C) ok | got (2, 45043, 15015) | want (2, 45043, 15015)
+  GATE predicted mutants in all (2P) ok | got 60060 | want 60060
+  GATE every predicted pair is in its class by the independent classifier ok | got 60060 | want 60060
+=== CRAM setup: single sister 30,030 (a reading equal to the shell reading: no defect information) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 30030  d = gcd(M, a) = 30030 guards lanes [2, 3, 5, 7, 11, 13] reduced modulus a/d = 1
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 901800899
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['the P - 1 witness classes at P = 30,030']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+  GATE preflight returned for the single sister ok | coverage and the four controls passed (printed above)
+  GATE single sister: predicted mutants admitted ok | got 60060 | want 60060
+  GATE single sister: the admitted set equals the predicted set ok | got True | want True
+  GATE single sister: classes of the admitted (A, B, C, none) ok | got (2, 45043, 15015, 0) | want (2, 45043, 15015, 0)
+  GATE single sister: other mutants admitted ok | got 0 | want 0
+  GATE five sisters: predicted mutants admitted ok | got 0 | want 0
+  GATE five sisters: other mutants admitted ok | got 0 | want 0
+  GATE five sisters: the refusing sister is 260 for each of the 60,060 class mutants (the claim sentence) ok | got {260: 60060} | want {260: 60060}
+  GATE five sisters: the refusing sister is 260 for each of the 68,060 mutants (the gate sentence read literally) MISMATCH | got 64060 | want 68060
+  GATE five sisters: refusing view per mutant equals the formula's first non-zero D_m (counts by modulus) ok | got {260: 64060, 365: 4000} | want {260: 64060, 365: 4000}
+  recorded: sample mutants refused by 260 under the five sisters: 4000 of 8000 (the other 4000 are refused by the next sister the formula names)
+  observed: single sister: 60060 of 60060 predicted mutants admitted, 0 of 8000 other; five sisters: 0 admitted of 68060; refusing sister for the predicted mutants {260: 60060}; for the sample {260: 4000, 365: 4000}
+
+== CY3.8 ==
+  claim: Two independent decoders of K agree inside every window: the anchor read signed((g - a) mod (P+1)) and the witness read signed((low - g) mod (P-1)) both equal X // P; and for even P the window -P//2 < K < P//2 holds exactly P - 1 values of K, so the witness alone decodes K one-to-one (35 values at P = 36, 1,331 at P = 1,332, 30,029 at P = 30,030).
+  window: every X of the rung-0 window of 36 (1,260), every X of the rung-1 window (1,772,892 states, the 1,260 included), and the 100,000 states X = -4.5*10^8 + 9,000*i (i = 0..99,999) of the 30,030 window (through the contract module)
+  GATE rung-0 window of 36: states ok | got 1260 | want 1260
+  GATE rung-0 window: anchor read and witness read differing from X // 36 ok | got (0, 0) | want (0, 0)
+  GATE rung-0 window: distinct K values ok | got 35 | want 35
+  GATE rung-1 window: anchor decode and witness decode failures over all states ok | got (0, 0) | want (0, 0)
+  GATE rung-1 window: witness read through the lifted state (star[2], star[0]) failures ok | got 0 | want 0
+  GATE rung-1 window: distinct K values ok | got 1331 | want 1331
+  GATE 30,030 window: states ok | got 100000 | want 100000
+  GATE 30,030 window: anchor read and witness read differing from X // 30030 ok | got (0, 0) | want (0, 0)
+  GATE window sizes from the definition -P//2 < K < P//2 (P = 36, 1332, 30030) ok | got (35, 1331, 30029) | want (35, 1331, 30029)
+  observed: anchor and witness reads equal X // P in all windows; window sizes (35, 1331, 30029) = P - 1 for each even P
+
+== CY3.9 ==
+  claim: The class sizes at every even shell by an independent model (the defect check written from the contract's text, no contract code): for every even P in 4, 6, ..., 100, over every X of the window and every shift 1..P, the admitted single-anchor-shift mutants with the witness P - 1 as the only view are exactly 2P, split into classes of sizes 2, 3P/2 - 2 and P/2 by (d', q, a) as defined above; at P = 36 the model's admitted set equals the analogue's set of CY3.4.
+  window: even P from 4 to 100 (49 values); X over the window of each P; shifts 1..P; the number of mutants examined is the sum over P of (P - 1)*P*P, which is 12,833,296
+  GATE every even P in 4..100: admitted = 2P with classes (2, 3P/2 - 2, P/2) ok | 49 values of P checked
+  GATE shells checked ok | got 49 | want 49
+  GATE mutants examined ok | got 12833296 | want 12833296
+  GATE P = 36: the model's admitted set equals the analogue's set of CY3.4 ok | got True | want True
+  observed: 49 even shells, 12,833,296 mutants; admitted = 2P with the three class sizes at every one; the P = 36 set equals the analogue's (72 pairs)
+
+##### SUMMARY #####
+RESULT CY3.0 PASS | gates 1, mismatches 0 | preflight passed for the agenda's five sisters; R = 8,689,753,462,764
+RESULT CY3.1 PASS | gates 10, mismatches 0 | 2 lines differ ([24, 25]); 3,034 states and 103,150 mutants compared between the contract module and the unchanged-source copy, 0 disagreements
+RESULT CY3.2 PASS | gates 6, mismatches 0 | T05 {'T05': 840}, T08b {'T05': 840}, O8 {'O8': 840}, T03f {'T03f': 840}, null {'admit': 420}, lifted star {'T03f': 40, 'T05': 80}
+RESULT CY3.3 PASS | gates 4, mismatches 0 | 1332 states: 1260 at rung 0 (|K| <= 17), 72 at rung 1 (|K| = 18); 0 failures; boundary_X exact for all
+RESULT CY3.4 PASS | gates 9, mismatches 0 | 45,360 anchor mutants: 72 admitted (A 2, B 52, C 18), 2P = 72; formula wrong in 0, model differs in 0; 42,840 witness mutants, 0 admitted
+RESULT CY3.5 PASS | gates 6, mismatches 0 | 1,772,892 states: 1,260 at rung 0, 1,771,632 at rung 1; boundary_X, K_signed and the rung exact for all; 1,331 distinct K values at the lifted shell (11^3 = 1331)
+RESULT CY3.6 PASS | gates 15, mismatches 0 | S1: 0 admitted of 5,329,332 edge and 0 of 141,029 sample mutants; S2 (witness 1331 isolated): 2664 admitted at the edge (A 2, B 1996, C 666) and 31 in the sample (predicted 31); model and formula agree with the analogue in all
+RESULT CY3.7 FAIL | gates 13, mismatches ['five sisters: the refusing sister is 260 for each of the 68,060 mutants (the gate sentence read literally)'] | single sister: 60060 of 60060 predicted mutants admitted, 0 of 8000 other; five sisters: 0 admitted of 68060; refusing sister for the predicted mutants {260: 60060}; for the sample {260: 4000, 365: 4000}
+RESULT CY3.8 PASS | gates 9, mismatches 0 | anchor and witness reads equal X // P in all windows; window sizes (35, 1331, 30029) = P - 1 for each even P
+RESULT CY3.9 PASS | gates 4, mismatches 0 | 49 even shells, 12,833,296 mutants; admitted = 2P with the three class sizes at every one; the P = 36 set equals the analogue's (72 pairs)
+nodes 10, FAIL 1

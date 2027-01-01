@@ -1,0 +1,112 @@
+[
+ {
+  "id": "CY0.1",
+  "claim": "The script file is the one the paper names (sha256, 8,220 bytes, 198 lines)",
+  "window": "the uploaded file",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "file 0f3b639a-verify_starlift_prime_spectrum.py: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503, 8220 bytes, 198 lines"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.2",
+  "claim": "Static check of the script: standard library only, no float literal, no division operator, no banned call",
+  "window": "the whole file (AST)",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "imports ['collections', 'json', 'math']; calls used ['AssertionError', 'Counter', 'all', 'any', 'bool', 'bytearray', 'dict', 'divmod', 'gcd', 'int', 'is_prime_exact', 'isqrt', 'len', 'main', 'max', 'min', 'order', 'pow', 'print', 'range', 'require', 'set', 'sieve', 'sorted', 'sum']; 0 float constants, 0 '/' operators"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.3",
+  "claim": "The script runs to completion in a fresh directory with python3 -I, prints status PASS with the three ranges, and a second run is byte-identical",
+  "window": "two full runs",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "status PASS; receipt sha256 8e44db913b230c1e5b9c0ff885e1a8887dd2be8a7bb553699051187568b2a6a2 (both runs); the receipt is saved as receipt.json"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.4",
+  "claim": "joint_states, cubic_solutions and the eight Mordell points",
+  "window": "receipt fields",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "joint_states 1332; cubic solutions [[1, 2, 1], [36, 37, 11]]; 8 Mordell points, all substitute; completeness is external (as the field says)"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.5",
+  "claim": "Safe Basis spectrum table",
+  "window": "receipt prime_orders",
+  "gates": 7,
+  "bad": [],
+  "obs": [
+   "log2 [1, 26, 23, 32, 30, 11]; orders mod 37 [36, 18, 36, 9, 6, 36]; joint orders [None, None, 36, 18, 6, 36]; half-turns [None, None, 73, 667, 1331, 73]; own recomputation equal"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.6",
+  "claim": "Ordinary-prime control: 664,567 primes, 432 cells, 1,490 to 1,595 per cell, quadratic signs 332,041 and 332,526",
+  "window": "receipt prime_control; primes 37 < p <= 10^7",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "664567 primes, 432 cells occupied, per-cell 1490 to 1595, signs {'quadratic_nonresidue': 332526, 'quadratic_residue': 332041}"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.7",
+  "claim": "Twin products: 58,979 pairs, 18 phases, phase 36 has 1,679, the 17 two-root phases 3,292 to 3,464",
+  "window": "receipt twin_products; 6k -+ 1 <= 10^7",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "58979 twin pairs; 18 phases; phase 36: 1679; the 17 others between 3292 and 3464; own recount equal"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.8",
+  "claim": "Four-prime square shells: 2,005 wheel survivors, 32 alignments, first four k, fifth row",
+  "window": "receipt square_shells; 1 <= k <= 100,000",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "32 alignments, 2005 wheel survivors; first k [1, 6, 629, 4489] with K mod 37 [1, 36, 0, 33]; fifth k = 5854, H = 1233695376, K mod 37 = 27; all 32 hits re-verified"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.9",
+  "claim": "Depth: 1,036 digit checks and the adjacent-ladder valuations [0,1,1,1,1,1]",
+  "window": "receipt; t = 0..6",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "1036 digit checks; ladder valuations [0, 1, 1, 1, 1, 1]; own ladder [0, 1, 1, 1, 1, 1]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY0.10",
+  "claim": "The verifier fails closed: the four registered mutants (a to d) are refused with AssertionError at the check they break",
+  "window": "four mutant runs (two more, e and f, are recorded only)",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "mutants a to d refused at the check they break; extras e and f: rc 1 and 1"
+  ],
+  "status": "PASS"
+ }
+]

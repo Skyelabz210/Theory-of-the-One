@@ -1,0 +1,85 @@
+{
+ "tid": "CY10b",
+ "title": "follow-up to CY10: the tower for every adjacent pair, the inverse of the shell at powers of an anchor read by inspection, the Safe Basis star carrying the same tower, and the two routes to the winding",
+ "run_kind": "offline exact-integer batch",
+ "prereg_sha256": "e7b36d7ee7dc630d3d7a6931040f4d0678df2dc54bcc68fe4f83705b5b939055",
+ "criteria": [
+  {
+   "id": "CY10b.1",
+   "claim": "The inverse of an adjacent shell at powers of its anchor, read by inspection. (a) For each of the twelve adjacent pairs (H, A = H + 1) = (1, 2), (2, 3), (5, 6), (6, 7), (14, 15), (35, 36), (36, 37), (72, 73), (1,331, 1,332), (1,332, 1,333), (30,030, 30,031), (30,029, 30,030) and n = 1 .. 12, the inverse of H modulo A^n is -(1 + A + ... + A^(n-1)) (a geometric series; no extended Euclid and no Fermat inverse): 144 checks, no failure, each also equal to pow(H, -1, A^n) used as the oracle. (b) For the star anchors A = c M + e (e = +1 or -1) with M = 36 and M = 30,030, (c, e) = (1, 1), (1, -1), (2, 1), (2, -1), (3, 1), (7, -1), (30, 1) and n = 1 .. 6, the inverse of M modulo A^n is -e c (1 + eA + ... + (eA)^(n-1)): 84 checks, no failure, and at n = 1 it is the contract's -e c. Vacuity guards: (m1) the series with the opposite sign, +(1 + A + ... + A^(n-1)), is wrong at 143 of the 144 checks of (a) (the one exception is (H, A, n) = (1, 2, 1), where -1 = 1 mod 2); (m2) the series with its top term dropped is wrong at all 132 checks with n = 2 .. 12; (m3) the form of (b) without the factor c is wrong at 60 of 84 (exactly the cases c >= 2); (m4) the e = +1 form used for e = -1 is wrong at 36 of 84 (exactly the cases e = -1).",
+   "rids": [],
+   "status": "PASS",
+   "window": "twelve adjacent pairs with n = 1 .. 12; fourteen star anchors with n = 1 .. 6",
+   "observed": "gates 7, mismatches 0 | the inverse of H modulo A^n is -(1 + A + ... + A^(n-1)) at 144 of 144 and the star-anchor form -e c (1 + eA + ... + (eA)^(n-1)) at 84 of 84, equal to pow(m, -1, a) used as the oracle; n = 1 is the contract's -e c",
+   "note": ""
+  },
+  {
+   "id": "CY10b.2",
+   "claim": "The tower holds for every adjacent pair, composite anchors included. For the twelve pairs of CY10b.1, t = 0 .. 6, k = -80 .. 59 (140 values) and five residues r = 0, 1 mod H_t, H_t - 1, H_t // 2 and 982,451,653 (t + 1) mod H_t (with q = A^t, H_t = H q, A_t = A q, X = H_t k + r), the readings r_t = X mod H_t and s_t = X mod A_t satisfy q | (r_t - s_t) and ((r_t - s_t)/q) mod A = k mod A: 12 * 7 * 140 * 5 = 58,800 checks, no failure. Seven of the twelve anchors are composite (6, 15, 36, 1,332, 1,333, 30,031, 30,030) and five are prime (2, 3, 7, 37, 73), so primality of the anchor is not used. Vacuity guard (m1): for the six non-adjacent pairs (H, A = H + 2) = (3, 5), (6, 8), (36, 38), (30,030, 30,032), (1,331, 1,333), (35, 37), with t = 1 .. 4, k = -20 .. 39 and four residues 0, 1, H_t - 1, H_t // 2 (960 cases per pair, 5,760 in all), q divides r_t - s_t and the digit (r_t - s_t)/q mod A is 2k mod A at every case (the pair reads e k with e = A - H = 2), and the adjacent-pair identity 'digit = k' passes only where k = 0 mod A: 192, 112, 32, 16, 16 and 32 of the 960 cases for the six pairs in that order.",
+   "rids": [],
+   "status": "PASS",
+   "window": "twelve pairs, t = 0 .. 6, k = -80 .. 59, five residues; six non-adjacent pairs, t = 1 .. 4",
+   "observed": "gates 3, mismatches 0 | the tower identity holds for all twelve adjacent pairs (five prime and seven composite anchors) at 58,800 of 58,800; the non-adjacent pairs read e k with e = A - H, so adjacency is what makes the digit the winding",
+   "note": ""
+  },
+  {
+   "id": "CY10b.3",
+   "claim": "The Safe Basis star carries the same tower. For the star (30,030, 30,031) and t = 0 .. 4: gcd(H_t, A_t) = 30,031^t, and the contract's overlapping-sister read K mod a = ((s - r)/d) * pow(m, -1, a) mod a with d = gcd(H_t, A_t), m = H_t / d = 30,030 and a = A_t / d = 30,031 equals K mod 30,031 at 5 * 140 * 5 = 3,500 cases (k = -80 .. 59, the five residues of CY10b.2), with no disagreement. 30,031 = 59 * 509 is composite, and at t = 1 and 2 the digit mod 59 and mod 509 equal K mod 59 and K mod 509 at all 840 cases (140 values of k, the residues 0, 1 and H_t // 2). The lock fraction at other stars, counted by brute force over a full period N = H A^(t+1) on all N^2 pairs (X, Y) with r = X mod H_t, s = Y mod A_t and r = s mod gcd(H_t, A_t): (5, 6) t = 1: 5,400 of 32,400; (6, 7) t = 1: 12,348 of 86,436; (5, 6) t = 2: 32,400 of 1,166,400; (6, 7) t = 2: 86,436 of 4,235,364; (14, 15) t = 1: 661,500 of 9,922,500; that is exactly 1/A^t in each case (1/6, 1/7, 1/36, 1/49, 1/15). Vacuity guard: the fraction 1/A in place of 1/A^t is wrong at both t = 2 cases (1/6 against 1/36 and 1/7 against 1/49).",
+   "rids": [],
+   "status": "PASS",
+   "window": "t = 0 .. 4 at the Safe Basis star; five small stars at full period",
+   "observed": "gates 7, mismatches 0 | the Safe Basis star (30,030, 30,031) carries the tower: the contract's read equals K mod 30,031 at 3,500 of 3,500, the composite anchor splits as 59 x 509, and the lock fraction is exactly 1/A^t at five small stars",
+   "note": ""
+  },
+  {
+   "id": "CY10b.4",
+   "claim": "The two routes to K_0 agree. For the cylinder star (36, 37), the 2,000 values X_j = (982,451,653 j mod 2,000,000,001) - 1,000,000,000 (j = 0 .. 1,999; 983 negative and 1,017 not) and t = 0 .. 8: (A) the digits d_i = ((r_i - s_i)/37^i) mod 37 read at the levels i = 0 .. t, each from its own pair, reassemble as the sum of d_i 37^i; (B) the single coprime sister 37^(t+1) read with the inverse by inspection, (s_t - r_0) * (-(1 + 37 + ... + 37^t)) mod 37^(t+1) with r_0 = X mod 36; both equal floor(X / 36) mod 37^(t+1) at all 18,000 cases (2,000 values of X by 9 levels). Vacuity guards: (m1) reassembling the digits in the opposite order is wrong at 15,889 of 18,000 cases (it is right at the 2,000 cases with t = 0 and at the 111 cases whose digit string reads the same reversed); (m2) the opposite sign of the inspection inverse is wrong at 17,948 of 18,000 (the other 52 are exactly the cases with floor(X / 36) = 0 mod 37^(t+1), where the sign does not matter).",
+   "rids": [],
+   "status": "PASS",
+   "window": "2,000 values of X in [-10^9, 10^9] by t = 0 .. 8",
+   "observed": "gates 5, mismatches 0 | the digits read level by level (each from its own pair) reassemble to the same value as the single coprime sister 37^(t+1) read with the inverse by inspection, and both equal floor(X / 36) mod 37^(t+1) at 18,000 of 18,000",
+   "note": ""
+  }
+ ],
+ "connections": [],
+ "dag": [
+  {
+   "id": "CY10b-D1",
+   "claim": "Cross-frame CRAM instance: load the contract module, print the setup, run the four controls (T05, T08b, O8, T03f) first, declare the tower sisters 36 * 37^t (d = 6 with M) and 37^(t+1) (d = 1) and the 30,031 tower (30,030 * 30,031^t and 30,031^(t+1)) on the Safe Basis tray with their pairwise locks, and read K by the contract's formulas.",
+   "test": "CONNECT harness, after the collectors finish",
+   "inputs": "follow-up to CY10: the tower for every adjacent pair, the inverse of the shell at powers of an anchor read by inspection, the Safe Basis star carrying the same tower, and the two routes to the winding",
+   "gate": "the four controls pass; the reads equal the oracle; foreign splices at the d = 1 sisters are refused by SameSource binding and the defect check",
+   "status": "PENDING",
+   "next": "build cyl_harness.py in the CONNECT stage"
+  },
+  {
+   "id": "CY10b-D2",
+   "claim": "Hedge: whether the inverse by inspection at powers of an anchor is worth offering next to the contract's extended Euclid (pow(m, -1, a)). Converted into a design question for the owner with a measurable half: the work of the inspection form is n multiplications and one negation for the modulus A^n against the extended-Euclid steps for the same modulus; not run here.",
+   "test": "operation count for n up to 200 against extended Euclid",
+   "inputs": "follow-up to CY10: the tower for every adjacent pair, the inverse of the shell at powers of an anchor read by inspection, the Safe Basis star carrying the same tower, and the two routes to the winding",
+   "gate": "the counts printed side by side; no timing is used",
+   "status": "PENDING",
+   "next": "offer to the owner as an option only; the contract's rule stays -e c at n = 1 and extended Euclid otherwise"
+  },
+  {
+   "id": "CY10b-D3",
+   "claim": "The inverse by inspection is stated for e = +1 or -1. For a unit e with |e| > 1 the multiplier e^(-1) mod A is a unit but is not read by inspection; the tower then reads e k and k needs e^(-1) (CY10b.2 mutant).",
+   "test": "CY10b.2 mutant",
+   "inputs": "follow-up to CY10: the tower for every adjacent pair, the inverse of the shell at powers of an anchor read by inspection, the Safe Basis star carrying the same tower, and the two routes to the winding",
+   "gate": "the non-adjacent pairs read e k at 5,760 of 5,760",
+   "status": "PENDING",
+   "next": "only matters if a non-adjacent pair is ever declared"
+  }
+ ],
+ "frictions": [
+  "The inverse by inspection at powers of an anchor, -e c (1 + eA + ... + (eA)^(n-1)), is my derivation (a geometric series). The contract names only the case n = 1, where it is -e c. It is an identity, so these nodes test my implementation (oracle fidelity and mutation sensitivity) and add no evidence about the system.",
+  "The sister moduli of the tower are powers of one anchor (37^(t+1), 30,031^(t+1)) and the shells are the multiples H A^t; the December rule list says prime powers are not used. Nothing here uses primality (seven of the twelve anchors are composite), but whether powers of one anchor are admitted as sisters is the owner's call.",
+  "Non-adjacent pairs read e k, not k: the adjacency A - H = 1 is what makes the digit the winding itself; for a unit e the winding is recovered by multiplying with e^(-1), which is not read by inspection.",
+  "The brute-force lock counts are at small stars (full periods up to 4,235,364 pairs); the Safe Basis star's fraction 1/30,031^t is the same counting identity and is not brute-forced (its full period is above 10^13).",
+  "CY10b.4's reassembly (the sum of d_i 37^i) is an oracle that rebuilds floor(X / 36) mod 37^(t+1) from independent per-level readings. Used as a method, with digit i feeding digit i + 1, it would be the pattern the owner's earlier rule warns about. Route B reads the same residue with one subtraction and one multiplication by the inspection inverse from the single coprime sister 37^(t+1), so the cylinder frame's depth is a sister statement. The contract's own text already names 37 and 73 among its coprime sisters (d = 1), so the sister 37^(t+1) sits in the same class as those.",
+  "The prime-and-composite gate of CY10b.2 ('five prime and seven composite anchors') is a statement about which twelve pairs I chose, not about the system; its purpose is only to show that the identity does not use primality of the anchor.",
+  "The printed text 'refused as it must be: equal to the truth at [(1, 2, 1)]' (CY10b.1 m1) lists the one registered exception, the degenerate pair (1, 2) at n = 1, where -1 = 1 mod 2; read it as the registered exception, not as a failure of the guard.",
+  "The inverse by inspection at powers of an anchor remains my derivation (a geometric series) and an option to offer: the contract's rule stays -e c at n = 1 and extended Euclid (pow(m, -1, a)) otherwise. CY10b-D2 (an operation count against extended Euclid) was not run.",
+  "The run took 497 ms, including the five brute-force lock counts, which together visit 15,443,100 pairs (each count is printed with its own total in the out file)."
+ ]
+}

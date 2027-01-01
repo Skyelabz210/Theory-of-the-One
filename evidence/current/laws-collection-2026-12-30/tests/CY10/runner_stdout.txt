@@ -1,0 +1,16 @@
+ran CY10 rc 0 ms 1466
+at X -> (X mod 36, X mod 37^t) hits every pair exactly once ok | got ([1332, 49284, 1823508], [True, True, True]) | want ([1332, 49284, 1823508], [True, True, True])
+  GATE compatibility with the reduction t = 3 -> 2 at all 1,823,508 residues ok | got True | want True
+  GATE mutant vacuity: the same map for the moduli 36 and 38 (gcd 2) on Z/1,368 hits only 684 distinct pairs ok | refused as it must be: 684 distinct pairs of 1,368
+  observed: at the levels t = 1, 2, 3 the system Z/(36 * 37^t) is the product Z/36 x Z/37^t and the reductions commute; the limit Z/36 x Z_37 is a statement about the whole compatible family and is not tested at a finite level
+
+##### SUMMARY #####
+RESULT CY10.1 PASS | gates 6, mismatches 0 | the pair has period 1,332 and reads exactly K_0 mod 37 (the only observable modulus up to 2,000); K_1 differs across a fiber (0 and 1)
+RESULT CY10.2 PASS | gates 8, mismatches 0 | 12,025 tower checks and the paper's 1,036 pass; families compatible, the mixed family refused at all 925; the per-level cost grows by 5 or 6 bits; the lock refuses exactly the perturbations that are not multiples of 37^t (56 undetected, 33,696 detected), and the undetected ones shift the digit by -d/q
+RESULT CY10.3 PASS | gates 8, mismatches 0 | the levels are the base-37 digits of K_0 (5, 7, 11, 0, 13, 0 recovered, each from its own pair); a level t determines exactly K_0 mod 37^(t+1) and no modulus coprime to 37; 36^(-1) = 1,331 = 11^3 mod 37^2 is the general identity at P = 36
+RESULT CY10.4 PASS | gates 6, mismatches 0 | the paper's divisibility by 37^t is the contract's pairwise lock for the sisters 36 * 37^t and 37^(t+1); the base pair (36, 37) is coprime, so its lock admits all 1,774,224 foreign splices (like (30,030, 30,031)); at t = 1 and t = 2 the lock refuses 36/37 and 1,368/1,369 of them
+RESULT CY10.5 PASS | gates 7, mismatches 0 | v_37 = 0, 1, 1, 1, ... for P_0 = 36 (t = 0 .. 12); every prime up to 100,000 is frozen after its entry rung in both ladders (rungs 0 .. 8); entries at rungs 0, 1, 2 as registered; reported and not gated: P_0 = 36 rung 3: 1 primes, first [(7, 1)]; P_0 = 36 rung 4: 2 primes, first [(13, 1), (86197, 1)]; P_0 = 36 rung 8: 1 primes, first [(48991, 1)]; P_0 = 30030 rung 3: 3 primes, first [(139, 1), (379, 1), (2221, 1)]; P_0 = 30030 rung 5: 3 primes, first [(103, 1), (151, 1), (499, 1)]; P_0 = 30030 rung 6: 2 primes, first [(1249, 1), (30763, 1)]; P_0 = 30030 rung 7: 2 primes, first [(5197, 1), (27997, 1)]
+RESULT CY10.6 PASS | gates 8, mismatches 0 | F_0 .. F_3 = 7, 37, 1,297, 1,679,617 = 17 * 98,801; F_4 = 353 * 1,697 * 4,709,377; F_0 .. F_10 pairwise coprime and F_t = 2 mod F_s; the first two rungs of the ladder are four-prime shells, the third is not
+RESULT CY10.7 PASS | gates 3, mismatches 0 | at the levels t = 1, 2, 3 the system Z/(36 * 37^t) is the product Z/36 x Z/37^t and the reductions commute; the limit Z/36 x Z_37 is a statement about the whole compatible family and is not tested at a finite level
+nodes 7, FAIL 0
+

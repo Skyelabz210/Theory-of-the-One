@@ -1,0 +1,16 @@
+ran CY8b rc 0 ms 391649
+got 451369414469718360/22526504269303857419 | want 451369414469718360/22526504269303857419
+  GATE two implementations agree on k = 2 .. 1,000,000: the alignments from the pair flags (CY8b.1) and from the four-value wheel ok | got [6, 629, 4489, 5854, 7079, 7981, 9451, 15871, 16246, 18929, 20151, 31051, 33616, 34431, 34579, 36976, 41014, 42174, 44211, 47101, 56484, 65529, 76824, 79899, 83694, 84986, 90011, 93799, 95479, 96559, 99104, 106139, 11990... (1270 chars) | want [6, 629, 4489, 5854, 7079, 7981, 9451, 15871, 16246, 18929, 20151, 31051, 33616, 34431, 34579, 36976, 41014, 42174, 44211, 47101, 56484, 65529, 76824, 79899, 83694, 84986, 90011, 93799, 95479, 96559, 99104, 106139, 11990... (1270 chars)
+  GATE the square survivors in k = 1,000,001 .. 2,041,241 lie within 3 percent of their exact expectation ok | 20,782 against 20863.616
+  GATE the two-sided exact Fisher p-value of the 2 x 2 table (alignments and non-alignments among the survivors of each family) is at least 1/100 ok | squares 249 of 40,867 survivors (rate 6.092 per thousand), hexagram 171 of 26,644 (rate 6.417 per thousand), p = 0.616
+  GATE mutant m1: the same Fisher computation on the table 20 of 7,000 against 80 of 6,700 has p below 10^-9 ok | refused as it must be: p = below 1/10^9 (213 digits in the denominator)
+  GATE mutant m2: the hexagram and square wheel masks have different sizes at 18 of the 23 primes (equal at 7, 13, 17, 73, 79) ok | refused as it must be: equal at [7, 13, 17, 73, 79]
+  observed: at equal height H <= 149,999,970,000,000: squares k = 2 .. 2,041,241 have 40,867 survivors and 249 alignments (85 new beyond k = 1,000,000), hexagram n = 5 .. 5,000,000 have 26,644 survivors and 171 alignments (122 new); exact two-sided Fisher p = 0.616
+
+##### SUMMARY #####
+RESULT CY8b.1 PASS | gates 12, mismatches 0 | S over 5 .. 97 is 376893503814914877497861 / 491289187903882614528750 and S over 5 .. 997 is 0.762; A = 13256, B = 13783, C = 165 for k <= 1,000,000 (head k <= 10,000: A = 294, B = 295, C = 8); range (10,000, 100,000]: C = 24 against C_pred = 23.807; range (100,000, 1,000,000]: C = 133 against C_pred = 113.846 (statistic 3.222; the naive S = 1 would give 149.379 against the same C and statistic 1.796, reported only)
+RESULT CY8b.2 PASS | gates 13, mismatches 0 | OPEN, reported: 122 alignments on the hexagram shells n = 1,000,001 .. 5,000,000 (21,330 survivors), per window of 1,000,000: [30, 30, 30, 32]; all alignments with n >= 5: 171 (r = 0: 111, r = 12: 60); the 24-cell chi-square of the new phases (not gated): 20.295; reachable phases not observed among all alignments with n >= 5: []; the last alignments: [4912248, 4924138, 4942268, 4955113, 4956173]
+RESULT CY8b.3 PASS | gates 7, mismatches 0 | at equal height H <= 149,999,970,000,000: squares k = 2 .. 2,041,241 have 40,867 survivors and 249 alignments (85 new beyond k = 1,000,000), hexagram n = 5 .. 5,000,000 have 26,644 survivors and 171 alignments (122 new); exact two-sided Fisher p = 0.616
+nodes 3, FAIL 0
+
+rc=0

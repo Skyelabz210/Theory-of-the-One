@@ -1,0 +1,200 @@
+[
+ {
+  "id": "P4.1a",
+  "claim": "Repository windows: 2..11 mean 11/5, (11,100] mean 22/5, ratio 2; 19..37 mean 22/5; telescoping",
+  "window": "primes <= 101",
+  "gates": 7,
+  "bad": [],
+  "obs": [
+   "mean <= 11 = 11/5; mean (11,100] = 22/5 over 20 primes; ratio 2; 19..37 mean 22/5"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.1b",
+  "claim": "Windows (<= 11, (11, x]) for x = 10^2..10^6",
+  "window": "x <= 10^6",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "ratios x=100: 2.000000, x=1000: 2.777467, x=10000: 3.711378, x=100000: 4.740794, x=1000000: 5.790846"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.1c",
+  "claim": "Every x in [13, 10^6] where (11, x] gives ratio exactly 2",
+  "window": "13 <= x <= 10^6",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "1 intervals: [(97, 100)]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.1d",
+  "claim": "First n primes against the next n primes, n = 1..200",
+  "window": "first 401 primes",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "n = 5 ratio 18/11; exact-2 n: [1, 2, 3]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.1e",
+  "claim": "All consecutive equal-length window pairs in the first 200 primes",
+  "window": "start i >= 1, i + 2n <= 201",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "47 exact-2 window pairs; at i = 1: [(1, 1), (1, 2), (1, 3)]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.2a",
+  "claim": "Triples {5,7,11} and {13,23,73}: following gaps, means 8/3 and 16/3, ratio 2",
+  "window": "the six primes",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "means 8/3 and 16/3 = 5.333333; ratio 2; preceding [2, 2, 4], [2, 4, 2]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.2b",
+  "claim": "S_R against the other primes <= 101; larger windows recorded",
+  "window": "x <= 10^6",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "S_R mean 8/3; rest (23 primes) mean 93/23 = 4.043478; at 10^6 rest mean 12.739575"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.3a",
+  "claim": "Sieve against trial division, n <= 20000",
+  "window": "n <= 20000",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "0 disagreements over 20001 integers"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.3b",
+  "claim": "Flag and pair counts, p <= 10^6; twin pairs = 8169",
+  "window": "p <= 10^6",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.3c",
+  "claim": "Flag table for 2..23",
+  "window": "S6 and 17, 19, 23",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.3d",
+  "claim": "Twin midpoints = 0 mod 6 beyond (3,5); SG r > 3 has r = 2 mod 3; SG r > 5 has r mod 5 in {1,3,4}",
+  "window": "p <= 10^6",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.4a",
+  "claim": "Twin pairs with members in S_R: (3,5) one, (5,7) two, (11,13) one",
+  "window": "p + 2 <= 10^6",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.4b",
+  "claim": "Cousin pairs: both only (7,11); exactly one only (3,7)",
+  "window": "p + 4 <= 10^6",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "both: [(7, 11)]; exactly one: [(3, 7)]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.4c",
+  "claim": "Sexy and SG pairs by members in S_R",
+  "window": "p + 6 <= 10^6; 2p + 1 <= 10^6",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.5a",
+  "claim": "Corridor counts equal the product formula on 3003 (T) and 30030 (S6)",
+  "window": "even g in [2,30]",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "15 of 15 on 3003 and 15 of 15 on 30030; core g=2: 495, g=30: 990; S6 g=2: 1485, g=30: 3960"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.5b",
+  "claim": "Tie classes on the transport core; S6 ordering recorded",
+  "window": "even g in [2,30]",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]; S6 strongest [30], weakest [2, 4, 8, 16]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.5c",
+  "claim": "Prime pairs (p, p+g), p + g <= 10^6: largest at 30, four smallest at {2,4,8,16}",
+  "window": "p + g <= 10^6",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "counts {2: 8169, 4: 8144, 6: 16386, 8: 8242, 10: 10934, 12: 16378, 14: 9878, 16: 8210, 18: 16451, 20: 10971, 22: 9171, 24: 16342, 26: 8928, 28: 9784, 30: 21990}; order ascending [4, 2, 16, 8, 26, 22, 28, 14, 10, 20, 24, 12, 6, 18, 30]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P4.6a",
+  "claim": "Skill tables and percentages re-read from the skill text",
+  "window": "uploads",
+  "gates": 0,
+  "bad": [],
+  "obs": [
+   "not run: inputs absent"
+  ],
+  "status": "BLOCKED(the skill text and Prime_family_forced are not present in this session)"
+ }
+]

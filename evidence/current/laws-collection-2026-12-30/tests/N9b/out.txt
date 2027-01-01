@@ -1,0 +1,359 @@
+N9b run kind: offline exact-integer batch (not a CRAM run): no Config or State is built, so no contract preflight and no T05/T08b/O8/T03f lines.
+Repository (read only, replay clone): /tmp/claude-0/s/331309591101/scratchpad/replay/repo @ 4f1ea6198712233ea602472cf4925887bbb9adc7
+-- search record: repository files (existence and sha256 of the blob at the pinned commit)
+   evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_4.py                 4639228db12909216a4acd4e697c36e2fda937d4c05c7476c1b0969633870d93
+   evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_1.py                 7b4e6418fccc1c6f22b27fe600bc4b83d3a439a51c5bd36d48a126b84b2d1007
+   evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_2.py                 8457b0e8e2c99d8279ce5ed6ccc44b7f6b4711cd0e7a8e6e7ef3eddac396b4f1
+   evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_3.py                 d7b758f3417cd8185ba92ab6c5740e1ef22e9be69235610649655697e76b1f50
+   evidence/current/ramanujan-mock-theta-2026-12-13/cram_skill_v2/REPORT.md                         01057b1f1bf91de177214ec3201a4016643e30fff986d37ac4969b3d8b01d4cc
+   evidence/current/cram-research-cycle/f05/README.md                                               41b121278f645ab657c502986b85ef877c4fee9fd354a626a7dd31f75743798e
+   evidence/current/cram-research-cycle/f05/PROOF.md                                                cd64aa0b7085562eb32a0431758ac5452bcb1ad7887704e88c3c02d79a661369
+   evidence/current/cram-research-cycle/f05/check_exact.py                                          f749e158fb39158629add5febd1acd3f2a12b6587cfce492abc91bb1b51c6116
+   evidence/current/cram-research-cycle/f05/receipts/exact-controls.log                             fc6be40d2b406693cb7080db8a8b64c5de975dcfd7c107cdce96ccda442e1fee
+   evidence/current/universal-cascade-2026-12-27/REPORT.md                                          da1dfb93ea07224e9d85ee6fbcae2494e6dfa82a16f03ee3da1aa5ee5f5a8749
+   evidence/current/universal-cascade-2026-12-27/paper/universal_cascade_corrected.md               3ccce5988d1cac8fd1ba260a466be7e01c722619447865857647391e2c3ab36e
+   evidence/current/universal-cascade-2026-12-27/scripts/check_core.py                              4177f49d595b8c1d796e9ad6d4818b129ba62732764ac8a6f8c61b8430f88263
+   evidence/current/universal-cascade-2026-12-27/scripts/check_arith.py                             cb38a97692fbb61ff478bf5192eca4d596596db4df13a7073e0262a427572a25
+   tools/check_compendium_claims.py                                                                 75c54db749b554f29d2c23505d6d1c04f50063584bc5ee5727ad197d81b1cf80
+   docs/reviews/2026-12-22-compendium-audit.md                                                      6941966c4401c4635b0b656f933cb1052f0975134d64334de06831f05a3d9318
+   evidence/current/compendium-audit/claims.json                                                    54c881608f9bbea445f9ce2d28fab0d866dcd05d3901784243fac1c4691f0726
+   evidence/current/compendium-audit/groupA.txt                                                     49427635e5cbf4c2ea07c225ba61093ae4438878823bb5a19860b9de1d6e018d
+   docs/ARCHITECTURE.md                                                                             2faded728eb0c6065f434c17d2b2736722566ac09ccaaecb3e96ea538365823d
+   files missing: 0 of 18
+-- the upload texts (2b252e83, 8471fae9, d55a71ce, 4c4150a3, a058e47c, e64003ed) are not in this environment; their statements are tested as the prereg quotes them (FRICTION).
+kernel imported read-only: evidence/current/working-laws-2026-12-22/cram_harness/v3_1/cram_contract_v3_4.py sha256 4639228db12909216a4acd4e697c36e2fda937d4c05c7476c1b0969633870d93
+
+====================================================================================================
+N9b.1a  Schema counts (T14): 12^5 = 248,832 and 12^6 = 2,985,984
+====================================================================================================
+GATE 1a.1 PASS 12^5 by repeated multiplication 248832; streamed length-5 words over the kernel alphabet 248832; stated 248832
+GATE 1a.2 PASS 12^6 = 2985984; streamed length-6 words 2985984; stated 2985984
+GATE 1a.3 PASS k in [2,200] with k^5 = 248832: [12], with k^6 = 2985984: [12]; factorizations 2^10 3^5 and 2^12 3^6
+GATE 1a.4 PASS kernel alphabet ASMDQNI_RXYC: 12 distinct; ring-core ('A', 'S', 'M', 'Q', 'N', '_'), unit-inverse ('D', 'I'), branch ('R',), representative ('X', 'Y', 'C')
+GATE N9b.1a/mutant 11 letters PASS refused: an 11-letter alphabet gives 161051 for 5 lanes
+GATE N9b.1a/mutant 13 letters PASS refused: a 13-letter alphabet gives 371293 for 5 lanes
+RECORD what is counted (my reading, HYPOTHESIS): operator-assignment words with one letter per lane of B5 (5 lanes) and of S6 (6 lanes)
+STATUS N9b.1a PASS | gates 6, failing 0 | 113 ms
+
+====================================================================================================
+N9b.1b  Reduced polynomial degrees of the 12 operators (D2, D3)
+====================================================================================================
+GATE 1b.0 PASS route A = route B and the polynomial reproduces the table at every point: 84 of 84 (operator, prime) objects
+   degree table (total degree; per-variable max degrees for binary operators):
+   p=2  p-1=1  p-2=0  p+1=3  | A:1(1, 1) S:1(1, 1) M:2(1, 1) Q:1 N:1 _:1 D:1(1, 0) D_poly:1(1, 0) I:1 I_poly:0 Rb0:1 Rb1:1 X:2(1, 1) Y:2(1, 1) C:1
+   p=3  p-1=2  p-2=1  p+1=4  | A:1(1, 1) S:1(1, 1) M:2(1, 1) Q:2 N:1 _:1 D:3(1, 2) D_poly:2(1, 1) I:1 I_poly:1 Rb0:1 Rb1:2 X:4(2, 2) Y:4(2, 2) C:2
+   p=5  p-1=4  p-2=3  p+1=6  | A:1(1, 1) S:1(1, 1) M:2(1, 1) Q:2 N:1 _:1 D:5(1, 4) D_poly:4(1, 3) I:3 I_poly:3 Rb0:4 Rb1:4 X:6(4, 4) Y:6(4, 4) C:4
+   p=7  p-1=6  p-2=5  p+1=8  | A:1(1, 1) S:1(1, 1) M:2(1, 1) Q:2 N:1 _:1 D:7(1, 6) D_poly:6(1, 5) I:5 I_poly:5 Rb0:6 Rb1:6 X:8(6, 6) Y:8(6, 6) C:6
+   p=11 p-1=10 p-2=9  p+1=12 | A:1(1, 1) S:1(1, 1) M:2(1, 1) Q:2 N:1 _:1 D:11(1, 10) D_poly:10(1, 9) I:9 I_poly:9 Rb0:10 Rb1:10 X:12(10, 10) Y:12(10, 10) C:10
+   p=13 p-1=12 p-2=11 p+1=14 | A:1(1, 1) S:1(1, 1) M:2(1, 1) Q:2 N:1 _:1 D:13(1, 12) D_poly:12(1, 11) I:11 I_poly:11 Rb0:12 Rb1:12 X:14(12, 12) Y:14(12, 12) C:12
+GATE 1b.1 PASS on B5: A, S, N, _ degree [1]; M, Q degree [2]
+GATE 1b.2 PASS Q on F_2 has degree 1
+GATE 1b.3 PASS D_poly degree on B5 [2, 4, 6, 10, 12] (p-1 = [2, 4, 6, 10, 12]); disagreements with the kernel D at b != 0: [0, 0, 0, 0, 0]; at b = 0 (recorded): [2, 4, 6, 10, 12]
+GATE 1b.4 PASS the kernel I (value 0 at 0) has the coefficients of x^(p-2) on every p of B5; degrees [1, 3, 5, 9, 11]
+GATE 1b.5 PASS X degrees [4, 6, 8, 12, 14], Y degrees [4, 6, 8, 12, 14] (p+1 = [4, 6, 8, 12, 14])
+GATE 1b.6 PASS C degrees [2, 4, 6, 10, 12] (stated 2,4,6,10,12)
+GATE N9b.1b/mutant seven wrong degree statements x B5 PASS refused: 35 of 35 (statement, prime) pairs disagree with the computed degree
+GATE N9b.1b/mutant Q table with one value changed PASS refused: degrees after changing Q(1) by +1 at p = 5, 7, 11, 13: [4, 6, 10, 12]
+RECORD kernel D with passthrough value a at b = 0: total degrees [1, 3, 5, 7, 11, 13] at p = [2, 3, 5, 7, 11, 13] (my expectation p; the stated p-1 is for D_poly: FRICTION recorded)
+RECORD R (not in the source's list) degrees: branch 0 [1, 1, 4, 6, 10, 12], branch 1 [1, 2, 4, 6, 10, 12] at p = [2, 3, 5, 7, 11, 13]
+RECORD p = 2 row: {'A': 1, 'S': 1, 'M': 2, 'Q': 1, 'N': 1, '_': 1, 'D': 1, 'D_poly': 1, 'I': 1, 'I_poly': 0, 'X': 2, 'Y': 2, 'C': 1}
+STATUS N9b.1b PASS | gates 9, failing 0 | 155 ms
+
+====================================================================================================
+N9b.1c  Undefined(passthrough) ledger entries on D(a,0) and I(0)
+====================================================================================================
+GATE 1c.1 PASS my table versus the kernel dispatch_lane: 9048 calls, 0 disagreements (status and value)
+GATE 1c.2 PASS D(a,0) Undefined(passthrough) with value a: 41 entries (41 expected), Ok for every b != 0: True; I(0) Undefined(passthrough) value 0: 6 entries, Ok for a != 0: True
+GATE 1c.3 PASS kernel EmissionLedger tallies over the distinct-input grid {'Undefined(passthrough)': 81, 'RepresentativeLoss': 795, 'LaneLocal': 1673}; derived from D1 {'Undefined(passthrough)': 81, 'RepresentativeLoss': 795, 'LaneLocal': 1673}
+RECORD R non-residue entries (Undefined(passthrough), not in the source's list): {2: 0, 3: 1, 5: 2, 7: 3, 11: 5, 13: 6}
+GATE N9b.1c/mutant kernel copy with D(a,0) -> Ok(0) PASS refused: disagreements found 82
+GATE N9b.1c/mutant kernel copy with I(0) -> Ok(0) PASS refused: disagreements found 82
+GATE N9b.1c/mutant kernel copy with the R branch swapped PASS refused: disagreements found 334
+STATUS N9b.1c PASS | gates 6, failing 0 | 38 ms
+
+====================================================================================================
+N9b.1d  Subcriticality floor, arithmetic only (T33, D4): deg <= 2 < rho(B5) = 3
+====================================================================================================
+GATE 1d.1 PASS max degree over {A,S,M,Q,N,_} x B5 = 2, attained by M and Q on every p of B5: True
+GATE 1d.2 PASS 2 < p for every p in B5; rho(B5) = min(B5) = 3
+GATE 1d.3 PASS negative control, drop one lane of B5: min becomes {3: 5, 5: 3, 7: 3, 11: 3, 13: 3} (lane 3 alone carries the floor 3)
+GATE 1d.4 PASS negative control, lane 2 inside: M has degree 2 on F_2 and 2 < 2 is false
+RECORD not tested here: the DKAM subcriticality theorem itself (DAG N9b.D2)
+STATUS N9b.1d PASS | gates 4, failing 0 | 0 ms
+
+====================================================================================================
+N9b.1e  Squaring is 2-to-1 (T12)
+====================================================================================================
+GATE 1e.1 PASS image sizes on p = 3,5,7,11,13: [2, 3, 4, 6, 7]; every nonzero image value has 2 preimages and 0 has 1 (odd p, and p = 37): True
+GATE 1e.2 PASS 7/13 and 19/37 values hit
+GATE 1e.3 PASS p = 2: squaring is the identity
+GATE 1e.4 PASS A(.,b), S(.,b), N, _, I bijective on every p of S6: True; M(.,b) bijective iff b != 0: True; Q not injective for odd p: True
+GATE N9b.1e/mutant Q is bijective PASS refused: Q bijective on B5 primes: [False, False, False, False, False]
+GATE N9b.1e/mutant image size (p-1)/2 PASS refused: image sizes [2, 3, 4, 6, 7] versus (p-1)/2 = [1, 2, 3, 5, 6]
+STATUS N9b.1e PASS | gates 6, failing 0 | 0 ms
+
+====================================================================================================
+N9b.1f  The pair (X, Y): injectivity facts, and the word 'non-mutuality' (T12, T13)
+====================================================================================================
+RECORD p=2 image 3 (p(p+1)/2 = 3), two-element fibers 1 (p(p-1)/2 = 1), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [1], X(a,b) = p-1-Y(p-1-a,p-1-b) True
+RECORD p=3 image 6 (p(p+1)/2 = 6), two-element fibers 3 (p(p-1)/2 = 3), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [2], X(a,b) = p-1-Y(p-1-a,p-1-b) True
+RECORD p=5 image 15 (p(p+1)/2 = 15), two-element fibers 10 (p(p-1)/2 = 10), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [4], X(a,b) = p-1-Y(p-1-a,p-1-b) True
+RECORD p=7 image 28 (p(p+1)/2 = 28), two-element fibers 21 (p(p-1)/2 = 21), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [6], X(a,b) = p-1-Y(p-1-a,p-1-b) True
+RECORD p=11 image 66 (p(p+1)/2 = 66), two-element fibers 55 (p(p-1)/2 = 55), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [10], X(a,b) = p-1-Y(p-1-a,p-1-b) True
+RECORD p=13 image 91 (p(p+1)/2 = 91), two-element fibers 78 (p(p-1)/2 = 78), injective on unordered pairs True, X+Y=a+b and XY=ab True, a->X bijective only at b in [0], a->Y only at b in [12], X(a,b) = p-1-Y(p-1-a,p-1-b) True
+RECORD all computed facts hold on every p of S6: True
+STATUS N9b.1f BLOCKED(definition of non-mutuality and of the T13 claim not in this repo or the uploads) | gates 0, failing 0 | 0 ms
+
+====================================================================================================
+N9b.2a  T30 single-lane model: 1,051,050 attempts, A = 11 misses 750,750
+====================================================================================================
+GATE 2a.1 PASS attempts per lane (30030, 60060, 120120, 180180, 300300, 360360), total 1051050 = 30030 x 35
+GATE 2a.2 PASS A = 11 misses per lane (30030, 60060, 120120, 180180, 0, 360360), total 750750
+GATE 2a.3 PASS fault deltas d = r' - x form 70 classes; equal to d = +-(M/p)c with M - (M/p)c faults each: True
+GATE 2a.4 PASS f05 receipt vectors reproduced: {4: (0, 20020, 48048, 77220, 136500, 166320), 17: (0, 0, 0, 0, 0, 0), 121: (0, 0, 0, 0, 0, 9240), 484: (0, 0, 0, 0, 0, 0)}
+GATE N9b.2a/mutant acceptance 'A divides r'' PASS refused: that rule gives 95550 at A = 11
+GATE N9b.2a/mutant only faults with v below the true residue PASS refused: that set gives 375375 at A = 11
+RECORD closed forms: 750750 = 30030 x (1+2+4+6+12) = 750750; 1051050 = 30030 x (1+2+4+6+10+12) = 1051050
+STATUS N9b.2a PASS | gates 6, failing 0 | 1852 ms
+
+====================================================================================================
+N9b.2b  Check moduli A = 17, 19, 23 miss 0; sweep A in [1,3000]
+====================================================================================================
+GATE 2b.1 PASS brute force misses {17: 0, 19: 0, 23: 0} of 1051050
+GATE 2b.2 PASS every A in [13,3000] coprime to M (574 moduli) misses 0; exceptions []
+GATE 2b.3 PASS histogram misses equal brute-force misses on 43 cross-check moduli; disagreements []
+GATE 2b.4 PASS smallest A >= 2 with 0 misses: 17 (f05 receipt: 'First full-window clean detector A=17')
+GATE N9b.2b/mutant every A >= 13 suffices PASS refused: A = 13 misses 690690
+GATE N9b.2b/mutant coprime alone suffices PASS refused: A = 1 misses 1051050
+RECORD zero-miss non-coprime moduli in [2,3000]: 2204, the first [32, 34, 38, 46, 51, 57, 58, 62, 64, 68, 69, 74]
+STATUS N9b.2b PASS | gates 6, failing 0 | 10004 ms
+
+====================================================================================================
+N9b.2c  T30b, 8-bit deltas
+====================================================================================================
+GATE 2c.1 PASS invisible deltas in [1,255]: {11: 23, 17: 15, 19: 13, 23: 11, 323: 0}
+GATE 2c.2 PASS all 376 primes in (255,3000], A = 323 and A = 19 see all 15 blind deltas of 17: True
+GATE N9b.2c/mutant window [0,255] PASS refused: gives 16
+GATE N9b.2c/mutant signed [-127,127] without 0 PASS refused: gives 14
+GATE N9b.2c/mutant window [1,254] PASS refused: gives 14
+RECORD ordered pairs (x,x') in [0,255]^2, x != x', 17 | x'-x: 3600
+STATUS N9b.2c PASS | gates 5, failing 0 | 26 ms
+
+====================================================================================================
+N9b.2d  Shared-factor blindness of a winding-based check (the bell x2 sentence, arithmetic form)
+====================================================================================================
+GATE 2d.1 PASS transduction identity X mod b = ((X mod M) mod b + (M mod b)(K mod b)) mod b on 9 X values x b in [2,400]: True
+GATE 2d.2 PASS b in {3,5,11}: invisible nonzero corruptions [2, 4, 10] (of 2, 4, 10)
+GATE 2d.3 PASS b in {17,19,23}: visible corruptions [16, 18, 22] (of 16, 18, 22)
+GATE 2d.4 PASS for all b in [2,400], e in [1,b): invisible iff (b / gcd(M,b)) | e: True
+GATE N9b.2d/mutant projection without the winding term PASS refused: first witness (X, b) where (X mod M) mod b != X mod b: (30030, 4)
+STATUS N9b.2d PASS | gates 5, failing 0 | 54 ms
+
+====================================================================================================
+N9b.2e  Dataset and ledger counts behind the blindness claims
+====================================================================================================
+RECORD 10510500 = 2^2 3 5^3 7^2 11 13
+RECORD 6144 = 2^11 3
+RECORD 5835 = 3 5 389
+RECORD 5712 = 2^4 3 7 17
+RECORD 10510500 = 10 x 1051050: True
+STATUS N9b.2e BLOCKED(the bell x2 dataset, the T46 fault set and the ten check moduli of T30 are not defined in this repo) | gates 0, failing 0 | 0 ms
+series built to order 90 in 22 ms
+
+====================================================================================================
+N9b.3a  Cascade objects, closed forms and Table 3
+====================================================================================================
+GATE 3a.1 PASS A = theta^2 equals r_2(n) by brute force and the eta quotient to order 90: True; t from the theta formula equals t from the eta product: True; t = [0, 1, -24, 300, -2624, 18126]...
+GATE 3a.2 PASS c_(j+1,j) = 4(s-6j) and (L_s^-1)_(i+1,i) = -4(s-6i) for s in [-5,40), i < 12 (here i = 1..12): True
+GATE 3a.3 PASS forward-substitution inverse of L_s equals [t^n] q^i A^-s at d = 12 for s in {-3,0,9,11,13,15,17,30}: True
+GATE 3a.4 PASS u_2..u_6 equal the closed forms on s in [-20,60]: True (the forms are the lines printed in check_core.py: True); 47^2 - 8*213 = 505 = 5 101; u_2(9) = -12 = u_2(11) + 8
+GATE 3a.5 PASS Table 3: 42 of 42 entries agree; u(17) = [1, -44, -32, -5056, -227266, -10662760]; rows of L_17^-1 = [[1], [-44, 1], [-32, -20, 1], [-5056, -236, 4, 1]]
+GATE N9b.3a/mutant u_8(11) = -34,111,822,529 PASS refused: computed u_8(11) = -34111822528
+GATE N9b.3a/mutant the s = 11 row compared with the computed s = 15 row PASS refused: rows differ: True
+STATUS N9b.3a PASS | gates 7, failing 0 | 758 ms
+
+====================================================================================================
+N9b.3b  Table VI lines and the cascade identity
+====================================================================================================
+GATE 3b.1 PASS E_10 = -50521, E_14 = -199360981; N_11 = 50521/2, N_15 = 199360981/2
+   s=7 d=1 k solved [728] (paper [728]) identity n<=60 True
+   s=9 d=2 k solved [24416, -256] (paper [24416, -256]) identity n<=60 True
+   s=11 d=2 k solved [1109416, -944768] (paper [1109416, -944768]) identity n<=60 True
+   s=15 d=3 k solved [5980796664, -42401497344, 1224439808] (paper [5980796664, -42401497344, 1224439808]) identity n<=60 True
+GATE 3b.2 PASS V(n) is an integer for n in [1,60] at s = 7, 9, 11, 15: True
+GATE 3b.3 PASS triangular solve reproduces the printed k vectors: True
+GATE 3b.4 PASS V(n) = sum_(j<=d) c_nj k_j for every n in [1,60] (all residuals zero): True
+GATE N9b.3b/mutant k_2 + 1 PASS refused: identity with k_2 + 1 at s = 11 fails
+GATE N9b.3b/mutant Eisenstein part without (-1)^((s-1)/2) PASS refused: V(1) = k_1 broken at s = 7, 11, 15 (factor -1): [True, True, True]; s = 9 has factor +1, so the mutation does not change it: broken False
+STATUS N9b.3b PASS | gates 6, failing 0 | 19 ms
+
+====================================================================================================
+N9b.3c  Defect series (Theorem 9), transduction and the gcds
+====================================================================================================
+   (s, e_1) = (11, 6144): d = 2, R_1 = -6144, Theorem 9 on n < 40: True
+   (s, e_1) = (15, 7): d = 3, R_1 = -7, Theorem 9 on n < 40: True
+   (s, e_1) = (15, 6144): d = 3, R_1 = -6144, Theorem 9 on n < 40: True (recorded pair)
+   (s, e_1) = (11, 7): d = 2, R_1 = -7, Theorem 9 on n < 40: True (recorded pair)
+   (s, e_1) = (9, 6144): d = 2, R_1 = -6144, Theorem 9 on n < 40: True (recorded pair)
+   (s, e_1) = (13, 6144): d = 3, R_1 = -6144, Theorem 9 on n < 40: True (recorded pair)
+GATE 3c.1 PASS for every slip e_i at i <= d and n in (i,d], solving R_n = 0 gives k_n' - k_n = (L_s^-1)_ni e_i: True
+GATE 3c.2 PASS R_1 = -e_1, R_2..R_d = 0 and R_n = e_1 sum_(d<j<=n) c_nj u_j for d < n < 40 at (11,6144) and (15,7): True
+GATE 3c.3 PASS s = 11, e_1 = 6144: gcd(R_3..R_8) = 12288, gcd(R_3..R_9) = 6144; Theorem 9a for every N in (d,30): True
+GATE 3c.4 PASS e_1 recovered as -R_1 for e_1 in {6144, 7, -1, 1000003} at s = 11 and 15: True
+GATE N9b.3c/mutant R_1 = +e_1 PASS refused: R_1 = -6144 at (11, 6144)
+GATE N9b.3c/mutant slip in k_2 instead of k_1 PASS refused: R_1 = 0 with the slip on k_2 (the law is about k_1)
+GATE N9b.3c/mutant u_3 + 1 in the Theorem 9 prediction PASS refused: R_3 = -1523712, prediction with u_3 + 1 = -1517568
+STATUS N9b.3c PASS | gates 7, failing 0 | 137 ms
+
+====================================================================================================
+N9b.3d  Lane blindness and unblinded-lane selection
+====================================================================================================
+GATE 3d.1 PASS 'lane b sees e_i iff e_i != 0 mod b/gcd((L_s^-1)_ni, b)' equals the direct test on 2341584 of 2341584 cases
+GATE 3d.2 PASS step-2 law (odd p | u_2(s) iff s = 6 mod p) for 45 odd primes below 200: True; lane 5 blind at s = 11 (u_2 = -20), sees at s = 15 (u_2 = -36)
+GATE 3d.3 PASS blind classes of u_3: {3: [0, 1], 5: [3], 7: [1, 5], 11: [], 13: [], 19: [4, 10], 101: [37]}; 'blind for some s iff 505 is a square mod p' on the 26 primes below 104 except 5: True
+GATE 3d.4 PASS step-2 offsets -122880 (s=11) and -221184 (s=15); step-3 offsets -1523712 and -1032192; seeing lanes: step 2 s=11 [7, 11, 13], s=15 [5, 7, 11, 13]; step 3 s=11 [5, 7, 11, 13], s=15 [5, 11, 13]
+GATE 3d.5 PASS R_1 = -6144 is seen by lanes [5, 7, 11, 13] (2 and 3 divide it); a slip e_1 = 1 is seen by [2, 3, 5, 7, 11, 13] (FRICTION wording recorded)
+GATE N9b.3d/mutant lane 3 blind iff s = 0, 2 mod 3 PASS refused: computed classes [0, 1]
+GATE N9b.3d/mutant lane 11 blind at step 3 for some s PASS refused: classes mod 11 []
+GATE N9b.3d/mutant step-2 law with s = 5 mod p PASS refused: first witness (p, s) (3, 0)
+STATUS N9b.3d PASS | gates 8, failing 0 | 231 ms
+
+====================================================================================================
+N9b.3e  Lane 2 parity steps
+====================================================================================================
+GATE 3e.1 PASS u_n(s) odd exactly for n in [(9, 17, 33)] (n in [2,34], every s in [-16,48])
+GATE 3e.2 PASS u_n(s) = u_n(0) mod 4 for n in [2,34], s in [-16,48]: True
+GATE N9b.3e/mutant exception set {9,17,33,49} FAIL NOT refused: u_49(s) is even for every s of the window: False (u_49(s) odd for 65 of 65 s)
+RECORD odd steps n in [2,49] at s = 0: [9, 17, 33, 49]
+STATUS N9b.3e FAIL | gates 3, failing 1 (first N9b.3e/mutant exception set {9,17,33,49}) | 92 ms
+
+====================================================================================================
+N9b.3f  Wording check of the lane-2 sentence in 5th_2 section 4.1
+====================================================================================================
+GATE 3f.1 FAIL u_n(11) mod 4 for n = 2..8: {2: 0, 3: 0, 4: 0, 5: 2, 6: 0, 7: 0, 8: 0}; first n with u_n(11) != 0 mod 4: 5 (u_5(11) = -315770)
+RECORD what holds: u_n(11) is even for n in [2,8]: True; 2-adic valuations {2: 2, 3: 3, 4: 5, 5: 1, 6: 3, 7: 4, 8: 6}
+STATUS N9b.3f FAIL | gates 1, failing 1 (first 3f.1) | 2 ms
+
+====================================================================================================
+N9b.4a  Chain definition, Eulerian numbers, oracles
+====================================================================================================
+GATE 4a.1 PASS recurrence equals descent counts for n <= 8: True; sum = n! and symmetry for n <= 12: True
+GATE 4a.2 PASS prefix-sum chain equals direct enumeration of all M^n digit tuples on 85 (n, M) pairs: True
+GATE 4a.3 PASS (36,2): P = [['37/72', '35/72'], ['35/72', '37/72']]; posterior after digit 0 at carry 0: ['1/36', '35/36'] by T_d and ['1/36', '35/36'] by enumeration of 1296 pairs; P(c'=0|c=0) = 37/72 = (M+1)/(2M)
+GATE N9b.4a/mutant digit law with digit 0 doubled PASS refused: Eulerian vector not stationary for every (n,M) in [3,5] x [2,5]: True
+GATE N9b.4a/mutant carry rule floor((c+S)/(M+1)) PASS refused: Eulerian vector not stationary for every (n,M) in [3,5] x [2,5]: True
+STATUS N9b.4a PASS | gates 5, failing 0 | 124 ms
+
+====================================================================================================
+N9b.4b  Eulerian stationary law and eigenvalues M^-r (T15)
+====================================================================================================
+GATE 4b.1 PASS pi_j = A(n,j)/n! is stationary and sums to 1 on all 80 pairs (72 + n in [2,9] at M = 30030): True
+GATE 4b.2 PASS characteristic polynomial equals prod_(r<n) (x - M^-r) exactly (Faddeev-LeVerrier in Fractions) on all 80 pairs: True
+GATE 4b.3 PASS (13,3): eigenvalues {1, 1/13, 1/169}, pi = (1/6, 2/3, 1/6); (36,2): {1, 1/36}, (1/2, 1/2)
+GATE 4b.4 PASS the T15 window n, M in [2,8]: 49 of 49 pairs pass
+GATE N9b.4b/mutant eigenvalue set {(M+1)^-r} PASS refused: accepted on 0 pairs
+GATE N9b.4b/mutant pi = binomial(n-1,j)/2^(n-1) for n >= 3 PASS refused: accepted on 0 pairs
+RECORD checks run here: 80 pairs x 2 checks = 160 (T15e's '156 checks' is not defined here; DAG N9b.D5)
+STATUS N9b.4b PASS | gates 6, failing 0 | 1471 ms
+
+====================================================================================================
+N9b.4c  Detailed balance for n <= 3, directed flux at n = 4, circulation (T16, T17c)
+====================================================================================================
+GATE 4c.1 PASS n = 2, 3: J_ij = 0 for every pair at every M in [2,40] and 30030: True
+GATE 4c.2 PASS n = 4: J_01 = J_13 = -(M^2-1)/(144M^3), J_02 = J_23 = +(M^2-1)/(144M^3), J_03 = J_12 = 0, row sums 0 (net cycle 0 -> 2 -> 3 -> 1 -> 0): True
+GATE 4c.3 PASS n in [5,9]: some J_ij != 0 at every M of the window: True
+GATE 4c.4 PASS C(M,4) = (M^2-1)/(36M^3) on the window: True; C(10,n), n = 2..6: ['0', '0', '11/4000', '231/200000', '119251/60000000']
+GATE N9b.4c/mutant J_01 with 143 PASS refused: J_01(10) = -11/16000
+GATE N9b.4c/mutant positive currents over i<j only PASS refused: that sum gives 11/8000 at M = 10, n = 4
+GATE N9b.4c/mutant reversed cycle 0 -> 1 -> 3 -> 2 -> 0 PASS refused: J_01 -11/16000, J_13 -11/16000, J_32 -11/16000, J_20 -11/16000
+RECORD J_01 at M = 30030: -901800899/3899675667888000; 30030^2 - 1 = 30029 x 30031: True; 30031 = 59 509
+STATUS N9b.4c PASS | gates 7, failing 0 | 938 ms
+
+====================================================================================================
+N9b.4d  Polynomial laws for n = 4..12 (T16 to T20)
+====================================================================================================
+GATE 4d.1 PASS all held-out (M = n+3..n+8), M = 1 and M = 30030 checks equal on the 282 unordered pairs (both orders checked): True
+GATE 4d.2 PASS N_ij(0) = 0 and deg p_ij <= n for every pair: True
+GATE 4d.3 PASS (x^2 - 1) divides p_ij for every pair, n = 4..12: True
+GATE 4d.4 PASS centrosymmetry N_(n-1-i,n-1-j) = N_ij as polynomials: True
+GATE 4d.5 PASS anti-diagonal N_(i,n-1-i) = 0 identically: True
+GATE N9b.4d/mutant index slip J_(n-1-i,j) = J_ij PASS refused: the slipped law fails for some pair at every n: True
+GATE N9b.4d/mutant fit with n nodes FAIL NOT refused: a fit with one node too few fails a held-out check for some pair at every n: False
+RECORD maximum degree of N_ij per n: {4: 3, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10, 12: 11} (D9's bound is n)
+RECORD not claimed: an all-n proof (Open Obligation O10, DAG N9b.D6); each statement is proved here for the single n by exact interpolation plus D9
+STATUS N9b.4d FAIL | gates 7, failing 1 (first N9b.4d/mutant fit with n nodes) | 2460 ms
+
+====================================================================================================
+N9b.4e  Reflection law (T20r), reading with -M
+====================================================================================================
+GATE 4e.1 PASS p_0j(x) = (-1)^(n-1) p_(0,n-1-j)(-x): 35 of 35 equations (n = 4..10) hold as polynomial identities
+RECORD n = 11, 12: 19 of 19 extra equations hold
+GATE N9b.4e/mutant sign (-1)^n PASS refused: fails at least one equation at every n in [4,10]: True
+STATUS N9b.4e PASS | gates 2, failing 0 | 1 ms
+
+====================================================================================================
+N9b.4f  Resonance locus (T20)
+====================================================================================================
+   n=4 integer roots M >= 2: [] (Cauchy bound 3)
+   n=5 integer roots M >= 2: [2] (Cauchy bound 4)
+   n=6 integer roots M >= 2: [2] (Cauchy bound 7)
+   n=7 integer roots M >= 2: [2, 3] (Cauchy bound 24)
+   n=8 integer roots M >= 2: [2, 3] (Cauchy bound 121)
+   n=9 integer roots M >= 2: [2, 3, 4] (Cauchy bound 719)
+   n=10 integer roots M >= 2: [2, 3, 4] (Cauchy bound 4880)
+   n=11 integer roots M >= 2: [2, 3, 4, 5] (Cauchy bound 37328)
+   n=12 integer roots M >= 2: [2, 3, 4, 5] (Cauchy bound 319078)
+GATE 4f.1 PASS root sets empty for n = 4 and exactly {2..floor((n-1)/2)} for n in [5,12]: True
+GATE 4f.2 PASS J_03^(5)(2) = 0, J_14^(5)(2) = 0, J_04^(6)(2) = 0, J_15^(6)(2) = 0
+GATE N9b.4f/mutant locus {2..floor(n/2)} PASS refused: fails at n = [4, 6, 8, 10, 12] (the prereg's parenthetical lists 6, 8, 10, 12)
+GATE N9b.4f/mutant locus {2..floor((n-2)/2)} PASS refused: fails at n = [5, 7, 9, 11] (the prereg's parenthetical lists 5, 7, 9, 11)
+STATUS N9b.4f PASS | gates 4, failing 0 | 242 ms
+
+====================================================================================================
+N9b.4g  Reflection law, literal reading with the same M on both sides
+====================================================================================================
+GATE 4g.1 FAIL p_0j(x) = (-1)^(n-1) p_(0,n-1-j)(x) with the same x: 5 of 35 equations hold (what holds: the -M reading, N9b.4e)
+STATUS N9b.4g FAIL | gates 1, failing 1 (first 4g.1) | 0 ms
+
+====================================================================================================
+N9b.4h  Dobrushin coefficient closed forms and limits
+====================================================================================================
+GATE 4h.1 PASS delta(P) equals the closed forms for n in [2,6], M in [2,9]: True
+GATE 4h.2 PASS lim M*delta (leading coefficients of the closed forms) = 1, 1, 2, 11/6, 11/4 = A(n-1, floor((n-2)/2))/(n-2)!: True
+GATE N9b.4h/mutant (11M^2-4)/(6M^3) at n = 5 PASS refused: disagrees with the computed delta
+STATUS N9b.4h PASS | gates 3, failing 0 | 7 ms
+
+====================================================================================================
+N9b.4i  Ledger tallies and the all-n proof
+====================================================================================================
+RECORD T15e '156 checks', the T16 to T20r tallies and the all-n symbolic proof (Open Obligation O10) are not computed; nothing here is offered as a substitute
+STATUS N9b.4i BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; the all-n symbolic proof is Open Obligation O10 in the source itself) | gates 0, failing 0 | 0 ms
+
+SUMMARY (status words are not verdicts; every result stays active)
+NODE N9b.1a PASS | gates 6, failing 0
+NODE N9b.1b PASS | gates 9, failing 0
+NODE N9b.1c PASS | gates 6, failing 0
+NODE N9b.1d PASS | gates 4, failing 0
+NODE N9b.1e PASS | gates 6, failing 0
+NODE N9b.1f BLOCKED(definition of non-mutuality and of the T13 claim not in this repo or the uploads) | gates 0, failing 0
+NODE N9b.2a PASS | gates 6, failing 0
+NODE N9b.2b PASS | gates 6, failing 0
+NODE N9b.2c PASS | gates 5, failing 0
+NODE N9b.2d PASS | gates 5, failing 0
+NODE N9b.2e BLOCKED(the bell x2 dataset, the T46 fault set and the ten check moduli of T30 are not defined in this repo) | gates 0, failing 0
+NODE N9b.3a PASS | gates 7, failing 0
+NODE N9b.3b PASS | gates 6, failing 0
+NODE N9b.3c PASS | gates 7, failing 0
+NODE N9b.3d PASS | gates 8, failing 0
+NODE N9b.3e FAIL | gates 3, failing 1 (first N9b.3e/mutant exception set {9,17,33,49})
+NODE N9b.3f FAIL | gates 1, failing 1 (first 3f.1)
+NODE N9b.4a PASS | gates 5, failing 0
+NODE N9b.4b PASS | gates 6, failing 0
+NODE N9b.4c PASS | gates 7, failing 0
+NODE N9b.4d FAIL | gates 7, failing 1 (first N9b.4d/mutant fit with n nodes)
+NODE N9b.4e PASS | gates 2, failing 0
+NODE N9b.4f PASS | gates 4, failing 0
+NODE N9b.4g FAIL | gates 1, failing 1 (first 4g.1)
+NODE N9b.4h PASS | gates 3, failing 0
+NODE N9b.4i BLOCKED(definition of the 156 checks of T15e and of the T16 to T20r tallies not in this repo; the all-n symbolic proof is Open Obligation O10 in the source itself) | gates 0, failing 0
+RESULT N9b FAIL | criteria 26, PASS 19, FAIL 4, BLOCKED 3

@@ -1,0 +1,15 @@
+CY7 [offline exact-integer batch (no Safe Basis lane or sister loaded)]
+preregistration text sha256 b3f260b50e75ec53fc8aab078dde4e7f6e13cc5afa193781d39b8daf036c73fe (the registered file equals the regenerated text)
+
+[stderr]
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/331309591101/scratchpad/tests/CY7/run.py", line 76, in <module>
+    R.eq("pi(10^7) by the sieve (oracle)", len(primes7), 664579)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/331309591101/scratchpad/tests/gatekit.py", line 24, in eq
+    return self.gate(label, got == want, "got %s | want %s" % (short(got), short(want)))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/331309591101/scratchpad/tests/gatekit.py", line 17, in gate
+    self.cur["gates"] += 1
+    ~~~~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

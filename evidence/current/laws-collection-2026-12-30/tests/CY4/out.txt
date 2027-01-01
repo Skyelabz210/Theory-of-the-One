@@ -1,0 +1,83 @@
+CY4 [offline exact-integer batch (no Safe Basis lane or sister loaded)]
+preregistration text sha256 568834b0f9b49f7f3b2306183d96a5f23fe4c534721a4ef3df5a3d0d279b4bcf (the registered file equals the regenerated text)
+
+== CY4.1 ==
+  claim: The four CRT sign maps at 36 | 37 are the multiplications by u in {1, 73, -73 = 1259, 11^3 = 1331} on Z/1332: on every state (r, s) = (X mod 36, X mod 37) the map X -> u*X mod 1332 gives (r, s) -> (r, s), (r, -s), (-r, s), (-r, -s) respectively; every u satisfies u*u = 1 mod 1332; the four residues are distinct; the set is closed under multiplication (73 * 1259 = 1331, 73 * 1331 = 1259, 1259 * 1331 = 73 mod 1332), a Klein four-group; the fixed states are 1,332 (identity), 36 (anchor inversion: s = 0), 74 (base inversion: r in {0, 18}) and 2 (full inversion); so the three non-identity maps move 1,296, 1,258 and 1,330 states. Vacuity guards: the multiplier 37 (a non-unit, idempotent) is not a bijection (its image has 36 states), and the multiplier 5 (a unit) is not an involution (25 is not 1 mod 1332).
+  window: all 1,332 states and the four multipliers
+  GATE -73 mod 1332 and 11^3 mod 1332 ok | got (1259, 1331) | want (1259, 1331)
+  GATE failures of (r, s) -> (+-r, +-s) as multiplication by u over 1,332 states x 4 multipliers ok | got 0 | want 0
+  GATE u*u mod 1332 for u in (1, 73, 1259, 1331) ok | got [1, 1, 1, 1] | want [1, 1, 1, 1]
+  GATE distinct residues ok | got 4 | want 4
+  GATE products 73*1259, 73*1331, 1259*1331 mod 1332 ok | got (1331, 1259, 73) | want (1331, 1259, 73)
+  GATE the set is closed under multiplication ok | got True | want True
+  GATE fixed states (identity, anchor inversion, base inversion, full inversion) ok | got [1332, 36, 74, 2] | want [1332, 36, 74, 2]
+  GATE states moved by the three non-identity maps ok | got [1296, 1258, 1330] | want [1296, 1258, 1330]
+  GATE mutant multiplier 37: image size (a non-unit, not a bijection) and 37*37 mod 1332 ok | got (36, 37) | want (36, 37)
+  GATE mutant multiplier 5: a unit that is not an involution ok | 5*5 mod 1332 = 25
+  observed: the four multipliers (1, 73, 1259, 1331) reproduce the sign maps on all 1,332 states; fixed states 1,332 / 36 / 74 / 2; the non-unit 37 has an image of 36 states
+
+== CY4.2 ==
+  claim: Proposition 3 of the paper at every shell H in 2..60 (A = H + 1): for every state (r, s) with 0 <= r < H and 0 <= s < A and K = (r - s) mod A, full inversion (r' = (-r) mod H, s' = (-s) mod A) gives K' = (r' - s') mod A equal to (-K - eps) mod A with eps = 1 if r > 0 and 0 otherwise; anchor inversion (r' = r, s' = (-s) mod A) gives K' = (2r - K) mod A; and, as an extension derived before the run by the same substitution (H = -1 mod A), base inversion (r' = (-r) mod H, s' = s) gives K' = (K - 2r - eps) mod A. On a closed shell (r = 0) full and anchor inversion both give K' = -K. At H = 36 there are 37 closed-shell and 1,295 open states. Vacuity guards: (m1) full inversion without the term eps disagrees at every open state (73,750 states over the window, 1,295 at H = 36); (m2) anchor inversion read as K' = -K disagrees at A*(H - 1) states for odd A and A*(H - 2) for even A (72,822 over the window, 1,295 at H = 36).
+  window: H = 2..60, every state: 75,638 states in all (the sum of H*(H + 1)); at H = 36 the 1,332 states
+  GATE states in the window H = 2..60 ok | got 75638 | want 75638
+  GATE exceptions to the full, anchor and base inversion formulas and to the closed-shell flip ok | got 0 | want 0
+  GATE closed-shell and open states at H = 36 ok | got (37, 1295) | want (37, 1295)
+  GATE mutant m1 (full inversion without eps) disagreements over the window and at H = 36 ok | got (73750, 1295) | want (73750, 1295)
+  GATE mutant m2 (anchor inversion read as K' = -K) disagreements over the window and at H = 36 ok | got (72822, 1295) | want (72822, 1295)
+  observed: 75,638 states over H = 2..60: 0 exceptions to K' = -K - eps, K' = 2r - K and K' = K - 2r - eps; mutants disagree at 73,750 (m1) and 72,822 (m2) states
+
+== CY4.3 ==
+  claim: The 11-orbit of the paper's table: for j = 0..6 the values 11^j mod 36, mod 37 and mod 1332 are (1, 1, 1), (11, 11, 11), (13, 10, 121), (35, 36, 1331), (25, 26, 1321), (23, 27, 1211), (1, 1, 1); 11 is a unit of Z/1332 of exact order 6, with 11^3 = -1 mod 36, mod 37 and mod 1332 and 11^2 not 1. Vacuity guard: the same table built from the base 13 differs from the paper's at the six rows j = 1..6 and agrees only at j = 0, and 13 has order 36 mod 1332, not 6.
+  window: j = 0..6 and the orders of 11 and 13 mod 36, 37, 1332
+  GATE the 21 entries 11^j mod 36, 37, 1332 for j = 0..6 ok | got [(1, 1, 1), (11, 11, 11), (13, 10, 121), (35, 36, 1331), (25, 26, 1321), (23, 27, 1211), (1, 1, 1)] | want [(1, 1, 1), (11, 11, 11), (13, 10, 121), (35, 36, 1331), (25, 26, 1321), (23, 27, 1211), (1, 1, 1)]
+  GATE order of 11 mod 36, 37, 1332 ok | got (6, 6, 6) | want (6, 6, 6)
+  GATE 11^3 mod 36, 37, 1332 (each equal to the modulus minus 1) ok | got (35, 36, 1331) | want (35, 36, 1331)
+  GATE 11^2 mod 1332 is not 1 ok | got True | want True
+  GATE mutant base 13: rows that differ from the paper's table ok | got [1, 2, 3, 4, 5, 6] | want [1, 2, 3, 4, 5, 6]
+  GATE mutant base 13: order mod 1332 ok | got 36 | want 36
+  observed: the 21 entries of the 11-orbit table equal the paper's; 11 has order 6 on 36, 37 and 1332 with 11^3 = -1; the base 13 differs at rows 1..6 and has order 36
+
+== CY4.4 ==
+  claim: The doubled anchor b = 2H + 1 at every shell H in 2..200: b = 1 mod H, b = -1 mod H + 1, b*b = 4H(H + 1) + 1 exactly (so b*b = 1 mod H(H + 1)), and multiplication by b is the anchor inversion (r, s) -> (r, -s) on every state; primality of b is not needed (b is composite for 122 of the 199 shells, for example H = 4, b = 9, and prime for 77, for example H = 36, b = 73). Vacuity guard: the multiplier b' = 2H - 1 is an involution at only two shells of the window, H = 3 and H = 7 (the shells with H + 1 dividing 8), so it fails at 197 of the 199 shells.
+  window: H = 2..200, every state of Z/(H(H + 1)): 2,706,798 states in all
+  GATE states in the window H = 2..200 ok | got 2706798 | want 2706798
+  GATE failures of b = 1 mod H, b = -1 mod H+1, b*b = 4H(H+1) + 1, b*b = 1 mod H(H+1) ok | got 0 | want 0
+  GATE failures of the anchor-inversion action (r, s) -> (r, -s) over all states ok | got 0 | want 0
+  GATE shells with prime b and with composite b ok | got (77, 122) | want (77, 122)
+  GATE first shell with composite b ok | got (4, 9) | want (4, 9)
+  GATE mutant multiplier 2H - 1 is an involution at exactly the shells ok | got [3, 7] | want [3, 7]
+  observed: 2,706,798 states over H = 2..200: b = 2H+1 inverts the anchor lane at every shell, prime b at 77 shells (e.g. H = 36, b = 73) and composite b at 122 (first H = 4, b = 9); the mutant 2H - 1 is an involution only at [3, 7]
+
+== CY4.5 ==
+  claim: The Gaussian analogue: 37 = 6^2 + 1 = (6 + i)(6 - i); the map (a, b) -> ((a + 6b) mod 37, (a - 6b) mod 37) is a bijection of the 1,369 pairs with determinant -12 = 25 mod 37 (not 0); (a + 6b)(a - 6b) = a^2 + b^2 mod 37 on all 1,369 pairs; multiplication by i, (a, b) -> (-b, a), acts as (u, v) -> (6u, -6v) on the components, on all 1,369 pairs; 6*6 = -1 mod 37; and exactly 72 non-zero pairs have a^2 + b^2 = 0 mod 37 (73 with the zero pair), which is the paper's remark that finite fields admit non-zero vectors with vanishing quadratic form. Vacuity guard: the map with 5 in place of 6 satisfies the product identity at only the 37 pairs with b = 0, so it disagrees at 1,332 pairs.
+  window: all 1,369 pairs (a, b) in [0, 37)^2
+  GATE distinct images of the 1,369 pairs ok | got 1369 | want 1369
+  GATE determinant of [[1, 6], [1, -6]] mod 37 ok | got 25 | want 25
+  GATE failures of (a + 6b)(a - 6b) = a^2 + b^2 mod 37 ok | got 0 | want 0
+  GATE failures of multiplication by i acting as (u, v) -> (6u, -6v) ok | got 0 | want 0
+  GATE 6*6 mod 37 and 6^2 + 1 ok | got (36, 37) | want (36, 37)
+  GATE non-zero pairs with a^2 + b^2 = 0 mod 37 ok | got 72 | want 72
+  GATE mutant with 5 in place of 6: pairs where the product identity still holds, and disagreements ok | got (37, 1332) | want (37, 1332)
+  observed: 1,369 pairs: bijective, product identity and i-action exact; 72 non-zero isotropic pairs; the 5-mutant disagrees at 1332 pairs
+
+== CY4.6 ==
+  claim: Extension (not a statement of the paper, derived before the run): the sign maps are four of the involutions of Z/1332. The congruence x*x = 1 mod 1332 has exactly 8 solutions {1, 73, 593, 665, 667, 739, 1259, 1331}; the four sign multipliers are {1, 73, 1259, 1331}; the other four are {593, 665, 667, 739}, and 667 = 7^9 mod 1332 (the half-turn of the prime 7 in the paper's spectrum) is one of them: 667 = 3 mod 4, 1 mod 9 and 1 mod 37, a map that inverts the sign mod 4 only. The eight come from the shell 36 = 4*9 not being squarefree. For every H in 2..60 the number of solutions of x*x = 1 mod H(H + 1) equals the product over the prime powers p^e exactly dividing H(H + 1) of 2 (p odd), 1 (p = 2, e = 1), 2 (p = 2, e = 2) and 4 (p = 2, e >= 3). And in the unit group of Z/1332 (432 elements) the number of u with u^n = 1 equals gcd(n, 2)*gcd(n, 6)*gcd(n, 36) for n = 1..72 (the group is C2 x C6 x C36). Vacuity guard: the product formula with the 2-part replaced by 2 for every e (the squarefree rule) is wrong at every shell whose H(H + 1) has a 2-part other than exactly 4, that is at 43 of the 59 shells.
+  window: x in [0, 1332) and n = 1..72; H = 2..60 with x in [0, H(H + 1))
+  GATE solutions of x*x = 1 mod 1332 ok | got [1, 73, 593, 665, 667, 739, 1259, 1331] | want [1, 73, 593, 665, 667, 739, 1259, 1331]
+  GATE the four sign multipliers are among them; the other four ok | got (True, [593, 665, 667, 739]) | want (True, [593, 665, 667, 739])
+  GATE 7^9 mod 1332 and its residues mod 4, 9, 37 ok | got (667, 3, 1, 1) | want (667, 3, 1, 1)
+  GATE 667 is not a sign multiplier ok | got False | want False
+  GATE shells H = 2..60 where the closed form differs from the brute-force count ok | got 0 | want 0
+  GATE shells where the squarefree-rule mutant is wrong (of 59) ok | got 43 | want 43
+  GATE units of Z/1332 ok | got 432 | want 432
+  GATE n in 1..72 where #{u : u^n = 1} differs from gcd(n,2)*gcd(n,6)*gcd(n,36) ok | got [] | want []
+  observed: 8 involutions (4 sign maps + 593, 665, 667, 739; 667 = 7^9); closed form equals brute force at all 59 shells; the unit group counts follow C2 x C6 x C36; the squarefree rule is wrong at 43 of 59 shells
+
+##### SUMMARY #####
+RESULT CY4.1 PASS | gates 10, mismatches 0 | the four multipliers (1, 73, 1259, 1331) reproduce the sign maps on all 1,332 states; fixed states 1,332 / 36 / 74 / 2; the non-unit 37 has an image of 36 states
+RESULT CY4.2 PASS | gates 5, mismatches 0 | 75,638 states over H = 2..60: 0 exceptions to K' = -K - eps, K' = 2r - K and K' = K - 2r - eps; mutants disagree at 73,750 (m1) and 72,822 (m2) states
+RESULT CY4.3 PASS | gates 6, mismatches 0 | the 21 entries of the 11-orbit table equal the paper's; 11 has order 6 on 36, 37 and 1332 with 11^3 = -1; the base 13 differs at rows 1..6 and has order 36
+RESULT CY4.4 PASS | gates 6, mismatches 0 | 2,706,798 states over H = 2..200: b = 2H+1 inverts the anchor lane at every shell, prime b at 77 shells (e.g. H = 36, b = 73) and composite b at 122 (first H = 4, b = 9); the mutant 2H - 1 is an involution only at [3, 7]
+RESULT CY4.5 PASS | gates 7, mismatches 0 | 1,369 pairs: bijective, product identity and i-action exact; 72 non-zero isotropic pairs; the 5-mutant disagrees at 1332 pairs
+RESULT CY4.6 PASS | gates 8, mismatches 0 | 8 involutions (4 sign maps + 593, 665, 667, 739; 667 = 7^9); closed form equals brute force at all 59 shells; the unit group counts follow C2 x C6 x C36; the squarefree rule is wrong at 43 of 59 shells
+nodes 6, FAIL 0

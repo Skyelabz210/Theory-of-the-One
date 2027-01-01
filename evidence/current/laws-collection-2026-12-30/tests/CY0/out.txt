@@ -1,0 +1,114 @@
+CY0 [offline exact-integer batch (replay of the owner's verifier)]
+
+== CY0.1 ==
+  claim: The script file is the one the paper names (sha256, 8,220 bytes, 198 lines)
+  window: the uploaded file
+  GATE sha256 ok | got 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503 | want 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503
+  GATE bytes ok | got 8220 | want 8220
+  GATE lines ok | got 198 | want 198
+  observed: file 0f3b639a-verify_starlift_prime_spectrum.py: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503, 8220 bytes, 198 lines
+
+== CY0.2 ==
+  claim: Static check of the script: standard library only, no float literal, no division operator, no banned call
+  window: the whole file (AST)
+  GATE imports ok | got ['collections', 'json', 'math'] | want ['collections', 'json', 'math']
+  GATE float or complex constants ok | got [] | want []
+  GATE true-division operators ok | got [] | want []
+  GATE banned calls ok | got [] | want []
+  recorded: the only non-int, non-str constants are bytes literals ["b'\\x00'", "b'\\x00\\x00'", "b'\\x01'"] (bytearray sieve flags), not numbers
+  observed: imports ['collections', 'json', 'math']; calls used ['AssertionError', 'Counter', 'all', 'any', 'bool', 'bytearray', 'dict', 'divmod', 'gcd', 'int', 'is_prime_exact', 'isqrt', 'len', 'main', 'max', 'min', 'order', 'pow', 'print', 'range', 'require', 'set', 'sieve', 'sorted', 'sum']; 0 float constants, 0 '/' operators
+
+== CY0.3 ==
+  claim: The script runs to completion in a fresh directory with python3 -I, prints status PASS with the three ranges, and a second run is byte-identical
+  window: two full runs
+  GATE exit status of the two runs ok | got (0, 0) | want (0, 0)
+  GATE status ok | got PASS | want PASS
+  GATE ranges ok | got {'cubic_shell_upper_inclusive': 1000000000, 'prime_upper_inclusive': 10000000, 'square_index_upper_inclusive': 100000} | want {'prime_upper_inclusive': 10000000, 'square_index_upper_inclusive': 100000, 'cubic_shell_upper_inclusive': 1000000000}
+  GATE sha256 of the two outputs ok | got 8e44db913b230c1e5b9c0ff885e1a8887dd2be8a7bb553699051187568b2a6a2 | want 8e44db913b230c1e5b9c0ff885e1a8887dd2be8a7bb553699051187568b2a6a2
+  observed: status PASS; receipt sha256 8e44db913b230c1e5b9c0ff885e1a8887dd2be8a7bb553699051187568b2a6a2 (both runs); the receipt is saved as receipt.json
+
+== CY0.4 ==
+  claim: joint_states, cubic_solutions and the eight Mordell points
+  window: receipt fields
+  GATE joint_states ok | got 1332 | want 1332
+  GATE cubic_solutions ok | got [[1, 2, 1], [36, 37, 11]] | want [[1, 2, 1], [36, 37, 11]]
+  GATE eight points ok | got [(-4, -4), (-4, 4), (1, -9), (1, 9), (4, -12), (4, 12), (44, -292), (44, 292)] | want [(-4, -4), (-4, 4), (1, -9), (1, 9), (4, -12), (4, 12), (44, -292), (44, 292)]
+  GATE points substituted again (y^2 = x^3 + 80) ok | got [] | want []
+  recorded: mordell_completeness field says: External tabulation, not certified by this script
+  observed: joint_states 1332; cubic solutions [[1, 2, 1], [36, 37, 11]]; 8 Mordell points, all substitute; completeness is external (as the field says)
+
+== CY0.5 ==
+  claim: Safe Basis spectrum table
+  window: receipt prime_orders
+  GATE primes ok | got [2, 3, 5, 7, 11, 13] | want [2, 3, 5, 7, 11, 13]
+  GATE log2 mod 36 ok | got [1, 26, 23, 32, 30, 11] | want [1, 26, 23, 32, 30, 11]
+  GATE anchor orders mod 37 ok | got [36, 18, 36, 9, 6, 36] | want [36, 18, 36, 9, 6, 36]
+  GATE Euler signs ok | got [-1, 1, -1, 1, 1, -1] | want [-1, 1, -1, 1, 1, -1]
+  GATE joint orders mod 1332 ok | got [None, None, 36, 18, 6, 36] | want [None, None, 36, 18, 6, 36]
+  GATE half-turns mod 1332 ok | got [None, None, 73, 667, 1331, 73] | want [None, None, 73, 667, 1331, 73]
+  GATE own recomputation of the whole table equals the receipt ok | got [{'prime': 2, 'log2': 1, 'anchor_order': 36, 'quadratic_sign': -1, 'joint_order': None, 'joint_half_turn': None}, {'prime': 3, 'log2': 26, 'anchor_order': 18, 'quadratic_sign': 1, 'joint_order': None, 'joint_half_turn': ... (666 chars) | want [{'anchor_order': 36, 'joint_half_turn': None, 'joint_order': None, 'log2': 1, 'prime': 2, 'quadratic_sign': -1}, {'anchor_order': 18, 'joint_half_turn': None, 'joint_order': None, 'log2': 26, 'prime': 3, 'quadratic_sign... (666 chars)
+  observed: log2 [1, 26, 23, 32, 30, 11]; orders mod 37 [36, 18, 36, 9, 6, 36]; joint orders [None, None, 36, 18, 6, 36]; half-turns [None, None, 73, 667, 1331, 73]; own recomputation equal
+
+== CY0.6 ==
+  claim: Ordinary-prime control: 664,567 primes, 432 cells, 1,490 to 1,595 per cell, quadratic signs 332,041 and 332,526
+  window: receipt prime_control; primes 37 < p <= 10^7
+  GATE count ok | got 664567 | want 664567
+  GATE occupied cells ok | got 432 | want 432
+  GATE min and max cell count ok | got (1490, 1595) | want (1490, 1595)
+  GATE sign counts as a multiset ok | got [332041, 332526] | want [332041, 332526]
+  GATE own recount (cells, min, max, signs) ok | got (664567, 432, 1490, 1595, {'quadratic_residue': 332041, 'quadratic_nonresidue': 332526}) | want (664567, 432, 1490, 1595, {'quadratic_nonresidue': 332526, 'quadratic_residue': 332041})
+  recorded: labels: receipt quadratic_residue = 332041, quadratic_nonresidue = 332526; the paper's 'positive' 332,041 and 'negative' 332,526 map to residue and nonresidue
+  observed: 664567 primes, 432 cells occupied, per-cell 1490 to 1595, signs {'quadratic_nonresidue': 332526, 'quadratic_residue': 332041}
+
+== CY0.7 ==
+  claim: Twin products: 58,979 pairs, 18 phases, phase 36 has 1,679, the 17 two-root phases 3,292 to 3,464
+  window: receipt twin_products; 6k -+ 1 <= 10^7
+  GATE count ok | got 58979 | want 58979
+  GATE phase set ok | got [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36] | want [0, 2, 3, 6, 8, 9, 10, 11, 15, 20, 24, 25, 26, 27, 29, 32, 33, 36]
+  GATE phase 36 count ok | got 1679 | want 1679
+  GATE two-root range ok | got (17, 3292, 3464) | want (17, 3292, 3464)
+  GATE own recount of the phase histogram ok | got {0: 3292, 3: 3464, 8: 3328, 24: 3381, 11: 3463, 25: 3355, 32: 3399, 29: 3301, 27: 3423, 10: 3391, 15: 3410, 26: 3337, 2: 3328, 33: 3355, 20: 3325, 9: 3355, 6: 3393, 36: 1679} | want {0: 3292, 2: 3328, 3: 3464, 6: 3393, 8: 3328, 9: 3355, 10: 3391, 11: 3463, 15: 3410, 20: 3325, 24: 3381, 25: 3355, 26: 3337, 27: 3423, 29: 3301, 32: 3399, 33: 3355, 36: 1679}
+  observed: 58979 twin pairs; 18 phases; phase 36: 1679; the 17 others between 3292 and 3464; own recount equal
+
+== CY0.8 ==
+  claim: Four-prime square shells: 2,005 wheel survivors, 32 alignments, first four k, fifth row
+  window: receipt square_shells; 1 <= k <= 100,000
+  GATE wheel survivors and matches ok | got (2005, 32) | want (2005, 32)
+  GATE first four k ok | got [1, 6, 629, 4489] | want [1, 6, 629, 4489]
+  GATE first four K mod 37 ok | got [1, 36, 0, 33] | want [1, 36, 0, 33]
+  GATE fifth row ok | got (5854, 1233695376, 27, 1233695377, 2467390753, [1233695381, 1233695383]) | want (5854, 1233695376, 27, 1233695377, 2467390753, [1233695381, 1233695383])
+  GATE every reported hit: fields consistent, four values prime (own Miller-Rabin), H = 1 mod 5, 5 | 4H + 1 ok | got [] | want []
+  observed: 32 alignments, 2005 wheel survivors; first k [1, 6, 629, 4489] with K mod 37 [1, 36, 0, 33]; fifth k = 5854, H = 1233695376, K mod 37 = 27; all 32 hits re-verified
+
+== CY0.9 ==
+  claim: Depth: 1,036 digit checks and the adjacent-ladder valuations [0,1,1,1,1,1]
+  window: receipt; t = 0..6
+  GATE depth_checks ok | got 1036 | want 1036
+  GATE ladder valuations ok | got [0, 1, 1, 1, 1, 1] | want [0, 1, 1, 1, 1, 1]
+  GATE own ladder ok | got [0, 1, 1, 1, 1, 1] | want [0, 1, 1, 1, 1, 1]
+  GATE count by construction 7 x 37 x 4 ok | got 1036 | want 1036
+  observed: 1036 digit checks; ladder valuations [0, 1, 1, 1, 1, 1]; own ladder [0, 1, 1, 1, 1, 1]
+
+== CY0.10 ==
+  claim: The verifier fails closed: the four registered mutants (a to d) are refused with AssertionError at the check they break
+  window: four mutant runs (two more, e and f, are recorded only)
+  GATE mutant (a) P = 1332 -> 1331 ok | refused as it must be: rc 1, last stderr line: AssertionError: cubic closure
+  GATE mutant (b) StarLift (r-s) -> (r+s) ok | refused as it must be: rc 1, last stderr line: AssertionError: StarLift
+  GATE mutant (c) Mordell point (4,12) -> (4,13) ok | refused as it must be: rc 1, last stderr line: AssertionError: point substitution
+  GATE mutant (d) len(hits)==32 -> 33 ok | refused as it must be: rc 1, last stderr line: AssertionError: four-prime search
+  recorded: extra, not preregistered: (e) depth digit == k -> == k+1 -> rc 1, last stderr line: AssertionError: depth digit (refused at the named check)
+  recorded: extra, not preregistered: (f) ladder [0,1,1,1,1,1] -> [...,2] -> rc 1, last stderr line: AssertionError: adjacent ladder depth (refused at the named check)
+  observed: mutants a to d refused at the check they break; extras e and f: rc 1 and 1
+
+##### SUMMARY #####
+RESULT CY0.1 PASS | gates 3, mismatches 0 | file 0f3b639a-verify_starlift_prime_spectrum.py: sha256 49d0ff1bb1b710638304b358dcd992fbe53f478b00fb6c924cff8aa86106c503, 8220 bytes, 198 lines
+RESULT CY0.2 PASS | gates 4, mismatches 0 | imports ['collections', 'json', 'math']; calls used ['AssertionError', 'Counter', 'all', 'any', 'bool', 'bytearray', 'dict', 'divmod', 'gcd', 'int', 'is_prime_exact', 'isqrt', 'len', 'main', 'max', 'min', 'order', 'pow', 'print', 'range', 'require', 'set', 'sieve', 'sorted', 'sum']; 0 float constants, 0 '/' operators
+RESULT CY0.3 PASS | gates 4, mismatches 0 | status PASS; receipt sha256 8e44db913b230c1e5b9c0ff885e1a8887dd2be8a7bb553699051187568b2a6a2 (both runs); the receipt is saved as receipt.json
+RESULT CY0.4 PASS | gates 4, mismatches 0 | joint_states 1332; cubic solutions [[1, 2, 1], [36, 37, 11]]; 8 Mordell points, all substitute; completeness is external (as the field says)
+RESULT CY0.5 PASS | gates 7, mismatches 0 | log2 [1, 26, 23, 32, 30, 11]; orders mod 37 [36, 18, 36, 9, 6, 36]; joint orders [None, None, 36, 18, 6, 36]; half-turns [None, None, 73, 667, 1331, 73]; own recomputation equal
+RESULT CY0.6 PASS | gates 5, mismatches 0 | 664567 primes, 432 cells occupied, per-cell 1490 to 1595, signs {'quadratic_nonresidue': 332526, 'quadratic_residue': 332041}
+RESULT CY0.7 PASS | gates 5, mismatches 0 | 58979 twin pairs; 18 phases; phase 36: 1679; the 17 others between 3292 and 3464; own recount equal
+RESULT CY0.8 PASS | gates 5, mismatches 0 | 32 alignments, 2005 wheel survivors; first k [1, 6, 629, 4489] with K mod 37 [1, 36, 0, 33]; fifth k = 5854, H = 1233695376, K mod 37 = 27; all 32 hits re-verified
+RESULT CY0.9 PASS | gates 4, mismatches 0 | 1036 digit checks; ladder valuations [0, 1, 1, 1, 1, 1]; own ladder [0, 1, 1, 1, 1, 1]
+RESULT CY0.10 PASS | gates 4, mismatches 0 | mutants a to d refused at the check they break; extras e and f: rc 1 and 1
+nodes 10, FAIL 0

@@ -1,0 +1,252 @@
+P4 [offline exact-integer batch (not a CRAM run)]
+
+== P4.1a ==
+  claim: Repository windows: 2..11 mean 11/5, (11,100] mean 22/5, ratio 2; 19..37 mean 22/5; telescoping
+  window: primes <= 101
+  GATE gaps after 2..11 ok | got [1, 2, 2, 4, 2] | want [1, 2, 2, 4, 2]
+  GATE mean <= 11 ok | got 11/5 | want 11/5
+  GATE count (11,100] ok | got 20 | want 20
+  GATE mean (11,100] ok | got 22/5 | want 22/5
+  GATE ratio ok | got 2 | want 2
+  GATE mean 19..37 ok | got 22/5 | want 22/5
+  GATE telescoping ok | got [True, True, True] | want [True, True, True]
+  observed: mean <= 11 = 11/5; mean (11,100] = 22/5 over 20 primes; ratio 2; 19..37 mean 22/5
+
+== P4.1b ==
+  claim: Windows (<= 11, (11, x]) for x = 10^2..10^6
+  window: x <= 10^6
+   x =     100:     20 primes, mean 22/5 = 4.400000, ratio 2 = 2.000000
+   x =    1000:    163 primes, mean 996/163 = 6.110429, ratio 4980/1793 = 2.777467
+   x =   10000:   1224 primes, mean 4997/612 = 8.165032, ratio 24985/6732 = 3.711378
+   x =  100000:   9587 primes, mean 99990/9587 = 10.429748, ratio 45450/9587 = 4.740794
+   x = 1000000:  78493 primes, mean 999990/78493 = 12.739862, ratio 4999950/863423 = 5.790846
+  GATE exactly 2 at ok | got [100] | want [100]
+  observed: ratios x=100: 2.000000, x=1000: 2.777467, x=10000: 3.711378, x=100000: 4.740794, x=1000000: 5.790846
+
+== P4.1c ==
+  claim: Every x in [13, 10^6] where (11, x] gives ratio exactly 2
+  window: 13 <= x <= 10^6
+  GATE contains [97, 100] ok | got True | want True
+  recorded: intervals: [(97, 100)]
+  observed: 1 intervals: [(97, 100)]
+
+== P4.1d ==
+  claim: First n primes against the next n primes, n = 1..200
+  window: first 401 primes
+   n =   1 ratio 2 = 2.000000
+   n =   2 ratio 2 = 2.000000
+   n =   3 ratio 2 = 2.000000
+   n =   4 ratio 4/3 = 1.333333
+   n =   5 ratio 18/11 = 1.636363
+   n =   6 ratio 8/5 = 1.600000
+   n =   7 ratio 28/17 = 1.647058
+   n =   8 ratio 12/7 = 1.714285
+   n =   9 ratio 38/27 = 1.407407
+   n =  10 ratio 42/29 = 1.448275
+   n =  11 ratio 46/35 = 1.314285
+   n =  12 ratio 56/39 = 1.435897
+   n =  13 ratio 60/41 = 1.463414
+   n =  14 ratio 62/45 = 1.377777
+   n =  15 ratio 74/51 = 1.450980
+   n =  16 ratio 26/19 = 1.368421
+   n =  17 ratio 88/59 = 1.491525
+   n =  18 ratio 18/13 = 1.384615
+   n =  19 ratio 32/23 = 1.391304
+   n =  20 ratio 106/71 = 1.492957
+   n =  21 ratio 16/11 = 1.454545
+   n =  22 ratio 38/27 = 1.407407
+   n =  23 ratio 122/87 = 1.402298
+   n =  24 ratio 26/19 = 1.368421
+   n =  25 ratio 4/3 = 1.333333
+   n =  26 ratio 138/101 = 1.366336
+   n =  27 ratio 10/7 = 1.428571
+   n =  28 ratio 160/107 = 1.495327
+   n =  29 ratio 164/111 = 1.477477
+   n =  30 ratio 156/125 = 1.248000
+   n =  40 ratio 80/59 = 1.355932
+   n =  50 ratio 314/231 = 1.359307
+   n =  60 ratio 378/281 = 1.345195
+   n =  70 ratio 458/351 = 1.304843
+   n =  80 ratio 176/139 = 1.266187
+   n =  90 ratio 4/3 = 1.333333
+   n = 100 ratio 682/545 = 1.251376
+   n = 110 ratio 774/605 = 1.279338
+   n = 120 ratio 862/659 = 1.308042
+   n = 130 ratio 84/67 = 1.253731
+   n = 140 ratio 1012/809 = 1.250927
+   n = 150 ratio 1116/875 = 1.275428
+   n = 160 ratio 1184/945 = 1.252910
+   n = 170 ratio 1274/1017 = 1.252704
+   n = 180 ratio 270/217 = 1.244239
+   n = 190 ratio 1468/1151 = 1.275412
+   n = 200 ratio 1520/1227 = 1.238793
+  GATE n = 5 ok | got 18/11 | want 18/11
+  recorded: n with ratio exactly 2: [1, 2, 3]
+  observed: n = 5 ratio 18/11; exact-2 n: [1, 2, 3]
+
+== P4.1e ==
+  claim: All consecutive equal-length window pairs in the first 200 primes
+  window: start i >= 1, i + 2n <= 201
+  GATE direct = telescoped ok | got [(1, 1), (1, 2), (1, 3), (3, 1), (5, 1), (7, 1), (13, 1), (13, 2), (25, 3), (26, 1), (28, 1), (43, 1), (49, 1), (49, 4), (51, 2), (64, 1), (69, 1), (78, 1), (89, 1), (93, 1), (96, 1), (103, 2), (104, 2), (111, 3), (116, ... (443 chars) | want [(1, 1), (1, 2), (1, 3), (3, 1), (5, 1), (7, 1), (13, 1), (13, 2), (25, 3), (26, 1), (28, 1), (43, 1), (49, 1), (49, 4), (51, 2), (64, 1), (69, 1), (78, 1), (89, 1), (93, 1), (96, 1), (103, 2), (104, 2), (111, 3), (116, ... (443 chars)
+  recorded: exact-2 hits: 47; starting at i = 1: [(1, 1), (1, 2), (1, 3)]
+  observed: 47 exact-2 window pairs; at i = 1: [(1, 1), (1, 2), (1, 3)]
+
+== P4.2a ==
+  claim: Triples {5,7,11} and {13,23,73}: following gaps, means 8/3 and 16/3, ratio 2
+  window: the six primes
+  GATE {5,7,11} ok | got [2, 4, 2] | want [2, 4, 2]
+  GATE {13,23,73} ok | got [4, 6, 6] | want [4, 6, 6]
+  GATE ratio ok | got 2 | want 2
+  recorded: preceding gaps [2, 2, 4] and [2, 4, 2]
+  observed: means 8/3 and 16/3 = 5.333333; ratio 2; preceding [2, 2, 4], [2, 4, 2]
+
+== P4.2b ==
+  claim: S_R against the other primes <= 101; larger windows recorded
+  window: x <= 10^6
+  GATE S_R mean ok | got 8/3 | want 8/3
+  GATE rest mean ok | got 93/23 | want 93/23
+   x =    1000: rest mean 6.054545, x / pi(x) = 5.952380
+   x =   10000: rest mean 8.154159, x / pi(x) = 8.136696
+   x =  100000: rest mean 10.427886, x / pi(x) = 10.425354
+   x = 1000000: rest mean 12.739575, x / pi(x) = 12.739178
+  observed: S_R mean 8/3; rest (23 primes) mean 93/23 = 4.043478; at 10^6 rest mean 12.739575
+
+== P4.3a ==
+  claim: Sieve against trial division, n <= 20000
+  window: n <= 20000
+  GATE disagreements ok | got [] | want []
+  observed: 0 disagreements over 20001 integers
+
+== P4.3b ==
+  claim: Flag and pair counts, p <= 10^6; twin pairs = 8169
+  window: p <= 10^6
+  GATE twin pairs ok | got 8169 | want 8169
+  recorded: flags {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 4324, 'safe': 4324}; pairs g=2,4,6: {2: 8169, 4: 8144, 6: 16386}; SG pairs with 2p+1 <= 10^6: 4324
+  observed: twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498
+
+== P4.3c ==
+  claim: Flag table for 2..23
+  window: S6 and 17, 19, 23
+    2 SG
+    3 twin-lower cousin-lower SG
+    5 twin-lower twin-upper sexy-lower SG safe
+    7 twin-upper cousin-lower cousin-upper sexy-lower safe
+   11 twin-lower cousin-upper sexy-lower sexy-upper SG safe
+   13 twin-upper cousin-lower sexy-lower sexy-upper
+   17 twin-lower cousin-upper sexy-lower sexy-upper
+   19 twin-upper cousin-lower sexy-upper
+   23 cousin-upper sexy-lower sexy-upper SG safe
+  GATE twin-lower ok | got [3, 5, 11, 17] | want [3, 5, 11, 17]
+  GATE cousin-lower ok | got [3, 7, 13, 19] | want [3, 7, 13, 19]
+  GATE sexy-lower ok | got [5, 7, 11, 13, 17, 23] | want [5, 7, 11, 13, 17, 23]
+  GATE SG ok | got [2, 3, 5, 11, 23] | want [2, 3, 5, 11, 23]
+  observed: twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]
+
+== P4.3d ==
+  claim: Twin midpoints = 0 mod 6 beyond (3,5); SG r > 3 has r = 2 mod 3; SG r > 5 has r mod 5 in {1,3,4}
+  window: p <= 10^6
+  GATE twin midpoints not 0 mod 6 ok | got [] | want []
+  GATE SG r > 3 not 2 mod 3 ok | got [] | want []
+  GATE SG r > 5 with r mod 5 not in {1,3,4} ok | got [] | want []
+  observed: 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3
+
+== P4.4a ==
+  claim: Twin pairs with members in S_R: (3,5) one, (5,7) two, (11,13) one
+  window: p + 2 <= 10^6
+  GATE one ok | got [(3, 5), (11, 13)] | want [(3, 5), (11, 13)]
+  GATE two ok | got [(5, 7)] | want [(5, 7)]
+  observed: exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]
+
+== P4.4b ==
+  claim: Cousin pairs: both only (7,11); exactly one only (3,7)
+  window: p + 4 <= 10^6
+  GATE both ok | got [(7, 11)] | want [(7, 11)]
+  GATE one ok | got [(3, 7)] | want [(3, 7)]
+  observed: both: [(7, 11)]; exactly one: [(3, 7)]
+
+== P4.4c ==
+  claim: Sexy and SG pairs by members in S_R
+  window: p + 6 <= 10^6; 2p + 1 <= 10^6
+  GATE sexy both ok | got [(5, 11)] | want [(5, 11)]
+  GATE sexy one ok | got [(7, 13), (11, 17)] | want [(7, 13), (11, 17)]
+  GATE SG both ok | got [(5, 11)] | want [(5, 11)]
+  GATE SG one ok | got [(2, 5), (3, 7), (11, 23)] | want [(2, 5), (3, 7), (11, 23)]
+  observed: sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]
+
+== P4.5a ==
+  claim: Corridor counts equal the product formula on 3003 (T) and 30030 (S6)
+  window: even g in [2,30]
+  GATE T matches ok | got 15 | want 15
+  GATE S6 matches ok | got 15 | want 15
+   g =  2: core  495/1440 = 11/32 ; S6 1485/5760 = 33/128
+   g =  4: core  495/1440 = 11/32 ; S6 1485/5760 = 33/128
+   g =  6: core  990/1440 = 11/16 ; S6 2970/5760 = 33/64
+   g =  8: core  495/1440 = 11/32 ; S6 1485/5760 = 33/128
+   g = 10: core  495/1440 = 11/32 ; S6 1980/5760 = 11/32
+   g = 12: core  990/1440 = 11/16 ; S6 2970/5760 = 33/64
+   g = 14: core  594/1440 = 33/80 ; S6 1782/5760 = 99/320
+   g = 16: core  495/1440 = 11/32 ; S6 1485/5760 = 33/128
+   g = 18: core  990/1440 = 11/16 ; S6 2970/5760 = 33/64
+   g = 20: core  495/1440 = 11/32 ; S6 1980/5760 = 11/32
+   g = 22: core  550/1440 = 55/144 ; S6 1650/5760 = 55/192
+   g = 24: core  990/1440 = 11/16 ; S6 2970/5760 = 33/64
+   g = 26: core  540/1440 = 3/8 ; S6 1620/5760 = 9/32
+   g = 28: core  594/1440 = 33/80 ; S6 1782/5760 = 99/320
+   g = 30: core  990/1440 = 11/16 ; S6 3960/5760 = 11/16
+  observed: 15 of 15 on 3003 and 15 of 15 on 30030; core g=2: 495, g=30: 990; S6 g=2: 1485, g=30: 3960
+
+== P4.5b ==
+  claim: Tie classes on the transport core; S6 ordering recorded
+  window: even g in [2,30]
+  GATE only 3 | g class ok | got [6, 12, 18, 24, 30] | want [6, 12, 18, 24, 30]
+  GATE no prime of T class ok | got [2, 4, 8, 10, 16, 20] | want [2, 4, 8, 10, 16, 20]
+  recorded: S6: strongest g = [30]; weakest g = [2, 4, 8, 16]; core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]
+  observed: core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]; S6 strongest [30], weakest [2, 4, 8, 16]
+
+== P4.5c ==
+  claim: Prime pairs (p, p+g), p + g <= 10^6: largest at 30, four smallest at {2,4,8,16}
+  window: p + g <= 10^6
+  GATE largest ok | got 30 | want 30
+  GATE four smallest ok | got [2, 4, 8, 16] | want [2, 4, 8, 16]
+   g =  2:   8169 pairs, share of pi(10^6) = 10.40%
+   g =  4:   8144 pairs, share of pi(10^6) = 10.37%
+   g =  6:  16386 pairs, share of pi(10^6) = 20.87%
+   g =  8:   8242 pairs, share of pi(10^6) = 10.49%
+   g = 10:  10934 pairs, share of pi(10^6) = 13.92%
+   g = 12:  16378 pairs, share of pi(10^6) = 20.86%
+   g = 14:   9878 pairs, share of pi(10^6) = 12.58%
+   g = 16:   8210 pairs, share of pi(10^6) = 10.45%
+   g = 18:  16451 pairs, share of pi(10^6) = 20.95%
+   g = 20:  10971 pairs, share of pi(10^6) = 13.97%
+   g = 22:   9171 pairs, share of pi(10^6) = 11.68%
+   g = 24:  16342 pairs, share of pi(10^6) = 20.81%
+   g = 26:   8928 pairs, share of pi(10^6) = 11.37%
+   g = 28:   9784 pairs, share of pi(10^6) = 12.46%
+   g = 30:  21990 pairs, share of pi(10^6) = 28.01%
+  observed: counts {2: 8169, 4: 8144, 6: 16386, 8: 8242, 10: 10934, 12: 16378, 14: 9878, 16: 8210, 18: 16451, 20: 10971, 22: 9171, 24: 16342, 26: 8928, 28: 9784, 30: 21990}; order ascending [4, 2, 16, 8, 26, 22, 28, 14, 10, 20, 24, 12, 6, 18, 30]
+
+== P4.6a ==
+  claim: Skill tables and percentages re-read from the skill text
+  window: uploads
+  observed: not run: inputs absent
+
+##### SUMMARY #####
+RESULT P4.1a PASS | gates 7, mismatches 0 | mean <= 11 = 11/5; mean (11,100] = 22/5 over 20 primes; ratio 2; 19..37 mean 22/5
+RESULT P4.1b PASS | gates 1, mismatches 0 | ratios x=100: 2.000000, x=1000: 2.777467, x=10000: 3.711378, x=100000: 4.740794, x=1000000: 5.790846
+RESULT P4.1c PASS | gates 1, mismatches 0 | 1 intervals: [(97, 100)]
+RESULT P4.1d PASS | gates 1, mismatches 0 | n = 5 ratio 18/11; exact-2 n: [1, 2, 3]
+RESULT P4.1e PASS | gates 1, mismatches 0 | 47 exact-2 window pairs; at i = 1: [(1, 1), (1, 2), (1, 3)]
+RESULT P4.2a PASS | gates 3, mismatches 0 | means 8/3 and 16/3 = 5.333333; ratio 2; preceding [2, 2, 4], [2, 4, 2]
+RESULT P4.2b PASS | gates 2, mismatches 0 | S_R mean 8/3; rest (23 primes) mean 93/23 = 4.043478; at 10^6 rest mean 12.739575
+RESULT P4.3a PASS | gates 1, mismatches 0 | 0 disagreements over 20001 integers
+RESULT P4.3b PASS | gates 1, mismatches 0 | twin 8169, cousin 8144, sexy 16386, SG 4324 pairs; pi(10^6) = 78498
+RESULT P4.3c PASS | gates 4, mismatches 0 | twin-lower [3, 5, 11, 17]; cousin-lower [3, 7, 13, 19]; sexy-lower [5, 7, 11, 13, 17, 23]; SG [2, 3, 5, 11, 23]
+RESULT P4.3d PASS | gates 3, mismatches 0 | 8168 twin pairs, 4324 SG primes checked; r = 3 is the SG prime with r = 0 mod 3
+RESULT P4.4a PASS | gates 2, mismatches 0 | exactly one: [(3, 5), (11, 13)]; both: [(5, 7)]; with both members >= 5, exactly one: [(11, 13)]
+RESULT P4.4b PASS | gates 2, mismatches 0 | both: [(7, 11)]; exactly one: [(3, 7)]
+RESULT P4.4c PASS | gates 4, mismatches 0 | sexy both [(5, 11)], one [(7, 13), (11, 17)]; SG both [(5, 11)], one [(2, 5), (3, 7), (11, 23)]
+RESULT P4.5a PASS | gates 2, mismatches 0 | 15 of 15 on 3003 and 15 of 15 on 30030; core g=2: 495, g=30: 990; S6 g=2: 1485, g=30: 3960
+RESULT P4.5b PASS | gates 2, mismatches 0 | core classes [[2, 4, 8, 10, 16, 20], [6, 12, 18, 24, 30], [14, 28], [22], [26]]; S6 strongest [30], weakest [2, 4, 8, 16]
+RESULT P4.5c PASS | gates 2, mismatches 0 | counts {2: 8169, 4: 8144, 6: 16386, 8: 8242, 10: 10934, 12: 16378, 14: 9878, 16: 8210, 18: 16451, 20: 10971, 22: 9171, 24: 16342, 26: 8928, 28: 9784, 30: 21990}; order ascending [4, 2, 16, 8, 26, 22, 28, 14, 10, 20, 24, 12, 6, 18, 30]
+RESULT P4.6a BLOCKED(the skill text and Prime_family_forced are not present in this session) | gates 0, mismatches 0 | not run: inputs absent
+nodes 18, FAIL 0
