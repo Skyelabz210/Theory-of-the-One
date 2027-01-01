@@ -1,0 +1,29 @@
+== 1. f at the primitive 7th roots, exact coordinates in the basis 1, z, ..., z^5 (z = e^{2 pi i/7})
+  f(z^1) = [4, 4/3, 0, 4/3, 4/3, 8/3]
+  f(z^2) = [8/3, 0, 0, 4/3, -4/3, -4/3]
+  f(z^3) = [4, 8/3, 4/3, 4/3, 0, 4/3]
+  f(z^4) = [4/3, -8/3, -4/3, -8/3, -4/3, -4/3]
+  f(z^5) = [8/3, 0, -4/3, -4/3, 4/3, 0]
+  f(z^6) = [8/3, -4/3, 4/3, 0, 0, -4/3]
+  denominators that occur: [1, 3]
+== 2. Galois action sigma_a: z -> z^a, as an integer 6x6 matrix on the power basis; check f(z^a) = sigma_a(f(z))
+  sigma_3 (a generator of (Z/7)^*):
+    [1, 0, -1, 0, 0, 0]
+    [0, 0, -1, 0, 0, 1]
+    [0, 0, -1, 1, 0, 0]
+    [0, 1, -1, 0, 0, 0]
+    [0, 0, -1, 0, 0, 0]
+    [0, 0, -1, 0, 1, 0]
+  f(z^a) == sigma_a(f(z)) for a = 1..6: True
+  exact trace Tr f(z) = sum_a f(z^a) = 52/3
+== 3. exact: two periods of the defining n-series equal (1 + 1/4) times one period, at every 7th root
+  a=1: series(2m) == (5/4) series(m) exactly: True
+  a=2: series(2m) == (5/4) series(m) exactly: True
+  a=3: series(2m) == (5/4) series(m) exactly: True
+  a=4: series(2m) == (5/4) series(m) exactly: True
+  a=5: series(2m) == (5/4) series(m) exactly: True
+  a=6: series(2m) == (5/4) series(m) exactly: True
+== 4. exact period identity prod_(j=1..m)(1 + x^j) = 2 in Z[x]/Phi_m, every odd m = 3..301
+  (cyclic product in Z[x]/(x^m - 1), then reduced by Phi_m; z^((n+m)^2) = z^(n^2) since (n+m)^2 = n^2 mod m)
+  odd m where the identity does not hold: none (150 orders checked)
+  Galois carries the a = 1 identity to every primitive root of each order.

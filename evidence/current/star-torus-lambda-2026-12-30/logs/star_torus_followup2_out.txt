@@ -1,0 +1,22 @@
+PREREGISTERED (30 Dec 2026). SECOND FOLLOW-UP TO PART B. F1 and F3 failed as written; each left out one term. Found on 36 x 37 x 73, tested on others.
+Let b1 = F_long(0) - F_short(0), the first tide's strength. L(psi - G) = lambda psi, and L of (x^4 - z^4)/12 is exactly x^2 - z^2, so the gap's tide is not source-free:
+F5. [ (gap_long - gap_short)(r) V + b1 ((r+1)^4 - r^4)/12 ] / (2r + 1) stays within 2 per cent of its r = 0 value for r up to 2/9 of the short side.
+    Without the added term it leaves 3 per cent (that was F1).
+F6. The step of the axis-averaged gap from r = 0 to 1 is a constant of the lattice minus a third of the torus's offset at the source:
+    rise_A - rise_B = -(G_A(0) - G_B(0))/3 for any two tori, within 3 per cent of the largest difference.
+Tori: 36 x 37 x 73, 24 x 25 x 49, 18 x 37 x 61, 37 x 37 x 37, 31 x 31 x 31 (the first and fourth were seen before). Certificates as in part B.
+sha256 of preregistration: 4a7c1114d6b6db985c47250f718242ee723a14398252972da5dacca4dfca8941 
+
+certificates below 10^-20: [True, True, True, True, True]
+F5 (36, 37, 73): r = 0..8; with the term ['0.0012392', '0.0012395', '0.0012402', '0.0012411', '0.0012425', '0.0012442', '0.0012464', '0.0012491', '0.0012524']; largest departure 1.061 per cent (without the term 4.905)
+F5 (24, 25, 49): r = 0..5; with the term ['0.0018628', '0.0018639', '0.0018662', '0.0018698', '0.0018749', '0.0018819']; largest departure 1.023 per cent (without the term 4.552)
+F5 (18, 37, 61): r = 0..4; with the term ['0.0033063', '0.0033128', '0.0033261', '0.0033465', '0.0033747']; largest departure 2.071 per cent (without the term 2.757)
+F5: False
+F6 (36, 37, 73): G(0) = -0.248796273, rise = 0.0005042, rise + G(0)/3 = -0.0824279
+F6 (24, 25, 49): G(0) = -0.246873384, rise = -0.0001453, rise + G(0)/3 = -0.0824364
+F6 (18, 37, 61): G(0) = -0.249467803, rise = 0.0007110, rise + G(0)/3 = -0.0824450
+F6 (37, 37, 37): G(0) = -0.246629566, rise = -0.0002171, rise + G(0)/3 = -0.0824269
+F6 (31, 31, 31): G(0) = -0.245449078, rise = -0.0006126, rise + G(0)/3 = -0.0824290
+F6: True; largest mismatch 1.347 per cent
+
+claims failed as written: ['F5']   (23 s)

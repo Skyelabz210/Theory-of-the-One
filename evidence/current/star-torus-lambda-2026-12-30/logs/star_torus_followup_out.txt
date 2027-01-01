@@ -1,0 +1,36 @@
+PREREGISTERED (30 Dec 2026). FOLLOW-UP TO PART B. B3b and B3c failed as written; this tests the reason.
+gap = pull of G - pull of phi. L(psi - G) = lambda psi, so exchanging two axes gives L(difference) = lambda x (the first tide): near the source
+the gap carries a tide of its own, and by A5's argument its first term is a multiple of 2r + 1 along an axis.
+F1. (gap73 - gap36)/(2r + 1) and (gap73 - gap37)/(2r + 1) stay within 3 per cent of their r = 0 values for r = 1..8.
+F2. The first pull obeys the same: (F73 - F36)/(2r + 1) within 3 per cent of its r = 0 value for r = 1..8.
+F3 (the rise from r = 0 to 1 is the lattice, not the shape). On the cube 37 x 37 x 37, where all axes agree and there is no tide, gap x V
+    also rises from r = 0 to r = 1 and falls from r = 1 on.
+F4. The mean of the three gaps rises from r = 0 to 1 and falls from r = 1 on, to r = 16.
+Fields: the certified tables of part B, and for F3 the same solver and the same certificate.
+sha256 of preregistration: 3bd6e3f047e6c1ae5e7baddd996614e8742fc2c418fc26bfb6b8c12b889f7053 
+
+  r | (gap73-gap36)V/(2r+1) | (gap73-gap37)V/(2r+1) | (F73-F36)V/(2r+1) | (F73-F37)V/(2r+1) | mean gap x V
+  0 | 0.0012387 | 0.0012007 | 0.5988304 | 0.5604587 | 0.0414648
+  1 | 0.0012370 | 0.0011990 | 0.5991879 | 0.5607359 | 0.0419690
+  2 | 0.0012335 | 0.0011957 | 0.5999225 | 0.5613064 | 0.0385388
+  3 | 0.0012283 | 0.0011907 | 0.6010738 | 0.5622028 | 0.0361657
+  4 | 0.0012214 | 0.0011841 | 0.6027021 | 0.5634745 | 0.0343695
+  5 | 0.0012129 | 0.0011759 | 0.6048893 | 0.5651888 | 0.0327877
+  6 | 0.0012028 | 0.0011661 | 0.6077408 | 0.5674321 | 0.0312772
+  7 | 0.0011911 | 0.0011548 | 0.6113878 | 0.5703115 | 0.0297818
+  8 | 0.0011779 | 0.0011421 | 0.6159902 | 0.5739575 | 0.0282768
+  9 | 0.0011634 | 0.0011280 | 0.6217415 | 0.5785271 | 0.0267496
+ 10 | 0.0011474 | 0.0011126 | 0.6288739 | 0.5842083 | 0.0251926
+ 11 | 0.0011302 | 0.0010960 | 0.6376666 | 0.5912257 | 0.0236012
+ 12 | 0.0011119 | 0.0010781 | 0.6484563 | 0.5998487 | 0.0219723
+ 13 | 0.0010924 | 0.0010592 | 0.6616510 | 0.6104014 | 0.0203040
+ 14 | 0.0010719 | 0.0010393 | 0.6777489 | 0.6232766 | 0.0185952
+ 15 | 0.0010505 | 0.0010184 | 0.6973646 | 0.6389545 | 0.0168455
+ 16 | 0.0010283 | 0.0009968 | 0.7212644 | 0.6580275 | 0.0150551
+F1 the gap's own tide: False
+F2 the first tide on the axis: True
+cube of 37: certificates True True ; gap x V, r = 0..16: ['0.041104', '0.040887', '0.036738', '0.033650', '0.031146', '0.028864', '0.026663', '0.024489', '0.022319', '0.020143', '0.017955', '0.015753', '0.013536', '0.011306', '0.009062', '0.006807', '0.004543']
+F3 same rise and fall on the cube: False
+F4 mean gap rises once, then falls: True
+
+claims failed as written: ["F1 the gap's own tide", 'F3 same rise and fall on the cube']   (3 s)

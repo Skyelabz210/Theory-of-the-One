@@ -1,0 +1,136 @@
+[
+ {
+  "id": "P6b.1a",
+  "claim": "Carry-vector oracle: digit identity and top carry",
+  "window": "x, y in [0,210)^2 on 210; 2,000 pairs on 30,030",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "0 failures on 46,100 pairs; mutant fails on 8925 pairs"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.1b",
+  "claim": "The 210 row exact: twin 3/4, cousin 7/8, sexy 15/16 at every N of the grid",
+  "window": "primes <= 10^6",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "twin 3/4 = 75.00%, cousin 7/8 = 87.50%, sexy 15/16 = 93.75% at all ten N"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.1c",
+  "claim": "The fingerprint table (30 cells) against round(100 F_N), per N",
+  "window": "ten N from 10^3 to 10^6",
+  "gates": 1,
+  "bad": [
+   "some N gives 30 of 30"
+  ],
+  "obs": [
+   "best 29 of 30 at N = [5000, 10000, 20000, 50000, 100000]; per N [20, 23, 29, 29, 29, 29, 29, 27, 27, 27]; limit form 21 of 30"
+  ],
+  "status": "FAIL"
+ },
+ {
+  "id": "P6b.1d",
+  "claim": "SG on 210: SG-a (p + (p+1)) and SG-b (p + p)",
+  "window": "SG primes p <= 10^6",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "at 10^4: SG-a 11/16 = 68.75%, SG-b 11/16 = 68.75% (skill 11/16 = 68.75%)"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.1e",
+  "claim": "Goldbach G-a on 210",
+  "window": "even n in [6, N], N in 10^3, 10^4, 3*10^4",
+  "gates": 1,
+  "bad": [
+   "7/16 at N = 10^4"
+  ],
+  "obs": [
+   "G-a: N=1000 1/2 = 50.00%, N=10000 1/2 = 50.00%, N=30000 1/2 = 50.00% (skill 7/16 = 43.75%)"
+  ],
+  "status": "FAIL"
+ },
+ {
+  "id": "P6b.1f",
+  "claim": "Monotone in base size on 210 -> 2310 -> 30030 at the best N",
+  "window": "N = 5000",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "chain 210->2310->30030: {'twin': ['3/4', '27/32', '59/64'], 'cousin': ['7/8', '15/16', '31/32'], 'sexy': ['15/16', '31/32', '63/64'], 'd=30': ['7/8', '29/32', '61/64'], 'd=210': ['15/16', '15/16', '31/32']}"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.1g",
+  "claim": "Family-specific on 210 at the best N (five gaps and SG-a)",
+  "window": "N = 5000",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "values twin, cousin, sexy, d=30, d=210, SG-a: ['3/4', '7/8', '15/16', '7/8', '15/16', '11/16']"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.1h",
+  "claim": "Gap divisibility against F (recorded)",
+  "window": "N = 5000",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "recorded per base: primes of the base dividing d, with F"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.2a",
+  "claim": "Projection occupancy mod 30030/q at N = 150,000",
+  "window": "primes <= 150,000",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "missing classes of 30030/q for q = 2,3,5,7,11,13: [177, 1, 0, 0, 0, 0]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.2b",
+  "claim": "Z_q: missing classes whose whole lane-q fibre is missing",
+  "window": "N = 150,000; control N = 10^6",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "Z_q at 150,000: {3: 2, 5: 0, 7: 0, 11: 0, 13: 0}"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.2c",
+  "claim": "Per-lane distribution of the 177 missing classes (recorded)",
+  "window": "N = 150,000",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "see records"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P6b.3a",
+  "claim": "Anchor re-read of the source uploads",
+  "window": "uploads",
+  "gates": 0,
+  "bad": [],
+  "obs": [],
+  "status": "BLOCKED(waiting on the uploads Prime_family_forced and the Hydra session)"
+ }
+]

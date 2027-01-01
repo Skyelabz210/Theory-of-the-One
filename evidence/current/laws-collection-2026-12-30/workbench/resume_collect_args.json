@@ -1,0 +1,35 @@
+{
+ "recorded_utc": "2026-12-31T08:22Z",
+ "what": "snapshot of work/todo_shards.py at the hand-off (24 shards, 1,031 files left); rerun work/todo_shards.py for the live list",
+ "script": "work/wf_collect3.js",
+ "workflow_args": {
+  "ids": [
+   "crc-03",
+   "crc-10",
+   "rcp-03",
+   "rcp-02",
+   "m-10",
+   "rcp-04",
+   "crc-05",
+   "on-13",
+   "remainder-01",
+   "on-12",
+   "on-10",
+   "evmisc-01",
+   "lean-adapters-02",
+   "on-09",
+   "lean-adapters-04",
+   "docs-reviews-01",
+   "lean-adapters-03",
+   "m-09",
+   "rmt-01",
+   "on-05",
+   "tools-01",
+   "on-03",
+   "rsc-01",
+   "rsc-02"
+  ],
+  "pool": 5
+ },
+ "note": "the collectors are resume-aware at the file level (shard_status.py: DONE / PARTIAL / TODO), so a fresh run (no resumeFromRunId) continues where the stopped run left off"
+}

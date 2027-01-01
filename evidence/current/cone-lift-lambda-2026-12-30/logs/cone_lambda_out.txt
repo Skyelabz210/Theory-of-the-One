@@ -1,0 +1,117 @@
+PREREGISTERED (30 Dec 2026). EINSTEIN'S LAMBDA ON THE CONE LIFT.
+Object (the researcher's correction of 29 Dec): the shell cM, M = 30030, with BOTH flanks held together, seated as composites 5(cM-1) and
+13(cM+1). K = c(s_lo - g) mod (cM-1) = c(g - s_up) mod (cM+1). The control is the run on trays 36, 37, 73 (V = 97236).
+Two spaces belong to the object: the six lanes as directions (V = M = 30030; a step of lane p is X -> X + e_p on every tray), and the phase
+ring of the shell (V = M; a step is X -> X + 1), where the carry sits at the wrap. L = neighbours - 2d. (L - lambda) phi = delta_0,
+L G = delta_0 - 1/V, sum G = 0, lambda = 1/V.
+A0 judge: the certified G meets the record's cell 57 (another route): floor(10^9 G(0)) = -96422066, first steps 75808392, 83825572, 85029877,
+   85091964, 85111881, 85115661 on lanes 2, 3, 5, 7, 11, 13, and the face-centre fields printed there for r = 1..5 (15 values).
+A1 the equation at all 30030 sites in two fresh prime fields, by lane matrices (not the first pass's transform).
+A2 flux of phi out of a box = [0 in B] + lambda sum_B phi, of G = [0 in B] - |B|/V, r = 0..6 and 200 random boxes.
+A3 phi pulls less than G on every lane at every r, and the loss is below lambda/mu_1 = 146 parts per million everywhere (the control reached
+   1152, bound 1389). Reason: mu_1 is lane 13's first level, 30 times the 73 axis's.
+A4 L + c has both signs for c = 1..22 and is all positive from c = 23 (control: turn at 12). Null modes at c = 3, 4, 7 with 2, 1, 2 modes and at
+   no other whole c: only lanes 2 and 3 have whole levels (4 and 3) besides 0.
+A5 the phase ring at lambda = 1/M is another regime: mean phi = -1 again, but the pull of phi falls to half its first value at r = 120 or 121
+   (length sqrt(M) = 173), while G's pull is 1/2 - (2r+1)/(2M).
+A6 the background 1/V is read off the machine. (a) M null steps of cM+1 close the phase and gain cM+1 windings, M of cM-1 gain cM-1: the
+   cone's edges run at c + 1/M and c - 1/M windings per step, c = 1, 2, 27, 28. (b) a loop of lane p gains k_p = p e_p/M windings, and
+   sum k_p/p = 3 + 1/M: one step in every lane carries 3 windings and exactly 1/V over.
+A7 the carry on the steps is flat: the windings gained round any small square of two lanes are 0 at every site, for all 15 pairs. So by itself it
+   bends nothing; only whole loops see it.
+A8 two by two. The field at every site is the same number whichever way the site is read (upper neighbour alone, or both flanks as composites),
+   on the lanes and on the control's 97236 sites. The seating changes what is refused: a reading that is one winding stale on the upper tray, and a
+   wrong lane, pass the old read and are refused by the cone lift, every time.
+P0 the instance contract (AGENTS.md), before any data: for the shell 1 and the reader shell 64, the standard sisters 260, 365, 584, 819, 242
+   beside the two seated flanks pass the coverage gate, and T05, T08b, O8 and T03f pass. Every source the seated trays read is ingested and
+   admitted first (SameSource and event binding, every lock, the defect check); the flank values spliced in from another source are refused at
+   O8 at all 30030 sites of A8.
+KILL: P0, A0, A1, A2, A6, A7 or A8's equal fields fail; a certificate wider than 10^-20. A failed prediction is listed as failed.
+sha256 of preregistration: e437276988fcd8f2677cece5dcd8136165b22500fc9374a121a9415751cde862 
+
+seed: 1573382957
+=== contract preflight (AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea): Einstein's lambda on the cone lift ===
+  shell 1M: sisters [260, 365, 584, 819, 242, 150145, 390403]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  shell 64M: sisters [260, 365, 584, 819, 242, 9609595, 24984973]; lanes guarded [2, 3, 5, 7, 11, 13]
+    distinct primary tuples: 30030; T05 incompatible pair refused: True; T08b single-tray step refused: True; O8 foreign splice refused: True; T03f off-by-one caught: 4294/4294; oracle (transduction, boundary read): agree
+  all four controls ran and passed on every configuration, before any data
+
+2016 classes for 30030 sites; rounds 190, 173; certified distance from the true field: phi 1 part in 10^33, G 1 part in 10^34
+G(0) = -0.096422065210961837413384 ; phi(0) = -1.096421590103195259656932
+
+== A0 judge ==
+record's printed values met: 19 of 19
+A0: True
+
+== A1 the equation at every site, two fresh fields ==
+field 627627001: Einstein's form at 30030 of 30030; background form at 30030; mean phi = -1: True; mutant lambda = 2/V: 0
+A1: True
+field 619849231: Einstein's form at 30030 of 30030; background form at 30030; mean phi = -1: True; mutant lambda = 2/V: 0
+A1: True
+
+== A2, A3 flux and pull ==
+  r | sites in the box | flux of G | flux of phi
+  0 |     1 | 0.999966700 | 0.999963489
+  1 |   486 | 0.983816184 | 0.983783115
+  2 |  3750 | 0.875124875 | 0.875044018
+  3 | 10290 | 0.657342657 | 0.657240748
+  4 | 17010 | 0.433566434 | 0.433484187
+  5 | 25410 | 0.153846154 | 0.153810298
+  6 | 30030 | 0.000000000 | 0.000000000
+boxes right: 207 of 207
+A2: True
+pull along each lane, G; loss of phi against G in parts per million
+  lane  2: 0.075808392 (2.71)
+  lane  3: 0.083825573 (3.11)
+  lane  5: 0.085029877 (3.29), 0.009106052 (8.55)
+  lane  7: 0.085091965 (3.33), 0.009381707 (9.52), 0.001298399 (20.38)
+  lane 11: 0.085111882 (3.37), 0.009446074 (10.51), 0.001434406 (29.62), 0.000343612 (66.87), 0.000106784 (101.73)
+  lane 13: 0.085115661 (3.39), 0.009457452 (10.93), 0.001453632 (33.71), 0.000371602 (84.39), 0.000146273 (140.21), 0.000059085 (175.24)
+largest loss: 175.24 parts per million
+A3: False
+
+== A4 signs of L + c ==
+highest level: 22.280841307
+  c: positive, negative, null | 0: 0, 30029, 1; 1: 17, 30013, 0; 2: 75, 29955, 0; 3: 209, 29819, 2; 4: 431, 29598, 1; 5: 936, 29094, 0; 6: 1738, 28292, 0; 7: 2844, 27184, 2; 8: 4470, 25560, 0; 9: 6598, 23432, 0; 10: 9102, 20928, 0; 11: 11850, 18180, 0; 12: 15022, 15008, 0; 13: 17990, 12040, 0; 14: 20790, 9240, 0; 15: 23414, 6616, 0; 16: 25582, 4448, 0; 17: 27166, 2864, 0; 18: 28334, 1696, 0; 19: 29214, 816, 0; 20: 29614, 416, 0; 21: 29870, 160, 0; 22: 29998, 32, 0; 23: 30030, 0, 0; 24: 30030, 0, 0; 25: 30030, 0, 0
+A4 both signs to 22, all positive from 23: True
+A4 null modes at 3, 4, 7 only: True
+
+== A5 the phase ring, the carry at the wrap ==
+certified distance from the true field: 1 part in 10^113 ; mean phi = -1.000000000000 ; phi at the carry = -86.645470167
+  r =   0: pull of phi 0.498557351, of G 0.499983350, phi over G 0.997148
+  r =   1: pull of phi 0.495688656, of G 0.499950050, phi over G 0.991476
+  r =  10: pull of phi 0.470601908, of G 0.499650350, phi over G 0.941862
+  r =  50: pull of phi 0.373600904, of G 0.498318348, phi over G 0.749723
+  r = 120: pull of phi 0.249446738, of G 0.495987346, phi over G 0.502930
+  r = 121: pull of phi 0.248011424, of G 0.495954046, phi over G 0.500069
+  r = 173: pull of phi 0.183718204, of G 0.494222444, phi over G 0.371732
+  r = 500: pull of phi 0.027838323, of G 0.483333333, phi over G 0.057597
+first r where the pull of phi is below half its first value: 121
+A5: True
+carry's potential h = t(M-t)/(2M): L h = carry - 1/M at 30030 of 30030
+
+== the machine: both flanks seated as composites ==
+== A6 the background read off the machine ==
+  c =  1: M edge steps close the phase and gain 30031 and 30029 windings, that is c + 1/30030 and c - 1/30030 per step
+  c =  2: M edge steps close the phase and gain 60061 and 60059 windings, that is c + 1/30030 and c - 1/30030 per step
+  c = 27: M edge steps close the phase and gain 810811 and 810809 windings, that is c + 1/30030 and c - 1/30030 per step
+  c = 28: M edge steps close the phase and gain 840841 and 840839 windings, that is c + 1/30030 and c - 1/30030 per step
+  windings gained by one loop of lane 2, 3, 5, 7, 11, 13: [1, 2, 1, 6, 6, 3] ; sum of (gain / lane) = 90091/30030 = 3 + 1/30030
+A6: True
+
+== A7 the carry on the steps is flat ==
+small squares with winding gain 0: 450450 of 450450 ; steps that carry, per lane: [15015, 20020, 6006, 25740, 16380, 6930]
+A7: True
+
+== A8 two by two: space x seating ==
+lanes, V = 30030: old read = cone read = the source at 30030; the equation through the cone lift's trays at 30030
+  refused, one winding stale on the upper tray: old 0, cone lift 30030; wrong lane: old 0, cone lift 30030
+control, V = 97236: old read = cone read = the source at 97236, so every site keeps its address on 36, 37, 73 and its field value
+P0 the seated flank values from another source, refused at the binding gate: 30030 of 30030 sites
+P0 foreign splice: True
+A8 equal fields: True
+A8 refusals: True
+
+claims failed as written: ['A3']
+KILL conditions hit: 0 []   (29 s)

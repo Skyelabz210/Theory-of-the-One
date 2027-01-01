@@ -1,0 +1,22 @@
+ran CY4 rc 0 ms 965
+me from the shell 36 = 4*9 not being squarefree. For every H in 2..60 the number of solutions of x*x = 1 mod H(H + 1) equals the product over the prime powers p^e exactly dividing H(H + 1) of 2 (p odd), 1 (p = 2, e = 1), 2 (p = 2, e = 2) and 4 (p = 2, e >= 3). And in the unit group of Z/1332 (432 elements) the number of u with u^n = 1 equals gcd(n, 2)*gcd(n, 6)*gcd(n, 36) for n = 1..72 (the group is C2 x C6 x C36). Vacuity guard: the product formula with the 2-part replaced by 2 for every e (the squarefree rule) is wrong at every shell whose H(H + 1) has a 2-part other than exactly 4, that is at 43 of the 59 shells.
+  window: x in [0, 1332) and n = 1..72; H = 2..60 with x in [0, H(H + 1))
+  GATE solutions of x*x = 1 mod 1332 ok | got [1, 73, 593, 665, 667, 739, 1259, 1331] | want [1, 73, 593, 665, 667, 739, 1259, 1331]
+  GATE the four sign multipliers are among them; the other four ok | got (True, [593, 665, 667, 739]) | want (True, [593, 665, 667, 739])
+  GATE 7^9 mod 1332 and its residues mod 4, 9, 37 ok | got (667, 3, 1, 1) | want (667, 3, 1, 1)
+  GATE 667 is not a sign multiplier ok | got False | want False
+  GATE shells H = 2..60 where the closed form differs from the brute-force count ok | got 0 | want 0
+  GATE shells where the squarefree-rule mutant is wrong (of 59) ok | got 43 | want 43
+  GATE units of Z/1332 ok | got 432 | want 432
+  GATE n in 1..72 where #{u : u^n = 1} differs from gcd(n,2)*gcd(n,6)*gcd(n,36) ok | got [] | want []
+  observed: 8 involutions (4 sign maps + 593, 665, 667, 739; 667 = 7^9); closed form equals brute force at all 59 shells; the unit group counts follow C2 x C6 x C36; the squarefree rule is wrong at 43 of 59 shells
+
+##### SUMMARY #####
+RESULT CY4.1 PASS | gates 10, mismatches 0 | the four multipliers (1, 73, 1259, 1331) reproduce the sign maps on all 1,332 states; fixed states 1,332 / 36 / 74 / 2; the non-unit 37 has an image of 36 states
+RESULT CY4.2 PASS | gates 5, mismatches 0 | 75,638 states over H = 2..60: 0 exceptions to K' = -K - eps, K' = 2r - K and K' = K - 2r - eps; mutants disagree at 73,750 (m1) and 72,822 (m2) states
+RESULT CY4.3 PASS | gates 6, mismatches 0 | the 21 entries of the 11-orbit table equal the paper's; 11 has order 6 on 36, 37 and 1332 with 11^3 = -1; the base 13 differs at rows 1..6 and has order 36
+RESULT CY4.4 PASS | gates 6, mismatches 0 | 2,706,798 states over H = 2..200: b = 2H+1 inverts the anchor lane at every shell, prime b at 77 shells (e.g. H = 36, b = 73) and composite b at 122 (first H = 4, b = 9); the mutant 2H - 1 is an involution only at [3, 7]
+RESULT CY4.5 PASS | gates 7, mismatches 0 | 1,369 pairs: bijective, product identity and i-action exact; 72 non-zero isotropic pairs; the 5-mutant disagrees at 1332 pairs
+RESULT CY4.6 PASS | gates 8, mismatches 0 | 8 involutions (4 sign maps + 593, 665, 667, 739; 667 = 7^9); closed form equals brute force at all 59 shells; the unit group counts follow C2 x C6 x C36; the squarefree rule is wrong at 43 of 59 shells
+nodes 6, FAIL 0
+
