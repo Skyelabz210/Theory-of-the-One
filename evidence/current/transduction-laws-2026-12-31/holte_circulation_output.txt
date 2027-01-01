@@ -1,0 +1,41 @@
+== 1. n = 4: closed form J01 = J13 = -(M^2-1)/(144 M^3), J02 = J23 = +(M^2-1)/(144 M^3), J03 = J12 = 0
+  M = 2..10000: closed-form mismatches 0, M with all currents zero 0
+  circulation (M^2-1)/(36 M^3) at M=36: 1295/1679616
+== 2. reversibility dichotomy: all currents zero? (M = 2..400)
+  n= 2: M with zero current: every M in 2..400
+  n= 3: M with zero current: every M in 2..400
+  n= 4: M with zero current: none
+  n= 5: M with zero current: none
+  n= 6: M with zero current: none
+  n= 7: M with zero current: none
+  n= 8: M with zero current: none
+  n= 9: M with zero current: none
+  n=10: M with zero current: none
+== 3. dimension of the span of the current vectors {J(M)} (upper triangle), vs floor((n-2)^2/4)
+  n= 2: span dim over M=2..47 = 0; over M>=n (polynomial regime) = 0; floor((n-2)^2/4) = 0
+  n= 3: span dim over M=2..57 = 0; over M>=n (polynomial regime) = 0; floor((n-2)^2/4) = 0
+  n= 4: span dim over M=2..71 = 1; over M>=n (polynomial regime) = 1; floor((n-2)^2/4) = 1
+  n= 5: span dim over M=2..89 = 2; over M>=n (polynomial regime) = 2; floor((n-2)^2/4) = 2
+  n= 6: span dim over M=2..111 = 3; over M>=n (polynomial regime) = 3; floor((n-2)^2/4) = 4
+  n= 7: span dim over M=2..137 = 4; over M>=n (polynomial regime) = 4; floor((n-2)^2/4) = 6
+  n= 8: span dim over M=2..167 = 5; over M>=n (polynomial regime) = 5; floor((n-2)^2/4) = 9
+  n= 9: span dim over M=2..201 = 6; over M>=n (polynomial regime) = 6; floor((n-2)^2/4) = 12
+  n=10: span dim over M=2..239 = 7; over M>=n (polynomial regime) = 7; floor((n-2)^2/4) = 16
+== 3b. the chain's currents satisfy J_ij = J_{n-1-i,n-1-j} (n=2..10, M=2..60)
+  violations: 0
+== 4. dimension of the constraint space: antisymmetric J with zero row sums (stationarity),
+       centrosymmetry J_ij = J_{n-1-i,n-1-j}, and zero anti-diagonal J_{i,n-1-i} = 0
+  n= 2: constraint-space dim = 0; cycle space (n-1)(n-2)/2 = 0; floor((n-2)^2/4) = 0
+  n= 3: constraint-space dim = 0; cycle space (n-1)(n-2)/2 = 1; floor((n-2)^2/4) = 0
+  n= 4: constraint-space dim = 1; cycle space (n-1)(n-2)/2 = 3; floor((n-2)^2/4) = 1
+  n= 5: constraint-space dim = 2; cycle space (n-1)(n-2)/2 = 6; floor((n-2)^2/4) = 2
+  n= 6: constraint-space dim = 4; cycle space (n-1)(n-2)/2 = 10; floor((n-2)^2/4) = 4
+  n= 7: constraint-space dim = 6; cycle space (n-1)(n-2)/2 = 15; floor((n-2)^2/4) = 6
+  n= 8: constraint-space dim = 9; cycle space (n-1)(n-2)/2 = 21; floor((n-2)^2/4) = 9
+  n= 9: constraint-space dim = 12; cycle space (n-1)(n-2)/2 = 28; floor((n-2)^2/4) = 12
+  n=10: constraint-space dim = 16; cycle space (n-1)(n-2)/2 = 36; floor((n-2)^2/4) = 16
+  n=20: constraint-space dim = 81; cycle space (n-1)(n-2)/2 = 171; floor((n-2)^2/4) = 81
+  n=30: constraint-space dim = 196; cycle space (n-1)(n-2)/2 = 406; floor((n-2)^2/4) = 196
+  n=40: constraint-space dim = 361; cycle space (n-1)(n-2)/2 = 741; floor((n-2)^2/4) = 361
+  n = 2..40: n where constraint-space dim differs from floor((n-2)^2/4): none
+elapsed 25.8s

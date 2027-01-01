@@ -6,6 +6,10 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 # Evidence status — research draft
 
+## 31 December 2026 — transduction laws, StarLift v1 and v2, the n = 4 arrow, f at the 7th roots
+
+**Lean:** `formal/universal/TransductionLaws.lean` (20 theorems, axioms `propext`, `Classical.choice`, `Quot.sound` or none) states the adjacent-anchor read over ℤ, the carry laws of the K read under + and ×, the 36/37/73 star triple with the opposite orientation 35, and the single-rung (v2) and lifted (v1) star lifts at M = 36. **Executed:** exact checks of v1 and v2 (0 mismatches), the Holte n = 4 currents for M = 2..10,000, the ⌊(n−2)²/4⌋ circulation-space dimension for n = 2..40, and f at the 7th roots in Q(ζ₇) with its Galois matrix. [Record](current/transduction-laws-2026-12-31/README.md)
+
 ## 30 December 2026 — Einstein's lambda on the cone lift, and under the mock theta function
 
 Two record folders are added under `evidence/current/`. [Lambda on the cone lift](current/cone-lift-lambda-2026-12-30/README.md), with its [report](current/cone-lift-lambda-2026-12-30/REPORT.md): on the shell with both flanks held together the equation holds at all 30,030 lane sites, 1/V is read as the excess of one loop of the shell, and a lens whose strength is one carry per shell turns light toward the source. [Lambda under the mock theta function](current/mock-theta-lambda-2026-12-30/README.md), with its [report](current/mock-theta-lambda-2026-12-30/REPORT.md): read through the element of the Safe Basis ring that carries Ramanujan's f, whose values at the characters are f's radial limits, the equation holds at every site, the background is (4/3)/V with 4/3 = f(1), and at the long scale the source is exactly 4/3 of a carry. The run on trays 36, 37, 73 (pull request 36) is the control for both. Nothing in these folders is Lean-checked, and no file under `formal/` changes.

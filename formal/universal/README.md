@@ -108,6 +108,7 @@ rank/crank specialization at eleven against cyclotomic calculations.
 | [MockThetaShadow](MockThetaShadow.lean) | 18 |
 | [QuantumRadial](QuantumRadial.lean) | 20 |
 | [Stirling](Stirling.lean) | 51 |
+| [TransductionLaws](TransductionLaws.lean) | 20 |
 | [CrankParitySectors](CrankParitySectors.lean) | 10 |
 | [CrankParitySummation](CrankParitySummation.lean) | 2 |
 | [CrankParityProduct](CrankParityProduct.lean) | 9 |
