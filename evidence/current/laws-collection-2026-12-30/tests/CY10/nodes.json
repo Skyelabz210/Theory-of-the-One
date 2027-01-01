@@ -1,0 +1,79 @@
+[
+ {
+  "id": "CY10.1",
+  "claim": "The fixed pair and its fibers (what StarLift does not unbind). The observation O(X) = (X mod 36, X mod 37) has minimal period exactly 1,332 (over -1,500 <= X < 1,500 the only period d <= 1,332 is 1,332). With K_0 = floor(X / 36): K_0 mod 37 = (r - s) mod 37 at every X in [-2,664, 2,664), both signs. K_0 mod m is constant on every fiber of O (the fibers are X + 1,332n, on which K_0 shifts by 37n) for exactly one modulus m in 2 .. 2,000, namely m = 37. K_1 = floor(K_0 / 37) is not a function of O: X = 0 and X = 1,332 have the same observation and K_1 = 0 and 1. Vacuity guards: (m1) the claim that K_0 mod 38 is observable is refused (the shift 37 is not 0 mod 38); (m2) the same fiber test accepts the function X mod 1,332, which is constant on fibers by construction, so the test can say yes.",
+  "window": "-2,664 <= X < 2,664; m = 2 .. 2,000",
+  "gates": 6,
+  "bad": [],
+  "obs": [
+   "the pair has period 1,332 and reads exactly K_0 mod 37 (the only observable modulus up to 2,000); K_1 differs across a fiber (0 and 1)"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY10.2",
+  "claim": "The dependent tower, extended. For t = 0 .. 12, q = 37^t, H_t = 36q, A_t = 37q, X = H_t k + r with k in [-74, 110] (185 values: the paper's 0 .. 36, negative k and k above 36) and five residues r = 0, 1, H_t - 1, H_t // 2 and (982,451,653 (t + 1)) mod H_t, the readings r_t = X mod H_t and s_t = X mod A_t satisfy q | (r_t - s_t) and ((r_t - s_t)/q) mod 37 = k mod 37: 13 * 185 * 5 = 12,025 checks, no failure; the paper's own 1,036 (t = 0 .. 6, k = 0 .. 36, the first four residues) are among them. The readings of one X form a compatible family (r_(t+1) mod H_t = r_t and s_(t+1) mod 37^(t+1) = s_t for t = 0 .. 11) at all 925 values X = H_12 k + r (11,100 checks); a family whose levels t >= 3 come from X + 1 is refused at the step 2 -> 3 for all 925. The cost per level is one subtraction, one exact division by q and one reduction mod 37; the bit length of H_t is 6, 11, 16, 21, 27, 32, 37, 42, 47, 53, 58, 63, 68 for t = 0 .. 12, a growth of 5 or 6 bits per level (the paper's caveat that the fast path is not constant bit-complexity). Perturbations of the anchor reading: for t = 1, 2 and X in (0, 12,345, -98,765, 5 * 36q + 17), a perturbation d in [-3q, 3q] of s_t passes the divisibility test exactly when q divides d, and then the extracted digit shifts by -d/q; over these cases 56 are undetected (d a multiple of q, d = 0 included) and 33,696 are detected. Vacuity guards: (m1) s_t + 1 is undetected at t = 0 (q = 1) and shifts the digit by -1 in all 148 cases (37 values of k, four residues), and is detected at t = 1 .. 7 in all 1,148 cases (7 levels, 41 values of k in [-20, 20], four residues); (m2) dividing by 37^(t-1) in place of 37^t gives the wrong digit in 144 of the 148 cases (t = 1 .. 4, k = 0 .. 36, r = 0).",
+  "window": "t = 0 .. 12, k = -74 .. 110, five residues; t = 1 .. 7 and 1 .. 4 for the guards",
+  "gates": 8,
+  "bad": [],
+  "obs": [
+   "12,025 tower checks and the paper's 1,036 pass; families compatible, the mixed family refused at all 925; the per-level cost grows by 5 or 6 bits; the lock refuses exactly the perturbations that are not multiples of 37^t (56 undetected, 33,696 detected), and the undetected ones shift the digit by -d/q"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY10.3",
+  "claim": "Levels are the base-37 digits of K_0, and what a level buys. For X in range(-100,000, 100,000, 997) and t = 1 .. 7: K_t = floor(K_(t-1) / 37). For X = 36 (5 + 7 * 37 + 11 * 37^2 + 0 * 37^3 + 13 * 37^4) + 17 the levels t = 0 .. 5 read the digits 5, 7, 11, 0, 13, 0, each from its own pair (r_t, s_t) with nothing carried from one level to the next. Trailing-zero depth: for X = 36 * 37^j * 5 + 11 with j = 0 .. 4 the digits at t = 0 .. 6 are all zero except the digit 5 at t = j, so the pair alone (t = 0) reads 0 for j = 1 .. 4 and cannot tell them apart. What level t determines: the moduli m in 2 .. 2,000 for which K_0 mod m is constant on every fiber of the level-t observation (r_t, s_t) (the fibers are X + 36 * 37^(t+1) n, on which K_0 shifts by 37^(t+1) n) are, for t = 0, 1, 2, 3 in order, [37], [37, 1369], [37, 1369], [37, 1369] (the powers 37^j with j <= t + 1 that lie in range); no modulus coprime to 37 is readable at any level, which is the paper's 'depth, not cofinal access to all finite moduli'. And K_0 mod 37^(t+1) = (s_t - r_0) * 36^(-1) mod 37^(t+1) for t = 0 .. 4 on X in range(-3,000, 3,000, 7), where 36^(-1) = 1,331 = -(1 + 37) mod 1,369. The identity P (P (P + 1) - 1) = 1 (mod (P + 1)^2) holds for every P = 1 .. 200, so 36^(-1) = 1,331 = 11^3 mod 37^2 is an instance of a general identity and is no extra evidence for the cubic closure. Vacuity guards: the claim that K_0 mod 2 is readable at level 3 is refused (the fiber shift 37^4 is odd); the level-0 set [37] is a proper subset of the level-1 set.",
+  "window": "X in range(-100,000, 100,000, 997); the fibers of the observations at t = 0 .. 3; X in range(-3,000, 3,000, 7)",
+  "gates": 8,
+  "bad": [],
+  "obs": [
+   "the levels are the base-37 digits of K_0 (5, 7, 11, 0, 13, 0 recovered, each from its own pair); a level t determines exactly K_0 mod 37^(t+1) and no modulus coprime to 37; 36^(-1) = 1,331 = 11^3 mod 37^2 is the general identity at P = 36"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY10.4",
+  "claim": "Tie to the contract's overlapping-sister read and its lock. For t = 0 .. 12, gcd(H_t, A_t) = 37^t, and the contract's formula K mod a = ((s - r)/d) * pow(m, -1, a) mod a with d = gcd(H_t, A_t), m = H_t / d = 36 and a = A_t / d = 37 equals the paper's digit in all 13 * 185 * 4 = 9,620 cases (t = 0 .. 12, k = -74 .. 110, the four residues 0, 1, H_t - 1, H_t // 2), with no disagreement (36 = -1 mod 37, so the two formulas differ only by the identity (s - r)(-1) = r - s). The paper's divisibility by q is the contract's pairwise lock s_i = s_j (mod gcd(a_i, a_j)) for the sisters 36 * 37^t and 37^(t+1). A foreign splice (r_t read from X and s_t read from Y) passes the lock exactly when X = Y (mod 37^t); counted over the full period N = 36 * 37^(t+1) of the level-t observation by residue classes of X mod 37^t: t = 0 (d = 1, no lock, the coprime case): all 1,774,224 of 1,774,224 pairs pass; t = 1: 65,646,288 of 2,428,912,656 pairs pass (exactly 1/37); t = 2: 2,428,912,656 of 3,325,181,426,064 pass (exactly 1/1,369). So the base pair (36, 37) is a coprime pair like (30,030, 30,031): the lock cannot refuse a foreign splice there, and the SameSource binding and the defect check of the contract (the controls O8 and T03f) are what do; at t >= 1 the lock refuses 36/37, 1,368/1,369 of foreign splices and the SameSource binding is still needed for the rest. Vacuity guard: the lock modulus 37 in place of 37^2 at t = 2 passes 1/37 of the pairs, not 1/1,369.",
+  "window": "t = 0 .. 12; the full periods of the levels t = 0, 1, 2",
+  "gates": 6,
+  "bad": [],
+  "obs": [
+   "the paper's divisibility by 37^t is the contract's pairwise lock for the sisters 36 * 37^t and 37^(t+1); the base pair (36, 37) is coprime, so its lock admits all 1,774,224 foreign splices (like (30,030, 30,031)); at t = 1 and t = 2 the lock refuses 36/37 and 1,368/1,369 of them"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY10.5",
+  "claim": "The adjacent product ladder and the freezing of valuations. (a) P_0 = 36, P_(t+1) = P_t (P_t + 1): v_37(P_t) = 0, 1, 1, 1, 1, 1 for t = 0 .. 5 (the paper's six) and 1 for every t = 6 .. 12; for P_0 = 30,030 the valuation v_37 is 0 for t = 0 .. 12. (b) For P_0 = 36 and for P_0 = 30,030 and each of the 9,592 primes p <= 100,000, the valuations v_p(P_t) for t = 0 .. 8 have the form (0, ..., 0, v, v, v, ...): a prime enters at one rung and its valuation never changes afterwards. The reason is elementary: if p divides P_s then P_t = 0 and P_t + 1 = 1 (mod p) for all t >= s, so v_p(P_(t+1)) = v_p(P_t) + v_p(P_t + 1) = v_p(P_t). (c) The entries: P_0 = 36 has the primes 2 and 3 at rung 0 with v = 2, the prime 37 at rung 1 with v = 1 (P_1 = 36 * 37) and the primes 31 and 43 at rung 2 with v = 1 (P_1 + 1 = 1,333 = 31 * 43); P_0 = 30,030 has 2, 3, 5, 7, 11, 13 at rung 0 with v = 1 and the primes 59 and 509 at rung 1 with v = 1 (30,031 = 59 * 509). The entry rungs of the other primes up to 100,000 are reported and not gated. Vacuity guards: (m1) the squaring ladder P_(t+1) = P_t^2 from 36 has v_2(P_t) = 2, 4, 8, 16, 32, 64, 128, 256, 512 for t = 0 .. 8 and is not frozen; (m2) the ladder P_(t+1) = P_t (P_t + 2) from 36 has v_2(P_t) = 2, 3, 4, 5, 6, 7, 8, 9, 10 and is not frozen at the prime 2, while v_3 stays 2 and v_37 stays 0, so it is the adjacency, the +1, that freezes.",
+  "window": "P_0 in {36, 30,030}; t = 0 .. 12 and 0 .. 8; the 9,592 primes up to 100,000",
+  "gates": 7,
+  "bad": [],
+  "obs": [
+   "v_37 = 0, 1, 1, 1, ... for P_0 = 36 (t = 0 .. 12); every prime up to 100,000 is frozen after its entry rung in both ladders (rungs 0 .. 8); entries at rungs 0, 1, 2 as registered; reported and not gated: P_0 = 36 rung 3: 1 primes, first [(7, 1)]; P_0 = 36 rung 4: 2 primes, first [(13, 1), (86197, 1)]; P_0 = 36 rung 8: 1 primes, first [(48991, 1)]; P_0 = 30030 rung 3: 3 primes, first [(139, 1), (379, 1), (2221, 1)]; P_0 = 30030 rung 5: 3 primes, first [(103, 1), (151, 1), (499, 1)]; P_0 = 30030 rung 6: 2 primes, first [(1249, 1), (30763, 1)]; P_0 = 30030 rung 7: 2 primes, first [(5197, 1), (27997, 1)]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY10.6",
+  "claim": "The generalized Fermat ladder. (a) S_t = 6^(2^t) is 6, 36, 1,296, 1,679,616 for t = 0 .. 3 and F_t = S_t + 1 is 7, 37, 1,297, 1,679,617; 7, 37 and 1,297 are prime and 1,679,617 = 17 * 98,801 with 98,801 prime (exact trial division to the square root). F_4 = 6^16 + 1 = 2,821,109,907,457 = 353 * 1,697 * 4,709,377 with all three factors prime (an extension; the paper stops at F_3), by trial division up to the square root 1,679,616. (b) F_0 .. F_10 are pairwise coprime, and F_t = 2 (mod F_s) for all 0 <= s < t <= 10, because S_t = 1 (mod F_s) for t > s (the paper's reason: later powers reduce to 1 modulo earlier factors). (c) The Fermat ladder is distinct from the adjacent product ladder (36, 1,296, ... against 36, 1,332, ...); its shells S_1 = 36 (k = 1) and S_2 = 1,296 (k = 6) are four-prime alignments (CY8.1) and S_3 = 36 * 216^2 (k = 216) is not, because its anchor 1,679,617 is composite. Vacuity guards: (m1) the claim 'F_3 is prime' is refused by the factor 17; (m2) the same gcd test on the odd base 3 (3^(2^t) + 1 = 4, 10, 82, 6,562, ...) finds gcd(10, 82) = 2 and not 1, so the coprimality test can fail.",
+  "window": "t = 0 .. 4 (factors), t = 0 .. 10 (gcds)",
+  "gates": 8,
+  "bad": [],
+  "obs": [
+   "F_0 .. F_3 = 7, 37, 1,297, 1,679,617 = 17 * 98,801; F_4 = 353 * 1,697 * 4,709,377; F_0 .. F_10 pairwise coprime and F_t = 2 mod F_s; the first two rungs of the ladder are four-prime shells, the third is not"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "CY10.7",
+  "claim": "The finite content of the profinite statement. For t = 1, 2, 3 the map X -> (X mod 36, X mod 37^t) is a bijection of Z/(36 * 37^t) (1,332; 49,284; 1,823,508 elements) onto Z/36 x Z/37^t (every one of the 36 * 37^t pairs is hit exactly once), and it commutes with the reductions t -> t - 1: at every X of the level t = 3 the image of X mod 36 * 37^(t-1) is (X mod 36, X mod 37^(t-1)). So at every finite level the system Z/(36 * 37^t) has the product form Z/36 x Z/37^t that the limit Z/36 x Z_37 rests on; a single finite pair carries one level only (CY10.3). The limit itself is a statement about the whole compatible family and is not tested here. Vacuity guard: the same map for the moduli 36 and 38 (gcd 2) on Z/1,368 hits only 684 distinct pairs, so the bijection test can fail.",
+  "window": "t = 1, 2, 3 (all residues)",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "at the levels t = 1, 2, 3 the system Z/(36 * 37^t) is the product Z/36 x Z/37^t and the reductions commute; the limit Z/36 x Z_37 is a statement about the whole compatible family and is not tested at a finite level"
+  ],
+  "status": "PASS"
+ }
+]

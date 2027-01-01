@@ -1,0 +1,167 @@
+[
+ {
+  "id": "P5.1a",
+  "claim": "Residue classes of each rule and their Dirichlet densities",
+  "window": "units mod 40, 5, 28, 120",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "A 1/2 of 16 mod 40, B 1/2 of 4 mod 5, G 1/2 of 12 mod 28, C 3/8 of 32 mod 120"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.1b",
+  "claim": "Observed presence counts against the densities",
+  "window": "primes l <= 10^6 and W",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "A 39273, B 39287, G 39321, C 29464 present of 78498 primes <= 10^6"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.1c",
+  "claim": "The two forms of C1 agree",
+  "window": "primes 7 <= l <= 10^6",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "0 disagreements over 78495 primes"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.2a",
+  "claim": "Bright by (3/l) = +1 equals divides_some_star",
+  "window": "primes 5 <= l <= 5000",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "0 disagreements over 667 primes; 2 and 3 divide no star number"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.2b",
+  "claim": "Flag counts on W; recount in an independent prime set",
+  "window": "W",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321, 'bright': 39216}"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.3a",
+  "claim": "Fast Fisher and binomial equal the direct exact computations",
+  "window": "17 <= l <= 2000",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "36 of 36 Fisher and 36 of 36 binomial values equal on 297 primes"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.3b",
+  "claim": "Predictions with Q = lcm(f, 30030) equal those with Q' = lcm(f, 210); (B, twin-lower) = 1/3",
+  "window": "36 pairs",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "36 of 36 agree; (B, twin-lower) = 1/3; (C, twin-lower) = 1/3"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.3c",
+  "claim": "36 Fisher tests on W; every association checked against the sieve prediction",
+  "window": "W, m = 36",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "17 of 36 associations in window, 17 explained by the sieve, 0 left over; independent: 19"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.3d",
+  "claim": "Brightness against presence (U02-register-V-VII:0007) on W",
+  "window": "W, m = 36",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "A, B, G, C x bright: ['independent in window', 'independent in window', 'independent in window', 'independent in window']; predicted(R | bright) = ['1/2', '1/2', '1/2', '3/8']"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.4a",
+  "claim": "Permuted rules: no association",
+  "window": "W, m = 36",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "36 of 36 independent; smallest Fisher p p = 0.055528"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.4b",
+  "claim": "Fake characters a = 2, 3, 6, 11, 13: none left over",
+  "window": "W, m = 45",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "11 associations, 11 explained by the sieve, 0 left over, 34 independent"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.4c",
+  "claim": "Planted association is found and left over",
+  "window": "W, twin-lower",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "planted: Fisher p < 10^-141; observed 0.666176 vs predicted 1/3, binomial p < 10^-818: left over"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.5a",
+  "claim": "Lane footprint for S6 and 17, 19, 23; L9",
+  "window": "l in S6 and 17, 19, 23",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "L9: (10/5) = (5/5) = 0, (7/7) = 0; A, B, C absent at 5 and G absent at 7"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.5b",
+  "claim": "Conductor primes lie in {2,3,5,7}; symbols in register presence and sign records",
+  "window": "conductors; U01 and U02 records",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "conductor primes [2, 3, 5, 7]; presence/sign symbols d = [-3, -2, 2, 5, 7, 10] with primes [2, 3, 5, 7]; 13 appears only in [['U01-register-I-IV:0093']]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P5.6a",
+  "claim": "Rules re-read in the upload text 76fe3f32",
+  "window": "upload",
+  "gates": 0,
+  "bad": [],
+  "obs": [
+   "not run: input absent"
+  ],
+  "status": "BLOCKED(the upload 76fe3f32 (Working laws) is not present in this session)"
+ }
+]

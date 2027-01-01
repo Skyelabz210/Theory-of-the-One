@@ -1,0 +1,24 @@
+ran CY5 rc 0 ms 714
+is one-dimensional, spanned by the discriminant). The paper's caution is recorded, not tested: the denominator identity and the local 11^3 closure are different theorems and one does not force the other. Vacuity guard: the prime set for k = 10 (2, 3, 11) differs from the one for k = 12.
+  window: k = 2..24
+  GATE B12 ok | got -691/2730 | want -691/2730
+  GATE denominators of B2, B4, ..., B12 ok | got [6, 30, 42, 30, 66, 2730] | want [6, 30, 42, 30, 66, 2730]
+  GATE the product of the primes p with (p-1) | k equals the denominator, k = 2, 4, ..., 12 ok | got [6, 30, 42, 30, 66, 2730] | want [6, 30, 42, 30, 66, 2730]
+  GATE the primes with (p-1) | 12, their product, and 30,030 / 2730 ok | got ([2, 3, 5, 7, 13], 2730, 11, 0) | want ([2, 3, 5, 7, 13], 2730, 11, 0)
+  GATE 11 is the Safe Basis lane that the prime set leaves out ok | got [11] | want [11]
+  GATE dim S_k for k = 4, 6, ..., 24 ok | got [0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 2] | want [0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 2]
+  GATE mutant the prime set for k = 10 in place of k = 12 ok | refused as it must be: [2, 3, 11] vs [2, 3, 5, 7, 13]
+  observed: B12 = -691/2730; the primes with (p-1) | 12 are 2, 3, 5, 7, 13 with product 2730 and 30,030 = 2730 x 11; level-one cusp dimensions 0, 0, 0, 0, 1 at k = 4, 6, 8, 10, 12
+
+##### SUMMARY #####
+RESULT CY5.1 PASS | gates 11, mismatches 0 | 2 is a primitive root mod 37; logs of the six primes 1, 26, 23, 32, 30, 11; the table is additive on all 1,296 pairs; the three mutants are refused
+RESULT CY5.2 PASS | gates 13, mismatches 0 | orders 36, 18, 36, 9, 6, 36; signs -, +, -, +, +, - three ways; primitive roots 2, 5, 13; 11 is the only cube and 7 the only fourth power among the six
+RESULT CY5.3 PASS | gates 14, mismatches 0 | orders mod 1332 nonunit, nonunit, 36, 18, 6, 36; half-turns 73, 667, 1331, 73; 73 is the half-turn of 243 of 405 even-order units (3/5), each other involution of 27
+RESULT CY5.4 PASS | gates 7, mismatches 0 | 432 = 12 x 36 cells; order counts 12*phi(d); 216 : 216 quadratic split; the mutant 12*d is wrong at 8 of 9 divisors
+RESULT CY5.5 PASS | gates 13, mismatches 0 | the three identities hold; the kernel count is 3,263 both ways (3,259 with a wrong log); sister 260 reads (r, s, K) = (8, 1, 7); 365 and 584 are multiples of 73
+RESULT CY5.6 PASS | gates 12, mismatches 0 | each row of the paper's role table recomputes; phi(30030) = 5760; removal of any one prime leaves 0 and M/p agreeing on the other five lanes only
+RESULT CY5.7 PASS | gates 9, mismatches 0 | 78,486 primes and 245,826 composites coprime to 1332 in [38, 10^6], each occupying all 432 classes
+RESULT CY5.8 PASS | gates 15, mismatches 0 | p(5n+4), p(7n+5), p(11n+6) and spt(5n+4), spt(7n+5), spt(13n+6) vanish in the windows; no p(13n+d) does (best 13/115 at d = 11)
+RESULT CY5.9 PASS | gates 7, mismatches 0 | B12 = -691/2730; the primes with (p-1) | 12 are 2, 3, 5, 7, 13 with product 2730 and 30,030 = 2730 x 11; level-one cusp dimensions 0, 0, 0, 0, 1 at k = 4, 6, 8, 10, 12
+nodes 9, FAIL 0
+

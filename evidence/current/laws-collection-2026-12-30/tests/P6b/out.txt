@@ -1,0 +1,129 @@
+P6b [offline exact-integer batch (not a CRAM run)]
+
+== P6b.1a ==
+  claim: Carry-vector oracle: digit identity and top carry
+  window: x, y in [0,210)^2 on 210; 2,000 pairs on 30,030
+  GATE identity failures ok | got 0 | want 0
+  GATE mutant no incoming carry breaks the identity ok | refused as it must be: 8925 of 44,100 pairs fail
+  observed: 0 failures on 46,100 pairs; mutant fails on 8925 pairs
+
+== P6b.1b ==
+  claim: The 210 row exact: twin 3/4, cousin 7/8, sexy 15/16 at every N of the grid
+  window: primes <= 10^6
+  GATE 210 row ok | got {'twin': [Fraction(3, 4)], 'cousin': [Fraction(7, 8)], 'sexy': [Fraction(15, 16)]} | want {'twin': [Fraction(3, 4)], 'cousin': [Fraction(7, 8)], 'sexy': [Fraction(15, 16)]}
+  observed: twin 3/4 = 75.00%, cousin 7/8 = 87.50%, sexy 15/16 = 93.75% at all ten N
+
+== P6b.1c ==
+  claim: The fingerprint table (30 cells) against round(100 F_N), per N
+  window: ten N from 10^3 to 10^6
+  recorded: N = 1000: 20 of 30; differing cells (family, base, here, skill): [('twin', 385, 62, 50), ('twin', 2310, 88, 84), ('twin', 30030, 94, 92), ('cousin', 1001, 62, 50), ('sexy', 1001, 62, 50), ('d=30', 1001, 38, 25), ('d=30', 2310, 94, 91), ('d=30', 30030, 97, 95), ('d=210', 2310, 97, 94), ('d=210', 30030, 98, 95)]
+  recorded: N = 2000: 23 of 30; differing cells (family, base, here, skill): [('twin', 385, 62, 50), ('twin', 2310, 88, 84), ('twin', 30030, 94, 92), ('d=30', 2310, 94, 91), ('d=30', 30030, 97, 95), ('d=210', 2310, 97, 94), ('d=210', 30030, 98, 95)]
+  recorded: N = 5000: 29 of 30; differing cells (family, base, here, skill): [('d=210', 30030, 97, 95)]
+  recorded: N = 10000: 29 of 30; differing cells (family, base, here, skill): [('d=210', 30030, 97, 95)]
+  recorded: N = 20000: 29 of 30; differing cells (family, base, here, skill): [('d=210', 30030, 97, 95)]
+  recorded: N = 50000: 29 of 30; differing cells (family, base, here, skill): [('d=30', 30030, 94, 95)]
+  recorded: N = 100000: 29 of 30; differing cells (family, base, here, skill): [('d=30', 30030, 94, 95)]
+  recorded: N = 200000: 27 of 30; differing cells (family, base, here, skill): [('twin', 1001, 50, 62), ('twin', 30030, 91, 92), ('d=30', 30030, 94, 95)]
+  recorded: N = 500000: 27 of 30; differing cells (family, base, here, skill): [('twin', 1001, 50, 62), ('twin', 30030, 91, 92), ('d=30', 30030, 94, 95)]
+  recorded: N = 1000000: 27 of 30; differing cells (family, base, here, skill): [('twin', 1001, 50, 62), ('twin', 30030, 91, 92), ('d=30', 30030, 94, 95)]
+  recorded:   table at N = 5000  twin   1/2(50) 1/2(50) 5/8(62) 3/4(75) 27/32(84) 59/64(92)
+  recorded:   table at N = 5000  cousin 5/8(62) 5/8(62) 1/2(50) 7/8(88) 15/16(94) 31/32(97)
+  recorded:   table at N = 5000  sexy   5/8(62) 5/8(62) 1/2(50) 15/16(94) 31/32(97) 63/64(98)
+  recorded:   table at N = 5000  d=30   3/4(75) 5/8(62) 1/4(25) 7/8(88) 29/32(91) 61/64(95)
+  recorded:   table at N = 5000  d=210  7/8(88) 3/4(75) 1/2(50) 15/16(94) 15/16(94) 31/32(97)
+  recorded:   limit F_inf        twin   5/8(62) 1/2(50) 1/2(50) 13/16(81) 7/8(88) 59/64(92)
+  recorded:   limit F_inf        cousin 5/8(62) 5/8(62) 1/2(50) 15/16(94) 31/32(97) 63/64(98)
+  recorded:   limit F_inf        sexy   5/8(62) 5/8(62) 5/8(62) 15/16(94) 31/32(97) 63/64(98)
+  recorded:   limit F_inf        d=30   3/4(75) 5/8(62) 1/4(25) 7/8(88) 29/32(91) 15/16(94)
+  recorded:   limit F_inf        d=210  7/8(88) 3/4(75) 1/2(50) 15/16(94) 15/16(94) 61/64(95)
+  recorded: limit form matches 21 of 30; differing: [('twin', 105, 62, 50), ('twin', 1001, 50, 62), ('twin', 210, 81, 75), ('twin', 2310, 88, 84), ('cousin', 210, 94, 88), ('cousin', 2310, 97, 94), ('cousin', 30030, 98, 97), ('sexy', 1001, 62, 50), ('d=30', 30030, 94, 95)]
+  GATE some N gives 30 of 30 MISMATCH | best 29 of 30 at N in [5000, 10000, 20000, 50000, 100000]
+  observed: best 29 of 30 at N = [5000, 10000, 20000, 50000, 100000]; per N [20, 23, 29, 29, 29, 29, 29, 27, 27, 27]; limit form 21 of 30
+
+== P6b.1d ==
+  claim: SG on 210: SG-a (p + (p+1)) and SG-b (p + p)
+  window: SG primes p <= 10^6
+  recorded: SG-a: N=1000 11/16, N=2000 11/16, N=5000 11/16, N=10000 11/16, N=20000 11/16, N=50000 11/16, N=100000 11/16, N=200000 11/16, N=500000 11/16, N=1000000 11/16
+  recorded: SG-b: N=1000 11/16, N=2000 11/16, N=5000 11/16, N=10000 11/16, N=20000 11/16, N=50000 11/16, N=100000 11/16, N=200000 11/16, N=500000 11/16, N=1000000 11/16
+  GATE SG-a or SG-b gives 11/16 at N = 10^4 ok | SG-a 11/16, SG-b 11/16
+  observed: at 10^4: SG-a 11/16 = 68.75%, SG-b 11/16 = 68.75% (skill 11/16 = 68.75%)
+
+== P6b.1e ==
+  claim: Goldbach G-a on 210
+  window: even n in [6, N], N in 10^3, 10^4, 3*10^4
+  recorded: N = 1000: 1/2 = 50.00%, states 8
+  recorded: N = 10000: 1/2 = 50.00%, states 8
+  recorded: N = 30000: 1/2 = 50.00%, states 8
+  GATE 7/16 at N = 10^4 MISMATCH | got 1/2
+  observed: G-a: N=1000 1/2 = 50.00%, N=10000 1/2 = 50.00%, N=30000 1/2 = 50.00% (skill 7/16 = 43.75%)
+
+== P6b.1f ==
+  claim: Monotone in base size on 210 -> 2310 -> 30030 at the best N
+  window: N = 5000
+  GATE non-decreasing families ok | got [] | want []
+  recorded: 105 -> 210: {'twin': '1/2 -> 3/4', 'cousin': '5/8 -> 7/8', 'sexy': '5/8 -> 15/16', 'd=30': '3/4 -> 7/8', 'd=210': '7/8 -> 15/16'}
+  recorded: 385 -> 2310: {'twin': '1/2 -> 27/32', 'cousin': '5/8 -> 15/16', 'sexy': '5/8 -> 31/32', 'd=30': '5/8 -> 29/32', 'd=210': '3/4 -> 15/16'}
+  recorded: 1001 -> 30030: {'twin': '5/8 -> 59/64', 'cousin': '1/2 -> 31/32', 'sexy': '1/2 -> 63/64', 'd=30': '1/4 -> 61/64', 'd=210': '1/2 -> 31/32'}
+  observed: chain 210->2310->30030: {'twin': ['3/4', '27/32', '59/64'], 'cousin': ['7/8', '15/16', '31/32'], 'sexy': ['15/16', '31/32', '63/64'], 'd=30': ['7/8', '29/32', '61/64'], 'd=210': ['15/16', '15/16', '31/32']}
+
+== P6b.1g ==
+  claim: Family-specific on 210 at the best N (five gaps and SG-a)
+  window: N = 5000
+  GATE at least 4 distinct values ok | 4 distinct: ['3/4', '7/8', '15/16', '7/8', '15/16', '11/16']
+  observed: values twin, cousin, sexy, d=30, d=210, SG-a: ['3/4', '7/8', '15/16', '7/8', '15/16', '11/16']
+
+== P6b.1h ==
+  claim: Gap divisibility against F (recorded)
+  window: N = 5000
+  recorded: 105: {'twin': ([], '1/2'), 'cousin': ([], '5/8'), 'sexy': ([3], '5/8'), 'd=30': ([3, 5], '3/4'), 'd=210': ([3, 5, 7], '7/8')}
+  recorded: 385: {'twin': ([], '1/2'), 'cousin': ([], '5/8'), 'sexy': ([], '5/8'), 'd=30': ([5], '5/8'), 'd=210': ([5, 7], '3/4')}
+  recorded: 1001: {'twin': ([], '5/8'), 'cousin': ([], '1/2'), 'sexy': ([], '1/2'), 'd=30': ([], '1/4'), 'd=210': ([7], '1/2')}
+  recorded: 210: {'twin': ([2], '3/4'), 'cousin': ([2], '7/8'), 'sexy': ([2, 3], '15/16'), 'd=30': ([2, 3, 5], '7/8'), 'd=210': ([2, 3, 5, 7], '15/16')}
+  recorded: 2310: {'twin': ([2], '27/32'), 'cousin': ([2], '15/16'), 'sexy': ([2, 3], '31/32'), 'd=30': ([2, 3, 5], '29/32'), 'd=210': ([2, 3, 5, 7], '15/16')}
+  recorded: 30030: {'twin': ([2], '59/64'), 'cousin': ([2], '31/32'), 'sexy': ([2, 3], '63/64'), 'd=30': ([2, 3, 5], '61/64'), 'd=210': ([2, 3, 5, 7], '31/32')}
+  GATE table printed ok | 
+  observed: recorded per base: primes of the base dividing d, with F
+
+== P6b.2a ==
+  claim: Projection occupancy mod 30030/q at N = 150,000
+  window: primes <= 150,000
+  GATE missing classes mod 2310 ok | got 0 | want 0
+  GATE missing mod 30030 ok | got 177 | want 177
+  observed: missing classes of 30030/q for q = 2,3,5,7,11,13: [177, 1, 0, 0, 0, 0]
+
+== P6b.2b ==
+  claim: Z_q: missing classes whose whole lane-q fibre is missing
+  window: N = 150,000; control N = 10^6
+  GATE Z_13 = 0 and some other Z_q > 0 ok | Z = {3: 2, 5: 0, 7: 0, 11: 0, 13: 0}
+  GATE control at 10^6: nothing missing ok | got (0, {3: 0, 5: 0, 7: 0, 11: 0, 13: 0}) | want (0, {3: 0, 5: 0, 7: 0, 11: 0, 13: 0})
+  observed: Z_q at 150,000: {3: 2, 5: 0, 7: 0, 11: 0, 13: 0}
+
+== P6b.2c ==
+  claim: Per-lane distribution of the 177 missing classes (recorded)
+  window: N = 150,000
+  recorded: q = 3: histogram over c = 1..2: [81, 96]; max share x (q-1) = 64/59 = 1.0847; share with c > q/2 = 32/59 = 0.5423
+  recorded: q = 5: histogram over c = 1..4: [46, 38, 45, 48]; max share x (q-1) = 64/59 = 1.0847; share with c > q/2 = 31/59 = 0.5254
+  recorded: q = 7: histogram over c = 1..6: [31, 34, 26, 29, 30, 27]; max share x (q-1) = 68/59 = 1.1525; share with c > q/2 = 86/177 = 0.4858
+  recorded: q = 11: histogram over c = 1..10: [13, 15, 19, 11, 20, 23, 15, 17, 21, 23]; max share x (q-1) = 230/177 = 1.2994; share with c > q/2 = 33/59 = 0.5593
+  recorded: q = 13: histogram over c = 1..12: [12, 11, 9, 8, 16, 15, 17, 19, 15, 19, 18, 18]; max share x (q-1) = 76/59 = 1.2881; share with c > q/2 = 106/177 = 0.5988
+  GATE histograms printed ok | 
+  observed: see records
+
+== P6b.3a ==
+  claim: Anchor re-read of the source uploads
+  window: uploads
+
+##### SUMMARY #####
+RESULT P6b.1a PASS | gates 2, mismatches 0 | 0 failures on 46,100 pairs; mutant fails on 8925 pairs
+RESULT P6b.1b PASS | gates 1, mismatches 0 | twin 3/4 = 75.00%, cousin 7/8 = 87.50%, sexy 15/16 = 93.75% at all ten N
+RESULT P6b.1c FAIL | gates 1, mismatches ['some N gives 30 of 30'] | best 29 of 30 at N = [5000, 10000, 20000, 50000, 100000]; per N [20, 23, 29, 29, 29, 29, 29, 27, 27, 27]; limit form 21 of 30
+RESULT P6b.1d PASS | gates 1, mismatches 0 | at 10^4: SG-a 11/16 = 68.75%, SG-b 11/16 = 68.75% (skill 11/16 = 68.75%)
+RESULT P6b.1e FAIL | gates 1, mismatches ['7/16 at N = 10^4'] | G-a: N=1000 1/2 = 50.00%, N=10000 1/2 = 50.00%, N=30000 1/2 = 50.00% (skill 7/16 = 43.75%)
+RESULT P6b.1f PASS | gates 1, mismatches 0 | chain 210->2310->30030: {'twin': ['3/4', '27/32', '59/64'], 'cousin': ['7/8', '15/16', '31/32'], 'sexy': ['15/16', '31/32', '63/64'], 'd=30': ['7/8', '29/32', '61/64'], 'd=210': ['15/16', '15/16', '31/32']}
+RESULT P6b.1g PASS | gates 1, mismatches 0 | values twin, cousin, sexy, d=30, d=210, SG-a: ['3/4', '7/8', '15/16', '7/8', '15/16', '11/16']
+RESULT P6b.1h PASS | gates 1, mismatches 0 | recorded per base: primes of the base dividing d, with F
+RESULT P6b.2a PASS | gates 2, mismatches 0 | missing classes of 30030/q for q = 2,3,5,7,11,13: [177, 1, 0, 0, 0, 0]
+RESULT P6b.2b PASS | gates 2, mismatches 0 | Z_q at 150,000: {3: 2, 5: 0, 7: 0, 11: 0, 13: 0}
+RESULT P6b.2c PASS | gates 1, mismatches 0 | see records
+RESULT P6b.3a BLOCKED(waiting on the uploads Prime_family_forced and the Hydra session) | gates 0, mismatches 0 | 
+nodes 12, FAIL 2

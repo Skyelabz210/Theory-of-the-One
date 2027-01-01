@@ -1,0 +1,18 @@
+ran CY9 rc 0 ms 17528
+en the list of eight points. The prior reason for the prediction is only heuristic: the chance that 4c^3 + 5 is a square falls like 1 / (4 c^(3/2)), so the expected number of solutions beyond c = 10,000,000 is about 1.6 * 10^-4 in all.
+  window: c = 10,000,001 .. 30,000,000; x = 10,000,001 .. 30,000,000
+  GATE prospective: c = 10,000,001 .. 30,000,000, the c with 4(c^3 + 1) + 1 an exact square ok | got [] | want []
+  GATE prospective: x = 10,000,001 .. 30,000,000, the x with x^3 + 80 an exact square ok | got [] | want []
+  GATE the windows hold 20,000,000 values each ok | got (20000000, 20000000) | want (20000000, 20000000)
+  observed: no solution in 10,000,001 .. 30,000,000 for either form (20,000,000 values of c and 20,000,000 values of x); the list of eight points and the pair (36, 11) stand in the scanned range c <= 30,000,000 and x <= 30,000,000 (c from 10,000,001 up; x from -4 to 10,000,000 in CY9.3)
+
+##### SUMMARY #####
+RESULT CY9.1 PASS | gates 5, mismatches 0 | the reduction is an exact identity at 160,801 integer pairs (0 failures); the admissible set and the positive closure pairs correspond one to one on the 200 * 200 windows; the two mutants fail at 1,681 of 1,681 pairs each
+RESULT CY9.2 PASS | gates 11, mismatches 0 | eight integral points by substitution; recovered (c, H) = (-1, 0), (-1, -1), (1/4, 5/8), (1/4, -13/8), (1, 1), (1, -2), (11, 36), (11, -37); y -> -y is H -> -1 - H; two admissible points (1, 1) and (11, 36), six excluded (x <= 0: 2, x mod 4: 2, y < 12: 2); 73^2 = 4 * 11^3 + 5; 36 * 37 = 1 (mod 11^3); the last state 1,331 reads (-1, -1)
+RESULT CY9.3 PASS | gates 7, mismatches 0 | the paper's scan (c <= 1,000,000) gives c = 1 and c = 11 with roots 3 and 73; the extension to c <= 10,000,000 gives the same two; the scan of the curve over every integer x from -4 to 10,000,000 gives x = -4, 1, 4, 44, that is the eight points; the two mutants find other sets; a bounded scan is not a proof of completeness
+RESULT CY9.4 PASS | gates 6, mismatches 0 | (c, e, H) = (11, 3, 36) is the only solution with c >= 2, 2 <= e <= 59, H <= 10^9; 2,037,551 pairs (c, e) scanned; the odd exponents are complete in the window; even exponents are excluded by the factorization (1, 5)
+RESULT CY9.5 PASS | gates 4, mismatches 0 | of the stars (1, 2), (36, 37), (1,332, 1,333), (30,030, 30,031), (901,830,930, 901,830,931) only the first two close; P = 2, 6, 42 also do not; five stars are a handful, not a census
+RESULT CY9.6 PASS | gates 4, mismatches 0 | one closed shell above the trivial one below 10^9 (H = 36) and one closure root (c = 11) below 10^7; the root is the Safe Basis shadow-lane prime; no causal link is claimed
+RESULT CY9.7 PASS | gates 3, mismatches 0 | no solution in 10,000,001 .. 30,000,000 for either form (20,000,000 values of c and 20,000,000 values of x); the list of eight points and the pair (36, 11) stand in the scanned range c <= 30,000,000 and x <= 30,000,000 (c from 10,000,001 up; x from -4 to 10,000,000 in CY9.3)
+nodes 7, FAIL 0
+

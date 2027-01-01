@@ -10,6 +10,14 @@ The [order-34 execution record](../docs/reviews/order34-execution.md) supersedes
 
 **Lean:** `formal/universal/TransductionLaws.lean` (20 theorems, axioms `propext`, `Classical.choice`, `Quot.sound` or none) states the adjacent-anchor read over ℤ, the carry laws of the K read under + and ×, the 36/37/73 star triple with the opposite orientation 35, and the single-rung (v2) and lifted (v1) star lifts at M = 36. **Executed:** exact checks of v1 and v2 (0 mismatches), the Holte n = 4 currents for M = 2..10,000, the ⌊(n−2)²/4⌋ circulation-space dimension for n = 2..40, and f at the 7th roots in Q(ζ₇) with its Galois matrix. [Record](current/transduction-laws-2026-12-31/README.md)
 
+## 30 December 2026 — Einstein's lambda on the cone lift, and under the mock theta function
+
+Two record folders are added under `evidence/current/`. [Lambda on the cone lift](current/cone-lift-lambda-2026-12-30/README.md), with its [report](current/cone-lift-lambda-2026-12-30/REPORT.md): on the shell with both flanks held together the equation holds at all 30,030 lane sites, 1/V is read as the excess of one loop of the shell, and a lens whose strength is one carry per shell turns light toward the source. [Lambda under the mock theta function](current/mock-theta-lambda-2026-12-30/README.md), with its [report](current/mock-theta-lambda-2026-12-30/REPORT.md): read through the element of the Safe Basis ring that carries Ramanujan's f, whose values at the characters are f's radial limits, the equation holds at every site, the background is (4/3)/V with 4/3 = f(1), and at the long scale the source is exactly 4/3 of a carry. The run on trays 36, 37, 73 (pull request 36) is the control for both. Nothing in these folders is Lean-checked, and no file under `formal/` changes.
+
+## 30 December 2026 — Einstein's lambda on the star torus 36 x 37 x 73, and lensing by a gradual weight
+
+One record folder is added under `evidence/current/`: [the star torus and lambda](current/star-torus-lambda-2026-12-30/README.md), with its [report](current/star-torus-lambda-2026-12-30/REPORT.md). The equation (L - lambda) phi = delta_0 with lambda = 1/V is checked at all 97,236 sites, read through the trays; the potentials are certified in whole numbers; a shell multiple changed from 27 to 28 moves the record's beam toward the disc, where 1 to 2 had moved it away. It continues the 29 December record on branch `claude/updated-winding-cone-lift-2026-12-29`. It is the control run on the earlier star-lift object; the corrected object is the shell with both of its flanks. Nothing in this folder is Lean-checked, and no file under `formal/` changes.
+
 ## 30 December 2026 — source papers
 
 Five of the owner's papers are added unchanged under [foundations/source-papers](../foundations/source-papers/README.md). They are stored as dated documents; `QMNF.lean` was not compiled for this addition, and no file under `formal/` or `adapters/` changes.

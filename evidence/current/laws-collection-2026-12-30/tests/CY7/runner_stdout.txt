@@ -1,0 +1,19 @@
+ran CY7 rc 0 ms 7326
+GATE gap 1,336: the observed cell set equals the observed cousin cell set of CY7.2, 19 cells (pairs 59,131) ok | got (True, 19) | want (True, 19)
+  GATE gap 2,668 (c = 4 mod 1,332): the cousin structure, no pair with 37 ok | got (True, []) | want (True, [])
+  GATE gap 2,668: the observed cell set equals the cousin cells without the exception cell (5, 0), 18 cells (pairs 63,589) ok | got (True, 18) | want (True, 18)
+  GATE mutant m1: indexing by c modulo 36 alone is wrong: the gaps 2 and 74 have the same R = {35} but different observed cell sets ok | refused as it must be: R [35] and [35]; cells 18 vs 18
+  GATE mutant m2: the gap 668 cell set differs from the twin set and from the cousin set ok | refused as it must be: R = {17}
+  GATE mutant m3: the number of distinct structures counted by R alone (8) and by S alone (19) are both below 152 ok | refused as it must be: 8 and 19 against 152
+  observed: the gap structure depends on c modulo 1,332 alone (0 failures over 1,332 gaps; 8 sets R, 19 sets S, 152 structures); prospective: gaps 1,334 and 2,666 give exactly the twin cells, 1,336 the cousin cells, 2,668 the cousin cells without (5, 0), 668 its own 18 cells
+
+##### SUMMARY #####
+RESULT CY7.1 PASS | gates 16, mismatches 0 | 664,567 primes 37 < p <= 10^7 occupy all 432 cells (1,490 to 1,595 each); sign split 332,041 : 332,526; chi-square 56599007/664567 below 540; the twin statistic 1162754/58979; the detector finds 0 of 432 empty for primes and 18 of 36 for twin products
+RESULT CY7.2 PASS | gates 18, mismatches 0 | image rule at 10^7: |R| = 1, 1, 3, 2 and |S| = 18 for twin, cousin, sexy and Sophie Germain; the observed cells (18, 19, 56, 36) equal R x S plus the pairs with 37; every cell of R x S occupied; the three mutants refused
+RESULT CY7.3 PASS | gates 12, mismatches 0 | K = (r + g^2) - m^2 (mod 37) at all 234,807 pairs; the spokes are 35, 5 and {7, 19, 31} by algebra; the five K-phase lists agree; the twin and cousin spokes share 9 phases
+RESULT CY7.4 PASS | gates 12, mismatches 0 | image rule at 10^8: pairs 440,311 / 440,257 / 879,908 / 229,566, observed cells equal R x S plus the pairs with 37 in all four families (18, 19, 56, 36)
+RESULT CY7.5 PASS | gates 8, mismatches 0 | the non-zero image of b(b + c) modulo 37 has 18 values for c = 2, 4, 6 (19 with zero), and 3, 6, 9 at 7, 13, 19; the linear map has 36; the 18 of Proposition 4 is shared by every quadratic product family
+RESULT CY7.6 PASS | gates 81, mismatches 0 | prospective prediction held at all 19 gaps: observed cells = R_c x S_c united with the s = 0 cells of the pairs that contain 37, 538 cells in all, every cell of R_c x S_c occupied; the three mutants refused
+RESULT CY7.7 PASS | gates 18, mismatches 0 | the gap structure depends on c modulo 1,332 alone (0 failures over 1,332 gaps; 8 sets R, 19 sets S, 152 structures); prospective: gaps 1,334 and 2,666 give exactly the twin cells, 1,336 the cousin cells, 2,668 the cousin cells without (5, 0), 668 its own 18 cells
+nodes 7, FAIL 0
+

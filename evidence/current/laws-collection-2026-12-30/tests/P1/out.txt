@@ -1,0 +1,162 @@
+P1 [offline exact-integer batch (not a CRAM run)]
+offline exact-integer batch (NOT a CRAM run: the script loads no S6 lane state, no sister and no K through the contract module; it is arithmetic over residues, primes and characters)
+scanned 17984 primes of the claimed 17,984 (1/1), full period each
+
+== P1.1 ==
+  claim: A prime p < 200,000 divides some S_n exactly when p = +-1 mod 12; 2, 3 and p = 5, 7 mod 12 are dark
+  window: all primes p < 200,000, n in [0,p) each
+  GATE a pi(10^3, 10^4, 10^5, 2*10^5) ok | got [168, 1229, 9592, 17984] | want [168, 1229, 9592, 17984]
+  GATE a sieve = trial division below 3000 ok | got [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229... (2383 chars) | want [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229... (2383 chars)
+  GATE a S_1..S_8 ok | got [1, 13, 37, 73, 121, 181, 253, 337] | want [1, 13, 37, 73, 121, 181, 253, 337]
+  GATE a identities n = 1..3000 failing ok | got [] | want []
+  GATE a root formula vs scan, bright p < 2000 ok | got [] | want []
+  GATE b scan vs C12 exceptions ok | got [] | want []
+  GATE b p = 2, 3 residues and R ok | got ([1, 1], [1, 1, 1], 0, 0) | want ([1, 1], [1, 1, 1], 0, 0)
+  GATE c chi = (12/p) exceptions ok | got [] | want []
+  GATE c Jacobi (3/p) exceptions ok | got [] | want []
+  GATE d R, I exceptions ok | got [] | want []
+  GATE e counts below 100000 ok | p=2: 1, p=3: 1, 1: 2374, 5: 2409, 7: 2410, 11 mod 12: 2397; bright 4771, dark 4821
+  GATE e counts below 200000 ok | p=2: 1, p=3: 1, 1: 4472, 5: 4505, 7: 4516, 11 mod 12: 4489; bright 8961, dark 9023
+  GATE mutant M1 1 mod 12 ok | refused as it must be: 4489 discrepancies, identity wants 4489
+  GATE mutant M2 p >= 5 ok | refused as it must be: 9021 discrepancies, identity wants 9021
+  GATE mutant M3 +-1 mod 8 ok | refused as it must be: 9036 discrepancies
+  GATE mutant M4 1 mod 4 ok | refused as it must be: 8994 discrepancies
+  GATE mutant M5 +-1 mod 12 or 2, 3 ok | refused as it must be: 2 discrepancies, identity wants 2
+  GATE mutant M6 scan truncated to n < 60 ok | refused as it must be: 8904 bright primes have least root >= 60
+  GATE mutant M7 centered hexagonal H_n, p < 3000 ok | refused as it must be: 217 primes classified differently
+  GATE g range [1,p] vs [0,p), p < 30,000 ok | got [] | want []
+  recorded: x = 100: bright 11, dark 14, bright share 11/25 = 0.440000
+  recorded: x = 1000: bright 78, dark 90, bright share 13/28 = 0.464285
+  recorded: x = 10000: bright 607, dark 622, bright share 607/1229 = 0.493897
+  recorded: x = 100000: bright 4771, dark 4821, bright share 4771/9592 = 0.497393
+  recorded: x = 200000: bright 8961, dark 9023, bright share 8961/17984 = 0.498276
+  recorded: least n for the first 20 bright primes: [(11, 5), (13, 2), (23, 7), (37, 3), (47, 22), (59, 22), (61, 12), (71, 17), (73, 4), (83, 26), (97, 15), (107, 51), (109, 45), (131, 16), (157, 67), (167, 18), (179, 57), (181, 6), (191, 92), (193, 35)]
+  recorded: cross-check (i): primes <= 2000: 303; primes 5..2000: 301, bright 146, dark 155 (register implies 303; 301, 146, 155)
+  recorded: cross-check (ii) D9_star_check.csv read by position (FRICTION F4): 299 rows <= 10,000 (register: 299), bright 157, dark 142 (register: 157, 142); 238 rows above 10,000 compared on class only (64 of them above the scan window); mismatches 0
+  observed: 17984 of 17984 primes scanned, 0 exceptions to C12, chi and Jacobi; bright 8961, dark 9023
+
+== P1.2 ==
+  claim: gcd(S_n, 210) = 1 for every n; residue sets of S_n mod 2, 3, 5, 7
+  window: n in [0,210) (full period); periodicity on [-1000,1000]
+  GATE a violations ok | got [] | want []
+  GATE a periodicity mismatches ok | got [] | want []
+  GATE b residue sets 2, 3, 5, 7 ok | got [[1], [1], [1, 2, 3], [1, 2, 3, 6]] | want [[1], [1], [1, 2, 3], [1, 2, 3, 6]]
+  GATE b distinct S_n mod 210 among 48 units ok | got (12, 48) | want (12, 48)
+  GATE c S1 and mod 36 ok | got [] | want []
+  GATE c S2 ok | got [] | want []
+  GATE mutant T_n = 6n(n-1) ok | refused as it must be: 210 of 210 classes violate
+  GATE mutant U_n = +5 ok | refused as it must be: 102 of 210 classes violate
+  GATE mutant V_n = S_n + 6 ok | refused as it must be: 60 of 210 classes violate
+  GATE mutant H_n ok | refused as it must be: 60 of 210 classes violate
+  recorded: residue sets mod 11, 13: [0, 1, 2, 4, 5, 7], [0, 1, 4, 6, 8, 11, 12]
+  observed: 0 of 210 classes violate; residue sets [[1], [1], [1, 2, 3], [1, 2, 3, 6]]; T_n violates at 210 of 210
+
+== P1.3 ==
+  claim: Lanes 11 and 13: root classes, multiplicity, and the 2,730 x 11 foliation
+  window: n in [0,p); n and x in [0,30030)
+  GATE a roots ok | got {11: [5, 7], 13: [2, 12]} | want {11: [5, 7], 13: [2, 12]}
+  GATE a residues attained ok | got ([0, 1, 2, 4, 5, 7], [0, 1, 4, 6, 8, 11, 12]) | want ([0, 1, 2, 4, 5, 7], [0, 1, 4, 6, 8, 11, 12])
+  GATE a 121 = S_5, 13 = S_2, first bright prime, least ok | got (121, 13, 11, 5, 2) | want (121, 13, 11, 5, 2)
+  GATE b multiplicity mod 11 ok | c = 5 preimage [6]; others {1: 2, 2: 2, 4: 2, 7: 2, 0: 2, 5: 1}
+  GATE b multiplicity mod 13 ok | c = 6 preimage [7]; others {1: 2, 0: 2, 11: 2, 8: 2, 4: 2, 12: 2, 6: 1}
+  GATE b counts over 30030 (11, 13, 143) ok | got [5460, 4620, 840] | want [5460, 4620, 840]
+  GATE c pow(2730,-1,11), k(x) mismatches ok | got (6, 0) | want (6, 0)
+  GATE mutant k1 = (r-s) mod 11 (F2) ok | refused as it must be: 27300 mismatches (wants 27300)
+  GATE mutant k2 = 6(r-s) ok | refused as it must be: 27300 mismatches
+  GATE mutant k3 = 2(s-r) ok | refused as it must be: 27300 mismatches
+  GATE d image ok | values 504, cells 504, shells 84 each with [6] cells, translate rule True, A = [0, 1, 2, 6, 8, 9], zero mod 11: 84
+  GATE mutant e root set {5,6} for 11 ok | refused as it must be: [5, 7]
+  GATE mutant e root set {2,11} for 13 ok | refused as it must be: [2, 12]
+  GATE mutant e residue set one changed ok | refused as it must be: [0, 1, 2, 4, 5, 7]
+  GATE mutant e H_n roots at 11 ok | refused as it must be: []
+  recorded: 504 values per sheet: [50, 45, 47, 46, 47, 44, 44, 48, 43, 47, 43]
+  recorded: 84 values with S = 0 mod 11 per sheet: [8, 8, 8, 9, 6, 9, 7, 8, 5, 9, 7]; occupied sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; all 11 sheets: True
+  recorded: occupied sheets in SD-11 {0,1,3,4,5,9}: [0, 1, 3, 4, 5, 9]; residues {1,3,4,5,9}: [1, 3, 4, 5, 9]; non-residues {2,6,7,8,10}: [2, 6, 7, 8, 10]; 0: True
+  observed: roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+== P1.4 ==
+  claim: M = 210 x 143, the exhaustive CRT bijection and the coprime splits of the dark tray
+  window: x in [0,30030); all splits and matchings
+  GATE a dark, bright, products ok | got ([2, 3, 5, 7], [11, 13], 210, 143, 30030, 1) | want ([2, 3, 5, 7], [11, 13], 210, 143, 30030, 1)
+  GATE b distinct pairs, lane read mismatches ok | got (30030, 0) | want (30030, 0)
+  GATE c 16, 14, 7, types ok | got (16, 14, 7, [(2, 105), (3, 70), (5, 42), (7, 30)], [(6, 35), (10, 21), (14, 15)]) | want (16, 14, 7, [(2, 105), (3, 70), (5, 42), (7, 30)], [(6, 35), (10, 21), (14, 15)])
+  GATE c tri-tray tuples ok | got {30030} | want {30030}
+  GATE d matchings, pure, 143 hits, mixed ok | got (15, [[6, 35, 143], [10, 21, 143], [14, 15, 143]], [2, 2, 2], 44, True) | want (15, [[6, 35, 143], [10, 21, 143], [14, 15, 143]], [2, 2, 2], 44, True)
+  recorded: successors [6, 35, 143]: +1 [(7, [7], True), (36, [2, 2, 3, 3], True), (144, [2, 2, 2, 2, 3, 3], True)]; -1 [(5, [5], True), (34, [2, 17], False), (142, [2, 71], False)]
+  recorded: successors [10, 21, 143]: +1 [(11, [11], True), (22, [2, 11], True), (144, [2, 2, 2, 2, 3, 3], True)]; -1 [(9, [3, 3], True), (20, [2, 2, 5], True), (142, [2, 71], False)]
+  recorded: successors [14, 15, 143]: +1 [(15, [3, 5], True), (16, [2, 2, 2, 2], True), (144, [2, 2, 2, 2, 3, 3], True)]; -1 [(13, [13], True), (14, [2, 7], True), (142, [2, 71], False)]
+  GATE e {6,35,143} +1 internal, -1 internal flags ok | got ([True, True, True], [True, False, False], [17, 3533], 60061) | want ([True, True, True], [True, False, False], [17, 3533], 60061)
+  GATE mutant tray (4, 6, 10) ok | refused as it must be: 60 tuples (predicted 60)
+  GATE mutant tray (6, 10, 143) ok | refused as it must be: 4290 tuples (predicted 4290)
+  GATE mutant tray (10, 14, 143) ok | refused as it must be: 10010 tuples (predicted 10010)
+  GATE mutant tray (6, 15, 143) ok | refused as it must be: 4290 tuples (predicted 4290)
+  GATE mutant H_n classification (bright [7, 13]) ok | refused as it must be: 0 of 2 owner trays pure
+  recorded: 2730 = 210 x 13: True; distinct (S_n mod 210, S_n mod 143) over n < 30030: 504 (predicted 504)
+  observed: 16, 14, 7 splits; 3 pure of 15 matchings; 44 of 143
+
+== P1.5 ==
+  claim: Primes 17..97: 9 bright, 10 dark; 17 and 19 dark; 23 bright
+  window: the 19 primes in [17,97]
+  GATE a three routes agree ok | got [] | want []
+  GATE a bright, dark ok | got ([23, 37, 47, 59, 61, 71, 73, 83, 97], [17, 19, 29, 31, 41, 43, 53, 67, 79, 89]) | want ([23, 37, 47, 59, 61, 71, 73, 83, 97], [17, 19, 29, 31, 41, 43, 53, 67, 79, 89])
+  GATE b first bright 4, first dark 6 ok | got ([23, 37, 47, 59], [17, 19, 29, 31, 41, 43], 'dark', 'dark', 'bright') | want ([23, 37, 47, 59], [17, 19, 29, 31, 41, 43], 'dark', 'dark', 'bright')
+  GATE b witnesses 23, 37, 73 ok | got [(7, 253, [11, 23]), (3, 37, [37]), (4, 73, [73])] | want [(7, 253, [11, 23]), (3, 37, [37]), (4, 73, [73])]
+  GATE mutant p mod 4 ok | refused as it must be: 10 of 19 differ
+  GATE mutant p mod 6 ok | refused as it must be: 10 of 19 differ
+  recorded: p 17, mod 12 5, dark, least None, witness -
+  recorded: p 19, mod 12 7, dark, least None, witness -
+  recorded: p 23, mod 12 11, bright, least 7, witness (253, [11, 23])
+  recorded: p 29, mod 12 5, dark, least None, witness -
+  recorded: p 31, mod 12 7, dark, least None, witness -
+  recorded: p 37, mod 12 1, bright, least 3, witness (37, [37])
+  recorded: p 41, mod 12 5, dark, least None, witness -
+  recorded: p 43, mod 12 7, dark, least None, witness -
+  recorded: p 47, mod 12 11, bright, least 22, witness (2773, [47, 59])
+  recorded: p 53, mod 12 5, dark, least None, witness -
+  recorded: p 59, mod 12 11, bright, least 22, witness (2773, [47, 59])
+  recorded: p 61, mod 12 1, bright, least 12, witness (793, [13, 61])
+  recorded: p 67, mod 12 7, dark, least None, witness -
+  recorded: p 71, mod 12 11, bright, least 17, witness (1633, [23, 71])
+  recorded: p 73, mod 12 1, bright, least 4, witness (73, [73])
+  recorded: p 79, mod 12 7, dark, least None, witness -
+  recorded: p 83, mod 12 11, bright, least 26, witness (3901, [47, 83])
+  recorded: p 89, mod 12 5, dark, least None, witness -
+  recorded: p 97, mod 12 1, bright, least 15, witness (1261, [13, 97])
+  recorded: first 20 bright after 13: [23, 37, 47, 59, 61, 71, 73, 83, 97, 107, 109, 131, 157, 167, 179, 181, 191, 193, 227, 229]
+  recorded: first 20 dark after 13: [17, 19, 29, 31, 41, 43, 53, 67, 79, 89, 101, 103, 113, 127, 137, 139, 149, 151, 163, 173]
+  observed: 9 bright, 10 dark; 17 dark, 19 dark, 23 bright (23 | S_7 = 253)
+
+== P1.6 ==
+  claim: Law X3: the primes dividing 840 are the dark primes up to 13
+  window: S6 and the scales 24, 60, 120, 168
+  GATE a lcm, primes ok | got (840, 840, [2, 3, 5, 7], [2, 3, 5, 7], [11, 13]) | want (840, 840, [2, 3, 5, 7], [2, 3, 5, 7], [11, 13])
+  GATE b chi on S6 ok | got [0, 0, -1, -1, 1, 1] | want [0, 0, -1, -1, 1, 1]
+  GATE mutant lcm(24,60,120) ok | refused as it must be: [2, 3, 5]
+  GATE mutant lcm(24,168) ok | refused as it must be: [2, 3, 7]
+  observed: 840 = 2^3*3*5*7; dark S6 lanes [2, 3, 5, 7]; chi [0, 0, -1, -1, 1, 1]
+
+== P1.7 ==
+  claim: Dark/bright against the owner's groupings and the pair families
+  window: groupings as listed; pairs with the larger member < 200,000
+  GATE a counts ok | got [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)] | want [(2, 0), (2, 1), (0, 1), (2, 2), (2, 0), (2, 1), (3, 0), (2, 0), (0, 1), (0, 2)]
+  GATE a scan = C12 on groupings ok | got [] | want []
+  GATE b twin mixed, beyond (3,5) not 5 mod 6 ok | got (0, []) | want (0, [])
+  GATE b cousin not mixed, 1 mod 6, 3 mod 6 (F6) ok | got (0, 0, 0) | want (0, 0, 0)
+  GATE b sexy not mixed ok | got 0 | want 0
+  GATE b SG with dark safe prime; p >= 5 safe prime not 11 mod 12 ok | got ([(2, 5), (3, 7)], []) | want ([(2, 5), (3, 7)], [])
+  GATE mutant p mod 4 classification ok | refused as it must be: 2160 mixed twin pairs, 2134 same-class cousin pairs
+  recorded: twin pairs: 2160; patterns (lower first, d = dark, b = bright) {'bb': 1092, 'dd': 1068}
+  recorded: cousin pairs: 2135; patterns (lower first, d = dark, b = bright) {'bd': 1053, 'db': 1081, 'dd': 1}
+  recorded: sexy pairs: 4295; patterns (lower first, d = dark, b = bright) {'bd': 2131, 'db': 2164}
+  recorded: SG pairs: 1171; patterns (lower first, d = dark, b = bright) {'bb': 580, 'db': 589, 'dd': 2}
+  observed: twin 0 mixed; cousin beyond (3,7) all mixed; sexy all mixed; SG dark safe primes only (2,5), (3,7)
+
+##### SUMMARY #####
+RESULT P1.1 PASS | gates 20, mismatches 0 | 17984 of 17984 primes scanned, 0 exceptions to C12, chi and Jacobi; bright 8961, dark 9023
+RESULT P1.2 PASS | gates 10, mismatches 0 | 0 of 210 classes violate; residue sets [[1], [1], [1, 2, 3], [1, 2, 3, 6]]; T_n violates at 210 of 210
+RESULT P1.3 PASS | gates 15, mismatches 0 | roots 11: [5, 7], 13: [2, 12]; 504 values, 84 shells; zero mod 11 on sheets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+RESULT P1.4 PASS | gates 11, mismatches 0 | 16, 14, 7 splits; 3 pure of 15 matchings; 44 of 143
+RESULT P1.5 PASS | gates 6, mismatches 0 | 9 bright, 10 dark; 17 dark, 19 dark, 23 bright (23 | S_7 = 253)
+RESULT P1.6 PASS | gates 4, mismatches 0 | 840 = 2^3*3*5*7; dark S6 lanes [2, 3, 5, 7]; chi [0, 0, -1, -1, 1, 1]
+RESULT P1.7 PASS | gates 7, mismatches 0 | twin 0 mixed; cousin beyond (3,7) all mixed; sexy all mixed; SG dark safe primes only (2,5), (3,7)
+nodes 7, FAIL 0

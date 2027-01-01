@@ -1,0 +1,101 @@
+P6 [offline exact-integer batch (not a CRAM run)]
+
+== P6.1a ==
+  claim: phi of 30, 210, 2310, 3003, 30030
+  window: the five moduli
+  GATE phi ok | got [8, 48, 480, 1440, 5760] | want [8, 48, 480, 1440, 5760]
+  observed: phi = [8, 48, 480, 1440, 5760]
+
+== P6.1b ==
+  claim: Occupied counts on the N grid and N*(m); N*(30030) = 464561
+  window: primes <= 10^6
+   m      phi         1000     10000     50000    100000    150000   1000000   N*
+   30     8              8         8         8         8         8         8   31
+   210    48            48        48        48        48        48        48   419
+   2310   480          163       474       480       480       480       480   14557
+   3003   1440         164       987      1428      1440      1440      1440   89519
+   30030  5760         162      1223      4046      5211      5583      5760   464561
+  GATE N*(30030) ok | got 464561 | want 464561
+  observed: N* = {30: 31, 210: 419, 2310: 14557, 3003: 89519, 30030: 464561}
+
+== P6.1c ==
+  claim: At 150000: 3003 full, 30030 has 177 missing
+  window: N = 150000
+  GATE 3003 occupied ok | got 1440 | want 1440
+  GATE 30030 missing ok | got 177 | want 177
+  observed: 3003: 1440 of 1440 occupied; 30030: 177 missing, 5583 of 5760 occupied = 96.92%
+
+== P6.1d ==
+  claim: Histograms of the missing classes and the exact dispersion; 13 largest (my reading)
+  window: missing classes at N = 150000
+   mod  2: {1: 177}  D = 0, D/(q-2) = -
+   mod  3: {1: 81, 2: 96}  D = 75/59, D/(q-2) = 1.2711
+   mod  5: {1: 46, 2: 38, 3: 45, 4: 48}  D = 227/177, D/(q-2) = 0.4274
+   mod  7: {1: 31, 2: 34, 3: 26, 4: 29, 5: 30, 6: 27}  D = 83/59, D/(q-2) = 0.2813
+   mod 11: {1: 13, 2: 15, 3: 19, 4: 11, 5: 20, 6: 23, 7: 15, 8: 17, 9: 21, 10: 23}  D = 1561/177, D/(q-2) = 0.9799
+   mod 13: {1: 12, 2: 11, 3: 9, 4: 8, 5: 16, 6: 15, 7: 17, 8: 19, 9: 15, 10: 19, 11: 18, 12: 18}  D = 657/59, D/(q-2) = 1.0123
+  GATE control: all units give D = 0 ok | got [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] | want [0, 0, 0, 0]
+  GATE largest normalised dispersion MISMATCH | got 3 | want 13
+  observed: D/(q-2): {3: '1.2711', 7: '0.2813', 11: '0.9799', 13: '1.0123'}; largest at q = 3
+
+== P6.2a ==
+  claim: Twin 33/128 and gap-6 33/64 on three power bases, by marking and by product
+  window: moduli 1576575, 4729725, 23648625
+   m = 1576575, g = 2: marking 33/128, product 33/128
+   m = 1576575, g = 6: marking 33/64, product 33/64
+   m = 4729725, g = 2: marking 33/128, product 33/128
+   m = 4729725, g = 6: marking 33/64, product 33/64
+   m = 23648625, g = 2: marking 33/128, product 33/128
+   m = 23648625, g = 6: marking 33/64, product 33/64
+  GATE marking ok | got [Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64)] | want [Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64)]
+  GATE product ok | got [Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64)] | want [Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64), Fraction(33, 128), Fraction(33, 64)]
+  observed: all three bases: twin 33/128 = 25.78%, gap-6 33/64 = 51.56%
+
+== P6.3a ==
+  claim: Gaps 2, 4, 6, 12, 30 on 30030, 3003, 210: marking = product
+  window: the three moduli
+   m = 30030: ['33/128', '33/128', '33/64', '33/64', '11/16']
+   m =  3003: ['11/32', '11/32', '11/16', '11/16', '11/16']
+   m =   210: ['5/16', '5/16', '5/8', '5/8', '5/6']
+  GATE agree ok | got 15 | want 15
+  observed: 15 of 15; 30030 twin 33/128, gap-30 11/16; 210 twin 5/16
+
+== P6.4a ==
+  claim: gcd with 10000; 3003 coprime to it; 3003 * 10 = 30030
+  window: S6
+  GATE gcd(p, 10000) ok | got [2, 1, 5, 1, 1, 1] | want [2, 1, 5, 1, 1, 1]
+  GATE gcd(3003, 10000) ok | got 1 | want 1
+  GATE 3003 * 10 ok | got 30030 | want 30030
+  GATE phi(3003) ok | got 1440 | want 1440
+  GATE 10000 ok | got 10000 | want 10000
+  observed: gcd(p, 10000) = [2, 1, 5, 1, 1, 1]; parking {2, 5}; transport {3, 7, 11, 13} coprime; gcd(3003, 10000) = 1
+
+== P6.5a ==
+  claim: Forbidden-carry candidates K1..K6 on 210
+  window: base [2,3,5,7]
+   K1: twin 11/16 = 68.75%  cousin 11/16 = 68.75%  sexy 3/8 = 37.50%  SG 11/16 = 68.75%
+   K2: twin 13/14 = 92.85%  cousin 13/14 = 92.85%  sexy 6/7 = 85.71%  SG 13/14 = 92.85%
+   K3: twin 3/4 = 75.00%  cousin 3/4 = 75.00%  sexy 1/2 = 50.00%  SG 3/4 = 75.00%
+   K4: twin 7/17 = 41.17%  cousin 7/17 = 41.17%  sexy 6/17 = 35.29%  SG 7/17 = 41.17%
+   K5: twin 11/16 = 68.75%  cousin 11/16 = 68.75%  sexy 3/8 = 37.50%  SG 11/16 = 68.75%
+   K6: twin 3/4 = 75.00%  cousin 3/4 = 75.00%  sexy 1/2 = 50.00%  SG 3/4 = 75.00%
+  recorded: targets twin 3/4, SG 11/16, cousin 7/8, sexy 15/16; full matches: []; partial: {'K1': ['SG'], 'K2': [], 'K3': ['twin'], 'K4': [], 'K5': ['SG'], 'K6': ['twin']}; Goldbach: not computable without a target N
+  observed: full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}
+
+== P6.6a ==
+  claim: Skill numbers re-read from the skill text
+  window: uploads
+  observed: not run: input absent
+  elapsed 760 ms
+
+##### SUMMARY #####
+RESULT P6.1a PASS | gates 1, mismatches 0 | phi = [8, 48, 480, 1440, 5760]
+RESULT P6.1b PASS | gates 1, mismatches 0 | N* = {30: 31, 210: 419, 2310: 14557, 3003: 89519, 30030: 464561}
+RESULT P6.1c PASS | gates 2, mismatches 0 | 3003: 1440 of 1440 occupied; 30030: 177 missing, 5583 of 5760 occupied = 96.92%
+RESULT P6.1d FAIL | gates 2, mismatches ['largest normalised dispersion'] | D/(q-2): {3: '1.2711', 7: '0.2813', 11: '0.9799', 13: '1.0123'}; largest at q = 3
+RESULT P6.2a PASS | gates 2, mismatches 0 | all three bases: twin 33/128 = 25.78%, gap-6 33/64 = 51.56%
+RESULT P6.3a PASS | gates 1, mismatches 0 | 15 of 15; 30030 twin 33/128, gap-30 11/16; 210 twin 5/16
+RESULT P6.4a PASS | gates 5, mismatches 0 | gcd(p, 10000) = [2, 1, 5, 1, 1, 1]; parking {2, 5}; transport {3, 7, 11, 13} coprime; gcd(3003, 10000) = 1
+RESULT P6.5a BLOCKED(definition not stated; no candidate of six matches all four) | gates 0, mismatches 0 | full matches []; partial matches {'K1': ['SG'], 'K3': ['twin'], 'K5': ['SG'], 'K6': ['twin']}
+RESULT P6.6a BLOCKED(the skill text is not present in this session) | gates 0, mismatches 0 | not run: input absent
+nodes 9, FAIL 1

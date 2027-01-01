@@ -1,0 +1,233 @@
+[
+ {
+  "id": "P3.1a",
+  "claim": "B_0..B_120 by the recurrence; known values; odd B vanish",
+  "window": "k <= 120",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "B_12 = -691/2730; B_60 numerator has 43 digits; D_60 = 56786730"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.1b",
+  "claim": "Akiyama-Tanigawa oracle equals the recurrence for k <= 40 except k = 1",
+  "window": "k <= 40",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "40 of 40 agree; B_1 = -1/2 vs 1/2"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.1c",
+  "claim": "von Staudt-Clausen: D_k = prod{p : (p-1) | k} and B_k + sum 1/p integral, every even k <= 120",
+  "window": "even k in [2,120]",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "60 of 60 denominators; 60 of 60 integral sums"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.1d",
+  "claim": "Mutants: rule p | k; recurrence with C(m, j); B_12 with 2310",
+  "window": "k <= 120",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "rule p | k first differs at k = 2; C(m, j) recurrence first differs at k = 2; 2310 refused"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.2a",
+  "claim": "D_12 = 2730, VSC(12) = S6 minus {11}, 2730 * 11 = M",
+  "window": "k = 12",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "D_12 = 2730 = [2, 3, 5, 7, 13]; 2730 * 11 = 30030"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.2b",
+  "claim": "Smallest even k with S6 in VSC(k) is 60; VSC(60); D_60 = 56786730 = 30030 * 31 * 61",
+  "window": "even k <= 120",
+  "gates": 5,
+  "bad": [],
+  "obs": [
+   "smallest k = 60; VSC(60) = [2, 3, 5, 7, 11, 13, 31, 61]; D_60 = 56786730 = 30030 * 1891"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.2c",
+  "claim": "No D_k has support exactly S6; S6 in VSC(k) forces 31 * 61 | D_k",
+  "window": "Bernoulli k <= 120; rule k <= 6000",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "0 of 60 Bernoulli weights and 0 of 3000 rule weights have support S6; 100 weights contain S6, all with 31 * 61"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.2d",
+  "claim": "Lane-membership counts over even k <= 120; 11 without 13; first k with 11",
+  "window": "even k in [2,120]",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "counts {2: 60, 3: 60, 5: 30, 7: 20, 11: 12, 13: 10}; 11 without 13 at [10, 20, 30, 40, 50, 70, 80, 90, 100, 110]; first k with 11 = 10"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.2e",
+  "claim": "Recorded: the even k <= 60 with 11 | D_k",
+  "window": "even k <= 60",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "11 | D_k at k = [10, 20, 30, 40, 50, 60] (D_10 = 66); 11 does not divide D_12 = 2730"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.3a",
+  "claim": "Cusp dimensions at the lane weights p - 1 are 0,0,0,0,0,1 and dim M is 0,0,1,1,1,2",
+  "window": "weights 1, 2, 4, 6, 10, 12",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "dim S [0, 0, 0, 0, 0, 1]; dim M [0, 0, 1, 1, 1, 2] at weights [1, 2, 4, 6, 10, 12]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.3b",
+  "claim": "Oracle: monomials E4^a E6^b give dim M_k for every even k <= 120",
+  "window": "even k in [0,120]",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "61 of 61 weights agree"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.3c",
+  "claim": "The even k <= 120 with dim S_k = 0 are {0, 2, 4, 6, 8, 10, 14}",
+  "window": "even k in [0,120]",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "dim S_k = 0 at k = [0, 2, 4, 6, 8, 10, 14]; dim S_16 = 1"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.3d",
+  "claim": "Primes p >= 5 with dim S_{p-1} = 0 are {5, 7, 11}; 13 is the first prime with dim S_{p-1} > 0",
+  "window": "primes p <= 1000",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "p >= 5 with dim S_{p-1} = 0: [5, 7, 11]; first with dim > 0: 13 (dim S_12 = 1)"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.4a",
+  "claim": "tau(n), n <= 2500, by two routes; known values",
+  "window": "n <= 2500",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "2500 of 2500 agree; tau(11) = 534612; tau(13) = -577738; tau(2500) = 719654867415880000"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.4b",
+  "claim": "Multiplicativity, Hecke recursion at prime powers, Deligne bound; corrupted copy refused",
+  "window": "n <= 2500",
+  "gates": 4,
+  "bad": [],
+  "obs": [
+   "4433 coprime pairs, 35 prime powers, 367 primes: 0 failures; mutant refused"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.4c",
+  "claim": "Seven classical congruences as remembered",
+  "window": "n <= 2500 (sub-window n <= 2000 printed)",
+  "gates": 7,
+  "bad": [],
+  "obs": [
+   "(i) holds; (ii) holds; (iii) holds; (iv) holds; (v) holds; (vi) holds; (vii) holds; least 2-adic valuation on n = 1 mod 8: 11"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.4d",
+  "claim": "Form search tau(n) = n^a sigma_b(n) mod l and the vanishing form, l in {2,3,5,7,11,13,23,691}",
+  "window": "n <= 2500 prime to l",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "forms per l {2: 4, 3: 9, 5: 5, 7: 4, 11: 0, 13: 0, 23: 0, 691: 6}; vanishing form holds at [3, 7, 23]; l = 11 and 13: 0 forms"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.4e",
+  "claim": "tau(p) mod p on S6; primes p <= 2500 with p | tau(p)",
+  "window": "p <= 2500",
+  "gates": 2,
+  "bad": [],
+  "obs": [
+   "tau(p) mod p on S6 = [0, 0, 0, 0, 1, 8]; p | tau(p) for p <= 2500: [2, 3, 5, 7, 2411]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.5a",
+  "claim": "lcm of the lane weights is 60; primes with (p-1) | 60",
+  "window": "divisors of 60",
+  "gates": 3,
+  "bad": [],
+  "obs": [
+   "lcm = 60; 12 divisors; primes [2, 3, 5, 7, 11, 13, 31, 61]"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.5b",
+  "claim": "Recorded: even k <= 120 with VSC(k) inside S6",
+  "window": "even k <= 120",
+  "gates": 1,
+  "bad": [],
+  "obs": [
+   "22 weights: [2, 4, 6, 8, 10, 12, 14, 20, 24, 26, 34, 38, 50, 62, 68, 74, 76, 86, 94, 98, 114, 118]; largest 118"
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "P3.6a",
+  "claim": "Anchor re-read of the cited records in the upload texts",
+  "window": "uploads",
+  "gates": 0,
+  "bad": [],
+  "obs": [
+   "not run: inputs absent"
+  ],
+  "status": "BLOCKED(the uploads Prime_family_forced and the skill text are not present in this session)"
+ }
+]

@@ -1,0 +1,381 @@
+N8 [CRAM run with offline exact-integer parts]
+##### PART 0: preflight of six configurations (setup print + T05, T08b, O8, T03f) before any data #####
+=== CRAM setup: C_B8: five sisters + extension lanes (17, 19) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 2806790368472772
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_star adj/low', 'K_signed', 'boundary_X']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_60061: five sisters + 60,061 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 60061  d = gcd(M, a) = 1     guards lanes []                 reduced modulus a/d = 60061
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 521915282727068604
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap 60061', 'transduce 34, 10, 7066, 4']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_ext17: five sisters + extension lane 17 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap 17', 'transduce 34, 10']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   6390/6390
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_sis34: five sisters + sister 34 ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  sister 34     d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 17
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 147725808866988
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['K_overlap 34', 'transduce 34, 10']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_none: five sisters only (negative control for target 34) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 260    d = gcd(M, a) = 130   guards lanes [2, 5, 13]         reduced modulus a/d = 2
+  sister 365    d = gcd(M, a) = 5     guards lanes [5]                reduced modulus a/d = 73
+  sister 584    d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 292
+  sister 819    d = gcd(M, a) = 273   guards lanes [3, 7, 13]         reduced modulus a/d = 3
+  sister 242    d = gcd(M, a) = 22    guards lanes [2, 11]            reduced modulus a/d = 11
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 8689753462764
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['transduce 34 refusal']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   4294/4294
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+=== CRAM setup: C_blocks: sisters (38, 51, 65, 77) + extension lanes (17, 19) ===
+contract module: /tmp/claude-0/s/331309591101/scratchpad/replay/repo/AGENTS.md sha256 8d52b69b92443a948afd5fb85cccf6250daf65c563c605571a22273a9cd8f1ea
+primary tray S6 = [2, 3, 5, 7, 11, 13], M = 30030 (closed; only internal split 2730 x 11)
+  sister 38     d = gcd(M, a) = 2     guards lanes [2]                reduced modulus a/d = 19
+  sister 51     d = gcd(M, a) = 3     guards lanes [3]                reduced modulus a/d = 17
+  sister 65     d = gcd(M, a) = 65    guards lanes [5, 13]            reduced modulus a/d = 1
+  sister 77     d = gcd(M, a) = 77    guards lanes [7, 11]            reduced modulus a/d = 1
+  extension lane 17 (rides on S6, gcd(M,17) = 1)
+  extension lane 19 (rides on S6, gcd(M,19) = 1)
+  coverage: union of guarded primes = [2, 3, 5, 7, 11, 13] (lane 2 and lane 11 hooked: True)
+  readability: R = lcm(A_i/d_i) = 291281690377
+  starting offset: the written state of each source row (x as written); no lane starts at 0 by choice
+  declared carried registers: none
+  K reads / transductions this script runs: ['readable 17, 19']
+  control/check: distinct primary tuples                  30030
+  control/check: T05 incompatible pair refused            True
+  control/check: T08b single-tray step refused            True
+  control/check: O8 foreign splice refused                True
+  control/check: T03f off-by-one caught                   8486/8486
+  control/check: oracle (transduction, boundary read)     agree
+  all four controls ran and passed: ['T05', 'T08b', 'O8', 'T03f']
+
+== N8.1a ==
+  claim: Star-pair identity K_read = e(g - s) mod A = floor(X/M) mod A on [-2MA, 2MA) for M in 6, 36, 210, both orientations (T01x)
+  window: six windows, 363,456 integers [offline]
+  GATE a1 window sizes, total ok | got ([168, 120, 5328, 5040, 177240, 175560], 363456) | want ([168, 120, 5328, 5040, 177240, 175560], 363456)
+  GATE a2 mismatches ok | got 0 | want 0
+  GATE a3 extended-Euclid route mismatches, inverse = -e ok | got (0, [True, True, True, True, True, True]) | want (0, [True, True, True, True, True, True])
+  observed: 363456 integers, 0 mismatches by both routes; pow(M,-1,A) = -e mod A on 6 of 6 pairs
+
+== N8.1b ==
+  claim: Signed boundary read X_hat = g + M*K_s equals X exactly on the central period (|K| <= (A-1)/2), M*A integers per window
+  window: six windows [offline]
+  GATE b1 exact counts ok | got [42, 30, 1332, 1260, 44310, 43890] | want [42, 30, 1332, 1260, 44310, 43890]
+  GATE b2 other X: X_hat = X mod MA, j counts ok | 
+  recorded: b3 whole-window fraction 90864/363456 = 1/4: True (the literal 'whole window' reading is not observed; N8.D1)
+  GATE mutant b4 unsigned read recovers exactly [0, MA) ok | refused as it must be: set equals [0, MA) in 6 of 6 windows
+  observed: exact on 90864 of 363456 (= 1/4); j counts M(A+1)/2, MA, MA, M(A-1)/2
+
+== N8.1c ==
+  claim: Wrong orientation K' = (-e)(g - s) mod A agrees only where K = 0 mod A
+  window: six windows [offline]
+  GATE c2 agree, disagree ok | got (2016, 361440) | want (2016, 361440)
+  GATE mutant c3 fails in every window ok | refused as it must be: 
+  GATE c4 successor formula on predecessor pair is the same mutant ok | 
+  observed: mutant agrees on 2016, disagrees on 361440 of 363456
+
+== N8.1d ==
+  claim: S6 star pair both orientations: K = floor(X/M) mod A, boundary read X exact through the lift, wrong orientation refused (T01)
+  window: C_B8; 200,000 LCG integers of [-10^12, 10^12] + boundary list
+  GATE d1-d4 failures ok | got {} | want {}
+  GATE d5 sign-swapped mutant = independent class count ok | {'adj': 200035, 'low': 200036} vs {'adj': 200035, 'low': 200036}
+  GATE d6 no-lift mutant = independent class count ok | {'adj': 199952, 'low': 199956} vs {'adj': 199952, 'low': 199956}
+  recorded: n_b = 51 boundary values; checks 400102 (source's T01: 400,052, printed beside, not reproduced); active-rung histogram {901830930: 199956, 30030: 95}
+  observed: 200051 sources x 2 orientations: 0 failures; sign-swap wrong on {'adj': 200035, 'low': 200036}, no-lift wrong on {'adj': 199952, 'low': 199956}
+
+== N8.2a ==
+  claim: Order-34 boundary triple: X = -1, 0, 30,030 give (q17, phase34) = (16,33), (0,0), (1,8), phase10 = 9, 0, 0 (T37)
+  window: definition and three contract configurations
+  GATE a1 definition ok | got ([(16, 33), (0, 0), (1, 8)], [9, 0, 0]) | want ([(16, 33), (0, 0), (1, 8)], [9, 0, 0])
+  GATE a2 C_60061 ok | got [(16, 33, 9), (0, 0, 0), (1, 8, 0)] | want [(16, 33, 9), (0, 0, 0), (1, 8, 0)]
+  GATE a2 C_ext17 ok | got [(16, 33, 9), (0, 0, 0), (1, 8, 0)] | want [(16, 33, 9), (0, 0, 0), (1, 8, 0)]
+  GATE a2 C_sis34 ok | got [(16, 33, 9), (0, 0, 0), (1, 8, 0)] | want [(16, 33, 9), (0, 0, 0), (1, 8, 0)]
+  GATE a3 M mod 34, h_34, 60061 mod 17, mod 34 ok | got (8, 17, 0, 17) | want (8, 17, 0, 17)
+  recorded: a4 R14.out (replay of check_quantum_transport34): x = -1/34 present True, cx_plus_d 5/17 present True (MENTIONED: 34 = 2*17 and h_34 = 17)
+  observed: (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34
+
+== N8.2b ==
+  claim: X mod 34 = (r + 8 q17) mod 34 for every signed X with the 17 reading declared
+  window: X in [-255,255, 255,255) (one full period), C_60061, C_ext17, C_sis34
+  GATE b1/b3 C_60061 ok | readable(34) True, disagreements 0 of 510510 (all ingested states admitted)
+  GATE b1/b3 C_ext17 ok | readable(34) True, disagreements 0 of 510510 (all ingested states admitted)
+  GATE b1/b3 C_sis34 ok | readable(34) True, disagreements 0 of 510510 (all ingested states admitted)
+  GATE b2 distinct (X mod M, q17) ok | got 510510 | want 510510
+  GATE b4 repository reader k = 15(u - r) mod 17; 8*15 mod 17; M mod 34 ok | got (0, 1, 8) | want (0, 1, 8)
+  GATE mutant b5 -k and multiplier 9 ok | refused as it must be: 480480 and 480480 of 510510
+  observed: 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480
+
+== N8.2c ==
+  claim: What a missing guard lets through, and the collision witnesses
+  window: C_none stride, the window, witnesses
+  GATE c1 C_none refuses 34 ok | 1003 of 1003 refused; message ['gate 3 readability: no single sister resolves target 34 (h = 17); declare a sister at 17']
+  GATE c2 unguarded g mod 34 wrong ok | got 480480 | want 480480
+  GATE mutant c3 wrong multiplier / sign-swapped ok | refused as it must be: 480480, 480480
+  GATE c4 0 vs M*60061: readings, phase34, K mod 34 ok | got ((0, 0), (0, 0), 0, 0, 0, 17) | want ((0, 0), (0, 0), 0, 0, 0, 17)
+  GATE c5 0 vs M(M+1) ok | got ((0, 0), 4) | want ((0, 0), 4)
+  GATE c6 1 vs 30031 (oracle and C_ext17) ok | got (1, 1, 1, 9, 0, 1, 1, 9) | want (1, 1, 1, 9, 0, 1, 1, 9)
+  GATE c7 splice refused at O8; unadmitted arithmetic gives 8, not 0 ok | gate 4 (O8): SameSource / event binding failed; phase34 8
+  observed: C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8
+
+== N8.2d ==
+  claim: Far sources, the repository script's ten sources, the ordered tray
+  window: 20,001 signed sources up to 10^150 in C_60061 and C_ext17; ten sources in C_60061
+  GATE d1 disagreements (40,002 ingests) ok | got 0 | want 0
+  GATE d2 ordered tray = [X mod b] ok | got [] | want []
+  GATE d3 0 vs M*60061 differ only in target 3; M(M+1) first target ok | got ([2], 0, 2, 4) | want ([2], 0, 2, 4)
+  recorded: rung histogram of the far sources (C_60061): {0: 1, 5: 20000}
+  observed: 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b
+
+== N8.3a ==
+  claim: Rung t, read from (M, A_t), wraps at X = j*M*A_t while rung t+1 resolves K = j*A_t (document formulation, T03b)
+  window: t = 0, 1, 2 gated, t = 3, 4 recorded, j = 1, 2, 3, both signs [offline]
+  GATE a1 digits A_0..A_5 ok | got [5, 9, 18, 36, 72, 144] | want [5, 9, 18, 36, 72, 144]
+  recorded: t = 3 j = 1: wrap True, rung t+1 resolves True, mirror True
+  recorded: t = 3 j = 2: wrap True, rung t+1 resolves True, mirror True
+  recorded: t = 3 j = 3: wrap True, rung t+1 resolves True, mirror True
+  recorded: t = 4 j = 1: wrap True, rung t+1 resolves True, mirror True
+  recorded: t = 4 j = 2: wrap True, rung t+1 resolves True, mirror True
+  recorded: t = 4 j = 3: wrap True, rung t+1 resolves True, mirror True
+  GATE a2 a3 a4 a5 (9, 9, 3, 9) ok | got [9, 9, 3, 9] | want [9, 9, 3, 9]
+  GATE mutant a6 a7 a8 (9 of 9 each) ok | refused as it must be: [9, 9, 9]
+  observed: rung t wraps 9 of 9, rung t+1 resolves 9 of 9, mirror 9 of 9; digits 5, 9, 18, 36, 72, 144
+
+== N8.3b ==
+  claim: The contract's lifted pair (formulation C): binding, its own alias boundary, the no-lift control
+  window: the 9 X of N8.3a and negatives; X = j*P_(t+1)
+  GATE b1 18 states bound and exact ok | got 18 | want 18
+  recorded: bound rung index (t, j, positive, rung): [(0, 1, True, 1), (0, 1, False, 1), (0, 2, True, 1), (0, 2, False, 1), (0, 3, True, 1), (0, 3, False, 1), (1, 1, True, 1), (1, 1, False, 1), (1, 2, True, 1), (1, 2, False, 1), (1, 3, True, 1), (1, 3, False, 1), (2, 1, True, 2), (2, 1, False, 2), (2, 2, True, 2), (2, 2, False, 2), (2, 3, True, 2), (2, 3, False, 2)]
+  GATE b2 alias at j*P_(t+1): hand pair wraps, contract binds above and reads K = j ok | got 9 | want 9
+  recorded: b3 t = 0: document capacity M*A_t = 9 digits, contract capacity P_t*A_t = 9 digits; lifted pair of rung t at X = M*A_t reads K = 0 (true 30031): wrap
+  recorded: b3 t = 1: document capacity M*A_t = 14 digits, contract capacity P_t*A_t = 18 digits; lifted pair of rung t at X = M*A_t reads K = 30030 (true 30030): exact
+  recorded: b3 t = 2: document capacity M*A_t = 23 digits, contract capacity P_t*A_t = 36 digits; lifted pair of rung t at X = M*A_t reads K = 30030 (true 30030): exact
+  GATE mutant b4 no-lift rung-0 read silent 0 ok | refused as it must be: 3 of 3
+  recorded: no-lift state admit(): ['gate 4 (T03f): defect D_260 != 0', 'gate 4 (T03f): defect D_365 != 0', 'gate 4 (T03f): defect D_260 != 0']
+  observed: 18 of 18 bound exactly; alias boundary 9 of 9 lifted; no-lift reads 0 on 3 of 3; admit of star-dropped state: gate 4 (T03f): defect D_260 != 0
+
+== N8.4a ==
+  claim: B8 setup: C8 = 9,699,690, 69 single classes, ball 70, counts, d_min = 3
+  window: codewords of [0, 30,030) [offline]
+  GATE a1 C8 and blocks ok | got (9699690, 9699690, [38, 51, 65, 77]) | want (9699690, 9699690, [38, 51, 65, 77])
+  GATE a2 counts ok | got (69, 70, 2072070, 1940, 58258200, 60330270) | want (69, 70, 2072070, 1940, 58258200, 60330270)
+  GATE a3 codewords distinct, singles distinct, none a codeword ok | got (30030, 2072070, 0) | want (30030, 2072070, 0)
+  GATE a4 max agree, d_min, formula mismatches ok | got (5, 3, 0) | want (5, 3, 0)
+  recorded: agree-set histogram {0: 5136, 1: 11386, 2: 9146, 3: 3522, 4: 738, 5: 101}; unordered codeword pairs at distance 3: N3 = 1307269
+  observed: C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3
+
+== N8.4b ==
+  claim: H1 (70 lanewise hypotheses) heals all 2,072,070 single-fault words, 0 wrong, 0 ambiguous
+  window: exhaustive [offline]
+  GATE b1 ok | got {'correct': 2072070, 'wrong': 0, 'amb': 0, 'empty': 0} | want {'correct': 2072070, 'wrong': 0, 'amb': 0, 'empty': 0}
+  GATE b2 classes healed 30030 of 30030 ok | got 69 | want 69
+  GATE b3 passing hypothesis is the injected one; b4 oracle agrees ok | got (2072070, 2072070) | want (2072070, 2072070)
+  GATE mutant b5 halved delta set leaves EMPTY ok | refused as it must be: 1051050 empty words
+  observed: 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty
+
+== N8.4c ==
+  claim: H2 (4-block leave-one-out) heals all single faults; H1 = H2
+  window: exhaustive [offline]
+  GATE c1 leave-one-out products, min > M ok | got ([255255, 190190, 149226, 125970], True) | want ([255255, 190190, 149226, 125970], True)
+  GATE c2 ok | got {'correct': 2072070, 'wrong': 0, 'amb': 0, 'empty': 0} | want {'correct': 2072070, 'wrong': 0, 'amb': 0, 'empty': 0}
+  GATE c3 H2 = H1 on singles and clean; c4 localised lane = injected ok | got (2102100, 2072070) | want (2102100, 2072070)
+  GATE mutant c5 no one-lane filter gives AMBIGUOUS ok | refused as it must be: 592930 ambiguous words
+  GATE c6 C_blocks: coverage, d, a, readable 17, 19 ok | guarded [2, 3, 5, 7, 11, 13]
+  observed: H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous
+
+== N8.4d ==
+  claim: No false corrections on the 30,030 clean words (T10u)
+  window: clean words [offline] + contract Model S
+  GATE d1 H1 CLEAN alone, H2 one candidate = own address ok | 
+  GATE mutant d2 without the no-fault hypothesis: EMPTY on all ok | refused as it must be: 30030 of 30030 empty
+  GATE d3 contract admits the clean words ok | got 30030 | want 30030
+  observed: 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty
+
+== N8.4e ==
+  claim: Lane 19 dropped: 1,513,050 words ambiguous or empty (T10m; NEGATIVE CONTROL)
+  window: H1 on lanes {2..17} [offline]
+  GATE e1 P7 ambiguous-or-empty, healed ok | got (1513050, 18480) | want (1513050, 18480)
+  GATE e2 P8: lane-19 faults leave the 7-lane word clean (CLEAN alone on 30030 of 30030, so 540540 pass through); ambiguous-or-empty ok | got (30030, 540540, 1513050) | want (30030, 540540, 1513050)
+  GATE e3 oracle unique iff H1' heals ok | got 1531530 | want 1531530
+  recorded: e4 non-unique by lane {2: 30030, 3: 60060, 5: 120120, 7: 180180, 11: 300300, 13: 360360, 17: 462000}; wrong 0, empty 0, ambiguous 1513050
+  GATE e5 blocks without lane 19 ok | got ([255255, 10010, 7854, 6630], True) | want ([255255, 10010, 7854, 6630], True)
+  GATE mutant e6 first-passing decoder gives WRONG ok | refused as it must be: 1051050 wrong, by lane {2: 0, 3: 0, 5: 0, 7: 44044, 11: 213122, 13: 331884, 17: 462000}
+  recorded: lane 17 dropped: ambiguous or empty 1563870 / 1591590
+  recorded: lane 2 dropped: ambiguous or empty 177660 / 2042040
+  recorded: lane 3 dropped: ambiguous or empty 441160 / 2012010
+  recorded: lane 5 dropped: ambiguous or empty 1022940 / 1951950
+  recorded: lane 7 dropped: ambiguous or empty 1387404 / 1891890
+  recorded: lane 11 dropped: ambiguous or empty 1625134 / 1771770
+  recorded: lane 13 dropped: ambiguous or empty 1658250 / 1711710
+  observed: lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed
+
+== N8.4f ==
+  claim: Detect-only: 60,330,270 single and double fault words all fail the no-fault check (T10d)
+  window: exhaustive [offline]; contract Model R on singles, clean and a stride of doubles
+  GATE f1 flagged singles, doubles, every class ok | got (2072070, 58258200, True) | want (2072070, 58258200, True)
+  GATE f2 clean admitted ok | got 30030 | want 30030
+  GATE f3 contract Model R refusals by gate ok | got {'T03f': 2072070, 'clean admit': 30030, 'double T03f': 601400} | want {'T03f': 2072070, 'clean admit': 30030, 'double T03f': 601400}
+  GATE f4 numpy NF = contract on every routed word ok | got (2703500, 2703500) | want (2703500, 2703500)
+  GATE mutant f5 (i)(ii) seven-lane codes flag all singles, miss some doubles ok | refused as it must be: {'{2..17}': (1531530, 1531530, 1818042), '{2..13,19}': (1591590, 1591590, 1702986)}
+  GATE mutant f5 (iii) S6 alone flags no single (every word a codeword) ok | refused as it must be: 1051050 of 1051050 pass as codewords
+  GATE mutant f5 (iv) one check lane misses ok | refused as it must be: 17 only: singles missed 540540, doubles missed 1818042; 19 only: 480480, 1702986
+  recorded: Model S gate classification on the stride: {'T05 S6': 10850, 'T03f ext': 10540}
+  observed: 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean
+
+== N8.4g ==
+  claim: Alias barrier C8/19 = 510,510: Y in [30,030, 510,510) rejected; 510,510 is the first alias
+  window: Y exhaustive [offline]
+  GATE g1 ok | got (510510, 510510, 510510) | want (510510, 510510, 510510)
+  GATE g2 rejected in [30030, 510510) ok | got 480480 | want 480480
+  GATE g3 first passing Y, candidate, hypothesis lane, all of [510510, 540540) pass ok | got (510510, 0, 19, 30030) | want (510510, 0, 19, 30030)
+  GATE g4 per-lane barriers ok | got [(2, 4849845, 0, True), (3, 3233230, 0, True), (5, 1939938, 0, True), (7, 1385670, 0, True), (11, 881790, 0, True), (13, 746130, 0, True), (17, 570570, 0, True), (19, 510510, 0, True)] | want [(2, 4849845, 0, True), (3, 3233230, 0, True), (5, 1939938, 0, True), (7, 1385670, 0, True), (11, 881790, 0, True), (13, 746130, 0, True), (17, 570570, 0, True), (19, 510510, 0, True)]
+  recorded: g5 Y in [30030, 1,100,000) within distance 1 of a legitimate word: 150150
+  GATE mutant g6 check lane 19 dropped accepts or heals below 510510 ok | refused as it must be: 480480 words
+  observed: 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered
+
+== N8.4h ==
+  claim: H1 through the contract on X = 211*i (690,690 admissions)
+  window: 143 X x 69 classes x 70 hypotheses, Model R
+  GATE h1 contract = numpy NF ok | got 690690 | want 690690
+  GATE h2 passing set = {injected} ok | got 9867 | want 9867
+  GATE h3 clean: no-fault alone ok | got 143 | want 143
+  GATE mutant h4 next-lane healer heals fewer ok | refused as it must be: 0 of 9867
+  observed: 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0
+
+== N8.4i ==
+  claim: Double faults within distance 1 of another codeword = 6 * N3
+  window: all 1,940 double classes [offline]
+  GATE i1 miscorrected = 6*N3 ok | got (7843614, 7843614) | want (7843614, 7843614)
+  recorded: i2 miscorrected 7843614 (13477/100100 of 58258200), detected-uncorrectable 50414586
+  observed: miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586
+
+== N8.5a ==
+  claim: 9,970 and 40,000 are at Hamming distance 2 in B8, 3 with lane 23
+  window: the pair
+  GATE a1 difference, differing lanes ok | got (30030, [17, 19]) | want (30030, [17, 19])
+  GATE a2 deltas (9, 9) ok | got (9, 9, (16, 5), (8, 14)) | want (9, 9, (16, 5), (8, 14))
+  GATE a3 lane 23 ok | got (3, 11) | want (3, 11)
+  observed: differ only on 17 and 19 (deltas 9, 9); lane 23 gives 3 vs 11, distance 3
+
+== N8.5b ==
+  claim: B8 has distance 2 on [0, 65,536); B8 + {23} has distance 3
+  window: all D in [1, 65,535]; brute force on X = 1009*i
+  GATE b1 min distance B8, B8+23; brute-force mismatches ok | got (2, 3, 0) | want (2, 3, 0)
+  recorded: b2 differences with six-lane agreement [30030, 39270, 43890, 46410, 51870, 60060]; unordered pairs at distance 2: 121686; 30030 among them: True
+  GATE b3 nine-lane agree max ok | got 6 | want 6
+  GATE b4 min (n-2)-subset products ok | got (30030, False, 510510, True) | want (30030, False, 510510, True)
+  GATE b5 worst-case 7-lane product B8 vs B8+23 (equal: 'raise' not observed, N8.D3) ok | got (510510, 510510) | want (510510, 510510)
+  recorded: smallest prime separating D = 30030 outside L8: 23
+  observed: B8 distance 2 (six D values, 121686 pairs), B8+23 distance 3
+
+== N8.5c ==
+  claim: Exact 16-bit undetected / ambiguous counts for B8 and B8 + {23}
+  window: 65,536 words x all single and double classes [offline]
+  GATE c1 B8: singles undetected 0; doubles undetected = 2 * pairs2 > 0; (9970, 40000) among them ok | got (0, 243372, True, True) | want (0, 243372, True, True)
+  GATE c2 B8+23: 0 and 0 over 3458 classes ok | got (0, 0, 3458) | want (0, 0, 3458)
+  GATE c3 ball keys: B8+23 all distinct; B8 words in two balls = 2 * pairs2 ok | got (6029312, 6029312, 4587520, 243372) | want (6029312, 6029312, 4587520, 243372)
+  GATE mutant c4 membership without lane 19 agreement admits out-of-range doubles ok | refused as it must be: 12111942 admitted vs 243372
+  recorded: B8 16-bit single-fault words in two balls: 243372; key collisions 243372 of 4587520
+  observed: B8: 0 undetected singles, 243372 undetected doubles; B8+23: 0 and 0
+
+##### SUMMARY #####
+RESULT N8.1a PASS | gates 3, mismatches 0 | 363456 integers, 0 mismatches by both routes; pow(M,-1,A) = -e mod A on 6 of 6 pairs
+RESULT N8.1b PASS | gates 3, mismatches 0 | exact on 90864 of 363456 (= 1/4); j counts M(A+1)/2, MA, MA, M(A-1)/2
+RESULT N8.1c PASS | gates 3, mismatches 0 | mutant agrees on 2016, disagrees on 361440 of 363456
+RESULT N8.1d PASS | gates 3, mismatches 0 | 200051 sources x 2 orientations: 0 failures; sign-swap wrong on {'adj': 200035, 'low': 200036}, no-lift wrong on {'adj': 199952, 'low': 199956}
+RESULT N8.2a PASS | gates 5, mismatches 0 | (16,33), (0,0), (1,8); phase10 9, 0, 0; same in C_60061, C_ext17, C_sis34
+RESULT N8.2b PASS | gates 6, mismatches 0 | 0 disagreements on 510510 X in each of 3 configurations; mutants wrong on 480480 and 480480
+RESULT N8.2c PASS | gates 7, mismatches 0 | C_none refuses 1003 of 1003; unguarded wrong on 480480 of 510510; splice refused at O8 and would read 8
+RESULT N8.2d PASS | gates 3, mismatches 0 | 40002 far ingests 0 disagreements, highest rung 5; ten sources' trays equal X mod b
+RESULT N8.3a PASS | gates 3, mismatches 0 | rung t wraps 9 of 9, rung t+1 resolves 9 of 9, mirror 9 of 9; digits 5, 9, 18, 36, 72, 144
+RESULT N8.3b PASS | gates 3, mismatches 0 | 18 of 18 bound exactly; alias boundary 9 of 9 lifted; no-lift reads 0 on 3 of 3; admit of star-dropped state: gate 4 (T03f): defect D_260 != 0
+RESULT N8.4a PASS | gates 4, mismatches 0 | C8 9699690; 69, 70, 2072070, 1940, 58258200, 60330270; d_min 3
+RESULT N8.4b PASS | gates 4, mismatches 0 | 2072070 correct, 0 wrong, 0 ambiguous, 0 empty; halved mutant leaves 1051050 empty
+RESULT N8.4c PASS | gates 5, mismatches 0 | H2 2072070 correct; H1 = H2 on 2102100 words; no-filter mutant leaves 592930 ambiguous
+RESULT N8.4d PASS | gates 3, mismatches 0 | 30030 of 30030 clean, 0 false corrections; without the no-fault hypothesis 30030 empty
+RESULT N8.4e PASS | gates 5, mismatches 0 | lane 19 dropped: 1513050 ambiguous or empty of 1531530, 18480 healed
+RESULT N8.4f PASS | gates 7, mismatches 0 | 60330270 of 60330270 flagged; contract refuses 2072070 singles and 601400 stride doubles at T03f, admits 30030 clean
+RESULT N8.4g PASS | gates 5, mismatches 0 | 480480 of 480480 rejected; first alias 510510 -> X = 0 via lane 19; per-lane barriers as registered
+RESULT N8.4h PASS | gates 4, mismatches 0 | 690690 admissions agree with numpy; 9867 of 9867 healed through the contract; next-lane mutant heals 0
+RESULT N8.4i PASS | gates 1, mismatches 0 | miscorrected 7843614 = 6 * 1307269; detected-uncorrectable 50414586
+RESULT N8.5a PASS | gates 3, mismatches 0 | differ only on 17 and 19 (deltas 9, 9); lane 23 gives 3 vs 11, distance 3
+RESULT N8.5b PASS | gates 4, mismatches 0 | B8 distance 2 (six D values, 121686 pairs), B8+23 distance 3
+RESULT N8.5c PASS | gates 4, mismatches 0 | B8: 0 undetected singles, 243372 undetected doubles; B8+23: 0 and 0
+nodes 22, FAIL 0

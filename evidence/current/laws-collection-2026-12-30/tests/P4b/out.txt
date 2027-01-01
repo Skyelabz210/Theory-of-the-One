@@ -1,0 +1,53 @@
+P4b [offline exact-integer batch (not a CRAM run)]
+
+== P4b.1 ==
+  claim: The sieve to 2,000,003 agrees with trial division (n <= 20,000) and with Miller-Rabin (every 61st n up to 2,000,003)
+  window: n <= 2,000,003
+  GATE disagreements with trial division ok | got [] | want []
+  GATE disagreements with Miller-Rabin ok | got [] | want []
+  observed: 0 disagreements over 20001 integers (trial division) and 32460 integers (Miller-Rabin); 148934 primes in the table
+
+== P4b.2 ==
+  claim: SG flag count for p <= 10^6 with the partner searched in the whole table is 7,746 = 7,742 (P5.2b on W) + 4 (p = 2, 3, 5, 11); a second count in an independent set agrees
+  window: p <= 10^6; partner <= 2,000,001
+  GATE SG flags (table lookup) ok | got 7746 | want 7746
+  GATE SG flags (independent set) ok | got 7746 | want 7746
+  GATE SG flags below 17 ok | got [2, 3, 5, 11] | want [2, 3, 5, 11]
+  observed: SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W
+
+== P4b.3 ==
+  claim: The window effect: 4,324 SG flags have 2p + 1 <= 1,000,100 (P4's recorded value, equal to the safe-prime count), 3,422 have a larger partner
+  window: p <= 10^6
+  GATE SG flags with 2p + 1 <= 1,000,100 ok | got 4324 | want 4324
+  GATE safe primes <= 10^6 ok | got 4324 | want 4324
+  GATE SG flags with 2p + 1 > 1,000,100 ok | got 3422 | want 3422
+  recorded: largest SG prime <= 10^6 is 999809 with partner 1999619; smallest SG flag with partner above 1,000,100 is 500333
+  observed: 4324 + 3422 = 7746 SG flags; 4324 safe primes
+
+== P4b.4 ==
+  claim: The other seven flags of P4.3b recomputed in the full table equal P4's recorded values
+  window: p <= 10^6
+  GATE seven flags ok | got {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'safe': 4324} | want {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'safe': 4324}
+  observed: flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}
+
+== P4b.5 ==
+  claim: The eight flags on W = primes 17 <= p <= 10^6 equal P5.2b's printed counts
+  window: 17 <= p <= 10^6
+  GATE flags on W ok | got {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321} | want {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321}
+  observed: flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321}
+
+== P4b.6 ==
+  claim: Forcing statements over all 7,746 SG flags: p > 3 has p = 2 mod 3; p > 5 has p mod 5 in {1, 3, 4}
+  window: 7,746 SG primes
+  GATE SG p > 3 with p mod 3 != 2 ok | got [] | want []
+  GATE SG p > 5 with p mod 5 not in {1,3,4} ok | got [] | want []
+  observed: 0 exceptions among 7746 SG primes; p = 3 is the SG prime with p = 0 mod 3
+
+##### SUMMARY #####
+RESULT P4b.1 PASS | gates 2, mismatches 0 | 0 disagreements over 20001 integers (trial division) and 32460 integers (Miller-Rabin); 148934 primes in the table
+RESULT P4b.2 PASS | gates 3, mismatches 0 | SG flags 7746 (independent recount 7746); 4 of them are < 17 and 7742 are on W
+RESULT P4b.3 PASS | gates 3, mismatches 0 | 4324 + 3422 = 7746 SG flags; 4324 safe primes
+RESULT P4b.4 PASS | gates 1, mismatches 0 | flags in the full table: {'twin-lower': 8169, 'twin-upper': 8169, 'cousin-lower': 8144, 'cousin-upper': 8144, 'sexy-lower': 16386, 'sexy-upper': 16386, 'SG': 7746, 'safe': 4324}
+RESULT P4b.5 PASS | gates 1, mismatches 0 | flags on W: {'twin-lower': 8166, 'twin-upper': 8166, 'cousin-lower': 8141, 'cousin-upper': 8142, 'sexy-lower': 16382, 'sexy-upper': 16384, 'SG': 7742, 'safe': 4321}
+RESULT P4b.6 PASS | gates 2, mismatches 0 | 0 exceptions among 7746 SG primes; p = 3 is the SG prime with p = 0 mod 3
+nodes 6, FAIL 0
