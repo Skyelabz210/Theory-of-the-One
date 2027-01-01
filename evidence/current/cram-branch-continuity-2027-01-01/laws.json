@@ -1,0 +1,226 @@
+[
+  {
+    "id": "BC01",
+    "source": "A",
+    "status": "live",
+    "result": "signed",
+    "rule": "For a signed source, add d and then −d. The boundary returns exactly, including at zero. Primary equality alone cannot certify integer equality."
+  },
+  {
+    "id": "BC02",
+    "source": "A",
+    "status": "live",
+    "result": "signed",
+    "rule": "For d,q>0, floor(X/d) mod q = floor((X mod dq)/d), including negative X and shared factors. A single covering read is required."
+  },
+  {
+    "id": "BC03",
+    "source": "A",
+    "status": "oracle",
+    "result": "multipliers",
+    "rule": "Multiplication modulo 30030 has 5760 units, 24269 nonzero nonunits and the zero map. Only units admit unrestricted multiplicative division."
+  },
+  {
+    "id": "BC04",
+    "source": "P",
+    "status": "oracle",
+    "result": "seam",
+    "rule": "9360 is the first positive multiple of 36 and 260 with 37 dividing its successor. Its cube equals itself modulo 30030. Its square projects onto lanes 7 and 11."
+  },
+  {
+    "id": "BC05",
+    "source": "I",
+    "status": "oracle",
+    "result": "closure_control",
+    "rule": "For T,P≥2, h=T/(gcd(T,P)gcd(T,P+1)). With C0=lcm(T,P), C1=lcm(T,P+1), gcd(C0,C1)=T and C0 C1=T h P(P+1)."
+  },
+  {
+    "id": "BC06",
+    "source": "I",
+    "status": "live",
+    "result": "dual_closures",
+    "rule": "At h=1 and X=0 modulo T, two signed quotient coordinates determine the class on the T-zero coset of the adjacent closure. Invalid epoch and partial lock fail."
+  },
+  {
+    "id": "BC07",
+    "source": "I",
+    "status": "oracle",
+    "result": "signed_shadow_shifts",
+    "rule": "For g=X mod P and Y=X−d(P+1), the quotient changes by −d+floor((g−d)/P). Upper residue stays fixed and lower changes by −2d."
+  },
+  {
+    "id": "BC08",
+    "source": "I",
+    "status": "derived",
+    "result": null,
+    "rule": "Shifting by P(P+1) leaves the seat and upper tray fixed and changes the lower tray by 2 modulo P−1. A finite set of tray residues has a common period."
+  },
+  {
+    "id": "BC09",
+    "source": "II",
+    "status": "live",
+    "result": "hidden",
+    "rule": "A=16380 and B=9565920 agree on the primary ring. The B−A step at depths 30030,121,1331 has periods 1,11,121."
+  },
+  {
+    "id": "BC10",
+    "source": "III",
+    "status": "live",
+    "result": "hidden",
+    "rule": "For H=89546577120, shifts 13H and 121H preserve the declared visible signature. The relative phase pair has 121×13 distinct states in the calibrated grid."
+  },
+  {
+    "id": "BC11",
+    "source": "III",
+    "status": "live",
+    "result": "beats_increment_and_period",
+    "rule": "Under H, the difference of the p and q floor quotients advances by H/p−H/q modulo 121. Across S6, five pairs have period 121, nine have 11 and one has 1."
+  },
+  {
+    "id": "BC12",
+    "source": "III",
+    "status": "live",
+    "result": "signed",
+    "rule": "Since 1365=1 modulo 22, (X mod 22 − X mod 1365) mod 22 reads floor(X/1365) mod 22. A diagnostic independent of the standard sheet convention."
+  },
+  {
+    "id": "BC13",
+    "source": "III",
+    "status": "oracle",
+    "result": "star_roots",
+    "rule": "36·37−1=11³ and 3·36²−1=23·13² imply paired prime-power targets. Roots of 6n(n−1)+1 are 126,1206 mod 1331 and 67,103 mod 169."
+  },
+  {
+    "id": "BC14",
+    "source": "III",
+    "status": "oracle",
+    "result": "factorial_oracle_checks",
+    "rule": "To remove k! from its product with a Stirling number of the second kind mod p^e, read at p^(e+v_p(k!)), divide the exact power, and invert the remaining unit."
+  },
+  {
+    "id": "BC15",
+    "source": "III",
+    "status": "oracle",
+    "result": "page_52_candidates",
+    "rule": "The literal 13-place reconstruction and the stored integer differ by 1872000. They agree mod 13 and disagree mod 169. Arithmetic alone cannot select the transcription."
+  },
+  {
+    "id": "BC16",
+    "source": "III",
+    "status": "derived",
+    "result": null,
+    "rule": "The reduced capacity for 840 is 4. Either sister 8 or 72 supplies that depth, while prime sisters 17 and 53 do not. This concerns level readability."
+  },
+  {
+    "id": "BC17",
+    "source": "A",
+    "status": "oracle",
+    "result": "times_four",
+    "rule": "Multiplication by four on Z/15015 has 1332 points of period six and 13320 of period thirty. Two natural reductions each occupy only 1300 slots modulo 1332."
+  },
+  {
+    "id": "BC18",
+    "source": "A",
+    "status": "derived",
+    "result": null,
+    "rule": "Writing X=r+MK, a residue of K modulo b/gcd(b,M) suffices for X mod b. One sister must cover that period. Joint capacity does not alone authorize a query."
+  },
+  {
+    "id": "BC19",
+    "source": "A",
+    "status": "derived",
+    "result": null,
+    "rule": "If a=cM+e and gcd(M,a)=1, −ce is the inverse of M modulo a exactly when e²=1 mod a."
+  },
+  {
+    "id": "BC20",
+    "source": "A",
+    "status": "derived",
+    "result": null,
+    "rule": "At a primitive root ζ of odd order d, T_n=ζ^(n²)/∏_{j=1}^n(1+ζ^j)² has T_(n+d)=T_n/4. Exact summation multiplies the first block by 4/3."
+  },
+  {
+    "id": "BC21",
+    "source": "A",
+    "status": "reported",
+    "result": null,
+    "rule": "For three order-seven summands the raw denominator zero counts at order d count multiples of d in [n+1,2n], [n,2n−1], [n+1,2n+1]. Whole-series cancellation needs a separate argument."
+  },
+  {
+    "id": "BC22",
+    "source": "A",
+    "status": "derived",
+    "result": null,
+    "rule": "The graph Laplacian with one source and uniform sink has net source 1_{0 in D}−|D|/V on D. The resulting flux depends on the chosen graph and region."
+  },
+  {
+    "id": "BC23",
+    "source": "A",
+    "status": "derived",
+    "result": null,
+    "rule": "For Hermitian H the Cayley transform (I−iH)(I+iH)^−1 is unitary. Bare powers of the cycle Laplacian generally fail that check."
+  },
+  {
+    "id": "BC24",
+    "source": "Q",
+    "status": "reported",
+    "result": null,
+    "rule": "The partition count at 6 is 11 and the smallest-parts total is 26. The second rank moment 80 reconciles these through 6·11−80/2."
+  },
+  {
+    "id": "BC25",
+    "source": "Q",
+    "status": "reported",
+    "result": null,
+    "rule": "For z ↦ (1−z+z²)/(1−z−z²), a quadratic root of the denominator can exist without the trajectory ever hitting it. The study records 19 as a miss."
+  },
+  {
+    "id": "BC26",
+    "source": "R",
+    "status": "derived",
+    "result": null,
+    "rule": "For consecutive self-lifts P ↦ P(P+1), the next anchor after a=P+1 is a²−a+1. Every prime q>3 dividing that next anchor is 1 modulo 6. The first anchor is exceptional."
+  },
+  {
+    "id": "BC27",
+    "source": "R",
+    "status": "reported",
+    "result": null,
+    "rule": "In 1217 prime anchors from 38 through 10000, exactly 15 have primitive subset {2,5,13} among S6. The equal-subset conditional comparison predicts 283/20."
+  },
+  {
+    "id": "BC28",
+    "source": "R",
+    "status": "reported",
+    "result": null,
+    "rule": "In ten million new square-index trials the anchor and positive twin counts overlap 658 times. Blockwise independence predicts 870.4688 without masks and 662.0171 with masks through 997."
+  },
+  {
+    "id": "BC29",
+    "source": "II",
+    "status": "reported",
+    "result": null,
+    "rule": "A seven-phase selector reduced total absolute error by 299185 microdays over 78 holdout intervals of modeled Venus conjunctions. This is exploratory."
+  },
+  {
+    "id": "BC30",
+    "source": "I",
+    "status": "reported",
+    "result": null,
+    "rule": "Keep page 24 candidate 9100 separate from page 55b candidate 9360. The numerical closure 10660 does not establish an inscription or intent."
+  },
+  {
+    "id": "BC31",
+    "source": "III",
+    "status": "reported",
+    "result": null,
+    "rule": "Adding parity to an odd modulus preserves reduced-class occupancy for odd prime inputs. Prime 2 can alter first-hit times when included."
+  },
+  {
+    "id": "BC32",
+    "source": "III",
+    "status": "oracle",
+    "result": "star_roots",
+    "rule": "With B12=−691/2730, adding reciprocals of the five S6 primes other than 11 gives 1. The omitted prime signals the Bernoulli denominator convention."
+  }
+]
