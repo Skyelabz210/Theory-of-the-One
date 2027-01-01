@@ -248,7 +248,9 @@ if __name__=='__main__':
     n=0
     for p in S6:
         for cc in (1,2,8,27):
-            for e in (-1,1): a=p*(cc*M+e); n+= (M//p*(-e*cc*p))%a==1
+            for e in (-1,1):
+                A=p*p*(cc*M+e); d=gcd(M,A); a=A//d   # the p^2 seat, its lock d = p and its reduced modulus a = p(cM+e)
+                n+= (M//d*(-e*cc*d))%a==1           # the by-inspection value against the reduced modulus, as the contract reads it
     rec('R12 prime power seats: by-inspection value right on the reduced modulus, of 48',0,n,n==0)
     def conf(s,ext=()):
         try: cf=ct.Config(s,ext); ct.run_controls(cf); return 'four controls pass'
@@ -260,7 +262,7 @@ if __name__=='__main__':
         x=(i*450885+7*i)%(M*(M-1)); g=x%M
         for p in S6:
             for d in range(1,p):
-                h=(g+d*E[p])%M; kl=(x%lo-h)%lo; ku=(h-x%up)%up; tot+=1; two+= kl!=ku; seat5+= (x-h)%5!=0 or (x-h)%13!=0
+                h=(g+d*E[p])%M; kl=(x%lo-h)%lo; ku=(h-x%up)%up; tot+=1; two+= kl!=ku; one+= (x%up-h)%gcd(M,up)!=0; seat5+= (x-h)%5!=0 or (x-h)%13!=0
     rec('R12 wrong primary value refused inside the lift: one-sided 30031, both flanks',(0,tot),(one,two),two==tot); print('    the older one-sided lift has one read of K and nothing to compare it with; the seat locks 5 and 13 alone see',seat5,'of',tot,'; must agree when nothing is wrong:',all((x%lo-x%M)%lo==(x%M-x%up)%up for x in range(0,M*(M-1),450899)))
     print('\n== R13 transform length')
     def plen(m):
