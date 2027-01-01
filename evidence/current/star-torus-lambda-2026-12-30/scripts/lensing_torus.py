@@ -59,4 +59,4 @@ if __name__ == "__main__":
     q = push((1, 2, 0, 7)) / push(m); say(f"E5 half strength gives {ppm(q / 10**6, 4)} of the push", abs(q - Fr(1, 2)) <= Fr(15, 200)); say("E6 falls with b", push((1, 1, 0, 5)) > push(m) > push((1, 1, 0, 9)) > push((1, 1, 0, 11)))
     q = push((1, 1, 1, 7)) / push(m); say(f"E7 axis 37 over axis 36 = {ppm(q / 10**6, 4)}", abs(q - 1) <= Fr(5, 100)); say("E8 mean position moved toward against the uniform run", R[m][2] < R[0, 1, 0, 7][2])
     print("push x b at b = 5, 7, 9, 11:", [ppm(push((1, 1, 0, b)) * b) for b in (5, 7, 9, 11)])
-    print(f"\nclaims failed as written: {failed or 'none'}\nKILL conditions hit: {len(kill)} {kill}   ({int(time.time()-t0)} s)")
+    print(f"\nclaims failed as written: {failed or 'none'}\nKILL conditions hit: {len(kill)} {kill}   ({int(time.time()-t0)} s)"); raise SystemExit(1 if kill else 0)
