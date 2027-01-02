@@ -1,3 +1,7 @@
+# Observables and laws, 1 January 2027
+
+The [register](current/laws-collection-2026-12-30/observability-2027-01-01/REGISTER.md) indexes the primary and parallel experiments with their original outcomes. [Replay and scope](current/laws-collection-2026-12-30/observability-2027-01-01/README.md) include the independent branch findings and new observer tests.
+
 # Order-34 integrated checkpoint
 
 **8 December 2026.** The degree-145 replay uses 146 authentic readings and reaches radius 0.981000000006. At degree 1,617 Lean proves the signed native truncation bound and the executable preserves the earlier radius of 0.800000000006. Each has a signed Rust producer receipt, a separate Arb check and measured execution costs. [Reduced-prefix handoff](../docs/reviews/order34-reduced-prefix.md)
