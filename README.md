@@ -2,6 +2,8 @@
 
 > **Research draft.** Active coherence review and formal verification. See [evidence status](evidence/STATUS.md) for the scope of checked results.
 
+[Observables and laws register](evidence/current/laws-collection-2026-12-30/observability-2027-01-01/README.md) collects the parallel experiments, source conditions and 1 January 2027 replay.
+
 **Configurable Residue Arithmetic Machines**  
 Anthony Diaz (Acid) · Research repository
 

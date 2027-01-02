@@ -1,0 +1,232 @@
+{
+  "symbolic_count_matrix": [
+    [
+      "b*(b + 1)*(b + 2)*(b + 3)/24",
+      "b*(b - 1)*(b + 1)*(11*b + 18)/24",
+      "b*(b - 1)*(b + 1)*(11*b - 18)/24",
+      "b*(b - 3)*(b - 2)*(b - 1)/24"
+    ],
+    [
+      "b*(b - 1)*(b + 1)*(b + 2)/24",
+      "b*(b + 1)*(11*b**2 - 5*b + 6)/24",
+      "b*(b - 1)*(11*b**2 + 5*b + 6)/24",
+      "b*(b - 2)*(b - 1)*(b + 1)/24"
+    ],
+    [
+      "b*(b - 2)*(b - 1)*(b + 1)/24",
+      "b*(b - 1)*(11*b**2 + 5*b + 6)/24",
+      "b*(b + 1)*(11*b**2 - 5*b + 6)/24",
+      "b*(b - 1)*(b + 1)*(b + 2)/24"
+    ],
+    [
+      "b*(b - 3)*(b - 2)*(b - 1)/24",
+      "b*(b - 1)*(b + 1)*(11*b - 18)/24",
+      "b*(b - 1)*(b + 1)*(11*b + 18)/24",
+      "b*(b + 1)*(b + 2)*(b + 3)/24"
+    ]
+  ],
+  "S": [
+    [
+      [
+        "10/9",
+        "0",
+        "0",
+        "-1/9"
+      ],
+      [
+        "0",
+        "11",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "11",
+        "0"
+      ],
+      [
+        "-1/9",
+        "0",
+        "0",
+        "10/9"
+      ]
+    ],
+    [
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "10",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "10",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    [
+      [
+        "5/4",
+        "-1/4",
+        "0",
+        "0"
+      ],
+      [
+        "-1/4",
+        "45/4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "45/4",
+        "-1/4"
+      ],
+      [
+        "0",
+        "0",
+        "-1/4",
+        "5/4"
+      ]
+    ],
+    [
+      [
+        "5/4",
+        "0",
+        "-1/4",
+        "0"
+      ],
+      [
+        "0",
+        "45/4",
+        "0",
+        "-1/4"
+      ],
+      [
+        "-1/4",
+        "0",
+        "45/4",
+        "0"
+      ],
+      [
+        "0",
+        "-1/4",
+        "0",
+        "5/4"
+      ]
+    ]
+  ],
+  "partitions": [
+    {
+      "grouping": "0000",
+      "labels": 1,
+      "reversible": true,
+      "certificate": 0
+    },
+    {
+      "grouping": "0001",
+      "labels": 2,
+      "reversible": true,
+      "certificate": 1
+    },
+    {
+      "grouping": "0010",
+      "labels": 2,
+      "reversible": true,
+      "certificate": 0
+    },
+    {
+      "grouping": "0011",
+      "labels": 2,
+      "reversible": true,
+      "certificate": 2
+    },
+    {
+      "grouping": "0012",
+      "labels": 3,
+      "reversible": false,
+      "certificate": null
+    },
+    {
+      "grouping": "0100",
+      "labels": 2,
+      "reversible": true,
+      "certificate": 0
+    },
+    {
+      "grouping": "0101",
+      "labels": 2,
+      "reversible": true,
+      "certificate": 3
+    },
+    {
+      "grouping": "0102",
+      "labels": 3,
+      "reversible": false,
+      "certificate": null
+    },
+    {
+      "grouping": "0110",
+      "labels": 2,
+      "reversible": true,
+      "certificate": 0
+    },
+    {
+      "grouping": "0111",
+      "labels": 2,
+      "reversible": true,
+      "certificate": 1
+    },
+    {
+      "grouping": "0112",
+      "labels": 3,
+      "reversible": true,
+      "certificate": 1
+    },
+    {
+      "grouping": "0120",
+      "labels": 3,
+      "reversible": true,
+      "certificate": 0
+    },
+    {
+      "grouping": "0121",
+      "labels": 3,
+      "reversible": false,
+      "certificate": null
+    },
+    {
+      "grouping": "0122",
+      "labels": 3,
+      "reversible": false,
+      "certificate": null
+    },
+    {
+      "grouping": "0123",
+      "labels": 4,
+      "reversible": false,
+      "certificate": null
+    }
+  ],
+  "binary_words_checked": 106496,
+  "probabilistic_sensors_checked": 3328,
+  "gap_0011": "-(a0 - a3)*(a1 - a2)*(b - 1)*(b + 1)*(b**2 + 1)*(a0 - a1 - a2 + a3)/(288*b**8)",
+  "centered_gap_0124_minus_0234": "-m*n*(b - 1)*(b + 1)*(m - n)*(m + n)/(36*b**9)",
+  "gap_0011_five_addends": "(b - 1)**3*(b + 1)**2*(b**2 + 1)/(2880*b**11)",
+  "four_addends_b2_sensor_0_0_half_1": "-5/98304"
+}
