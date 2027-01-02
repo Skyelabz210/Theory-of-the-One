@@ -1,0 +1,59 @@
+PASS general closure defect 139101 pairs, 10535 locked, 128566 refusals, 63210 signed witnesses
+NO FULL LOCK 36 h 65
+PASS coordinate bijection P=364 A=7 B=73 classes=511 seat=1820 flank=18980 rung=132860
+PASS coordinate bijection P=584 A=146 B=9 classes=1314 seat=37960 flank=2340 rung=341640
+PASS coordinate bijection P=819 A=63 B=41 classes=2583 seat=16380 flank=10660 rung=671580
+PASS off-lock coordinate mutant 
+PASS signed carry wrap and window read 37480 signed step checks
+PASS lower flank mutant and oversized window refuse 
+shadow collision P=584: X=0 vs X=341640 -> same 584/585; lower= 2
+PASS grid row bijection iff station count coprime to 13 
+PASS transposed 7/9 grids and 819 bridge 1820=7*260, 2340=9*260, 16380=63*260
+PASS flank shadow distinguishes one full rung alias 
+period 116 split 4 13 missing 5 null steps 20 closure 2340 least multiple shell 1624 multiplier 14
+period 117 split 13 2 missing 10 null steps 130 closure 15340 least multiple shell 819 multiplier 7
+period 148 split 4 1 missing 65 null steps 260 closure 38740 least multiple shell 740 multiplier 5
+period 177 split 1 2 missing 130 null steps 130 closure 23140 least multiple shell 8319 multiplier 47
+period 178 split 2 1 missing 130 null steps 260 closure 46540 least multiple shell 1780 multiplier 10
+period 364 split 52 5 missing 1 null steps 52 closure 18980 least multiple shell 364 multiplier 1
+period 378 split 2 1 missing 130 null steps 260 closure 98540 least multiple shell 14364 multiplier 38
+period 399 split 1 20 missing 13 null steps 13 closure 5200 least multiple shell 14364 multiplier 36
+period 584 split 4 65 missing 1 null steps 4 closure 2340 least multiple shell 584 multiplier 1
+period 780 split 260 1 missing 1 null steps 260 closure 203060 least multiple shell 780 multiplier 1
+period 819 split 13 20 missing 1 null steps 13 closure 10660 least multiple shell 819 multiplier 1
+period 2392 split 52 1 missing 5 null steps 260 closure 622180 least multiple shell 4784 multiplier 2
+period 6585 split 5 2 missing 26 null steps 130 closure 856180 least multiple shell 72435 multiplier 11
+period 11960 split 260 1 missing 1 null steps 260 closure 3109860 least multiple shell 11960 multiplier 1
+F3 alternative Van Stone list, both closures: [364, 584]
+F2 interval ledger records 19
+F2 XUL_A 1195740 364 multiple True j signed 73
+F2 PAL_LOUNS 1359540 364 multiple True j signed 3
+F2 20 x 819 (Linden and Bricker calendar) 16380 364 multiple True j signed -7
+F2 Venus-Mercury almanac, Dresden 30c-33c 2340 364 multiple False j signed -1
+F2 Calendar Round 18980 364 multiple False j signed 73
+F2 eclipse table total (codex) 11960 364 multiple False j signed -70
+F8 codex_values.csv same-site dedup date pairs 136 multiple 10660 1 multiple 16380 1 multiple 819 3 multiple 820 1
+F8 exact 10660 0
+F8 monument_values.csv same-site dedup date pairs 228 multiple 10660 0 multiple 16380 2 multiple 819 2 multiple 820 4
+F8 exact 10660 0
+PASS 9360 eclipse station in preexisting transcription [{'station': '54', 'leaf': '55b', 'column_0based': '3', 'corrected_upper': '9360', 'corrected_advance': '177', 'transcribed_upper': '9360', 'transcribed_upper_advance': '177', 'transcribed_lower_step': '177', 'lower_minus_corrected_advance': '0', 'transcribed_coefficient': '12', 'transcribed_day': 'Lamat'}]
+eclipse final corrected_upper 11958 transcribed_upper 11958 date-corrected closure in reading README separately 11959; nominal 11960
+Venus F46 [236, 326, 576, 584] seat [236, 326, 576, 0] upper [236, 326, 576, 584] lower [236, 326, 576, 1]
+Venus F47 [820, 910, 1160, 1168] seat [236, 326, 576, 0] upper [235, 325, 575, 583] lower [237, 327, 577, 2]
+Venus F48 [1404, 1494, 1744, 1752] seat [236, 326, 576, 0] upper [234, 324, 574, 582] lower [238, 328, 578, 3]
+Venus F49 [1988, 2078, 2328, 2336] seat [236, 326, 576, 0] upper [233, 323, 573, 581] lower [239, 329, 579, 4]
+Venus F50 [2572, 2662, 2912, 2920] seat [236, 326, 576, 0] upper [232, 322, 572, 580] lower [240, 330, 580, 5]
+PASS F50 black numeral row 
+PASS red black recurrences 
+PASS schedule repair closes all intervals 
+PASS old Rust schedule is not 4:1 
+old 122-round final span 71240 mod260 0 equivalent to two long blocks, not a short block; total 305 rounds minus 20 mod260 0
+F4 conjunction 301-window n=86 min=-2.586 max=+2.254 mean=+0.360 within1=31
+F4 short position 1 max intermediate absolute drift n=86 min=+2.247 max=+7.035 mean=+4.597 within1=0
+F4 short position 2 max intermediate absolute drift n=86 min=+2.512 max=+7.035 mean=+4.694 within1=0
+F4 short position 3 max intermediate absolute drift n=86 min=+2.444 max=+5.352 mean=+4.037 within1=0
+F4 short position 4 max intermediate absolute drift n=86 min=+2.141 max=+6.555 mean=+4.481 within1=0
+F4 short position 5 max intermediate absolute drift n=86 min=+2.566 max=+6.555 mean=+4.292 within1=0
+main contract controls {'distinct primary tuples': 30030, 'T05 incompatible pair refused': True, 'T08b single-tray step refused': True, 'O8 foreign splice refused': True, 'T03f off-by-one caught': '6390/6390', 'oracle (transduction, boundary read)': 'agree'}
+PASS no-carried live signed reversal 48
+ALL NEW MATHEMATICAL AND RUNTIME CHECKS PASS. Empirical tests scoped as printed.

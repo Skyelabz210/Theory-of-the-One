@@ -1,0 +1,34 @@
+CONTROLS F24 depth (1366560, 819, 1331) {'distinct primary tuples': 30030, 'T05 incompatible pair refused': True, 'T08b single-tray step refused': True, 'O8 foreign splice refused': True, 'T03f off-by-one caught': '4294/4294', 'oracle (transduction, boundary read)': 'agree'}
+F24 capacities [(2, 5), (3, 2), (5, 1), (7, 1), (11, 3), (13, 1)]
+F24 FD PASS 856 successes 4904 refusals
+F24 FD 2 (56, 40, 24) (264, 280, 296)
+F24 FD 3 (40, 16, 0) (280, 304, 320)
+F24 FD 5 (32, 0, 0) (288, 320, 320)
+F24 FD 7 (48, 0, 0) (272, 320, 320)
+F24 FD 11 (256, 168, 80) (64, 152, 240)
+F24 FD 13 (96, 0, 0) (224, 320, 320)
+CONTROLS beats (30030,) {'distinct primary tuples': 30030, 'T05 incompatible pair refused': True, 'T08b single-tray step refused': True, 'O8 foreign splice refused': True, 'T03f off-by-one caught': '4294/4294', 'oracle (transduction, boundary read)': 'agree'}
+BEAT DISTRIBUTION 3 5 {0: 2, 1: 4, 2: 2}
+BEAT DISTRIBUTION 3 7 {0: 2, 1: 3, 2: 2, 3: 3, 4: 2}
+BEAT DISTRIBUTION 3 11 {0: 2, 1: 2, 2: 2, 3: 3, 4: 2, 5: 3, 6: 2, 7: 2, 8: 2}
+BEAT DISTRIBUTION 3 13 {0: 2, 1: 2, 2: 2, 3: 3, 4: 2, 5: 2, 6: 2, 7: 3, 8: 2, 9: 2, 10: 2}
+BEAT DISTRIBUTION 5 7 {0: 6, 1: 12, 2: 6}
+BEAT DISTRIBUTION 5 11 {0: 4, 1: 7, 2: 6, 3: 6, 4: 6, 5: 7, 6: 4}
+BEAT DISTRIBUTION 5 13 {0: 4, 1: 5, 2: 6, 3: 7, 4: 4, 5: 7, 6: 6, 7: 5, 8: 4}
+BEAT DISTRIBUTION 7 11 {0: 8, 1: 15, 2: 14, 3: 15, 4: 8}
+BEAT DISTRIBUTION 7 13 {0: 6, 1: 12, 2: 12, 3: 12, 4: 12, 5: 12, 6: 6}
+BEAT DISTRIBUTION 11 13 {0: 30, 1: 60, 2: 30}
+BEAT GAP vs HOLTE 3 5 gap 2 current amplitude 14/30375
+BEAT GAP vs HOLTE 5 7 gap 2 current amplitude 17/85750
+BEAT GAP vs HOLTE 11 13 gap 2 current amplitude 142/2924207
+BEAT GAP vs HOLTE 3 7 gap 4 current amplitude 55/166698
+BEAT GAP vs HOLTE 7 11 gap 4 current amplitude 247/2739198
+VOID [5760, 6336, 2456, 428, 34, 1]
+VOID complement subsets 32 PASS
+A5 inferred periods (260, 365, 584, 819, 242) gcds [130, 5, 2, 273, 22] h [2, 73, 292, 3, 11] R 9636 L 289369080
+SAT early counterexample mod3: prime 2 fills class 2 at 2; mod6 the corresponding unit class 5 fills at 5
+F52 digit witness [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 0, 0, 0, 0] literal 8071275789473684112000 CSV 8071275789473682240000 difference 1872000 mod169 156 0
+CONTROLS F52 candidate sources (30030, 169) {'distinct primary tuples': 30030, 'T05 incompatible pair refused': True, 'T08b single-tray step refused': True, 'O8 foreign splice refused': True, 'T03f off-by-one caught': '4294/4294', 'oracle (transduction, boundary read)': 'agree'}
+F52 digit-derived lane13 0 mod169 156 primary 4680
+F52 CSV lane13 0 mod169 0 primary 24570
+F52 audit PASS (source discrepancy, not a corrected reading)

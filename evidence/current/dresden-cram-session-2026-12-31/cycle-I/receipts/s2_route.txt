@@ -1,0 +1,108 @@
+seed 20261231
+
+Q1  split theorem, every count T from 2 to 200, every period P from 2 to 700 with T | P(P + 1)
+PASS Q1  10535 pairs (T, P), 538999 solutions (a, b), set equality in every one
+PASS Q1 mutant a = -b  fails in 6189 of 6189
+PASS Q1 addition (found while writing this run): equal counts  139101 pairs: dropping gcd(P,T) rounds and gcd(P,T) days closes T exactly when T | P(P + 1)
+
+Q2  Venus against 260
+PASS Q2  67600 pairs tried, 260 close the 260; days used [0, 4, 8, 12, 16, 20] ...
+  drop  1 days with a = [] rounds
+  drop  2 days with a = [] rounds
+  drop  3 days with a = [] rounds
+  drop  4 days with a = [4, 69, 134, 199] rounds
+  drop  8 days with a = [8, 73, 138, 203] rounds
+  drop 12 days with a = [12, 77, 142, 207] rounds
+
+Q3  null step 585 over the whole rung 584 x 585
+PASS Q3  341640 of 341640
+PASS Q3 mutants 584 and 583  0 and 0 of 341640 keep the upper neighbour
+
+Q4  where 36 comes from
+PASS Q4  36 = lcm(260,585)/gcd(260,585) = 4 x 585/65; 36 divisors of 2,340 searched
+
+Q5  two readings of n GC - j CF
+PASS Q5  1314 classes, 1314 different numbers = every multiple of 260 below 341640
+PASS Q5 far out  20,000 random n and j up to a thousand million each way: both neighbours give the winding, on 584 and on 36
+
+Q6  the page's three offsets
+PASS Q6 the page alone gives the unit  offsets [4680, 7020, 4680], greatest common part 2340
+  control, j in 0..3: 36 of 1314 multiples of 260 = 2/73; three or more of four by chance = 2288/28398241 = 1 in 12411
+  control, j in -4..4: 81 of 1314 multiples of 260 = 9/146; three or more of four by chance = 406053/454371856 = 1 in 1118
+  nearest reading of 9,100: n, j = (4, 61) ; 9,100/260 = 35 ; 9,360/260 = 36 ; 9,360 = 4 corrections
+
+Q7  month places
+PASS Q7  places of 18 Kayab, 18 Uo, 13 Mac, 3 Xul read j = 0, 2, 3, 4; the 73 places are all different
+  control: three of the other 72 places all inside j = 1..4: 4 of 59640 = 1 in 14910
+
+Q8  closing rung
+PASS Q8  the 260, 360 and 365 counts alone pick the shell 584; no Venus number goes in
+  split: {260: (4, 65), 360: (8, 45), 365: (73, 5), 780: (4, 195), 2340: (4, 585), 2920: (584, 5)} (part on 584, part on 585)
+  least shell closing each set, with what is left over (rung / lcm):
+    (260,): 39, left over 6
+    (365,): 145, left over 58
+    (360,): 80, left over 18
+    (260, 365): 364, left over 7
+    (260, 360): 584, left over 73
+    (360, 365): 584, left over 13
+    (260, 360, 365): 584, left over 1
+    (260, 364): 104, left over 6
+    (260, 819): 819, left over 41
+    (260, 360, 365, 780): 584, left over 1
+    (260, 360, 365, 364): 53144, left over 1181
+    (260, 360, 365, 819): 53144, left over 1181
+    (260, 365, 584): 584, left over 9
+  control, each period moved by up to 5: 10 of 1331 triples close on a product of two neighbours = 1 in 133
+  control, each period moved by up to 10: 42 of 9261 triples close on a product of two neighbours = 1 in 220
+  control, each period moved by up to 20: 291 of 68921 triples close on a product of two neighbours = 1 in 236
+  control, each period moved by up to 40: 2058 of 531441 triples close on a product of two neighbours = 1 in 258
+
+Q9  layout of F30c to F33c: 4 columns, 5 rows, 9 stations 13 days apart
+  day-sign steps from Ahau at the head of each row: [[0, 17, 14, 11, 8], [5, 2, 19, 16, 13], [10, 7, 4, 1, 18], [15, 12, 9, 6, 3]]
+PASS Q9  180 steps; all 20 day signs once; in each row the 36 stops visit all 36 seats once
+PASS Q9 each column is one null step  column c sits at seat c of 584 with the 585 reading still; 260 comes home after the fourth column
+PASS Q9 control, 7 stations  total 1820, signs met 20, column 455
+PASS Q9 control, 8 stations  total 2080, signs met 5, column 520
+PASS Q9 control, 10 stations  total 2600, signs met 2, column 650
+PASS Q9 control, 11 stations  total 2860, signs met 20, column 715
+
+Q11  the older 36/37 table repeats, and the lower neighbour 35 agrees
+PASS Q11 table
+PASS Q11 lower neighbour  every X below 46620: 37 and 35 each give the winding
+PASS Q11 seam
+  why three periods share seat 8 on 36: 73 mod 36 = 1 , 260 mod 36 = 8 , 46 mod 9 = 1 ; so 8 x 73, 260 x 73 and 46 x 260 all read 8: [8, 8, 8]
+
+Q12  every divisor of 2,340 keeps its seat under a correction; which ones still tell the nine great cycles apart
+PASS Q12  12 of 36: [9, 18, 36, 45, 90, 117, 180, 234, 468, 585, 1170, 2340]
+  of these, coprime to the lock 65: [9, 18, 36] ; the largest is 36
+
+Q13  other table periods against the 260
+PASS Q13 classes  P mod 260 in [0, 39, 64, 104, 155, 195, 220, 259]
+     584 Venus              least day step   4, rounds dropped   4, STAR LOCK 4 | 65, correction 2340
+     585 null step          least day step  65, rounds dropped   3, no star lock
+     819 819-day count      least day step  13, rounds dropped  13, STAR LOCK 13 | 20, correction 10660
+     364 52 weeks           least day step  52, rounds dropped   2, STAR LOCK 52 | 5, correction 18980
+     365 year               least day step   5, rounds dropped  47, no star lock
+     360 tun                least day step  20, rounds dropped   5, no star lock
+     177 eclipse half-year  least day step   1, rounds dropped  47, no star lock
+     178                    least day step   2, rounds dropped 111, no star lock
+     148                    least day step   4, rounds dropped   7, no star lock
+    6585 Saros              least day step   5, rounds dropped   3, no star lock
+   11960 eclipse table      least day step 260, rounds dropped   1, STAR LOCK 260 | 1, correction 3109860
+     116 Mercury            least day step   4, rounds dropped  56, no star lock
+     780 Mars               least day step 260, rounds dropped   1, STAR LOCK 260 | 1, correction 203060
+     399 Jupiter            least day step   1, rounds dropped 101, no star lock
+     378 Saturn             least day step   2, rounds dropped  11, no star lock
+     117 9 x 13             least day step  13, rounds dropped  11, no star lock
+    2920 8 years            least day step  20, rounds dropped   4, no star lock
+   18980 Calendar Round     least day step 260, rounds dropped   1, STAR LOCK 260 | 1, correction 4935060
+FAIL Q13 prediction
+  periods up to 100,000 whose correction is 65-type shell 36, s x s x (P + 1) = 9,360: [584, 9359]
+  control: 27 of 900 periods from 100 to 999 have the star lock at all
+
+Q15  a slip of the brush against the 1 Ahau under the number
+PASS Q15  one dot or one bar too many or too few in any place moves the 260 count
+  whole-place changes that the 260 count cannot see: [260, 4680, 93600, 1872000] = 13 units in one place
+  9,100 = [0, 1, 5, 5, 0]  9,360 = [0, 1, 6, 0, 0]  difference 260 = one 260
+
+RESULT: 1 FAILED

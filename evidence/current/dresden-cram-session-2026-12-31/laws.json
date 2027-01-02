@@ -1,0 +1,494 @@
+[
+  {
+    "id": "DCS01",
+    "cycle": "I",
+    "status": "derived",
+    "title": "Adjacent-closure defect",
+    "rule": "h=T/(gcd(P,T)gcd(P+1,T)); C0=lcm(T,P), C1=lcm(T,P+1), R=hP(P+1); gcd(C0,C1)=T and C0*C1=T*R.",
+    "evidence": "139101 pairs, 10535 full locks, 128566 partial refusal; receipt new_verification.txt",
+    "report": "cycle-I/README.md",
+    "related_branch_register": [
+      "BC05"
+    ]
+  },
+  {
+    "id": "DCS02",
+    "cycle": "I",
+    "status": "derived",
+    "title": "Upper-null order",
+    "rule": "T/gcd(T,P+1)=s*h is the least positive number of P+1 steps restoring the T phase.",
+    "evidence": "139101 pairs; partial lock P=116 counterexample",
+    "report": "cycle-I/README.md",
+    "related_branch_register": [
+      "BC05"
+    ]
+  },
+  {
+    "id": "DCS03",
+    "cycle": "I",
+    "status": "live",
+    "title": "Full-lock coordinate read",
+    "rule": "At h=1 on T-zero coset, j=-(g/s) mod(P/s), n=-(v/f) mod((P+1)/f).",
+    "evidence": "Full-lock grids P=364,584,819; epoch or partial lock fails",
+    "report": "cycle-I/README.md",
+    "related_branch_register": [
+      "BC06"
+    ]
+  },
+  {
+    "id": "DCS04",
+    "cycle": "I",
+    "status": "derived",
+    "title": "Signed winding change",
+    "rule": "Y=X-d(P+1) implies floor(Y/P)-floor(X/P)=-d+floor((g-d)/P).",
+    "evidence": "37480 signed checks",
+    "report": "cycle-I/README.md",
+    "related_branch_register": [
+      "BC07"
+    ]
+  },
+  {
+    "id": "DCS05",
+    "cycle": "I",
+    "status": "derived",
+    "title": "Lower flank alias detector",
+    "rule": "A full rung P(P+1) leaves P and P+1 residues fixed but shifts P-1 by 2 mod(P-1).",
+    "evidence": "Explicit 584/585 collision; window decoder refusal",
+    "report": "cycle-I/README.md",
+    "related_branch_register": [
+      "BC08"
+    ]
+  },
+  {
+    "id": "DCS06",
+    "cycle": "I",
+    "status": "oracle",
+    "title": "Grid row coverage",
+    "rule": "Four-column row with N stations is bijective under step 13 iff gcd(N,13)=1.",
+    "evidence": "650 row checks",
+    "report": "cycle-I/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS07",
+    "cycle": "I",
+    "status": "derived",
+    "title": "819 bridge",
+    "rule": "lcm(91,117)=819 and lcm(1820,2340)=20*819=16380.",
+    "evidence": "First two closures are 7*260 and 9*260",
+    "report": "cycle-I/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS08",
+    "cycle": "I",
+    "status": "document",
+    "title": "9360 source witness",
+    "rule": "F55b station 54 contains 1.6.0.0=9360; F24 9100 was not amended.",
+    "evidence": "Manuscript crops in dccms; separate source readings",
+    "report": "cycle-I/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS09",
+    "cycle": "I",
+    "status": "negative",
+    "title": "Venus correction schedule",
+    "rule": "61,122,183,305 schedule is equivalent to five 61-round long blocks, not four long and one short; candidate 61,122,183,244,301 with -4,-4,-4,-4,-8.",
+    "evidence": "Both compatible with calendar phase; not production change",
+    "report": "cycle-I/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS10",
+    "cycle": "I",
+    "status": "negative",
+    "title": "Original Q13 miss",
+    "rule": "364 is a full lock; original s2 returns zero despite printed failure.",
+    "evidence": "Original paper replay receipt; do not infer all checks passed from process exit",
+    "report": "cycle-I/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS11",
+    "cycle": "II",
+    "status": "derived",
+    "title": "Dresden normalization",
+    "rule": "1820/260=7, 2340/260=9; 8*9=72, 72+1=73; 36*37-1=11³.",
+    "evidence": "F24 identity known to fit; bounded search 2..10000 post-selected",
+    "report": "cycle-II/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS12",
+    "cycle": "II",
+    "status": "live",
+    "title": "Single-sister quotient read",
+    "rule": "floor(X/t) mod m=(r_(tm)-r_t)/t using individually readable targets and exact public-factor division.",
+    "evidence": "2050 signed normalized flank readings and 410 reversible loops",
+    "report": "cycle-II/README.md",
+    "related_branch_register": [
+      "BC02"
+    ]
+  },
+  {
+    "id": "DCS13",
+    "cycle": "II",
+    "status": "live",
+    "title": "Normalized phase orbit",
+    "rule": "260*lcm(7,8,9,72,73)=9565920; +260 visits 36792 distinct phases at a fixed off-zero coset.",
+    "evidence": "Full live forward orbit and reversal",
+    "report": "cycle-II/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS14",
+    "cycle": "II",
+    "status": "live",
+    "title": "Equal primary displacements",
+    "rule": "A=16380 and B=9565920 displace primary residues only at 11 by +1; sheet advances +6.",
+    "evidence": "Twenty +819 steps versus seven +1366560 steps",
+    "report": "cycle-II/README.md",
+    "related_branch_register": [
+      "BC09"
+    ]
+  },
+  {
+    "id": "DCS15",
+    "cycle": "II",
+    "status": "live",
+    "title": "Relative cubic-shadow operator",
+    "rule": "H=B-A=9549540 divisible by M with v11(H)=1.",
+    "evidence": "One primary state, 11 mod121 phases, 121 mod1331 phases; reversal",
+    "report": "cycle-II/README.md",
+    "related_branch_register": [
+      "BC09"
+    ]
+  },
+  {
+    "id": "DCS16",
+    "cycle": "II",
+    "status": "live",
+    "title": "Deep shadow hierarchy",
+    "rule": "At depth 11^a, H has period 11^(a-1); phase elapsed read by exact division of calibrated residue difference.",
+    "evidence": "Full 14641-step forward/reverse orbit at 11^5; 11^6 refused",
+    "report": "cycle-II/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS17",
+    "cycle": "II",
+    "status": "live",
+    "title": "Calibrated lifted moves",
+    "rule": "B,37B,606060 preserve their specified views while traversing 1331 shadow phases; primary period 11.",
+    "evidence": "7986 transitions; no claim all three preserve all domains",
+    "report": "cycle-II/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS18",
+    "cycle": "II",
+    "status": "negative",
+    "title": "Single-sister readability",
+    "rule": "The reduced target h_b=b/gcd(M,b) must divide the reduced capacity of one admitted sister; sparse sisters do not jointly resolve 18720 or 131040.",
+    "evidence": "288 sister resolves both; no CRT join; 21024 resolves F24 and joint domain",
+    "report": "cycle-II/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS19",
+    "cycle": "II",
+    "status": "empirical",
+    "title": "Venus phase holdout",
+    "rule": "Selected phase 7 median model improves absolute loss by about 0.149% on chronological modeled-conjunction holdout.",
+    "evidence": "Not measured visibility; no physical law claim",
+    "report": "cycle-II/README.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS20",
+    "cycle": "III",
+    "status": "derived",
+    "title": "Dual seam",
+    "rule": "36*37-1=1331 and 3*36²-1=3887=23*169; 73²-4*1331=5 follows from first relation.",
+    "evidence": "Bounded post-selected seam search unique at 36 up to 10000",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC13"
+    ]
+  },
+  {
+    "id": "DCS21",
+    "cycle": "III",
+    "status": "live",
+    "title": "Lifted star-root separation",
+    "rule": "For S(n)=6n(n-1)+1, 2S(n)=3(2n-1)²-1; roots 67,103 mod169 differ by 36.",
+    "evidence": "+36, -36 and neighbor mutants; bright roots lifted at 11 and 13",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC13"
+    ]
+  },
+  {
+    "id": "DCS22",
+    "cycle": "III",
+    "status": "live",
+    "title": "Dual relative phase axes",
+    "rule": "H=lcm(M,9565920,1332,37,23)=89546577120. A=13H, C=121H preserve visible signature while moving 11³ and 13² independently.",
+    "evidence": "1573 joint cells, 3172 forward/inverse transitions and 12 commutator transitions",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC10"
+    ]
+  },
+  {
+    "id": "DCS23",
+    "cycle": "III",
+    "status": "live",
+    "title": "Beat clock shadow read",
+    "rule": "H0=3893329440 translates beat of p,q by H0/p-H0/q mod121; five pairs containing 11 have period121, nine others11, pair 2/13 period1.",
+    "evidence": "121 forward and reverse; unit beat increments recover elapsed phase",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC11"
+    ]
+  },
+  {
+    "id": "DCS24",
+    "cycle": "III",
+    "status": "live",
+    "title": "PhaseLock22 subtraction",
+    "rule": "P=1365=1 mod22 gives floor(X/P) mod22=(X mod22-X mod1365) mod22; +1365 advances parity and 11 together.",
+    "evidence": "132 reads at six signed origins; diagnostic not new primary split",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC12"
+    ]
+  },
+  {
+    "id": "DCS25",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Bernoulli exclusion",
+    "rule": "B12=-691/2730 and sum 1/p over {2,3,5,7,13} equals 1; only 11 fails (p-1)|12.",
+    "evidence": "Degrees 12 multiples not divisible by 10 repeat exclusion; exact rational check",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS26",
+    "cycle": "III",
+    "status": "live",
+    "title": "Factorial recovery",
+    "rule": "D=k!S; k!=p^v*u. S mod p^e from D mod p^(v+e) by exact division p^v then unit inverse.",
+    "evidence": "4470 success/14970 refusal normalized; 856 success/4904 refusal F24",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC14"
+    ]
+  },
+  {
+    "id": "DCS27",
+    "cycle": "III",
+    "status": "live",
+    "title": "Depth thresholds",
+    "rule": "72 supports depth (2³,3²), F24 depth (2⁵,3²), 1331 supplies 11³.",
+    "evidence": "FD recovery through k=7 for mod2 with F24 and through k=32 mod11 with 1331",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS28",
+    "cycle": "III",
+    "status": "derived",
+    "title": "Mock joint level",
+    "rule": "840 needs reduced capacity4; 8 or 72 covers; 1166/46410 do not.",
+    "evidence": "Old configuration read refused, current passed",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC16"
+    ]
+  },
+  {
+    "id": "DCS29",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Gauss square",
+    "rule": "For odd lane products, G(n)²=(-1/n)n; full n=15015 gives -15015.",
+    "evidence": "41 exact cyclotomic rings incl auxiliary n; 66030 live phase transitions",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS30",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Payload-shadow Gauss split",
+    "rule": "G(15015)=G(1365)G(11) in same ambient cyclotomic ring.",
+    "evidence": "Exact polynomial comparison",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS31",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Parity-twisted Gauss sum",
+    "rule": "For n=22 or 30030, ordinary G(n)=0, parity twist T(n)²=-44 or -60060 respectively.",
+    "evidence": "Exact cyclic cancellation versus reinforcement",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS32",
+    "cycle": "III",
+    "status": "live",
+    "title": "Ring extension",
+    "rule": "+M fixes S6 and advances 17 phases of 17M=510510.",
+    "evidence": "Actual shift only; Hamiltonian eigenvector test open",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS33",
+    "cycle": "III",
+    "status": "derived",
+    "title": "Pentagonal support",
+    "rule": "24e(k)+1=(6k-1)²; affine square formula requires gcd(24,m)=1. At odd n=3^a*m, support unrestricted on 3^a, affine square restricted on m.",
+    "evidence": "42 moduli, 72540 live steps; all class signed counts cancel in tested cases",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS34",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Unsigned chirp extinction",
+    "rule": "For odd n coprime to3, E(n)²=(-1/n)n*zeta_n^(-12^-1); if 3 divides odd n, E(n)=0.",
+    "evidence": "37 rings, 33995 live index states; G(15015) nonzero while E(15015)=0",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS35",
+    "cycle": "III",
+    "status": "negative",
+    "title": "1512 does not imply equal support",
+    "rule": "Pentagonal support size1512 mod15015 differs from local seventh-order square screen size1764 and actual finite-window index residues.",
+    "evidence": "Exact square indices; 1064/1060/1049 distinct residues; no coefficient replay claim",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS36",
+    "cycle": "III",
+    "status": "live",
+    "title": "Order-7 cone correction",
+    "rule": "For 36 split primes <400, kappa nonzero only 31,109,167,251,283,317; mu=(l/7)+2*kappa from parity and lane7.",
+    "evidence": "Independent cone enumeration; not all coefficient cells",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS37",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Partition lane transport",
+    "rule": "Euler recurrence independently computed in declared trays matches generating product. p(5n+4),p(7n+5),p(11n+6) vanish at matching primes.",
+    "evidence": "1201 coefficients, 18015 oracle comparisons",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS38",
+    "cycle": "III",
+    "status": "negative",
+    "title": "Lane13 simple progression",
+    "rule": "No r yields p(13n+r)=0 mod13 throughout tested 0..1200.",
+    "evidence": "Higher progressions and 13 operator remain open",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS39",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Void/complement density",
+    "rule": "Void counts are coefficients of product(p-1+t); complement density product384/1001.",
+    "evidence": "32 subsets, density interpretation",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS40",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Prime saturation",
+    "rule": "All 63 nonempty subsets tested at prime values <=470000. S6 fills464561; parity addition leaves final fill points unchanged in this window.",
+    "evidence": "39223 primes; at value100000 S6 5211/5760",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS41",
+    "cycle": "III",
+    "status": "negative",
+    "title": "Early parity counterexample",
+    "rule": "Prime2 is a unit mod3 and fills class2 at2; corresponding unit class5 mod6 waits until5.",
+    "evidence": "Universal all-horizons zero marginal parity claim not valid for prime2",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS42",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Primorial anchor",
+    "rule": "Primorial-plus-one prime chain fails first at full S6: 30031=59*509.",
+    "evidence": "Adjacent anchor need not be prime",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS43",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Schedule capacity",
+    "rule": "For inferred (260,365,584,819,242), reduced lcm9636 and joint lcm289369080.",
+    "evidence": "242 inferred from report, not independently attested in manuscript",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS44",
+    "cycle": "III",
+    "status": "oracle",
+    "title": "Holte carry current",
+    "rule": "Four-addend current absolute magnitude (M²-1)/(144M³); gap-only pair rule insufficient for local bases15,35,143.",
+    "evidence": "Exact inclusion-exclusion; N5 decomposition not determined",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  },
+  {
+    "id": "DCS45",
+    "cycle": "III",
+    "status": "document",
+    "title": "F52 alternative source values",
+    "rule": "Literal thirteen 13s and four zeros gives 8071275789473684112000; CSV gives 8071275789473682240000.",
+    "evidence": "Difference1872000; mod169 156 vs0; both native mod13=0; unresolved",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": [
+      "BC15"
+    ]
+  },
+  {
+    "id": "DCS46",
+    "cycle": "III",
+    "status": "open",
+    "title": "Interaction and physical discrimination",
+    "rule": "Coupled shadow operators, commutators, invariant measure, independent q-series and specified physical observable remain to test.",
+    "evidence": "No new physical result or historical-intent claim",
+    "report": "cycle-III/REPORT.md",
+    "related_branch_register": []
+  }
+]

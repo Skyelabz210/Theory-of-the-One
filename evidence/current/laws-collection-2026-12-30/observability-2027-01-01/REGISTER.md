@@ -184,3 +184,7 @@ P48Q1 | tested | Binomial and unitary evolution | The binomial winding identity 
 P48Q2 | derived | Odd-order radial limit | The report supplies an analytic argument for the raw f limit at odd roots and identifies an earlier compensated-rate statement. Lean was not rerun. | [source](../../profinite-synthesis-verification-2027-01-01/REPORT.md)
 P48Q3 | derived | Denominator progression | The denominator-zero progression is determined for the stated series. Radial singularity claims for a full function need further analysis. | [source](../../profinite-synthesis-verification-2027-01-01/REPORT.md)
 P48Q4 | derived | Odd-order lap and tail | The f lap at odd order has an exact geometric tail correction. This does not establish a blanket truncation rule for all seventeen functions. | [source](../../profinite-synthesis-verification-2027-01-01/REPORT.md)
+
+## Independent Dresden–CRAM session, cycles I–III (31 December 2026)
+
+[Complete 46-entry law and observable ledger](../parallel-runs/dresden-cram-session-2026-12-31/LAW_REGISTER.md) · [machine-readable records](../../dresden-cram-session-2026-12-31/laws.json) · [source reports and replay](../../dresden-cram-session-2026-12-31/README.md). The new ledger preserves scope, overlap with BC01–BC32, and original receipts. Its entries are not added to the historical criterion counters above.

@@ -30,3 +30,7 @@ law statements (at most 1,500 characters each) from those documents with their l
 ## Observables and research continuity, 1 January 2027
 
 The [current register](observability-2027-01-01/REGISTER.md) collects the original criteria, parallel versions, branch findings, exact models and open questions. [Reproduction and scope](observability-2027-01-01/README.md) link all session studies and recorded tests.
+
+## Dresden–CRAM three-cycle session (2026-12-31)
+
+[Independent session law and observation register](parallel-runs/dresden-cram-session-2026-12-31/README.md) adds the complete three-cycle evidence, with 46 scoped entries, controls, overlaps with the branch-continuity register, and open tests. No checkpoint index or prior record is overwritten.
