@@ -1,0 +1,6 @@
+# Follow-up controls (after S1–S5)
+Motivated by U04:0049 and U04:0051. Directly enumerate the ×4 orbit for every odd-shell residue and compare the lcm of local orders. Check local gap-six survival as a separate, precisely defined observable, not a reconstruction of the undefined published 74%. Test the signed-anchor equation outside the ±1 domain and the extended-code minimum distance with/without a restricted observation window. For the double chimera, count unweighted character signs and bound all three nonprincipal real Dirichlet L(1) values through complete primitive-character periods, with exact rational tails, then remove Euler factors for the imprimitive modulus. This only controls a literal interpretation of the numerical lower bound; it does not test an unspecified weighted-to-analytic theorem.
+
+Run note: the initial generalized inverse control assumed e was invertible modulo A whenever M was invertible. It raised an exception. The corrected test explicitly separates e-unit and e-nonunit cases and checks the universal criterion M(-ec)=e² modulo A. The ±1 theorem was never at issue.
+
+Post-observation control: test whether the 1332 period-six representatives have a unique natural projection onto the sister tray 1332 (and onto the 36/37 pair). This is exploratory, not preregistered.
