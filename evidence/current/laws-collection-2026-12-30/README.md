@@ -26,3 +26,7 @@ law statements (at most 1,500 characters each) from those documents with their l
 ## Parallel readings preserved on 2027-01-01
 
 [PR 42 and its independent registration log](parallel-runs/pr-42/README.md) include the N5b reconstruction and alternative N5, N7, N8, N9a, N9b, P1 and P2 measurements. Keep the run name with each criterion ID. The original checkpoint indices describe their own run only.
+
+## Observables and research continuity, 1 January 2027
+
+The [current register](observability-2027-01-01/REGISTER.md) collects the original criteria, parallel versions, branch findings, exact models and open questions. [Reproduction and scope](observability-2027-01-01/README.md) link all session studies and recorded tests.

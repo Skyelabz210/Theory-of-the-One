@@ -1,0 +1,55 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>CRAM • Fold and carry laboratory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#162f38;font:16px/1.48 system-ui,sans-serif}main{max-width:1030px;margin:auto;padding:34px 22px 62px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b5c3bf;padding-bottom:14px}small,header,b.tag{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:750}h1{font:normal clamp(32px,6vw,56px)/1.08 Georgia,serif;margin:25px 0 8px}h2{font-size:19px;line-height:1.3;margin:0 0 13px}p{margin:8px 0 15px}article{border-radius:14px;background:white;border:1px solid #d2dcd7;padding:20px;margin-top:15px}section{display:grid;grid-template-columns:1fr 1fr;gap:15px}section>*{min-width:0}.bar{display:flex;align-items:end;gap:10px;flex-wrap:wrap}button,input,select{color:inherit;border:1px solid #b9cbc6;border-radius:8px;background:#fff;font:600 15px system-ui;padding:11px 14px;max-width:100%}button{cursor:pointer;background:#edf3ef}button:hover{border-color:#106c61}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d18444}button:disabled{opacity:.5}button.primary{background:#086356;color:white;border-color:#086356}input{display:block;width:115px;margin-top:5px;font:17px monospace}label,.note{font-size:13px;color:#4e6269}#message{margin-top:12px;color:#016354;font-size:14px;font-weight:600}.dark{background:#12343e;color:white;border:none}.dark small{color:#a6ddd3}strong.big{font:normal 31px Georgia,serif;display:block}#selector,.ports{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.ports{grid-template-columns:repeat(3,1fr)}.ports div,#selector div{border-radius:9px;padding:10px 8px;background:#f0f4f2}.ports b{font:600 20px monospace;display:block}#selector div{background:#244852;text-align:center}#selector .chosen{background:#ffc781;color:#102f39}#selector b{display:block;font-size:20px}#selector span{font-size:12px}.dark p{color:#b9d7d8;font-size:14px}.formula{font:14px/1.6 monospace;color:#155d58;background:#eef5f2;padding:10px;border-radius:8px}#track{height:9px;border-radius:6px;background:#39646b;margin:12px 0 8px}#fill{height:100%;border-radius:6px;background:#80ddcb}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px;border-bottom:1px solid #e1e8e5}th{font-size:12px;color:#49666c}td:first-child,th:first-child{text-align:left}tbody tr:last-child{background:#eef5ef}.wide{overflow:auto}.link{color:#016354}summary{font-weight:650;cursor:pointer}details p{font-size:15px}a{color:#05675a}.tag{color:#9e4a24}#route{margin:13px 0 0;font-size:15px}@media(max-width:740px){main{padding:20px 12px}article{padding:14px}section{display:block}button{padding:10px}header{font-size:10px}input{width:105px}.bar{gap:7px}.ports b{font-size:18px}}
+</style>
+<main>
+<header><span>CRAM &nbsp; / &nbsp; Dresden study</span><span>Local integer model &nbsp; 01</span></header>
+<h1>Fold and carry laboratory</h1>
+<p>Two residues drive every output. Load the F70C example, apply the block, then advance one tick to see the selector change.</p>
+<article><div class=bar><label>Base · 30,030<input id=r value=5754 inputmode=numeric></label><label>Sister · 13,432<input id=s value=9202 inputmode=numeric></label><button id=load>Load pair</button><button id=reset>Restore F70C</button><button id=block class=primary>+1,820 block</button><button id=tick class=primary>+1 tick</button><button id=stride>+365 stride</button><button id=undo>Undo</button></div>
+<div id=message role=status></div></article>
+<section><article class=dark><small>Live state &nbsp; · &nbsp; r , s</small><strong class=big id=state></strong><div id=selector></div><span id=offset></span><div id=track><div id=fill></div></div><p id=carry></p><b id=address></b></article>
+<article><h2>Parallel outputs</h2><div id=ports class=ports></div><div class=formula>address₅₂ = (E − H) mod 52<br>selector = address₅₂ mod 4</div><p class=note>H and E are the 365 and 11,960 readings. The raw state has eleven possible ranks for each complete six-output pattern.</p></article></section>
+<article><h2>Instruction trace</h2><div class=wide><table><thead><tr><th>Operation</th><th>r</th><th>s</th><th>Offset</th><th>Address</th><th>Selector</th><th>Rank 11</th></tr></thead><tbody id=history></tbody></table></div><p class=note>Showing the last eight states. Undo reverses the instruction by subtraction on both lanes. The trace is for display only.</p>
+<div class=bar><label>Signed constant<input id=amount value="-1820"></label><button id=add>Add constant</button><button id=half>Half-turn +436,540</button><button id=rank>Rank shift +18,334,680</button></div></article>
+<article><h2>Physical routing</h2><div class=bar><select id=face aria-label="Face"></select><button id=prev>Previous</button><button id=mirror>Opposite face</button><button id=next>Next</button></div><p id=route></p><p class=note>The router uses all 78 positions. The opposite of slot i is 77 − i. Page movement does not clock the arithmetic registers. The three unnumbered positions after F28 and the one after F60 remain distinct addresses.</p></article>
+<article><details open><summary>How to read the experiment</summary>
+<p><b>State.</b> The two lanes share parity. Arithmetic compatibility alone cannot certify that both observations came from the same source. A rank shift leaves all six displayed outputs unchanged and changes the independent mod-11 reading. Eleven such shifts restore the pair.</p>
+<p><b>Carry.</b> The block moves the offset back five modulo 365. At offsets 0 through 4 the address advances by four. At all other offsets it advances by five. Only offset 4 reaches 364, where the next tick increments the selector. A half-turn holds the 52-state address and flips both the 584 and 11,960 outputs to their antipodes.</p>
+<p><b>Example.</b> The starting pair represents the published F70C count 10.17.13.12.12 shifted by 18 to put the example boundary at 1 Pop. The assignment of selector values 3, 0, 1, 2 to F25–F28 uses that convention. The F70C terminal glyph is disputed. The connection to F74 and F25 is a proposed execution path. The input pair and the page cursor are independent.</p>
+<p><b>Sources</b> &nbsp; <a href="https://www.mayaexploration.org/pdf/Serpent%20Series-Grofe2007.pdf#page=283">F70C discussion</a> · <a href="https://www.mesoweb.com/articles/Reddick/Dresden.pdf#page=7">Fold diagram</a> · <a href="https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content">SLUB catalog</a></p></details></article>
+</main>
+<script>
+const el=id=>document.getElementById(id),mod=(x,n)=>(x%n+n)%n;
+let r,s,log,ops;
+const fmt=x=>x.toLocaleString('en-US'),out=(n,w)=>mod(s+w*(r-s),n);
+const get=()=>{let h=out(365n,146n),e=out(11960n,10856n),a=mod(e-h,52n);return [r,s,h,a,a%4n,r%11n]};
+function note(t,error=false){el('message').textContent=t;el('message').style.color=error?'#9f351a':'#016354'}
+function show(){
+let [R,S,h,a,q,k]=get(),e=out(11960n,10856n);el('state').textContent=fmt(R)+'  ·  '+fmt(S);
+el('selector').innerHTML=[3n,0n,1n,2n].map((x,i)=>'<div class="'+(x===q?'chosen':'')+'"><b>'+x+'</b><span>F'+(25+i)+'</span></div>').join('');
+el('offset').textContent='Offset '+h+' of 364';el('fill').style.width=String(Number(h)*100/364)+'%';
+el('carry').textContent=h===364n?'Next tick carries to the next selector.':(365n-h)+' ticks until the next selector.';
+el('address').textContent='Address '+a+' / 51    ·    Rank '+k+' / 10';
+el('ports').innerHTML=[['H · 365',h],['E · 11,960',e],['260',out(260n,196n)],['584',s%584n],['780',out(780n,196n)],['1,820',out(1820n,456n)]].map(([p,x])=>'<div><small>'+p+'</small><b>'+fmt(x)+'</b></div>').join('');
+el('history').innerHTML=log.slice(-8).map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');el('undo').disabled=!ops.length;
+}
+function init(x,y){if(x<0n||x>=30030n||y<0n||y>=13432n||mod(x-y,2n)!==0n)return note('Rejected. Check lane bounds and matching parity. The active pair is unchanged.',true);
+r=x;s=y;ops=[];log=[['Load',...get()]];show();note('Pair accepted. The two residues agree modulo 2.')}
+function advance(d,reverse=false){let old=get(),p=mod(d,30030n),t=mod(d,13432n);r=(r+p)%30030n;s=(s+t)%13432n;
+if(reverse){log.pop()}else{ops.push(d);log.push([(d>=0n?'+':'')+String(d),...get()])}
+let now=get();note((reverse?'Undone. ':'')+'Address '+old[3]+' → '+now[3]+'   ·   Selector '+old[4]+' → '+now[4]+'   ·   Rank '+old[5]+' → '+now[5]);show()}
+el('reset').onclick=()=>{el('r').value='5754';el('s').value='9202';init(5754n,9202n)};
+el('load').onclick=()=>{let a=el('r').value,b=el('s').value;if(![a,b].every(x=>/^\d{1,5}$/.test(x)))return note('Enter two unsigned lane values.',true);init(BigInt(a),BigInt(b))};
+for(const [id,d] of [['tick',1n],['stride',365n],['block',1820n],['half',436540n],['rank',18334680n]])el(id).onclick=()=>advance(d);
+el('add').onclick=()=>{let x=el('amount').value;if(!/^[+-]?\d{1,200}$/.test(x))return note('Enter a signed integer with up to 200 digits.',true);advance(BigInt(x))};
+el('undo').onclick=()=>{if(ops.length)advance(-ops.pop(),true)};
+const run=(start,n)=>Array.from({length:n},(_,i)=>'F'+(start+i));
+const f=[...run(1,24),...run(46,15),'Unnumbered 60*',...run(61,14),...run(25,4),'Unnumbered 28*','Unnumbered 28**','Unnumbered 28***',...run(29,17)];
+f.forEach((x,i)=>el('face').add(new Option(i+' · '+x,i)));
+function route(i){el('face').value=i;el('prev').disabled=i===0;el('next').disabled=i===77;el('route').textContent='Leaf '+(1+Math.min(i,77-i))+'  ·  '+f[i]+' faces '+f[77-i]+'  ·  Next in order is '+(f[i+1]||'the end of the strip')+'.'}
+el('face').onchange=()=>route(+el('face').value);
+for(let [id,fn] of [['prev',i=>i-1],['next',i=>i+1],['mirror',i=>77-i]])el(id).onclick=()=>route(fn(+el('face').value));
+route(53);el('reset').click();
+</script></html>
