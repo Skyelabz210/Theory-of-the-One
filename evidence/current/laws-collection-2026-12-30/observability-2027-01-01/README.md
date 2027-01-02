@@ -1,10 +1,10 @@
 # Observables, rules and research continuity
 
-This collection joins the 1 January work with the repository's earlier law collection and submitted branch research. Start with the [register](REGISTER.md), which has the original run path, status, claim, observation, window and links for 656 criteria in 55 saved result files. It also lists 64 rules and findings. Machine-readable JSONL, a comparison of overlapping runs, and hashes of the original result files accompany the register.
+This collection joins the 1 January work with the repository's earlier law collection and submitted branch research. Start with the [register](REGISTER.md), which has the original run path, status, claim, observation, window and links for 656 criteria in 55 saved result files. It also lists 81 rules and findings. Machine-readable JSONL, a comparison of overlapping runs, and hashes of the original result files accompany the register.
 
 The source of each observation matters. The [primary tests](../tests/) and [PR 42 parallel tests](../parallel-runs/pr-42/) remain complete and distinct. The overlap comparison reports changes in claims, windows, observed values and status. Shared IDs do not establish that two files contain the same run. Prior evidence marked blocked or failed remains in the register. PR 42's N5b reconstructed two experiments with numerical counts matching the reported counts, while the original source definition remains unlocated.
 
-The [branch continuity record](../../cram-branch-continuity-2027-01-01/) brings 32 findings from seven research notes into this collection. Its labels distinguish reference-model runs, independent arithmetic oracles, deductions and prior reported results. The 32 session findings in [rules.tsv](rules.tsv) link specific observables to their evidence and assumptions.
+The [branch continuity record](../../cram-branch-continuity-2027-01-01/) brings 32 findings from seven research notes into this collection. Its labels distinguish reference-model runs, independent arithmetic oracles, deductions and prior reported results. The 49 session and synthesis findings in [rules.tsv](rules.tsv) link specific observables to their evidence and assumptions.
 
 ## Reproduced studies
 
@@ -18,6 +18,8 @@ The [branch continuity record](../../cram-branch-continuity-2027-01-01/) brings 
 | Phase and observer timing | Coupled phase states, delayed channels and carry-current projections | [New exact tests](science/README.md) |
 
 The atlas records a computational reconstruction. Manuscript attribution and the historical meaning of glyph matches remain research questions. The bundled articles describe when each standalone model was written. Their references to an upstream repository or supplied report are historical context.
+
+The [profinite synthesis crosswalk](PR48-LAWS.md) records the 17 A, T, G and Q categories and links them to the complete report, executable evidence and original receipts.
 
 ## Questions advanced here
 
